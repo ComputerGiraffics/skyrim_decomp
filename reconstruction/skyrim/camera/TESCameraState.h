@@ -1,5 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
 // 0x24a090 compared function
+// Code origin: original; community declarations and the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESCameraState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESCameraState::GetRotation, TESCameraState::GetTranslation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -55,6 +56,10 @@ extern "C" NiQuaternion niQuatDefault;
 class TESCameraState
 {
 public:
+    // Empty: a derived destructor resets the vftable to this class's on the way out. Left
+    // non-virtual so the reduced slot order below stays as the compared functions use it.
+    ~TESCameraState() {}
+
     virtual void GetRotation(NiQuaternion& a_rotation);  // compared: 0x24a020
     virtual void GetTranslation(NiPoint3& a_translation);  // compared: 0x24a030
     // TESCameraState::Begin, TESCameraState::End, TESCameraState::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); compared at RVA 0x24a000, 0x24a010, 0x24a060
