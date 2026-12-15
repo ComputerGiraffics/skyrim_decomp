@@ -56,8 +56,8 @@ extern "C" NiQuaternion niQuatDefault;
 class TESCameraState
 {
 public:
-    // Empty: a derived destructor resets the vftable to this class's on the way out. Left
-    // non-virtual so the reduced slot order below stays as the compared functions use it.
+    // Empty: a derived destructor resets the vftable to this class's on the way out. Non-virtual
+    // so the slots declared below keep their indices; the image's slot-0 destructor is not modelled.
     ~TESCameraState() {}
 
     virtual void GetRotation(NiQuaternion& a_rotation);  // compared: 0x24a020

@@ -37,6 +37,8 @@ class PlayerCameraTransitionState : public TESCameraState
 {
 public:
     PlayerCameraTransitionState();
+    // Lands after the base's declared slots, not in slot 0 as in the image; the compared deleting
+    // destructor does not depend on its slot.
     virtual ~PlayerCameraTransitionState() = default;
 
     std::uint64_t unk20;                              // 20

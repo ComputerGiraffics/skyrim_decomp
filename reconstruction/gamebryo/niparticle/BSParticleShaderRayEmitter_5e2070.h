@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations, image RTTI and the contributor-owned pack).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSParticleShaderRayEmitter, BSParticleShaderEmitter, BSParticleShaderEmitter::~BSParticleShaderEmitter, NiRefObject, NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiAVObject, NiPointer, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// BSParticleShaderRayEmitter, BSParticleShaderEmitter, NiRefObject, NiAVObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// BSParticleShaderEmitter::~BSParticleShaderEmitter, NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSParticleShaderEmitter::unk10, NiRefObject::m_uiRefCount, ::pad0C, BSParticleShaderRayEmitter::objectED0, ::unkED8, ::objectEE0, ::unkEE8: GUESS(low); members read from the listing's releases and the sized delete
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)

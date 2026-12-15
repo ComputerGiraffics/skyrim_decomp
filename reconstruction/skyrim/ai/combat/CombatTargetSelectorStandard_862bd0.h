@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the base declarations follow CombatTargetSelector_862c30.h in this repository
 // SPDX-License-Identifier: CC0-1.0
 // CombatTargetSelector, CombatTargetSelectorStandard, CombatObject: EXE_RTTI
-// CombatTargetSelectorStandard::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatTargetSelectorStandard::~CombatTargetSelectorStandard: CRASHLOGGER_PDB(59818@2026.10.24)
 // refCount, unk0C, TargetOwner, Detach, owner, unk18, unk28: GUESS(low)
 #pragma once
 
