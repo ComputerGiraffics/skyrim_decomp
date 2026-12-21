@@ -8,7 +8,7 @@
 #include <cstring>
 
 // The longest prefix that still has room for a trailing separator in a path buffer.
-constexpr std::size_t kMaxPrefixLength = 0x103;
+constexpr std::size_t kMaxPrefixLength = 259;
 
 // The path separator the prefix must end with.
 constexpr char kSeparator = 0x5C;  // backslash
@@ -19,7 +19,7 @@ bool ConsoleFunctions::RegisterPrefix(const SCRIPT_PARAMETER* a_paramInfo, Scrip
                        TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
                        std::uint32_t& a_opcodeOffsetPtr)
 {
-    char       prefix[0x200] = {};
+    char       prefix[512] = {};
     const bool ok = Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj,
                                            a_locals, prefix);
     if (ok == true) {

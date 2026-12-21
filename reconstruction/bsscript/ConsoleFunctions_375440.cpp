@@ -6,13 +6,14 @@
 #include "ConsoleFunctions_375440.h"
 
 
-// Reads a player ID written in hexadecimal and makes it the one the save manager displays. A non-zero ID is printed
-// with the string the manager holds for it; zero prints a message instead. Succeeds unless the parameters cannot be read.
+// Reads a player ID written in hexadecimal and passes it to the save manager (going by the handler's name, as the ID it
+// displays). A non-zero ID is printed with the string the manager holds for it; zero prints a message instead.
+// Succeeds unless the parameters cannot be read.
 bool ConsoleFunctions::SetDisplayPlayerID(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                        TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
                        std::uint32_t& a_opcodeOffsetPtr)
 {
-    char text[0x200];
+    char text[512];
     text[0] = 0;
     if (a_paramInfo && !Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj,
                                  a_locals, text)) {

@@ -8,12 +8,12 @@
 #include <cstring>
 
 // Reads a file name, falling back to the default one, adds the extension when the name lacks it and prints one of two
-// messages depending on the result of the profile call. Always succeeds.
+// messages depending on what a call on the file name returns. Always succeeds.
 bool ConsoleFunctions::OutputArchiveProfile(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                        TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
                        std::uint32_t& a_opcodeOffsetPtr)
 {
-    char fileName[0x200];
+    char fileName[512];
     strcpy_s(fileName, sizeof(fileName), g_defaultName1841678);
     if (!Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj,
                                  a_locals, fileName)) {
