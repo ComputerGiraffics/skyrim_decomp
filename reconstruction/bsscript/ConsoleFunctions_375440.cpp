@@ -5,7 +5,6 @@
 // Adapted bodies: none
 #include "ConsoleFunctions_375440.h"
 
-#include <cstdlib>
 
 // Reads a player ID written in hexadecimal and makes it the one the save manager displays. A non-zero ID is printed
 // with the string the manager holds for it; zero prints a message instead. Succeeds unless the parameters cannot be read.
@@ -14,7 +13,7 @@ bool ConsoleFunctions::SetDisplayPlayerID(const SCRIPT_PARAMETER* a_paramInfo, S
                        std::uint32_t& a_opcodeOffsetPtr)
 {
     char text[0x200];
-    text[0] = '\0';
+    text[0] = 0;
     if (a_paramInfo && !Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj,
                                  a_locals, text)) {
         return false;

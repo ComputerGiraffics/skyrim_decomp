@@ -4,7 +4,8 @@
 // ConsoleFunctions: GUESS(low); a static container for console command handlers; the original owner is unverified
 // ConsoleFunctions::SaveIniFiles: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it ConsoleFunc::handler::SaveIniFiles
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR, Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
-// INISettingCollection, INIPrefSettingCollection, SettingCollection, OpenHandle, CloseHandle, WriteAllSettings, subKey: from bsmain/INIPrefSettingCollection_cede70.h, labelled there
+// INISettingCollection, INIPrefSettingCollection, SettingCollection: EXE_RTTI; declared in the merged unit bsmain/INIPrefSettingCollection_cede70.h
+// SettingCollection::OpenHandle, SettingCollection::CloseHandle, SettingCollection::WriteAllSettings, SettingCollection::subKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the same merged unit (RE/S/SettingCollection.h)
 // CreateINIPrefSettingCollection: GUESS(low); CrashLogger names the function INIPrefSettingCollection::Create; returns the collection, making it on first use
 // CreateINISettingCollection: GUESS(low); the same getter for the INISettingCollection (the type of the vtable it installs, EXE_RTTI)
 // SaveCollection, a_collection, a_fileName: GUESS(low)

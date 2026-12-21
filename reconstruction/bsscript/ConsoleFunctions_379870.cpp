@@ -11,7 +11,7 @@
 constexpr std::size_t kMaxPrefixLength = 0x103;
 
 // The path separator the prefix must end with.
-constexpr char kSeparator = '\\';
+constexpr char kSeparator = 0x5C;  // backslash
 
 // Reads a path prefix and, when it is not empty and short enough, makes sure it ends with a separator and registers it.
 // Returns whether the parameters could be read.
@@ -27,7 +27,7 @@ bool ConsoleFunctions::RegisterPrefix(const SCRIPT_PARAMETER* a_paramInfo, Scrip
         if (length != 0 && length <= kMaxPrefixLength) {
             if (prefix[length - 1] != kSeparator) {
                 prefix[length] = kSeparator;
-                prefix[length + 1] = '\0';
+                prefix[length + 1] = 0;
             }
             PrepareResourcePrefix(prefix, g_name17ff758, 0);
         }

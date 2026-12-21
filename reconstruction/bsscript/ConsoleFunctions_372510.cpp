@@ -17,7 +17,7 @@ inline void SaveCollection(SettingCollection<T>* a_collection, const char* a_fil
             strcpy_s(a_collection->subKey, sizeof(a_collection->subKey), a_fileName);
         }
     } else {
-        a_collection->subKey[0] = '\0';
+        a_collection->subKey[0] = 0;
     }
     if (a_collection->OpenHandle(true)) {
         a_collection->WriteAllSettings();
