@@ -4,7 +4,7 @@
 // ConsoleFunctions: GUESS(low); a static container for console command handlers; the original owner is unverified
 // ConsoleFunctions::SaveIniFiles: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it ConsoleFunc::handler::SaveIniFiles
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR, Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
-// a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
+// a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: GUESS(low); named after the parameters of CommonLibSSE-NG's Script::ParseParameters
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 // INISettingCollection, INIPrefSettingCollection, SettingCollection: EXE_RTTI; declared in the merged unit bsmain/INIPrefSettingCollection_cede70.h
 // SettingCollection::OpenHandle, SettingCollection::CloseHandle, SettingCollection::WriteAllSettings, SettingCollection::subKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the same merged unit (RE/S/SettingCollection.h)
