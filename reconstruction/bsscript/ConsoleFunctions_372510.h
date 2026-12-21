@@ -7,7 +7,7 @@
 // INISettingCollection, INIPrefSettingCollection, SettingCollection: EXE_RTTI; declared in the merged unit bsmain/INIPrefSettingCollection_cede70.h
 // SettingCollection::OpenHandle, SettingCollection::CloseHandle, SettingCollection::WriteAllSettings, SettingCollection::subKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the same merged unit (RE/S/SettingCollection.h)
 // CreateINIPrefSettingCollection: GUESS(low); CrashLogger names the function INIPrefSettingCollection::Create; returns the collection, making it on first use
-// CreateINISettingCollection: GUESS(low); the same getter for the INISettingCollection (the type of the vtable it installs, EXE_RTTI)
+// CreateINISettingCollection: GUESS(low); the same getter for INISettingCollection, the type the RTTI of its installed vtable names
 // SaveCollection, a_collection, a_fileName: GUESS(low)
 #pragma once
 
