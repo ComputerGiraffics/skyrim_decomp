@@ -14,7 +14,7 @@ constexpr std::uint32_t kArgumentCount = 3;
 constexpr std::size_t kTextSize = 512;
 
 // Reads up to three words and joins the non-empty ones with a separator (the joined text is not used further),
-// then prints the message when the pointer at 0x1e0130 is set. Succeeds unless the parameters cannot be read.
+// then prints the message when the pointer at 0x31e0130 is set. Succeeds unless the parameters cannot be read.
 bool ConsoleFunctions::PrecomputedLOSDebug(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                        TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
                        std::uint32_t& a_opcodeOffsetPtr)
@@ -34,7 +34,7 @@ bool ConsoleFunctions::PrecomputedLOSDebug(const SCRIPT_PARAMETER* a_paramInfo, 
             strcat_s(joined, sizeof(joined), arguments[i]);
         }
     }
-    if (g_instance1e0130) {
+    if (g_instance31e0130) {
         g_31dfb70->Function90f1b0(g_format1842140);
     }
     return true;

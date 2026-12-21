@@ -13,7 +13,8 @@ constexpr float kMaxAlpha = 1.0f;
 constexpr float kInstantOffset = 2.0f;
 
 // Reads an alpha and a fade flag and gives the calling reference (the player when there is none) that alpha, kept
-// between zero and one, when it is an actor with a process. Succeeds unless the parameters cannot be read.
+// between zero and one (plus the instant offset when it should not fade), when it is an actor with a process.
+// Succeeds unless the parameters cannot be read.
 bool GameFunctions::SetActorAlpha(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                        TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
                        std::uint32_t& a_opcodeOffsetPtr)
