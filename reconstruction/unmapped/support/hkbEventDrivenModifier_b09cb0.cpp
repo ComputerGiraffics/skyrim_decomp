@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xb09cb0 hkbEventDrivenModifier::Functionb09cb0
-// CI hash: 0xb09cb0 ?Functionb09cb0@hkbEventDrivenModifier@@QEAAXAEBVhkbContext_b01df0@@PEAX@Z
+// CI hash: 0xb09cb0 ?Functionb09cb0@hkbEventDrivenModifier@@UEAAXAEBVhkbContext_b01df0@@PEAX@Z
 // Adapted bodies: none.
 #include "hkbEventDrivenModifier_b09cb0.h"
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; hkbWorld_ad98a0.h, hkpEntity_b4af40.h and hkpGunProjectile_ba8760.h on main, which draw on CrashLogger names, the image's type information, the sibling decompilation and community declarations; unit 0xb68660 (unmapped/support/Ownerb68660_b68660), whose source this copies; names from the included headers are labelled there).
+// Source exposure: mixed (the pinned image listing; hkbWorld_ad98a0.h, hkpEntity_b4af40.h and hkpGunProjectile_ba8760.h on main, which draw on CrashLogger names, the image's type information, the sibling decompilation and community declarations; unit 0xb68660 (unmapped/support/Ownerb68660_b68660), whose source this copies; names from the included headers are labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xb68660 (unmapped/support/Ownerb68660_b68660): source copied, names replaced by placeholders, the listener slot and the timer name changed.
 // hkTimerCommandAdd, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there

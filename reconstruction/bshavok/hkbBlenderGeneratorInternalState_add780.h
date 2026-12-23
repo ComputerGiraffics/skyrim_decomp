@@ -3,9 +3,11 @@
 // Code origin: Stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20): source copied, class and base replaced.
 // hkbBlenderGeneratorInternalState: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, only what the code uses is declared
 // hkbBlenderGeneratorInternalState::FinishLoadedObject: GUESS(low); named for what the body does
-// hkbBlenderGeneratorInternalState::Create: CRASHLOGGER_PDB(59818@2026.10.24); the image keeps it at slot 0D of hkbBlenderGenerator's table
+// hkbBlenderGeneratorInternalState::Create: CRASHLOGGER_PDB(59818@2026.10.24)
 // childrenInternalStates, sortedChildren: OBSERVED; the image's own description of this class gives these names with the types and the offsets
-// unk30, kNoRecordedSize, kDontDeallocate, SetEmpty, a_array: GUESS(low)
+// unk30, SetEmpty, a_array: GUESS(low)
+// kNoRecordedSize: GUESS(low); the value is 0xFFFF, all bits of memSizeAndFlags set
+// kDontDeallocate: GUESS(low); the value is 0x80000000, the highest bit of _capacityAndFlags
 // hkArray, _data, _size, _capacityAndFlags: from bshavok/hkArray.h, labelled there
 #pragma once
 

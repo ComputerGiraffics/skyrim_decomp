@@ -9,6 +9,15 @@
 // Adapted bodies: none.
 #include "NiEulerRotKey_f6dbc0.h"
 
+// Writes each NiEulerRotKey of the array in turn.
+void NiEulerRotKey::SaveToStream(NiStream& stream, NiAnimationKey* keys, unsigned int count)
+{
+    NiEulerRotKey* typed = static_cast<NiEulerRotKey*>(keys);
+    for (std::uint32_t index = 0; index < count; ++index) {
+        SaveBinary(stream, &typed[index]);
+    }
+}
+
 // Writes the key count of each of the three angle tracks and, when a track has keys, its key type and its keys.
 void NiEulerRotKey::SaveBinary(NiStream& stream, NiAnimationKey* key)
 {
@@ -19,14 +28,5 @@ void NiEulerRotKey::SaveBinary(NiStream& stream, NiAnimationKey* key)
             stream.m_pBackingStream->BinaryWrite(euler->m_eType[track]);
             g_saveKeyArray331e940[euler->m_eType[track]](stream, euler->m_apkKeys[track], euler->m_uiNumKeys[track]);
         }
-    }
-}
-
-// Writes each NiEulerRotKey of the array in turn.
-void NiEulerRotKey::SaveToStream(NiStream& stream, NiAnimationKey* keys, unsigned int count)
-{
-    NiEulerRotKey* typed = static_cast<NiEulerRotKey*>(keys);
-    for (std::uint32_t index = 0; index < count; ++index) {
-        SaveBinary(stream, &typed[index]);
     }
 }

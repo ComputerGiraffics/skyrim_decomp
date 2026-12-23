@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xb07720 hkbDelayedModifier::Functionb07720
-// CI hash: 0xb07720 ?Functionb07720@hkbDelayedModifier@@QEAAXAEBVhkbContext_b01df0@@PEAX@Z
+// CI hash: 0xb07720 ?Functionb07720@hkbDelayedModifier@@UEAAXAEBVhkbContext_b01df0@@PEAX@Z
 // Adapted bodies: none.
 #include "hkbDelayedModifier_b07720.h"
 

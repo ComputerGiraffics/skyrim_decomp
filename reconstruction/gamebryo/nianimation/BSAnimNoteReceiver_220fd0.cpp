@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its type information; community declarations and CrashLogger PDB names through gamebryo/nianimation/BSAnimNoteReceiver_2212d0.h; unmapped/support/FreeFunction_221580.h, drawing on a sibling decompilation; bscore/MemoryManager.h, drawing on community and symbol-file names).
+// Source exposure: mixed (the pinned image listing and its type information; community declarations, CrashLogger PDB names and symbol-file names through gamebryo/nianimation/BSAnimNoteReceiver_2212d0.h; unmapped/support/FreeFunction_221580.h, drawing on a sibling decompilation).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -21,7 +21,7 @@ bool BSAnimNoteReceiver::AddReceiver(AnimNoteType a_type, NoteCallback a_callbac
         }
     }
     if (found == kNotFound) {
-        void* element = new NewEntry220fd0(a_type, a_callback);
+        void* element = new BSAnimReceiverType(a_type, a_callback);
         Array221580* list = reinterpret_cast<Array221580*>(&receivers);
         Function221580(list, list->size, element);
     }

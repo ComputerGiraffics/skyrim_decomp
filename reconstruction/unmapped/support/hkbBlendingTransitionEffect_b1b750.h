@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // hkbBlendingTransitionEffect, Functionb1b750, Functionb00310, a_context, duration, toGenerator, timeRemaining, timeInTransition, applySelfTransition, field4A: from skyrim/magic/hkbBlendingTransitionEffect_b002f0.h, labelled there
 // hkbContext_b01df0, character, projectData, defaultEventMode: from unmapped/support/hkbContext_b01df0.h, labelled there
-// kSmallestTimeb1b750: GUESS(low)
+// kSmallestTimeb1b750: GUESS(low); the value is FLT_EPSILON of <cfloat>
 #pragma once
 
 #include <cfloat>

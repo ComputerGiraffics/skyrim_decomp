@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xb1b750 hkbBlendingTransitionEffect::Functionb1b750
-// CI hash: 0xb1b750 ?Functionb1b750@hkbBlendingTransitionEffect@@QEAAXAEBVhkbContext_b01df0@@@Z
+// CI hash: 0xb1b750 ?Functionb1b750@hkbBlendingTransitionEffect@@UEAAXAEBVhkbContext_b01df0@@@Z
 // Adapted bodies: none.
 #include "hkbBlendingTransitionEffect_b1b750.h"
 

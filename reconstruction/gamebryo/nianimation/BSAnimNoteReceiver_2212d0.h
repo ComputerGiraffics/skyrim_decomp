@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the f3_decomp sibling, named by the origin check only; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the f3_decomp sibling, named by the origin check only; bscore/MemoryManager.h, drawing on community and symbol-file names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAnimNoteReceiver, IBSAnimNoteReceiver, BSAnimNoteListener, BSAnimReceiverType, BSAnimReceiverType::noteType, AnimNoteType, AnimNoteType::kInvalid, AnimNoteType::kGrabIK, AnimNoteType::kLookIK, BSAnimNote: CRASHLOGGER_PDB(59818@2026.10.24); the 0x28 size of the receiver follows reconstruction/generated/crashlogger_pdb/types/BSAnimNoteReceiver.h and the receiver array of BSAnimNoteListener.h
@@ -6,6 +6,8 @@
 // TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
 // BSAnimNoteReceiver::Function2212d0, BSAnimNoteReceiver::owner, BSAnimNoteReceiver::receivers, NiTPrimitiveArray::GetAt, a_index, type, BSAnimReceiverType::callback, NoteCallback, BSAnimNote::unk00, BSAnimNote::noteType, TESForm::unk08, a_note, a_ref: GUESS(low); the code calls the entry's second member directly with the reference and the note, so it is declared as a callback here, not as the receiver pointer the PDB type names
 // BSAnimNoteReceiver::AddReceiver: GUESS(low); the owner follows from the receiver array at 0x10 that the function fills
+// BSAnimReceiverType::BSAnimReceiverType, BSAnimReceiverType::operator new, a_type, a_callback, a_size: GUESS(low)
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // RefPtr17ed00: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup at 0x17ed00
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00b80000_o2.cpp:3433 resembles NiTPrimitiveArray::GetAt (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -14,6 +16,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/MemoryManager.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class TESForm
@@ -52,6 +55,17 @@ struct BSAnimReceiverType
 {
     AnimNoteType noteType;  // 00
     NoteCallback callback;  // 08
+
+    // Sets both members.
+    BSAnimReceiverType(AnimNoteType a_type, NoteCallback a_callback) :
+        noteType(a_type), callback(a_callback)
+    {}
+
+    // An entry's memory comes from the process allocator.
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
 };
 static_assert(offsetof(BSAnimReceiverType, callback) == 0x08, "BSAnimReceiverType::callback offset");
 

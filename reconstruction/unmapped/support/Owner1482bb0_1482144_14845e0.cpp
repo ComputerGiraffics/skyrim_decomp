@@ -17,8 +17,10 @@ void Owner1482bb0_1482144::Slot05(std::uint64_t a_unk)
         unk1240->unk88 = a_unk;
     }
     // atomic claim of unk08: only zero is replaced
+    // volatile: the interlocked intrinsics take a volatile pointer
     if (_InterlockedCompareExchange64(reinterpret_cast<volatile long long*>(&this->PrimaryBase130a390::unk08), a_unk, 0) == 0) {
         // atomic exchange of flag11: one caller sees it unset
+        // volatile: the interlocked intrinsics take a volatile pointer
         if (!_InterlockedExchange8(reinterpret_cast<volatile char*>(&flag11), 1)) {
             Slot04();
         }
