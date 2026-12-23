@@ -7,7 +7,7 @@
 // Allocator, Entry, CountedValue_14ae380, ValuePointer_14ae380: STANDIN GUESS(low)
 // CountedValue_14ae380::~CountedValue_14ae380, ValuePointer_14ae380::~ValuePointer_14ae380, BSTScatterTable::~BSTScatterTable: GUESS(low)
 // value, next, entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Clear, DestroyValue, Deallocate, object, refCount, unk04, unk08, counted, key, unk00, capacity, freeCount, lastFree, unk10, allocator, table, left, a_slot, a_block: GUESS(low)
+// Clear, Function14aeac0, Deallocate, object, refCount, unk04, unk08, counted, key, unk00, capacity, freeCount, lastFree, unk10, allocator, table, left, a_slot, a_block: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -51,12 +51,14 @@ class BSTScatterTable
 public:
     struct Allocator
     {
-        void Deallocate(void* a_block);  // callee at 0xcdfc60
+        void Deallocate(void* a_block);  // callee at 0xcdfc60, which bscore/ScrapHeap_cdfc60.h names ScrapHeap::Deallocate
     };
 
     struct Entry
     {
-        void DestroyValue(ValuePointer_14ae380* a_slot) noexcept;  // callee at 0x14aeac0
+        // noexcept: the exception data of the compared destructor has no state for a throw from this call, and the callee,
+        // matched in the merged unmapped/leaves/Leaf14aeac0, is an empty function.
+        void Function14aeac0(ValuePointer_14ae380* a_slot) noexcept;  // callee at 0x14aeac0
 
         BSFixedString        key;    // 00
         ValuePointer_14ae380 value;  // 08
@@ -76,7 +78,7 @@ public:
                 do {
                     --left;
                     if (table->next != nullptr) {
-                        table->DestroyValue(&table->value);
+                        table->Function14aeac0(&table->value);
                         table->next = nullptr;
                         table->value.~ValuePointer_14ae380();
                         table->key.~BSFixedString();

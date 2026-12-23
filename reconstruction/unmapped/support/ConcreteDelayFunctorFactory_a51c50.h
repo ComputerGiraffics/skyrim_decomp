@@ -45,7 +45,7 @@ struct BSIntrusiveRefCounted
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
     static void operator delete(void* a_object, std::size_t a_size);
 
-    std::uint32_t _refCount{ 0 };  // 00; plain here, because the image writes it together with the stack number of a new functor
+    std::uint32_t _refCount{ 0 };  // 00; the two functions above change it atomically
 };
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");
 

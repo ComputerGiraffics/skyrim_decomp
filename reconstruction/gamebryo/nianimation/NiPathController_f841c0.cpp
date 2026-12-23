@@ -9,7 +9,7 @@
 // Fetches the total path length, builds it when none is cached, and clears the update flag; does nothing when that flag is clear.
 void NiPathController::Functionf841c0()
 {
-    // The masked flag is converted to bool here because the original only matches with that conversion.
+    // guess: the original reads the flag through an accessor that returns bool, hence the conversion.
     if (static_cast<bool>(flags & kCVDataNeedsUpdate)) {
         totalLength = GetTotalLength();
         flags &= ~kCVDataNeedsUpdate;

@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: from the pinned image listing; the classes are the copying part of ReplyCallback_12995a0.h of the open pull request #4040 (same contributor, CC0-1.0), itself from ReplyCallback_12a7e20.h of the open pull request #4026; the copy follows the merged 0x13a9530 (unmapped/support/Obj13a9530).
+// Code origin: from the pinned image listing; the classes are the copying part of ReplyCallback_12995a0.h of the open pull request #4040 (same contributor, CC0-1.0), itself from ReplyCallback_12a7e20.h of the open pull request #4026 (same contributor, CC0-1.0); the copy follows the merged 0x13a9530 (unmapped/support/Obj13a9530).
 // SPDX-License-Identifier: CC0-1.0
 // bnet::ReplyCallback, bnet::ReplyCallbackBase: STANDIN EXE_RTTI; the image names them bnet::Callback and bnet::detail::CallbackImpl. The merged Callback.h has those names already, without the copy that the compared function makes
 // bnet::Legal::DocumentResult, bnet::Legal::AcceptDocumentsStatus, bnet::Account::AuthenticationStatus, bnet::impl::FixedVector: STANDIN EXE_RTTI; the first two and the last are template arguments of the compared class, and the image has the third as an argument of another callback. Their members are guesses
@@ -21,7 +21,7 @@
 
 namespace bnet {
 
-// What a copied callable comes back in. Unlike UniquePtr it does not clear itself after releasing, as the image does not.
+// What a copied callable comes back in. Unlike UniquePtr it does not clear itself after releasing.
 template <class T>
 class CopiedCallable
 {
@@ -189,7 +189,7 @@ template <>
 struct CallbackParams<UniquePtr<DocumentResults>, Legal::AcceptDocumentsStatus>
 {
     // guess: starts them as the general CallbackParams does.
-    // noexcept: the exception data of the compared copy has no state that destroys what was built before this call.
+    // noexcept: a guess; the exception data of the compared copy has no state that destroys what was built before this call.
     CallbackParams() noexcept;  // callee at 0x12ab870
 
     std::uint64_t                requestId;  // 0000

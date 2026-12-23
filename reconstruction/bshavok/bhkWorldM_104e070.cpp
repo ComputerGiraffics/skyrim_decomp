@@ -17,7 +17,7 @@ inline WorldEntryOwner_104e070* GetOwner_104e070(const WorldEntry_104e070* a_ent
     return a_entry ? a_entry->owner : nullptr;
 }
 
-// Works off two other lists first, then hands the waiting entries to the Havok world under its write lock and drops
+// Calls two functions that presumably work off other lists, then hands the waiting entries to the Havok world under its write lock and drops
 // their references; the flag picks which of two functions finishes.
 void bhkWorldM::Function104e070(bool a_flushAll)
 {

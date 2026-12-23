@@ -5,11 +5,34 @@
 // Adapted bodies: ASGCScand15d10::RestoreChildren, from ASGCScand10120::RestoreChildren (thirdparty/scaleform/ASGCScand10120) in this repository; no outside source.
 #include "ASGCScand15d10.h"
 
-// Takes the base object's children, the two children and the member table back out of a scan.
+// Takes the base object's children, the two children and the member table back out of a scan. A child gets back the reference
+// that the scan took; one whose state bits were set has them cleared and, when it is in the ring, moves to just before the root.
 void ASGCScand15d10::RestoreChildren(GASRefCountCollector* a_collector)
 {
     GASObject::RestoreChildren(a_collector);
-    RestoreChild(childA, a_collector);
-    RestoreChild(childB, a_collector);
+    if (GCNode* const child = childA) {
+        ++child->refCount;
+        std::uint32_t refCount = child->refCount;
+        if (refCount & GCNode::kStateMask) {
+            refCount &= ~GCNode::kStateMask;
+            child->refCount = refCount;
+            if (child->InRing(refCount)) {
+                child->Unlink();
+                child->LinkBeforeRoot(a_collector);
+            }
+        }
+    }
+    if (GCNode* const child = childB) {
+        ++child->refCount;
+        std::uint32_t refCount = child->refCount;
+        if (refCount & GCNode::kStateMask) {
+            refCount &= ~GCNode::kStateMask;
+            child->refCount = refCount;
+            if (child->InRing(refCount)) {
+                child->Unlink();
+                child->LinkBeforeRoot(a_collector);
+            }
+        }
+    }
     table.Restored15c20(a_collector);
 }

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
-// Code origin: from the pinned image listing; the walk, NiTArray and NiNode follow PR #4040 (gamebryo/nimain/NiAVObject_43d930.h), itself after the merged NiAVObject_21e870.h; names as labelled in the header
+// Code origin: from the pinned image listing; the walk, NiTArray and NiNode follow the open PR #4040 at bffd1f56c0 (gamebryo/nimain/NiAVObject_43d930.h; same contributor, MIT), itself after the merged NiAVObject_21e870.h; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TraverseScenegraphGeometries, after gamebryo/nimain/NiAVObject_21e870.h and PR #4040 gamebryo/nimain/NiAVObject_43d930.h; HasAnyFlag, after gamebryo/nimain/NiAVObject_1519b70.h. NiNode::ChildAt only resembles the sibling body cited below (CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:4166 (similar body: NiNode::GetAt)

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: written from the pinned image listing; the stand-in classes and the body follow the open PR #3871, units BShkbAnimationGraph_bd5830.h and BShkbAnimationGraph_bd6aa0.cpp.
+// Code origin: written from the pinned image listing; the stand-in classes and the body follow the open PR #3871 at eed3d72dda (same contributor, MIT), units BShkbAnimationGraph_bd5830.h and BShkbAnimationGraph_bd6aa0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BShkbAnimationGraph: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the members the graph variable functions use are declared
 // a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

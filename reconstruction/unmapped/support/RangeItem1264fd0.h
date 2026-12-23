@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: written from the pinned image listing; the elements of 0x60 and 0x298 bytes and the value that may be missing follow FixedVector1281c90_12a1970.h and OptionalValue_132f420.h of the open PR #4040.
+// Code origin: written from the pinned image listing; the elements of 0x60 and 0x298 bytes and the value that may be missing follow FixedVector1281c90_12a1970.h and OptionalValue_132f420.h of the open PR #4040 at bffd1f56c0 (same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: RangeOption1450380::~RangeOption1450380 from reconstruction/unmapped/support/OptionalValue_132f420.h of the open PR #4040
 // RangeText1264fd0, RangeOption1450380, RangeItem1264fd0, RangeItem1450380, RangeItem1450490, RangeValues1450490, Room, T, value, engaged, text08, textF0, text, object, unk00, unk08, unk10, unk39, unk48, unk270: GUESS(low) STANDIN; what the elements mean is unknown

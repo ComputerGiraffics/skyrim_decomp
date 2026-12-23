@@ -4,7 +4,7 @@
 // 0x106b870 TraverseScenegraphObjects<ResetCollisionVisitor>
 // CI hash: 0x106b870 ??$TraverseScenegraphObjects@UResetCollisionVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUResetCollisionVisitor@@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none here; the walk is the template of NiAVObject_6b8cb0.h
+// Adapted bodies: TraverseScenegraphObjects, the template in gamebryo/nimain/NiAVObject_6b8cb0.h, which names its sources
 #include "NiAVObject_106b870.h"
 
 // Flags the collision objects in a subtree for a reset.

@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations, through the included header; community declarations; sibling-build symbol names through the included shared header).
-// Code origin: the class and the constructor follow MovementHandlerAgentSprintActionTrigger_7a58f0.h of pull request 3879, where the constructor is inline; checked against the pinned image listing.
+// Code origin: the class and the constructor follow MovementHandlerAgentSprintActionTrigger_7a58f0.h of the open pull request #3879 at d18db2149c (same contributor, MIT), where the constructor is inline; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementHandlerAgentPlayerControls, IMovementSetPlayerControls: EXE_RTTI STANDIN; partial views
 // MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls: CRASHLOGGER_PDB(59818@2026.10.24)

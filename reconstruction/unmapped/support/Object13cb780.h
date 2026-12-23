@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing).
-// Code origin: adapted from Object13cb690.h and .cpp of the open PR #4026 (unmapped/support), which follow the merged Object130a390; tables, slots, members and sizes checked against the pinned image listing.
+// Code origin: adapted from Object13cb690.h and .cpp of the open PR #4026 at 4b3b83bc1a (unmapped/support; same contributor, CC0-1.0), which follow the merged Object130a390; tables, slots, members and sizes checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Object13cb780::~Object13cb780, Object1470730::~Object1470730 from reconstruction/unmapped/support/Object13cb690.cpp of the open PR #4026, after reconstruction/unmapped/support/Object130a390.cpp
 // Object13cb780, Object1470730, unk148, callback, unk180, unk188, flag190, unk194, flag198, unk1A0: GUESS(low) STANDIN; the same classes as Object13cb690 and Object1470580 of that PR

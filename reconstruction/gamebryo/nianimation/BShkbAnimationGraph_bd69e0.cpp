@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: written from the pinned image listing; the stand-in classes and the body follow the open PR #3871, units BShkbAnimationGraph_bd5830.h and BShkbAnimationGraph_bd6aa0.cpp.
+// Code origin: written from the pinned image listing; the stand-in classes and the body follow the open PR #3871 at eed3d72dda (same contributor, MIT), units BShkbAnimationGraph_bd5830.h and BShkbAnimationGraph_bd6aa0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbd69e0 BShkbAnimationGraph::Functionbd69e0

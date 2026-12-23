@@ -31,7 +31,7 @@ struct State_31fd0a0
     static constexpr std::uint32_t kLoadState4 = 0x40000000;
 
     std::uint8_t           unk00[0xC];   // 00
-    // volatile: the flags word is declared volatile, as in bssystem/BSQueuedResourceCollection_152ad0.h
+    // volatile: 0x24dc20, which 0x511860 calls to release this object, changes the word with an atomic compare exchange
     volatile std::uint32_t flags0C;      // 0C
     std::uint8_t           unk10[0x18];  // 10
     NiPointer<NiRefObject> object28;     // 28

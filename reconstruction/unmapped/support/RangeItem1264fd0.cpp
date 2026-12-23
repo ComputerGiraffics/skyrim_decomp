@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: written from the pinned image listing; the elements of 0x60 and 0x298 bytes and the value that may be missing follow FixedVector1281c90_12a1970.h and OptionalValue_132f420.h of the open PR #4040.
+// Code origin: written from the pinned image listing; the elements of 0x60 and 0x298 bytes and the value that may be missing follow FixedVector1281c90_12a1970.h and OptionalValue_132f420.h of the open PR #4040 at bffd1f56c0 (same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // 0x1264fd0 std::_Destroy_range<bnet::impl::StdAllocator<RangeItem1264fd0>>
 // CI hash: 0x1264fd0 ??$_Destroy_range@V?$StdAllocator@URangeItem1264fd0@@@impl@bnet@@@std@@YAXPEAURangeItem1264fd0@@0AEAV?$StdAllocator@URangeItem1264fd0@@@impl@bnet@@@Z

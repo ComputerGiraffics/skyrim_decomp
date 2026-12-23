@@ -43,7 +43,7 @@ extern BGSSaveLoadManager* g_saveLoadManager3223e60;
 class UISaveLoadManager
 {
 public:
-    // Deletes the save the list shows at the given row (the list runs newest first).
+    // Deletes the save the list shows at the given row (guess: the list runs newest first).
     void Function9902c0(std::uint32_t a_row);  // compared: 0x9902c0
 
     std::uint8_t managerHead[0x50];

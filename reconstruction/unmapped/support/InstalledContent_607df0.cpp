@@ -6,7 +6,7 @@
 // Adapted bodies: InstalledContent::~InstalledContent repeats the body of the merged unit 0x60ae60 (reconstruction/unmapped/support/InstalledContent_60ae60.cpp).
 #include "InstalledContent_607df0.h"
 
-// Resets the content state, deletes the worker, leaves the event source and clears the global instance pointer.
+// Calls the reset and shutdown functions, deletes the worker and leaves the event source.
 InstalledContent::~InstalledContent()
 {
     ResetState();

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
-// Code origin: from the pinned image listing; the walk, NiTArray and NiNode follow PR #4040 (gamebryo/nimain/NiAVObject_43d930.h), itself after the merged NiAVObject_21e870.h; names as labelled in the header
+// Code origin: from the pinned image listing; the walk, NiTArray and NiNode follow the open PR #4040 at bffd1f56c0 (gamebryo/nimain/NiAVObject_43d930.h; same contributor, MIT), itself after the merged NiAVObject_21e870.h; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x43da10 TraverseScenegraphGeometries<UpdateModelSkin>
 // CI hash: 0x43da10 ??$TraverseScenegraphGeometries@UUpdateModelSkin@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUUpdateModelSkin@@@Z

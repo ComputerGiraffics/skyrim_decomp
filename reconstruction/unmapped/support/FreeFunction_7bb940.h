@@ -12,7 +12,7 @@
 #include "../../bscore/BSTArray_76a720.h"
 #include "../wrappers/BSTArrayResizeConstruct.h"
 
-// Three words that start at zero. They are a type of their own because the image clears them apart from the words before them.
+// guess: a small vector-like type of three words, which starts itself at zero.
 struct Block7bb940
 {
     // Clears the three words.

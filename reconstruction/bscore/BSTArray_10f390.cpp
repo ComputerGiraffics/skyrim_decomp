@@ -9,7 +9,7 @@
 // CI hash: 0x93ce70 ?Resize@?$BSTArray@VGFxValue@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z
 // 0xc42f90 BSTArray<ArrayItem_c42f90, BSTArrayHeapAllocator>::Resize
 // CI hash: 0xc42f90 ?Resize@?$BSTArray@UArrayItem_c42f90@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z
-// Adapted bodies: BSTArray::Resize from ScriptValueArray::Resize (reconstruction/bsscript/SkyrimVM_9d5630.cpp, the matched 0x9d5630)
+// Adapted bodies: BSTArray::Resize from ScriptValueArray::Resize (reconstruction/bsscript/SkyrimVM_9d5630.cpp, the matched 0x9d5630); BSTArray::~BSTArray, in the header, from the merged reconstruction/bscore/BSTArray.h
 #include "BSTArray_10f390.h"
 
 // Runs the destructor of a_number elements in a row.
@@ -33,7 +33,7 @@ bool BSTArray<T, Allocator>::Resize(std::uint32_t a_newSize)
             DestroyElements(static_cast<T*>(this->data), this->size);
         }
     } else if (a_newSize == this->size) {
-        // Nothing to do. The flag is set again, as the compiled code does.
+        // NOTE: original sets the flag again here, as in the merged ScriptValueArray::Resize (bsscript/SkyrimVM_9d5630.cpp).
         success = true;
     } else if (a_newSize > this->capacity) {
         if (this->capacity == 0) {

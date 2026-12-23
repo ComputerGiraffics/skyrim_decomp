@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations and sibling source through the included shared headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the class follows the form of the merged BSNavmeshObstacleData_11f26f0.h, which also supplies the inline NiRefObject destructor.
+// Code origin: from the pinned image listing; the class follows the form of the merged BSNavmeshObstacleData_11f26f0.h, which also supplies the inline NiRefObject destructor.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSNavmeshObstacleUndoData: EXE_RTTI
 // BSNavmeshObstacleUndoData::unk10, BSNavmeshObstacleUndoData::unk18, BSNavmeshObstacleUndoData::unk20, BSNavmeshObstacleUndoData::unk30, BSNavmeshObstacleUndoData::unk48, BSNavmeshObstacleUndoData::unk60, BSNavmeshObstacleUndoData::unk68, BSNavmeshObstacleUndoData::unk90, BSNavmeshObstacleUndoData::unkA8: GUESS(low); offsets from the image, purposes unknown
