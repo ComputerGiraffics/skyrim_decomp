@@ -1,19 +1,17 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; through hkBool.h, sibling declarations).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original; the pinned image listing and community declarations only.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbBehaviorGraph, sub_1409F1790, uniqueIDPool, nodeTemplateToCloneMap, nextUniqueID, updateActiveNodes: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkbBehaviorGraph, sub_1409F1790, uniqueIDPool, nodeTemplateToCloneMap, nextUniqueID: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbBehaviorGraphData, data, attributeDefaults: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbGenerator, hkArray, hkRefPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Functionace3b0, Functionacead0, a_node: GUESS(low); CrashLogger files both functions under this class
-// unknown00, unknown20, unknown48, unknown60, unknown90, unknownE8, unknown12C, unknown12F: GUESS(low)
+// unknown00, unknown20, unknown48, unknown60, unknown90, unknownE8, unknown12C: GUESS(low)
 // Mapb2ebd0: from bshavok/hkVtableClassRegistry_b2ebd0.h, labelled there
-// hkBool: from bshavok/hkBool.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "hkArray.h"
-#include "hkBool.h"
 #include "hkbGenerator.h"
 #include "hkRefPtr.h"
 
@@ -45,13 +43,10 @@ public:
     Mapb2ebd0* nodeTemplateToCloneMap;   // E0
     std::uint8_t unknownE8[0x42];        // E8
     std::int16_t nextUniqueID;           // 12A
-    std::uint8_t unknown12C[0x2];        // 12C
-    hkBool updateActiveNodes;            // 12E
-    std::uint8_t unknown12F;             // 12F
+    std::uint8_t unknown12C[0x4];        // 12C
 };
 static_assert(sizeof(hkbBehaviorGraph) == 0x130, "hkbBehaviorGraph size");
 static_assert(offsetof(hkbBehaviorGraph, uniqueIDPool) == 0x50, "hkbBehaviorGraph::uniqueIDPool offset");
 static_assert(offsetof(hkbBehaviorGraph, data) == 0x88, "hkbBehaviorGraph::data offset");
 static_assert(offsetof(hkbBehaviorGraph, nodeTemplateToCloneMap) == 0xE0, "hkbBehaviorGraph::nodeTemplateToCloneMap offset");
 static_assert(offsetof(hkbBehaviorGraph, nextUniqueID) == 0x12A, "hkbBehaviorGraph::nextUniqueID offset");
-static_assert(offsetof(hkbBehaviorGraph, updateActiveNodes) == 0x12E, "hkbBehaviorGraph::updateActiveNodes offset");
