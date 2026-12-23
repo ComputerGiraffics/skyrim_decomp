@@ -22,7 +22,7 @@
 class BSSpinLockGuard
 {
 public:
-    // noexcept: the exception data has no state that covers this call; the merged bscore/BSSpinLockGuard_199fa0.h declares it the same way
+    // noexcept: declared so in the merged bscore/BSSpinLockGuard_199fa0.h; the exception data of 0x1212790 fits that but does not prove it
     explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;  // callee at 0x199fa0
 
     // Gives the lock back.

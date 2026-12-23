@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources fnv_decomp and f3_decomp; the pinned image listing).
 // Code origin: written from the pinned image listing; the list, its Remove and the counted pointer follow the merged unit skyrim_shared/world/TESImageSpaceModifier_2a3dd0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSSimpleList::Remove, NiPointer::NiPointer and NiPointer::~NiPointer from skyrim_shared/world/TESImageSpaceModifier_2a3dd0.h in this repository, which took the list member names from the sibling cited below (CC0-1.0).
+// Adapted bodies: BSSimpleList::Remove, NiPointer::NiPointer and NiPointer::~NiPointer from skyrim_shared/world/TESImageSpaceModifier_2a3dd0.h in this repository, whose list names come from fnv_decomp (labelled below) and whose NiPointer resembles the f3_decomp file cited below.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectwaterdisplacement.cpp:247
 // ImageSpaceModifierInstance, DeleteThis, Apply, strength, target, age, flags, TES, TES::activeImageSpaceModifiers, BSSimpleList, NiPointer, NiPointer::_ptr, a_ptr, a_value, unk10: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the code uses is declared, and target is a plain pointer here
 // BSSimpleList::m_item, BSSimpleList::m_pkNext, BSSimpleList::Remove, m_uiRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

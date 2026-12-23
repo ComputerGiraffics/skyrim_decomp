@@ -28,6 +28,12 @@ static_assert(offsetof(ContentInfo, imageIds) == 0x110, "ContentInfo::imageIds o
 // An array of ids with a 32-bit count.
 struct IdArray
 {
+    // Returns the ids.
+    const std::uint64_t* data() const { return entries; }
+
+    // Returns the id at an index, which must be in range.
+    const std::uint64_t& operator[](std::uint32_t a_index) const { return data()[a_index]; }
+
     std::uint64_t* entries;     // 00
     std::uint64_t  unk08;       // 08
     std::uint32_t  entryCount;  // 10

@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; community headers, through an included header).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: written from the pinned image listing; the twelve light settings follow the merged bsshader/FreeFunction_15308a0.cpp; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // VolumetricLightingDescriptor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); listed there as the class of the function at 0x15312d0, whose merged unit gives the object the same layout
 // VolumetricLightingDescriptor::VolumetricLightingDescriptor: GUESS(low)

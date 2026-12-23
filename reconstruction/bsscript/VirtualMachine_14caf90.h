@@ -20,12 +20,12 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // A recursive spin lock: the owning thread and the number of holds. The merged bscore/BSSpinLock.h declares Lock as a
-// function that may throw, which the exception data of this caller rules out.
+// function that may throw, which does not fit the exception data of this caller.
 class BSSpinLock
 {
 public:
     // Waits until the calling thread holds the lock.
-    // noexcept: the exception data of the compared caller opens no unwind state around the acquire, so the call cannot throw (declared the same way in the merged gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h).
+    // noexcept: declared so in the merged gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h; the exception data of 0x14caf90 fits that but does not prove it
     void Lock(std::uint32_t a_pauseAttempts = 0) noexcept;  // callee at 0x1b4d80
 
     // Drops one hold if the calling thread is the owner.

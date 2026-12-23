@@ -12,6 +12,7 @@
 bool Owner1212790::Function1212790(const BSTSmartPointer<CountedItem>& a_item)
 {
     BSSpinLockGuard guard(lock);
+    // The reference argument hands the item over as it is; Add would otherwise take a counted copy of its own.
     items.Add<const BSTSmartPointer<CountedItem>&>(a_item);
     return true;
 }

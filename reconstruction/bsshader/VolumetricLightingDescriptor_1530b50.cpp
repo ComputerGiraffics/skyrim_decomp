@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; community headers, through an included header).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: written from the pinned image listing; the twelve light settings follow the merged bsshader/FreeFunction_15308a0.cpp; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: the twelve light settings are written as in reconstruction/bsshader/FreeFunction_15308a0.cpp (CC0-1.0)

@@ -6,7 +6,7 @@
 // AddAmounts, a_amount04, a_amount08, a_amount0C, unk04, unk08, unk0C: GUESS(low); three running totals, what they count is unknown
 // Commandb8b0d0, kCommand13: GUESS(low); named after its value in hex, what it means is unknown
 // unk00, scheme, a_first, a_second, a_firstAngle, a_secondAngle, position, values, a_array, a_item, Append: GUESS(low)
-// hkVector4_b8b0d0, quad: STANDIN GUESS(low); stands for hkVector4, which the shared hkVector4.h declares without its assignment
+// hkVector4_b8b0d0, quad: STANDIN GUESS(low); stands for hkVector4 with an assignment of its own; the shared hkVector4.h has none, and that it stores the four floats in one step is a guess
 // a_from: GUESS(low)
 // hkArray: from bshavok/hkArray.h, labelled there
 #pragma once
@@ -20,7 +20,7 @@
 // Four floats that Havok handles as one SIMD value.
 struct hkVector4_b8b0d0
 {
-    // Copies the four floats in one step.
+    // guess: the class assigns the four floats as one aligned SIMD value.
     void operator=(const hkVector4_b8b0d0& a_from) { _mm_store_ps(quad.m128_f32, a_from.quad); }
 
     __m128 quad;  // 00

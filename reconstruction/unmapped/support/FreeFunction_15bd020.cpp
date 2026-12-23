@@ -8,16 +8,22 @@
 // Adapted bodies: none
 #include "FreeFunction_15bd020.h"
 
-// Returns the first item of the global table that has the key, or null.
-inline Item_15cee20* FindItemByKey(std::uint32_t a_key)
+// Returns the first item of the global table that the test accepts, or null.
+template <class Test>
+inline Item_15cee20* FindItem(const Test& a_test)
 {
-    const auto hasKey = [&](const Item_15cee20* a_item) { return a_item->key50 == a_key; };
     for (std::uint32_t index = 0; index < g_count369adc0; ++index) {
-        if (hasKey(g_items369adb0[index])) {
+        if (a_test(g_items369adb0[index])) {
             return g_items369adb0[index];
         }
     }
     return nullptr;
+}
+
+// Returns the first item of the global table that has the key, or null.
+inline Item_15cee20* FindItemByKey(std::uint32_t a_key)
+{
+    return FindItem([&](const Item_15cee20* a_item) { return a_item->key50 == a_key; });
 }
 
 // Returns the text at the start of the item that has the key, or null when there is no such item.

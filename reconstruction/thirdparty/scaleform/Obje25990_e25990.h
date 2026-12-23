@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations through the included shared header; the pinned image listing).
+// Source exposure: mixed (community declarations through the included shared header; CrashLogger PDB names, looked up and not used; the pinned image listing).
 // Code origin: written from the pinned image listing; the class shape with its own operator delete follows the merged thirdparty/scaleform/GFxMovieDataDef_d7d130.h, and the release steps are those of the merged complete destructor in unmapped/support/FreeFunction_e254e0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Obje25990, Basee25450: GUESS(low) STANDIN; the image has no type information for the class; CrashLogger calls the function IMovementPathManagerAgent::Func1_141112450, which does not fit an object of the Scaleform heap
+// Obje25990, Basee25450: GUESS(low) STANDIN; the image has no type information for the class; the CrashLogger name of the function belongs to a movement class and does not fit an object of the Scaleform heap, so it is not used
 // BlockNode, BlockList, BlockList::~BlockList, first, last, count, next, node, following: GUESS(low) STANDIN
 // ItemArraye25070, ItemArraye25150, data, size, unk10: GUESS(low) STANDIN; the merged units at 0xe25070 and 0xe25150 write the two destructors as a method and a free function
 // blocks, items88, itemsA0, unk08, unkB8, a_block: GUESS(low)

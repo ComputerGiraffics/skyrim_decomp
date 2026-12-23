@@ -1,6 +1,6 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: written from the pinned image listing; the timed calls follow hkpConvexListAgent_c8c630 (reconstruction/bshavok/hkpConvexListAgent_c8c630.cpp) in open pull request 4184 (commit 8d3b9660eb, same contributor, MIT).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/collide/agent/util/linearcast/hkpiterativelinearcastagent_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp:1730 (similar body: hkpSimpleClosestContactCollector::hkpSimpleClosestContactCollector; this body is written from the pinned image listing)
 // hkpSimpleClosestContactCollector: EXE_RTTI STANDIN; the table the function stores, with its base
 // hasHit, unk11, hitPoint, a_point, a_list, a_first, stream, command: GUESS(low)

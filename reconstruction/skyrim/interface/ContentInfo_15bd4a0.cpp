@@ -19,8 +19,7 @@ void* ContentInfo::Function15bd4a0(std::int32_t a_index) const
 void* CollectionInfo::Function15bf440(std::int32_t a_index) const
 {
     if (a_index >= 0 && a_index < static_cast<std::int32_t>(imageIds.entryCount)) {
-        const std::uint64_t* const ids = imageIds.entries;
-        return Function15e3c30(ids[static_cast<std::uint32_t>(a_index)]);
+        return Function15e3c30(imageIds[a_index]);
     }
     return nullptr;
 }

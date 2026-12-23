@@ -67,7 +67,8 @@ inline bool IsListEmpty(const BSSimpleList<T>& a_list)
 }
 
 // Drops the first entry of a list by moving the second one into its place. The callback frees the emptied node;
-// without one the node is deleted, as in the list's own RemoveAll.
+// without one the node is deleted. These are the parameters of RemoveAll in the shared list header. The destructor below
+// passes no callback; the exception data of 0x25ff60 covers its loop as code that may throw, as a callback would need.
 template <class T>
 inline void PopListFront(BSSimpleList<T>& a_list, void (*a_delete)(BSSimpleList<T>*, void*), void* a_data)
 {

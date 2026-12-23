@@ -13,7 +13,7 @@
 class BSSpinLockGuard3db3d0
 {
 public:
-    // noexcept: declared so in the merged bscore/BSSpinLockGuard_199fa0.h, and the exception data of 0x3db3d0 has no state for this call
+    // noexcept: declared so in the merged bscore/BSSpinLockGuard_199fa0.h; the exception data of 0x3db3d0 fits that but does not prove it
     explicit BSSpinLockGuard3db3d0(BSSpinLock& a_lock) noexcept;  // callee at 0x199fa0
     // Gives the lock back.
     ~BSSpinLockGuard3db3d0()

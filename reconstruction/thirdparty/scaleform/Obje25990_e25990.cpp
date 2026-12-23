@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through the included shared header; the pinned image listing).
+// Source exposure: mixed (community declarations through the included shared header; CrashLogger PDB names, looked up and not used; the pinned image listing).
 // Code origin: written from the pinned image listing; the class shape with its own operator delete follows the merged thirdparty/scaleform/GFxMovieDataDef_d7d130.h, and the release steps are those of the merged complete destructor in unmapped/support/FreeFunction_e254e0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Names as labelled in the header.

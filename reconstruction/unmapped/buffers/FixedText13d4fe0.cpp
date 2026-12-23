@@ -7,7 +7,7 @@
 // FIXEDTEXT_WARN, a_message, room: GUESS(low); the others are labelled in the header
 #include "FixedText13d4fe0.h"
 
-// guess: a logging macro; the target repeats this sequence at each use instead of calling a function.
+// guess: a logging macro, as in the merged unit this file follows.
 // Logs one warning line through the console and the log sink, unless the channel filters it out.
 #define FIXEDTEXT_WARN(a_message)                                                           \
     do {                                                                                    \

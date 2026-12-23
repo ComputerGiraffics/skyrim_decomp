@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources fnv_decomp and f3_decomp; the pinned image listing).
 // Code origin: written from the pinned image listing; the list, its Remove and the counted pointer of the included header follow the merged unit skyrim_shared/world/TESImageSpaceModifier_2a3dd0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: through the included FreeFunction_61e5d0.h, BSSimpleList::Remove, NiPointer::NiPointer and NiPointer::~NiPointer from skyrim_shared/world/TESImageSpaceModifier_2a3dd0.h in this repository, which took the list member names from the sibling cited there (CC0-1.0).
+// Adapted bodies: through the included FreeFunction_61e5d0.h, BSSimpleList::Remove, NiPointer::NiPointer and NiPointer::~NiPointer from skyrim_shared/world/TESImageSpaceModifier_2a3dd0.h in this repository, whose list names come from fnv_decomp and whose NiPointer resembles an f3_decomp file, as that header says (both CC0-1.0).
 // FreeFunction_65a250, Function2a4270, ImageSpaceManager, ImageSpaceManager::Function14eec10, ImageSpaceManager::Function14eed00, g_imageSpaceManager33d40a0, g_currentTime31a5810, g_frameSeconds3275608, g_flag_207b7e0, a_advanceTime, node, instance: GUESS(low)
 // ImageSpaceModifierInstance, NiPointer, BSSimpleList, TES, g_tes32303b8: from skyrim_shared/world/FreeFunction_61e5d0.h, labelled there
 #pragma once
