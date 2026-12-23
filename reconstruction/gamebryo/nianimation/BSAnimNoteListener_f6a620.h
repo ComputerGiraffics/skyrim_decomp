@@ -61,5 +61,5 @@ class BSAnimNoteListener
     void Update(HandlerArg* a1);
 
     // Appends an entry with this key and handler unless one is there already; always returns false.
-    bool AddHandler(unsigned int a_key, HandlerObject* a_handler);  // compared: 0xf6a330
+    bool AddHandler(unsigned int a_key, HandlerObject* a_handler);  // compared: 0xf6a330, in gamebryo/nianimation/BSAnimNoteListener_f6a330.cpp
 };

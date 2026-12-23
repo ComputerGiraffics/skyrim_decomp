@@ -9,6 +9,7 @@
 // kNoRecordedSize: GUESS(low); the value is 0xFFFF, all bits of memSizeAndFlags set
 // kDontDeallocate: GUESS(low); the value is 0x80000000, the highest bit of _capacityAndFlags
 // hkArray, _data, _size, _capacityAndFlags: from bshavok/hkArray.h, labelled there
+// hkReferencedObject, referenceCount, hkFinishLoadedObjectFlag, memSizeAndFlags: from bshavok/hkbNode.h, labelled there
 #pragma once
 
 #include <cstddef>

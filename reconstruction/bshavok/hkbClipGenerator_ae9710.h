@@ -44,10 +44,10 @@ public:
     float GetHkaDefaultAnimationControl_140A0D770() const;
     // The playback speed, scaled by clip length over enforced duration when both are positive, and
     // negated while a ping pong clip runs backward.
-    float Functionaea5c0() const;  // compared: 0xaea5c0
+    float Functionaea5c0() const;  // compared: 0xaea5c0, in unmapped/support/hkbClipGenerator_aea5c0.cpp
     // The start time, rescaled from the enforced duration to the clip length when that duration is
     // positive, and limited to the clip length.
-    float Functionaea620() const;  // compared: 0xaea620
+    float Functionaea620() const;  // compared: 0xaea620, in unmapped/support/hkbClipGenerator_aea620.cpp
 
     std::uint8_t unknown48[0x18];                // 48
     float startTime;                             // 60

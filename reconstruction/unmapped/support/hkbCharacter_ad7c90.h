@@ -51,11 +51,11 @@ public:
     hkStringPtr getName() const;  // compared: 0xad7c90
 
     // Returns poseLocal, first calling Functionad8060 when it is not set.
-    hkQsTransform* Functionad7d00();  // compared: 0xad7d00, in hkbCharacter_ad7d00.cpp
+    hkQsTransform* Functionad7d00();  // compared: 0xad7d00, in unmapped/support/hkbCharacter_ad7d00.cpp
     // Not reconstructed here; guess: makes poseLocal, as a copy of the skeleton's reference pose.
     void Functionad8060();  // external
     // When deletePoseLocal is set, guess: gives poseLocal back to the heap of the calling thread's memory router and clears both.
-    void Functionad80f0();  // compared: 0xad80f0, in hkbCharacter_ad80f0.cpp
+    void Functionad80f0();  // compared: 0xad80f0, in unmapped/support/hkbCharacter_ad80f0.cpp
 
     std::uint8_t pad00[0x28];
     hkStringPtr name;

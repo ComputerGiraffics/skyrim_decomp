@@ -42,7 +42,7 @@ public:
 
     static void FinishLoadedObject(void* a_ptr, std::int32_t a_finishing);  // compared: 0xadd100
     // The table pointer of an object built in place on the stack; nothing is destroyed afterwards.
-    static const void* GetVtable();  // compared: 0xae5e20
+    static const void* GetVtable();  // compared: 0xae5e20, in unmapped/support/hkbCharacterStringData_ae5e20.cpp
 
     std::uint8_t unknown08[0x98];  // 08
     hkStringPtr  name;             // A0

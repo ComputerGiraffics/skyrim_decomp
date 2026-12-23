@@ -27,8 +27,8 @@ public:
     virtual void Unk_01();  // 01
     virtual void Unk_02();  // 02
     virtual void Unk_03();  // 03
-    // Puts the members back to their starting values.
-    virtual void Vfunc04();  // 04, compared: 0xb095a0
+    // Clears unk60, gives unk70 a default, marks unkb8 as no index and sets unk80, unka0, unka8, unkb0, unke0 and unke4 to zero.
+    virtual void Vfunc04();  // 04, compared: 0xb095a0, in unmapped/support/hkbEvaluateHandleModifier_b095a0.cpp
 
     std::uint8_t  unk48[0x18];  // 48
     hkVector4     unk60;        // 60

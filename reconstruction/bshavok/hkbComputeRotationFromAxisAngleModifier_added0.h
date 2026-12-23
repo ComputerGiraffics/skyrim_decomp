@@ -54,7 +54,7 @@ public:
     virtual void Unk_15();  // 15
     virtual void Unk_16();  // 16
     // guess: builds in unk50 a rotation from the axis unk60 and the angle unk70, which is given in degrees; a_context and a_output are not used.
-    virtual void Vfunc17(const hkbContext& a_context, hkbGeneratorOutput& a_output);  // 17, compared: 0xb06d00
+    virtual void Vfunc17(const hkbContext& a_context, hkbGeneratorOutput& a_output);  // 17, compared: 0xb06d00, in unmapped/support/hkbComputeRotationFromAxisAngleModifier_b06d00.cpp
 
     std::uint8_t unk48[0x8];  // 48
     hkVector4    unk50;       // 50

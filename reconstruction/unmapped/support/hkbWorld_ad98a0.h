@@ -61,7 +61,7 @@ public:
     void stepMultithreaded(float deltaTime, hkJobQueue* jobQueue, hkJobThreadPool* threadPool);  // external
     void stepSingleThreaded(float deltaTime);  // external
     // Passes deltaTime to Functionada580, then to Functionadade0 unless unk158 is set, and records in unk159 which it was.
-    void beginStepMultithreaded(float deltaTime);  // compared: 0xad9dc0, in hkbWorld_ad9dc0.cpp
+    void beginStepMultithreaded(float deltaTime);  // compared: 0xad9dc0, in unmapped/support/hkbWorld_ad9dc0.cpp
     void Functionada580(float deltaTime);  // external
     void Functionadade0(float deltaTime);  // external
 

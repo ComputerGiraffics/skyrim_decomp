@@ -97,7 +97,7 @@ public:
     void Function2212d0(BSAnimNote* a_note) override;  // 01
 
     // Appends a receiver entry with this note type and callback unless one is there already; always returns false.
-    bool AddReceiver(AnimNoteType a_type, NoteCallback a_callback);  // compared: 0x220fd0
+    bool AddReceiver(AnimNoteType a_type, NoteCallback a_callback);  // compared: 0x220fd0, in gamebryo/nianimation/BSAnimNoteReceiver_220fd0.cpp
 
     ObjectRefHandle                         owner;      // 08
     NiTPrimitiveArray<BSAnimReceiverType*> receivers;  // 10

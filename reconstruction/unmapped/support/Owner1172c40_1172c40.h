@@ -62,10 +62,10 @@ public:
         std::uint32_t a_unk04,
         std::uint8_t  a_unk08,
         std::uint32_t a_unk0C,
-        std::uint8_t  a_unk11);  // compared: 0x1172b70, in Owner1172c40_1172b70.cpp
+        std::uint8_t  a_unk11);  // compared: 0x1172b70, in unmapped/support/Owner1172c40_1172b70.cpp
 
     // Appends an entry made of the arguments to the second list and returns it, or returns null when that list is full.
-    Entry1172bf0* Add1172bf0(std::uint32_t a_unk04, std::uint8_t a_unk08);  // compared: 0x1172bf0, in Owner1172c40_1172bf0.cpp
+    Entry1172bf0* Add1172bf0(std::uint32_t a_unk04, std::uint8_t a_unk08);  // compared: 0x1172bf0, in unmapped/support/Owner1172c40_1172bf0.cpp
 
     std::uint32_t unk00;         // 00; nothing here touches it
     std::uint32_t firstCount;    // 04

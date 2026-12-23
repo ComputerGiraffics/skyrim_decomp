@@ -29,7 +29,7 @@ public:
     virtual void Unk_03();  // 03
     // Writes a_count bytes to the file and returns how many were written, calling Functionaad180 when
     // none were. Returns 0 without a file.
-    virtual std::int32_t write(const void* a_data, std::int32_t a_count);  // 04, compared: 0xaad1f0
+    virtual std::int32_t write(const void* a_data, std::int32_t a_count);  // 04, compared: 0xaad1f0, in unmapped/support/hkStdioStreamWriter_aad1f0.cpp
 
     std::FILE*   m_file;  // 10
     std::uint8_t unk18;   // 18

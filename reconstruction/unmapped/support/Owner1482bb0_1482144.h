@@ -35,7 +35,7 @@ public:
     ~Owner1482bb0_1482144() override;  // deleting destructor at 0x1482bb0; entry for the base at 0x178, compared: 0x1482144
     // Writes unk88 of the object behind unk1240 while unk08 is zero; the first value given stays in unk08 and the first
     // time it gets there also sets flag11 and calls slot 04.
-    void Slot05(std::uint64_t a_unk) override;  // 05, compared: 0x14845e0
+    void Slot05(std::uint64_t a_unk) override;  // 05, compared: 0x14845e0, in unmapped/support/Owner1482bb0_1482144_14845e0.cpp
 
     // The members as the destructor at 0x1481dc0 releases them; the filler covers members that are not worked out.
     std::uint8_t unk1A0[0x10];                       // 1A0, released by 0x1479b50
