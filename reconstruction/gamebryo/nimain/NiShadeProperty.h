@@ -7,6 +7,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiShadeProperty::CreateObject, NiShadeProperty::CreateStreamObject: GUESS(low); named after the matched pair 0x1004240 / 0x1004b20, whose names are guesses too
 // ObjectBasef0ee40, unk10, a_size: GUESS(low) STANDIN; the direct base, whose constructor is out of line, standing for the leading whole object, which the stub left undeclared
+// NiShadeProperty::CreateDefault: GUESS(low); creates the object that the global the unit of 0xf0efc0 releases points to
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 #pragma once
@@ -40,6 +41,9 @@ public:
     // Build an empty object for the stream loader.
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
+
+    // Creates the default property and keeps it in the global shared pointer.
+    static void CreateDefault();  // compared: 0xf0ef10
 
     virtual std::uint8_t SetupGeometry() const;
     // FinishSetupGeometry, GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); signatures from the sheets, not checked against the community header

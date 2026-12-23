@@ -4,6 +4,7 @@
 // BSAnimNoteListener: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAnimNoteListener::Update: CRASHLOGGER_PDB(59818@2026.10.24)
 // padding_0_: GUESS(low); placeholder name
+// AddHandler: GUESS(low); the owner follows from the image's type information, which names the array's element type after this class
 #pragma once
 
 struct HandlerArg;
@@ -41,4 +42,7 @@ class BSAnimNoteListener
     unsigned short m_uiItemCount;
 
     void Update(HandlerArg* a1);
+
+    // Appends an entry with this key and handler unless one is there already; always returns false.
+    bool AddHandler(unsigned int a_key, HandlerObject* a_handler);  // compared: 0xf6a330
 };

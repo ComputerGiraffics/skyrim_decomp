@@ -5,6 +5,7 @@
 // NiTPrimitiveArray, NiTPrimitiveArray::_data, NiTPrimitiveArray::_capacity, NiTPrimitiveArray::_freeIdx, NiTPrimitiveArray::_size, NiTPrimitiveArray::_growthSize: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows the generated NiTArray type of the listener
 // TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
 // BSAnimNoteReceiver::Function2212d0, BSAnimNoteReceiver::owner, BSAnimNoteReceiver::receivers, NiTPrimitiveArray::GetAt, a_index, type, BSAnimReceiverType::callback, NoteCallback, BSAnimNote::unk00, BSAnimNote::noteType, TESForm::unk08, a_note, a_ref: GUESS(low); the code calls the entry's second member directly with the reference and the note, so it is declared as a callback here, not as the receiver pointer the PDB type names
+// BSAnimNoteReceiver::AddReceiver: GUESS(low); the owner follows from the receiver array at 0x10 that the function fills
 // RefPtr17ed00: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup at 0x17ed00
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00b80000_o2.cpp:3433 resembles NiTPrimitiveArray::GetAt (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -80,6 +81,9 @@ class BSAnimNoteReceiver : public IBSAnimNoteReceiver
 {
 public:
     void Function2212d0(BSAnimNote* a_note) override;  // 01
+
+    // Appends a receiver entry with this note type and callback unless one is there already; always returns false.
+    bool AddReceiver(AnimNoteType a_type, NoteCallback a_callback);  // compared: 0x220fd0
 
     ObjectRefHandle                         owner;      // 08
     NiTPrimitiveArray<BSAnimReceiverType*> receivers;  // 10

@@ -263,6 +263,10 @@ public:
 
 protected:
     static NiAnimationKey* CreateArray(unsigned int count);
+    // Writes each NiEulerRotKey of the array in turn.
+    static void SaveToStream(NiStream& stream, NiAnimationKey* keys, unsigned int count);
+    // Writes the key count of each of the three angle tracks and, when a track has keys, its key type and its keys.
+    static void SaveBinary(NiStream& stream, NiAnimationKey* key);
 
     unsigned int m_uiNumKeys[3];
     KeyType m_eType[3];

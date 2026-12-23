@@ -139,6 +139,16 @@ public:
     // Starts without a callable.
     FunctionImpl() {}
 
+    // Lets the other object's callable copy itself into the storage here; without a callable there, this starts without one.
+    FunctionImpl(const FunctionImpl& a_other) :
+        callable(a_other.callable.object != nullptr ? a_other.callable.object->CopyTo(&storage, sizeof(storage)) :
+                                                      bnet::UniquePtr<ICopyableCallable>())
+    {
+    }
+
+    // Moves each member; declared so that the copy constructor does not take this one away.
+    FunctionImpl(FunctionImpl&& a_other) = default;
+
     // Builds the wrapper of a callable in place; a_deleter destroys it there.
     // The new wrapper has an owner of its own first, which hands it over: the exception data of the image covers that owner's destructor.
     template <class Callable>
@@ -186,6 +196,13 @@ public:
     CallbackImpl(const Callable& a_callable, typename UniquePtr<typename Function::ICopyableCallable>::Delete a_deleter) :
         function(a_callable, a_deleter), isFilled(false)
     {
+    }
+
+    // Copies the function, the number of the request and the service, but not the reply, which starts empty.
+    CallbackImpl(const CallbackImpl& a_other) : function(a_other.function), isFilled(false)
+    {
+        params.requestId = a_other.params.requestId;
+        params.service = a_other.params.service;
     }
 
     ~CallbackImpl() override = default;        // 00

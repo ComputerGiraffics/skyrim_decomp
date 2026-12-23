@@ -4,6 +4,7 @@
 // BShkbAnimationGraph, hkbCharacter, hkbGeneratorOutput: EXE_RTTI
 // BShkbAnimationGraph::characterInstance, BShkbAnimationGraph::boneNodes, BShkbAnimationGraph::generatorOutputs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BShkbAnimationGraph::Functionbcb0f0, BShkbAnimationGraph::Functionbcae00, BShkbAnimationGraph::Functionbcbf70, BShkbAnimationGraph::Functionbcc7e0, BShkbAnimationGraph::boneCount, hkbCharacter::Functionad7d00, BoneTarget, BoneTarget::Functionbdfa20, OutputHeader, OutputHeader::weight, hkbGeneratorOutput::header, BoneNodeList, request, output, bones, count, unknown00, unknown08, unk00, unk3C, unk178, tail242: GUESS(low)
+// OutputHeader::unk14, OutputHeader::unk16: GUESS(low); unk14 is where the output transform lies, counted in bytes from the start of the header
 #pragma once
 
 #include <cstddef>
@@ -11,11 +12,17 @@
 
 struct OutputHeader
 {
-    std::uint8_t unk00[0x38];
+    std::uint8_t unk00[0x14];
+    // 14
+    std::int16_t unk14;
+    std::uint8_t unk16[0x22];
     // 38
     float weight;
     std::uint32_t unk3C;
 };
+static_assert(offsetof(OutputHeader, unk14) == 0x14, "OutputHeader::unk14 offset");
+static_assert(offsetof(OutputHeader, unk16) == 0x16, "OutputHeader::unk16 offset");
+static_assert(offsetof(OutputHeader, weight) == 0x38, "OutputHeader::weight offset");
 
 struct hkbGeneratorOutput
 {
