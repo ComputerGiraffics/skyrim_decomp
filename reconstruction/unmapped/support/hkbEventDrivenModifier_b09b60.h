@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; CrashLogger PDB names; through bshavok/hkbEventDrivenModifier_ae61f0.h and hkbContext_b01df0.h, CommonLibSSE-NG declarations, CrashLogger PDB layouts and sibling declarations).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkbEvent_b09b60: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); guess: the argument is an hkbEvent, because its first member is compared with two event ids; only that member is declared
+// hkbEvent_b09b60: GUESS(low) STANDIN; partial view of hkbEvent, a class CrashLogger names; guess: the argument is an hkbEvent, because its first member is compared with two event ids; only that member is declared
 // id: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_unk19c07c9, kNoEventb09b60, graph: GUESS(low); the global is not yet defined in this repository
 // hkbEventDrivenModifier, Functionb09b60, a_context, a_event, modifier, activateEventId, deactivateEventId, isActive: from bshavok/hkbEventDrivenModifier_ae61f0.h, labelled there

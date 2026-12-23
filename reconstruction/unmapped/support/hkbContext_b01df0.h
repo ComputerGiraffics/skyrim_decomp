@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its class descriptions; CrashLogger PDB names; through bshavok/hkbBehaviorGraph.h and bshavok/hkaSkeleton_bfb070.h, CommonLibSSE-NG declarations and sibling declarations).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkbContext_b01df0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view of hkbContext (gamebryo/nianimation/BSLimbIKModifierUtility_5527d0.h), which has the character only
-// hkbCharacter_b01df0: STANDIN EXE_RTTI; partial view of hkbCharacter (unmapped/support/hkbCharacter_ad7c90.h), which cannot be included beside bshavok/hkbNode.h because both define hkStringPtr
-// hkbCharacterSetup_b01df0: STANDIN EXE_RTTI; partial view of hkbCharacterSetup (unmapped/support/hkbCharacterSetup_afffe0.h), which cannot be included beside bshavok/hkbNode.h because both define hkReferencedObject
-// hkbProjectData_b01df0: STANDIN EXE_RTTI; partial view of hkbProjectData, which has no class of its own here yet
+// hkbContext_b01df0: GUESS(low) STANDIN; partial view of hkbContext, a class CrashLogger names (gamebryo/nianimation/BSLimbIKModifierUtility_5527d0.h), which has the character only
+// hkbCharacter_b01df0: GUESS(low) STANDIN; partial view of hkbCharacter, a class the image's type information names (unmapped/support/hkbCharacter_ad7c90.h), which cannot be included beside bshavok/hkbNode.h because both define hkStringPtr
+// hkbCharacterSetup_b01df0: GUESS(low) STANDIN; partial view of hkbCharacterSetup, a class the image's type information names (unmapped/support/hkbCharacterSetup_afffe0.h), which cannot be included beside bshavok/hkbNode.h because both define hkReferencedObject
+// hkbProjectData_b01df0: GUESS(low) STANDIN; partial view of hkbProjectData, a class the image's type information names, which has no class of its own here yet
 // character, eventTriggeredTransition, setup, behaviorGraph, projectData, worldFromModel, animationSkeleton: CRASHLOGGER_PDB(59818@2026.10.24); the image's own descriptions of these classes give the same names and offsets
 // defaultEventMode: OBSERVED; the image's own description of hkbProjectData gives this name with the type and the offset
 // GetBehaviorGraph, unk00, unk08, unk68: GUESS(low)

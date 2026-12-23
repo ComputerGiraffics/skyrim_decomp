@@ -4,7 +4,7 @@
 // hkbCharacter, Functionad80f0, poseLocal, deletePoseLocal: from unmapped/support/hkbCharacter_ad7c90.h, labelled there
 // hkMemoryAllocator, sub_1409C7AF0: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/hkMemoryAllocator_aa3a70.h, labelled there
 // TlsGetValue, g_hkMemoryRouterTlsSlot: from bshavok/hkMemorySystem_abfb00.h, labelled there
-// hkMemoryRouter_ad80f0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view of hkMemoryRouter (bshavok/hkbNode.h), whose header brings an hkMemoryAllocator without the function called here
+// hkMemoryRouter_ad80f0: GUESS(low) STANDIN; partial view of hkMemoryRouter, a class CrashLogger names (bshavok/hkbNode.h), whose header brings an hkMemoryAllocator without the function called here
 // allocator58, unk00, FreeToThreadHeapad80f0, a_block: GUESS(low)
 #pragma once
 

@@ -25,6 +25,7 @@ void hkbEventDrivenModifier::Functionb09b60(hkbContext_b01df0& a_context, const 
     }
     hkbBehaviorGraph* const graph = a_context.character->GetBehaviorGraph();
     // NOTE: original joins the old flag with true, so the flag always ends up set.
+    // RULE-EXCEPTION: R17, the image reads the old flag and joins it with true; a plain assignment gives other code
     graph->updateActiveNodes = graph->updateActiveNodes | true;
     a_context.eventTriggeredTransition |= g_unk19c07c9;
 }

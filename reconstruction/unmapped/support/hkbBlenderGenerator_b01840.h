@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through bshavok/hkbBlenderGenerator.h, bshavok/hkQsTransform.h and hkbContext_b01df0.h, CommonLibSSE-NG declarations, CrashLogger PDB names and layouts and sibling declarations).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkbBlenderGenerator_b01840: STANDIN EXE_RTTI; partial view of hkbBlenderGenerator (bshavok/hkbBlenderGenerator.h), which lacks the slots of the class's table after 00 and the callee
-// hkbBindable_b01840: STANDIN EXE_RTTI; partial view of hkbBindable (bshavok/hkbNode.h), which lacks the slots of the class's table after 00
+// hkbBlenderGenerator_b01840: GUESS(low) STANDIN; partial view of hkbBlenderGenerator, a class the image's type information names (bshavok/hkbBlenderGenerator.h), which lacks the slots of the class's table after 00 and the callee
+// hkbBindable_b01840: GUESS(low) STANDIN; partial view of hkbBindable, a class the image's type information names (bshavok/hkbNode.h), which lacks the slots of the class's table after 00
 // NodeVisitorb01840, Vfunc00, Vfunc03, Functionb01840, Functionb01df0, Functionb21d20, a_node, a_visitor, a_context, a_arg2, a_arg3, a_arg4, a_worldFromModel, a_referencePose, count, i, child: GUESS(low) STANDIN; roles unknown, table slots numbered in hex
 // Unk_01, Unk_02, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16: GUESS(low); roles unknown, numbered in hex by table slot
 // hkbBlenderGenerator, unk60: from bshavok/hkbBlenderGenerator.h, labelled there; the image's own description of that class calls unk60 its children

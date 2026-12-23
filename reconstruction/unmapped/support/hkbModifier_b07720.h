@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through bshavok/hkbModifier.h and hkbContext_b01df0.h, CommonLibSSE-NG declarations, CrashLogger PDB names and layouts and sibling declarations).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkbModifier_b07720: STANDIN EXE_RTTI; partial view of hkbModifier (bshavok/hkbModifier.h), which lacks the slots of the class's table after 00
+// hkbModifier_b07720: GUESS(low) STANDIN; partial view of hkbModifier, a class the image's type information names (bshavok/hkbModifier.h), which lacks the slots of the class's table after 00
 // Vfunc18, a_context, a_arg2, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17: GUESS(low); roles unknown, numbered in hex by table slot
 // hkbModifier, unk48: from bshavok/hkbModifier.h, labelled there
 // hkbContext_b01df0: from unmapped/support/hkbContext_b01df0.h, labelled there
