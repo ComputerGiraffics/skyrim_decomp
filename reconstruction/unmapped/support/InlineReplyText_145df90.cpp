@@ -38,7 +38,7 @@
 
 namespace bnet {
 
-// These two are instantiated with the other moves, in InlineReplyText_145bab0.cpp.
+// The first of these is not part of this change; the second is instantiated in InlineReplyText_145bab0.cpp.
 extern template UniquePtr<TextReplyCallback> TextReplyCallback::MoveToHeap();
 extern template UniquePtr<DataReplyCallback> DataReplyCallback::MoveToHeap();
 

@@ -5,7 +5,7 @@
 // Adapted bodies: Object13a4d60::~Object13a4d60 from reconstruction/unmapped/support/Object130a390.cpp
 #include "Object13a4d60.h"
 
-// Hands the first value the job was given to the peer as the result, then detaches from it, so that it cannot reach the
+// guess: hands the first value the job was given to the peer as the result. Then detaches from it, so that it cannot reach the
 // callback while that is destroyed.
 Object13a4d60::~Object13a4d60()
 {

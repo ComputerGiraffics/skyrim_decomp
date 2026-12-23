@@ -5,7 +5,7 @@
 // SetAtImpl, NoOpPreviousValueFunctor: SYMBOLS(fo4-pdb) STANDIN
 // CRC32Calculator, SizeOf64: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_crc, a_data: GUESS(low)
-// BSTScatterTableKernel, GetNewEntry: from the included header bscore/BSTScatterTableKernel_12b7770.h, labelled there
+// BSTScatterTableKernel, GetNewEntry: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; the free-slot search, taken through the included bscore/BSTScatterTableKernel_12b7770.h
 // ScatterTable_2dc2d0, Entry_2dc2d0, Traits_2dc2d0, NoOpPreviousValueFunctor_2dc2d0, SetValue_2dc2d0, Key_2dc2d0: GUESS(low) STANDIN
 // Object_2dc2d0, FirstBase_2dc2d0, CountedBase_2dc2d0: GUESS(low) STANDIN; the count of the held object sits at 0x28, behind a second vtable pointer as in a handle-referenced object
 // HashKey_2dc2d0, K, F, Assign, apObject, arOther, pObject, refCount, unk08, unk10, unk18, EntryType, Grow, pSentinel, pTable, Key, pNext, apNext: GUESS(low)

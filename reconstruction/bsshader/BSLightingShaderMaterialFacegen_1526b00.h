@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the F3 sibling is cited only as a resemblance note and was not opened)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSLightingShaderMaterialFacegen, BSLightingShaderMaterialBase, BSTextureSet, NiSourceTexture, NiRefObject, NiPointer, diffuseTexture, textureSet, tintTexture, detailTexture, subsurfaceTexture, OnLoadTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLightingShaderMaterialFacegen, BSLightingShaderMaterialBase, BSTextureSet, NiSourceTexture, NiRefObject, NiPointer, diffuseTexture, textureSet, tintTexture, detailTexture, subsurfaceTexture, OnLoadTextureSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // BSLightingShaderMaterialFacegen::OnLoadTextureSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSLightingShaderMaterialFacegen, BSLightingShaderMaterialBase, BSTextureSet: EXE_RTTI
 // modelSpaceNormals (a third argument the material declaration of the community headers lacks, passed on to the base), SlotNN placeholders, LoadTexture, TextureLockGuard, textureLock, g_defaultTexture3336448, refCountWord, loadContext, sourceSet: GUESS(low)
+// unk08, unk0C, unk50, unk80, unk9C, a_object, a_slot, a_out, a_word, count, held, old, milliseconds: GUESS(low); unknown members, parameters and locals
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -119,7 +120,7 @@ public:
 // The shared texture every material starts with until its own diffuse texture is loaded.
 extern NiSourceTexture* g_defaultTexture3336448;
 
-// Holds a lock word for its lifetime; waiters yield their time slice. The word may be absent.
+// Holds a lock word for its lifetime; waiters yield their time slice.
 class TextureLockGuard
 {
 public:
@@ -134,7 +135,7 @@ public:
 
     ~TextureLockGuard()
     {
-        // an absent lock word needs no release
+        // guess: the original guard could also be made without a lock word; here there always is one
         if (held) {
             *held = 0;
             _mm_mfence();  // publish the release after clearing the lock word

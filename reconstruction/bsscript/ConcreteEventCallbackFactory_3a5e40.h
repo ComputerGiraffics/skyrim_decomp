@@ -4,7 +4,7 @@
 // REFREventCallbacks, IEventCallback, IEventCallbackFactory, ConcreteEventCallbackFactory: EXE_RTTI
 // SceneResultsCallBack, SceneActionResultsCallBack, ScenePhaseResultsCallBack: EXE_RTTI; in the image each sits in an unnamed namespace of its own source file
 // Slot01, Slot02, Slot03, Slot04, a_out: GUESS(low); virtual slots whose names are unknown
-// BSIntrusiveRefCounted, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// BSIntrusiveRefCounted, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because bscore/BSTSmartPointer.h has an 8-byte count and neither the constructor nor the assignment used here
 // BSIntrusiveRefCounted::BSIntrusiveRefCounted: GUESS(low)
 // BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer::BSTSmartPointer, BSTSmartPointer::~BSTSmartPointer, a_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

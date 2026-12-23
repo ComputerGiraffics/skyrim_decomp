@@ -4,7 +4,7 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
 // SetAtImpl: SYMBOLS(fo4-pdb)
 // CRC32Calculator, SizeOf64, HashKey_2dc2d0, NoOpPreviousValueFunctor_2dc2d0: from the included header ScatterTable_2dc2d0.h, labelled there
-// BSTScatterTableKernel, GetNewEntry: from the included header bscore/BSTScatterTableKernel_12b7770.h, labelled there
+// BSTScatterTableKernel, GetNewEntry: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; the free-slot search, taken through the included bscore/BSTScatterTableKernel_12b7770.h
 // ScatterTable_954e70, Entry_954e70, Traits_954e70, Value_954e70, Value_955010: GUESS(low) STANDIN; the two instantiations differ only in the value type and the function that grows the table
 // Value, Entry, Kernel, EntryType, Grow, pSentinel, unk18, pTable, Key, Stored, pNext, unk00, unk08, a_other, arValue, apNext: GUESS(low)
 // uiHash, pEntries, pEntry, pIter, pFree, pIdeal, arKey: GUESS(low); locals and parameters

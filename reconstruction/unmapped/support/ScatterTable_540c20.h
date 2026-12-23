@@ -4,7 +4,7 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
 // SetAtImpl: SYMBOLS(fo4-pdb)
 // CRC32Calculator, SizeOf64, HashKey_2dc2d0, NoOpPreviousValueFunctor_2dc2d0: from the included header ScatterTable_2dc2d0.h, labelled there
-// BSTScatterTableKernel, GetNewEntry: from the included header bscore/BSTScatterTableKernel_12b7770.h, labelled there
+// BSTScatterTableKernel, GetNewEntry: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; the free-slot search, taken through the included bscore/BSTScatterTableKernel_12b7770.h
 // ScatterTable_540c20, Entry_540c20, Traits_540c20: GUESS(low) STANDIN
 // F, EntryType, Grow, pSentinel, unk18, pTable, Key, Value, pNext, arValue, apNext: GUESS(low)
 // BSFixedString: from the included header bscore/BSFixedString_eb1040.h, labelled there

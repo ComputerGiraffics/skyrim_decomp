@@ -13,7 +13,7 @@
 void CommandEffect::Update(float)
 {
     const ActorPointer18ff80 commanded(commandedActor);
-    // The image copies the caster's handle to the stack before the lookup.
+    // The caster is looked up through a copy of its handle.
     const ActorHandle casterHandle(caster);
     const ActorRefPtr casterRef(casterHandle);
     if (commanded && casterRef && !commanded->IsDead(false) && commanded->GetLifeState() != ACTOR_LIFE_STATE::kDying) {
@@ -32,7 +32,7 @@ void CommandEffect::Update(float)
 void CommandEffect::FinishLoadGame(BGSLoadFormBuffer* a_buf)
 {
     const ActorPointer18ff80 commanded(commandedActor);
-    // The image copies the caster's handle to the stack before the lookup.
+    // The caster is looked up through a copy of its handle.
     const ActorHandle casterHandle(caster);
     const ActorRefPtr casterRef(casterHandle);
     if (commanded && casterRef && commanded.get() != casterRef.get()) {
@@ -47,7 +47,7 @@ void CommandEffect::FinishLoadGame(BGSLoadFormBuffer* a_buf)
 void CommandEffect::Start()
 {
     const ActorPointer18ff80 commanded(commandedActor);
-    // The image copies the caster's handle to the stack before the lookup.
+    // The caster is looked up through a copy of its handle.
     const ActorHandle casterHandle(caster);
     const ActorRefPtr casterRef(casterHandle);
     if (commanded && casterRef && commanded.get() != casterRef.get()) {
