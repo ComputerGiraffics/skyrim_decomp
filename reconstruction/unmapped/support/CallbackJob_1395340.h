@@ -5,7 +5,7 @@
 // CallbackJob, CallbackJob1395340, CallbackJob1483f10, ResultJob1484080: GUESS(low) STANDIN; the original classes are unknown and the last one is a partial view
 // CallbackQueues, Add, queues, a_callback: GUESS(low) STANDIN; as in the merged FreeFunction_12e1aa0.h, which cannot be included here because it has a UniquePtr of its own
 // ReplyText1395340: GUESS(low) STANDIN; what this reply carries besides its result is not known
-// Slot07, flag18, flag19, queue, callback, lock, guard, failure, Info: GUESS(low)
+// Slot07, flag18, flag19, queue, callback, lock, guard, Info, Reply, SetResult, a_result: GUESS(low)
 // PrimaryBase130a390, Node130a390, AsyncSlot00, AsyncSlot01: declared and labelled in Object130a390.h
 // Lock13821d0, LockGuard_12f9b10, InlineText, ReplyText1460320, Callback, BaseCallback, UniquePtr, void_t: declared and labelled in the included headers
 #pragma once
@@ -29,6 +29,13 @@ public:
 
     void* queues;  // 00
 };
+
+// Puts a result into the reply that a callback carries.
+template <class Reply>
+inline void SetResult(bnet::UniquePtr<bnet::Callback<bnet_std::void_t, Reply>>& a_callback, std::uint64_t a_result)
+{
+    a_callback->params.result = a_result;
+}
 
 // A job that ends by queueing a callback.
 template <class Info>

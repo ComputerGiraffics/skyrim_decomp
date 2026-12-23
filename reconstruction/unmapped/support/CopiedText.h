@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the layout and Get follow InlineText in unmapped/support/ServiceRequest.h, with the vector of the merged FixedString_1349f30.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Get, from InlineText in unmapped/support/ServiceRequest.h
-// CopiedText, Char, Room, Append, Get, heap, length, inlineText, a_text, a_count, a_other: GUESS(low) STANDIN; the original name is unknown
+// CopiedText, Char, Room, Append, Clear, Get, heap, length, inlineText, a_text, a_count, a_other: GUESS(low) STANDIN; the original name is unknown
 // bnet::impl::StdAllocator: EXE_RTTI; declared in the included header
 #pragma once
 
@@ -18,12 +18,18 @@ class CopiedText
 {
 public:
     // Starts empty and appends the text of a_other.
-    CopiedText(const CopiedText& a_other) :
-        length(0)
+    CopiedText(const CopiedText& a_other)
     {
-        inlineText[0] = 0;
-        heap.clear();  // guess: the original starts the text through its own clearing step, since the image clears the block again here
+        Clear();
         Append(a_other.Get(), a_other.length);
+    }
+
+    // Makes the text empty; a heap block is kept for later use.
+    void Clear()
+    {
+        length = 0;
+        inlineText[0] = 0;
+        heap.clear();
     }
 
     // Callees: 0x12ddcc0 (wide, Room 0x30) and 0x12ddef0 (wide, 0xFD0), which the merged FixedString_1349f30.h names append, and 0x13e5ca0 (narrow, 0xFA0), which is merged as InlineText13e5ca0::Append.

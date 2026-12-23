@@ -89,6 +89,7 @@ static_assert(sizeof(Item1403ca0) == 0x800, "Item1403ca0 size");
 // shows here, so its types are not used.
 struct Part1383fd0
 {
+    // noexcept: the try block of the vector's growing function leaves this step out, see the exception data named above.
     Part1383fd0(Part1383fd0&& a_other) noexcept;  // callee at 0x1383fd0, declared only
     ~Part1383fd0();                               // callee at 0x12f9f40, declared only
 
@@ -98,6 +99,7 @@ static_assert(sizeof(Part1383fd0) == 0x448, "Part1383fd0 size");
 
 struct Part13d2c80
 {
+    // noexcept: the try block of the vector's growing function leaves this step out, see the exception data named above.
     Part13d2c80(Part13d2c80&& a_other) noexcept;  // callee at 0x13d2c80, declared only
     ~Part13d2c80();                               // callee at 0x13d2cf0, declared only
 
@@ -117,6 +119,7 @@ static_assert(sizeof(Item13e38c0) == 0x680, "Item13e38c0 size");
 // The large first part of the item below.
 struct Part134f4e0
 {
+    // noexcept: the try block of the vector's growing function leaves this step out, see the exception data named above.
     Part134f4e0() noexcept;                       // callee at 0x134f4e0, declared only
     Part134f4e0(Part134f4e0&& a_other) noexcept;  // callee at 0x13fadc0, declared only
     ~Part134f4e0();                               // callee at 0x126eab0, declared only
@@ -148,6 +151,7 @@ static_assert(sizeof(Item13f6620) == 0x5768, "Item13f6620 size");
 // Four texts that are made, moved and destroyed together.
 struct Texts1410540
 {
+    // noexcept: the try block of the vector's growing function leaves this step out, see the exception data named above.
     Texts1410540() noexcept;                        // callee at 0x1410540, declared only
     Texts1410540(Texts1410540&& a_other) noexcept;  // callee at 0x137ce20, declared only
     ~Texts1410540();                                // callee at 0x137d4a0, declared only
@@ -171,6 +175,7 @@ static_assert(sizeof(Item140fb10) == 0x970, "Item140fb10 size");
 template <std::size_t Room>
 struct Text1418f70
 {
+    // noexcept: the try block of the vector's growing function leaves this step out, see the exception data named above.
     Text1418f70(Text1418f70&& a_other) noexcept;  // declared only
 
     void*       block[3];    // 00

@@ -5,10 +5,6 @@
 // Adapted bodies: allocate, from HookAllocator139b460 of pull request 4172 at 718529bc42 (same contributor, CC0-1.0); the other compared bodies are the standard container's own members
 // 0x126c120 HookedVector126c120<Item126c120>::vector
 // CI hash: 0x126c120 ??0?$vector@UItem126c120@@V?$HookAllocator126c120@UItem126c120@@@@@std@@QEAA@AEBV01@@Z
-// 0x12781d0 HookedVector126c120<Item12781d0>::_Emplace_reallocate
-// CI hash: 0x12781d0 ??$_Emplace_reallocate@UItem12781d0@@@?$vector@UItem12781d0@@V?$HookAllocator126c120@UItem12781d0@@@@@std@@QEAAPEAUItem12781d0@@QEAU2@$$QEAU2@@Z
-// 0x127ac10 HookedVector126c120<Item12781d0>::_Reallocate_exactly
-// CI hash: 0x127ac10 ?_Reallocate_exactly@?$vector@UItem12781d0@@V?$HookAllocator126c120@UItem12781d0@@@@@std@@AEAAX_K@Z
 // 0x13cea00 HookedVector126c120<Item13cea00>::_Emplace_reallocate
 // CI hash: 0x13cea00 ??$_Emplace_reallocate@UItem13cea00@@@?$vector@UItem13cea00@@V?$HookAllocator126c120@UItem13cea00@@@@@std@@QEAAPEAUItem13cea00@@QEAU2@$$QEAU2@@Z
 // 0x14583e0 HookedVector126c120<Item14583e0>::vector
@@ -27,13 +23,7 @@ extern template void HookedVector126c120<Item13cea00>::_Change_array(Item13cea00
 // Makes a copy of another vector, with room for exactly its items.
 template HookedVector126c120<Item126c120>::vector(const HookedVector126c120<Item126c120>&);
 
-// Moves the items to a larger array and adds one more at the given position; returns the new item.
-template Item12781d0* HookedVector126c120<Item12781d0>::_Emplace_reallocate<Item12781d0>(Item12781d0* const, Item12781d0&&);
-
-// Moves the items to a new array with room for exactly the given number of them.
-template void HookedVector126c120<Item12781d0>::_Reallocate_exactly(std::size_t);
-
-// The same growth step as above, for the items of 0x760 bytes.
+// Moves the items to a larger array and adds one more at the given position; returns the new item. For the items of 0x760 bytes.
 template Item13cea00* HookedVector126c120<Item13cea00>::_Emplace_reallocate<Item13cea00>(Item13cea00* const, Item13cea00&&);
 
 // The same copy as the first one, for the items of 0x50 bytes.

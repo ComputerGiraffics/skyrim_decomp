@@ -1,9 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing; the executable's RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// UI_image, UI_image2: EXE_RTTI
+// UI_image, UI_image2: STANDIN EXE_RTTI; the layouts are partial, with only the members the compared code uses
 // UI_imageUvRect: STANDIN GUESS(low)
-// The layouts are partial: only the members the compared code uses
 // UI_image::Function15f5850, UI_image2::Function1609d40, unk00, uvRect: GUESS(low)
 // UI_imageUvRect::Set, a_left, a_top, a_right, a_bottom, left, top, right, bottom: GUESS(low)
 #pragma once
