@@ -10,7 +10,7 @@
 #include "FreeFunction_13fcb50.h"
 
 // Reads the two texts and the number, then the list. Stops at the first field that cannot be read.
-// The number has a reader of its own: the image fills in two of them on the stack.
+// guess: the number has a reader of its own because it is read by another function than the texts; both readers are kept, also in the function below.
 void FreeFunction_13fcb50(void* a_json, Record13fcb50* a_result, JsonFieldExtractors1JsonErrorState* a_state, JsonFieldExtractors1JsonErrorBuf* a_message)
 {
     JsonFieldExtractors1JsonReader numberReader = { Text_1b0f9c0, a_json, a_state, a_message };

@@ -8,7 +8,8 @@
 
 #include "StorageSpaceBar_15f3670.h"
 
-// The bar that shows the progress of a download.
+// The bar that shows the progress of a download. The merged unmapped/support/DownloadProgressBar_119920.h has another partial view of it, with
+// the members its destructor cleans up and without the rectangle used here.
 class DownloadProgressBar : public UI_element
 {
 public:

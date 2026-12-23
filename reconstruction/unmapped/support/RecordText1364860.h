@@ -18,8 +18,8 @@ constexpr int kNoGrowthReport1364860 = 0;
 
 // The text a record holds: up to N - 1 characters in place, a longer one in a block. guess: the moves of the records fit a class derived
 // from the string, which passes the text on, and not a member that is the string itself. What else that class has is not known.
-// The append it calls is a merged InlineText unit for each N: 0x1270740 (N 0x28), 0x1270a00 (0x40), 0x1271060 (0x50), 0x13049c0 (0x200) and
-// 0x12716a0 (0x800) with the report, 0x1270cc0 (0x40) and 0x1270500 (0x100) without it.
+// The append it calls is a merged InlineText unit for each N: 0x1270740 (N 0x28), 0x1270a00 (0x40), 0x1271060 (0x50), 0x13049c0 (0x200)
+// and 0x12716a0 (0x800) with the report, 0x1270cc0 (0x40) and 0x1270500 (0x100) without it.
 template <std::size_t N, int Unknown2 = 1>
 class RecordText1364860 : public bnet::impl::FixedString<N, 1, Unknown2, bnet::impl::StdAllocator<char>>
 {

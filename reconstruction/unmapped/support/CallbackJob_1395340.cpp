@@ -18,13 +18,12 @@ void CallbackJob<Info>::Slot03()
         LockGuard_12f9b10 guard(&lock);
         if (callback.Get() != nullptr) {
             if (unk08 != 0 && callback->GetResult() == 0) {
-                const std::uint64_t failure = unk08;
+                const std::uint64_t failure = unk08;  // read before the reply is looked up, like the argument of a call that sets the result
                 callback->params.result = failure;
             }
             queue.Add(std::move(callback));
         }
-        // Atomic, because slot 6 reads the flag without the lock. The cast is needed because the intrinsic takes a char.
-        _InterlockedExchange8(reinterpret_cast<volatile char*>(&flag18), 1);  // volatile: flag18 is volatile, see its declaration
+        flag18 = true;  // slot 6 reads it without the lock
     }
 }
 

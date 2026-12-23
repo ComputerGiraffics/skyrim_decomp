@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // UI_element, StorageSpaceBar: STANDIN EXE_RTTI; the class names and the base are the image's, the layouts are partial
 // Slot01 to Slot0D, Slot0E: GUESS(low); virtual slots whose names are unknown, the table of the class shows how many there are
-// left, top, right, bottom, unk08, unk1C, unk58, totalSize, neededSize, freeSize, fits, unk99, progress, showProgress, unkA9, barWidth: GUESS(low); read from the layout function in slot 0x0E and the compared functions
+// left, top, right, bottom, unk08, unk1C, unk50, totalSize, neededSize, freeSize, fits, unk99, progress, showProgress, unkA9, barWidth: GUESS(low); read from the layout function in slot 0x0E and the compared functions
 // HideProgress, HasMoreFreeThan, MoveTop, SetNeededSize, StartProgress, a_amount, a_top, a_size: GUESS(low); the class is taken from the member offsets and the virtual call
 // ShiftEdges, a_low, a_high, a_distance: GUESS(low)
 #pragma once
@@ -42,14 +42,15 @@ public:
     float         top;          // 10
     float         right;        // 14
     float         bottom;       // 18
-    std::uint8_t  unk1C[0x3C];  // 1C
+    std::uint8_t  unk1C[0x34];  // 1C, ends with the list of children at 38, see UI_element2_160a9a0.h
 };
 static_assert(offsetof(UI_element, left) == 0x0C, "UI_element::left offset");
 static_assert(offsetof(UI_element, top) == 0x10, "UI_element::top offset");
 static_assert(offsetof(UI_element, bottom) == 0x18, "UI_element::bottom offset");
-static_assert(sizeof(UI_element) == 0x58, "UI_element size");
+static_assert(sizeof(UI_element) == 0x50, "UI_element size, as in the merged UI_bar_1607070.h");
 
-// The bar that shows used, needed and free storage space.
+// The bar that shows used, needed and free storage space. The merged unmapped/support/StorageSpaceBar_15f3690.h has another partial view of it,
+// with the array at 0xC0 that its destructor clears and without the members the functions here use.
 class StorageSpaceBar : public UI_element
 {
 public:
@@ -68,7 +69,7 @@ public:
     // Starts showing progress from zero.
     void StartProgress();  // compared: 0x15f3830
 
-    std::uint8_t  unk58[0x28];   // 58
+    std::uint8_t  unk50[0x30];   // 50
     std::uint64_t totalSize;     // 80
     std::uint64_t neededSize;    // 88
     std::uint64_t freeSize;      // 90

@@ -10,9 +10,9 @@
 // Lock13821d0, LockGuard_12f9b10, InlineText, ReplyText1460320, Callback, BaseCallback, UniquePtr, void_t: declared and labelled in the included headers
 #pragma once
 
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 #include <utility>
 
 #include "CallableBase_1468790.h"
@@ -40,10 +40,9 @@ public:
     bool Slot06() override;  // 06, 0x13952e0 and 0x1483dc0: true when flag18 and one of the two flags of the base are set
     virtual bool Slot07();   // 07, 0x1396620 and 0x1485960: returns flag19
 
-    // volatile: slot 3, at 0x1395340 and 0x1483f10, sets it with an atomic exchange.
-    volatile bool flag18;  // 18, set once the callback was queued
-    // volatile: slot 4, at 0x13952b0 and 0x14837e0, sets it with an atomic exchange.
-    volatile bool flag19;  // 19, set when the callback can be queued
+    // Both are set with an atomic exchange: the first by slot 3, the second by slot 4.
+    std::atomic<bool> flag18;  // 18, set once the callback was queued
+    std::atomic<bool> flag19;  // 19, set when the callback can be queued
 
     CallbackQueues                                          queue;     // 20
     bnet::UniquePtr<bnet::Callback<bnet_std::void_t, Info>> callback;  // 28
