@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the f3_decomp sibling, named by the origin check only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAnimNoteReceiver, IBSAnimNoteReceiver, BSAnimNoteListener, BSAnimReceiverType, BSAnimReceiverType::noteType, AnimNoteType, AnimNoteType::kInvalid, AnimNoteType::kGrabIK, AnimNoteType::kLookIK, BSAnimNote: CRASHLOGGER_PDB(59818@2026.10.24); the 0x28 size of the receiver follows reconstruction/generated/crashlogger_pdb/types/BSAnimNoteReceiver.h and the receiver array of BSAnimNoteListener.h
@@ -8,7 +8,7 @@
 // BSAnimNoteReceiver::AddReceiver: GUESS(low); the owner follows from the receiver array at 0x10 that the function fills
 // RefPtr17ed00: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup at 0x17ed00
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00b80000_o2.cpp:3433 resembles NiTPrimitiveArray::GetAt (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00b80000_o2.cpp:3433 resembles NiTPrimitiveArray::GetAt (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
