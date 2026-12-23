@@ -4,6 +4,7 @@
 // 0x1457a60 ArrayValue1457a60<unsigned char, 128>::Function1457a60
 // CI hash: 0x1457a60 ?Function1457a60@?$ArrayValue1457a60@E$0IA@@@QEAAPEAV1@XZ
 // Adapted bodies: Function1457a60, from TextValue1409520::Function1409520 of pull request 4172 at 718529bc42 (same contributor, CC0-1.0)
+// gGlobalAllocFn: from the included headers, labelled there
 // Names as labelled in the header.
 #include "ArrayValue1457a60.h"
 

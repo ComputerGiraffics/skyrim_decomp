@@ -22,7 +22,7 @@ public:
         length(0)
     {
         inlineText[0] = 0;
-        heap.clear();
+        heap.clear();  // guess: the original starts the text through its own clearing step, since the image clears the block again here
         Append(a_other.Get(), a_other.length);
     }
 

@@ -14,10 +14,6 @@
 // CI hash: 0x13e38c0 ??$_Emplace_reallocate@UItem13e38c0@@@?$vector@UItem13e38c0@@V?$HookAllocator1273970@UItem13e38c0@@@@@std@@QEAAPEAUItem13e38c0@@QEAU2@$$QEAU2@@Z
 // 0x1418f70 std::vector<Item1418f70, HookAllocator1273970<Item1418f70>>::_Emplace_reallocate
 // CI hash: 0x1418f70 ??$_Emplace_reallocate@AEBUItem1418f70@@@?$vector@UItem1418f70@@V?$HookAllocator1273970@UItem1418f70@@@@@std@@QEAAPEAUItem1418f70@@QEAU2@AEBU2@@Z
-// 0x1451560 std::vector<Item1451560, HookAllocator1273970<Item1451560>>::_Emplace_reallocate
-// CI hash: 0x1451560 ??$_Emplace_reallocate@UItem1451560@@@?$vector@UItem1451560@@V?$HookAllocator1273970@UItem1451560@@@@@std@@QEAAPEAUItem1451560@@QEAU2@$$QEAU2@@Z
-// 0x13f5940 std::vector<Item13f5940, HookAllocator1273970<Item13f5940>>::_Emplace_reallocate
-// CI hash: 0x13f5940 ??$_Emplace_reallocate@$$V@?$vector@UItem13f5940@@V?$HookAllocator1273970@UItem13f5940@@@@@std@@QEAAPEAUItem13f5940@@QEAU2@@Z
 // 0x13f6620 std::vector<Item13f6620, HookAllocator1273970<Item13f6620>>::_Emplace_reallocate
 // CI hash: 0x13f6620 ??$_Emplace_reallocate@$$V@?$vector@UItem13f6620@@V?$HookAllocator1273970@UItem13f6620@@@@@std@@QEAAPEAUItem13f6620@@QEAU2@@Z
 // 0x140fb10 std::vector<Item140fb10, HookAllocator1273970<Item140fb10>>::_Emplace_reallocate
@@ -31,8 +27,6 @@
 // them under the library's names.
 extern template void HookedVector1273970<Item13e38c0>::_Change_array(Item13e38c0* const, const std::size_t, const std::size_t);  // callee at 0x13e4f00
 extern template void HookedVector1273970<Item1418f70>::_Change_array(Item1418f70* const, const std::size_t, const std::size_t);  // callee at 0x1416f50
-extern template void HookedVector1273970<Item1451560>::_Change_array(Item1451560* const, const std::size_t, const std::size_t);  // callee at 0x14556a0
-extern template void HookedVector1273970<Item13f5940>::_Change_array(Item13f5940* const, const std::size_t, const std::size_t);  // callee at 0x14021e0
 extern template void HookedVector1273970<Item13f6620>::_Change_array(Item13f6620* const, const std::size_t, const std::size_t);  // callee at 0x14025c0
 extern template void HookedVector1273970<Item140fb10>::_Change_array(Item140fb10* const, const std::size_t, const std::size_t);  // callee at 0x1411c80
 extern template Item1273970* std::_Uninitialized_move(Item1273970* const, Item1273970* const, Item1273970*, HookAllocator1273970<Item1273970>&);  // callee at 0x1268d20
@@ -53,9 +47,7 @@ template void HookedVector1273970<Item1403ca0>::_Reallocate_exactly(const std::s
 // and returns the place of the new item. The second one copies the given item instead.
 template Item13e38c0* HookedVector1273970<Item13e38c0>::_Emplace_reallocate<Item13e38c0>(Item13e38c0* const, Item13e38c0&&);
 template Item1418f70* HookedVector1273970<Item1418f70>::_Emplace_reallocate<const Item1418f70&>(Item1418f70* const, const Item1418f70&);
-template Item1451560* HookedVector1273970<Item1451560>::_Emplace_reallocate<Item1451560>(Item1451560* const, Item1451560&&);
 
-// Each of these three does the same with an empty new item in place of a given one.
-template Item13f5940* HookedVector1273970<Item13f5940>::_Emplace_reallocate<>(Item13f5940* const);
+// Each of these two does the same with an empty new item in place of a given one.
 template Item13f6620* HookedVector1273970<Item13f6620>::_Emplace_reallocate<>(Item13f6620* const);
 template Item140fb10* HookedVector1273970<Item140fb10>::_Emplace_reallocate<>(Item140fb10* const);

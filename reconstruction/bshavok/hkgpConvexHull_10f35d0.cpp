@@ -22,7 +22,7 @@ namespace
 // Returns one vector of the list at 0x60 of the working data. Reports an error first when the flag at 0x1C6 is not set, and stops in the debugger when the reporter asks for it.
 const Vector10f35d0& hkgpConvexHull::Function10f35d0(std::int32_t a_index) const
 {
-    const hkgpConvexHullImpl* const checked = impl;
+    const hkgpConvexHullImpl* const checked = impl;  // the image keeps this pointer for the report and reads the member again after it
     if (!checked->unk1C6) {
         char buffer[kBufferSize];
         hkErrStream stream(buffer, sizeof(buffer));
@@ -37,7 +37,7 @@ const Vector10f35d0& hkgpConvexHull::Function10f35d0(std::int32_t a_index) const
 // Copies the matrix at 0x130 and the vector at 0x170 of the working data. Reports an error first when the flag at 0x1C4 is not set, and stops in the debugger when the reporter asks for it.
 void hkgpConvexHull::Function10f4350(Matrix10f35d0& a_matrix, Vector10f35d0& a_vector) const
 {
-    const hkgpConvexHullImpl* const checked = impl;
+    const hkgpConvexHullImpl* const checked = impl;  // the image keeps this pointer for the report and reads the member again after it
     if (!checked->unk1C4) {
         char buffer[kBufferSize];
         hkErrStream stream(buffer, sizeof(buffer));

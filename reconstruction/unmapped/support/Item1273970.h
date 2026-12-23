@@ -2,12 +2,11 @@
 // Code origin: the vector is the compiler's standard header template; its allocator, the item types and the choice of vector members follow unmapped/support/HookAllocator139b460 and unmapped/support/Item1403f10 of open pull request 4172 (commit 718529bc42, same contributor, CC0-1.0); the allocator extends that of the merged unmapped/support/HookAllocator1382db0.h.
 // SPDX-License-Identifier: CC0-1.0
 // HookAllocator1273970, HookedVector1273970, allocate, rebind, other, a_count, a_other: GUESS(low)
-// Item1273970, Item1402d40, Item1402ee0, Item1403ca0, Item13e38c0, Item13f5940, Item13f6620, Item140fb10, Item1418f70, Item1451560: GUESS(low) STANDIN; the size of each item, and the members that its move, its making and its destruction show
-// Part13fa520, Texts1410540, Part1383fd0, Part13d2c80, Part134f4e0, List134fe40, Text1418f70, Room: GUESS(low) STANDIN; members whose moves, constructors or destructors are only called here
-// Release126fe60, a_flags, unk00, unk150, unk968, unk96C, unkA8, part00, partA8, texts, part000, part448, part, list, elements, first, second, block, length, text: GUESS(low)
-// std::allocator, std::allocator::construct, std::_Uninitialized_move: the standard library's own names; that 0x13f9120 and 0x1451e10 are these members is a guess, from the arguments they are given
+// Item1273970, Item1402d40, Item1402ee0, Item1403ca0, Item13e38c0, Item13f6620, Item140fb10, Item1418f70: GUESS(low) STANDIN; the size of each item, and the members that its move, its making and its destruction show
+// Texts1410540, Part1383fd0, Part13d2c80, Part134f4e0, List134fe40, Text1418f70, Room: GUESS(low) STANDIN; members whose moves, constructors or destructors are only called here
+// Release126fe60, a_flags, unk00, unk968, unk96C, unkA8, texts, part000, part448, part, list, elements, first, second, block, length, text: GUESS(low)
 // HookAllocator1382db0, g_allocator3356368, Element1264e70, Element1264f50: from the included headers, labelled there
-// noexcept: the exception data of 0x126fe60 marks it as noexcept; that of the six growing functions never enters the try block around the moves, nor around the making of the new item except in 0x1418f70, so the members marked below cannot throw
+// noexcept: the exception data of 0x126fe60 marks it as noexcept; that of the four growing functions never enters the try block around the moves, nor around the making of the new item except in 0x1418f70, so the members marked below cannot throw
 #pragma once
 
 #include <cstddef>
@@ -77,7 +76,8 @@ struct Item1403ca0
     // Destroys the item in place: the function it calls frees the item's own memory only when its flag is set.
     ~Item1403ca0() { Release126fe60(0); }
 
-    // Callee at 0x126fe60, declared only; named as in the merged Owner1273de0_1273de0.h, which leaves out the noexcept.
+    // Callee at 0x126fe60, declared only; named as in the merged Owner1273de0_1273de0.h, which leaves out the noexcept. It has the shape of a
+    // deleting destructor, but is called here with a flag of 0 on items that stay in their block.
     void Release126fe60(std::int32_t a_flags) noexcept;
 
     std::uint64_t unk00[0x800 / 8];  // 000
@@ -112,33 +112,6 @@ struct Item13e38c0
 };
 static_assert(offsetof(Item13e38c0, part448) == 0x448, "Item13e38c0::part448 offset");
 static_assert(sizeof(Item13e38c0) == 0x680, "Item13e38c0 size");
-
-// One half of the item below.
-struct Part13fa520
-{
-    Part13fa520(Part13fa520&& a_other) noexcept;  // callee at 0x13fa520, declared only
-    ~Part13fa520();                               // callee at 0x1361130, declared only
-
-    std::uint64_t unk00[0xA8 / 8];  // 00
-};
-static_assert(sizeof(Part13fa520) == 0xA8, "Part13fa520 size");
-
-// An item with two equal parts and a number.
-struct Item13f5940
-{
-    Part13fa520   part00;  // 000
-    Part13fa520   partA8;  // 0A8
-    std::uint64_t unk150;  // 150
-};
-static_assert(offsetof(Item13f5940, partA8) == 0xA8, "Item13f5940::partA8 offset");
-static_assert(offsetof(Item13f5940, unk150) == 0x150, "Item13f5940::unk150 offset");
-static_assert(sizeof(Item13f5940) == 0x158, "Item13f5940 size");
-
-// The library step that makes an empty item in the memory given: callee at 0x13f9120, declared only. The merged FreeFunction_13eacf0.h
-// declares it as a function of the vector and the item; here it is the library's member, which the vector calls by itself.
-template <>
-template <>
-void std::allocator<Item13f5940>::construct<Item13f5940>(Item13f5940*) noexcept;
 
 // The large first part of the item below.
 struct Part134f4e0
@@ -218,17 +191,3 @@ struct Item1418f70
 static_assert(offsetof(Item1418f70, second) == 0x48, "Item1418f70::second offset");
 static_assert(offsetof(Item1418f70, unkA8) == 0xA8, "Item1418f70::unkA8 offset");
 static_assert(sizeof(Item1418f70) == 0xB0, "Item1418f70 size");
-
-// An item of which only the size and the move are known.
-struct Item1451560
-{
-    Item1451560(Item1451560&& a_other) noexcept;  // callee at 0x144fbd0, declared only
-    ~Item1451560();                               // declared only
-
-    std::uint64_t unk00[0x900 / 8];  // 000
-};
-static_assert(sizeof(Item1451560) == 0x900, "Item1451560 size");
-
-// The library step that moves a range of these items into raw memory: callee at 0x1451e10, declared only.
-template <>
-Item1451560* std::_Uninitialized_move(Item1451560* const, Item1451560* const, Item1451560*, HookAllocator1273970<Item1451560>&) noexcept;

@@ -67,7 +67,7 @@ static_assert(offsetof(Job146fc00, unk3B8) == 0x3B8, "Job146fc00::unk3B8 offset"
 // Passes the error on to its job when the reply has one, and sets a flag of the job otherwise.
 struct ReplyHandler146fc00
 {
-    void operator()(ReplyParams1395ef0 a_params) const 
+    void operator()(ReplyParams1395ef0 a_params) const
     {
         if (a_params.result != 0) {
             owner->Slot05(a_params.result);

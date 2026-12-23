@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names of the executable and CrashLogger PDB names, through the included headers; the pinned image listing).
-// Code origin: twin of 0x147db50 (unmapped/support/FreeFunction_147db50) in the same batch, adapted like it from FreeFunction_1385f00 (unmapped/support) of the open pull request 4148 at 45c50e6b17 (same contributor, CC0-1.0); checked against the pinned image listing.
+// Code origin: twin of 0x147db50 (unmapped/support/FreeFunction_147db50), adapted like it from FreeFunction_1385f00 (unmapped/support) of the open pull request 4148 at 45c50e6b17 (same contributor, CC0-1.0); checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Function147e190, from Function147db50 (unmapped/support/FreeFunction_147db50.cpp), after Function1385f00 in FreeFunction_1385f00 (unmapped/support) of the open pull request 4148 at 45c50e6b17 (same contributor, CC0-1.0) and GuardedDestroyCallbacks::Destroy131d230 (leaves/GuardedDestroyCallbacks.cpp)
 // Function147e190, a_object: GUESS(low)

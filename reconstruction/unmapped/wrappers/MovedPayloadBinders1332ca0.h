@@ -84,7 +84,7 @@ public:
 static_assert(offsetof(MovedCallable1332ca0, capture) == 0x08, "MovedCallable1332ca0::capture offset");
 static_assert(sizeof(MovedCallable1332ca0) == 0x20, "MovedCallable1332ca0 size");
 
-// The functions that destroy a callable: the first of each pair in place, the second on the heap. Declared only.
+// The functions that destroy a callable: the first in place, the second on the heap. Declared only.
 void Cleanup_133b7d0(MovedCallableBase1332ca0* a_callable);  // callee at 0x133b7d0
 void Cleanup_1332070(MovedCallableBase1332ca0* a_callable);  // callee at 0x1332070
 

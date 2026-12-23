@@ -1,8 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: the allocator follows HookAllocator139b460 of unmapped/support/HookAllocator139b460.h of the open pull request 4172 (commit 718529bc42, same contributor, CC0-1.0), on top of the merged HookAllocator1382db0.h; the vector is the compiler's standard header template; checked against the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// HookAllocator126c120, HookedVector126c120, HeldValue12781d0, AbsentValueError12781d0, Item12781d0, Item126c120, Item14583e0, Item13cea00: GUESS(low) STANDIN; the program's own names are unknown
+// HookAllocator126c120, HookedVector126c120, HeldValue12781d0, Item12781d0, Item126c120, Item14583e0, Item13cea00: GUESS(low) STANDIN; the program's own names are unknown
 // rebind, allocate, construct: GUESS(low); the names std::vector asks its allocator for
+// AbsentValueError12781d0: GUESS(low) STANDIN; the throw and its type leave nothing in the image
 // first, second, value, held, Value: GUESS(low); what the pointers point to is unknown
 // unk00, unk000, unk20, unk28: GUESS(low)
 // T, U, Args, a_count, a_place, a_args, a_other: GUESS(low)

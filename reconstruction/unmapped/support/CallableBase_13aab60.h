@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names of the executable and CrashLogger PDB names, through the included headers; the pinned image listing).
-// Code origin: the call operators are adapted from CallableBase_1485290.h (unmapped/support) of the open pull request 4172 at 718529bc42 (same contributor, CC0-1.0); the reply types are from CallableBase_130e760.h (unmapped/support) in the same batch. Offsets, sizes and callees are checked against the pinned image listing.
+// Code origin: the call operators are adapted from CallableBase_1485290.h (unmapped/support) of the open pull request 4172 at 718529bc42 (same contributor, CC0-1.0); the reply types are from CallableBase_130e760.h (unmapped/support). Offsets, sizes and callees are checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the shape of the call operators, from CallableBase_1485290.h (unmapped/support) of the open pull request 4172 at 718529bc42 (same contributor, CC0-1.0)
 // ReplyHandler13aab60, ReplyHandler13b4250: GUESS(low) STANDIN; the callables of two replies, named by address
