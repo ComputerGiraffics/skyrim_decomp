@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names of the executable; the pinned image listing; CrashLogger PDB function boundaries through the included headers).
+// Source exposure: mixed (sibling game-code names through a merged header; type names of the executable; the pinned image listing; CrashLogger PDB function boundaries through the included headers).
 // Code origin: adapted from MovedPayloadBinders1332330 in unmapped/wrappers of the open pull request 4172 at 718529bc42 (same contributor, CC0-1.0), which follows the merged SboPayloadBinders3::Bind; captures, sizes, tables and callees are checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1332ca0 MovedPayloadBinders1332ca0::Bind

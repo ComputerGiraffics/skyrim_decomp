@@ -57,7 +57,8 @@ static_assert(sizeof(Item1273970) == 0x60, "Item1273970 size");
 // The merged element whose range is destroyed by 0x1264e70, with the move that the vector needs.
 struct Item1402d40 : Element1264e70
 {
-    Item1402d40(Item1402d40&& a_other);  // callee at 0x130c6e0, declared only
+    // noexcept: the exception data of 0x130c6e0 marks it as a function that cannot throw.
+    Item1402d40(Item1402d40&& a_other) noexcept;  // callee at 0x130c6e0, declared only
 };
 static_assert(sizeof(Item1402d40) == 0x48, "Item1402d40 size");
 

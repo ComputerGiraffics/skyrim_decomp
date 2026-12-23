@@ -1,11 +1,12 @@
-// Source exposure: mixed (type names of the executable; the pinned image listing; CrashLogger PDB function boundaries through the included headers).
+// Source exposure: mixed (sibling game-code names through a merged header; type names of the executable; the pinned image listing; CrashLogger PDB function boundaries through the included headers).
 // Code origin: adapted from MovedPayloadBinders1332330 in unmapped/wrappers of the open pull request 4172 at 718529bc42 (same contributor, CC0-1.0), which follows the merged SboPayloadBinders3::Bind; captures, sizes, tables and callees are checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Bind, the copy of the string and the constructors of the callables, from MovedPayloadBinders1332330, String1332330, MovedCallableBase1332330 and MovedCallable1332330 of pull request 4172 at 718529bc42 (same contributor, CC0-1.0)
 // MovedPayloadBinders1332ca0, Bind, InlineCleanup, HeapCleanup, Interface, Callable, Capture: GUESS(low) STANDIN
 // MovedCallableBase1332ca0, MovedCallable1332ca0: GUESS(low) STANDIN; the type information names them CallableBase and CopyableCallable of a function object whose reply is a bnet::Mods::ListContentResponse
-// ContentHandler1332ca0, String1332ca0, pString, sLen, sMaxLen, owner, text, capture: GUESS(low) STANDIN; the type information only gives the handler as a lambda. The merged BSStringT stand-ins have this layout, but take another empty text or do not define the copy
-// Set, a_text, a_maxLen: GUESS(low); the name merged headers give the callee at 0x10d710
+// ContentHandler1332ca0, String1332ca0, owner, text, capture: GUESS(low) STANDIN; the type information only gives the handler as a lambda. The merged BSStringT stand-ins have this layout, but take another empty text or do not define the copy
+// pString, sLen, sMaxLen, Set: SIBLING(fo4-private@1b765c70, author-permission); taken over with their label from the merged bscore/BSStringT_10c5b0.h, for the layout and the callee at 0x10d710
+// a_text, a_maxLen: GUESS(low)
 // g_emptyText1b58020: GUESS(low); the empty text at 0x1b58020
 // Slot1, Slot2, Slot3: GUESS(low); virtual slots whose names are unknown
 // Cleanup_1332070, Cleanup_133b7d0, a_callable, a_source, a_storage, a_capacity, heap: GUESS(low); the first two are merged as ConditionalCallAt1332070 and VirtualTail133b7d0::Dispatch, here with the parameter type of this owner

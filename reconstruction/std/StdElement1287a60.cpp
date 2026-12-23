@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: explicit instantiations of the compiler's standard header template over a stand-in element, as in the merged std/StdVector12896b0; operator new follows the merged unmapped/support/BNETRequester_5f8e60.h.
+// Code origin: explicit instantiations of the compiler's standard header template over a stand-in element, as in the merged std/StdVector12896b0.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: operator new in the header, from unmapped/support/BNETRequester_5f8e60.h; the compared bodies are the standard container's own members
+// Adapted bodies: none; the compared bodies are the standard container's own members
 // 0x1287a60 std::vector<StdElement1287a60>::_Emplace_reallocate
 // CI hash: 0x1287a60 ??$_Emplace_reallocate@UStdElement1287a60@@@?$vector@UStdElement1287a60@@V?$allocator@UStdElement1287a60@@@std@@@std@@QEAAPEAUStdElement1287a60@@QEAU2@$$QEAU2@@Z
 // 0x1288600 std::vector<StdElement1287a60>::vector
