@@ -22,6 +22,10 @@ After `init`, edit the generated `service.toml` to set `login`, `target_image` a
 root of the unpacked pinned toolchain and SDK if you installed them elsewhere. The
 runner's image defaults to the configured target image. Both files stay private.
 
+`max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
+`init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2: on a
+machine with more cores, raise it by hand and restart the bot.
+
 ## Windows
 
 Run in PowerShell. The Python commands work with the standard Python launcher.
@@ -137,8 +141,9 @@ replayed again until `origin/main` moves, except that a head whose replay skippe
 after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
-If a PR is still running after the drain timeout, the bot forces the exit. The default is the longest single
-stage plus 900 seconds (about 12 hours with the default settings). `pr_bot.py --poll --drain-timeout SECONDS`
+If a PR is still running after the drain timeout, the bot forces the exit. The default is one hour: until the exit
+no new PR is taken, and a PR that is cut off only repeats the step it was on. A merge under way is not cut, up to the
+longest single stage plus 900 seconds (about 12 hours). `pr_bot.py --poll --drain-timeout SECONDS`
 sets another limit when you start the bot yourself; the service does not pass it. The hourly
 `--restart-after` restart never drains: the bot keeps taking PRs and exits only when nothing is running.
 
