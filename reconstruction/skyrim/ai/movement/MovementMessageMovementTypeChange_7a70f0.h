@@ -20,6 +20,7 @@
 // unk0C, direction, type, a_size: GUESS(low)
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
+// IBSTCreator, BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
 
 #include "../../../bscore/BSFixedString.h"

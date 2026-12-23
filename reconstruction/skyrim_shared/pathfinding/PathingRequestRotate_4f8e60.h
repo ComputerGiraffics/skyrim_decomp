@@ -14,6 +14,7 @@
 // unk00, unk14, unk2C, unk34, unk4C, unk08, unk98, unkB0, unkBA, unkBC, unkD8, attributeFlags, a_size: GUESS(low)
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
+// IBSTCreator, BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
 
 #include "../../bscore/MemoryManager.h"

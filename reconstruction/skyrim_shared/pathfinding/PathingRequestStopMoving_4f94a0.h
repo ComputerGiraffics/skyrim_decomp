@@ -4,6 +4,7 @@
 // PathingRequestStopMoving: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the class named by the type descriptor of the creator whose vftable holds 0x4f94a0
 // PathingRequestStopMoving::PathingRequestStopMoving: CRASHLOGGER_PDB(59818@2026.10.24); the default form, which the image only has inlined into the creator
 // kClientFlag1, kClientFlag2: GUESS(low); their meaning is not known
+// IBSTCreator, BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
 
 #include "PathingRequestRotate_4f8e60.h"

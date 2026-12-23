@@ -5,6 +5,7 @@
 // PathingRequestFlyOrbit::PathingRequestFlyOrbit: GUESS(low); the image only has it inlined into the creator
 // NiPoint3, NiPoint3::NiPoint3, a_rhs, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_zeroPoint331c458, unk128, unk12C, unk130: GUESS(low)
+// IBSTCreator, BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
 
 #include "PathingRequestFly_4f50b0.h"

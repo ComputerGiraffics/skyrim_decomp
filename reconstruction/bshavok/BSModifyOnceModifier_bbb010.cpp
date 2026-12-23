@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
+// Recipe reason: both modifier pointers are tested again after the message is stored, and only this compiler keeps the second pair of tests.
 // 0xbbb010 BSModifyOnceModifier::Unk_0A
 // CI hash: 0xbbb010 ?Unk_0A@BSModifyOnceModifier@@UEAA_NAEAVhkStringPtr@@@Z
 // Adapted bodies: none.

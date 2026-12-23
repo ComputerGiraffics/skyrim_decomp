@@ -5,7 +5,7 @@
 // MovementMessage: EXE_RTTI; the base the type descriptor lists, declared in the included header
 // BSPathingStreamWrite, BSPathingStreamRead, IMovementPlayIdleResult: EXE_RTTI STANDIN
 // MovementMessagePlayIdle::Func2, MovementMessagePlayIdle::Func3: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names without their old-build address suffixes
-// BSFixedString, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, BSTSmartPointer, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedStringCI: EXE_RTTI STANDIN; named by the template arguments of several type descriptors
 // BSFixedStringCI::BSFixedStringCI, BSFixedStringCI::operator=: GUESS(low)
 // IdleData, idleEvent, idleData, callback: STANDIN GUESS(low); named as in the merged constructor at 0x121a870
@@ -73,7 +73,7 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    T* ptr;  // 00
+    T* _ptr;  // 00
 };
 
 // A string that is compared without regard to case. It is built from a plain string, which adds a copy on each side.

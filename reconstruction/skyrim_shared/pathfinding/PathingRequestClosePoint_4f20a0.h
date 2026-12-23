@@ -4,6 +4,7 @@
 // PathingRequestClosePoint: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the class named by the type descriptor of the creator whose vftable holds 0x4f20a0
 // PathingRequestClosePoint::PathingRequestClosePoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // closePoint, minRadius, maxRadius, flag138, flag139, flag13A: GUESS(low)
+// IBSTCreator, BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
 
 #include "PathingRequestRotate_4f8e60.h"

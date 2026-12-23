@@ -8,6 +8,7 @@
 // BSTArrayBase::BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that 0xce0970 is this constructor is a guess
 // BSTArrayBase::~BSTArrayBase, BSTArrayHeapAllocator::~BSTArrayHeapAllocator: GUESS(low)
 // goals, closestGoalIndex, elements, elementRoom, elementCount, unk0C, unk04: GUESS(low)
+// IBSTCreator, BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
 
 #include "PathingRequestRotate_4f8e60.h"

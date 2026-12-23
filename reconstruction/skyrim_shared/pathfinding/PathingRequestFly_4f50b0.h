@@ -4,7 +4,8 @@
 // PathingRequestFly: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the class named by the type descriptor of the creator whose vftable holds 0x4f50b0
 // PathingRequestFly::PathingRequestFly: GUESS(low); out of line at 0x4f5230, where the merged unit unmapped/support/Object4f5230 matches it under placeholder names
 // kRequestFlags50, FlightData, flightData, FlightData::FlightData: GUESS(low); meanings not known
-// FlightData::unk00, unk04, unk10, unk14, unk18, unk20: GUESS(low)
+// FlightData::unk00, unk04, unk08, unk10, unk14, unk18, unk20: GUESS(low)
+// IBSTCreator, BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
 
 #include "PathingRequestRotate_4f8e60.h"
@@ -39,7 +40,7 @@ public:
         std::uint8_t  unk20;  // 20
     };
 
-    PathingRequestFly();
+    PathingRequestFly();  // 0x4f5230
 
     FlightData flightData;  // 100
 };

@@ -7,8 +7,10 @@
 // Adapted bodies: BSTDerivedCreator::Create, BSTDerivedCreator::Destroy from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "PathingRequestFly_4f50b0.h"
 
-// Clears the flight settings and sets two request flags. Defined here so that the creator can build it in place.
-PathingRequestFly::PathingRequestFly()
+// Clears the flight settings and sets two request flags. Inline in this unit only, because the creator below builds the
+// request in place while other creators call the constructor. Its separate copy at 0x4f5230 is compared in the merged
+// unit unmapped/support/Object4f5230.
+inline PathingRequestFly::PathingRequestFly()
 {
     unkBA |= kRequestFlags50;
 }
