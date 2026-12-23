@@ -1,0 +1,97 @@
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Actor_75d1d0.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_e_o2.cpp:283
+// Adapted bodies: Owner359d10::Function359d10, from src/f4staging/f4blk_1404f0000_e_o2.cpp (0x1404fe600) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// SCRIPT_PARAMETER, TESForm, TESFullName, GetFullName, MagicItemBase, SpellItem, TESObjectREFR, PlayerCharacter, Script, ParseParameters, apParameters, apScriptData, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset, bResult, pActor, pparamForm, iwhichHand, pSpell, pSpellName, pLog, pHand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Owner359d10, Function359d10, ScriptData, ScriptLocals, formType, unk08, unk1B, unk20, Unk_01 to Unk_04, kFormType3E, kLastHand, g_player3230778, g_31dfb70, g_emptyText17f95a0, g_text1b54478, g_text1b54480, g_format183e398, Script_tls_0x600: GUESS(low)
+// GetReferenceName: GUESS(low); as repository unit 0x2f0b30 names it
+// ConsoleLog, Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// Actor_75d1d0, Form_75d1d0, EquipMgr_75d1d0, Function6dc560, g_equipMgr31a42f8: from skyrim_shared/actors/Actor_75d1d0.h, labelled there
+// The image uses form type 3E and a name part at 30 of the spell, where the sibling uses 41 and 68.
+#pragma once
+
+#include "skyrim/interface/ConsoleLog_90f1b0.h"
+#include "skyrim_shared/actors/Actor_75d1d0.h"
+
+#include <cstdint>
+
+struct SCRIPT_PARAMETER;
+class ScriptData;
+class ScriptLocals;
+
+// The base of a form; only the type byte at 1A is used, the unknown members keep their places.
+class TESForm
+{
+public:
+    virtual ~TESForm();  // 00
+
+    std::uint8_t unk08[0x12];  // 08
+    std::uint8_t formType;     // 1A
+    std::uint8_t unk1B[5];     // 1B
+};
+
+// The name part of a form; only table slot 05 is used.
+class TESFullName
+{
+public:
+    virtual ~TESFullName();                  // 00
+    virtual void        Unk_01();            // 01
+    virtual void        Unk_02();            // 02
+    virtual void        Unk_03();            // 03
+    virtual void        Unk_04();            // 04
+    virtual const char* GetFullName() const;  // 05
+};
+
+// Keeps the place of the form members before the name part.
+class MagicItemBase : public TESForm
+{
+public:
+    std::uint64_t unk20[2];  // 20
+};
+
+// A view of a spell, with its name part at 30.
+class SpellItem : public MagicItemBase, public TESFullName
+{
+};
+
+// A view of a reference; only the name getter is added to the form.
+class TESObjectREFR : public TESForm
+{
+public:
+    static constexpr std::uint8_t kFormType3E = 0x3E;
+
+    const char* GetReferenceName();  // compared callee: 0x2f0b30
+};
+
+class PlayerCharacter;
+
+extern PlayerCharacter* g_player3230778;
+extern ConsoleLog*      g_31dfb70;
+extern const char       g_emptyText17f95a0[];
+extern const char       g_text1b54478[];    // defined in the game, not yet in this repository
+extern const char       g_text1b54480[];    // defined in the game, not yet in this repository
+extern const char       g_format183e398[];  // defined in the game, not yet in this repository
+
+extern __declspec(thread) bool Script_tls_0x600;
+
+class Script
+{
+public:
+    static bool ParseParameters(const SCRIPT_PARAMETER* apParameters, ScriptData* apScriptData, std::uint32_t& auiOffset,
+                                TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                                ScriptLocals* apScriptLocals, ...);  // compared callee: 0x344ca0
+};
+
+class Owner359d10
+{
+public:
+    static constexpr std::uint32_t kLastHand = 3;
+
+    // For a reference of type 3E, reads a form and a hand number and returns false when that fails. With a form and a hand of at
+    // most 3, has the equip manager receive the player, the form as a spell and the hand when the form casts to one, and in
+    // console mode prints the reference name, a hand word and the spell name, or the empty text. True in every other case.
+    static bool Function359d10(const SCRIPT_PARAMETER* apParameters, ScriptData* apScriptData, TESObjectREFR* apRefObject,
+                               TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
+                               double& afReturnValue, std::uint32_t& auiOffset);
+};
