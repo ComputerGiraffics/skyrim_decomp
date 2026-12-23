@@ -9,7 +9,7 @@
 // Adapted bodies: none; the constructors are defaulted and the text's own move is the included merged FixedString_1349f30.h.
 #include "TextRecord139e940.h"
 
-// The image has these two moves as functions of their own, at 0x130c6e0 and 0x144ad50.
+// The image has these two moves as functions of their own, at 0x130c6e0 and 0x144ad50; 0x13c1f20 calls the first and 0x1449d30 the second.
 extern template RecordText<0x28>::RecordText(RecordText<0x28>&&) noexcept;
 extern template RecordText<0xC8>::RecordText(RecordText<0xC8>&&) noexcept;
 

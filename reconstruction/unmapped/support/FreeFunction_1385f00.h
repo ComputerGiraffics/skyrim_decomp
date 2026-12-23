@@ -81,7 +81,8 @@ static_assert(offsetof(State1385f00, lock) == 0x58, "State1385f00::lock offset")
 static_assert(sizeof(State1385f00) == 0x78, "State1385f00 size");
 
 // Tables: 0x1afdff0, 0x1afe040, 0x1afe050 and 0x1afe090. Its overrides of slots 0x03, 0x04 and 0x06 are not declared.
-// final: the compared function destroys the object without going through its table.
+// final: GUESS(low); the compared function destroys the object without going through its table, which a destructor call qualified with
+// the class name would also explain.
 class Object1385f00 final : public LockedComposite1385f00, public Owner1386b48Base178, public Owner1386cc0
 {
 public:

@@ -9,7 +9,7 @@
 // SetAtImpl, NoOpPreviousValueFunctor: SYMBOLS(fo4-pdb) STANDIN; labels taken from the merged unmapped/support/ScatterTable_bd5ab0.h
 // CreatorTable88820, Key, Factory, I, Entries, pSentinel, entries, pTable, sentinel, arKey, arValue, arPreviousValue, Parent, a_key, previousValue, manager, PathingDoorFactoryManager, PathingLockDataFactoryManager: GUESS(low) STANDIN
 // GetSingleton, CreatorMap88820, CreatorMap88820::CreatorMap88820, CreatorMap88820::unk00, table, TableType, instance: GUESS(low) STANDIN
-// factories: GUESS(low); the name CommonLibSSE-NG gives this member of BSTFactoryManager
+// factories: GUESS(low); CommonLibSSE-NG gives this name to the member of BSTFactoryManager, but does not declare the manager class used here
 // GetNameHash88820, Function0ce2240, a_hash, a_name, a_flag, hash, g_typeName18dd5c0, g_typeName18dd850: GUESS(low); the names registered under, and the helper that turns a name into a number
 #pragma once
 

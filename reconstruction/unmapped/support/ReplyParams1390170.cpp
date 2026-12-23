@@ -7,7 +7,7 @@
 // Adapted bodies: none; the constructors are defaulted and the members' own moves are in the included headers.
 #include "ReplyParams1390170.h"
 
-// The image has this move as a function of its own, at 0x1386720.
+// The image has this move as a function of its own, at 0x1386720; 0x1390170 and 0x141ce60 call it.
 extern template RecordText<0x200>::RecordText(RecordText<0x200>&&) noexcept;
 
 // Copies the two numbers and takes over the text.
