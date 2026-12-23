@@ -8,8 +8,6 @@
 // CI hash: 0x1402d40 ?_Reallocate_exactly@?$vector@UItem1402d40@@V?$HookAllocator1273970@UItem1402d40@@@@@std@@AEAAX_K@Z
 // 0x1402ee0 std::vector<Item1402ee0, HookAllocator1273970<Item1402ee0>>::_Reallocate_exactly
 // CI hash: 0x1402ee0 ?_Reallocate_exactly@?$vector@UItem1402ee0@@V?$HookAllocator1273970@UItem1402ee0@@@@@std@@AEAAX_K@Z
-// 0x1403ca0 std::vector<Item1403ca0, HookAllocator1273970<Item1403ca0>>::_Reallocate_exactly
-// CI hash: 0x1403ca0 ?_Reallocate_exactly@?$vector@UItem1403ca0@@V?$HookAllocator1273970@UItem1403ca0@@@@@std@@AEAAX_K@Z
 // 0x13e38c0 std::vector<Item13e38c0, HookAllocator1273970<Item13e38c0>>::_Emplace_reallocate
 // CI hash: 0x13e38c0 ??$_Emplace_reallocate@UItem13e38c0@@@?$vector@UItem13e38c0@@V?$HookAllocator1273970@UItem13e38c0@@@@@std@@QEAAPEAUItem13e38c0@@QEAU2@$$QEAU2@@Z
 // 0x1418f70 std::vector<Item1418f70, HookAllocator1273970<Item1418f70>>::_Emplace_reallocate
@@ -23,7 +21,7 @@
 #include "Item1273970.h"
 
 // Library steps that the functions below call. The program holds each of them as a function of its own, which is not compared here.
-// The merged units of the callees at 0x1264e70, 0x1264f50, 0x13f8120, 0x13f8200 and 0x13f8d40 give them names of their own; the vector can only call
+// The merged units of the callees at 0x1264e70, 0x1264f50, 0x13f8120 and 0x13f8200 give them names of their own; the vector can only call
 // them under the library's names.
 extern template void HookedVector1273970<Item13e38c0>::_Change_array(Item13e38c0* const, const std::size_t, const std::size_t);  // callee at 0x13e4f00
 extern template void HookedVector1273970<Item1418f70>::_Change_array(Item1418f70* const, const std::size_t, const std::size_t);  // callee at 0x1416f50
@@ -32,16 +30,14 @@ extern template void HookedVector1273970<Item140fb10>::_Change_array(Item140fb10
 extern template Item1273970* std::_Uninitialized_move(Item1273970* const, Item1273970* const, Item1273970*, HookAllocator1273970<Item1273970>&);  // callee at 0x1268d20
 extern template Item1402d40* std::_Uninitialized_move(Item1402d40* const, Item1402d40* const, Item1402d40*, HookAllocator1273970<Item1402d40>&);  // callee at 0x13f8120
 extern template Item1402ee0* std::_Uninitialized_move(Item1402ee0* const, Item1402ee0* const, Item1402ee0*, HookAllocator1273970<Item1402ee0>&);  // callee at 0x13f8200
-extern template Item1403ca0* std::_Uninitialized_move(Item1403ca0* const, Item1403ca0* const, Item1403ca0*, HookAllocator1273970<Item1403ca0>&);  // callee at 0x13f8d40
 extern template void std::_Destroy_range<HookAllocator1273970<Item1402d40>>(Item1402d40*, Item1402d40*, HookAllocator1273970<Item1402d40>&);  // callee at 0x1264e70
 extern template void std::_Destroy_range<HookAllocator1273970<Item1402ee0>>(Item1402ee0*, Item1402ee0*, HookAllocator1273970<Item1402ee0>&);  // callee at 0x1264f50
 
-// Each of these four moves the items into a new block with room for exactly the given number, destroys the old items, except
+// Each of these three moves the items into a new block with room for exactly the given number, destroys the old items, except
 // that those of the first kind need no destruction, and frees the old block.
 template void HookedVector1273970<Item1273970>::_Reallocate_exactly(const std::size_t);
 template void HookedVector1273970<Item1402d40>::_Reallocate_exactly(const std::size_t);
 template void HookedVector1273970<Item1402ee0>::_Reallocate_exactly(const std::size_t);
-template void HookedVector1273970<Item1403ca0>::_Reallocate_exactly(const std::size_t);
 
 // Grows a full vector: gets a larger block, moves the given item into it and then the old items around it, hands the new block to the vector
 // and returns the place of the new item. The second one copies the given item instead.

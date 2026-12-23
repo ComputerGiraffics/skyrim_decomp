@@ -58,8 +58,8 @@ extern const char g_text1a977b0[];
 // Four floats that are copied as one value.
 struct Vector10f35d0
 {
-    // Copies the four floats in one step.
-    void operator=(const Vector10f35d0& a_from) { _mm_store_ps(quad.m128_f32, a_from.quad); }
+    // Copies the four floats as one SIMD value.
+    void operator=(const Vector10f35d0& a_from) { quad = a_from.quad; }
 
     __m128 quad;  // 00
 };

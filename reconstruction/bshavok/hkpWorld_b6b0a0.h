@@ -74,7 +74,7 @@ public:
     virtual void contactImpulseLimitBreachedCallback(hkpContactImpulseLimitBreachedListenerInfo* a_infos, std::int32_t a_numInfos);  // 01
 };
 
-// Copies whole elements, first to last; the amount is given in bytes.
+// Copies whole elements, first to last. guess: the amount is in bytes because the original is a general memory copy.
 template <class T>
 inline void CopyForward(T* a_to, const T* a_from, std::int32_t a_numBytes)
 {

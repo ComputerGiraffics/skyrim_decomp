@@ -21,7 +21,7 @@
 // Four floats that Havok handles as one SIMD value.
 struct hkVector4_b8b0d0
 {
-    // Copies the four floats in one step.
+    // Copies the four floats as one SIMD value, with an aligned store as in the other Havok vectors.
     void operator=(const hkVector4_b8b0d0& a_from) { _mm_store_ps(quad.m128_f32, a_from.quad); }
 
     __m128 quad;  // 00

@@ -30,7 +30,7 @@ public:
         array.range.Release();
     }
 
-    // the merged array has no destructor, so the two classes here do its release
+    // in a union, because the merged array keeps its items in one and so cannot be destroyed by itself; the two classes here do its release
     union
     {
         InlineArray<Item12747a0> array;  // 000

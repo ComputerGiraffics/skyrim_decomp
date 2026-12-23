@@ -2,11 +2,11 @@
 // Code origin: the vector is the compiler's standard header template; its allocator, the item types and the choice of vector members follow unmapped/support/HookAllocator139b460 and unmapped/support/Item1403f10 of open pull request 4172 (commit 718529bc42, same contributor, CC0-1.0); the allocator extends that of the merged unmapped/support/HookAllocator1382db0.h.
 // SPDX-License-Identifier: CC0-1.0
 // HookAllocator1273970, HookedVector1273970, allocate, rebind, other, a_count, a_other: GUESS(low)
-// Item1273970, Item1402d40, Item1402ee0, Item1403ca0, Item13e38c0, Item13f6620, Item140fb10, Item1418f70: GUESS(low) STANDIN; the size of each item, and the members that its move, its making and its destruction show
+// Item1273970, Item1402d40, Item1402ee0, Item13e38c0, Item13f6620, Item140fb10, Item1418f70: GUESS(low) STANDIN; the size of each item, and the members that its move, its making and its destruction show
 // Texts1410540, Part1383fd0, Part13d2c80, Part134f4e0, List134fe40, Text1418f70, Room: GUESS(low) STANDIN; members whose moves, constructors or destructors are only called here
-// Release126fe60, a_flags, unk00, unk968, unk96C, unkA8, texts, part000, part448, part, list, elements, first, second, block, length, text: GUESS(low)
+// unk00, unk968, unk96C, unkA8, texts, part000, part448, part, list, elements, first, second, block, length, text: GUESS(low)
 // HookAllocator1382db0, g_allocator3356368, Element1264e70, Element1264f50: from the included headers, labelled there
-// noexcept: the exception data of 0x126fe60 marks it as noexcept; that of the four growing functions never enters the try block around the moves, nor around the making of the new item except in 0x1418f70, so the members marked below cannot throw
+// noexcept: the exception data of the four growing functions never enters the try block around the moves, nor around the making of the new item except in 0x1418f70, so the members marked below cannot throw
 #pragma once
 
 #include <cstddef>
@@ -68,22 +68,6 @@ struct Item1402ee0 : Element1264f50
     Item1402ee0(Item1402ee0&& a_other);  // callee at 0x13f99c0, declared only
 };
 static_assert(sizeof(Item1402ee0) == 0xA0, "Item1402ee0 size");
-
-// An item of which only the size, the move and the destruction are known.
-struct Item1403ca0
-{
-    Item1403ca0(Item1403ca0&& a_other);  // callee at 0x13f2d00, declared only
-
-    // Destroys the item in place: the function it calls frees the item's own memory only when its flag is set.
-    ~Item1403ca0() { Release126fe60(0); }
-
-    // Callee at 0x126fe60, declared only; named as in the merged Owner1273de0_1273de0.h, which leaves out the noexcept. It has the shape of a
-    // deleting destructor, but is called here with a flag of 0 on items that stay in their block.
-    void Release126fe60(std::int32_t a_flags) noexcept;
-
-    std::uint64_t unk00[0x800 / 8];  // 000
-};
-static_assert(sizeof(Item1403ca0) == 0x800, "Item1403ca0 size");
 
 // The two parts of the item below. The merged Entry13e5350.h declares the same two moves without the noexcept that the exception data
 // shows here, so its types are not used.
