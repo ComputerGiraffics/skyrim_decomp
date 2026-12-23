@@ -35,8 +35,8 @@ public:
     ~ItemList12745d0() { Clear(); }
 
     // Destroys every item and keeps the heap block.
-    // noexcept: the exception data of 0x12745d0 covers the call after this one with a terminate state, but not this call; all that 0x12747a0
-    // calls are the destructors of the items.
+    // noexcept: a guess; the exception data of 0x12745d0 has a terminate state for the call after this one, but none for this call, and
+    // 0x12747a0 only calls the destructors of the items.
     void Clear() noexcept;  // callee at 0x12747a0
 
     std::vector<Item12747a0, HookAllocator1281c90<Item12747a0>> heap;             // 000

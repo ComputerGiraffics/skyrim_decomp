@@ -4,6 +4,7 @@
 // hkpSpringDamperConstraintMotor, hkpLimitedForceConstraintMotor, hkpConstraintMotor: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetClassType, CalcContentStatistics, hkClass, hkStatisticsCollector, type, minForce, maxForce, springConstant, springDamping: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Create: CRASHLOGGER_PDB(59818@2026.10.24); that it is const is a guess
+// a_collector, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_size, block, a_source: GUESS(low)
 #pragma once
 

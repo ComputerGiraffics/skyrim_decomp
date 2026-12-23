@@ -9,7 +9,7 @@
 // CombatPathing8d8da0, CombatPathing8d8da0::Function8d8da0, CombatPathing8d8da0::IsRunning, CombatPathing8d8da0::unk14: GUESS(low) STANDIN; the names the merged CombatBehaviorSavedData.h gives them
 // CombatBehaviorFindAllyAttackLocation_88ead0: EXE_RTTI STANDIN; the class CombatBehaviorFindAllyAttackLocation of the image, see the comment at the class
 // CombatBehaviorFindAllyAttackLocation_88ead0::Update: GUESS(low); the name the merged CombatBehaviorTreeNodeObjectBase_879640.h gives it
-// CombatBehaviorFindAllyAttackLocation_88ead0::pathing, CombatBehaviorFindAllyAttackLocation_88ead0::checkTimer, AITimer::AITimer, AITimer::IsExpired, a_aiTimer, a_timer, g_clock324430c, kStatusFailed, kCheckInterval, status, CombatController::unk00, CombatPathing8d8da0::unk00: GUESS(low)
+// CombatBehaviorFindAllyAttackLocation_88ead0::pathing, CombatBehaviorFindAllyAttackLocation_88ead0::checkTimer, AITimer::AITimer, AITimer::IsExpired, a_aiTimer, a_timer, a_status, g_clock324430c, kStatusFailed, kCheckInterval, status, CombatController::unk00, CombatPathing8d8da0::unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>

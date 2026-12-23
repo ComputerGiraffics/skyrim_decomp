@@ -7,7 +7,7 @@
 // conditions, childIdles, animEventName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); childIdles is a NiFormArray there
 // ConditionCheckParams::ConditionCheckParams, actionRef, targetRef, quest, questStartEvent, unk20, ConditionCheckParams::unk28, packageDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the constructor at 0x4a6660 takes a third argument that the NG declaration lacks
 // TESCondition::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24); the template form at 0x3ba390 is a guess, its item check is an opaque pointer wrapper here
-// ConditionItemCheck, ConditionItemCheck::source, IdleEventString, HasValue, TESIdleFormList, TryGet, TESIdleFormResultList, Append, IdleQueryData, subject, target, results, itemSource, TESIdleForm::Function3ba2c0, unk00, items, unk10, count, TESIdleForm::unk28, unk38, unk58, a_subject, a_target, a_owner, a_params, a_check, idle, query, index, out, entry, child, params, itemCheck, i: GUESS(low) STANDIN
+// ConditionItemCheck, ConditionItemCheck::source, IdleEventString, HasValue, TESIdleFormList, TryGet, TESIdleFormResultList, Append, IdleQueryData, subject, target, results, itemSource, TESIdleForm::Function3ba2c0, unk00, item, items, unk10, count, TESIdleForm::unk28, unk38, unk58, a_subject, a_target, a_owner, a_params, a_check, idle, query, index, out, entry, child, params, itemCheck, i: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

@@ -7,11 +7,11 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:59286 (BSSimpleList::AddHead resembles it; found by the similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // ExtraWaterLightRefs, ExtraLitWaterRefs: EXE_RTTI
 // BSExtraData, ExtraWaterLightRefs, ExtraLitWaterRefs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots 00 to 02 and the members named here are declared
-// GetType, IsNotEqual, next, refs, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetType, IsNotEqual, a_rhs, next, refs, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraWaterLightRefs::Function183f20, ExtraWaterLightRefs::Function184030, ExtraLitWaterRefs::Function184780, ExtraLitWaterRefs::Function184890: GUESS(low); placeholder names, the owner of each pair is taken from the neighbouring IsNotEqual body of the same class
 // a_ref, kExtraDataContext: GUESS(low)
 // BSSimpleList, m_item, m_pkNext, AddHead, RemoveAll: SIBLING(fo4-private@1b765c70, author-permission)
-// BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::Remove, a_item, a_delete, a_data, node, previous: GUESS(low)
+// BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::Remove, a_size, a_create, a_item, a_delete, a_data, node, previous: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 

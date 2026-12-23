@@ -2,8 +2,8 @@
 // Code origin: the resize template follows ResizeOwningArray of unmapped/support/FreeFunction_932450 (pull request 4108, commit 37670cbba4, same contributor, CC0-1.0), which follows ScriptValueArray::Resize (bsscript/SkyrimVM_9d5630.cpp); the arrays are stand-ins written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Array582620, Array79b5f0, Array79b700, Array11c7850, Array1224470, Array12730a0, Array12731c0, Array12c2580, Array133b880, Array14cd540: STANDIN GUESS(low); arrays that own their entries, named by the address of the resize function that takes them
-// HeapStorage, ScratchStorage, FilledArray, HandleEntry, CountedEntry, SharedEntry, ObjectEntry, Part383b70: STANDIN GUESS(low); storage and entry types, only what the compared code uses is declared
-// ResizeOwningArray, ConstructRange, DestroyRange, Allocate, Reallocate, Entry, EntryType, Storage, Array, object, unk00, entry, count, i, ok, counted, shared, a_array, a_newSize, a_capacity, a_entrySize, a_start, a_count: GUESS(low)
+// HeapStorage, ScratchStorage, FilledArray, HandleEntry, CountedEntry, ObjectEntry, Part383b70: STANDIN GUESS(low); storage and entry types, only what the compared code uses is declared
+// ResizeOwningArray, ConstructRange, DestroyRange, Allocate, Reallocate, Entry, EntryType, Storage, Array, SharedValue, object, unk00, entry, count, i, ok, counted, a_array, a_newSize, a_capacity, a_entrySize, a_start, a_count: GUESS(low)
 // Function79ac40, Function79abe0, Function12727d0, RefBase_79ac40, Array_79ac40, Range79abe0, Slot_12727d0, Obj1272440, Obj1272480, Owner12c23b0, Owner133a030, Elem12c23b0, Elem133a030, EventHandle, BSTArrayHeap, BSTArrayScrap: declared and labelled in the included merged headers
 // Function11c6f70, Function12242a0, Function1272850, Function12c2190, Function1339520, Function14c9bc0: GUESS(low); not compared here
 // BSPlatform::BSUserContent, BSPlatform::BSUserContentCollection: EXE_RTTI; the classes that Elem12c23b0 and Elem133a030 stand for, from the tables at 0x18f0928 and 0x18f3728 their constructors store; named in comments only
@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include <memory>
 #include <new>
 
 #include "../../bscore/BSTArray_932250.h"
@@ -107,25 +108,8 @@ struct CountedEntry
 };
 static_assert(sizeof(CountedEntry) == 0x8, "CountedEntry size");
 
-// A value with a control block that counts its strong and weak holders.
-struct SharedEntry : Slot_12727d0
-{
-    // Gives the strong count back; the last holder destroys the value, and the control block when no weak holder is left.
-    // noexcept: the image has no exception data for the two resize functions that run this destructor in place
-    ~SharedEntry() noexcept(false)
-    {
-        Control_12727d0* const shared = control;
-        // Atomic: both counts are shared with other holders of the value.
-        if (shared && _InterlockedDecrement(&shared->strong) == 0) {
-            shared->destroyValue_12727d0();
-            // Atomic: see above.
-            if (_InterlockedDecrement(&shared->weak) == 0) {
-                shared->destroyControl_12727d0();
-            }
-        }
-    }
-};
-static_assert(sizeof(SharedEntry) == 0x10, "SharedEntry size");
+// The value type of the shared pointers, which the compared code never looks into.
+class SharedValue;
 
 // Declared as in the merged bsscript/EventCallbackAdapter_9f06a0.h, whose other classes are not needed here.
 class Part383b70
@@ -194,7 +178,7 @@ struct Array1224470 : FilledArray<HandleEntry, ScratchStorage>
 // Shared values in heap storage.
 struct Array12730a0 : HeapStorage
 {
-    using Entry = SharedEntry;
+    using Entry = std::shared_ptr<SharedValue>;
 
     // The merged declaration of the construction loop names a type of its own for the same array.
     void ConstructRange(std::uint32_t a_start, std::uint32_t a_count)
@@ -212,7 +196,7 @@ struct Array12730a0 : HeapStorage
 // Shared values of another type in heap storage.
 struct Array12731c0 : HeapStorage
 {
-    using Entry = SharedEntry;
+    using Entry = std::shared_ptr<SharedValue>;
 
     // Presumably destroys a_count entries from index a_start (a guess; not compared here).
     void Function1272850(std::uint32_t a_start, std::uint32_t a_count);

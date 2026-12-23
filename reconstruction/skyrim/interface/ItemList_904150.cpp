@@ -13,7 +13,7 @@ ItemList::ItemList(const GPtr<GFxMovieView>& a_view, const GFxValue& a_root) :
     view(a_view),
     unk50(false)
 {
-    GFxValue unusedValue;  // NOTE: original creates and destroys a script value it never uses
+    GFxValue unusedValue;  // NOTE: original has a script value here that nothing uses; its set-up, and its release in the exception data, show it
     root = a_root;
     a_root.GetMember(g_memberName196f628, &entryList);
 }

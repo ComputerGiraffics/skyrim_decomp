@@ -9,7 +9,6 @@
 // a_input, a_output: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_rayCollector, a_filter, a_broadPhase, a_unknown, g_timerName19f5470, g_timerName19f5458, caster: GUESS(low); the globals are strings in the image, named by address
 // hkVector4, hkTimerCommandAdd, g_timerEnd: from hkVector4.h and hkbWorld_ad98a0.h, labelled there
-// noexcept: on the two casters' calls; the image keeps no exception data for 0xb598c0 and 0xb599e0, although a caster is alive there
 #pragma once
 
 #include <cstddef>
@@ -72,7 +71,7 @@ class hkpSimpleWorldRayCaster : public hkpBroadPhaseCastCollector
 public:
     float AddBroadPhaseHandle(const hkpBroadPhaseHandle*, std::int32_t) override;  // 01
     // callee at 0xc046f0; a guess: runs the ray through the broad phase and leaves the closest hit in a_output
-    void sub_140B27C40(const hkpBroadPhase* a_broadPhase, const hkpWorldRayCastInput& a_input, const hkpCollisionFilter* a_filter, const void* a_unknown, hkpWorldRayCastOutput& a_output) noexcept;
+    void sub_140B27C40(const hkpBroadPhase* a_broadPhase, const hkpWorldRayCastInput& a_input, const hkpCollisionFilter* a_filter, const void* a_unknown, hkpWorldRayCastOutput& a_output);
 
     std::uint8_t         unk08[0x18];  // 08
     hkpShapeRayCastInput unk20;        // 20
@@ -85,7 +84,7 @@ class hkpWorldRayCaster : public hkpBroadPhaseCastCollector
 public:
     float AddBroadPhaseHandle(const hkpBroadPhaseHandle*, std::int32_t) override;  // 01
     // callee at 0xc04b10; a guess: runs the ray through the broad phase and gives each hit to a_rayCollector
-    void sub_140B28060(const hkpBroadPhase* a_broadPhase, const hkpWorldRayCastInput& a_input, const hkpCollisionFilter* a_filter, const void* a_unknown, hkpRayHitCollector& a_rayCollector) noexcept;
+    void sub_140B28060(const hkpBroadPhase* a_broadPhase, const hkpWorldRayCastInput& a_input, const hkpCollisionFilter* a_filter, const void* a_unknown, hkpRayHitCollector& a_rayCollector);
 
     std::uint8_t         unk08[0x28];  // 08
     hkpShapeRayCastInput unk30;        // 30

@@ -5,7 +5,7 @@
 // TESRegionDataLandscape, TESRegionData: EXE_RTTI
 // TESRegionDataLandscape, TESRegionData, TESTexture, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
 // TESRegionDataLandscape::icon, TESTexture::textureName, TESTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegionDataLandscape::TESRegionDataLandscape, TESRegionData::TESRegionData, TESTexture::TESTexture, BSFixedString::operator=, a_other, a_text, text, entry, unk08, newIcon, fileName, kFormContext: GUESS(low)
+// TESRegionDataLandscape::TESRegionDataLandscape, TESRegionData::TESRegionData, TESTexture::TESTexture, BSFixedString::operator=, a_size, a_other, a_text, text, entry, unk08, newIcon, fileName, kFormContext: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 

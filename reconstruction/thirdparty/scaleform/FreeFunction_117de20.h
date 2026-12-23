@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: VisitSegments117de20 follows GMemoryHeapPT::VisitRootSegments of the merged thirdparty/scaleform/GMemoryHeapPT.cpp.
 // VisitSegments117de20, a_root, a_visitor: GUESS(low); 0x117dda0 does the same to the root heap of the program
-// GHeapVisitSegments168, GHeapVisitSegments230: GUESS(low); named as in thirdparty/scaleform/GMemoryHeapPT.cpp
+// GHeapVisitSegments168, GHeapVisitSegments230, seg, visitor: GUESS(low); named as in thirdparty/scaleform/GMemoryHeapPT.cpp
 // GHeapRoot, GHeapLock, GMemoryHeapPT: from thirdparty/scaleform/GMemoryHeapPT.h, labelled there
 #pragma once
 

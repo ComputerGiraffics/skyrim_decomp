@@ -1,7 +1,8 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names and layouts; community declarations; the pinned image listing).
 // Code origin: written from the pinned image listing; the pair of timer calls follows the merged hkbWorld::step (unmapped/support/hkbWorld_ad98a0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
+// Recipe reason: the image keeps no exception data for either function although a ray caster is alive during its call; the other hkpWorld unit is built without exception handling too.
 // 0xb598c0 hkpWorld::CastRay
 // 0xb599e0 hkpWorld::castRay
 // Adapted bodies: both functions, the timer calls only, follow hkbWorld::step (unmapped/support/hkbWorld_ad98a0).

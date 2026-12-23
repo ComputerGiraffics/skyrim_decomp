@@ -6,7 +6,7 @@
 // ASObjectMembersd12650::GetMemberSlot, a_context, a_name, a_output: GUESS(low); fills slot 0x05 of the GASObjectInterface tables
 // ASObjectMembersd12650::kLastCaseBlindVersion: GUESS(low)
 // MemberTabled12650, MemberTabled12650::GetMemberSlot, MemberTabled12650::FindIndexIgnoringCase, MemberTabled12650::FindEntryIgnoringCase, MemberTabled12650::GetMember, MemberTabled12650::storage, a_caseSensitive, a_key, key, index, entry, slot: GUESS(low) STANDIN; 0xd12770 is GASObject::GetMemberSlot in its merged unit, but it works on this table and not on the whole object
-// MemberKeyd12650, MemberKeyd12650::name, MemberSlotd12650, MemberSlotd12650::AssignValue, MemberSlotd12650::unk00, MemberSlotd12650::propertyFlags, MemberSlotd12650::unk02, MemberEntryd12650, MemberEntryd12650::unk00, MemberEntryd12650::slot, MemberStoraged12650, MemberStoraged12650::unk00, MemberStoraged12650::entries: GUESS(low) STANDIN; layouts after the merged GASObject_d12770.h
+// MemberKeyd12650, MemberKeyd12650::name, MemberSlotd12650, MemberSlotd12650::AssignValue, a_source, MemberSlotd12650::unk00, MemberSlotd12650::propertyFlags, MemberSlotd12650::unk02, MemberEntryd12650, MemberEntryd12650::unk00, MemberEntryd12650::slot, MemberStoraged12650, MemberStoraged12650::unk00, MemberStoraged12650::entries: GUESS(low) STANDIN; layouts after the merged GASObject_d12770.h
 // GASObjectInterface, GASStringContext: from thirdparty/scaleform/GASObject.h; GASString, GASStringNode: from thirdparty/scaleform/GASString.h; labelled there
 #pragma once
 
