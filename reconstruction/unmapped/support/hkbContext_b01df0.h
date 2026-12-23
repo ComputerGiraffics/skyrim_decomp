@@ -7,7 +7,7 @@
 // hkbProjectData_b01df0: GUESS(low) STANDIN; partial view of hkbProjectData, a class the image's type information names, which has no class of its own here yet
 // character, setup, behaviorGraph, projectData, worldFromModel, animationSkeleton: CRASHLOGGER_PDB(59818@2026.10.24); the image's own descriptions of these classes give the same names and offsets
 // defaultEventMode: OBSERVED; the image's own description of hkbProjectData gives this name with the type and the offset
-// GetBehaviorGraph, unk00, unk08, unk68: GUESS(low)
+// GetBehaviorGraph, unk00, unk68: GUESS(low)
 // hkbBehaviorGraph: from bshavok/hkbBehaviorGraph.h, labelled there
 // hkaSkeleton, hkQsTransform: from bshavok/hkaSkeleton_bfb070.h and bshavok/hkQsTransform.h, labelled there
 #pragma once
@@ -58,5 +58,4 @@ class hkbContext_b01df0
 {
 public:
     hkbCharacter_b01df0* character;                 // 00
-    std::uint64_t        unk08[5];                  // 08
 };
