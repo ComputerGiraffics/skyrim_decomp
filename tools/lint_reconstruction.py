@@ -511,6 +511,7 @@ COMMUNITY_LICENCES = {
     'meh321/AddressLibraryDatabase': 'permission',
     'microsoft/DirectXMath': 'MIT',
     'microsoft/DirectXTex': 'MIT',
+    'nothings/stb': 'MIT',
     'pnggroup/libpng': 'Libpng',
 }
 COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
@@ -596,6 +597,7 @@ MIT_LIBRARIES = {
     for repo, library, path, copyright_line in (
         ('microsoft/DirectXMath', 'DirectXMath', 'licenses/DirectXMath.txt', MICROSOFT_COPYRIGHT),
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
+        ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
     )
 }
 # The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.

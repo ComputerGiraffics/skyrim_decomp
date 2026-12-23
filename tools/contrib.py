@@ -3671,6 +3671,34 @@ def static_helper_inputs(ctx, root, tdir, task, fn, built, exe, fdir):
     return {'symbol': found[0], 'selector': found[1], 'map': work / 'symbols.json'}
 
 
+def eh_field_note(diag):
+    """The exception-table number that differs, from the private diagnostics of one compare, or None.
+
+    Printed on this machine only: the report and the summary keep the field's name without its values.
+    """
+    raw = attempt_progress.read_json(Path(diag)).get('raw')
+    if not isinstance(raw, dict) or not all(isinstance(raw.get(k), int) for k in ('candidate', 'target')):
+        return None
+    ours, theirs = (v - (1 << 32) if v >= 1 << 31 else v for v in (raw['candidate'], raw['target']))
+    return f'{raw.get("field")} is {ours} in the candidate and {theirs} in the target'
+
+
+def uncompared_claims(root, task):
+    """RVAs the unit's leading `// 0x<rva> <Name>` lines claim, without accepted ones and those the task compares."""
+    from rva_headers import compact_claims
+    unit = Path(root) / task['compiled']
+    claimed = {rva for path in (unit, unit.with_suffix('.h')) if path.is_file()
+               for rva, _name in compact_claims(path.read_text(encoding='utf-8', errors='replace'))}
+    left = claimed - {parse_rva(fn['rva']) for fn in task['functions']}
+    if not left:
+        return []
+    try:
+        accepted = {fn['rva'] for fn in inventory(root)['functions'] if fn['status'] == 'matched'}
+    except (OSError, ValueError, KeyError):
+        return []  # advice only: without the inventory an accepted function cannot be told from a skipped one
+    return sorted(left - accepted)
+
+
 def compare_function(ctx, root, tdir, task, fn, built, recipe_rel, exe, target, fdir):
     """Compare one function of a compiled unit with the comparator; the report is written to `fdir`."""
     import verify_function
@@ -3698,7 +3726,10 @@ def compare_function(ctx, root, tdir, task, fn, built, recipe_rel, exe, target, 
     else:
         verify_function.run(fdir / 'task-file.json', built['object'], built['build_record'], exe,
                             fdir / 'report.json', diag)
-    return json.loads((fdir / 'report.json').read_text())
+    report = json.loads((fdir / 'report.json').read_text())
+    if report.get('reason') == 'eh-data-mismatch':
+        report['eh_note'] = eh_field_note(diag)
+    return report
 
 
 def retry_under_alternatives(ctx, root, tdir, task, recipe, results, exe, target, tool, out):
@@ -3941,7 +3972,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     timer.lap('bind')
     task = json.loads((tdir / 'task.json').read_text())
     task['recipe'] = recipe
-    results, current = [], {}
+    results, current, eh_notes = [], {}, {}
     for fn in task['functions']:
         rva = parse_rva(fn['rva'])
         fdir = out / f'0x{rva:x}'
@@ -3950,6 +3981,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             report = compare_function(ctx, root, tdir, task, fn, built, recipe, exe, target, fdir)
         m = re.search(r'at \+0x([0-9a-f]+)', report.get('detail') or '')
         cov = report.get('coverage') or {}
+        eh_notes[f'0x{rva:x}'] = report.get('eh_note')
         internal = 'internal_identity' in (report.get('function') or {})
         symbol = (report.get('function') or {}).get('symbol') if internal else fn['symbol']
         results.append({'rva': f'0x{rva:x}', 'name': fn.get('community_name'), 'result': report.get('result'),
@@ -4002,6 +4034,14 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             f'{size} (attempts: {r["attempts"]})')
         if r['result'] != 'pass':
             say(f'    hint: {r["hint"]}')
+        if eh_notes.get(r['rva']) and not (quiet or ctx.as_json or ctx.redact):
+            # Printed, not said: `say` keeps its lines, and they reach --json output.
+            print(f'    exception table: {eh_notes[r["rva"]]} (for your eyes; do not paste it)', flush=True)
+    own_unit = draft_rva is None and not task.get('contrib', {}).get('practice')
+    if own_unit and (skipped := uncompared_claims(root, task)):
+        more = f' and {len(skipped) - 5} more' if len(skipped) > 5 else ''
+        say(f'  not compared: {", ".join(hex(v) for v in skipped[:5])}{more} (claimed in the unit, not in this task). To compare '
+            f'functions of one class together, name them all: {ctx.cli} start 0x<rva> 0x<rva> ...')
     for line in retry_notes:
         say('  ' + line)
     for line in bind_lines:
