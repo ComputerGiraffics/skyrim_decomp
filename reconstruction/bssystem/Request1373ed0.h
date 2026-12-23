@@ -9,7 +9,7 @@
 // Callee1309ae0: GUESS(low); as in the merged Obj1382270.h, but with the text that it returns as its return type
 // SetDefaultHeaders13d4000, Function13d4070, SetHeader13d4050, SetHeader13d41b0, SetHeader13d4890: GUESS(low); the merged units for these addresses have placeholder owners
 // kPathPrefix01, kPathPrefix0A, kPathPrefix10, kPathPrefix13: GUESS(low); after kPathPrefixId in the merged RefreshSessionRequest1413ff0.h, which has one of the same values
-// kPriority, kTextNumber: GUESS(low); numbers whose meaning is not known
+// kPriority, kTextNumber: GUESS(low); the names are guesses, what the two numbers mean is not established
 // g_path1afa908, g_path1b21428, g_path1b068f8, g_path1b06918, g_path1b115b0, g_contentType1af2398, g_name1b04038, g_name1b04048, g_name1b06fb0, g_name1b116f0, g_value1b116e8: GUESS(low); texts of the image, named by address
 // a_request, a_value, a_body, a_name, a_field, a_number, a_text, a_callback: GUESS(low)
 #pragma once

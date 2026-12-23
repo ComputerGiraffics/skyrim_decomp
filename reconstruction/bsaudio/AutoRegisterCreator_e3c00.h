@@ -6,7 +6,7 @@
 // BSAudio, BSFixedStringCI, BSNullImplAudio, BSTCreateFactoryManager, AutoRegisterCreator: EXE_RTTI
 // GetSingleton, AudioFactoryManager, instance: GUESS(low)
 // factories: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name BSTFactoryManager uses there
-// CreatorTable88820, NoOpPreviousValueFunctor, BSTScatterTableKernel: from skyrim_shared/pathfinding/AutoRegisterCreator_88820.h and the headers it includes, labelled there
+// CreatorMap88820, CreatorTable88820, NoOpPreviousValueFunctor, BSTScatterTableKernel: from skyrim_shared/pathfinding/AutoRegisterCreator_88820.h and the headers it includes, labelled there
 #pragma once
 
 #include <cstddef>

@@ -14,5 +14,7 @@ constexpr std::uint32_t kLandTextureContext = 0x65;
 void TESLandTexture::Function2b70a0(TESGrass* a_grass)
 {
     AutoMemContext context(kLandTextureContext);
-if (a_grass) { textureGrassList.Remove(a_grass, nullptr, nullptr); }
+    if (a_grass) {
+        textureGrassList.Remove(a_grass, nullptr, nullptr);
+    }
 }

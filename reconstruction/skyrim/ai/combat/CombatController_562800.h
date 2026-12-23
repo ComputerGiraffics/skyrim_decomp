@@ -23,8 +23,7 @@ class CombatAimController;
 class BSAutoLock
 {
 public:
-    // noexcept: as the merged bscore/BSSpinLockGuard_199fa0.h declares it; the exception data of the three callers covers the later
-    // call that grows the array, but not the call to this constructor. The spelling of the specification is a guess, as it is there
+    // noexcept: a guess, as the merged bscore/BSSpinLockGuard_199fa0.h declares it
     explicit BSAutoLock(BSSpinLock* a_lock) noexcept;  // callee at 0x199fa0
 
     // Gives the lock back.
