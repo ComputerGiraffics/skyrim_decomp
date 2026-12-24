@@ -299,6 +299,12 @@ that have been quiet for 3 hours or have lacked a `tools/` change for 12. It dro
 days, and deletes `/update` comments that are more than a day old; a bot's own comment names the last command it took
 and what came of it. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
 
+When the poll loop starts no new turn, or a status update does not finish, for about 10 minutes beyond any wait the
+loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
+posts one line on the board issue; it stops and restarts nothing.
+The bot does nothing while its host sleeps, so keep the host awake (on macOS, for example with `caffeinate -i`); the
+watchdog only logs how long it slept, and only on macOS and Linux hosts.
+
 ### Merged functions without a record
 
 A merge and its records are two steps when the bot could not write both in one commit, and the second one can fail.

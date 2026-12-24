@@ -82,12 +82,14 @@ import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
 import bot_sources  # noqa: E402
+import bot_stall  # noqa: E402
 import bot_status  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
 import record_store  # noqa: E402
 import symbol_map  # noqa: E402
 import target_hash_store  # noqa: E402
+import tool_closure  # noqa: E402
 import drafter_claim  # noqa: E402
 import pr_bot_usage  # noqa: E402
 import duplicate_rva  # noqa: E402
@@ -147,7 +149,10 @@ SESSION_POLL = 2  # seconds between looks for a session reviewer's answer
 # What the chart jobs push to main, mostly right after a landing. No record or check of a landing reads these.
 CHART_FILES = ('LEADERBOARD.md', 'data/contributors.json', 'docs/leaderboard.svg', 'docs/progress-trend.svg',
                'docs/summary.svg', 'docs/milestones/')
-CHART_RACES = 5  # times one finished landing is moved onto a main that only got new charts
+# Docs that writing a landing's records reads or rewrites; every other file under docs/ and tests/ is only read by people
+# and by CI.
+RECORD_DOCS = ('docs/progress', 'docs/cookbook', 'docs/matching-cookbook.md', 'docs/verification.md')
+CHART_RACES = 5  # times one finished landing is moved onto a main whose new files leave its records as they are
 # Session-only read-only permissions for headless `agy`: allow workspace + `.local/` reads, deny writes/shell/net/MCP.
 AGY_SETTINGS = json.dumps({
     'toolPermission': 'request-review',
@@ -9504,12 +9509,12 @@ class Bot:
                 self.step(number, head, 'land-push')
                 if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
                     return True
-                # Lost the race to another push. The finished commit only moves onto a main that got nothing but new
-                # charts; anything else can change what the records say, so they are built again on the new main.
+                # Lost the race to another push. The finished commit only moves onto a main whose new files the records
+                # do not depend on (`keeps_records`); after anything else they are built again on the new main.
                 git('fetch', '--quiet', 'origin', 'main')
                 newer = git('rev-parse', 'origin/main').stdout.decode().strip()
                 moved = git('diff', '--name-only', '--no-renames', '-z', main, newer).stdout.decode(errors='replace')
-                if newer == main or not all(name.startswith(CHART_FILES) for name in moved.split('\0') if name):
+                if newer == main or not keeps_records([name for name in moved.split('\0') if name], tree):
                     break
                 git('checkout', '--quiet', '--force', '-B', 'land', newer)
                 if git('cherry-pick', squash, check=False).returncode:
@@ -9582,6 +9587,27 @@ def record_failure(done):
     """Keep a sanitized error from record.py, including failures before it prints its JSON result."""
     detail = stderr_tail(done.stderr or b'', 300) or stderr_tail(done.stdout or b'', 300) or 'no output'
     return f'exit {done.returncode}: {detail}'
+
+
+def keeps_records(names, tree):
+    """True when none of the files `names` that main changed can alter the records of a finished landing.
+
+    `tree` is a checkout of the main they were written on. Anything not known to be harmless counts as a change:
+    sources, data, reports, build settings and every tool the record step or its symbol binder can load.
+    The binder's imports reach contrib.py, which holds every contributor command: that file counts, what it loads
+    for those commands does not.
+    """
+    rest = [name for name in names if not name.startswith((*CHART_FILES, 'tests/'))
+            and not (name.startswith('docs/') and not name.startswith(RECORD_DOCS))]
+    if not rest:
+        return True
+    if not all(name.startswith('tools/') and name.endswith('.py') for name in rest):
+        return False
+    tools = Path(tree) / 'tools'
+    cuts = tool_closure.CUT_EDGES | {(path.stem, 'contrib') for path in tool_closure.python_files(tools)}
+    used = (tool_closure.closure(tools, ('record', 'cookbook_rank')) | {'contrib.py'}
+            | tool_closure.closure(tools, ('bind',), cuts))
+    return {'record.py', 'verifier/bind.py'} <= used and used.isdisjoint(name.removeprefix('tools/') for name in rest)
 
 
 def refused_by_record(stdout):
@@ -10699,10 +10725,14 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     )
     pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool = executors
     forced_restart = False
+    dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None))
+    sleep = dog.resting('the poll loop', sleep)  # every wait of the loop goes through here
+    dog.start()
     try:
         turn = 0
         while rounds is None or turn < rounds:
             turn += 1
+            dog.beat('the poll loop')
             for number in [n for n, f in inflight.items() if f.done()]:
                 del inflight[number]
                 fast_lanes.pop(number, None)
@@ -10745,7 +10775,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 watched = time.time()
                 watch_job = watch_pool.submit(watch_main, watcher)
             if board is not None and (board_job is None or board_job.done()) and board.due():
+                dog.beat('the status update')
                 board_job = board_pool.submit(board.tick, draining or timer_draining)
+                board_job.add_done_callback(lambda _: dog.done('the status update'))
             if draining:
                 sleep(min(interval, DRAIN_TICK, max(0.0, drain_timeout - drained)))
                 continue
@@ -10955,12 +10987,15 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         print(f'{stamp()} poll: PR #{number}: no issue filed about the fault: {error_signature(exc)}',
                               file=sys.stderr, flush=True)
             sleep(interval)
+        dog.done('the poll loop')
         if not forced_restart:
             for future in list(inflight.values()):
                 future.result()
     finally:
+        dog.done('the poll loop')  # finishing the running work is not a loop that hangs
         for ex in executors:
             ex.shutdown(wait=not forced_restart, cancel_futures=forced_restart)
+        dog.stop()
         if board is not None:
             board.keep_work()
     if forced_restart and force_exit is not None:
@@ -11353,7 +11388,9 @@ def main(argv=None):
         if issue and not a.dry_run:
             try:
                 running = bot.code_sha if bot_status.SHA.fullmatch(bot.code_sha or '') else None
-                board = bot_status.Board(bot_status.gh_api(bot.run), issue, bot.login, bot.work, running, watcher,
+                # claim_control: a board write is no PR write, so a claim the loop holds must not gate it.
+                post = functools.partial(bot.run, claim_control=True)
+                board = bot_status.Board(bot_status.gh_api(post), issue, bot.login, bot.work, running, watcher,
                                          board_mode(a.restart_on, a.restart_after, held, watcher),
                                          name=os.environ.get('SR_BOT_NAME', '').strip() or None,
                                          summary=lambda: work_summary(bot))

@@ -72,6 +72,7 @@ import re
 import sys
 from pathlib import Path
 
+from placeholder_names import PLACEHOLDERS
 import progress_io
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,15 +91,6 @@ def is_match(rule, code):
 COMPARED_LINE = re.compile(r'^//[ \t]*0x([0-9a-fA-F]+)[ \t]+(\S+)', re.M)
 INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"\n]+)"', re.M)
 
-# Project profile (docs/code-rules.md): names that are open naming work (R7).
-PLACEHOLDERS = (
-    re.compile(r'\b(?:FUN|DAT|LAB|sub|loc|off|unk|field|local|param)_[0-9A-Fa-f]+\b'),
-    re.compile(r'\b(?:Unk|Func|Function|Slot|Sub)_?[0-9A-Fa-f]+\b'),
-    re.compile(r'\bunk(?:nown)?[0-9A-Fa-f]{2,}\b'),
-    re.compile(r'\b[iupcbl]Var\d+\b|\b(?:temp|ptr|result|var|v)\d+\b'),
-    # An address-derived name: an identifier that ends in six to eight hex characters, one a digit.
-    re.compile(r'\b[A-Za-z_][A-Za-z_]*?_?(?=[0-9a-fA-F]*[0-9])[0-9a-fA-F]{6,8}\b'),
-)
 PAD_NAME = re.compile(r'^_?pad(?:ding)?[0-9A-Fa-f_]*$', re.I)
 
 BYTE_TYPE = (r'(?:const\s+)?(?:(?:unsigned|signed)\s+)?(?:char|BYTE|byte|std::byte|(?:std::)?u?int8_t|u8|s8|UInt8|SInt8)'

@@ -12,8 +12,10 @@ sys.path.insert(0, str(ROOT / 'tests'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import build_index  # noqa: E402
 import build_leaderboard  # noqa: E402
+import claimable  # noqa: E402
 import record  # noqa: E402
 import record_store  # noqa: E402
+from scoped_memo import memoized  # noqa: E402
 from check import validate  # noqa: E402
 from check import DIGEST_METHOD  # noqa: E402
 from digest_v2 import tu_digest  # noqa: E402
@@ -41,6 +43,23 @@ class RecordTests(GateFixture, unittest.TestCase):
     def apply(self, rvas=None, **kw):
         return record.apply(self.root, 'synthetic-fixture', rvas or [self.fn['rva']], BLOB,
                             model='gpt-6.1-terra', task_id='pr-bot-1-abcd', **kw)
+
+    def test_the_target_hashes_are_loaded_once_and_the_bounds_resolved_once_for_all_functions(self):
+        loads, resolved = [], []
+        real_validate, real_resolve = record.validate_match, claimable.resolve_many
+
+        def validate_match(*args):
+            for _ in range(2):  # as the checks of two functions would
+                memoized('target hashes', lambda: loads.append(1))
+            return real_validate(*args)
+
+        with mock.patch.object(record, 'validate_match', validate_match), \
+                mock.patch.object(claimable, 'resolve_many', lambda *a, **k: resolved.append(1) or real_resolve(*a, **k)):
+            out = self.apply([self.fn['rva'], 0x7770, 0x7780])
+        self.assertEqual(out['recorded'], [self.fn['rva']])
+        self.assertEqual(out['refused'], {0x7770: 'not in inventory', 0x7780: 'not in inventory'})
+        self.assertEqual(len(loads), 1)
+        self.assertEqual(len(resolved), 1)
 
     def test_rows_point_at_their_own_report_and_validate(self):
         out = self.apply()

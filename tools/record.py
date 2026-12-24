@@ -36,6 +36,7 @@ import progress_io  # noqa: E402
 from claims import ClaimIntervals  # noqa: E402
 import record_store  # noqa: E402
 from scoped_memo import memo_scope  # noqa: E402
+from check_source_digest import source_digest_cache  # noqa: E402
 import symbol_map  # noqa: E402
 from check import _json_or_none  # noqa: E402
 from digest_v2 import review_binds  # noqa: E402
@@ -148,7 +149,6 @@ def build_match_records(root, jobs, out):
     """`build_match_record` for each [task directory, CI row] of `jobs` in one process, which loads the tools and the
     target manifest and lists each source folder once. A refused one is reported and left without a record; the others
     go on."""
-    from check_source_digest import source_digest_cache
     with memo_scope(), source_digest_cache():
         for task_dir, ci_run in jobs:
             try:
@@ -221,6 +221,7 @@ def _patch_index(root, fns):
     return True
 
 
+@source_digest_cache()  # one tree for all functions: the target hashes and the source folders are read once
 def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, records=None, when=None, drafter=None,
           credits=None):
     """Record what the validator accepts. Returns {'recorded': [rva], 'refused': {rva: reason}, 'files': [...]}.
@@ -235,7 +236,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
     out = {'recorded': [], 'refused': {}, 'files': []}
     expected = []  # what the recorded functions must resolve to once folded
     changed, created = [], set()
-    table = []
+    published = None
     inventory_ranges = None
     last_created_end = 0
     for rva in sorted(set(rvas)):
@@ -245,9 +246,9 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
         else:
             # Published bounds make a function claimable without bulk mapping; its entry is made here,
             # and only if the validator then accepts the match.
-            if not table:
-                table.append(private_table(root, rvas))
-            fn = claimable.resolve(root, build_id, rva, set(by_rva), table[0])
+            if published is None:
+                published = claimable.resolve_many(root, build_id, set(rvas) - set(by_rva), private_table(root, rvas))
+            fn = published.get(rva)
             if fn is None:
                 out['refused'][rva] = 'not in inventory'
                 continue

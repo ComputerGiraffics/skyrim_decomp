@@ -345,6 +345,30 @@ class LandWithRecordsTests(WorkDir):
         self.assertEqual(sorted(names), ['reconstruction/U.cpp', 'reports/0x1000.json'])
         self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', 'main^1'))
 
+    def test_a_landing_that_lost_to_docs_or_tests_keeps_its_records(self):
+        for i, name in enumerate(('docs/code-rules.md', 'tests/test_x.py')):
+            with self.subTest(name=name):
+                if i:
+                    self.setUp()
+                ran = self.racing(name)
+                self.assertTrue(self.land())
+                self.assertEqual(len(ran), 1)
+                self.assertIn(name, git(self.origin, 'ls-tree', '-r', '--name-only', 'main').split())
+
+    def test_only_files_the_record_step_cannot_read_keep_the_records(self):
+        root = Path(__file__).resolve().parents[1]
+        for names in ([], ['docs/summary.svg', 'docs/go.md', 'tests/test_x.py'], ['tools/pr_bot.py'], ['tools/callers.py'],
+                      ['tools/check_code_rules.py']):
+            self.assertTrue(pr_bot.keeps_records(names, root), names)
+        for name in ('tools/record.py', 'tools/record_store.py', 'tools/check.py', 'tools/symbol_map.py', 'tools/ci_confirmation.py',
+                     'tools/build_progress_svg.py', 'tools/cookbook_rank.py', 'tools/verifier/bind.py',
+                     'tools/ghidra/export_pack.py', 'tools/literal_content.py', 'tools/contrib.py', 'tools/placeholder_names.py', 'tools/toolsets.json', 'docs/progress.svg',
+                     'docs/progress-map.svg', 'docs/cookbook-hits.json', 'docs/matching-cookbook.md', 'docs/verification.md',
+                     'data/progress.json', 'reports/b/packs/match-000.xz', 'reconstruction/INDEX.md', 'builds/target.json',
+                     'licenses/x.txt', '.github/workflows/pr-check.yml'):
+            self.assertFalse(pr_bot.keeps_records(['docs/go.md', name], root), name)
+        self.assertFalse(pr_bot.keeps_records(['tools/callers.py'], root / 'docs'))  # no record.py to judge by
+
     def test_a_landing_that_lost_to_anything_else_builds_its_records_again(self):
         for i, name in enumerate(('reconstruction/W.cpp', 'data/other.json')):
             with self.subTest(name=name):
