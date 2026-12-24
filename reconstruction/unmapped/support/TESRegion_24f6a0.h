@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_b_o2.cpp:85
 // Adapted bodies: Function24f6a0, from src/f4staging/f4blk_140280000_b_o2.cpp (0x14028b620) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dad3c0.cpp:228 resembles TestFlagBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm, GetFile, AddCompileIndex, LookupByID, SetInitialized, formFlags, FormID, TESFile: from skyrim_shared/actors/BGSBodyPartData_38b5d0.h, labelled there
 // TESWorldSpace, Function30dc50: from skyrim_shared/world/TESWorldSpace_30db60.h, labelled there
 // g_dataHandler219ded8: from bsmain/TES_1a2520.h, labelled there

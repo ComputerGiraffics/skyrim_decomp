@@ -4,6 +4,11 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_b_o2.cpp:209
 // Adapted bodies: NiTriShapeData_f1f0a0::CalculateNormals, from src/f4staging/f4blk_141bd0000_b_o2.cpp (0x141bdb220) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140df0000_4_o2.cpp:54 resembles ReciprocalLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nicapsulesphereintersector.cpp:95 resembles Difference (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nicollision/nicapsulesphereintersector.cpp:109 resembles Difference (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:19243 resembles Cross (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410e0b20.cpp:359 resembles Cross (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0xf1f0a0 NiTriShapeData_f1f0a0::CalculateNormals
 // CI hash: 0xf1f0a0 ?CalculateNormals@NiTriShapeData_f1f0a0@@UEAAXXZ
 #include "Ownerf1f0a0_f1f0a0.h"
