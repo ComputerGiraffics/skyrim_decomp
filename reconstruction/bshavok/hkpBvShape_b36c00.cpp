@@ -11,8 +11,8 @@
 
 // NOTE: only one timer is started here; hkTimerSplitList is the shared helper that writes such a command.
 
-// Casts the ray against the child shape, one level further down in the list of shape keys. When the child is hit, its key on that
-// level is 0, for the only child.
+// Casts the ray against the child shape, one level further down in the list of shape keys. When the child is hit, the key on
+// this shape's own level becomes 0, for the only child.
 hkBool hkpBvShape::CastRayImpl(const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output) const
 {
     hkTimerSplitList(g_timer19e6c50);

@@ -29,7 +29,7 @@ static_assert(sizeof(IconRef1601950) == 0x8, "IconRef1601950 size");
 class LoadOrderEntry : public UI_element
 {
 public:
-    // guess: the kind that a row reports about itself; UI_element's own constructor stores another value there first.
+    // guess: the kind that a row reports about itself.
     static constexpr std::uint32_t kEntryKind = 3;
 
     explicit LoadOrderEntry(UI_element* a_parent);  // compared: 0x1601950

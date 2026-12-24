@@ -10,7 +10,7 @@
 // Checks that each stored key can be reached by probing from its hash slot.
 hkBool hkMapBase_ac55d0::isOk() const
 {
-    for (std::int64_t i = 0; i <= m_hashMod; ++i)
+    for (std::int32_t i = 0; i <= m_hashMod; ++i)
     {
         if (m_elem[i].key != static_cast<std::uint64_t>(-1))
         {

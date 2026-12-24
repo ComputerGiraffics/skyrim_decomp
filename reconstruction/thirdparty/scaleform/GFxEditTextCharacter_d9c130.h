@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Scaleform::GFx::Text::EditorKit: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxEditTextCharacter, GFxEditTextCharacter::Functiond9c130, document, TextDocViewd9c130, editorKit: GUESS(low) STANDIN; the class as in the merged units of its neighbours, and the image carries no RTTI for it
-// EditorKit::flags, EditorKit::kFlag80, unk000, unk00, kit, a_set: GUESS(low)
+// EditorKit::flags, EditorKit::kFlag80, SetFlag80, ClearFlag80, unk000, unk00, kit, a_kit, a_set: GUESS(low)
 #pragma once
 
 #include <cstddef>

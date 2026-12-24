@@ -19,7 +19,8 @@ extern int                g_styleIndex369acb4;  // 0x369acb4
 extern const Local15e0e00 g_styles20db6f0[];    // 0x20db6f0
 
 // Presumably starts the context with a style. Callee at 0x1180d70, declared only; the merged Obj15e0e00.h declares it with two more
-// arguments, which this function does not pass.
+// arguments, which this function does not set. The form with two is
+// presumably right: the function there only hands on arguments of its own.
 void Callee1180d70(void*, const Local15e0e00*);
 
 // Makes the shared context active with the chosen style, unless it is active already.

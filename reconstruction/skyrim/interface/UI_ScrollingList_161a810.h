@@ -35,7 +35,8 @@ public:
 };
 static_assert(sizeof(UI_element) == 0x50, "UI_element size");
 
-// An entry of the list.
+// An entry of the list. Partial view with the slots that the calls need; the merged UI_listEntry_1452c0.h gives the full size, 0x148, but
+// only the destructor.
 class UI_listEntry : public UI_element
 {
 public:

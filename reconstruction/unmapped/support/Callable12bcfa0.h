@@ -19,7 +19,8 @@ struct CallbackParams12bcfa0
 {
     // Callee at 0x12bbd10, declared only: the merged Obj12bbd10.h shows it as a member function without a real name. guess: it takes the
     // text of a_other over, so it is the move constructor.
-    // noexcept: both functions that 0x12bbd10 calls, 0x128b220 and 0x12811d0, are marked as noexcept in their exception data.
+    // noexcept: inferred. The exception data of the compared caller has no unwind state for this call, which a constructor that may throw
+    // would need, and both functions that 0x12bbd10 calls, 0x128b220 and 0x12811d0, are marked as noexcept in their own.
     CallbackParams12bcfa0(CallbackParams12bcfa0&& a_other) noexcept;
 
     void*         unk000;                // 000
