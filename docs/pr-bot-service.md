@@ -195,6 +195,27 @@ When Claude reports a used-up usage limit with a reset time, Claude reviews stop
 sooner; with Codex as the first reviewer it waits for whichever is back first. Any other account failure pauses that
 reviewer, Claude or Codex, for 30 minutes. The `agy` backend has no pause.
 
+### One PR from a desktop session
+
+`python3 tools/pr_bot_service.py --config FILE session NUMBER` takes one function PR through the same steps as the
+bot: both hosts, the review, the records and the merge. It needs the config and an operator with Maintain access, but no
+installed service, and it calls no model program. The code is that of the checkout you start it from, so use
+a clean, current `origin/main`; the state stays in the checkout the config names.
+
+When a review is due it prints `REVIEW NEEDED` with a prompt file, an answer file, a working directory and a
+model ID, and waits up to 50 minutes, so run it in the background. Give these to one fresh-context reviewer subagent of that model, which must not
+have drafted or reviewed the PR before:
+
+> Read the whole prompt file and follow it, with the working directory it needs being the one given. Write the JSON
+> object it asks for to the answer file, with one more top-level key `"model"` holding your own exact model ID. Write
+> nothing else.
+
+The session that runs the command never writes or edits an answer. An answer counts only for the PR head and the exact
+prompt it is named after, must name the expected model and give a verdict for every function; otherwise the run says why and goes on
+waiting. The acceptance rule is unchanged. After an interruption, run the same command again: finished steps and usable
+answers are kept. It refuses to start while the service or another session uses the scratch tree. `session` is not a
+backend for the polling bot.
+
 ### Your own PRs
 
 A bot ignores PRs opened by the account it runs under; another maintainer's bot takes them. Set `SR_BOT_OWN_PRS=1` in

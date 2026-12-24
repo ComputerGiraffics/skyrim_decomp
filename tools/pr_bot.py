@@ -140,7 +140,9 @@ CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-6'
 AGY_BIN = shutil.which('agy') or 'agy'
 AGY_REVIEW_MODEL = 'gemini-4-neon-high'
 AGY_EFFORT_SUFFIX = re.compile(r'-(?:low|medium|high|xhigh|max)$')
-REVIEW_BACKENDS = ('codex', 'claude', 'agy')
+# `session` starts no program: the prompt goes to a file and a reviewer subagent of a desktop session answers it.
+REVIEW_BACKENDS = ('codex', 'claude', 'agy', 'session')
+SESSION_POLL = 2  # seconds between looks for a session reviewer's answer
 # Session-only read-only permissions for headless `agy`: allow workspace + `.local/` reads, deny writes/shell/net/MCP.
 AGY_SETTINGS = json.dumps({
     'toolPermission': 'request-review',
@@ -151,7 +153,7 @@ AGY_SETTINGS = json.dumps({
 }, separators=(',', ':'))
 # One review call is bounded by the model's context and the call timeout, so a big PR is reviewed in
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
-REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'claude': 120, 'agy': 40}  # 120 was measured with Claude only
+REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'claude': 120, 'agy': 40, 'session': 120}  # 120 was measured with Claude only
 REVIEW_CHUNK_WORKERS = 6
 FNV_INDEX = '.local/analysis/fnv_index.jsonl'
 CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure that names no reset time
@@ -391,6 +393,25 @@ def reviewer_model_id(reviewer):
     if not reviewer or reviewer == 'codex':
         return REVIEW_MODEL
     return reviewer
+
+
+def session_answer_problem(text, prompt, model):
+    """Why a session reviewer's answer cannot be used, or None. The verdicts themselves are never judged here."""
+    try:
+        value, _ = json.JSONDecoder().raw_decode(text[text.index('{'):])
+    except ValueError:
+        return 'it holds no complete JSON object'
+    if value.get('model') != model:
+        return f'"model" is {value.get("model")!r}, expected {model!r}'
+    asked = re.search(r'^Functions under review: (.+)$', prompt, re.M)
+    if asked:
+        rows = value.get('functions')
+        rows = rows if isinstance(rows, dict) else {}
+        missing = [r for r in asked[1].split(', ') if not isinstance(rows.get(r), dict)
+                   or rows[r].get('verdict') not in ('approve', 'reject')]
+        if missing:
+            return f'{len(missing)} function(s) have no verdict: {", ".join(missing[:5])}'
+    return None
 
 
 def exposure_notice(backend='codex'):
@@ -3559,8 +3580,46 @@ class Bot:
         Path(out).write_text(text)
         return text, model
 
+    def run_session(self, prompt, out, effort=None):
+        """Hand the prompt to the desktop session as a file and wait for the answer file its reviewer writes.
+
+        The file name holds the name of `out` (PR, head and part) and the prompt's SHA-256, so an answer is only ever
+        used for the head and the exact prompt it was written for, and one that is already there is used at once.
+        The prompt alone is not enough: those of the notes and findings lanes name files without their text. The run keeps its scratch tree meanwhile: the reports and
+        packs the prompt names stay in place. No program is started and no other backend is tried.
+        """
+        model = self.config.get('review_model') or CLAUDE_REVIEW_MODEL
+        sha = hashlib.sha256(prompt.encode()).hexdigest()
+        folder = self.work / 'session'
+        folder.mkdir(parents=True, exist_ok=True)
+        # A repeat of the same prompt (review_incomplete) needs an answer of its own.
+        name = f'{Path(out).stem}-{sha}' + (f'-{effort}' if effort else '')
+        question, answer = folder / f'{name}.prompt.txt', folder / f'{name}.answer.json'
+        question.write_bytes(prompt.encode())
+        print(f'{stamp()} REVIEW NEEDED\n  prompt: {question.resolve().as_posix()}\n'
+              f'  answer: {answer.resolve().as_posix()}\n  working directory: {Path(self.tree).resolve().as_posix()}\n'
+              f'  model: {model}', flush=True)
+        deadline, told = time.monotonic() + self.config['model_timeout'], None
+        while True:
+            try:
+                text = answer.read_text(encoding='utf-8')
+                problem = session_answer_problem(text, prompt, model)
+            except FileNotFoundError:
+                problem = None
+            except (OSError, UnicodeDecodeError) as exc:
+                problem = f'it cannot be read ({type(exc).__name__})'
+            else:
+                if problem is None:
+                    return text, model
+            if problem and problem != told:
+                print(f'{stamp()} answer not usable yet: {problem}', flush=True)
+                told = problem
+            if time.monotonic() >= deadline:
+                raise Waiting(f'no usable session review for prompt {sha[:12]}' + (f' ({problem})' if problem else ''))
+            time.sleep(SESSION_POLL)
+
     def run_model(self, prompt, out, effort=None):
-        """One review via the configured backend (`codex` with Claude fallback, `claude`, or `agy`).
+        """One review via the configured backend (`codex` with Claude fallback, `claude`, `agy`, or `session`).
 
         A review verdict or malformed output is never a failure here; only the invocation is judged. An account or
         capacity failure (or a missing binary) pauses that reviewer for every slot; a timeout is a property of the
@@ -3568,7 +3627,10 @@ class Bot:
         if self.dry_run:
             raise WouldSpend('review')
         backend = review_backend_name(self.config.get('review_backend'))
-        if backend == 'agy':
+        if backend == 'session':
+            text, reviewer = self.run_session(prompt, out, effort=effort)
+            Path(out).write_text(text, encoding='utf-8')
+        elif backend == 'agy':
             text, reviewer = self.run_agy(prompt, out, effort=effort)
         elif backend == 'claude':
             text, reviewer = self.run_claude(prompt, out, model=self.config.get('review_model') or CLAUDE_REVIEW_MODEL)
@@ -9841,6 +9903,22 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
                      force_exit, clock, board)
 
 
+@contextlib.contextmanager
+def session_lock(work):
+    """True while this process alone may use the scratch trees: no polling bot and no other session run has them."""
+    with open(work / 'poll.lock', 'a+') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            yield False
+            return
+        try:
+            clear_git_locks(work)
+            yield True
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
 def clear_git_locks(work):
     """Remove the `index.lock` a killed git left in a scratch tree; every checkout in that tree fails until it is gone.
     Only for the holder of poll.lock, before its first git command. A manual `pr_bot.py pr NUMBER` shares the first tree
@@ -10508,7 +10586,10 @@ def main(argv=None):
         print(f'pr-bot: {exc}', file=sys.stderr)
         return 1
     bot.work.mkdir(parents=True, exist_ok=True)
+    session = bot.config['review_backend'] == 'session'
     if a.poll:
+        if session:
+            p.error('SR_REVIEW_BACKEND=session works on one PR at a time (`pr NUMBER`), never with --poll')
         signal.signal(signal.SIGTERM, stop_on_sigterm)
         if a.drain_timeout is not None and a.drain_timeout < 0:
             p.error('--drain-timeout must not be negative')
@@ -10563,7 +10644,11 @@ def main(argv=None):
     pr = bot.gh_json('pr', 'view', str(a.number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')
     if a.head:
         pr['headRefOid'] = a.head
-    with bot.pr_lock(a.number) as mine:
+    with session_lock(bot.work) if session and not a.dry_run else contextlib.nullcontext(True) as alone, \
+            bot.pr_lock(a.number) as mine:
+        if not alone:
+            print('a running bot or another session uses the scratch tree; try again when it is done', file=sys.stderr)
+            return 1
         if not mine:
             print(f'pr {a.number} is being processed by another run', file=sys.stderr)
             return 1
@@ -10572,6 +10657,11 @@ def main(argv=None):
                 print(json.dumps(bot.process(pr, base=a.base), indent=1))
         except pr_claims.ClaimError as exc:
             print(f'pr-bot: {exc}', file=sys.stderr)
+            return 1
+        except (Stop, Rejected) as exc:
+            if not session:
+                raise
+            print(f'pr-bot: {type(exc).__name__}: {exc}', file=sys.stderr)
             return 1
     return 0
 
