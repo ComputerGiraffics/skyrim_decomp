@@ -13,7 +13,8 @@ inline void SavePoint(BGSSaveGameBuffer* a_buffer, const NiPoint3& a_point)
     a_buffer->SaveDataEndian(&a_point, sizeof(NiPoint3), sizeof(float), 0);
 }
 
-// Writes the state of the search, the result, the last value and point, and an empty object at the end.
+// Writes the state of the search, the result, the last value and point, and an empty object at the end. The member unk34 of the
+// search data is not written.
 void CombatCoverSearch::SaveGame(BGSSaveGameBuffer* a_buffer)
 {
     CombatObject::SaveGame(a_buffer);

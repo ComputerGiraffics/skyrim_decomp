@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below. InitializeData follows the merged TESObjectARMA_27c110.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The form bases, the model component, the array bases and the CreateImpl body: from TESForm_2636c0.h and ConcreteFormFactory.h, labelled there
-// TESRaceForm, BGSBipedObjectForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because the merged TESObjectARMA.h brings a component base of its own
+// TESRaceForm, BGSBipedObjectForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because no merged header has them on that base
 // TESRaceForm::TESRaceForm, BGSBipedObjectForm::BGSBipedObjectForm: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls both of them ctor
 // TESObjectARMA: STANDIN EXE_RTTI; the product named by the factory's type descriptor, which also gives its bases and their offsets. Declared again because the merged TESObjectARMA_27c110.h leaves its components out
 // TESObjectARMA::TESObjectARMA: EXE_RTTI; the inlined constructor takes its class name

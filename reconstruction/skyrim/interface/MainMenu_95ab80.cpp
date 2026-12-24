@@ -7,8 +7,8 @@
 // Adapted bodies: none
 #include "MainMenu_95ab80.h"
 
-// Asks the main menu's movie to confirm a new game. The text depends on a check of the loaded data, presumably
-// whether mods are in use.
+// Calls a method of the main menu's movie with one of two texts. guess: it asks the player to confirm a new game, and the
+// check of the loaded data that picks the text tells whether mods are in use.
 void MainMenu::Function95ab80()
 {
     FxResponseArgs<1> args;

@@ -9,6 +9,7 @@
 // variableBindingSet, cachedBindables, areBindablesCached, userData, name, id, cloneState: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveTransition_af1980, DelayedTransition_af1980, TransitionReference_af1980, Event_af1980, Bindable_af1980, StateIndexTable_af1980, StateIndexMap_af1980, StringPtr_af1980: GUESS(low) STANDIN; the element and member types, whose class names are not used here
+// StateIndexTable_af1980 and StateIndexMap_af1980 repeat the two table classes of hkTrackerScanSnapshot_ab9340.h, which belong to another class and have no constructor and no allocation functions
 // RefPtr_af1980, OwnedArray_af1980: GUESS(low) STANDIN; the pointer and the array of hkbModifierGenerator_b03a80.h with the destructors those lack
 // Functionaa66b0, a_table, a_allocator: GUESS(low); declared again because the merged FreeFunction_aa66b0.h brings another view of hkMemoryAllocator
 // ~ActiveTransition_af1980: GUESS(low); the callee at 0xaf37a0, which the merged skyrim/ai/Owneraf37a0.h declares as a placeholder method of an unidentified class; here it releases one element of activeTransitions

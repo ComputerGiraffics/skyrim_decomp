@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; TESObjectWEAP::ClearData follows the merged unit for 0x289750; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The form bases and components: from TESForm_2636c0.h; BGSPreloadable, SOUND_LEVEL: from ConcreteFormFactory_264e60.h; AutoMemContext: from bscore/AutoMemContext.h; all labelled there
-// TESObjectWEAP: STANDIN EXE_RTTI; the table of its destructor and its bases. Declared again because the merged weapon headers leave the components out or build them on a component base of their own
+// TESObjectWEAP: STANDIN EXE_RTTI; the table of its destructor and its bases. Declared again because no merged header has it on the form base of TESForm_2636c0.h
 // TESObjectWEAP::~TESObjectWEAP: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESEnchantableForm, TESAttackDamageForm, BGSBlockBashData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because the merged declarations each bring a component base of their own
+// TESEnchantableForm, TESAttackDamageForm, BGSBlockBashData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because no merged header has them on that base
 // TESIcon, TESValueForm, TESWeightForm, BGSMessageIcon, BGSPickupPutdownSounds, BGSEquipType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the icon has no cleanup of its own here, while the TESIcon that ConcreteFormFactory_2734d0.h and ConcreteFormFactory_268480.h bring in declares one, so neither header can be included
 // value, weight, icon, pickupSound, putdownSound, equipSlot, GetDefaultPath, GetEquipSlot, SetEquipSlot, a_slot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // formEnchanting, castingType, amountofEnchantment, GetCastingType, attackDamage, GetAttackDamage, blockBashImpactDataSet, altBlockMaterialType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

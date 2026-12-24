@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; TESObjectBOOK::InitializeData follows the merged unit for 0x27f830; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The form bases, components and the CreateImpl body: from ConcreteFormFactory_268480.h and the headers it includes, labelled there
-// TESObjectBOOK: EXE_RTTI; the product named by the factory's type descriptor. Declared again because the merged book headers build on a form base of their own
+// TESObjectBOOK: EXE_RTTI; the product named by the factory's type descriptor. Declared again because no merged header has it on the form base of TESForm_2636c0.h
 // TESObjectBOOK::TESObjectBOOK: EXE_RTTI; the inlined constructor takes its class name
 // TESObjectBOOK::data, inventoryModel, itemCardDescription, InitializeData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_BOOK, OBJ_BOOK::Teaches, flags, type, teaches, actorValueToAdvance, spell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the flags and the type are kept as plain bytes

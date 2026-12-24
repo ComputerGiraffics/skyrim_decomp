@@ -7,7 +7,7 @@
 // RandomGenerator_acb240: GUESS(low) STANDIN; the object behind pseudoRandomGenerator, which the image gives no class name for
 // kDefaultSeed, startSeed, currentSeed, a_seed: GUESS(low)
 // hkMemoryRouter, allocator58, g_hkMemoryRouterTlsSlot, TlsGetValue: GUESS(low) STANDIN; declared again because the merged views, such as the one in hkReferencedObjectInlineView.h, bring an hkMemoryAllocator that clashes with the one under hkArrayUtil.h
-// RouterHeap_acb240, Allocate, a_numBytes, router, a_rootGenerator, a_data, unk00: GUESS(low)
+// RouterHeap_acb240, Allocate, a_numBytes, router, a_rootGenerator, a_data, a_index, unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>

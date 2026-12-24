@@ -5,7 +5,7 @@
 // TESForm, BaseFormComponent, TESTexture: from TESFaction_3b6190.h and the headers it includes; all labelled there
 // TESWeather: STANDIN EXE_RTTI; the deleting destructor fills slot 0 of its table. Declared again because the merged weather headers leave the destructor out
 // TESWeather::TESWeather, TESWeather::~TESWeather: EXE_RTTI; the empty constructor places the tables in this unit and is not compared
-// TESTexture1024, TESModel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm.h, because the merged declarations each bring a component base of their own
+// TESTexture1024, TESModel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because no merged header has TESTexture1024 on the BaseFormComponent of TESForm.h, or TESModel on it with all members named
 // GetMaxAllowedSize, InitializeDataComponent, ClearDataComponent, CopyComponent, GetModel, SetModel, GetAsModelTextureSwap, a_rhs, a_model: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // model, textures, addons, numTextures, numAddons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator, BSTArrayBase, BSTArray, BSTArrayHeapAllocator::data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because bscore/BSTArray.h has no accessor for the storage; CommonLibSSE-NG has one (data), and the array is tested through it here

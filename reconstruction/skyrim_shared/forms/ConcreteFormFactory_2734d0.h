@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below. InitializeData follows the merged TESObjectLIGH_273a80.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The form bases, model and destructible components, texture bases and the CreateImpl body: from TESForm_2636c0.h, ConcreteFormFactory_322f30.h and ConcreteFormFactory.h, labelled there
-// BGSMessageIcon, TESWeightForm, TESValueForm, BGSEquipType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because the merged BGSMessageIcon_1d9150.h, TESWeightForm.h, TESValueForm.h and BGSEquipType.h each bring a component base of their own
+// BGSMessageIcon, TESWeightForm, TESValueForm, BGSEquipType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because no merged header has them on that base
 // BGSMessageIcon::BGSMessageIcon: GUESS(low); the callee at 0x1d9150
 // TESWeightForm::TESWeightForm, TESValueForm::TESValueForm, BGSEquipType::BGSEquipType: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls each of them ctor
 // GetEquipSlot, SetEquipSlot, a_slot, icon, weight, value, equipSlot, BGSEquipSlot, BGSLensFlare, BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below. InitializeData follows the merged TESAmmo::InitializeData of TESAmmo.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The form bases, the components and the CreateImpl body: from ConcreteFormFactory_2734d0.h, TESForm_2636c0.h, ConcreteFormFactory_322f30.h and ConcreteFormFactory.h, labelled there
-// BGSPickupPutdownSounds: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because the merged BGSPickupPutdownSounds.h brings a component base of its own
+// BGSPickupPutdownSounds: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because no merged header has it on that base
 // BGSPickupPutdownSounds::BGSPickupPutdownSounds: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls it ctor
 // TESAmmo: STANDIN EXE_RTTI; the product named by the factory's type descriptor, which also gives its bases and their offsets. Declared again because the merged TESAmmo.h leaves its components out
 // TESAmmo::TESAmmo: EXE_RTTI; the constructor takes its class name. CrashLogger has no name for 0x268780

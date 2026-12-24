@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:23874 (similar body: BGSProjectile::BGSProjectile; this body follows the image listing)
 // The form bases, components and the CreateImpl body: from TESForm_2636c0.h and ConcreteFormFactory.h, labelled there
-// BGSProjectile: EXE_RTTI; the product named by the factory's type descriptor. Declared again because the merged projectile headers build on a form base of their own
+// BGSProjectile: EXE_RTTI; the product named by the factory's type descriptor. Declared again because no merged header has it on the form base of TESForm_2636c0.h
 // BGSProjectile::BGSProjectile: EXE_RTTI; the inlined constructor takes its class name
 // BGSProjectile::data, muzzleFlashModel, soundLevel, InitializeData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSPreloadable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged declarations bring a component base of their own, which differs from the shared one in TESForm_2636c0.h
+// BGSPreloadable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again with an inline constructor and destructor, which the one on the same component base, in the merged ConcreteFormFactory_25e870.h, does not have; no other merged header has it on that base
 // InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSProjectileData: STANDIN GUESS(low); the type of the data member, named as in the merged BGSProjectile_2660b0.h; declared again because that header keeps most of the data as raw bytes
 // gravity, speed, range, light, muzzleFlashLight, tracerChance, explosionProximity, explosionTimer, explosionType, activeSoundLoop, muzzleFlashDuration, fadeOutTime, force, countdownSound, deactivateSound, defaultWeaponSource, coneSpread, collisionRadius, lifetime, relaunchInterval, decalData, collisionLayer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
