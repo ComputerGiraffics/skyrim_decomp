@@ -35,7 +35,7 @@ class Actor_789a20
 public:
     static constexpr std::uint8_t  kCharacterType = 0x3E;
 
-    // Returns this pointer when the form type is the character type, else null (main's AsActor, bsscript/Actor_a02f90.h, has this form).
+    // Returns this pointer when the form type is the character type, else null (main's AsActor has this form).
     Actor_789a20* AsCharacterType()
     {
         return formType == kCharacterType ? this : nullptr;

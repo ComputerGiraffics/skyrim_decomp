@@ -101,7 +101,7 @@ public:
     // object answers true; else whether Function277a80 of the base object exceeds g_value1b5bfd0.
     bool Function2e9e40();
 
-    // Returns this pointer when the form type is 3E, else null (main's AsActor, bsscript/Actor_a02f90.h, has this form).
+    // Returns this pointer when the form type is 3E, else null (main's AsActor has this form).
     Owner2e9e40* AsType3E()
     {
         return type == kFormType3E ? this : nullptr;

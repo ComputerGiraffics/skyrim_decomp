@@ -8,9 +8,10 @@
 // PlayImpactEffect, afReturnValue, auiOffset, apString, apNodeString, aPickDir, afPickLength, abApplyNodeRotation, abUseNodeLocalRotation: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // BGSImpactManager_369c70: GUESS(low) STANDIN; partial view of BGSImpactManager (skyrim_shared/forms/BGSImpactManager_661bd0.h), which lacks PlayImpactEffect
-// Owner369c70, Function369c70, ScriptData, ScriptLocals, NiPoint3_369c70, x, y, z, unk00, g_point207e540, g_value18121cc, g_text183f048, g_text183f070, g_text183f0b0, g_31dfb70, Script_tls_0x600: GUESS(low)
+// ScriptData, ScriptLocals, g_31dfb70: from unmapped/support/Owner359d10_359d10.h, labelled there
+// Owner369c70, Function369c70, NiPoint3_369c70, x, y, z, g_point207e540, g_value18121cc, g_text183f048, g_text183f070, g_text183f0b0, Script_tls_0x600: GUESS(low)
 // TESObjectCELL, GetbhkWorld: from skyrim_shared/world/TESObjectCELL.h, labelled there
-// ConsoleLog, Function90f1b0: GUESS(low); from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// Function90f1b0: GUESS(low); from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // BGSImpactManager, g_instance31dfd70: from skyrim_shared/forms/BGSImpactManager_661bd0.h, labelled there
 #pragma once
 

@@ -56,7 +56,7 @@ class TESObjectREFR : public TESForm
 public:
     static constexpr std::uint8_t kFormType3E = 0x3E;
 
-    // Returns this pointer when the form type is 3E, else null (main's AsActor, bsscript/Actor_a02f90.h, has this form).
+    // Returns this pointer when the form type is 3E, else null (main's AsActor has this form).
     TESObjectREFR* AsType3E()
     {
         return formType == kFormType3E ? this : nullptr;

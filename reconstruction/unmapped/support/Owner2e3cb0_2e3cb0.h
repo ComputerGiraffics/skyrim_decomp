@@ -20,7 +20,7 @@ public:
     // When the form type is 3E, sets flag 200 when a_set is true and clears it when a_set is false; other types are left alone.
     void Function2e3cb0(bool a_set);
 
-    // Returns this pointer when the form type is 3E, else null (main's AsActor, bsscript/Actor_a02f90.h, has this form).
+    // Returns this pointer when the form type is 3E, else null (main's AsActor has this form).
     Owner2e3cb0* AsType3E()
     {
         return m_formType == kFormType3E ? this : nullptr;
