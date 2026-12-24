@@ -44,15 +44,8 @@ enum RecordFamily1127ee0
 // The first eight bytes of both records.
 struct RecordHeader1127ee0
 {
-    // Leaves the kind and the size to the record itself.
-    RecordHeader1127ee0() :
-        family(kFamily3),
-        state(kState2),
-        unk06(-1)
-    {}
-
-    // Also sets the kind and the size.
-    RecordHeader1127ee0(std::uint8_t a_kind, std::uint16_t a_byteSize) :
+    // Sets the kind and the size, which a record may also fill in later.
+    explicit RecordHeader1127ee0(std::uint8_t a_kind = 0, std::uint16_t a_byteSize = 0) :
         kind(a_kind),
         family(kFamily3),
         state(kState2),
@@ -70,14 +63,8 @@ struct RecordHeader1127ee0
 // The part both records share. The value at 0x18 is left to the record itself.
 struct RecordBase1127ee0 : RecordHeader1127ee0
 {
-    // Clears the values at 0x10 and 0x20.
-    RecordBase1127ee0() :
-        unk10(0),
-        unk20(0)
-    {}
-
-    // Also passes the kind and the size on to the header.
-    RecordBase1127ee0(std::uint8_t a_kind, std::uint16_t a_byteSize) :
+    // Passes the kind and the size on to the header and clears the values at 0x10 and 0x20.
+    explicit RecordBase1127ee0(std::uint8_t a_kind = 0, std::uint16_t a_byteSize = 0) :
         RecordHeader1127ee0(a_kind, a_byteSize),
         unk10(0),
         unk20(0)

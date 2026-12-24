@@ -64,11 +64,12 @@ public:
 };
 static_assert(offsetof(LipEntry242d90, content) == 0x28, "LipEntry242d90::content offset");
 
-// The queue of entries to drop. The merged header has the same queue, with a callee that may throw.
+// The queue of entries to drop. The merged header has the same queue; its declaration of the callee does not say that it cannot throw.
 class ReleaseQueue242d90
 {
 public:
-    // noexcept: a guess; a call that may throw inside a destructor gets a terminate state, and the exception data of 0x242d90 has none
+    // noexcept: the merged body of this callee (Obj246e80) only takes a spin lock and links a node, so nothing in it can throw;
+    // the exception data of 0x242d90 agrees, as the destructor that makes the call has no terminate state
     void Function246e80(Entry246fe0* a_entry, std::int32_t a_order) noexcept;  // callee at 0x246e80, declared only
 
     // Queues an entry behind everything already counted.

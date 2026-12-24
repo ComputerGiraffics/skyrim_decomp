@@ -19,7 +19,7 @@ struct Target1485970
     std::uint8_t      unk0000[0x1A0];   // 0000
     Owner147b3e0      handle1A0;        // 01A0, the function at 0x1485990 passes it to 0x147b3c0
     std::uint8_t      unk01A8[0x10C0];  // 01A8
-    std::atomic<bool> flag1268;         // 1268, the image writes it with an atomic exchange, at 0x147cfa3
+    std::atomic<bool> flag1268;         // 1268, a flag shared between threads: 0x147cf00 sets it with an atomic exchange
 };
 static_assert(offsetof(Target1485970, handle1A0) == 0x1A0, "Target1485970::handle1A0 offset");
 static_assert(offsetof(Target1485970, flag1268) == 0x1268, "Target1485970::flag1268 offset");

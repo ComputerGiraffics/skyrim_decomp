@@ -10,7 +10,7 @@
 #include <cstdint>
 
 // The object the whole service hangs on. The merged Context13126d0 is a view of the same object with the two flags as
-// plain bytes; the image writes both with atomic exchanges, at 0x12fe8f1 and 0x12fcd1d.
+// plain bytes. The functions 0x12fe2d0 and 0x12fccb0 set the flags with atomic exchanges, so they are atomic here.
 class ServiceContext12fcea0
 {
 public:
