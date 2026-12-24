@@ -23,8 +23,14 @@ root of the unpacked pinned toolchain and SDK if you installed them elsewhere. T
 runner's image defaults to the configured target image. Both files stay private.
 
 `max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
-`init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2: on a
-machine with more cores, raise it by hand and restart the bot.
+`init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2, which the bot
+reads as the same number, so it needs no edit. Any other number is used as written; to really run 2 at once, add
+`"max_parallel_fixed": true` beside it.
+
+A bot on a machine with fewer than 8 logical cores leaves a PR that changes more than 150 files per core (300 on
+2 cores) to the other bots, conflicts included. It takes the PR itself when the same head is still open 24 hours
+later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
+limit, and anything that is not a number is ignored.
 
 ## Windows
 
@@ -177,7 +183,8 @@ It posts when something changes and at least every 15 minutes. Give each bot a n
 
 Once an hour the comment also says where the last hour went: how often each step ran and for how long, the PRs in work
 and their step, the number and length of the AI review calls, and the machine's load and free memory. The comment's edit
-history keeps the earlier hours, so a slow bot can be looked into without its log. On a PR, the bot's status comment
+history keeps the earlier hours, so a slow bot can be looked into without its log. A restart takes a last summary, which
+stays up until the next one is due an hour later. On a PR, the bot's status comment
 says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and
 goes away with the result.
 

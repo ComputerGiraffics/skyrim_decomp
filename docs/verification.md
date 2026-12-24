@@ -672,7 +672,7 @@ codegen intrinsics; GPL (any case) named in the leading comment of a file with a
 spelling and licence word on any label for a known community repository, compared without case
 (`COMMUNITY_LICENCES`); every MIT licence notice in a comment complete (copyright line, then
 the permission and disclaimer text matching a stored hash, and the cited repository's whole
-LICENSE where its pinned clone is under `.local/sources/`); the name-origin label grammar in every unit file except eight legacy ones (`FREEFORM_LABEL_FILES`); the one-line `SPDX-License-Identifier: MIT (CommonLibSSE-NG ...)` notice, whose full text lives once in `licenses/CommonLibSSE-NG.txt`, or the exact line of a library in `MIT_LIBRARIES` (DirectXMath, DirectXTex, stb), required by that library's `COMMUNITY` label, and, for units a PR adds or changes (`tools/header_check.py`, pr-check `scope`), the compact-header budget (no licence text, at most 6 header lines besides labels, sources and compared functions);
+LICENSE where its pinned clone is under `.local/sources/`); the name-origin label grammar in every unit file except eight legacy ones (`FREEFORM_LABEL_FILES`); the one-line `SPDX-License-Identifier: MIT (CommonLibSSE-NG ...)` notice, whose full text lives once in `licenses/CommonLibSSE-NG.txt`, or the exact line of a library in `LIBRARY_NOTICES` (the open-source libraries recorded in `PROVENANCE.md`), required by that library's `COMMUNITY` label, and, for units a PR adds or changes (`tools/header_check.py`, pr-check `scope`), the compact-header budget (no licence text, at most 6 header lines besides labels, sources and compared functions);
 `SIBLING(...)` labels in every file and `Sibling source:` lines limited to an allowed sibling at
 its pin, the latter with no `..` path component; the header comment fields of
 `reconstruction/README.md`; the one-class-per-pair layout; and include style (quoted repository
@@ -804,6 +804,14 @@ that row. The evidence lists the matching names and the validator requires the f
 symbol to be among them, so both hosts are bound to the same function. The bot builds the evidence only from a run whose head is the revision it reviewed and merged. Only
 `pass` counts: `regressed`, `fail`, `preexisting-fail` and `unverified` give no confirmation, and a
 record without both hosts is refused as before.
+
+When a PR gets a new push, the bot compares every unit on the first host again, but does not repeat a function's
+first-host confirmation when nothing it was made from has changed (`tools/verifier/reuse_confirms.py`). An earlier
+head's confirmation is reused only when it ran on the registered first host at most two days ago, it is the newest one
+finished from the same inputs, it passed, and these inputs hash the same now: sources, comparator, recipe, compiler pins, target,
+function and the symbol map that the record build has just bound for the new head. Its toolchain check is the fresh one
+that run made, so a change to the host's compiler or runner config since then is not noticed by it. The record is built
+and validated for the new head as before, and the CI hash run is always the new head's own.
 
 For repeated local `ci_target_hash_check.py prepare` runs, reuse the same private `--work` directory
 for each sequential verifier slot. The source worktree retains its trusted base checkout and include

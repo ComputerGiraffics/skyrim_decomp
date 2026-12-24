@@ -2040,6 +2040,21 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertEqual(failed, {0x20})
         self.assertIn(('record-build', 2, 2), shown)
 
+    def test_a_refused_record_counts_before_a_slower_one_ahead_of_it(self):
+        plain, seen = self.fake_run, []
+        self.record_ok[0x20], self.refusals = False, {0x10: 1}
+
+        def run(argv, **kw):
+            if argv[1] == '-c' and str(argv[4]).endswith('confirm-0x10') and not seen:
+                progress = self.bot.progress_by_tag['7-aaaaaaaa']
+                deadline = time.monotonic() + 5
+                while not progress.entry['done'] and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                seen.append(progress.entry['done'])
+            return plain(argv, **kw)
+        (_, failed), _ = self.counted_build(run)
+        self.assertEqual((failed, seen), ({0x20}, [1]))
+
     def test_the_count_moves_while_a_batch_confirms_and_leaves_out_an_older_mark(self):
         plain, during = self.fake_run, []
         old = self.task / 'confirm-0x20'
@@ -2063,12 +2078,13 @@ class NewFunctionRecordTests(unittest.TestCase):
     def test_workers_follow_the_attempt_host_unless_configured(self):
         path = self.work / 'runners.json'
         hosts = {'here': {'max_parallel': 8}, 'small': {'max_parallel': 2}, 'text': {'max_parallel': '8'},
-                 'far': {'max_parallel': 64}}
+                 'far': {'max_parallel': 64},
+                 'setup': dict(backend='local', host_id='local-wine', machine='operator-workstation', max_parallel=2)}
         four = pr_bot.COMPARE_WORKERS
         for config, forced, cores, expected in (
                 ({'attempt': 'here'}, '', 24, 8), ({'attempt': 'small'}, '', 24, four), ({'attempt': 'text'}, '', 24, four),
                 ({'attempt': 'gone'}, '', 24, four), ({'attempt': 'small', 'attempt_prefer': ['here']}, '', 24, 8),
-                ({'attempt': 'here'}, 'small', 24, four), ({'attempt': 'far'}, '', 24, 12), ({'attempt': 'far'}, '', 4, four)):
+                ({'attempt': 'here'}, 'small', 24, four), ({'attempt': 'setup'}, '', 12, 6), ({'attempt': 'far'}, '', 24, 12), ({'attempt': 'far'}, '', 4, four)):
             path.write_text(json.dumps({**config, 'hosts': hosts}))
             with self.subTest(config=config, forced=forced, cores=cores), \
                     mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path), SR_ATTEMPT_HOST=forced), \

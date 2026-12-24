@@ -2956,7 +2956,8 @@ class Bot:
                             require_self_review=os.environ.get('SR_REQUIRE_SELF_REVIEW', '1') != '0',
                             allow_self_review_v1=os.environ.get('SR_ALLOW_SELF_REVIEW_V1', '1') != '0',
                             require_self_review_coverage=os.environ.get('SR_REQUIRE_SELF_REVIEW_COVERAGE', '1') != '0',
-                            review_workers=REVIEW_CHUNK_WORKERS, compare_workers=None, compare_timeout=5400, hash_wait=1800, max_functions=MAX_FUNCTIONS),
+                            review_workers=REVIEW_CHUNK_WORKERS, compare_workers=None, compare_timeout=5400,
+                            max_pr_files=os.environ.get('SR_MAX_PR_FILES', ''), hash_wait=1800, max_functions=MAX_FUNCTIONS),
                        **(config or {})}
         self.tree = self.work / 'tree'
         self.main_watch = MainWatch(self.fetch_main_red)
@@ -5186,6 +5187,17 @@ class Bot:
             return None
         return retry
 
+    def earlier_tasks(self, tag):
+        """The PR's comparator task directories of other heads, and of this one in other slots."""
+        found, number = [], re.fullmatch(r'([0-9]+)-[0-9a-f]{8}', tag)
+        if number is None:
+            return found  # a compare of the merge base belongs to no head
+        for tree in {self.tree, *self.work.glob('tree*')}:
+            for task in (tree / '.local/tasks').glob(f'prbot-{number[1]}-*'):
+                if tree != self.tree or not task.name.startswith(f'prbot-{tag}-'):
+                    found.append(task)
+        return sorted(found)
+
     def compare_on_host(self, units, tag, before_attempts=None):
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         lines, tasks = [], []
@@ -5765,22 +5777,55 @@ class Bot:
             yield
             return
         progress.begin(stage, len(items))
-        pending = set(items)
+        pending, lock = set(items), threading.Lock()
 
         def update():
-            done = {item for item in pending if finished(item)}
-            pending.difference_update(done)
+            with lock:
+                done = {item for item in pending if finished(item)}
+                pending.difference_update(done)
             if done:
                 progress.advance(count=len(done))
         with progress.heartbeat(tick=update):
             yield
         update()
 
+    def reuse_confirms(self, dests):
+        """The directories of `dests` that a passing confirmation from an earlier head, or from before a restart, was
+        made for from exactly the same inputs (tools/verifier/reuse_confirms.py checks that and copies it over)."""
+        kept = {}
+        for tag in {'-'.join(dest.parent.name.split('-')[1:3]) for dest in dests}:
+            for task in self.earlier_tasks(tag):
+                for mark in task.glob('confirm-*/.confirm-done.json'):
+                    kept.setdefault((task.name.split('-')[1], mark.parent.name), []).append(str(mark.parent))
+        wanted = {}
+        for dest in dests:
+            donors = kept.get((dest.parent.name.split('-')[1], dest.name), [])
+            if donors or (dest / '.confirm-done.json').is_file():
+                wanted[str(dest)] = donors
+        if not wanted:
+            return set()
+        try:
+            done = self.run([sys.executable, 'tools/verifier/reuse_confirms.py'], cwd=self.tree, check=False,
+                            input=json.dumps(wanted).encode(), timeout=self.config['compare_timeout'])
+            reused = {dest for dest in dests if str(dest) in json.loads(done.stdout.decode().strip().splitlines()[-1])}
+        except (Stop, subprocess.TimeoutExpired, OSError, ValueError, IndexError, TypeError) as exc:
+            # Only a speed-up; every one is then confirmed as usual.
+            print(f'{stamp()} records: no confirmation reused ({type(exc).__name__})', file=sys.stderr, flush=True)
+            return set()
+        why = stderr_tail(done.stderr)
+        print(f'{stamp()} records: {len(reused)} of {len(dests)} confirmation(s) reused' + (f'; last problem: {why}' if why else ''),
+              flush=True)
+        return reused
+
     def confirm_all(self, dests, checked=None):
         """Confirm every one-function directory: a few batches on the preferred runner first, then the rest one
         by one in parallel on the ordinary host. A directory whose kept result is current is not run again, so a
         restarted record build carries on where it stopped. A run that never completes stops the build.
         Each directory is added to the set `checked` once the ordinary host is through with it."""
+        reused = self.reuse_confirms(dests)
+        if checked is not None:
+            checked |= reused
+        dests = [dest for dest in dests if dest not in reused]
         if not dests:
             return
         if self.config.get('compare_prefetch', True):
@@ -5854,7 +5899,7 @@ class Bot:
             raise Stop(f'could not read PR #{number} body to verify re-recorded symbols') from exc
 
     def build_records(self, tag, units, rvas, state):
-        """Match records for the accepted functions: the Mac's fresh comparator output plus the CI map.
+        """Match records for the accepted functions: the first host's comparator output plus the CI map.
 
         Each function is its own one-function task so that a sibling that failed on the Mac cannot
         hold it back. Nothing is dispatched to CI: the hash run of the reviewed head is the second host.
@@ -5950,11 +5995,17 @@ class Bot:
         for job in jobs:
             made_at(job).unlink(missing_ok=True)
         workers, known = self.record_workers(jobs), [job for job in jobs if str(job[0]) in ci['rows']]
-        paths = {job[0]: made_at(job) for job in jobs}
-        with self.counting(tag, 'record-build', paths, lambda rva: rva in built or rva in failed or paths[rva].is_file()), \
+        paths, through = {job[0]: made_at(job) for job in jobs}, set()
+
+        def make_counted(job):
+            try:
+                return make(job)
+            finally:
+                through.add(job[0])
+        with self.counting(tag, 'record-build', paths, lambda rva: rva in through or paths[rva].is_file()), \
                 ThreadPoolExecutor(max_workers=workers) as pool:
             list(pool.map(make_batch, filter(None, (known[i::workers] for i in range(workers)))))
-            for rva, ok in pool.map(make, jobs):
+            for rva, ok in pool.map(make_counted, jobs):
                 (built if ok else failed).add(rva)
         if (progress := self.progress_of(tag.split('/')[0])) is not None:
             progress.begin('finish', 1)
@@ -8960,6 +9011,10 @@ COMPARE_WORKERS = 4
 # is compared with this many times the core count.
 EXTRA_SLOT_LOAD_FACTOR = 2
 BASE_SLOTS = 2
+# A machine with few cores leaves a large PR to the other bots first: there it would hold a slot for hours or days.
+LARGE_PR_CORES = 8  # from this many logical cores on, a bot takes a PR of any size at once
+LARGE_PR_FILES_PER_CORE = 150  # changed files; a new function is usually two
+LARGE_PR_WAIT = 24 * 3600  # seconds after which it takes the PR anyway, so none waits for a bot that is not there
 HASH_YIELD_AFTER = 120  # seconds a PR may hold a slot on the hash check while another PR is ready
 # Self-review rechecks are GitHub and Git reads on their own lane, never a compile slot; this bounds the lane's
 # threads and how many held heads it queues at once, so a long list of holds cannot flood it.
@@ -8998,7 +9053,7 @@ def attempt_host_jobs(cores=None):
         config = json.loads(runners.config_path().read_text())
         forced = os.environ.get('SR_ATTEMPT_HOST')
         names = [forced] if forced else [*config.get('attempt_prefer', []), config['attempt']]
-        jobs = [config['hosts'][name].get('max_parallel') for name in names]
+        jobs = [runners.job_limit(config['hosts'][name]) for name in names]
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return 0
     return min(max((n for n in jobs if type(n) is int), default=0), (cores or os.cpu_count() or 1) // 2)
@@ -9096,6 +9151,30 @@ def awaiting_self_review(state):
 def holds_claim(bot, pr):
     """True when the listing shows the PR assigned to this bot's login."""
     return any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or [])
+
+
+def pr_file_limit(config, cores=None):
+    """The changed files above which this bot leaves a PR to others first, or None: `SR_MAX_PR_FILES` (0 is no
+    limit), else by the logical cores of this machine."""
+    limit = str(config.get('max_pr_files') or '').strip()
+    if limit.isdecimal():
+        return int(limit) or None
+    cores = cores or os.cpu_count() or 1
+    return None if cores >= LARGE_PR_CORES else cores * LARGE_PR_FILES_PER_CORE
+
+
+def left_to_others(bot, pr, state, now):
+    """True while this bot leaves a PR too large for its machine to the other bots. One it already holds it finishes."""
+    limit, files = pr_file_limit(bot.config), pr.get('changedFiles') or 0
+    if limit is None or files <= limit or holds_claim(bot, pr):
+        return False
+    since = state.get('too_large_since')
+    if since is None:
+        since = now
+        state.set('too_large_since', since)
+        print(f'{stamp()} poll: PR #{pr["number"]} changes {files} files, over this machine\'s {limit}; left to the '
+              f'other bots for {LARGE_PR_WAIT // 3600} hours', flush=True)
+    return now - since < LARGE_PR_WAIT
 
 
 def say_claim_cap(refusal, waiting):
@@ -9558,7 +9637,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             try:
                 prs = bot.gh_json('pr', 'list', '-R', REPOSITORY, '--state', 'open', '--limit', OPEN_PR_LIMIT,
                                   '--json', 'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,'
-                                  'assignees,updatedAt')
+                                  'assignees,updatedAt,changedFiles')
                 gh.succeeded()
                 listed = time.time()
                 for pr in prs:
@@ -9636,6 +9715,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
                         continue
+                    # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
+                    if not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
+                        continue
                     if pr.get('mergeable') == 'CONFLICTING':
                         executor, lane = conflict_pool, conflict_slots
                     elif merge_ready(state, pr, bot.maintainers):
@@ -9690,6 +9772,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     finally:
         for ex in executors:
             ex.shutdown(wait=not forced_restart, cancel_futures=forced_restart)
+        if board is not None:
+            board.keep_work()
     if forced_restart and force_exit is not None:
         force_exit()
     return 0
