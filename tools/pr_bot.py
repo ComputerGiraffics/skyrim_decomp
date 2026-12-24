@@ -3304,8 +3304,11 @@ class Bot:
             raise Waiting('claude reviewer paused after a provider failure')
         text = None
         try:
+            # Without the operator's connected MCP tools and skills: the reviewer may not use them, and their
+            # descriptions alone can be over 100,000 tokens in every request.
             result = self.claude_call(model, prompt, out, [
                 CLAUDE_BIN, '-p', '--model', model, '--tools', 'Read,Grep,Glob',
+                '--strict-mcp-config', '--disable-slash-commands',
                 '--permission-mode', 'dontAsk', '--no-session-persistence', '--output-format', 'json'])
         except FileNotFoundError:
             why = 'claude binary missing'
