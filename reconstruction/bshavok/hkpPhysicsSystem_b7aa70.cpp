@@ -6,7 +6,7 @@
 // 0xb7aa70 hkpPhysicsSystem_b7aa70::removeAll
 #include "hkpPhysicsSystem_b7aa70.h"
 
-// The loops are written out: as a shared helper the compiler would call it instead of repeating it here.
+// Gives up the reference to every part of the system, one kind of part after the other, and empties the lists.
 void hkpPhysicsSystem_b7aa70::removeAll()
 {
     std::int32_t count = rigidBodies._size;

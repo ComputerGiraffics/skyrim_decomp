@@ -85,7 +85,7 @@ public:
     class EffectInput;
 
     ImageSpaceEffect();
-    virtual ~ImageSpaceEffect();  // callee at 0x1553a30, not compared here  // 00
+    virtual ~ImageSpaceEffect();  // 00; callee at 0x1553a30, not compared here
     virtual void Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_param);          // 01
     virtual void Setup(ImageSpaceManager* a_manager, ImageSpaceEffectParam* a_param);  // 02
     virtual void ShutDown();                                                           // 03

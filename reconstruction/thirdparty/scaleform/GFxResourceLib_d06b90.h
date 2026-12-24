@@ -5,6 +5,8 @@
 // a_rhs, GFxResourceLib, GFxResourceKey, KeyInterface, GetKeyType, GetHashCode, KeyEquals, GetFileURL, KeyType, ResolveState, lib, state, resource, key, errorMessage, resolveComplete, GPtr, GEvent, a_data, a_other, GFxResource, KeyHandle, _keyData, _keyInterface, _ptr, kFail, kFile, kGradient, kInProgress, kSubImage, kSuccess, kUnique: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxResourceWeakLib, unk00, a_lib, a_key, a_signaled, a_manualReset, a_object: GUESS(low)
 // GEvent::GEvent is the function at 0xd74770, recovered as GRefCountImplCore::GRefCountImplCore in unmapped/support/GRefCountImplCore_d74770.h; its table and its use here say event.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_7_f4.cpp:66 resembles GPtr::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_7_f4.cpp:117 resembles GFxResourceKey::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

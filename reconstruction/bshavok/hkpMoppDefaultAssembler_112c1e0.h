@@ -5,7 +5,7 @@
 // getScaleInfo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // CodeInfo, offset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the info of hkpMoppCode
 // Slot03, Slot04, Slot05, MoppBounds, Range, unk00, minimum, maximum, x, y, z, info, extent, largest, kCellsPerAxis, kFixedPointOne, Larger, a_bounds, a_left, a_right, a_info, MoppCodeInfo: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp:2417 (CC0-1.0); names, and the steps of the body in the .cpp file
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp:2416 (CC0-1.0); names, and the steps of the body in the .cpp file
 #pragma once
 
 #include <cstdint>

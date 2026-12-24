@@ -4,7 +4,7 @@
 // hkpPhysicsSystem_b7aa70: EXE_RTTI STANDIN; hkpPhysicsSystem in the image
 // hkpPhysicsSystem_b7aa70::removeAll: SYMBOLS(fnv-x360-pdb)
 // count, i: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/world/hkpphysicssystem.cpp:141 (CC0-1.0); names, and the steps of the body in the .cpp file
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/world/hkpphysicssystem.cpp:140 (CC0-1.0); names, and the steps of the body in the .cpp file
 #pragma once
 
 #include "hkpPhysicsSystem_b7afa0.h"
