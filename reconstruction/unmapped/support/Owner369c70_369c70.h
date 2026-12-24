@@ -7,7 +7,7 @@
 // BGSImpactManager_369c70: GUESS(low) STANDIN; partial view of BGSImpactManager (skyrim_shared/forms/BGSImpactManager_661bd0.h), which lacks PlayImpactEffect
 // Owner369c70, Function369c70, ScriptData, ScriptLocals, NiPoint3_369c70, x, y, z, unk00, g_point207e540, g_value18121cc, g_text183f048, g_text183f070, g_text183f0b0, g_31dfb70, Script_tls_0x600: GUESS(low)
 // TESObjectCELL, GetbhkWorld: from skyrim_shared/world/TESObjectCELL.h, labelled there
-// ConsoleLog, Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// ConsoleLog, Function90f1b0: GUESS(low); from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // BGSImpactManager, g_instance31dfd70: from skyrim_shared/forms/BGSImpactManager_661bd0.h, labelled there
 // The image places the parent cell at 60, where the sibling has b8.
 #pragma once
