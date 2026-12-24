@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: the function is written from the pinned image listing; the record follows the community declaration.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// EffectShaderData, D3DBLEND, D3DBLENDOP, D3DCMPFUNC, Color, BGSDebris, BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EffectShaderData, D3DBLEND, D3DBLENDOP, D3DCMPFUNC, BGSDebris, BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // membraneShaderSourceBlendMode, membraneShaderBlendOperation, membraneShaderZTestFunction, fillTextureEffectColorKey1, fillTextureEffectAlphaFadeInTime, fillTextureEffectFullAlphaTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fillTextureEffectAlphaFadeOutTime, fillTextureEffectPersistentAlphaRatio, fillTextureEffectAlphaPulseAmplitude, fillTextureEffectAlphaPulseFrequency, fillTextureEffectTextureAnimationSpeedU, fillTextureEffectTextureAnimationSpeedV: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // edgeEffectFallOff, edgeEffectColor, edgeEffectAlphaFadeInTime, edgeEffectFullAlphaTime, edgeEffectAlphaFadeOutTime, edgeEffectPersistentAlphaRatio: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -99,7 +99,8 @@ struct Color
 static_assert(sizeof(Color) == 0x4, "Color size");
 
 // The settings of an effect shader. The generated CrashLogger layout of this name has the same members, but not the compared function.
-// Of the hand-written headers, TESEffectShader_26cf70.h in this folder has the first members, and the others have a few.
+// Of the hand-written headers, TESEffectShader_26cf70.h in this folder has the first members, and the other TESEffectShader headers have
+// a few. BSEffectShaderProperty_1529390.h and ShaderReferenceEffect_5e0500.h use the name for another record.
 struct EffectShaderData
 {
     // Turns the record from the file's byte order into the machine's, or back.

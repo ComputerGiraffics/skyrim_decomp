@@ -6,7 +6,7 @@
 // BNETRequester, BNETRequester::ModRequestResponse, BNETRequester::ModListRequestResponse: STANDIN EXE_RTTI; the queue functions of the merged header allocate them, only their members are guessed
 // content, items: GUESS(low)
 // BNETRequester::RequestResponse, result, details, BSPlatform::BNetResult, BSPlatform::BSUserContent, BSStringT_5f8e60, BSTArrayHeapAllocator, BSTArrayHeapAllocator_ce0cb0: from unmapped/support/BNETRequester_5f8e60.h, BSUserContent.h and bscore/BSTArray_ce0cb0.h, labelled there
-// ContentArray593320, ArrayCount593320, ArrayCount593320::size, ArrayCount593320::unk04: STANDIN GUESS(low); declared again because the merged BSTArray, BSTArray_ce0cb0 and BSTArray_5f8e60 have no append step and no step that destroys the elements and empties the array (BSTArray::Clear only frees the storage)
+// ContentArray593320, ArrayCount593320, ArrayCount593320::size, ArrayCount593320::unk04: STANDIN GUESS(low); declared again because the arrays of bscore/BSTArray.h, bscore/BSTArray_ce0cb0.h and BNETRequester_5f8e60.h have no append step and no step that destroys the elements and empties the array (BSTArray::Clear only frees the storage), and bscore/BSTArray_3aa130.h, which has the append step, defines BSTArrayBase differently from the array header used here
 // ContentArray593320::Clear, ContentArray593320::Empty, ContentArray593320::Function585a50, count, item, i, index, a_index, a_content: GUESS(low); Function585a50 has the name of the merged unit that matches it
 // ContentArray593320::Add, ArrayCount593320::AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission)
 // Allocate, Reallocate, Deallocate: GUESS(low); named like the slots of BSTArrayBase::IAllocatorFunctor in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)

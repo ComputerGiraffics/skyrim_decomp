@@ -159,7 +159,8 @@ public:
 static_assert(offsetof(Operation13b36a0, queues) == 0x158, "Operation13b36a0::queues offset");
 static_assert(sizeof(Operation13b36a0) == 0x168, "Operation13b36a0 size");
 
-// Each destroys an operation and frees it. The merged ConditionalVirtualCall.h declares the first four for an unnamed stand-in class.
+// Each destroys an operation and frees it. The merged ConditionalVirtualCall.h declares the first four for an unnamed stand-in class, and
+// leaves/GuardedDestroyCallbacks.h has the last one as GuardedDestroyCallbacks::Destroy131d770.
 void DeleteOperation_1319370(AcceptOperation13a8170* a_operation);  // callee at 0x1319370
 void DeleteLogin_131d5f0(Login13c99e0* a_login);                    // callee at 0x131d5f0
 void DeleteLogin_131d6b0(Login13c6110* a_login);                    // callee at 0x131d6b0

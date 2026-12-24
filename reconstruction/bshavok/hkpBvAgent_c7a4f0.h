@@ -76,9 +76,8 @@ public:
 static_assert(offsetof(hkpCdPointCollector, earlyOutDistance) == 0x8, "hkpCdPointCollector::earlyOutDistance offset");
 
 // Where two bodies touch; the last lane of the normal is the distance.
-class hkContactPoint
+struct hkContactPoint
 {
-public:
     hkVector4 position;          // 00
     hkVector4 separatingNormal;  // 10
 };

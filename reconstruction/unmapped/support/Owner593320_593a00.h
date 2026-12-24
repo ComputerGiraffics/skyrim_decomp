@@ -22,7 +22,7 @@ public:
     ~NumberedText593a00();                                            // callee at 0xce7b10, declared only
 
     void Functionce7d10(std::uint32_t a_number, const char* a_text);  // callee at 0xce7d10; sets both parts
-    bool Functionce8260(const NumberedText593a00& a_other) const;     // callee at 0xce8260; whether this number is the greater one
+    bool Functionce8260(const NumberedText593a00& a_other) const;     // callee at 0xce8260; whether this number is the greater one, where 0xFFFFFFFF counts as 0
 };
 static_assert(sizeof(NumberedText593a00) == 0x18, "NumberedText593a00 size");
 
