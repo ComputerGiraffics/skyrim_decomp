@@ -3,7 +3,8 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_3_o2.cpp:69
 // Adapted bodies: Owner2e9e40::Function2e9e40, from src/f4staging/f4blk_140400000_3_o2.cpp (0x1404033c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// flags, type, ref, IsFlag15, Check, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// flags, type, ref, IsFlag15, Check: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Owner2e9e40, Owner2e9e40::Function2e9e40, Ref2e9e40, Unk_00 to Unk_41, unk00, unk08, unk14, unk1B, kFormType3E, g_value1b5bfd0, Unk_00, Unk_41: GUESS(low)
 // TESBoundObject, TESBoundObject::Function277a80: from skyrim_shared/forms/TESBoundObject_277a80.h (included by the .cpp), labelled there
 // The image uses slot 42, type 3E and offset 40 where the sibling uses slot 7, type 41 and offset E0.

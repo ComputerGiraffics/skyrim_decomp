@@ -11,7 +11,7 @@
 // NiTriShapeData_f1f0a0: GUESS(low) STANDIN; partial view of NiTriShapeData (gamebryo/nimain/NiTriShapeData_f17920.h), a class the image's type information names, which lacks slots 29 and 2B and the triangle pointer
 // NiGeometryData, CreateNormals, GetActiveVertexCount, MarkAsChanged, vertex, normal: from gamebryo/nimain/NiGeometryData_ef9cc0.h, labelled there
 // NiPoint3, x, y, z: from gamebryo/nimain/NiTransform_f09600.h, labelled there
-// NiTriShapeData_f1f0a0::CalculateNormals: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// NiTriShapeData_f1f0a0::CalculateNormals: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // Unk_2A, GetTriangleCount, unk68, triangles, a_vectors, a_count, a_stride, Functionf059e0, g_inverseSqrtTable331d980, ReciprocalLength, kNormalsChanged, a_value, Vector_f1f0a0, Difference, Cross, Add, a_left, a_right, a_result: GUESS(low)
 // bits, reciprocal, exponent, result, triangle, count, vertices_, normals, edge, next, faceNormal, scale, i, a, b, c: GUESS(low)
 // Ownerf1f0a0: GUESS(low)

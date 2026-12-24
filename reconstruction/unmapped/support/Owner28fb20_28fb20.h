@@ -8,7 +8,7 @@
 // TESObjectCELL, isCellReset: from skyrim_shared/world/TESObjectCELL_2c4080.h, labelled there
 // gDefaultEncounterZone, BGSEncounterZone, unk30: GUESS(low); main declares them under these names
 // Owner28fb20, Function28fb20, Location28fb20, IsCleared, cleared, location, resetTime, lastReset, unk00, unk33, unk3C: GUESS(low)
-// flags, unk44: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// flags, unk44: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 #pragma once
 
 #include <cstddef>

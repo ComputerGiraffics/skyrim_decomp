@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060)
 // Adapted bodies: <PathManagerUpdate>, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060), CC0-1.0.
 // MovementAgentActorAvoider_121df60: GUESS(low) STANDIN; partial view of MovementAgentActorAvoider (skyrim/ai/movement/MovementAgentActorAvoider_121db60.h), a class the image's type information names, which lacks this slot and these members
-// MovementAgentActorAvoider_121df60::PathManagerUpdate: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// MovementAgentActorAvoider_121df60::PathManagerUpdate: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // PathManagerAgent_121df60, PlannerAgent_121df60, Unk_00, Unk_01, Unk_02, AvoidanceParameters_121df60, flags, AvoidActorInfo_121df60, priority, actorID, triggerRepath, Priority_121df60, PathManager_121df60, GetDistanceToStoppingPoint, SpeedQuery_121df60, GetSpeed, Registry_121df60, QueryInterface, StateView_121df60, GetLength, IsMoving, UpdateAvoidActors, Callee1244e70, UpdateData_121df60, timeDelta, ReturnData_121df60, result, g_enabled20d44d8, g_minSpeed20d4598: GUESS(low)
 // MovementAgent, movementState: from skyrim/ai/movement/MovementAgent.h, labelled there
 // PathingRequest, PathRequestIndexList, GetIndexList: from skyrim_shared/pathfinding/PathingRequest_11cbea0.h, labelled there

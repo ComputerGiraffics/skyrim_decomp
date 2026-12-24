@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f60000_1_o2_mbstarrayheap.cpp:11
 // Adapted bodies: MoveDown, from src/f4staging/f4blk_140f60000_1_o2_mbstarrayheap.cpp (0x140f61820) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Owner7c61e0::MoveDown, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Owner7c61e0::MoveDown, size: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Owner7c61e0, Item7c61e0, Stamp7c61e0, value, GetStamp, unk00, unk0C, unk44, data, capacity, Compare, a_left, a_right, a_index, original, temp, left, child, Element7c61e0, item: GUESS(low)
 #pragma once
 

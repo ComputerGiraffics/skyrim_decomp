@@ -3,7 +3,8 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Ownerddb830, Ownerddb830::Functionddb830, Streamddb830, EnsureBufferSize, Align, ReadU8, ReadU16, SkipU32, GetStream, unusedBits, pos, dataSize, buffer, altStream, stream, unk00, unk2A, unk54, unk68, a_bits, a_size, a_owner: GUESS(low)
 // unk49, i, j: GUESS(low)
-// ReadUInt, value, in, hasEnvelope, hasLoops, hasOutPoint, pointCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// in, hasEnvelope, hasLoops, hasOutPoint, pointCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ReadUInt, value: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // FixedArgumentTargetd78540, FixedArgumentContinuation, Invoked78530: from leaves/FixedArgumentContinuation.h, labelled there
 #pragma once
 

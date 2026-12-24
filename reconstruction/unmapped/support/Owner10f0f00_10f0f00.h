@@ -5,7 +5,7 @@
 // Adapted bodies: Owner10f0f00::~Owner10f0f00, from src/f4staging/f4blk_141810000_1_o2.cpp (0x141811930) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // hkMemoryRouter, allocator58, BlockFree, g_stackMemorySlot, TlsGetValue: from bshavok/hkError.h and bshavok/LocalPointerArray_1b2b10.h, labelled there
 // BSResourceFaceGenBinaryFile10f10d0, Func10_1403C6D10: from unmapped/support/BSResourceFaceGenBinaryFile10f10d0.h, labelled there
-// Owner10f0f00::~Owner10f0f00: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp; main names this address CleanupTarget10f0f00 (unmapped/wrappers/RouterCleanupDeallocators4.h)
+// Owner10f0f00::~Owner10f0f00: GUESS(low); name chosen here, body adapted from the file named in the .cpp; main names this address CleanupTarget10f0f00 (unmapped/wrappers/RouterCleanupDeallocators4.h)
 // Owner10f0f00, BaseObject10f0f00, Member10f0f00, unk08, member10, kMemberSize: GUESS(low)
 // member, router: GUESS(low)
 #pragma once

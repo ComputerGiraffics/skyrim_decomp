@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/hkbBlenderGenerator_ae5c60.h and bshavok/Owneraa5f70.h, labelled there; CommonLibSSE-NG declarations and CrashLogger PDB layouts through them).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// hkbPoseMatchingGenerator_b04210::hkbPoseMatchingGenerator_b04210: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// hkbPoseMatchingGenerator_b04210::hkbPoseMatchingGenerator_b04210: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // unkA0, unkD4, unkD8, unkDC, unkE0, unkE4, unkE8, kCopied_b04210, argument2: GUESS(low)
 // hkbBlenderGenerator: from bshavok/hkbBlenderGenerator_ae5c60.h, labelled there
 // Owneraa5f70::Functionaa5f70: from bshavok/Owneraa5f70.h, labelled there

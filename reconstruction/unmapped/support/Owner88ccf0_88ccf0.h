@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141100000_5_o2.cpp:1565
 // Adapted bodies: CheckEquipmentChanged, from src/f4staging/f4blk_141100000_5_o2.cpp (0x141105ff0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// GetItem, CanEquip, DeleteThis, inventory, equipment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetItem, CanEquip, DeleteThis, inventory, equipment: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Owner88ccf0, Owner88ccf0::Function88ccf0, Thread88ccf0, Controller88ccf0, State88ccf0, Inventory88ccf0, Equipment88ccf0, Item88ccf0, ItemPtr88ccf0, Unk_00, slot, item, changed, unk00, controller, state, object, a_mask, a_slot, a_item, a_object, old, count, thread, found, refCount: GUESS(low)
 // CombatBehaviorThread, g_currentThread_tls_0x6a0: GUESS(low); as repository unit 0x8728f0 names them
 // Function824770, Owner_824770: from unmapped/support/FreeFunction_824770.h, labelled there

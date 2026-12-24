@@ -7,7 +7,7 @@
 // Mutexe14e50: GUESS(low) STANDIN; partial view of Scaleform::Mutex (bsscaleform/Mutex_e14e40.h), which lacks the handlers
 // Ownere14e50, HandlerPtre14e50, unk00, unk08, unk0C, unk10, pointer, a_source, a_first, a_second, lock, mutex, count, released, callable, a_callable: GUESS(low)
 // Callablee14e50, CallHandlers, GetCallable: GUESS(low)
-// handlers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// handlers: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Functione14e50: from leaves/Ownere14d80.h, labelled there
 // Node_d762c0, refCount, Functiond762c0: from unmapped/support/FreeFunction_d762c0.h, labelled there
 // Targetd75f10, Functiond759b0: from thirdparty/scaleform/Ownerd75f10_d75f10.h, labelled there

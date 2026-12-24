@@ -5,7 +5,7 @@
 // Adapted bodies: Function2b3bb0, from src/f4staging/f4blk_1403a0000_4_o2.cpp (0x1403a4620) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // TESObjectLAND, loadedData, LoadedLandData, colors, VertexColorRGB, r, g, b, NiColorA, red, green, blue: from skyrim_shared/world/TESObjectLAND_2b39f0.h, labelled there
 // Owner2b3bb0, Function2b3bb0: GUESS(low)
-// aiBlock, index, arColor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// aiBlock, index, arColor: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 #pragma once
 
 #include <cstdint>

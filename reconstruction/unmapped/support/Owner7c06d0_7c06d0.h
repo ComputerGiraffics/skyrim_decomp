@@ -7,7 +7,7 @@
 // BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian: from skyrim_shared/saveload/BGSLoadGameBuffer_3d2c90.h, labelled there
 // Function442b40: from unmapped/support/FreeFunction_442b40.h, labelled there
 // GetTickCount64: the Windows API function
-// k4, k8, u10, k18, k1c, k28, k34, k35: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// k4, k8, u10, k18, k1c, k28, k34, k35: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 #pragma once
 
 #include <cstddef>

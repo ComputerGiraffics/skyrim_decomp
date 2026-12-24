@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1421b0000_5_o2.cpp:2199
 // Adapted bodies: Ownerd70640::Ownerd70640, from src/f4staging/f4blk_1421b0000_5_o2.cpp (0x1421b5de0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Ownerd70640::Ownerd70640: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Ownerd70640::Ownerd70640: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // Formatterd70640, Textd70640, Unk_00, unk00, unk08, unk18, a_text, m8, m10: GUESS(low)
 #pragma once
 

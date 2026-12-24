@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/hkReferencedObjectInlineView.h, labelled there; CommonLibSSE-NG declarations through them).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// hkbCompiledExpressionSet_b1f8e0::hkbCompiledExpressionSet_b1f8e0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// hkbCompiledExpressionSet_b1f8e0::hkbCompiledExpressionSet_b1f8e0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // kNotOwned_b1f8e0, m_data, m_size, m_capacity, m_rpn, m_expressionToRpnIndex, m_numExpressions: GUESS(low)
 // hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h, labelled there
 // Arrayb1f8e0: GUESS(low) STANDIN; a Havok array with the empty start that the shared bshavok/hkArray.h lacks

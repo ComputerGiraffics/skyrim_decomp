@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_e_f4.cpp:131
 // Adapted bodies: Ownercf9030::Functioncf9030, from src/f4staging/f4blk_142100000_e_f4.cpp (0x14210ea30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Ownercf9030::Functioncf9030: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Ownercf9030::Functioncf9030: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // Ownercf9030, Nodecf9030, HeapCallbackcf9030, Lockcf9030, Sectioncf9030, Listcf9030, First, IsEnd, root, Unk_00, unk00, unk18, lock, children, child, a_parent, a_child, a_section, guard, a_visitor, pPrev, pNext, Visit, Lockcf9030::pLock: GUESS(low)
 // EnterCriticalSection, LeaveCriticalSection: OBSERVED; the Windows imports the code calls
 #pragma once

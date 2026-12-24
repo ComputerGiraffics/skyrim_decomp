@@ -6,7 +6,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x48c4d0 BGSProcedureTreeRandom_48c4d0::Process
 // CI hash: 0x48c4d0 ?Process@BGSProcedureTreeRandom_48c4d0@@UEBAXAEAUContext48c4d0@@@Z
-// advanced, packageForm, child, check, item, done, apply, childContext, newPackage, newForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// child, check, item, apply, childContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// advanced, packageForm, done, newPackage, newForm: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // kFlag01: GUESS(low)
 // Function4a6630, unk00, unk20, unk30, Function7220d0, AIProcess, Function6f2230, Unlock496600, Function496600, Unlock4965e0, Function4965e0: from the five headers of main that the exposure line names, labelled there
 #include "BGSProcedureTreeRandom_48c4d0.h"

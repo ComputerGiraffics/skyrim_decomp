@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling source: names and declarations from momusdigital/f4_decomp@ac7151ed; LocalPointerArray_1b2b10.h, labelled there; FreeFunction_aa77d0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Owner115a430::Owner115a430: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp; main declares this address as Callee115a430 (unmapped/support/Obj115a8a0.h)
+// Owner115a430::Owner115a430: GUESS(low); name chosen here, body adapted from the file named in the .cpp; main declares this address as Callee115a430 (unmapped/support/Obj115a8a0.h)
 // Owner115a430, Owner115a430::unk08, Owner115a430::unk10, Owner115a430::unk18, Owner115a430::unk28, RefBase115a430, Entry115a430, DeleteCriticalSection, kCapacityMask, Entries115a430, Clear, Release, DestroyEntries, a_entries, a_count, a_section, a_size, a_block, a_spinCount, Section115a430, Allocator115a430, Router115a430, kRefAndSize, kDontFree, kSpinCount: GUESS(low)
 // Functionaa77d0: from unmapped/support/FreeFunction_aa77d0.h, labelled there
 // TlsGetValue, g_stackMemorySlot, ArrayHeap, GetArrayHeap: from bshavok/LocalPointerArray_1b2b10.h, labelled there

@@ -3,7 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_e_o2.cpp:283
 // Adapted bodies: Owner359d10::Function359d10, from src/f4staging/f4blk_1404f0000_e_o2.cpp (0x1404fe600) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// SCRIPT_PARAMETER, TESForm, TESFullName, GetFullName, MagicItemBase, SpellItem, TESObjectREFR, PlayerCharacter, Script, ParseParameters, apParameters, apScriptData, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset, bResult, pActor, pparamForm, iwhichHand, pSpell, pSpellName, pLog, pHand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SCRIPT_PARAMETER, TESForm, TESFullName, GetFullName, MagicItemBase, SpellItem, TESObjectREFR, PlayerCharacter, Script, ParseParameters, apParameters, apRefObject, apContainer, apScript, apScriptLocals, auiOffset, bResult, pActor, pparamForm, iwhichHand, pSpell, pSpellName, pLog, pHand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
+// afReturnValue: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Owner359d10, Function359d10, ScriptData, ScriptLocals, formType, unk08, unk1B, unk20, Unk_01 to Unk_04, kFormType3E, kLastHand, g_player3230778, g_31dfb70, g_emptyText17f95a0, g_text1b54478, g_text1b54480, g_format183e398, Script_tls_0x600: GUESS(low)
 // GetReferenceName: GUESS(low); as repository unit 0x2f0b30 names it
 // ConsoleLog, Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there

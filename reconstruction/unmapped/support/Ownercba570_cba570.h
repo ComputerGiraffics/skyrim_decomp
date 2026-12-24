@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141930000_5_o2.cpp:672
 // Adapted bodies: ~Ownercba570, from src/f4staging/f4blk_141930000_5_o2.cpp (0x141935880) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Ownercba570::~Ownercba570: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Ownercba570::~Ownercba570: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // Ownercba570: GUESS(low) STANDIN; only what the code uses is declared
 // Basecba570, Routercba570, unk00, unk08, unk18, unk20, ownership, released, heap, buffer: GUESS(low)
 // hkMemoryAllocator, hkMemoryAllocator::sub_1409C7AF0: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/hkMemoryAllocator_aa3a70.h, labelled there

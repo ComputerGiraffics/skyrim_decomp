@@ -3,7 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140500000_e_o2.cpp:10
 // Adapted bodies: Owner369c70::Function369c70, from src/f4staging/f4blk_140500000_e_o2.cpp (0x14050e120) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// SCRIPT_PARAMETER, TESObjectREFR, parentCell, PlayImpactEffect, Script, ParseParameters, apParameters, apScriptData, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset, apString, apNodeString, aPickDir, afPickLength, abApplyNodeRotation, abUseNodeLocalRotation, pstring, pnodeString, pickDir, fpickLength, uiapplyNodeRotation, uiuseNodeLocalRotation, result, dir, applyRotation, localRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SCRIPT_PARAMETER, TESObjectREFR, parentCell, Script, ParseParameters, apParameters, apRefObject, apContainer, apScript, apScriptLocals, pstring, pnodeString, pickDir, fpickLength, uiapplyNodeRotation, uiuseNodeLocalRotation, result, dir, applyRotation, localRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PlayImpactEffect, afReturnValue, auiOffset, apString, apNodeString, aPickDir, afPickLength, abApplyNodeRotation, abUseNodeLocalRotation: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // BGSImpactManager_369c70: GUESS(low) STANDIN; partial view of BGSImpactManager (skyrim_shared/forms/BGSImpactManager_661bd0.h), which lacks PlayImpactEffect
 // Owner369c70, Function369c70, ScriptData, ScriptLocals, NiPoint3_369c70, x, y, z, unk00, g_point207e540, g_value18121cc, g_text183f048, g_text183f070, g_text183f0b0, g_31dfb70, Script_tls_0x600: GUESS(low)
 // TESObjectCELL, GetbhkWorld: from skyrim_shared/world/TESObjectCELL.h, labelled there

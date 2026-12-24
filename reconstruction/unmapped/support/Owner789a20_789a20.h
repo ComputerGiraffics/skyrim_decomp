@@ -3,7 +3,8 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_9_o2.cpp:392
 // Adapted bodies: Function789a20, from src/f4staging/f4blk_140f10000_9_o2.cpp (0x140f19450) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// a_ref, ref, actor, process, flags, formType, currentProcess, actorFlags, IsDeleted, IsDisabled, IsRefreshPending, a_other, a_actor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ref, actor, process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_ref, flags, formType, currentProcess, actorFlags, IsDeleted, IsDisabled, IsRefreshPending, a_other, a_actor: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Owner789a20, Owner789a20::Function789a20, kCharacterType, kNoValue, kDeletedBit, kDisabledBit, kRefreshBit, unk08, unk14, unk1B, unk100, Unk_01, Unk_02, Check99, CheckE3, Function69ff80, Function6e7fc0, a_flag: GUESS(low)
 // Character, Character::Function6a00c0, PlayerCharacter, AIProcess: from skyrim_shared/actors/Character_6a00c0.h, labelled there
 // Unk7253c0, Unk7253c0::Function7253c0: from unmapped/leaves/Unk7253c0_7253c0.h, labelled there

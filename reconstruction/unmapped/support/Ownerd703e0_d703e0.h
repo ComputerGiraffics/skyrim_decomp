@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1421b0000_5_o2.cpp:1829
 // Adapted bodies: Ownerd703e0::Ownerd703e0, from src/f4staging/f4blk_1421b0000_5_o2.cpp (0x1421b5b70) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Ownerd703e0::Ownerd703e0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Ownerd703e0::Ownerd703e0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // a_result, a_locale, Initd703e0, Sinkd703e0, Recordd703e0, Arrayd703e0, Poold703e0, Unk_00, unk00, unk08, unk10, Static, MemPool, kUnbound, EscapeChar, FirstArgNum, NonPosParamNum, UnboundFmtrInd, StrSize, DataInd, pLocaleProvider, Result, Data, Size, Capacity, pHeap, Buff, BuffPtr, BuffSize: GUESS(low)
 #pragma once
 

@@ -3,7 +3,8 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_b_o2.cpp:362 (0x14278bed0)
 // Adapted bodies: <ForEachInstruction>, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_b_o2.cpp:362 (0x14278bed0), CC0-1.0.
-// ArgumentBlock, Argument, InstructionInfo, ForEachInstruction, opcode, argCount, next, count, arguments, instructionCount, instructions, firstArgumentBlock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ArgumentBlock, Argument, InstructionInfo, opcode, argCount, next, count, arguments: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ForEachInstruction, instructionCount, instructions, firstArgumentBlock: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Owner14d85d0, InstructionVisitor14d85d0, VisitArgument, VisitInstruction, unk00, unk04, unk06, unk08, unk0C, unk10, unk18, unk28, a_visitor, a_argument, a_opcode, a_argCount, block, argIndex, stop, stopArgs, i, a: GUESS(low); main declares the compared function as Owner14d8700::Callee14d85d0
 // unk14, info: GUESS(low)
 #pragma once

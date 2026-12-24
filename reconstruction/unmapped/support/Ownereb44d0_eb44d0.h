@@ -6,7 +6,8 @@
 // g_useArchives20ce981, g_archiveList33017e0, g_masterFile33016d0, g_bufferSize33017d4: GUESS(low); declared only, not yet defined in this repository
 // Ownereb44d0, Ownereb44d0::Functioneb44d0: GUESS(low)
 // a_useArchives, a_masterFile, a_bufferSize: GUESS(low)
-// a_archiveList, length: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// length: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_archiveList: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: from bscore/BSSimpleList_1c7780.h, labelled there
 #pragma once
 
