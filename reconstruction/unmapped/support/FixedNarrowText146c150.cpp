@@ -18,6 +18,7 @@ void FixedNarrowText146c150<Capacity>::AssignWide(const wchar_t* a_text, std::si
     this->text[0] = 0;
     if (a_count != 0) {
         const FixedWideSource146c150<Capacity> source(a_text, a_count);
+        // NOTE: both conversions get a_count, although the copy in source ends where its room ends.
         const std::size_t narrowLength = ConvertToNarrow(nullptr, 0, source.text, a_count);
         if (narrowLength == static_cast<std::size_t>(-1)) {
             WRITE_ERROR_LOG(g_format1b0d4b0, source.text);

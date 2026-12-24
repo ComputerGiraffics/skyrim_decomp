@@ -6,7 +6,7 @@
 // selfTransitionMode, eventMode, defaultEventMode, transitionGenerator, blendInDuration, blendOutDuration, syncToGeneratorStartTime, fromGenerator, toGenerator, timeInTransition, duration, effectiveBlendInDuration, effectiveBlendOutDuration, toGeneratorState, echoTransitionGenerator, echoToGenerator, justActivated, updateActiveNodes, stage: OBSERVED; names and offsets from the image's reflection data
 // hkbTransitionEffect_b1cae0::Functionb002f0: GUESS(low); the merged skyrim/magic/hkbBlendingTransitionEffect_b002f0.h declares it on another class of transition effects, not a base of this one
 // ChildInfo_b1cae0, ChildrenInfo_b1cae0, node, children, unk08, unk09, unk0A, unk0B: STANDIN GUESS(low); declared again because ChildInfo_b03a80 and ChildrenInfo_b03a80 join the first two bytes and do not have the fourth
-// kActiveOnly, kEventModeIgnoreFrom, kEventModeIgnoreTo, kStageBefore, kStageBlendingIn, kStateActive, kStateEchoed, a_flags, a_info, ignoreFrom, ignoreTo, last: GUESS(low); the meanings are guesses from the use
+// kActiveOnly, kEventModeIgnoreFrom, kEventModeIgnoreTo, kStageBefore, kStageBlendingIn, kStateActive, kStateEchoed, kSelfTransitionContinue, a_flags, a_info, ignoreFrom, ignoreTo, last: GUESS(low); the meanings are guesses from the use
 // hkbNode_b03a80, EmptyArray_b03a80, hkBool: from bshavok/hkbModifierGenerator_b03a80.h and bshavok/hkBool.h, labelled there
 #pragma once
 
@@ -61,6 +61,8 @@ public:
     static constexpr std::int8_t  kStageBefore = 0;
     static constexpr std::int8_t  kStageBlendingIn = 1;
     static constexpr std::int8_t  kStateActive = 2;
+    // A value of selfTransitionMode; its meaning is a guess.
+    static constexpr std::int8_t  kSelfTransitionContinue = 2;
     static constexpr std::int8_t  kStateEchoed = 3;
 
     void sub_140A40B40(std::int32_t a_flags, ChildrenInfo_b1cae0& a_info);  // compared: 0xb1cae0

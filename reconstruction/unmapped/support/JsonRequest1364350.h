@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // JsonRequest1364350, Input1364350, Input1364560, unk00, unk08, unk10, unk18, a_source, a_input, a_callback: GUESS(low) STANDIN; two constructors store the same table, so they are taken for overloads of one class
 // g_path1af73d0, g_path1af73b8, g_part1af73e8, g_name1af7738, g_name18eee68, g_name1af7748: GUESS(low); texts of the image, declared only
-// WebRequest, RequestCallback, Reply13642a0, Holder1305930, UrlPath13e5980, MakePath13633d0, Owner13d2900: GUESS(low) STANDIN; declared and labelled in the included headers
+// WebRequest, RequestCallback, Reply13642a0, Holder1305930, MakePath13633d0, Owner13d2900: GUESS(low) STANDIN; declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>

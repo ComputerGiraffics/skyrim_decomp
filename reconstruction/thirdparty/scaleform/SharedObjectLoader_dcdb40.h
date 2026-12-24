@@ -8,6 +8,7 @@
 // MemberSetterdcdb40, InterfaceSlot01, InterfaceSlot02, SetMember03, LoadedObjectdcdb40, LoadedObjectdcdb40::PushBackd6cd40, ObjectValued0bb00, ObjectStackdcdb40, ObjectStackdcdb40::Objects, ObjectStackdcdb40::Back, ObjectStackdcdb40::PushBack: GUESS(low) STANDIN; partial views of a script object, a script value and the array of objects
 // Functiond0a130, InternNamedcdb40, kFlagMask, kCapacityMask, desc, newSize, outer, object, a_environment, a_name, a_value, a_flags, a_object, a_manager, a_text, a_size: GUESS(low)
 // Adapted bodies: ObjectStackdcdb40::PushBack from GArrayDataBase::ResizeNoConstruct in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 95 (MIT); InternNamedcdb40 from GASStringManager::InternText in thirdparty/scaleform/GFxEditTextCharacter_d93fc0.h (MIT)
+// Arraydce1f0, CollectedBase, GASObject, GASString, GASStringNode, GASValue, GString, DataDesc, GlobalObject, MemberFlags, ScriptPtr: from Arraydce1f0.h, GASPrototypeBase.h and GString.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -20,6 +20,7 @@ inline BSTCreateFactoryManager<unsigned int, CombatObject, 256>::BSTCreateFactor
 
 // The body that the registrations of this header and of the units that include it expand in place. The other two
 // registrations call the separate copy, so the shared header only declares it.
+// noexcept: for the reason given at the declaration, in AutoRegisterCombatPathingRequestGeneric_860230.h
 inline BSTCreateFactoryManager<unsigned int, CombatObject, 256>* BSTCreateFactoryManager<unsigned int, CombatObject, 256>::GetSingleton() noexcept
 {
     static BSTCreateFactoryManager instance;

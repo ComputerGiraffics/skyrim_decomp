@@ -8,7 +8,7 @@
 // FxDelegateArgs::Respond: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unmapped/support/FreeFunction_117a8a0.h has this body under a name made from its address, with placeholder types
 // CountingInterface911cb0: GUESS(low) STANDIN
 // CountingInterface911cb0::ObjectAddRef: CRASHLOGGER_PDB(59818@2026.10.24); a member of GFxValue::ObjectInterface there
-// AssignValue, a_target, a_source, a_object, FxResponseArgs::_size: GUESS(low)
+// AssignValue, a_target, a_source, a_object, FxResponseArgs::_size, SIZE: GUESS(low)
 // InputEvent, IDEvent, ButtonEvent: EXE_RTTI STANDIN; declared again because no merged header has this base with a constructor that sets all members
 // device, eventType, next, userEvent, idCode, value, heldDownSecs, BSFixedString, UserEvents, leftEquip, rightEquip: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // BSFixedString::BSFixedString, a_inputDevice, a_idCode, a_value, a_heldDownSecs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

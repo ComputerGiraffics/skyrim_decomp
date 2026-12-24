@@ -4,6 +4,7 @@
 // BGSProcedureFollowExecState: EXE_RTTI STANDIN; the compared function is slot 6 of the vftable; declared again because the merged headers of the class have no save function and give its members other types
 // BGSProcedureFollowExecState::SaveGame, targetHandle, location10, location18, location20, pathRequest, unk30, unk34, unk38, unk3C, unk3D, unk3E, unk3F, unk40, hasFirstLocation, hasSecondLocation, hasThirdLocation, handle, refr, stream, request, out, a_buffer, a_context: GUESS(low); the target and the locations have the names of the merged unit unmapped/support/BGSProcedureFollowExecState_46fad0.h
 // IAIWorldLocation, BSTSmartPointer, PathingRequest, BSPathingRequest, PathingStreamSaveGame, BSPathingStreamWrite, Function639b90: from BGSProcedureDialogueActivateExecState_4632c0.h, labelled there
+// IProcedureTreeExecState, BGSSaveGameBuffer, SaveForm, SaveValue, ObjectRefHandle, RefrPointer17ebe0: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>

@@ -7,6 +7,7 @@
 // ThreadSpecificInterfaceManager, ThreadSpecificInterface, LockFreeQueueInterface, LockFreeQueueNode: SYMBOLS(tesv-2013-map) STANDIN; the map calls the queue LockFreeQueue
 // AllocateInterface, IncrementCount, DecrementCount, GetCount, GetMaxThreads, ScanForDeletedNodes: SYMBOLS(tesv-2013-map)
 // SynchronizedQueue::Reset, a_isFinal, maxThreads, tlsIndex, interfaces, usedInterfaces, unk14, threadID, threadInterface, a_maxThreads, a_index, a_size, a_ptr, old, next, value, queue, headHazard, nextHazard, deletedCount, unk1C, deletedNodes, head, tail, deleteBatchSize, hazardPointers, interfaceManager, count, unk34, unk38, refCount, unk0C, unk10, NiPointer::ptr, T, Interface: GUESS(low)
+// context, i, kQueueContext: GUESS(low)
 // TlsFree, a_tlsIndex: OBSERVED; the kernel32 import
 // InterfacedClass, ThreadSpecificInterfaceManager, SynchronizedQueue: declared again because the merged SynchronizedQueue_19e980.h has no Reset, no constructor of the nodes and no destructor of the interface table, and the compared functions contain the last two.
 #pragma once
@@ -185,12 +186,15 @@ public:
     std::uint32_t unk38;                                                       // 38
 };
 
+// The memory context for the parts of a queue.
+constexpr std::uint32_t kQueueContext = 4;
+
 // Deletes the interfaces of all threads and all nodes. Unless the queue is being destroyed, it then starts again with
 // one empty node and a new interface table for the same number of threads.
 template <class T>
 void SynchronizedQueue<T>::Reset(bool a_isFinal)
 {
-    AutoMemContext context(4);
+    AutoMemContext context(kQueueContext);
 
     const std::uint32_t maxThreads = interfaceManager->GetMaxThreads();
     delete interfaceManager;

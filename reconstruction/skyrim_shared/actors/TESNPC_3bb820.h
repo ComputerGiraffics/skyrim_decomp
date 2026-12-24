@@ -20,6 +20,8 @@
 // kUnaggressive, kAverageConfidence, kDefaultEnergy, npcFileOffset, AIDATA_GAME::flags: GUESS(low)
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08: GUESS(low); virtual slots that this unit does not need by name
 // unk0A, unk0B, unk14, unk1E4, unk245: GUESS(low); bytes whose use is not needed here
+// BGSDestructibleObjectForm, BGSKeywordForm, BSSimpleList, BSTArray, TESBoundAnimObject, TESForm, TESFullName, Unk20d030: from skyrim_shared/forms/TESForm_264530.h, labelled there
+// BSEventNotifyControl, BSTEventSink, BSTEventSource, TESContainer, FaceData_3bf230, g_defaultFaceData: from declarations/BSTEventSink.h, ConcreteFormFactory_25dbb0.h and TESNPC_3bf230.h, labelled there
 #pragma once
 
 #include <cstddef>

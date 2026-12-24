@@ -12,6 +12,7 @@
 // BSTSmartPointer, BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared; declared again because the pointer in the merged bscore/BSTSmartPointer.h has no constructor that shares an object
 // BSTSmartPointer::ptr, a_other, old: GUESS(low)
 // BSTimeStampedPointer, BSTimeStampedPointer::Function3ae840, BSTimeStampedPointer::unk00, BSTimeStampedPointer::unk08: GUESS(low) STANDIN; the class name is the one of the merged unit BGSProcedureDialogueActivateExecState_462e00.h, declared again because that header brings its own BGSProcedureDialogueActivateExecState
+// IProcedureTreeExecState, BGSSaveGameBuffer, SaveForm, SaveValue, ActorHandle, ActorPointer18ff80: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>

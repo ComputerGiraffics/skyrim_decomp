@@ -24,7 +24,7 @@ class TESActorBase;
 
 constexpr FormType kRagdollFormType = static_cast<FormType>(0x6A);
 
-// A flag, fourteen numbers and a list; the numbers get their starting values here.
+// A flag, fifteen numbers and a list; the numbers get their starting values here.
 class Part39e950
 {
 public:

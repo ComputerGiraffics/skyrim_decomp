@@ -14,6 +14,7 @@
 // allocSize, ptr, Iterator, Allocator, T, Visitor, a_visitor, item, other, place: GUESS(low)
 // NamedFormCollector, NamedFormCollector_9a7b90, NamedFormCollector_9a7d60: STANDIN GUESS(low)
 // params, target, index, a_form, message, object, memberValue, TESFullName::~TESFullName: GUESS(low)
+// BSContainer, ForEachResult, TESForm, GFxMovieView, CreateObject, GFxValue, PushBack, SetMember, g_string18eecd4, g_string1975258: from FavoritesMenu_92e3e0.h and SmithingMenu_9270f0.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the declarations of the included merged headers).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function13e74e0, TextPiece13e74e0, TextPieces13e74e0, text, length, a_text, a_length, a_other, a_separator, a_pieces: GUESS(low) STANDIN
+// Function13e74e0, TextPiece13e74e0, TextPieces13e74e0, text, length, a_text, a_length, a_other, a_separator, a_pieces, start, i: GUESS(low) STANDIN
 // FixedVector and its members: labelled in the included FixedVector_139e5c0.h
 #pragma once
 

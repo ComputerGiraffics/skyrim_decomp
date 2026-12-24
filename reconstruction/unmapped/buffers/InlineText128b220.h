@@ -4,7 +4,7 @@
 // InlineText128b220, HasHeap, Clear, TextCapacity, Append, LogNullText, kInlineCapacity, heap, length, inlineText: GUESS(low) STANDIN; the text class is not identified
 // a_other, a_text, a_count, oldLength, newLength, heapSize, room, copied: GUESS(low)
 // LogGate128b220, Function1258690, Function12584b0, a_level: GUESS(low) STANDIN; named after addresses
-// HookAllocator12655f0, InlineTextShared, CheckedCopy128e660, Check128c000, kWarningLevel, gLogLevels_20d4ff0, gLogChannel_20d5024, gUnk3351380: declared and labelled in the included headers
+// HookAllocator12655f0, InlineTextShared, CheckedCopy128e660, Obj12586a0, Function12586a0, Obj12586e0, Function12586e0, Reserve1268070, Check128c000, kWarningLevel, gLogLevels_20d4ff0, gLogChannel_20d5024, gUnk3351380: declared and labelled in the included headers
 // noexcept: the exception data of the compared function marks it so.
 // Adapted bodies: the local that holds the copied count and the class outline, from InlineText1328600 of open pull request 4577 (commit 5a0fb00bf7, same contributor, CC0-1.0); HasHeap, Clear, TextCapacity and the move constructor, from InlineText130c6e0 (reconstruction/unmapped/buffers/InlineText130c6e0.h); Append, from Append and AppendText of InlineText1270cc0 (reconstruction/unmapped/buffers/InlineText1270cc0.cpp); LogNullText, from Check128bf80 (reconstruction/unmapped/support/FreeFunction_128bf80.cpp); this repository, CC0-1.0.
 #pragma once

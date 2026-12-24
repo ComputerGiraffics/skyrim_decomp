@@ -11,7 +11,7 @@
 // NativeFunction1_a34130, NativeFunction2_a34130: GUESS(low) STANDIN; views of BSScript::NativeFunction1 and BSScript::NativeFunction2 with their constructors; declared again because the merged NativeFunction1_a0b5e0 and NativeFunction2_a0bf60 lack the interface base the script machine takes
 // NativeType_a34130, NativeType_a34130::Find, NativeType_a34130::Source, GetSource_a34130: GUESS(low) STANDIN; how a native type is described to the scripts
 // RegisterEffectShaderNatives, Data_199c790, Data_199c798, Stub, stub, Base, R, A0, A1, T, name, objectName, stateName, returnType, descTable, isStatic, unk41, isLatent, unk43, docString, type, unk0C, Entry, Found, a_index, a_rhs, a_found, a_arg0, a_arg1, context, a_name, a_className, a_isStatic, a_paramCount, a_stub, a_vm, a_size: GUESS(low)
-// AutoMemContext, BSFixedString, BSTSmartPointer, MemoryManager, BSScript::IFunction, BSScript::IVirtualMachine, BSScript::TypeInfo, kNativeRegistrationContext, ScriptRegistryContext, Obj9fece0, Result9fece0, Source9fece0: declared and labelled in the included headers
+// AutoMemContext, BSFixedString, BSTSmartPointer, MemoryManager, BSScript::IFunction, BSScript::IVirtualMachine, BSScript::TypeInfo, kNativeRegistrationContext, ScriptRegistryContext, Obj9fece0, Source9fece0: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>

@@ -227,7 +227,7 @@ struct PackSettings
 // Presumably turns a glyph outline into an image; the cache has two of them.
 struct GlyphRasterizer
 {
-    // Starts without cells: the smallest value is the largest integer, the largest value the smallest one.
+    // Starts without cells: the smallest value is the largest integer, the largest value the smallest one plus one.
     GlyphRasterizer() :
         unk00(1.0f), unk04(1.0f / 16.0f), unk48(0), minimum(0x7FFFFFFF), maximum(-0x7FFFFFFF), unk58(1.0f), unk5C(1.0f), unk60(0), unk64(0), unk68(false)
     {}

@@ -24,7 +24,7 @@
 struct Parts13ede40
 {
     using Copier = CheckedCopy1406000;
-    // Writes a warning when the text does not fit; so does each CheckRoom below.
+    // Passes a_message to the check; the check for 0x1438650 is the only one that can warn.
     static void CheckRoom(void* a_text, bool, const char* a_message) { GuardedLogEmitters1::Wrap125a2a0(a_text, true, a_message); }
 };
 

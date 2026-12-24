@@ -5,8 +5,10 @@
 // TESObjectCELL, TESObjectCELL::references, TESObjectCELL::spinLock, NiNode, NiAVObject::flags, NiAVObject::AsFadeNode, BSFadeNode, BSFadeNode::unk128, BSFadeNode::unk12C, BSFadeNode::unk134, currentFade, kTopFadeNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because no merged TESObjectCELL header has the counted reference table of the included header; unk134 stands for the rest of the fade data
 // BSSpinLock, BSSpinLock::Lock, BSSpinLock::Unlock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because Lock is not noexcept in the shared bscore/BSSpinLock.h
 // TESObjectCELL::Function2bfb10, TESObjectCELL::Function2c8400, TESObjectCELL::unk000, TESObjectCELL::unk0B8, owningThread, lockCount, threadID, a_pauses, NiAVObject::Slot00 to NiAVObject::Slot04, NiAVObject::unk008, NiAVObject::unk0F8, NiNode::unk110, kCellReferenceContext: GUESS(low)
-// FadeInReference, PersistentReferenceUpdate, a_ref, object, visitor: GUESS(low) STANDIN; the visitors have no names in any source
+// FadeInReference, PersistentReferenceUpdate, a_ref, object, visitor, context: GUESS(low) STANDIN; the visitors have no names in any source
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only its base is declared; declared again on the TESObjectREFR of the included header
+// NiAVObject::Flag: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetCurrentThreadId: OBSERVED; the kernel32 import
 // g_actor31df300: GUESS(low); declared as most merged units do; presumably the player
 // AutoMemContext, CellReferenceTable, TESObjectREFR, NiPointer, BSContainer::ForEachResult: from bscore/AutoMemContext.h and CellReferenceTable_2ceac0.h, labelled there
 #pragma once

@@ -72,10 +72,11 @@ public:
 };
 static_assert(offsetof(GFxResource, ownerLib) == 0x10, "ownerLib offset");
 
-// One entry of the library: a loaded resource, or the object that waits for one.
+// One entry of the library. guess: a loaded resource, or the object that waits for one.
+// NOTE: the destructor of the library treats every entry as a resource and does not look at the type.
 struct ResourceNode
 {
-    std::uint32_t type;      // 00; tells which of the two it is
+    std::uint32_t type;      // 00; guess: tells which of the two it is
     GFxResource*  resource;  // 08
 };
 

@@ -6,7 +6,7 @@
 // papyrus::Scroll::Cast: CRASHLOGGER_PDB(59818@2026.10.24)
 // papyrus, papyrus::Scroll: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged skyrim/papyrus/Scroll_a31e60.h defines BSTSmartPointer and SkyrimVM differently from the headers used here
 // NativeLatentFunction2_a31fb0: GUESS(low) STANDIN; a view of BSScript::NativeLatentFunction2 with its constructor
-// NativeType_a34130, NativeFunction2_a34130, NativeFunctionBase_a34130, VM: declared and labelled in FreeFunction_a34130.h
+// NativeType_a34130, NativeFunction2_a34130, VM: declared and labelled in FreeFunction_a34130.h
 // RegisterScrollNatives, Data_184cda4, Base, R, A0, A1, a_name, a_className, a_stub, a_vm, a_stackId, a_scroll, a_source, a_target: GUESS(low)
 #pragma once
 

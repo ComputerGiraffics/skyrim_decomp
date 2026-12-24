@@ -6,7 +6,7 @@
 // Adapted bodies: HandleOf, from the merged header bsscript/ConsoleFunctions_372630.h; the reading of the form, from CombatTargetSelector::LoadGame in the merged header skyrim/ai/combat/CombatTargetSelectorStandard_862200.h; the class declarations, from GuardActorPackageData_7bbbf0.h (open pull request 4210 at commit ba18474b9a, same contributor, MIT)
 #include "GuardActorPackageData_7bbd60.h"
 
-// Reads the members, the actor that the handle names, and a new package target when one was saved.
+// Reads the members except the one at 0x24, the actor that the handle names, and a new package target when one was saved.
 void GuardActorPackageData::LoadGame(BGSLoadGameBuffer* a_buffer)
 {
     bool hasTarget = false;

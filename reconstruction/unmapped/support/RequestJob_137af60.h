@@ -1,12 +1,14 @@
 // Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing; the included log header took function boundaries from the CrashLogger PDB).
-// Code origin: written from the pinned image listing; the declaration of Function1326980 is the one in unmapped/support/CallableBase_13aab60.h of the open pull request 4184 (commit 8d3b9660eb, same contributor, CC0-1.0); the base classes and the steps for the children are from Object130a390.h and Object130a390_130aa20.h in unmapped/support.
+// Code origin: written from the pinned image listing; the declaration of Function1326980 is the one in unmapped/support/CallableBase_13aab60.h of the open pull request 4184 (commit 8d3b9660eb, same contributor, CC0-1.0); the base classes are from Object130a390.h in unmapped/support.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // RequestJob, RequestJob137af60, RequestJob13dcf70, ResponseSink137af60, Request137af60: GUESS(low) STANDIN; the original classes are unknown
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Function13d67d0, unk008, unk3B0, owner, flag160, flag161, request, unk178, a_unk, a_response, response, failure, entry, child: GUESS(low)
+// ChildArray137af60, heap, count, storage, Local, begin, end: GUESS(low) STANDIN; the children of a composite as one container
+// AsAtomic137af60, ResultOf137af60, UpdateChild137af60, a_member, a_child: GUESS(low); steps that the updates share
 // g_names20d61a0, g_format1afc0e8, g_format1b0c800, kErrorLevel137af60: GUESS(low)
 // Function1326980, Function12fc3a0, MethodName137af60, a_result, a_job, a_request: GUESS(low)
-// BufferedComposite130a390, Node130a390, CompositeBase130a390, PrimaryBase130a390, UniquePtr, Obj12f8170, Obj12f81e0, gLogChannel_20d5020, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, AsAtomic130aa20, ResultOf130aa20, UpdateChild130aa20, ChildArray130aa20: declared and labelled in the included headers
+// BufferedComposite130a390, Node130a390, CompositeBase130a390, PrimaryBase130a390, UniquePtr, Obj12f8170, Obj12f81e0, gLogChannel_20d5020, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, ChildVector130a390: declared and labelled in the included headers
 #pragma once
 
 #include <atomic>
@@ -19,7 +21,69 @@
 #include "Obj12f8170.h"
 #include "Obj12f81e0.h"
 #include "Object130a390.h"
-#include "Object130a390_130aa20.h"
+
+// The children of a composite, in place or on the heap. The merged CompositeBase130a390 declares the same three members one by
+// one, as children, childCount and inlineChildren, and has no functions for them.
+class ChildArray137af60
+{
+public:
+    // The room for the children that are kept in place.
+    bnet::UniquePtr<PrimaryBase130a390>* Local() { return reinterpret_cast<bnet::UniquePtr<PrimaryBase130a390>*>(storage); }
+
+    // The first child.
+    bnet::UniquePtr<PrimaryBase130a390>* begin()
+    {
+        if (!heap.empty()) {
+            return heap.data();
+        }
+        return Local();
+    }
+
+    // The place after the last child.
+    bnet::UniquePtr<PrimaryBase130a390>* end()
+    {
+        if (!heap.empty()) {
+            return heap.data() + count;
+        }
+        return Local() + count;
+    }
+
+    ChildVector130a390 heap;   // 00, empty while the children fit in place
+    std::size_t        count;  // 18
+    // Room for ten children in place.
+    alignas(void*) std::uint8_t storage[10 * sizeof(bnet::UniquePtr<PrimaryBase130a390>)];  // 20
+};
+static_assert(offsetof(CompositeBase130a390, childCount) - offsetof(CompositeBase130a390, children) == offsetof(ChildArray137af60, count), "ChildArray137af60::count offset");
+static_assert(offsetof(CompositeBase130a390, inlineChildren) - offsetof(CompositeBase130a390, children) == offsetof(ChildArray137af60, storage), "ChildArray137af60::storage offset");
+static_assert(sizeof(ChildArray137af60) == 0xC0, "ChildArray137af60 size");
+
+// Gives atomic access to a member that several threads use. The merged Object130a390.h declares these members as volatile and
+// names the atomic writes in the image; the cast is needed because it does not declare them as atomics.
+template <class T>
+inline volatile std::atomic<T>& AsAtomic137af60(volatile T& a_member)  // volatile: the merged Object130a390.h declares the members so
+{
+    static_assert(sizeof(std::atomic<T>) == sizeof(T), "an atomic has the size of its value");
+    return reinterpret_cast<volatile std::atomic<T>&>(a_member);  // volatile: the merged Object130a390.h declares the members so
+}
+
+// The result that a job has so far; zero while nothing failed.
+inline std::uint64_t ResultOf137af60(PrimaryBase130a390& a_job)
+{
+    return AsAtomic137af60(a_job.unk08).load();
+}
+
+// Updates a child unless it is done, after a first call that every child gets once. Returns whether it is done now.
+inline bool UpdateChild137af60(PrimaryBase130a390& a_child)
+{
+    if (!a_child.Slot06()) {
+        if (!AsAtomic137af60(a_child.flag10).load()) {
+            a_child.Slot02();
+            AsAtomic137af60(a_child.flag10) = true;
+        }
+        a_child.Slot03();
+    }
+    return a_child.Slot06();
+}
 
 // The level at which a failed request is logged.
 constexpr int kErrorLevel137af60 = 0;

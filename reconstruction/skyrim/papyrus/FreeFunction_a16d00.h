@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSLocAlias, BGSLocation: EXE_RTTI; the template arguments in the table names of the registered functions
 // NativeFunction0_a16d00: GUESS(low) STANDIN; a view of BSScript::NativeFunction0 with its constructor; declared again because the merged NativeFunction0_a135b0 describes only plain return types
-// NativeType_a34130, NativeFunction1_a34130, NativeFunctionBase_a34130, VM, Obja16b70, Resulta16b70, Sourcea16b70, Ownera16c30, Functiona16c80, Functiona16ca0: declared and labelled in the included headers
+// NativeType_a34130, NativeFunction1_a34130, NativeFunctionBase_a34130, VM, Ownera16c30, Functiona16c80, Functiona16ca0: declared and labelled in the included headers
 // RegisterLocationAliasNatives, Data_199ab18, Data_199ab20, Data_199ab30, Stub, stub, Base, R, a_name, a_className, a_stub, a_vm, a_stackId, a_self: GUESS(low)
 #pragma once
 

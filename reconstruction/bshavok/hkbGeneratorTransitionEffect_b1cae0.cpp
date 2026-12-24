@@ -28,7 +28,7 @@ void hkbGeneratorTransitionEffect_b1cae0::sub_140A40B40(std::int32_t a_flags, Ch
         } else {
             const bool ignoreTo = Functionb002f0() == kEventModeIgnoreTo;
             a_info.unk08 = ignoreFrom || ignoreTo;
-            if (toGeneratorState == kStateActive && selfTransitionMode == kStateActive) {
+            if (toGeneratorState == kStateActive && selfTransitionMode == kSelfTransitionContinue) {
                 a_info.unk09 = echoToGenerator;
                 toGeneratorState = kStateEchoed;
             }

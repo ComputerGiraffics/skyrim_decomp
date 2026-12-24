@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSKeyword, BGSLocation, TESObjectREFR: EXE_RTTI; the template arguments in the table names of the registered functions
 // NativeFunction5_a16150, NativeLatentFunction5_a16150: GUESS(low) STANDIN; views of BSScript::NativeFunction5 and BSScript::NativeLatentFunction5 with their constructors
-// NativeType_a34130, NativeFunctionBase_a34130, VM, Obja16b70, Resulta16b70, Sourcea16b70, papyrus::Keyword: declared and labelled in the included headers
+// NativeType_a34130, NativeFunctionBase_a34130, VM, Obja16b70, Sourcea16b70, papyrus::Keyword: declared and labelled in the included headers
 // RegisterKeywordNatives, Data_199a6d8, Data_199a6e8, Stub, stub, Base, R, A0, A1, A2, A3, A4, a_name, a_className, a_stub, a_vm, a_stackId, a_self, a_arg0, a_arg1, a_arg2, a_arg3, a_arg4: GUESS(low)
 #pragma once
 
