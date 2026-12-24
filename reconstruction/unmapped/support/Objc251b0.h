@@ -1,11 +1,11 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; the assignment of hkHalf follows the merged bshavok/hkpMotion.h; names as labelled below.
+// Code origin: reconstruction from the pinned image listing; the assignment of hkHalf follows the merged bshavok/hkpMotion.h (marked MIT for its community declarations; the body followed here is original there); names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Objc251b0: STANDIN GUESS(low); the class is not identified
 // Objc251b0::Functionc251b0, unk00, unk0C, unk0E, unk10, unk14, unk18: GUESS(low)
 // hkHalf: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // hkHalf::operator=, hkHalf::value, a_value: GUESS(low)
-// hkHalf is declared again: in the merged bshavok/hkpMotion.h its assignment returns nothing, here it returns the object as a usual assignment does.
+// hkHalf is declared again: in the merged bshavok/hkpMotion.h its assignment returns nothing, here it returns the object as a usual assignment does. Which form the original has is not known; the order of the two stores in the image fits this one.
 #pragma once
 
 #include <cstddef>

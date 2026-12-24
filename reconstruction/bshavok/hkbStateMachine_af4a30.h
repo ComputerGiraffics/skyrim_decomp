@@ -4,7 +4,7 @@
 // hkbStateMachine, StateInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the function uses is typed
 // states, wildcardTransitions, stateIDToIndexMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk30, unk70: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk30 stands for seven members in a row
-// findStateIndex, a_id: GUESS(low); as in the merged unmapped/support/hkbStateMachine_af47d0.h, whose caller at 0xaf47d0 calls this function
+// findStateIndex, a_id: GUESS(low); as in the merged unmapped/support/hkbStateMachine_af47d0.h, whose function at 0xaf47d0 calls this one; the address 0xaf3a30 in a comment there is a slip, the call goes to 0xaf4a30
 // unk048, unk0B0, idValue, unk6C, hkPointerMap_af4a30, Calleeaa6960, a_map, a_key, a_default, kNoState: GUESS(low); CommonLibSSE-NG has one 64-bit member at 0x68 of StateInfo, the function reads 32 bits there
 // hkbGenerator, hkbBindable, hkArray, _data, _size: from bshavok/hkbGenerator.h, bshavok/hkbNode.h and bshavok/hkArray.h, labelled there
 #pragma once

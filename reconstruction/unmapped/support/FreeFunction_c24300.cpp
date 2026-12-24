@@ -11,6 +11,7 @@
 
 // Appends a record with two vectors to the stream and moves the stream behind it. FLT_EPSILON is added to
 // the first float before the tag replaces its lowest byte; presumably that makes up for the lost byte.
+// The image stores the second value before the raised float, so the sum is kept in a local here.
 void Functionc24300(const RecordVectorc24300& a_first, const RecordVectorc24300& a_second, VectorRecordc24300*& a_stream)
 {
     VectorRecordc24300* record = a_stream;

@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; the assignment of hkHalf follows the merged bshavok/hkpMotion.h; names as labelled in the header.
+// Code origin: reconstruction from the pinned image listing; the assignment of hkHalf follows the merged bshavok/hkpMotion.h (marked MIT for its community declarations; the body followed here is original there); names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xc251b0 Objc251b0::Functionc251b0

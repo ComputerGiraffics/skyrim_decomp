@@ -5,7 +5,7 @@
 // GFxSprite::SetPlayState, GFxSprite::movieRoot, GFxSprite::unk148: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovie, PlayState, kPlaying, kStopped: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the play state is 32 bits wide, where the CrashLogger prototype says bool
 // GFxSprite::unk08, GFxSprite::unk96, GFxSprite::unk120: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxSprite::Slot00, GFxSprite::unk24, GFxSprite::unk28, GFxSprite::unk98, kUnloaded, kNoAdvance, a_state: GUESS(low); the community layout names unk24 as padding
+// GFxSprite::Slot00, GFxSprite::unk24, GFxSprite::unk28, GFxSprite::unk98, kUnloaded, kNoAdvance, GFxSprite::IsUnloaded, a_state: GUESS(low); the community layout names unk24 as padding
 // Functiond599d0, a_sprite, a_movie: GUESS(low); declared as in the merged thirdparty/scaleform/GFxSprite.cpp
 #pragma once
 
@@ -45,6 +45,9 @@ public:
 
     // Virtual slot 0x52 in the image, the one GFxMovieRoot::SetPlayState calls; declared as a plain member here.
     void SetPlayState(GFxMovie::PlayState a_state);  // compared: 0xd66930
+
+    // True when the flag kUnloaded is set.
+    bool IsUnloaded() const { return (unk96 & kUnloaded) != 0; }
 
     std::uint8_t unk08[0x1C];     // 008
     std::int32_t unk24;           // 024

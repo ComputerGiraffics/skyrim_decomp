@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-os-noeh.json
 // 0x15ab7d0 Function15ab7d0
 // CI hash: 0x15ab7d0 ?Function15ab7d0@@YAHPEB_W0ZZ
-// Adapted bodies: Function15ac320, reconstruction/unmapped/support/FreeFunction_15ac320.cpp, same change, CC0-1.0.
+// Adapted bodies: Function15ac320, reconstruction/unmapped/support/FreeFunction_15ac320.cpp (merged), CC0-1.0.
 #include "FreeFunction_15ab7d0.h"
 
 // Reads wide formatted input from a text of any length in the current locale and returns what the library call returns.

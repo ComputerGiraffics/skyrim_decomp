@@ -10,7 +10,7 @@
 void GFxSprite::SetPlayState(GFxMovie::PlayState a_state)
 {
     unk148 = a_state;
-    if (!(unk96 & kNoAdvance) && unk24 >= -1 && !static_cast<bool>((unk96 >> 4) & 1)) {
+    if (!(unk96 & kNoAdvance) && unk24 >= -1 && !IsUnloaded()) {
         Functiond599d0(this, movieRoot);
     }
 }

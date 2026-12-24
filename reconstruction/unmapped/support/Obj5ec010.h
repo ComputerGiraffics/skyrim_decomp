@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling game-code declarations through the included list header; the pinned image listing).
-// Code origin: from the pinned image listing; the lookup and the list end test follow the merged unmapped/support/ProcessLists_7828c0; names as labelled below
+// Code origin: from the pinned image listing; the lookup and the list end test follow the merged unmapped/support/ProcessLists_7828c0 (marked MIT for its community declarations; the bodies followed here are original there); names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList_30a880.h, labelled there
 // Obj5ec010: STANDIN GUESS(low); the owner is unknown, its first member is a list of pointers

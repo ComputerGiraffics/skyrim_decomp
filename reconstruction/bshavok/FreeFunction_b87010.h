@@ -6,19 +6,19 @@
 // Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10: GUESS(low); virtual slots whose names are unknown
 // hkpConstraintOwner, AddConstraintToCriticalLockedIsland, RemoveConstraintFromCriticalLockedIsland, AddCallbackRequest, CheckAccessRW, a_constraint, a_request: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpConstraintInstance: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the two functions called here are declared
-// hkpConstraintAtom, AtomType, kModifier_SoftContact, kModifier_ViscousSurface, kModifier_IgnoreConstraint, hkpConstraintAtom::type: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the enumerators the code passes are declared
 // hkpModifierConstraintAtom, modifierAtomSize, childSize, child: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // SoftContactAtomb87010, unk20, unk30, unk34, a_type, a_size, a_unk30, a_unk34: GUESS(low); the first is the modifier with the type kModifier_SoftContact, its two numbers presumably set how soft the contact is
 // kDefaultUnk30, kDefaultUnk34: GUESS(low); the values a new modifier starts with
 // hkMemoryRouterb87010, unk00, allocator58, g_hkMemoryRouterTlsSlot, router: GUESS(low) STANDIN; the merged views of the router bring their own hkMemoryAllocator and cannot be combined with bshavok/hkpWorld_b5a190.h
 // a_contactMgr, a_owner, a_atom, constraint, atom, softContact: GUESS(low)
 // g_timerName19f6490, g_timerName19f64c8, g_timerName19f64d8, g_timerEnd: GUESS(low); strings in the image, named by address
-// hkReferencedObject, hkMemoryAllocator, TlsGetValue, hkTimerSplitList: from bshavok/hkpWorld_b5a190.h, labelled there
+// hkReferencedObject, hkMemoryAllocator, TlsGetValue, hkTimerSplitList: from bshavok/hkpWorld_b5a190.h; hkpConstraintAtom, AtomType: from bshavok/hkpConstraintAtom.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "hkpConstraintAtom.h"
 #include "hkpWorld_b5a190.h"
 
 extern const char g_timerName19f6490[];
@@ -35,18 +35,6 @@ struct hkMemoryRouterb87010
     hkMemoryAllocator* allocator58;  // 58
 };
 static_assert(offsetof(hkMemoryRouterb87010, allocator58) == 0x58, "hkMemoryRouterb87010::allocator58 offset");
-
-struct hkpConstraintAtom
-{
-    enum AtomType
-    {
-        kModifier_SoftContact = 0x1A,
-        kModifier_ViscousSurface = 0x1C,
-        kModifier_IgnoreConstraint = 0x1E,
-    };
-
-    std::uint16_t type;  // 00
-};
 
 // An atom put in front of the atoms of a constraint to change how it is solved.
 struct hkpModifierConstraintAtom : public hkpConstraintAtom

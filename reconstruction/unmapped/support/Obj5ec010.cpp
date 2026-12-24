@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling game-code declarations through the included list header; the pinned image listing).
-// Code origin: from the pinned image listing; the lookup and the list end test follow the merged unmapped/support/ProcessLists_7828c0; names as labelled in the header
+// Code origin: from the pinned image listing; the lookup and the list end test follow the merged unmapped/support/ProcessLists_7828c0 (marked MIT for its community declarations; the bodies followed here are original there); names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x5ec010 Obj5ec010::Function5ec010
 // CI hash: 0x5ec010 ?Function5ec010@Obj5ec010@@QEBAPEAUItem5ec010@@G@Z

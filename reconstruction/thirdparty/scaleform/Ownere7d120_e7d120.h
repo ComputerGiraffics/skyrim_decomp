@@ -1,8 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; one CrashLogger PDB name through the included header).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GRefCountImplCore, GRefCountImplCore::~GRefCountImplCore, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the constructors of the merged ones set the count in the member list, not in the body
-// GRefCountImplCore::GRefCountImplCore: GUESS(low)
+// SPDX-License-Identifier: CC0-1.0
+// GRefCountImplCore: from thirdparty/scaleform/GFxTextKeyMap_d8dd10.h, labelled there
 // Ownere7d120, Ownere7d120::Ownere7d120, Ownere7d120::~Ownere7d120, unk10, unk18, unk20, unk28, unk30, unk50, unk70, unk90, unk98, unkB8, unkD8: STANDIN GUESS(low); the class is not identified, the split into members follows its deleting destructor at 0xe7d5e0
 // SourcePointere7d120, SourcePointere7d120::SourcePointere7d120, source, a_source: STANDIN GUESS(low)
 // BlockListe7d120, BlockListe7d120::BlockListe7d120, unk00, count, items, TablePointere7d120, TablePointere7d120::TablePointere7d120, table: STANDIN GUESS(low)
@@ -11,17 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The counted base of Scaleform objects.
-class GRefCountImplCore
-{
-public:
-    // Starts the reference count at one.
-    GRefCountImplCore() { _refCount = 1; }
-    virtual ~GRefCountImplCore();  // 00
-
-    // volatile: CommonLibSSE-NG (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) declares GRefCountImplCore::_refCount volatile; the merged GFxTextKeyMap_d8dd10.h keeps it
-    volatile std::int32_t _refCount;  // 08
-};
+#include "GFxTextKeyMap_d8dd10.h"
 
 // A pointer to what the object reads or allocates from (a guess).
 struct SourcePointere7d120

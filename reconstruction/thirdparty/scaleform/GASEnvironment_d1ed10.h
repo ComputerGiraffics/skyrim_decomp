@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; the clear-and-retag helper has the shape of this repository's merged GASValue::SetUndefined (thirdparty/scaleform/GFxSprite_d62970.h); names as labelled below
+// Code origin: reconstruction from the pinned image listing; the clear-and-retag helper has the shape of this repository's merged GASValue::SetUndefined (thirdparty/scaleform/GFxSprite_d62970.h, marked MIT for its community declarations; the body followed here is original there); names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // GASEnvironment, GASValue, GASValue::DropRefs: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // Functiond1ed10, GASValue::SetTypeA, GASValue::type, GASValue::unk01, kTypeA, kFlag01, unk000, unk160, unk180, unk184, flags186, unk187: GUESS(low)

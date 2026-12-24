@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; one name from the fo4-private sibling through the included CombatAreaReference_80f0b0.h).
 // Code origin: from the pinned image listing; the stand-ins and the inline helpers come from CombatAreaReference_80f0b0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPath: EXE_RTTI
 // Actor, CreateRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger calls 0x17e4b0 CreateRefHandleId
 // CombatPath::LoadGame, CombatPath::actorHandle, CombatPath::unk14, CombatPath::unk18, CombatPath::unk1C, CombatPath::unk20, CombatPath::unk28, CombatPath::unk30, a_out, a_ref, saveBuffer: GUESS(low)
-// CombatObject, NiRefObject, BGSLoadGameBuffer, AITimer, MakeHandle: from skyrim/ai/combat/CombatAreaReference_80f0b0.h, labelled there
+// CombatObject, NiRefObject, BGSLoadGameBuffer, LoadFormID, AITimer, MakeHandle: from skyrim/ai/combat/CombatAreaReference_80f0b0.h, labelled there
 // NiPointer, ActorHandle: from skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 #pragma once
 

@@ -75,7 +75,8 @@ inline void SetThreadBit()
 {
     const std::uint32_t threadBit = GetThreadBit();
     std::uint32_t       previous;
-    // The exchange reads the mask itself rather than reusing previous. The original wording is unknown, so this form is a guess.
+    // The mask is a plain variable, so its uses in one round count as one read, the same value as previous. The original wording is unknown;
+    // that the exchange names the mask and not previous is a guess.
     do {
         previous = g_threadMask3244170;
         // Try again when another thread changed the mask in between.
@@ -89,7 +90,7 @@ inline void ClearThreadBit()
 {
     const std::uint32_t threadBit = GetThreadBit();
     std::uint32_t       previous;
-    // The exchange reads the mask itself rather than reusing previous, for the same reason as in SetThreadBit.
+    // The exchange names the mask itself, as in SetThreadBit.
     do {
         previous = g_threadMask3244170;
         // Try again when another thread changed the mask in between.
