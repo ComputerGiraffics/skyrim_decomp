@@ -4,7 +4,7 @@
 // TESForm: from declarations/TESForm.h, labelled there
 // TESTopicInfo, TOPIC_INFO_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); no table or caller names the owner, but the function lies among the topic info functions and does the reverse of the merged TESTopicInfo::Function3f2e60. The merged topic info headers do not declare the single flags.
 // TESTopicInfo::parentTopic, TESTopicInfo::dataInfo, TESTopicInfo::infoIndex, TESTopicInfo::saidOnce, TESTopicInfo::data, TOPIC_INFO_DATA::timeUntilReset, TESTopic, kSaidOnce: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TOPIC_INFO_DATA::infoRefusal: GUESS(low); after the flag kInfoRefusal of the library
+// TOPIC_INFO_DATA::infoRefusal, TOPIC_INFO_DATA::IsRefusal: GUESS(low); after the flag kInfoRefusal of the library
 // TESTopicInfo::Function3f2e30, TOPIC_INFO_DATA::unk00, TESTopicInfo::unk30, TESTopicInfo::unk3B: GUESS(low)
 #pragma once
 
@@ -18,6 +18,8 @@ class TESTopic;
 // The flags and the reset time of a topic info.
 struct TOPIC_INFO_DATA
 {
+    bool IsRefusal() const { return infoRefusal; }
+
     std::uint16_t unk00 : 4;        // 00, bits 0 to 3
     std::uint16_t infoRefusal : 1;  // 00, bit 4
     std::uint16_t timeUntilReset;   // 02

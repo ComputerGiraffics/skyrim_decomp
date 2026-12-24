@@ -11,6 +11,7 @@
 // record is the settings record of a rigid body is a guess, from the two offsets.
 void Functionb69cf0(HavokBodySettings& a_settings, const hkTransform& a_transform)
 {
+    // The included headers give the vector two types; CopyVector in bhkRigidBody.h bridges them the same way.
     reinterpret_cast<__m128&>(a_settings.position.quad) = a_transform.origin;
     Functionaa4730(a_settings.rotation, a_transform.basis);
 }

@@ -8,17 +8,15 @@
 // Adapted bodies: TESConditionItem::Function4a79b0, from Function4a7970 (reconstruction/unmapped/support/FreeFunction_4a7970.cpp).
 #include "TESConditionItem_4a79b0.h"
 
-// The flag that says the parameters come from package data, the flags below the comparison, and the place of the comparison.
-constexpr std::uint32_t kUsePackDataBit = 3;
-constexpr std::int32_t  kUsePackData = 1 << kUsePackDataBit;
+// The flags below the comparison, and the place of the comparison.
 constexpr std::int32_t  kLowFlags = 0x1F;
 constexpr std::uint32_t kOpCodeShift = 5;
 
 // Sets or clears the package data flag; when it changes, both parameters are cleared.
 void TESConditionItem::Function4a79b0(bool a_enabled)
 {
-    if (a_enabled != (static_cast<std::uint8_t>(static_cast<std::uint32_t>(data.flags) >> kUsePackDataBit) & 1)) {
-        data.flags = a_enabled ? data.flags | kUsePackData : data.flags & ~kUsePackData;
+    if (a_enabled != data.UsesPackData()) {
+        data.flags = a_enabled ? data.flags | CONDITION_ITEM_DATA::kUsePackData : data.flags & ~CONDITION_ITEM_DATA::kUsePackData;
         data.functionData.params[0] = nullptr;
         data.functionData.params[1] = nullptr;
     }

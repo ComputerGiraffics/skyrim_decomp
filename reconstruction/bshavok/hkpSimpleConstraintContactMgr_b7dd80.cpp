@@ -7,9 +7,8 @@
 // Adapted bodies: hkpSimpleConstraintContactMgr::Functionb7dd60 from bshavok/hkpSimpleConstraintContactMgr_b7dd60.cpp (CC0-1.0)
 #include "hkpSimpleConstraintContactMgr_b7dd80.h"
 
-// Passes the call on to virtual slot 0x14 of the constraint data; the reference keeps it a virtual call.
+// Passes the call on to virtual slot 0x14 of the constraint data.
 void hkpSimpleConstraintContactMgr::Functionb7dd80(std::uint64_t a_unk1, float a_unk2, std::uint64_t a_unk3, std::uint64_t a_unk4)
 {
-    hkpSimpleContactConstraintData& target = contactConstraintData;
-    target.Slot14(a_unk1, a_unk2, a_unk3, a_unk4);
+    GetConstraintData().Slot14(a_unk1, a_unk2, a_unk3, a_unk4);
 }

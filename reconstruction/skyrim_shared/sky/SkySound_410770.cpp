@@ -15,5 +15,6 @@ SkySound::SkySound(const BSSoundHandle& a_soundHandle, void* a_unk10, std::uint3
     unk10 = a_unk10;
     unk18 = a_unk18;
     unk1C = a_unk1C;
+    // Clears both bit-fields of the word together.
     std::memset(&timer, 0, sizeof(timer));
 }

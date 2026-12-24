@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: follows the merged unmapped/support/FreeFunction_58cae0 (0x58cae0); written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// FreeFunction581b00, ArgumentWord581b00, asBool, asPointer, a_enabled, a_id: GUESS(low) STANDIN; what the notification stands for is not known
+// FreeFunction581b00, ArgumentWord581b00, asBool, asPointer, a_enabled, a_id, items, word: GUESS(low) STANDIN; what the notification stands for is not known
 // Items58cae0, Insert58cae0, Submit58cae0: from unmapped/support/FreeFunction_58cae0.h, labelled there
 #pragma once
 

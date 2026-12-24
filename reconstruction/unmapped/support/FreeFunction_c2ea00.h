@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the record types come from the merged Globals_c2e960.h; the search follows FreeFunction_c2fa00 in open pull request 4298 (commit cd256d2f7d, same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Callbackc2ea00, Callbackc2ea60, Functionc901e0, kNoOwner, a_header, a_entry, a_owner, a_index, index: GUESS(low)
-// D3FE10Header, D3FE10Entry, D3FE10Agent, m_pAgents, m_iOwnerObjectOffset, m_numAgents, m_iNumberOfEntries: from unmapped/support/Globals_c2e960.h, declared there without labels of their own
+// D3FE10Header, D3FE10Entry, D3FE10Agent, m_pAgents, m_iOwnerObjectOffset, m_numAgents, m_iNumberOfEntries: from unmapped/support/Globals_c2e960.h, declared there without labels of their own; by its exposure line their names come from the sibling it credits, momusdigital/fnv_decomp@2b07cb3e (CC0-1.0)
 #pragma once
 
 #include <cstdint>

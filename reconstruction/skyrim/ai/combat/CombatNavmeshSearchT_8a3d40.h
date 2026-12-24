@@ -4,7 +4,7 @@
 // CombatNavmeshSearch, CombatNavmeshSearchT, CombatPathingGoalPolicyFindHideCover, CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard: EXE_RTTI STANDIN; class names as the image's type descriptors give them; the search policy's storage is declared on the class here
 // BSFastNavmeshTriLocation, navMesh, triIndex: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; that the argument of slot 2 is this class is a guess
 // CombatNavmeshSearch::Slot01, CombatNavmeshSearch::Slot02, CombatNavmeshSearchT::Slot02: GUESS(low); virtual slots whose names are unknown
-// CoverFilter814fc0, NavmeshTriangle814fc0, Function814fc0, triangle, cover, unk08, unk1F0, a_location, a_triangle, a_cover, wantedCover, Goal, Search: GUESS(low) STANDIN
+// CoverFilter814fc0, NavmeshTriangle814fc0, Function814fc0, triangle, cover, unk08, unk1F0, a_location, a_triangle, a_cover, GetCover, Goal, Search: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -34,12 +34,16 @@ static_assert(sizeof(BSFastNavmeshTriLocation) == 0x18, "BSFastNavmeshTriLocatio
 class CombatPathingGoalPolicyFindHideCover
 {
 public:
+    const CoverFilter814fc0* GetCover() const { return cover; }
+
     const CoverFilter814fc0* cover;  // 00
 };
 
 class CombatPathingGoalPolicyFindCover
 {
 public:
+    const CoverFilter814fc0* GetCover() const { return cover; }
+
     const CoverFilter814fc0* cover;  // 00
 };
 

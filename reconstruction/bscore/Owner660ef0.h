@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers, through the included header; the pinned image listing).
 // Code origin: written from the pinned image listing; the arrays and their destructor come from the merged bscore/BSTSmallArray_19aa30.h, and the shape of the owner follows bscore/Owner661010 (0x661010) of pull request 4298 at cd256d2f7d, same contributor, MIT.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Owner660ef0, Element660ef0, unk00, unk08, unk10, unk110, ~Owner660ef0: GUESS(low) STANDIN; only the two arrays and the two texts of an element are known
+// Owner660ef0, Element660ef0, unk00, unk08, unk10, unk110, ~Owner660ef0: GUESS(low) STANDIN; only the two arrays and the two members of an element that need a clean-up are known
 // BSTSmallArray, Element7a18b0: from bscore/BSTSmallArray_19aa30.h, labelled there
 #pragma once
 

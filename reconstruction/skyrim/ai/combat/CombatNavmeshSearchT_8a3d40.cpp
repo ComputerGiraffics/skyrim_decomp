@@ -12,9 +12,7 @@
 template <class Goal, class Search>
 bool CombatNavmeshSearchT<Goal, Search>::Slot02(const BSFastNavmeshTriLocation& a_location)
 {
-    // The cover is read before the triangle.
-    const CoverFilter814fc0* const wantedCover = this->cover;
-    return Function814fc0(a_location.triangle, wantedCover);
+    return Function814fc0(a_location.triangle, this->GetCover());
 }
 
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindHideCover, CombatPathingSearchPolicyStandard>::Slot02(const BSFastNavmeshTriLocation&);

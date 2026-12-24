@@ -4,7 +4,7 @@
 // Function1323f40, Params1323f40, Response1323f40, Callback1323f40, Request1323f40: GUESS(low) STANDIN; that the object is a request is a guess from the call that takes it
 // MakeBaseRequest, a_params, a_callback, a_release, memory: GUESS(low); as MakeRequest of the merged FreeFunction_12e1aa0.h, but it returns the pointer to the base class at once
 // DeleteRequest_12ede90: from unmapped/support/FreeFunction_12efb60.h, labelled there
-// bnet::UniquePtr, bnet::Callback, bnet::AsyncOperationProxy, ServiceRequestBase, RequestClient, GetContext_12fc5f0, gGlobalAllocFn: from unmapped/support/FreeFunction_12e1aa0.h and the headers it includes, labelled there
+// bnet::UniquePtr, bnet::Callback, bnet::AsyncOperationProxy, ServiceRequestBase, ServiceRequest, Response1355b70, RequestClient, GetContext_12fc5f0, gGlobalAllocFn: from unmapped/support/FreeFunction_12e1aa0.h and the headers it includes, labelled there
 #pragma once
 
 #include <cstddef>
@@ -19,7 +19,8 @@ struct Params1323f40;
 class Response1323f40;
 using Callback1323f40 = bnet::Callback<bnet::UniquePtr<Response1323f40>, bnet::HttpResponseInfo>;
 
-// guess: a request built from parameters and a callback. Only its size and its constructor are known.
+// guess: a request built from parameters and a callback. Only its size and its constructor are known. The members of its own response
+// are not known; the merged Response1355b70 stands in for it, because the base class needs a complete type.
 class Request1323f40 : public ServiceRequest<Response1355b70>
 {
 public:

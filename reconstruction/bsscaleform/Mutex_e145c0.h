@@ -14,7 +14,7 @@ class Lock
 {
 public:
     std::uint8_t unk00[0xC];  // 00
-    // volatile: the unlock at 0xe14e50 loads the count, stores it lowered by one and loads it again at once, which a compiler does only for a volatile member
+    // volatile: other threads change the count while they hold the mutex; the unlock at 0xe14e50 reads it afresh after lowering it
     volatile std::uint32_t lockCount;  // 0C
 };
 static_assert(offsetof(Lock, lockCount) == 0xC, "Lock::lockCount offset");

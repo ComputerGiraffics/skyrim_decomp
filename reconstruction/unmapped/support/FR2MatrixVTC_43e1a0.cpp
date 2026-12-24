@@ -6,13 +6,12 @@
 // Adapted bodies: none.
 #include "FR2MatrixVTC_43e1a0.h"
 
-#include <algorithm>
-#include <functional>
 
 // Multiplies every number of the matrix by the scale and returns the matrix.
 FR2MatrixVTC& FR2MatrixVTC::operator*=(float a_scale)
 {
-    const auto start = values.begin();
-    std::transform(start, values.end(), start, std::bind(std::multiplies<float>(), a_scale, std::placeholders::_1));
+    for (auto it = values.begin(); it != values.end(); ++it) {
+        *it = a_scale * *it;
+    }
     return *this;
 }

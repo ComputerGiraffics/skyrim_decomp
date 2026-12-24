@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // FR2MatrixVTC: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); that this function belongs to it is a guess: it stands between other functions of the class
-// FR2MatrixVTC::operator*=, values, rows, cols, a_scale, start: GUESS(low); rows and cols as in the merged unmapped/support/FR2MatrixVTC43dff0.h
+// FR2MatrixVTC::operator*=, values, rows, cols, a_scale, it: GUESS(low); rows and cols as in the merged unmapped/support/FR2MatrixVTC43dff0.h
 #pragma once
 
 #include <cstddef>

@@ -10,7 +10,7 @@
 // Calls the system utility when the request carries the flag; what the call does there is not established.
 bgs::saveload::Request::~Request()
 {
-    if ((unk0C & kNotifySystem) != 0) {
+    if ((unk0C & kFlag40000000) != 0) {
         BSWin32SystemUtility::GetProcessUtility()->Function1599530();
     }
 }

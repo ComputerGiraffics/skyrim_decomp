@@ -6,7 +6,7 @@
 // bgs, saveload: EXE_RTTI; the namespaces of Request
 // BSIntrusiveRefCounted::_refCount, Request::unk0C, Request::unk10: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Request::unk14: GUESS(low); NG treats it as padding
-// kNotifySystem, BSWin32SystemUtility::GetProcessUtility, BSWin32SystemUtility::Function1599530: GUESS(low)
+// kFlag40000000, BSWin32SystemUtility::GetProcessUtility, BSWin32SystemUtility::Function1599530: GUESS(low)
 // BSWin32SystemUtility is declared again because the merged headers in bsinput each declare only one of the two callees.
 #pragma once
 
@@ -35,7 +35,7 @@ namespace bgs
         {
         public:
             // The flag that makes the destructor call the system utility.
-            static constexpr std::uint32_t kNotifySystem = 0x40000000;
+            static constexpr std::uint32_t kFlag40000000 = 0x40000000;
 
             virtual ~Request();  // compared: 0x632b80
 

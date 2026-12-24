@@ -15,7 +15,7 @@ constexpr std::uint32_t kSaidOnce = 0x80000000u;
 // Marks the info as said once and records the change, unless the info is a refusal.
 void TESTopicInfo::Function3f2e30()
 {
-    if (!static_cast<bool>(data.infoRefusal)) {
+    if (!data.IsRefusal()) {
         saidOnce = true;
         AddChange(kSaidOnce);
     }

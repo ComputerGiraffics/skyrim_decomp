@@ -14,7 +14,8 @@
 
 class NiAVObject;
 
-// The value kept for each object. The type information places it in an unnamed namespace; its members are not known.
+// The value kept for each object. The type information places it in an unnamed namespace of the original file; it stands at global scope here, because the declaration of the
+// function below needs the name. Its members are not known, so the empty structure is only a stand-in.
 struct QUEUED_ATTACH
 {
 };

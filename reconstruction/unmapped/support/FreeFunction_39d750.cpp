@@ -6,12 +6,18 @@
 // Adapted bodies: Function39d710 from unmapped/support/FreeFunction_39d710.cpp (CC0-1.0)
 #include "FreeFunction_39d750.h"
 
-// Check whether any of the three components differs.
-bool Function39d750(const Triple39d710& a_left, const Triple39d710& a_right)
+// Check that all three components agree, as Function39d710 does.
+inline bool operator==(const Triple39d710& a_left, const Triple39d710& a_right)
 {
     bool equal = false;
     if (a_left.x == a_right.x && a_left.y == a_right.y && a_left.z == a_right.z) {
         equal = true;
     }
-    return !equal;
+    return equal;
+}
+
+// Check whether any of the three components differs.
+bool Function39d750(const Triple39d710& a_left, const Triple39d710& a_right)
+{
+    return !(a_left == a_right);
 }

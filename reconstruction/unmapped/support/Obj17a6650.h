@@ -23,6 +23,8 @@ static_assert(sizeof(Point17a6650) == 0x0C, "Point17a6650 size");
 // Script values with positions beside them, presumably data of the HUD markers. The element type of the array is unknown.
 struct Obj17a6650
 {
+    Obj17a6650();  // callee at 0x93b310, declared only
+
     GFxValue        values[196];  // 0000
     Point17a6650    points[48];   // 1260
     BSTArray<void*> unk14A0;      // 14A0

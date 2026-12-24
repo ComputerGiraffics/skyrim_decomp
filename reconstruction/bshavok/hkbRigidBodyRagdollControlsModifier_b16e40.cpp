@@ -8,20 +8,7 @@
 #include "hkbRigidBodyRagdollControlsModifier_b16e40.h"
 
 // Sets a new object to its starting values.
-hkbRigidBodyRagdollControlsModifier::hkbRigidBodyRagdollControlsModifier() :
-    unk50(0.17f),
-    unk54(0.0f),
-    unk58(1.0f),
-    unk5C(0.6f),
-    unk60(0.05f),
-    unk64(1.4f),
-    unk68(1.8f),
-    unk6C(0.1f),
-    unk70(0.3f),
-    unk74(0.3f),
-    unk78(0.03f),
-    unk7C(0.1f),
-    unk80(0.0f)
+hkbRigidBodyRagdollControlsModifier::hkbRigidBodyRagdollControlsModifier()
 {
     userData |= kUserDataBits;
 }

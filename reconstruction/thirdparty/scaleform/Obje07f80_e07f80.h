@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// Obje07f80, unk00, unk08, unk10, unk18, unk20, unk2C, unk34, unk38, unk39: GUESS(low) STANDIN; the class is not identified, filed under Scaleform by its place among that library's functions
+// Obje07f80, unk00, unk08, unk10, unk18, unk20, unk28, unk2C, unk34, unk38, unk39: GUESS(low) STANDIN; the class is not identified, filed under Scaleform by its place among that library's functions
 #pragma once
 
 #include <cstddef>
