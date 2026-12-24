@@ -31,7 +31,7 @@ namespace DirectX
 namespace PackedVector
 {
 // DirectXMath's conversion of a stream of floats to half floats; both strides are in bytes.
-// NOTE: Owner1018c00_1018c00.h has a placeholder for the same callee with 32-bit strides; the image passes 64-bit ones here.
+// NOTE: Owner1018c00_1018c00.h has a placeholder for the same callee with 32-bit strides; here they are 64-bit.
 std::uint16_t* XMConvertFloatToHalfStream(std::uint16_t* apOut, std::uint64_t auiOutStride, const float* apIn, std::uint64_t auiInStride, std::uint64_t auiCount);  // callee at 0x101bd20
 }
 }

@@ -122,7 +122,7 @@ bool NiControllerManager::Functionf50fd0(
     return false;
 }
 
-// Looks up source and destination sequences by name and starts a morph blend between them.
+// Looks up source and destination sequences by name and passes the destination to the source's function at 0xf58370.
 bool NiControllerManager::Functionf511b0(const BSFixedString& a_sourceName,
     const BSFixedString& a_destName, float a_duration, std::int32_t a_priority,
     float a_weight1, float a_weight2)
@@ -151,7 +151,7 @@ bool NiControllerManager::Functionf51390(
     return false;
 }
 
-// Looks up a_name and an optional time-sync sequence by name, then blends from a temporary pose.
+// Looks up a_name and an optional time-sync sequence by name, then blends it in from a second sequence made for it.
 bool NiControllerManager::Functionf51900(const BSFixedString& a_name,
     const BSFixedString& a_destTextKey, float a_duration, std::int32_t a_priority,
     const BSFixedString& a_timeSyncSeqName)

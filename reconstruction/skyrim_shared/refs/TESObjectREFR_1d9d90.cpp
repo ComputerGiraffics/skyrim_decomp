@@ -39,7 +39,7 @@
 #include <cstring>
 
 // Refreshes the collision of a door's 3D when the door starts to open or close; true for those two events.
-// The two event names are the strings that the image's function compares with.
+// Open and Close are the names of the two animation events a door sends here.
 bool TESObjectREFR::sub_1401893D0(TESObjectREFR* a_ref, const BSAnimationGraphEvent* a_event)
 {
     bool doorEvent = false;
@@ -90,7 +90,7 @@ void TESObjectREFR::RefreshLight2e7860(bool a_magicLight)
     if (!holder || !holder->light || data.objectReference->formType != kLight) {
         return;
     }
-    // NOTE: original asks for the light pair three times and tests it for null twice
+    // NOTE: original gets the light pair with three separate calls and tests two of the results; each call is a new lookup
     if (extraList.GetLightPair16cfd0()) {
         if (!extraList.GetLightPair16cfd0()) {
             return;
@@ -156,6 +156,7 @@ void TESObjectREFR::Function2f65b0()
     _mm_mfence();
     LOADED_REF_DATA* data = loadedData;
     // only the thread that swaps the pointer out gets the data back
+    // volatile: the interlocked exchange takes a volatile pointer
     LOADED_REF_DATA* old = static_cast<LOADED_REF_DATA*>(_InterlockedCompareExchangePointer(reinterpret_cast<void* volatile*>(&loadedData), nullptr, data));
     if (old && old == data) {
         data->data3D.reset();
@@ -210,7 +211,7 @@ TESForm* TESObjectREFR::GetOwner()
     return owner;
 }
 
-// The rank an owning faction asks for: the reference's own, else that of the door it leads to, that of its
+// The rank that ownership of this reference asks for: the reference's own, else that of the door it leads to, that of its
 // encounter zone or that of its cell. Zero when none of them names one.
 std::int32_t TESObjectREFR::Function300640() const
 {

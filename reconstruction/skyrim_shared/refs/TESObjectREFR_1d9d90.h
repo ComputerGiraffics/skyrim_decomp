@@ -225,8 +225,7 @@ public:
 class NonActorMagicTarget : public BSExtraData, public MagicTarget
 {
 public:
-    // throw(): in the image GetMagicTarget (0x2e8dd0) tests the new block for null before the constructor runs, which is what a heap
-    // operator new that does not throw asks for.
+    // throw(): a failed allocation gives a null block, and then no constructor runs
     static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     // Makes the target of one reference.
@@ -304,7 +303,7 @@ class DoorTeleportData
 {
 public:
     // Fills the out pointer with the reference on the other side of the door.
-    // noinline: the image has this body at 0x304ae0 of its own, and Function300640 (0x300640) calls it there
+    // noinline: a function of its own at 0x304ae0, which Function300640 (0x300640) calls
     __declspec(noinline) void Function304ae0(NiPointer<TESObjectREFR>& a_out)
     {
         BSPointerHandleLookup::Lookup(linkedDoor, a_out);

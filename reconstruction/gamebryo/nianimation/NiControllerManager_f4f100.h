@@ -111,7 +111,7 @@ public:
 };
 static_assert(sizeof(SequenceStringMap) == 0x30, "SequenceStringMap size");
 
-// Finds the scene objects of the sequences by their names. The slots it adds to its base are not needed here and not declared.
+// The object palette that the manager and its sequences share. The slots it adds to its base are not needed here and not declared.
 class NiAVObjectPalette : public NiObject
 {
 public:
@@ -186,7 +186,7 @@ public:
     virtual void Start();                                         // 2F
 
     // Copies the flag, clones of the sequences and a clone of the object palette into the other manager.
-    // It has its own body at 0xf4f270, which is not compared here; CreateClone expands it in place.
+    // Its own function at 0xf4f270 is not compared here.
     void CopyMembers(NiControllerManager* a_dest, NiCloningProcess& a_cloning)
     {
         NiTimeController::CopyMembers(a_dest, a_cloning);
