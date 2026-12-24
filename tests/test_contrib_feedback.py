@@ -149,8 +149,8 @@ class SummaryTests(unittest.TestCase):
     def test_a_cancelled_run_with_a_newer_run_of_the_same_check_is_not_a_failure(self):
         earlier = '2026-01-02T12:00:00Z'
 
-        def run(conclusion, started, app=1):
-            return dict(name='hash', app=dict(id=app), conclusion=conclusion, started_at=started, html_url=URL)
+        def run(conclusion, started, app=1, name='hash'):
+            return dict(name=name, app=dict(id=app), conclusion=conclusion, started_at=started, html_url=URL)
 
         def states(*checks):
             return [c['state'] for c in summary(checks=checks)['failing_checks']]
@@ -162,6 +162,7 @@ class SummaryTests(unittest.TestCase):
         # Still reported: the newest run itself was cancelled, only another app has a newer one, or an older run really failed.
         self.assertEqual(states(run('success', earlier), run('cancelled', NEW)), ['cancelled'])
         self.assertEqual(states(run('cancelled', earlier), run('success', NEW, app=2)), ['cancelled'])
+        self.assertEqual(states(run('cancelled', earlier), run('success', NEW, name='scope')), ['cancelled'])
         self.assertEqual(states(run('failure', earlier), run('success', NEW)), ['failure'])
 
     def test_checks_and_legacy_status_failures_are_both_reported(self):
