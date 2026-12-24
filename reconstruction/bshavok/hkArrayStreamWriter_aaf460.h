@@ -1,0 +1,53 @@
+// Source exposure: mixed (run-time type information; community headers, names from a sibling symbol file through hkArrayUtil.h; CrashLogger PDB names and layouts through hkMemoryAllocator_aaa830.h; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: CC0-1.0
+// hkArrayStreamWriter, hkStreamWriter: EXE_RTTI
+// ArrayOwnership, array, offset, ownership, reserve, a_array, a_ownership, a_numElements, capacity, hkReferencedObjectaaf460, hkBaseObjectaaf460, memSizeAndFlags, referenceCount: GUESS(low); hkReferencedObjectaaf460 and hkBaseObjectaaf460 are hkReferencedObject and hkBaseObject with the inline constructor of a new object
+#pragma once
+
+#include "hkArrayUtil.h"
+#include "hkContainerHeapAllocator.h"
+
+class hkBaseObjectaaf460
+{
+public:
+    virtual ~hkBaseObjectaaf460();
+};
+
+// hkReferencedObject; the merged headers that have its inline constructor declare another hkArray or another hkMemoryAllocator.
+class hkReferencedObjectaaf460 : public hkBaseObjectaaf460
+{
+public:
+    // A new object is untagged (size 0xFFFF) and holds one reference.
+    hkReferencedObjectaaf460() :
+        memSizeAndFlags(0xFFFF),
+        referenceCount(1)
+    {}
+
+    std::uint16_t memSizeAndFlags;  // 08
+    std::int16_t  referenceCount;   // 0A
+};
+static_assert(sizeof(hkReferencedObjectaaf460) == 0x10, "hkReferencedObject size");
+
+// Something that bytes can be written to.
+class hkStreamWriter : public hkReferencedObjectaaf460
+{
+};
+
+// Writes to the end of an array.
+class hkArrayStreamWriter : public hkStreamWriter
+{
+public:
+    // Says who frees the array.
+    enum ArrayOwnership : std::uint32_t
+    {
+    };
+
+    hkArrayStreamWriter(hkArray<char>* a_array, ArrayOwnership a_ownership);  // compared: 0xaaf460
+    ~hkArrayStreamWriter() override;
+
+    hkArray<char>* array;      // 10
+    std::int32_t   offset;     // 18
+    ArrayOwnership ownership;  // 1C
+};
+static_assert(sizeof(hkArrayStreamWriter) == 0x20, "hkArrayStreamWriter size");

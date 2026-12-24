@@ -1,0 +1,16 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts through GFxResourceLib_d06b90.h; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+// 0xd06b90 GFxResourceLib::ResourceSlot::ResourceSlot
+#include "GFxResourceLib_d06b90.h"
+
+// Starts the wait for the resource that a_key names.
+GFxResourceLib::ResourceSlot::ResourceSlot(GFxResourceWeakLib* a_lib, const GFxResourceKey& a_key) :
+    resolveComplete(false, false)
+{
+    lib = a_lib;
+    state = ResolveState::kInProgress;
+    resource = nullptr;
+    key = a_key;
+}
