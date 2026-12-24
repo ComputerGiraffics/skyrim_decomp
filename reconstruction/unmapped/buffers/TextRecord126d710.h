@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // TextRecord126d710, a_other: GUESS(low) STANDIN; the record is not identified
 // unk00, unk48, unk50, unk58, unkB8, unk4D8, unk560, unk590, unk594, unk598, unk5A0: GUESS(low)
-// HookedText, HookAllocator1268750: from unmapped/buffers/HookedText_1268750.h, labelled there
+// HookedText: from unmapped/buffers/HookedText_1268750.h, labelled there
 // Adapted bodies: none
 #pragma once
 

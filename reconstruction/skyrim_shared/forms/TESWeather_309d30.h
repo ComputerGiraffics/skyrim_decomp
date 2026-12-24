@@ -8,8 +8,8 @@
 // TESTexture1024, TESModel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm.h, because the merged declarations each bring a component base of their own
 // GetMaxAllowedSize, InitializeDataComponent, ClearDataComponent, CopyComponent, GetModel, SetModel, GetAsModelTextureSwap, a_rhs, a_model: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // model, textures, addons, numTextures, numAddons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator, BSTArrayBase, BSTArray, BSTArrayHeapAllocator::data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because bscore/BSTArray.h tests the pointer directly, while the compared function was only reproduced with the test made through GetData
-// Free, GetData, Clear, DeleteAll: GUESS(low); the first and third named as in bscore/BSTArray.h
+// BSTArrayHeapAllocator, BSTArrayBase, BSTArray, BSTArrayHeapAllocator::data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because bscore/BSTArray.h has no accessor for the storage; CommonLibSSE-NG has one (data), and the array is tested through it here
+// Free, GetData, Clear, DeleteAll: GUESS(low); the first and third named as in bscore/BSTArray.h, the second is data() in CommonLibSSE-NG
 // ClearData, WeatherSound, soundFormID, type, kTotalLayers, cloudTextures, sounds, skyStatics, aurora: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WeatherSoundList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its function DeleteAll is a guess
 // TESModelTextureSwap, TESObjectSTAT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types

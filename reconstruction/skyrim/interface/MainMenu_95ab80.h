@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MainMenu: EXE_RTTI STANDIN
 // TESDataHandler, IMenu, IMenu::uiMovie: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MainMenu::Function95ab80, IMenu::unk08, IMenu::unk18, g_target3258220, g_dataHandler219ded8, g_confirmText20ae8a0, g_confirmText20ae3d8, kMethodName197bad8: GUESS(low); the function that builds the menu, at 0x957e10, stores it in the global
+// MainMenu::Function95ab80, IMenu::unk08, IMenu::unk18, g_target3258220, g_dataHandler219ded8, g_confirmText20ae8a0, g_confirmText20ae3d8, kMethodName197bad8, args: GUESS(low); the function that builds the menu, at 0x957e10, stores it in the global
 #pragma once
 
 #include <cstddef>

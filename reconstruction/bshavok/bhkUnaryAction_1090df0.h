@@ -20,7 +20,7 @@
 // hkpUnaryAction::entity: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpUnaryAction::unk10, hkpUnaryAction::GetEntity, bhkUnaryAction::GetEntity, bhkUnaryAction::MoveBodyToWorld, GetWrapper, AddLateBody, a_object, a_body, a_action, object, action, text, stream: GUESS(low)
 // kMessageWarning, kLateBodyWarning, g_warning1a85dd0, g_sourceFile1a85d70: GUESS(low)
-// bhkSerializable, bhkRefObject, bhkAction, ahkpWorld: from bshavok/bhkAngularDashpotAction_10bc980.h; hkpWorldObject: from bshavok/hkpWorldObject_b5dc00.h; hkBool: from bshavok/hkBool.h; all labelled there
+// bhkSerializable, bhkAction, ahkpWorld: from bshavok/bhkAngularDashpotAction_10bc980.h; hkpWorldObject: from bshavok/hkpWorldObject_b5dc00.h; hkBool: from bshavok/hkBool.h; all labelled there
 #pragma once
 
 #include <cstddef>

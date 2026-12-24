@@ -6,8 +6,8 @@
 // IMovementState, movementState: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetPipelineStage, GetArbiterType, GetArbiterSaveType, RegisterWithController, GetDebugRenderingInterface, Activate, Init, UpdateSmallDelta, UpdateLargeDelta, Kill, Deactivate, UnregisterWithController, SaveGame: CRASHLOGGER_PDB(59818@2026.10.24); the order of the virtual slots is CrashLogger's, the parameter and return types are guesses
 // TweenerTransform, TweenerAgentRecord, TweenerAgentRecord::Save, TweenerTransforms, TweenerHistory, TweenerHistory::Save, NullTweenerTracker, tracker: GUESS(low) STANDIN; invented names for parts of the arbiter
-// transform, unk34, unk38, position, settings, unkA8, tweener, history, unk15C, agents, unk178, unk180, MakeIdentity, ClearPoint, SetPosition, unk00, unk04, unk7C, a_point, a_position, a_stream, a_size, a_controller, a_delta, i: GUESS(low)
-// NiMatrix3, NiTransform, NiPoint3, WriteTransform, BSPathingStreamWrite, BSIntrusiveRefCounted, BSTArray, MovementAgentNullTracker, MemoryManager, BSTDerivedCreator: from the included headers, labelled there
+// transform, unk34, unk38, position, settings, unkA8, tweener, history, unk15C, agents, unk178, unk180, MakeIdentity, ClearPoint, SetPosition, WritePoint, unk00, unk04, unk7C, a_point, a_position, a_stream, a_size, a_controller, a_delta, i: GUESS(low)
+// NiTransform, NiPoint3, WriteTransform, BSPathingStreamWrite, BSIntrusiveRefCounted, BSTArray, MovementAgentNullTracker, MemoryManager, BSTDerivedCreator: from the included headers, labelled there
 // g_zeroPoint331c458: GUESS(low); the name most merged units give the shared start point
 // The merged views of MovementArbiter and MovementTweenerArbiter lack the virtual functions up to SaveGame, the constructor or the typed members, and those of IMovementSetTweener and IMovementQueryTweener (IMovementSetTweener_1232db0.h, IMovementQueryTweener_1232d70.h) have an inline destructor and a constructor of their own, so these classes are declared again.
 #pragma once

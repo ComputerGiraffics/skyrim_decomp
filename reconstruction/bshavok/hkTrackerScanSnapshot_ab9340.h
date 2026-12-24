@@ -10,6 +10,7 @@
 // PointerTable_ab9340, PointerTable_ab9340::~PointerTable_ab9340, OwningTable_ab9340, OwningTable_ab9340::~OwningTable_ab9340: STANDIN GUESS(low); a hash table and its base, each with its own destruction step
 // Functionaa66b0, a_table, a_allocator: GUESS(low); declared again because the merged FreeFunction_aa66b0.h brings another view of hkMemoryAllocator
 // Objaa6680, Objabba70, hkContainerHeapAllocator, hkMemoryAllocator: from unmapped/support/Objaa6680.h, unmapped/support/Objabba70.h and bshavok/hkContainerHeapAllocator.h, labelled there
+// OwningArray_b01690, OwningRef_bfb190: from bshavok/hkbBlenderGenerator_b01690.h and bshavok/hkaAnimationContainer_bfb190.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the release of references and arrays follows hkbVariableValueSet_ad1ae0 (reconstruction/bshavok/hkbVariableValueSet_ad1ae0.cpp) in the open pull request 4148 (commit 45c50e6b17, contrib/batch-57, same contributor, MIT) and the merged bshavok/hkHeapArray_b96a60.h (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaAnimationContainer: EXE_RTTI STANDIN; the class whose deleting destructor, slot 0 of its table, calls the compared function; declared again because the merged hkaAnimationContainer_bfb0b0.h has no members
-// Functionbfb190: GUESS(low); does the work of the class's destructor
+// Functionbfb190: GUESS(low); does the work of the class's destructor; a named method because a destructor written for this class would also set its table, which this function leaves alone
 // skeletons, animations, bindings, attachments, skins: OBSERVED; names and offsets from the image's reflection data
 // ReleaseReference_bfb190, a_reference, DestroyElements_bfb190, a_elements, a_count, i: GUESS(low); the steps by which an array gives up its elements
 // OwningRef_bfb190, OwningRef_bfb190::~OwningRef_bfb190: STANDIN GUESS(low); stands for the Havok pointer that releases its object

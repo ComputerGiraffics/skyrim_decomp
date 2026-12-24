@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
 // GASMovieClipLoaderCtorFunction: GUESS(medium) STANDIN; the script class is the one whose functions and global name the image uses here; the name follows GASStageCtorFunction, which the CrashLogger PDB names
-// LoaderTable, LoaderTable::table, MovieClipLoaderObject, MovieClipLoaderObject::names, MovieClipLoaderPrototype, Functiond85bd0, g_functions1a2e300: GUESS(low) STANDIN
+// LoaderTable, LoaderTable::table, MovieClipLoaderObject, MovieClipLoaderObject::names, MovieClipLoaderPrototype, Functiond85bd0, g_functions1a2e300, a_context, a_prototype: GUESS(low) STANDIN
 #pragma once
 
 #include "ScriptClassSetup.h"

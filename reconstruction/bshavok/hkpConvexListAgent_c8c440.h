@@ -8,8 +8,8 @@
 // hkpClosestCdPointCollector: STANDIN EXE_RTTI; the table the function stores; declared again because the merged bshavok/hkpCdPointCollector_3ffe90.h has it without its members and with a destructor that is a call
 // hkpCdPointCollector, AddCdPoint, Reset, earlyOutDistance, a_point: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged bshavok/hkpCdPointCollector_3ffe90.h has only the destructor and bshavok/hkpSymmetricAgentLinearCast_c7bc10.h has its own hkpCollisionInput, which cannot stand beside bshavok/hkpWorld_b5a190.h
 // hkContactPoint, position, separatingNormal, hkpCdPoint, contact, unweldedNormal, cdBodyA, cdBodyB, hkpRootCdPoint, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkContactPoint is declared again because bshavok/hkpSymmetricAgentLinearCast_c7bc10.h cannot be included, hkpRootCdPoint because the merged bshavok/bhkCharProxyController.h has only its member at 0x30
-// hit, kNoHitDistance, hullCollector, closestCollector, point, a_bodyA, a_bodyB, a_input, a_collector, unk20, unk50: GUESS(low)
-// ConvexListShapec8c440: STANDIN GUESS(low); a view of the shape of the first body, presumably a hkpConvexListShape; the merged headers with that class do not name the member at 0x30
+// hit, kNoHitDistance, hullCollector, closestCollector, point, shape, a_bodyA, a_bodyB, a_input, a_collector, unk20, unk50: GUESS(low)
+// ConvexListShapec8c440: STANDIN GUESS(low); a view of the shape of the second body, presumably a hkpConvexListShape; the merged headers with that class do not name the member at 0x30
 // minDistanceToUseConvexHullForGetClosestPoints: OBSERVED; name and offset from the reflection data of the image
 // g_timerList1a1ae90, g_timerName1a1aea0, g_timerName1a1aeb0: GUESS(low); strings in the image, named by address
 // hkpShape, hkpCdBody, hkpCollidable, hkpCollisionInput, hkTimerBeginList, hkTimerSplitList, hkTimerEndList: from bshavok/hkpWorld_b5a190.h; hkVector4: from bshavok/hkVector4_b06940.h; Objc8ba60: from unmapped/support/Objc8ba60.h; labelled there

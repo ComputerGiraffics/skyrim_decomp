@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
 // GASColorCtorFunction: GUESS(medium) STANDIN; the script class is the one whose functions and global name the image uses here; the name follows GASStageCtorFunction, which the CrashLogger PDB names
-// ColorTarget, ColorTarget::character, ColorObject, ColorObject::target, ColorPrototype, Functionda0630, g_functions1a307e0: GUESS(low) STANDIN
+// ColorTarget, ColorTarget::character, ColorObject, ColorObject::target, ColorPrototype, Functionda0630, g_functions1a307e0, a_context, a_prototype: GUESS(low) STANDIN
 #pragma once
 
 #include "ScriptClassSetup.h"

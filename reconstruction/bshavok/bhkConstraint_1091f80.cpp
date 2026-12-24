@@ -12,8 +12,8 @@
 
 // Prepares the second body of the constraint for a_world.
 // To attach: a body without a wrapper is replaced by the world's own body, and the function returns true. A wrapped body that is in no world
-// takes the collision group of the first one, and one that is in another world is moved to a_world when the world takes changes; when that
-// leaves it in no world and it is not flagged to stay out, this is reported.
+// takes the collision group of the first one. A wrapped body that is not in a_world, whether in another world or in none, is then moved
+// there when the world takes changes; when that leaves it in no world and it is not flagged to stay out, this is reported.
 // To detach: a constraint to the world's own body loses that body. Returns false in all other cases.
 bool bhkConstraint::Slot36(bhkWorld* a_world, bool a_attach)
 {

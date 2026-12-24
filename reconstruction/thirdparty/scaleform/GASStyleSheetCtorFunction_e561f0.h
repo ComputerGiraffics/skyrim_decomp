@@ -2,7 +2,7 @@
 // Code origin: adapted from ScriptClassSetup::Register in reconstruction/thirdparty/scaleform/ScriptClassSetup.h, with the constructor of TextField in place of the global object. No Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
 // GASStyleSheetCtorFunction: GUESS(medium) STANDIN; the script class is the one whose functions and global name the image uses here; the name follows GASStageCtorFunction, which the CrashLogger PDB names
-// StyleSheetObject, StyleSheetObject::styles, StyleTable, StyleTable::table, unk08, unk10, unk18, StyleSheetPrototype, TextFieldObject, TextFieldPrototype, kTextFieldType, unk68, HeldFunction, HeldFunction::function, HeldFunction::localFrame, HeldFunction::flags, GetFunction, SetLocalFramed17890, a_other, a_frame, a_weak, textField, RegisterStyleSheete561f0, Functione55e40, g_functions1a3f470: GUESS(low) STANDIN
+// StyleSheetObject, StyleSheetObject::styles, StyleTable, StyleTable::table, unk08, unk10, unk18, StyleSheetPrototype, TextFieldObject, TextFieldPrototype, kTextFieldType, unk68, HeldFunction, HeldFunction::function, HeldFunction::localFrame, HeldFunction::flags, GetFunction, SetLocalFramed17890, a_other, a_frame, a_weak, textField, RegisterStyleSheete561f0, Functione55e40, g_functions1a3f470, a_context, a_prototype, a_globalContext, context, constructor, prototype: GUESS(low) STANDIN
 // StringLH: CRASHLOGGER_PDB(59818@2026.10.24); from StringLH_cfd1b0.h, labelled there
 #pragma once
 

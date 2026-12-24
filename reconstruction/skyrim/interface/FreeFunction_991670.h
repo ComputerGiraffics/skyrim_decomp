@@ -6,7 +6,7 @@
 // GFxValue::ObjectInterface, ValueType, kUndefined, kBoolean, kNumber, kString, _objectInterface, _type, _value, ValueUnion, boolean, number, string, obj, GFxValue::GFxValue, a_rhs, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::ObjectInterface::ObjectAddRef, GFxValue::ObjectInterface::ObjectRelease: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxValue::kManagedBitIndex, GFxValue::IsManaged, GFxValue::~GFxValue, GFxValue::operator=, FxResponseArgs::_size, GPtr::object, a_object: GUESS(low)
-// Function991670, kMethodName1985158, a_flag, a_first, a_second: GUESS(low); what the three values mean to the movie is not known
+// Function991670, kMethodName1985158, a_flag, a_first, a_second, args: GUESS(low); what the three values mean to the movie is not known
 // Adapted bodies: FxResponseArgs::FxResponseArgs and FxResponseArgs::Add follow the merged skyrim/interface/InventoryMenu_9451e0.h (MIT, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/F/FxResponseArgs.h); the GFxValue::GFxValue constructors follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:476, 485 and 494 (MIT).
 #pragma once
 

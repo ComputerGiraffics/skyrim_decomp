@@ -12,8 +12,8 @@
 
 // Prepares every body of the chain for a_world, with that world locked for writing; the sister of slot 0x36 for one body.
 // To attach: for a body without a wrapper slot 0x33 gets the world's own body, and the function returns true. A wrapped body that is in no
-// world takes the collision group of the first one, and is then moved to a_world when the world takes changes; when that leaves it in no
-// world and it is not flagged to stay out, this is reported.
+// world takes the collision group of the first one. Every wrapped body is then moved to a_world when the world takes changes; when that
+// leaves it in no world and it is not flagged to stay out, this is reported.
 // To detach: for each entry that is the world's own body slot 0x33 gets null. Returns false in all other cases.
 bool bhkConstraintChain::Slot37(bhkWorld* a_world, bool a_attach)
 {

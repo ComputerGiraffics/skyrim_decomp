@@ -5,7 +5,7 @@
 // GFxFocusGroupDescr, lastFocused: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; there lastFocused is an untyped pointer
 // GetControllerCount, a_focusGroupIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Characterd50680, Characterd50680::AddRef: STANDIN GUESS(low); the CrashLogger name of the compared function only says character, and its layout has an untyped pointer
-// OwnedRefd50680, OwnedRefd50680::OwnedRefd50680, OwnedRefd50680::~OwnedRefd50680, WeakProxyd50680, WeakProxyd50680::Release, WeakPtrd50680, WeakPtrd50680::Lock, WeakPtrd50680::Reset, held, proxy, refCount, unk04, object, result: STANDIN GUESS(low); the pattern of a weak reference, named here
+// OwnedRefd50680, OwnedRefd50680::OwnedRefd50680, OwnedRefd50680::~OwnedRefd50680, WeakProxyd50680, WeakProxyd50680::Release, WeakPtrd50680, WeakPtrd50680::Lock, WeakPtrd50680::Reset, held, proxy, refCount, unk04, object, result, target, owner: STANDIN GUESS(low); the pattern of a weak reference, named here
 // Slot01 to Slot3A, unk0008, unk00, unk30, kMaxControllers, a_character, a_controllerIndex, a_object, mask, bit, controllerMask, controllers, group, controller, character, i: GUESS(low)
 // GMemoryHeap, g_globalHeap: from bsscaleform/GMemoryHeap.h; GRefCountNTSImpl, GRefCountImplCore, _refCount: from GRefCountNTSImpl.h; labelled there
 // Adapted bodies: GetControllerMaskByFocusGroup from the merged GFxMovieRoot_d48170.cpp (CC0-1.0); Characterd50680::AddRef and OwnedRefd50680::~OwnedRefd50680 follow GRefCountNTSImpl::AddRef and GPtr::~GPtr in the merged GFxEditTextCharacter_d90520.h (MIT).
@@ -74,11 +74,12 @@ public:
         Characterd50680* result = nullptr;
         if (proxy) {
             if (proxy->object) {
-                result = proxy->object;
-                // One reference for the caller, and a second one that is dropped at once; presumably a temporary owner held it.
+                // guess: a temporary owner holds the character while the caller's reference is taken.
+                Characterd50680* const target = proxy->object;
+                target->AddRef();
+                const OwnedRefd50680 owner(target);
+                result = owner.held;
                 result->AddRef();
-                result->AddRef();
-                result->Release();
             } else {
                 proxy->Release();
                 proxy = nullptr;

@@ -5,7 +5,7 @@
 // GFxMovieView, GFxMovieView::Release, UIMessageQueue, UI_MESSAGE_TYPE, kHide, IUIMessageData, InterfaceStrings, InterfaceStrings::modManagerMenu, a_menuName, a_type, a_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ModManagerMenu::ModManagerMenu, ModManagerMenu::sub_140523220, UIMessageQueue::AddMessage, useTransparentBackground: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovieView::AddRef, Slot01 to Slot44, ModManagerMenu::Create, ModManagerMenu::KeepMovie, kModManagerMenuFlags, kModManagerMenuDepth, kMenuMemoryContext, unk000: GUESS(low)
-// g_modManagerMovie32111a8, g_interfaceStrings21a05c8, g_uiMessageQueue21a05c0, g_modManagerMovieName18f4a30, a_size, a_menu: GUESS(low)
+// g_modManagerMovie32111a8, g_interfaceStrings21a05c8, g_uiMessageQueue21a05c0, g_modManagerMovieName18f4a30, a_size, a_menu, context: GUESS(low)
 // Adapted bodies: ModManagerMenu::ModManagerMenu is the body of the merged unmapped/support/ModManagerMenu_5aef50 (CC0-1.0); operator new and Create follow the merged skyrim/interface/Console_909ad0.h (MIT).
 #pragma once
 

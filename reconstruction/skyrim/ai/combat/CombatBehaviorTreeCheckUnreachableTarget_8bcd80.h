@@ -4,7 +4,7 @@
 // CombatBehaviorTreeCheckUnreachableTarget, CombatBehaviorTreeNodeObject, CombatBehaviorCheckUnreachableTarget, CombatBehaviorRepeat: EXE_RTTI; the function is slot 0 of the table of CombatBehaviorTreeCheckUnreachableTarget, so the destructor that CrashLogger names here does not fit
 // CombatBehaviorTree_8bcd80, CreateTree, TreeBuilder, TreeBuilder::operator[], TreeBuilder::GetNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a view of CombatBehaviorTree
 // BuildTree, MakeNode, nodes, a_name, a_node, a_root, a_child, g_checkUnreachableTargetName1963930: GUESS(low)
-// CombatBehaviorTreeNodeObject, CombatBehaviorTreeNode, BSTArray, MemoryManager, g_emptyText1b58020: from the included headers, labelled there
+// CombatBehaviorTreeNodeObject, CombatBehaviorTreeNode, BSTArray, g_emptyText1b58020: from the included headers, labelled there
 #pragma once
 
 #include "../../../bscore/BSTArray.h"

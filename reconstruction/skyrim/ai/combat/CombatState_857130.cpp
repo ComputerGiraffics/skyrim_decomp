@@ -6,7 +6,8 @@
 // Adapted bodies: the array loops, from BGSProcedureTreeRandomExecState::sub_14042A950 in the merged unit 0x48c8c0 (unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp)
 #include "CombatState_857130.h"
 
-// Writes the three components of a point.
+// Writes the three components of a point. CombatCoverSearch_814330.cpp has the same helper; the two units share no header of their own,
+// and the merged buffer header has none for points.
 inline void SavePoint(BGSSaveGameBuffer* a_buffer, const NiPoint3& a_point)
 {
     a_buffer->SaveDataEndian(&a_point, sizeof(NiPoint3), sizeof(float), 0);

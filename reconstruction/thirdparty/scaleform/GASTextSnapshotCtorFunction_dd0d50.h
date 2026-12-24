@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
 // GASTextSnapshotCtorFunction: GUESS(medium) STANDIN; the script class is the one whose functions and global name the image uses here; the name follows GASStageCtorFunction, which the CrashLogger PDB names
-// TextSnapshotObject, TextSnapshotObject::snapshot, TextSnapshotPrototype, kTextSnapshotFlags, g_functions1a37bf0: GUESS(low) STANDIN
+// TextSnapshotObject, TextSnapshotObject::snapshot, TextSnapshotPrototype, kTextSnapshotFlags, g_functions1a37bf0, a_context, a_prototype, a_constructor: GUESS(low) STANDIN
 // GFxStaticTextCharacter: GUESS(low); from GFxStaticTextCharacter_e07fb0.h, labelled there
 #pragma once
 
