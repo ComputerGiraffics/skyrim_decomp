@@ -2,7 +2,7 @@
 // Code origin: reconstructed from the pinned image listing; the creator follows the merged TESImageSpaceModifier::Apply in reconstruction/skyrim_shared/world/TESImageSpaceModifier_2a3940.cpp.
 // Adapted bodies: the creator follows TESImageSpaceModifier::Apply (0x2a3940, merged, MIT header); the shared headers it includes name theirs.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ImageSpaceModifierInstanceTemp, ImageSpaceModifierInstanceDOF: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers of these classes do not derive them from the reference-counted base that the list holds
+// ImageSpaceModifierInstanceTemp, ImageSpaceModifierInstanceDOF: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers of these classes do not derive them from the reference-counted base that the list holds, except ImageSpaceModifierInstanceTemp_2a4630.h, whose own ImageSpaceModifierInstance and NiPointer conflict with the included ImageSpaceModifierInstance.h
 // ImageSpaceModifierInstanceTemp::duration, ImageSpaceModifierInstanceDOF::DepthOfFieldMode, kFrontBack, kFront, kBack, kNone, ImageSpaceModData, ImageSpaceModData::data, kTotal, ImageSpaceModifierInstanceDOF::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ImageSpaceModData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers that have it also declare the classes above; only the array view is declared
 // ImageSpaceModifierInstanceDOF::ImageSpaceModifierInstanceDOF: CRASHLOGGER_PDB(59818@2026.10.24); the merged constructor at 0x2a4720

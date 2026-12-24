@@ -98,8 +98,8 @@ struct Color
 };
 static_assert(sizeof(Color) == 0x4, "Color size");
 
-// The settings of an effect shader. The merged skyrim_shared/forms/TESEffectShader.h, TESEffectShader_26cd30.h and their
-// neighbours declare only a few timing members of this record, so it is declared again here with all of them.
+// The settings of an effect shader. No merged header declares all of them: skyrim_shared/forms/TESEffectShader_26cf70.h
+// has the first ones, up to the alpha pulse of the edge effect, and the other TESEffectShader headers have fewer.
 struct EffectShaderData
 {
     // Turns the record from the file's byte order into the machine's, or back.
