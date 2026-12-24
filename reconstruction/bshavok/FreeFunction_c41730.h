@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations through the included hkpWorld_b5a190.h; the pinned image listing).
-// Code origin: written from the pinned image listing; the job stand-ins and the timed call follow FreeFunction_c41680 (reconstruction/bshavok/FreeFunction_c41680.cpp) in open pull request 4096 (contrib/batch-54, commit 7d97c9fb04, same contributor, MIT).
+// Code origin: written from the pinned image listing; the job stand-ins and the timed call follow Function110b450 (reconstruction/bshavok/FreeFunction_c41680.cpp and .h) in open pull request 4096 (contrib/batch-54, commit 7d97c9fb04, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Functionc41730: GUESS(low); a placeholder name
 // JobQueuec41680, Jobc41680, Jobc41730, GraphRecordc41730: STANDIN GUESS(low); the first is only named, of the others only what the code reads is declared
@@ -21,6 +21,7 @@ extern const char g_timerName19e4028[];
 class JobQueuec41680;
 
 // Declared again: the merged declarations do not have this function.
+// gamebryo/nianimation/BShkbAnimationGraph_bcc750.h has another partial view, with a data member and without this function.
 class hkbBehaviorGraph
 {
 public:

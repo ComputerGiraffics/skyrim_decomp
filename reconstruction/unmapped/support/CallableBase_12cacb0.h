@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing).
 // Code origin: written from the pinned image listing after the merged 0x12caa60 (unmapped/support/CallableBase_12caa60.cpp), with one HTTP outcome treated apart; the types come from its header
 // SPDX-License-Identifier: CC0-1.0
-// ConflictHandler12cacb0: EXE_RTTI STANDIN; a lambda in the image, which has only a number for a name
+// ConflictHandler12cacb0: GUESS(low) STANDIN; an invented name for a lambda, which has only a number in the run-time type information
 // kHttpConflict, kIgnoredPlatformCode, a_params, result, code: GUESS(low)
 // VoidFunction, VoidParams, FinishRequest_12c6490, Function12b4840: declared and labelled in the included headers
 #pragma once

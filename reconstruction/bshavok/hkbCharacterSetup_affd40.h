@@ -36,7 +36,7 @@ public:
     hkRefPtr<hkReferencedObject>              data;                              // 40
     hkRefPtr<hkReferencedObject>              unscaledAnimationSkeleton;         // 48
     hkRefPtr<hkReferencedObject>              mirroredSkeleton;                  // 50
-    hkRefPtr<hkReferencedObject>              characterPropertyIdMap;            // 58
+    hkReferencedObject*                       characterPropertyIdMap;            // 58, a counted pointer in CommonLibSSE-NG
     hkCriticalSection*                        criticalSection;                   // 60
 };
 static_assert(offsetof(hkbCharacterSetup, retargetingSkeletonMappers) == 0x10, "hkbCharacterSetup::retargetingSkeletonMappers offset");

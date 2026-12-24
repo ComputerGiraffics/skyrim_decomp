@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Objac1010, Objac1010::Functionac1010, Objac1010::unk00, Objac1010::unk08, Objac1010::unk13: GUESS(low) STANDIN; the owner class is not known, only the two members that the function reads have a use
-// Registryabe2d0, Registryabe2d0::Functionabe2d0, a_registry, a_kind, a_key, a_flag, kind, kKind00, kKind10, kKind12: GUESS(low) STANDIN; the callee has no name in CrashLogger, and the meaning of the numbers is not known
+// Registryabe2d0, Registryabe2d0::Functionabe2d0, a_registry, a_kind, a_key, a_flag, kind, kKind00, kKind10, kKind12: GUESS(low) STANDIN; the callee is not identified, and the meaning of the numbers is not known
 #pragma once
 
 #include <cstddef>

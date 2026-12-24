@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers and source; CrashLogger PDB layout; the pinned image listing).
+// Source exposure: mixed (community headers and source; CrashLogger PDB layout; the image's run-time type information; the pinned image listing).
 // Code origin: from the pinned image listing; the lock and guard bodies are adapted from the community source, and the lookup follows the merged unit skyrim_shared/dialogue/TESTopicInfo_3f2930.cpp (CC0-1.0)
 // Adapted bodies: BSSpinLock::Lock, BSSpinLockGuard::BSSpinLockGuard and BSSpinLockGuard::~BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), Lock in the form of the merged unit skyrim_shared/actors/PlayerCharacter_75b510.h; TESTopicInfo::GetSpeaker follows TESTopicInfo::Function3f2930 of the merged unit skyrim_shared/dialogue/TESTopicInfo_3f2930.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESTopicInfo, TESNPC: EXE_RTTI
+// TESTopicInfo, TESNPC: STANDIN EXE_RTTI; partial views
 // TESTopicInfo::GetSpeaker: GUESS(low); the caller asks the result for virtual function 0x49, which is GetObjectVoiceType in TESNPC
 // TESTopicInfo::speakerLock, TESTopicInfo::unk00: GUESS(low); the PDB layout of the class has a size of 0x50 and names nothing at 0x44
 // BSSpinLock, BSSpinLock::Unlock: from bscore/BSSpinLock.h, labelled there

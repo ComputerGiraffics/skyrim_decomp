@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x12a5380 bnet::Legal::Function12a5380
 // CI hash: 0x12a5380 ?Function12a5380@Legal@bnet@@QEAA?AW4BNetResult@BSPlatform@@_NAEAV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z
-// Adapted bodies: Legal::Function12a5380, from Legal::Function12a5670 in unmapped/support/Legal_12a5670.cpp of open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0 with MIT declarations), which has it from Function_132b230::Function132b230 in unmapped/support/Function_132b230.cpp
+// Adapted bodies: Legal::Function12a5380 (and, in the header, BSTArray::Clear), from Legal::Function12a5670 in unmapped/support/Legal_12a5670.cpp of open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0 with MIT declarations), which has it from Function_132b230::Function132b230 in unmapped/support/Function_132b230.cpp
 #include "Legal_12a5380.h"
 
 // Empties a_documents, asks for the legal documents and waits for the request; a_option is only passed on. Returns the result its callback

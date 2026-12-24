@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, community declarations and CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing, the image's run-time type information, community declarations and CrashLogger PDB names).
 // Code origin: from the pinned image listing; the choice of the location follows the merged skyrim/ai/TESPackage_49e750 (GetLocationRadius)
 // Adapted bodies: TESPackage::GetDataLocation, from TESPackage::GetLocationRadius in the merged skyrim/ai/TESPackage_49e750
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

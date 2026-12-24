@@ -1,8 +1,8 @@
-// Source exposure: mixed (pinned image listing, community declarations and CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing, the image's run-time type information, community declarations and CrashLogger PDB names).
 // Code origin: from the pinned image listing; the choice of the location follows the merged skyrim/ai/TESPackage_49e750 (GetLocationRadius)
 // Adapted bodies: TESPackage::GetDataLocation, from TESPackage::GetLocationRadius in the merged skyrim/ai/TESPackage_49e750
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESPackage, TESPackageData, PackageLocation: EXE_RTTI
+// TESPackage, TESPackageData, PackageLocation: STANDIN EXE_RTTI; partial views
 // TESPackage::packData, TESPackage::data, TESPackage::packLoc, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, PACKAGE_PROCEDURE_TYPE, kFollow, kEscort, kEat, kUseItemAt, kAmbush, kDialogue, kUseWeapon, kInGameDialogue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the functions the compared code calls are declared
 // PACKAGE_DATA: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -85,7 +85,8 @@ public:
     float Function49e620(const void* a_context, bool a_useData);  // compared: 0x49e620
     std::uint32_t Function49a4b0(const void* a_context) const;    // callee at 0x49a4b0
 
-    // Picks the location the package data block keeps for this package type; null when there is none.
+    // Picks the location the package data block keeps for this package type; null when there is none. One test for each type, as in
+    // the merged GetLocationRadius: each type presumably has its own data class, and five of them keep the pointer at the same offset.
     PackageLocation* GetDataLocation() const
     {
         if (TESPackageData* const dataBlock = data) {

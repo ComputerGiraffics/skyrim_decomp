@@ -17,13 +17,13 @@ void Characterdd97a0::Functiondd97a0()
         for (std::uint32_t i = 0; i < childCount; ++i) {
             GFxChild* childPtr = children[i];
             if (childPtr) {
-                GFxChild* child = static_cast<bool>((childPtr->flags96 >> 7) & 1u) ? childPtr : nullptr;
+                GFxChild* child = static_cast<bool>((childPtr->flags96 >> kChildFlagBit) & 1u) ? childPtr : nullptr;
                 if (child) {
                     bool set = static_cast<bool>((flagsE8 >> kFlag08Bit) & 1u) || state;
                     std::uint32_t childFlags = child->flagsE8;
                     child->flagsE8 = set ? (childFlags | kFlag08) : (childFlags & ~kFlag08);
                     child->Slot4A();
-                    bool input = static_cast<bool>((child->flagsE8 >> 0x13) & 1u);
+                    bool input = static_cast<bool>((child->flagsE8 >> kInputFlagBit) & 1u);
                     int kind = child->Slot49(input);
                     switch (kind) {
                     case -1: Functiond36b00(child, movie); break;
@@ -44,13 +44,13 @@ void Characterdd97a0::Functiondd98d0()
         for (std::uint32_t i = 0; i < childCount; ++i) {
             GFxChild* childPtr = children[i];
             if (childPtr) {
-                GFxChild* child = static_cast<bool>((childPtr->flags96 >> 7) & 1u) ? childPtr : nullptr;
+                GFxChild* child = static_cast<bool>((childPtr->flags96 >> kChildFlagBit) & 1u) ? childPtr : nullptr;
                 if (child) {
                     bool set = static_cast<bool>((flagsE8 >> kFlag04Bit) & 1u) || state;
                     std::uint32_t childFlags = child->flagsE8;
                     child->flagsE8 = set ? (childFlags | kFlag04) : (childFlags & ~kFlag04);
                     child->Slot4B();
-                    bool input = static_cast<bool>((child->flagsE8 >> 0x13) & 1u);
+                    bool input = static_cast<bool>((child->flagsE8 >> kInputFlagBit) & 1u);
                     int kind = child->Slot49(input);
                     switch (kind) {
                     case -1: Functiond36b00(child, movie); break;

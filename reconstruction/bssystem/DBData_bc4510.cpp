@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "DBData_bc4510.h"
 
-// Creates database data with an empty loader and nothing attached.
+// Creates database data with nothing attached. The loader base has no constructor of its own, so naming it here zeroes it first.
 BShkbHkxDB::DBData::DBData() :
     hkLoader(),
     unk20(nullptr)

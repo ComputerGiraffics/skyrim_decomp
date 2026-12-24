@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; one class name from a merged header).
+// Source exposure: mixed (the pinned image listing; one class name from a merged header, looked for in the CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkpBoxBoxManifold: STANDIN GUESS(low); the name the merged hkpBoxBoxAgent_c7a280.h gives the class of this constructor. That header labels it as a CommonLibSSE-NG name, but NG at b93280e declares no such class, so the label is not repeated here
+// hkpBoxBoxManifold: STANDIN GUESS(low); the name the merged hkpBoxBoxAgent_c7a280.h gives the class of this constructor. That header calls it a community name; no declaration of it was found there, so the label is not repeated here
 // Pointc90140, unk00, unk02, points, unk20, unk22, unk30: GUESS(low); members without a known name are named by offset
 // The merged hkpBoxBoxAgent_c7a280.h declares this class as 0x40 unnamed bytes; it is declared again here because the constructor needs its members.
 #pragma once

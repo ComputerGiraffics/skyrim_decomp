@@ -2,7 +2,7 @@
 // Code origin: adapted from the merged unit thirdparty/scaleform/GFxSprite (0xd64780 and 0xd64890), checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Characterdd97a0, Characterdd97a0::Functiondd97a0, Characterdd97a0::Functiondd98d0, Characterdd97a0::Slot00 to Characterdd97a0::Slot15: STANDIN GUESS(low); the class has no type information, and the names of the virtual slots are not known
-// kFlag04, kFlag08, kFlag04Bit, kFlag08Bit, unk08, flagsE8, unkEC, children, childCount: GUESS(low)
+// kFlag04, kFlag08, kFlag04Bit, kFlag08Bit, kChildFlagBit, kInputFlagBit, unk08, flagsE8, unkEC, children, childCount: GUESS(low)
 // Functiond36b00, Functiond310b0, a_child, a_movie: GUESS(low); declared as in GFxSprite.cpp
 // state, movie, i, childPtr, child, set, childFlags, input, kind: GUESS(low)
 // GFxChild, GFxMovieRoot: from GFxSprite.h, labelled there
@@ -24,6 +24,8 @@ class Characterdd97a0
 {
 public:
     // Flags of flagsE8, here and in the children; what they mean is not known.
+    static constexpr std::uint32_t kChildFlagBit = 7;     // in flags96 of a child
+    static constexpr std::uint32_t kInputFlagBit = 0x13;  // in flagsE8
     static constexpr std::uint32_t kFlag04Bit = 2;
     static constexpr std::uint32_t kFlag08Bit = 3;
     static constexpr std::uint32_t kFlag04 = 1u << kFlag04Bit;
