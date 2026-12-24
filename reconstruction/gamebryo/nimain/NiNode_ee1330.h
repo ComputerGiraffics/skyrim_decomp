@@ -44,7 +44,9 @@
 // _data, _capacity, _freeIdx, _size, _growthSize, NiBound::center, NiBound::radius, time, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FlagByte, GetFlagBit, CloneNode, HasClone, cloneMapCapacity, cloneMapEnd, cloneMapEntries, lodMode: GUESS(low)
 // NiAVObject::CopyMembers, NiNode::CopyMembers: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
-// unk10: GUESS(low)
+// NiTimeController::flags, NiTimeController::frequency, NiTimeController::phase, NiTimeController::loKeyTime, NiTimeController::hiKeyTime, NiTimeController::startTime, NiTimeController::lastTime, NiTimeController::weightedLastTime, NiTimeController::scaledTime, NiTimeController::target: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTimeController::SetTarget, NiTimeController::IsTransformController, NiTimeController::IsVertexController, NiTimeController::ComputeScaledTime, NiTimeController::OnPreDisplay, NiTimeController::IsStreamable, NiTimeController::TargetIsRequiredType, BSFixedString::empty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTimeController::CopyMembers: GUESS(low); the function at 0xef7cf0, named as in gamebryo/nianimation/NiTimeController_ef7cf0.h
 // Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator+=, NiPoint3::operator-=, NiPoint3::operator*, NiPoint3::operator==, NiPoint3::Dot, NiPoint3::SqrLength, NiPoint3::Length, NiMatrix3::Transpose, NiMatrix3::operator*, NiMatrix3::operator==, NiTransform::operator*, NiTArray::~NiTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTArray::Add, NiTArray::SetAtGrow, NiTArray::GetAt, NiTArray::SetAt, NiTNewInterface::Deallocate, NiBound::SetCenterAndRadius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -86,6 +88,7 @@ class NiLines;
 class NiNode;
 class NiObject;
 class NiObjectGroup;
+class NiObjectNET;
 class NiParticles;
 class NiRTTI;
 class NiStream;
@@ -166,6 +169,7 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const BSFixedString& a_rhs);
     BSFixedString& operator=(const char* a_rhs);
+    bool empty() const;
 
     const char* _data;  // 00
 };
@@ -414,14 +418,40 @@ static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 class NiTimeController : public NiObject
 {
 public:
-    ~NiTimeController() override;                 // 00
-    virtual void Start(float a_time);             // 25
-    virtual void Stop();                          // 26
-    virtual void Update(NiUpdateData& a_data);    // 27
+    ~NiTimeController() override;                             // 00
+    const NiRTTI* GetRTTI() const override;                   // 02
+    void LoadBinary(NiStream& a_stream) override;             // 18
+    void LinkObject(NiStream& a_stream) override;             // 19
+    bool RegisterStreamables(NiStream& a_stream) override;    // 1A
+    void SaveBinary(NiStream& a_stream) override;             // 1B
+    bool IsEqual(NiObject* a_object) override;                // 1C
+    void ProcessClone(NiCloningProcess& a_cloning) override;  // 1D
+    virtual void Start(float a_time);                         // 25
+    virtual void Stop();                                      // 26
+    virtual void Update(NiUpdateData& a_data);                // 27
+    virtual void SetTarget(NiObjectNET* a_target);            // 28
+    virtual bool IsTransformController() const;               // 29
+    virtual bool IsVertexController() const;                  // 2A
+    virtual float ComputeScaledTime(float a_time);            // 2B
+    virtual void OnPreDisplay();                              // 2C
+    virtual bool IsStreamable() const;                        // 2D
+    virtual bool TargetIsRequiredType() const;                // 2E
 
-    std::uint8_t      unk10[0x30];  // 10
-    NiTimeController* next;         // 40
+    void CopyMembers(NiTimeController* a_dest, NiCloningProcess& a_cloning);  // 0xef7cf0
+
+    std::uint16_t     flags;             // 10
+    float             frequency;         // 14
+    float             phase;             // 18
+    float             loKeyTime;         // 1C
+    float             hiKeyTime;         // 20
+    float             startTime;         // 24
+    float             lastTime;          // 28
+    float             weightedLastTime;  // 2C
+    float             scaledTime;        // 30
+    NiObjectNET*      target;            // 38
+    NiTimeController* next;              // 40
 };
+static_assert(offsetof(NiTimeController, target) == 0x38, "NiTimeController::target offset");
 static_assert(offsetof(NiTimeController, next) == 0x40, "NiTimeController::next offset");
 
 class NiObjectNET : public NiObject
@@ -560,7 +590,7 @@ public:
     void RemoveAll()
     {
         for (std::uint16_t i = 0; i < _freeIdx; ++i) {
-            _data[i] = nullptr;
+            _data[i] = T();
         }
         _freeIdx = 0;
         _size = 0;

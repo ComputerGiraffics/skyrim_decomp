@@ -5,6 +5,7 @@
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
 // ScriptEventSourceHolder size: CRASHLOGGER_PDB(59818@2026.10.24); 0x1290 bytes, as in the generated layout
 // BSTEventSource, BSTEventSink, BSTArray, BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the event type names and the holder's base order follow the same header
+// BSTEventSource::SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); has a body of its own for each event type
 // sinks, pendingRegisters, pendingUnregisters, lock, notifying, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptEventSourceHolder::ScriptEventSourceHolder, ScriptEventSourceHolder::~ScriptEventSourceHolder, owningThread, lockCount, unk0C, unk14, unk51, unk52, unk54: GUESS(low)
 #pragma once
@@ -92,6 +93,9 @@ template <class Event>
 class BSTEventSource
 {
 public:
+    // Hands the event to every registered sink.
+    void SendEvent(const Event* a_event);
+
     BSTArray<BSTEventSink<Event>*> sinks;
     BSTArray<BSTEventSink<Event>*> pendingRegisters;
     BSTArray<BSTEventSink<Event>*> pendingUnregisters;

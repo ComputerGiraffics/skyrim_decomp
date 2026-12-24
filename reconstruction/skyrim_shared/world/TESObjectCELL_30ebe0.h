@@ -1,0 +1,33 @@
+// Source exposure: mixed (community declarations; symbol tables; CrashLogger PDB names; the pinned image listing).
+// Code origin: declarations adapted from pull request 1814 by TaylorTurnerIT and pull request 3076 by dragonhunter056, both closed unmerged; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESObjectCELL, TESObjectCELL::GetOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::cellFlags, TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::GetbhkWorld: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectCELL::SetExteriorWorldSpace, TESObjectCELL::CellRank, TESObjectCELL::kInterior, TESObjectCELL::unk20: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "skyrim_shared/forms/TESForm_333dd0.h"
+
+class TESWorldSpace;
+class bhkWorld;
+
+// The part of a cell the units that include this header use.
+class TESObjectCELL : public TESForm
+{
+public:
+    static constexpr std::uint16_t kInterior = 1 << 0;
+
+    void         GetCoordinates(std::int32_t& a_x, std::int32_t& a_y) const;
+    void         SetExteriorWorldSpace(TESWorldSpace* a_world);
+    bhkWorld*    GetbhkWorld() const;
+    TESForm*     GetOwner();
+    std::int32_t CellRank();  // 0x2be5e0
+
+    std::uint8_t  unk20[0x20];  // 20
+    std::uint16_t cellFlags;    // 40
+};
+static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
