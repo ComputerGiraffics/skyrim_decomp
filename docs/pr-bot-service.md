@@ -48,6 +48,9 @@ py -3.13 tools/pr_bot_service.py status
 
 The Task Scheduler task runs natively, at logon under the current interactive
 user, with no stored password. The wrapper restarts its worker after 30 seconds.
+It has no window; its output goes to `.local/pr-bot/service.log`. `stop` ends the bot and all it started.
+A service installed before this change still opens a console window, and `stop` leaves its bot running: run
+`uninstall`, end the remaining `python.exe` process whose command line names `pr_bot.py` in Task Manager, then run `install`.
 Task Scheduler also retries a failed wrapper. The commands above do not require a
 PowerShell script or any execution-policy change. [Task Scheduler schema](https://learn.microsoft.com/windows/win32/taskschd/task-scheduler-schema)
 

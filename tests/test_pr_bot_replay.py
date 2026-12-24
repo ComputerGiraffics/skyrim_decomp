@@ -596,6 +596,37 @@ class Replay(unittest.TestCase):
         return self.w.github.prs[number]['state'] == 'MERGED'
 
 
+class UpdateSelfTest(Replay):
+    """What pr_bot.self_test runs when an update has no open PR to try."""
+
+    def test_a_made_up_pr_goes_from_intake_to_merge(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual((len(self.w.compiled), len(self.w.recorded)), (1, 1), log)
+        self.assertTrue(self.w.reviewers.calls, log)
+
+
+class SelfTestCommandTests(unittest.TestCase):
+    """The real command, so outside Replay, whose world answers every subprocess."""
+
+    def test_the_self_test_passes_here_and_names_a_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            signing = Path(tmp) / 'gitconfig'  # as on a host whose operator signs commits
+            signing.write_text('[commit]\n\tgpgsign = true\n[gpg]\n\tprogram = no-such-program\n')
+            host = {'SR_BOT_LOGIN': 'somebody-else', 'GIT_CONFIG_GLOBAL': str(signing), 'PYTHONSAFEPATH': '1',
+                    'GH_TOKEN': 'made-up', 'GITHUB_TOKEN': 'made-up'}
+            with mock.patch.dict('os.environ', host), \
+                    mock.patch.object(pr_bot.subprocess, 'run', wraps=subprocess.run) as run:
+                self.assertIsNone(pr_bot.self_test())
+            self.assertFalse({'SR_BOT_LOGIN', 'GH_TOKEN', 'GITHUB_TOKEN'} & set(run.call_args.kwargs['env']))
+        with mock.patch.object(pr_bot, 'SELF_TEST', 'test_pr_bot_replay.NoSuchTest'):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertIn('FAILED', pr_bot.self_test())
+            self.assertIn('NoSuchTest', err.getvalue())
+
+
 class ConcurrentPrTests(Replay):
     def test_the_pack_export_gets_a_timeout_that_grows_with_the_rows_and_its_own_process_group(self):
         tree = self.bot.tree
@@ -2224,7 +2255,7 @@ class DryRunTests(Replay):
         self.assertEqual(failures, 1, out)
         self.assertFalse(bot.replay_ran_nothing)
 
-    def test_a_replay_whose_sample_skipped_every_pr_fails_but_an_empty_one_passes(self):
+    def test_a_replay_whose_sample_skipped_every_pr_fails_and_an_empty_one_runs_the_self_test(self):
         bot = self.w.bot(dry_run=True)
 
         def sample(skips):
@@ -2232,11 +2263,22 @@ class DryRunTests(Replay):
                 skipped.extend(skips)
                 return []
             return run
-        for skips, expected in (([7, 8], 1), ([], 0)):
-            with self.subTest(skips=skips), mock.patch.object(pr_bot, 'dry_run_sample', sample(skips)):
+        for skips, problem, expected, runs in (([7, 8], None, 1, 0), ([], None, 0, 1), ([], 'broken', 1, 1)):
+            with self.subTest(skips=skips, problem=problem), \
+                    mock.patch.object(pr_bot, 'dry_run_sample', sample(skips)), \
+                    mock.patch.object(pr_bot, 'self_test', return_value=problem) as self_test:
                 out, err = io.StringIO(), io.StringIO()
                 with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                     self.assertEqual(pr_bot.dry_run_open_prs(bot, sample_limit=5), expected, out.getvalue())
+                self.assertEqual(self_test.call_count, runs)
+                self.assertEqual(bot.replay_ran_nothing, bool(skips))  # only a skipped sample is tried again soon
+
+    def test_settled_prs_alone_do_not_approve_an_update(self):
+        settled, spend = dict(done=True), pr_bot.WouldSpend('review')
+        for outcomes, runs in (({1: settled, 2: dict(blocked='conflict')}, 1), ({1: settled, 2: spend}, 0)):
+            with self.subTest(outcomes=outcomes), mock.patch.object(pr_bot, 'self_test', return_value='broken') as self_test:
+                self.assertEqual(self.timed_replay(outcomes, 1)[0], runs)
+                self.assertEqual(self_test.call_count, runs)
 
     def timed_replay(self, outcomes, minutes, sample_limit=10, errors=(), unsampled=(), large=()):
         """(failures, PRs run, output) of a replay whose PRs each take `minutes`, under a one-hour limit."""

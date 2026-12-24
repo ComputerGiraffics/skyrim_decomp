@@ -9879,6 +9879,32 @@ REPLAY_MAX_FILES = 40  # a PR that changes more files is replayed only when no s
 REPLAY_LOOKS = 30  # recent PRs whose size is looked up for one sample; each is one GitHub call
 
 
+SELF_TEST = 'test_pr_bot_replay.UpdateSelfTest'  # run from tests/, so an installed `tests` package cannot shadow it
+SELF_TEST_TIMEOUT = 120
+
+
+def self_test():
+    """Run a made-up PR from intake to merge with this checkout's code; None when it passes, else what went wrong.
+
+    Everything outside the bot is a script there, so it needs no open PR, network, compiler or reviewer. That makes
+    it the check for a repository that has no PRs yet. The bot's own settings, its GitHub token and
+    the host's Git settings are left out: this is unverified code, and a host that signs its commits has no key for the
+    made-up author. PYTHONSAFEPATH would hide the test module.
+    """
+    env = {name: value for name, value in os.environ.items()
+           if not name.upper().startswith(('SR_', 'GIT_', 'GH_', 'GITHUB_', 'PYTHONSAFEPATH'))}
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
+    try:
+        done = subprocess.run([sys.executable, '-m', 'unittest', SELF_TEST], cwd=ROOT / 'tests', env=env, capture_output=True,
+                              text=True, errors='replace', timeout=SELF_TEST_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return f'no result after {SELF_TEST_TIMEOUT} s'
+    if done.returncode:
+        print(done.stderr[-3000:], file=sys.stderr, flush=True)  # the traceback, for the operator's log
+        return (done.stderr.strip().splitlines() or [f'exit {done.returncode}'])[-1][:200]
+    return None
+
+
 def dry_run_open_prs(bot, seed=None, sample_limit=None):
     """Replay open PRs without writes or paid work. Return the number of unexpected failures.
 
@@ -9886,8 +9912,9 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     cached stages run the code paths a live tick would. A stage that would pay for a compile or a review ends that
     PR's run ("stopped before spending"); a rejection is a finding about the PR; HeadMoved, Waiting and transient
     GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault, and so is
-    a replay in which every PR was skipped, because it ran none of the candidate. With no PR to sample it passes.
+    a replay in which every PR was skipped, because it ran none of the candidate.
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
+    When a sampled replay had no PR to run, or only settled and conflicting ones, `self_test` decides instead.
 
     A sampled replay runs the heads with a saved bot error first and ends once the candidate did real work on
     REPLAY_PRS of them. Once half of the deploy's time limit is gone, or only large PRs are left, one such PR is
@@ -9960,6 +9987,12 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
         failures = 1
         bot.replay_ran_nothing = True
         reasons.append(f'no sampled PR ran ({skipped} skipped)')
+    if sample_limit is not None and not tested and not failures:
+        problem = self_test()
+        print(f'{stamp()} dry run: no open PR tested this version; built-in test PR: {problem or "ok"}', flush=True)
+        if problem:
+            failures = 1
+            reasons.append(f'built-in test PR: {problem}')
     if failures:
         print(f'{stamp()} dry run FAILED: {failures} failure(s): {"; ".join(reasons[:3])}',
               file=sys.stderr, flush=True)
