@@ -11,13 +11,13 @@
 #include "hkArray_bb1150.h"
 
 // Takes the corners out of the blocks of four that the shape keeps them in.
-void hkpConvexVerticesShape_c3abd0::getOriginalVertices(hkArray<hkVector4>& a_vertices) const
+void hkpConvexVerticesShape_c3abd0::getOriginalVertices(hkArray<hkVector4>& a_corners) const
 {
-    SetSize(a_vertices, numVertices);
+    SetSize(a_corners, numVertices);
     for (std::int32_t i = 0; i < numVertices; ++i) {
         const std::int32_t block = i / 4;
         const std::int32_t lane = i & 3;
         // Fills the four lanes at once.
-        reinterpret_cast<__m128&>(a_vertices._data[i]) = _mm_setr_ps(rotatedVertices._data[block].x[lane], rotatedVertices._data[block].y[lane], rotatedVertices._data[block].z[lane], 0.0f);
+        reinterpret_cast<__m128&>(a_corners._data[i]) = _mm_setr_ps(rotatedVertices._data[block].x[lane], rotatedVertices._data[block].y[lane], rotatedVertices._data[block].z[lane], 0.0f);
     }
 }

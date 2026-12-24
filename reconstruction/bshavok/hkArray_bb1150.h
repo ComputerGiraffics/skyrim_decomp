@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers through hkArray.h; CrashLogger PDB names and layouts through hkMemoryAllocator_aaa830.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
+// Source exposure: mixed (community headers through hkArray.h; CrashLogger PDB names and layouts through hkMemoryAllocator_aaa830.h; names from a sibling symbol file through hkArrayUtil.h; a sibling body named for its resemblance only, not read; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/convex/convexvertices/hkpconvexverticesshape.cpp:1170 resembles SetSize (that body was not read while drafting; nothing was adapted from it; CC0-1.0)
 // SetSize, ExpandOne, capacity, doubled, numElements, a_array, a_size: GUESS(low)
 #pragma once
 

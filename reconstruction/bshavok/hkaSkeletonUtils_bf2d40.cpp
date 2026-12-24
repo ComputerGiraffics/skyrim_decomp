@@ -9,14 +9,14 @@
 #include <intrin.h>
 
 // Multiplies the scales on the way from the bone up to the root.
-void hkaSkeletonUtils::getModelSpaceScale(const hkaSkeleton_bf2d40& a_skeleton, const hkQsTransform* a_poseLocal, std::int32_t a_boneId, hkVector4& a_scaleOut)
+void hkaSkeletonUtils::getModelSpaceScale(const hkaSkeleton_bf2d40& a_skeleton, const hkQsTransform* a_transforms, std::int32_t a_bone, hkVector4& a_product)
 {
     // Starts with a scale of one in every lane.
     __m128 scale = _mm_castsi128_ps(_mm_load_si128(reinterpret_cast<const __m128i*>(&g_vector19ba680)));
-    while (a_boneId != -1) {
+    while (a_bone != -1) {
         // All axes of the bone's own scale at once.
-        scale = _mm_mul_ps(scale, _mm_load_ps(a_poseLocal[a_boneId].scale.quad));
-        a_boneId = a_skeleton.parentIndices._data[a_boneId];
+        scale = _mm_mul_ps(scale, _mm_load_ps(a_transforms[a_bone].scale.quad));
+        a_bone = a_skeleton.parentIndices._data[a_bone];
     }
-    _mm_store_ps(a_scaleOut.quad, scale);  // the whole vector, with its last lane
+    _mm_store_ps(a_product.quad, scale);  // the whole vector, with its last lane
 }

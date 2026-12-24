@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; Fallout 4 sibling bodies named for their resemblance only, not opened; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: adapted (StateTable::FindIndexCore, FindIndex and Get, from the community header named below) and otherwise original, from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxStateBagImpl, GFxStateBagImpl::GetStateAddRef, GFxStateBagImpl::GetStatesAddRef: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_lock, GLock, Locker, lock, cs, GFxLogBase, GFxLogConstants, GHashSetBase, GHashsetCachedEntry, TableType, nextInChain, hashValue, value, entryCount, sizeMask, FindIndex, FindIndexCore, Get, IsEmpty, a_count, a_state, a_stateList, a_stateType, a_stateTypes, Entry, entry, index, owningThread, table: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

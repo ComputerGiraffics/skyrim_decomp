@@ -4,7 +4,7 @@
 // hkpConvexVerticesShape_c3abd0: EXE_RTTI STANDIN; hkpConvexVerticesShape in the image, whose merged headers do not have the two members used here
 // getOriginalVertices: SYMBOLS(fnv-x360-pdb)
 // rotatedVertices, numVertices, FourVectors, x, y, z: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// block, lane, a_array, a_size, a_vertices, i, unk10: GUESS(low)
+// block, lane, a_array, a_size, a_corners, i, unk10: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/convex/convexvertices/hkpconvexverticesshape.cpp:1187 (CC0-1.0); names, and the steps of the body in the .cpp file
 #pragma once
 
@@ -27,7 +27,7 @@ public:
     };
 
     // Gives the vertices one by one.
-    void getOriginalVertices(hkArray<hkVector4>& a_vertices) const;  // compared: 0xc3abd0
+    void getOriginalVertices(hkArray<hkVector4>& a_corners) const;  // compared: 0xc3abd0
 
     std::uint64_t        unk10[8];         // 10
     hkArray<FourVectors> rotatedVertices;  // 50

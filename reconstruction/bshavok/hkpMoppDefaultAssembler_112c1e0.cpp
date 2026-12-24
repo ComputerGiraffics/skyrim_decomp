@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling decompilation code; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; names from a sibling symbol file through hkpMoppDefaultAssembler_112c1e0.h; the pinned image listing).
 // Code origin: reconstruction from the pinned image listing; getScaleInfo follows the steps of the sibling body named below, read while drafting; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp:2416 (CC0-1.0); getScaleInfo follows the same steps

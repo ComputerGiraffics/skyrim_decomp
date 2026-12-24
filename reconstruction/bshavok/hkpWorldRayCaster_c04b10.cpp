@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through hkpPairCollisionFilter_b70a50.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; names from a sibling symbol file through hkpWorldRayCaster_c04b10.h; CrashLogger PDB names and layouts through hkpPairCollisionFilter_b70a50.h; the pinned image listing).
 // Code origin: reconstruction from the pinned image listing; hkpWorldRayCaster::castRay follows the steps of the sibling body named below, read while drafting; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00ca0000_od_o2_gs_nood_nogs_variant.cpp:124 (CC0-1.0); hkpWorldRayCaster::castRay follows the same steps
@@ -9,21 +9,21 @@
 #include "bshavok/hkMonitorStream_bb3c80.h"
 
 // Notes what the ray needs, then has the broad phase report every object along it to this caster.
-void hkpWorldRayCaster::castRay(const hkpBroadPhase& a_broadPhase, const hkpWorldRayCastInput& a_input, const hkpCollisionFilter* a_filter, const hkpBroadPhaseAabbCache* a_aabbCacheInfo, hkpRayHitCollector& a_collector)
+void hkpWorldRayCaster::castRay(const hkpBroadPhase& a_broadPhase, const hkpWorldRayCastInput& a_ray, const hkpCollisionFilter* a_collisionFilter, const hkpBroadPhaseAabbCache* a_nearObjects, hkpRayHitCollector& a_hitCollector)
 {
     AddTimerCommand(g_timerRayCastCached);
-    collector = &a_collector;
-    input = &a_input;
+    collector = &a_hitCollector;
+    input = &a_ray;
     numHits = 0;
-    rayFilter = a_filter;
-    shapeFilter = a_input.enableShapeCollectionFilter && a_filter ? static_cast<const hkpRayShapeCollectionFilter*>(a_filter) : nullptr;
+    rayFilter = a_collisionFilter;
+    shapeFilter = a_ray.enableShapeCollectionFilter && a_collisionFilter ? static_cast<const hkpRayShapeCollectionFilter*>(a_collisionFilter) : nullptr;
 
     hkpBroadPhase::hkpCastRayInput ray;
-    ray.toBase = &a_input.to;
-    ray.aabbCacheInfo = a_aabbCacheInfo;
+    ray.toBase = &a_ray.to;
+    ray.aabbCacheInfo = a_nearObjects;
     ray.numCasts = 1;
     ray.toStriding = sizeof(hkVector4);
-    ray.from = a_input.from;
+    ray.from = a_ray.from;
     a_broadPhase.CastRay(ray, this, 0);
     AddTimerCommand(g_timerEnd);
 }
