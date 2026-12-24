@@ -96,7 +96,10 @@ static_assert(sizeof(Elements1264f50) == 0x2A0, "Elements1264f50 size");
 static_assert(sizeof(Records126eab0) == 0x4020, "Records126eab0 size");
 
 // A large record of texts, optional values and lists; its class is not identified. Only the members that its destructor uses are named.
-// guess: the size; 0x126ea10 and 0x14025c0 each destroy a larger object that has its next member at 0x5750.
+// The size is what the callers of the constructor at 0x134f4e0 clear first; 0x126ea10 and 0x14025c0 also destroy larger objects that
+// have their next member at 0x5750.
+// The constructor at 0x134f4e0 is reconstructed as Obj134f4e0 (Obj134d980_134d980.h). It allocates nothing, so it does not
+// show the allocator of the arrays.
 struct Owner126eab0
 {
     // Destroys every member, the last one first.

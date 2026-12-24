@@ -207,7 +207,7 @@ bnet::UniquePtr<T> MakeUnique(void (*a_release)(T*), Args&&... a_args)
     return bnet::UniquePtr<T>(new (memory) T(std::forward<Args>(a_args)...), a_release);
 }
 
-// What the three logins have in common. Its constructor, at 0x1431f40, takes the last three arguments of theirs.
+// What the logins have in common, those of FreeFunction_13199c0.h included. Its constructor, at 0x1431f40, takes the last three arguments of theirs.
 class Login1431f40 : public BufferedComposite130a390, public Node130a390
 {
 public:

@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Recipe reason: the test for a finished fade has no unordered-result check, which the fast floating-point recipe leaves out.
+// Recipe reason: the test for a finished fade matches only under the fast floating-point recipe.
 // 0x2a4270 TESImageSpaceModifier::Function2a4270
 // CI hash: 0x2a4270 ?Function2a4270@TESImageSpaceModifier@@SAXXZ
 #include "TESImageSpaceModifier_2a4270.h"

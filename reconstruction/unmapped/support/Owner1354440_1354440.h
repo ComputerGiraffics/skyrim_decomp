@@ -19,6 +19,8 @@ static_assert(sizeof(Texts1354440) == 0x260, "Texts1354440 size");
 
 // A large record of texts, optional values and lists; its class is not identified. Only the members that its destructor uses are named.
 // The merged Item59A8 (HookedVector_12735a0.h) is the same record without the types of its members.
+// The constructor at 0x1353c00 is reconstructed as Obj1353c00 (Obj134d980_134d980.h). It allocates nothing, so it does not
+// show the allocator of the arrays.
 struct Owner1354440
 {
     // Destroys every member, the last one first.

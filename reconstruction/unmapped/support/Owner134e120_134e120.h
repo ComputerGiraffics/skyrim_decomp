@@ -57,6 +57,8 @@ using Items134dfd0 = std::vector<Item134dfd0, HookAllocator1281c90<Item134dfd0>>
 
 // A large record of texts, optional values and two arrays; its class is not identified. Only the members that its destructor uses are
 // named. The merged ItemED0 (HookedVector_12735a0.h) is the same record without the types of its members.
+// The constructor at 0x134d980 is reconstructed as Obj134d980 (Obj134d980_134d980.h). It allocates nothing, so it does not
+// show the allocator of the arrays.
 struct Owner134e120
 {
     // Destroys every member, the last one first.

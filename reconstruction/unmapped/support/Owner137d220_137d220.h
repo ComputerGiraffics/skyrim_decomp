@@ -25,8 +25,8 @@ struct ItemList137d220
     ~ItemList137d220() { Clear(); }
 
     // Destroys every item and keeps the heap block; declared only.
-    // noexcept: the exception data of 0x137d220 covers the emptying of the vector but not the call before it, at 0x137ea60, and that
-    // function calls only the destructor of the items, 0x137d4a0, whose own exception data marks it as noexcept.
+    // noexcept: both callees, 0x137e9c0 and 0x137ea60, call only the destructor of the items, 0x137d4a0. The exception data of that
+    // function has a terminate state, and that of 0x137d220 does not cover the call to 0x137ea60.
     void Clear() noexcept;
 
     std::vector<T, HookAllocator1281c90<T>>       heap;            // 00

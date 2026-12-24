@@ -27,7 +27,7 @@ bool Owner593320::Function593320(std::shared_ptr<BNETRequester::ModListRequestRe
     if (a_response->result == kResultOk593320) {
         const ContentArray593320& items = a_response->items;
         if (items.Empty()) {
-            // NOTE: original reports an empty list with the same call as any other and returns at once
+            // NOTE: original reports an empty list with the same call as any other and returns at once; one call for both does not match
             Function587640(kEvent25, items, a_response->details.unk04, false);
             return true;
         }
