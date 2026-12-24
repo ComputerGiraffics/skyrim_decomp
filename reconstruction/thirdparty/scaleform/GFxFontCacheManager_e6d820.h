@@ -61,7 +61,7 @@ static_assert(sizeof(VectorGlyphParams) == 0x14, "VectorGlyphParams size");
 class GFxFontCacheManager : public GFxState
 {
 public:
-    explicit GFxFontCacheManager(bool a_enableDynamicCache, bool a_debugHeap);  // compared: 0xe6d8d0
+    GFxFontCacheManager(bool a_enableDynamicCache, bool a_debugHeap);  // compared: 0xe6d8d0
     GFxFontCacheManager(const GlyphTextureParams& a_params, bool a_enableDynamicCache, bool a_debugHeap);  // compared: 0xe6d820
     ~GFxFontCacheManager() override;  // 00
 

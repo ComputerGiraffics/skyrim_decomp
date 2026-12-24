@@ -1,8 +1,10 @@
 // Source exposure: mixed (run-time type information; community headers, names from a sibling symbol file through hkArrayUtil.h; CrashLogger PDB names and layouts through hkMemoryAllocator_aaa830.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkArrayStreamWriter, hkStreamWriter: EXE_RTTI
-// ArrayOwnership, array, offset, ownership, reserve, a_array, a_ownership, a_numElements, capacity, hkReferencedObjectaaf460, hkBaseObjectaaf460, memSizeAndFlags, referenceCount: GUESS(low); hkReferencedObjectaaf460 and hkBaseObjectaaf460 are hkReferencedObject and hkBaseObject with the inline constructor of a new object
+// ArrayOwnership, array, offset, ownership, reserve, a_array, a_ownership, a_numElements, capacity: GUESS(low)
+// memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of hkReferencedObject there
+// hkReferencedObjectaaf460, hkBaseObjectaaf460: GUESS(low) STANDIN; hkReferencedObject and hkBaseObject with the inline constructor of a new object
 #pragma once
 
 #include "hkArrayUtil.h"

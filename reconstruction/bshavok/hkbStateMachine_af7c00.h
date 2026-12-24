@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "hkBool.h"
 #include "hkbGenerator_bb1150.h"
 
 class hkbEventPayload;
@@ -57,7 +58,7 @@ public:
         std::int16_t  stateIndex;       // 00
         std::int16_t  transitionIndex;  // 02
         std::uint32_t unk04[4];         // 04
-        bool          unk14;            // 14; handed on when the transition starts
+        hkBool        unk14;            // 14; handed on when the transition starts
     };
 
     ~hkbStateMachine() override;  // 00

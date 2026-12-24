@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp:2416 (CC0-1.0); getScaleInfo follows the same steps
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/debugshader.cpp:1023 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:17 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh.json
 // 0x112c1e0 hkpMoppDefaultAssembler::getScaleInfo
 #include "hkpMoppDefaultAssembler_112c1e0.h"

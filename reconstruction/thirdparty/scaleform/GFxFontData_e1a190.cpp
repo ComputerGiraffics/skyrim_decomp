@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers, CrashLogger PDB names through GFxFontData_e1a190.h; the pinned image listing).
 // Code origin: original, from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xe1a190 GFxFontData::GetCharValue
 // Adapted bodies: none
 #include "GFxFontData_e1a190.h"

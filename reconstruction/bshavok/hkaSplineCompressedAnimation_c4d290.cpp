@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.cpp:144 (CC0-1.0); GetMaxSizeOfCombinedDataChunks follows the same steps
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/font.cpp:2686 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:7509 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140769830.cpp:332 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xc4d290 hkaSplineCompressedAnimation::GetMaxSizeOfCombinedDataChunks
 #include "hkaSplineCompressedAnimation_c4d290.h"

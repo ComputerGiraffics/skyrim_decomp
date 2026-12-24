@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts through GFxFontData_e1a680.h; the pinned image listing).
+// Source exposure: mixed (community headers, CrashLogger PDB names and layouts through GFxFontData_e1a680.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // node: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xe1a680 GFxFontData::GetGlyphIndex
@@ -9,8 +9,7 @@
 // Gives the index of the glyph for a character code, or -1 when the font has none.
 std::int32_t GFxFontData::GetGlyphIndex(std::uint16_t a_charCode) const
 {
-    const std::uint16_t charCode = a_charCode;
-    const FontCodeNode* node = codeTable.hash.Find(charCode);
+    const FontCodeNode* node = codeTable.hash.Find(a_charCode);
     if (!node) {
         return -1;
     }

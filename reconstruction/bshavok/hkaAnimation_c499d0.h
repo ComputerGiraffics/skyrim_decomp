@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaAnimation: EXE_RTTI; declared in hkaAnimation_bfba70.h
 // hkaAnnotationTrack, Annotation, trackName, annotations, time, text: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kNotReached, endTime, wrappedEndTime, count, track, annotation, i, j: GUESS(low)
+// kNotReached, endTime, wrappedEndTime, count, track, i, j: GUESS(low)
 #pragma once
 
 #include "hkaAnimation_bfba70.h"

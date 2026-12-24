@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; community names and offsets as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ImageSpaceEffect, ImageSpaceEffect::active, ImageSpaceEffect::unk09, ImageSpaceEffect::effects, ImageSpaceEffect::effectParams, ImageSpaceEffect::effectTextures, ImageSpaceEffect::effectInputs, ImageSpaceEffect::unk70, ImageSpaceEffect::unk88, ImageSpaceEffectParam, ImageSpaceTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG's layout
-// ImageSpaceEffect::Render, Setup, ShutDown, BorrowTextures, ReturnTextures, IsActive, UpdateParams, SetRenderStates, RestoreRenderStates, BSTriShape, ImageSpaceManager, ImageSpaceEffectDepthOfField::enabled, ImageSpaceEffectDepthOfField::unk14C, ImageSpaceEffectDepthOfField::unk150, ImageSpaceEffectDepthOfField::unk154, a_manager, a_param, a_shape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ImageSpaceEffect::Render, Setup, ShutDown, BorrowTextures, ReturnTextures, IsActive, UpdateParams, SetRenderStates, RestoreRenderStates, BSTriShape, ImageSpaceManager, ImageSpaceEffectDepthOfField::enabled, ImageSpaceEffectDepthOfField::unk14C, ImageSpaceEffectDepthOfField::unk150, a_manager, a_param, a_shape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ImageSpaceEffectOption, ImageSpaceEffectOption::options, ImageSpaceEffectDepthOfField: CRASHLOGGER_PDB(59818@2026.10.24); names only
-// ImageSpaceEffectDepthOfField::unkA8, ImageSpaceEffectDepthOfField::textures: GUESS(low); offsets from the listing
+// ImageSpaceEffectDepthOfField::unkA8, ImageSpaceEffectDepthOfField::unk154, ImageSpaceEffectDepthOfField::textures: GUESS(low); offsets from the listing
 // NiTArray, NiTPrimitiveArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shape of the array and its set-at routine, written from the listing
 // NiTArray::SetAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only, the body is written from the listing
 // FreeArrayStorage, NiTArray::data, NiTArray::maxSize, NiTArray::size, NiTArray::elementCount, NiTArray::growBy: GUESS(low); the storage callee at 0xeaca30 and member names

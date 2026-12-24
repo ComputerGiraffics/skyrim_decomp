@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts, names from a sibling symbol file through hkaAnimation_bfba70.h; sibling decompilation code through VectorTransforms.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/animation/animation/animation/hkaanimation.cpp:94 resembles GetNumAnnotations (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh.json
 // 0xc499d0 hkaAnimation::GetNumAnnotations
 #include "hkaAnimation_c499d0.h"

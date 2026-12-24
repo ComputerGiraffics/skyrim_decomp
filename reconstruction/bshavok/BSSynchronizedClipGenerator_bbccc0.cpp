@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // kNothingToPlay, Smaller, CopyTransform, numData, count, pose, i, a_left, a_right, a_to, a_from: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:25431 resembles Smaller (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:16 resembles Smaller (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xbbccc0 BSSynchronizedClipGenerator::GenerateOrRest
 #include "BSSynchronizedClipGenerator_bbccc0.h"

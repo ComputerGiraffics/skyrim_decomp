@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DispelAppropriateEffectsVisitor: EXE_RTTI; declared in an unnamed namespace there
-// DispelAppropriateEffectsVisitor::Accept: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DispelAppropriateEffectsVisitor::Accept: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base in MagicTarget.h has the same name from CrashLogger
 // dispelEffect, caster, a_effect, g_magicDispelMagnitudeMult20ab468, cost, magnitudeMult: GUESS(low)
 #pragma once
 

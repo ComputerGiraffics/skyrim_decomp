@@ -122,7 +122,7 @@ class NiQuaternionInterpolator
 public:
     virtual ~NiQuaternionInterpolator();
     virtual void Collapse(); // compared: 0xf85aa0
-    void GetActiveTimeRange(float& a_beginKeyTime, float& a_endKeyTime) const; // compared: 0xf85be0; slot 32 of the full table
+    void GetActiveTimeRange(float& a_beginKeyTime, float& a_endKeyTime) const; // compared: 0xf85be0; virtual in the game, but the slots between it and Collapse are not declared here
 
     std::uint8_t unk08[0x10]; // 08
     NiQuaternion quatValue;   // 18

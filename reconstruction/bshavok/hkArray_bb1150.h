@@ -25,7 +25,7 @@ inline void SetSize(hkArray<T>& a_array, std::int32_t a_size)
 
 // Adds an element at the end.
 template <class T>
-__forceinline T& ExpandOne(hkArray<T>& a_array)  // forced inline: one function may add several
+__forceinline T& ExpandOne(hkArray<T>& a_array)  // forced inline: a few statements that should not cost a call per element
 {
     if (a_array._size == (a_array._capacityAndFlags & hkArrayUtil::kCapacityMask)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator::getAllocator(), &a_array, sizeof(T));

@@ -31,7 +31,7 @@ void hkbStateMachine::ApplyDelayedTransitions(const hkbContext& a_context, bool 
 
         // Starting one transition makes the others void.
         if (a_applyAll || (*flags & kDelayed)) {
-            StartTransition(a_context, &delayedTransitions._data[i], delayedTransitions._data[i].unk14 != false);
+            StartTransition(a_context, &delayedTransitions._data[i], delayedTransitions._data[i].unk14);
             delayedTransitions._size = 0;
             break;
         }
