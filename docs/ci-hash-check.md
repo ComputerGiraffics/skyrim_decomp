@@ -86,7 +86,7 @@ withdrawn from the window; the plans themselves are never published. The bot log
 claimable left, claimed and the daily burn rate. An open PR may also claim a function outside the window: when its header claims an RVA that has no
 row and the private table identifies a locally supported ordinary function or compiler-generated static
 initializer or teardown at that RVA, the bot passes it to
-`target_hash_offers.py --extra-rva`, which publishes the same hash-only row (no class filter; up to a full PR of 2,000 per run, kept
+`target_hash_offers.py --extra-rva`, which publishes the same hash-only row (no class filter; up to 2,000 per run, kept
 until recorded), and the head gets a fresh hash run against the new base. A published size stays even when the host's own
 table has another one, so an older table does not undo a correction; `--resize RVA` takes the table's size for that
 function. `NOT_A_START` in the tool lists table rows that start inside another function; they are never offered.
@@ -208,7 +208,8 @@ Results include public identities and digests, `hash-match`, `mismatch` or `no-t
 function, and `acceptance: not-evaluated`. A compile failure is a `mismatch` whose `reason` starts
 with `compile-failed`. When compiler errors are available, the CI log and the result row include
 up to five recent errors with repository-relative source locations, diagnostic codes and fixed
-messages. The bot retains the reason in its state. Raw diagnostic text, quoted source, host paths,
+messages; when the compiled object itself is refused (`tools/object_shape.py`), they give one of two
+fixed texts. The bot retains the reason in its state. Raw diagnostic text, quoted source, host paths,
 bytes and objects stay in scratch. Mismatches fail the advisory job, while absent coverage remains
 visibly `no-target`. No-target is never hash equality. The compiler's parser still receives untrusted
 C++, bounded by compile and job timeouts on a runner without private data.

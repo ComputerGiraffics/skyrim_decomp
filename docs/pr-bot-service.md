@@ -32,6 +32,14 @@ A bot on a machine with fewer than 8 logical cores leaves a PR that changes more
 later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
 limit, and anything that is not a number is ignored.
 
+A bot works on up to three PRs at a time. The third starts only while the machine has room: at most twice as much load as
+it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
+
+The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
+(the bot commits in clones, which do not get the checkout's own setting),
+or as `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in `[extra_env]`. They are public in
+every commit; GitHub's no-reply address works. `check` reports it when they are missing.
+
 ## Windows
 
 Run in PowerShell. The Python commands work with the standard Python launcher.
@@ -48,6 +56,9 @@ py -3.13 tools/pr_bot_service.py status
 
 The Task Scheduler task runs natively, at logon under the current interactive
 user, with no stored password. The wrapper restarts its worker after 30 seconds.
+It has no window; its output goes to `.local/pr-bot/service.log`. `stop` ends the bot and all it started.
+A service installed before this change still opens a console window, and `stop` leaves its bot running: run
+`uninstall`, end the remaining `python.exe` process whose command line names `pr_bot.py` in Task Manager, then run `install`.
 Task Scheduler also retries a failed wrapper. The commands above do not require a
 PowerShell script or any execution-policy change. [Task Scheduler schema](https://learn.microsoft.com/windows/win32/taskschd/task-scheduler-schema)
 
@@ -113,8 +124,10 @@ the service checks `origin/main`, skips commits that change only reconstruction
 content, reports, charts or inventory data since the pinned revision, and tests
 any bot/tooling/policy change in a disposable worktree before updating its
 approved revision pin.
-The default replay selects ten recently updated PRs plus open heads with a
-saved bot error. Change `dry_run_sample` to adjust it. The replay refuses
+The replay looks for up to ten recently updated PRs of at most 40 changed files, plus open heads of
+that size with a saved bot error, and ends once the new version did real work on three of them. Change
+`dry_run_sample` to adjust the ten. If no small PR tested anything, it goes on with the smallest
+of the larger ones until one does. The replay refuses
 GitHub writes and paid work. It skips a PR whose head moved, that has to wait, or
 whose `gh` call hit a rate limit, 5xx, network error or timeout. Any other error
 fails it, as does a replay that skipped every PR. A failed update keeps the previous
@@ -128,12 +141,12 @@ the bot, and is tried again at a later restart. On a connection too slow for tha
 is left alone, and so is the anonymous sibling, which stays a manual step. Set `SR_BOT_FETCH_SOURCES=0` in
 `[extra_env]` to turn this off.
 
-One replay may take 3600 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
+One replay may take 300 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
 to a positive number of seconds in `[extra_env]`. It applies to the replay at startup
 and to the replays the running bot makes. The heads with a saved bot error run first.
-Once half of the limit is gone, the replay starts no further PR if none failed and the new version did real work on at
-least three PRs; it then passes. Heads with a saved bot error still run until three quarters of the limit. Skipped, conflicting and already settled PRs do not count. If a PR
-failed, it stops then and reports the failure. A replay that reaches the limit is stopped and counts as failed.
+Once half of the limit is gone, one PR with real work is enough. Skipped, conflicting and already settled PRs do not
+count. If a PR failed, the replay fails whatever the others did. A replay that reaches the limit is stopped and counts as failed.
+Versions from before this limit replay far more, so going back to one needs `SR_BOT_DRY_RUN_TIMEOUT = "3600"`.
 
 While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, set by the service) also looks at
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
@@ -146,6 +159,10 @@ the 30-second restart delay and startup), not at the next hourly restart. A head
 replayed again until `origin/main` moves, except that a head whose replay skipped every PR is replayed again
 after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
+
+A new revision checks an unchanged PR head again only when the last answer to it is at least 12 hours old
+(`RECHECK_ANSWERED`), so that a fix to the bot can free a PR it refused wrongly without every update claiming every
+answered PR. A head that ended on a fault of the bot itself is run again at once, and a push always is.
 
 If a PR is still running after the drain timeout, the bot forces the exit. The default is one hour: until the exit
 no new PR is taken, and a PR that is cut off only repeats the step it was on. A merge under way is not cut, up to the
