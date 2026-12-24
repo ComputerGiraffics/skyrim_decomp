@@ -10,9 +10,8 @@
 // BGSImpactManager_369c70: GUESS(low) STANDIN; partial view of BGSImpactManager (skyrim_shared/forms/BGSImpactManager_661bd0.h), which lacks PlayImpactEffect
 // ScriptData, ScriptLocals, g_31dfb70: from unmapped/support/Owner359d10_359d10.h, labelled there
 // Owner369c70, Function369c70, NiPoint3_369c70, x, y, z, g_point207e540, g_value18121cc, g_text183f048, g_text183f070, g_text183f0b0, Script_tls_0x600: GUESS(low)
-// TESObjectCELL, GetbhkWorld: from skyrim_shared/world/TESObjectCELL.h, labelled there
+// TESObjectCELL, GetbhkWorld, BGSImpactManager, g_instance31dfd70: from the headers of main that the exposure line names, labelled there
 // Function90f1b0: GUESS(low); from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
-// BGSImpactManager, g_instance31dfd70: from skyrim_shared/forms/BGSImpactManager_661bd0.h, labelled there
 #pragma once
 
 #include "Owner359d10_359d10.h"
