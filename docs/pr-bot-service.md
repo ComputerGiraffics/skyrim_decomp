@@ -218,6 +218,18 @@ waiting. The acceptance rule is unchanged. After an interruption, run the same c
 answers are kept. It refuses to start while the service or another session uses the scratch tree. `session` is not a
 backend for the polling bot.
 
+When the review or the precheck rejects functions, the run stops before the merge and prints `FIX OR LAND` with each reason,
+the files that may be edited and a folder at the PR's head. Then run the same command again with one of these:
+
+- `--fix`, after small problems (a wrong comment, a missing label, a naming slip) were corrected in that folder, uncommitted. It
+  compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head: both hosts compare
+  everything again, and a fresh reviewer judges the changed units. The contributor stays the author; the squash commit
+  names the operator as co-author.
+- `--land`, to leave the rejected functions out and merge the rest. Real rework belongs to the author.
+
+A PR gets one fix. Whoever makes it never answers the review that follows. The approvals that carry over are limited by
+[verification.md](verification.md#small-fixes-from-a-session). Without maintainer edits on the branch nothing is offered.
+
 ### Your own PRs
 
 A bot ignores PRs opened by the account it runs under; another maintainer's bot takes them. Set `SR_BOT_OWN_PRS=1` in

@@ -609,6 +609,15 @@ it is not evidence, and `prior_review` is ignored by the acceptance tool. When t
 unchanged and the earlier rejects were naming-only, the new review is mostly a reclassification;
 when the unit changed with no verified base, the Reviewer reads the whole unit.
 
+### Small fixes from a session
+
+A maintainer's desktop session may correct small review findings with one commit on the contributor's branch
+(`pr_bot_service.py session N --fix`). Every function of the new head needs its two host results again. An approval from the
+review of the direct parent head stands for a function only when the commit edited neither file of its unit and the unit's
+source digest over its whole include closure is still the one that review read. Every other function gets a new review by a fresh reviewer who
+did not make the fix; no tool can check that, so the operator answers for it. The author's self-review of the parent head still counts for that one commit; any later push makes
+it stale as usual.
+
 ### Temporary holds
 
 One operational hold applies on top of the rule above. It is temporary: it lifts when its

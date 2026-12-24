@@ -516,12 +516,12 @@ def run_service(config, platform=sys.platform, sleep=time.sleep, run=subprocess.
         sleep(DELAY)
 
 
-def run_session(config, number, run=subprocess.run):
+def run_session(config, number, run=subprocess.run, extra=()):
     """Take one PR from compare to merge with this checkout's own bot code; its review is answered in the session."""
     env = {**pin_identity(config.login, config.env(), run), 'SR_REVIEW_BACKEND': 'session'}
     if not env.get('SR_REVIEW_MODEL', '').strip().startswith('claude-'):
         env.pop('SR_REVIEW_MODEL', None)  # another provider's model, which no subagent of the session can be
-    return run([sys.executable, str(SCRIPT.with_name('pr_bot.py')), 'pr', str(number), '--root', str(config.root)],
+    return run([sys.executable, str(SCRIPT.with_name('pr_bot.py')), 'pr', str(number), '--root', str(config.root), *extra],
                cwd=config.root, env=env).returncode
 
 
@@ -532,7 +532,11 @@ def main(argv=None):
     parser.add_argument('--service-path', help=argparse.SUPPRESS)
     parser.add_argument('command', choices=['init', 'check', 'install', 'start', 'stop', 'uninstall', 'status', 'run', 'session'])
     parser.add_argument('number', type=int, nargs='?', help='session: the pull request to work on')
+    parser.add_argument('--fix', action='store_true', help='session: push the small fix made in the offered folder, then go on')
+    parser.add_argument('--land', action='store_true', help='session: leave the rejected functions out and merge the rest')
     args = parser.parse_intermixed_args(argv)
+    if (args.fix or args.land) and args.command != 'session' or args.fix and args.land:
+        parser.error('--fix and --land belong to `session`, one of them at a time')
     if (args.command == 'session') != (args.number is not None):
         parser.error('`session` needs a pull request number, and only it takes one')
     if args.command == 'run' and sys.platform == 'win32' and sys.stdout is None:  # started by pythonw.exe
@@ -549,7 +553,7 @@ def main(argv=None):
         if args.command != 'run' and operator and operator.casefold() != config.login.casefold():
             raise ValueError(f'SR_BOT_LOGIN pins {operator}, but this service belongs to {config.login}')
         if args.command == 'session':
-            return run_session(config, args.number)
+            return run_session(config, args.number, extra=[f'--{name}' for name in ('fix', 'land') if getattr(args, name)])
         if args.command == 'run':
             if args.service_path is not None:
                 config = replace(config, extra_env={'PATH': args.service_path, **config.extra_env})

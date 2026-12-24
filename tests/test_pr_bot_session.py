@@ -162,6 +162,17 @@ class SessionCommandTests(unittest.TestCase):
         self.assertEqual({k: kw['env'][k] for k in ('SR_REVIEW_BACKEND', 'SR_BOT_LOGIN', 'KEPT')},
                          {'SR_REVIEW_BACKEND': 'session', 'SR_BOT_LOGIN': 'maintainer', 'KEPT': '1'})
 
+    def test_fix_and_land_reach_the_bot_and_exclude_each_other(self):
+        for flags in ([], ['--fix'], ['--land']):
+            with self.subTest(flags=flags), mock.patch.object(service, 'load_config', return_value=mock.Mock(login='m')), \
+                    mock.patch.dict('os.environ', SR_BOT_LOGIN=''), \
+                    mock.patch.object(service, 'run_session', return_value=0) as ran:
+                self.assertEqual(service.main(['session', '7', *flags]), 0)
+                self.assertEqual(ran.call_args[1]['extra'], flags)
+        for argv in (['session', '7', '--fix', '--land'], ['check', '--fix']):
+            with self.subTest(argv=argv), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                service.main(argv)
+
     def test_a_model_of_another_provider_in_the_config_is_left_out(self):
         for model, kept in (('gpt-6.1-terra', None), ('', None), ('claude-opus-5-6', 'claude-opus-5-6')):
             config = mock.Mock(login='maintainer', root=Path('checkout'))
