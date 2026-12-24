@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:1746 (NiStream::SaveCString)
 // Adapted bodies: NiStream::SaveStream, NiStream::SaveRTTI, NiStream::SaveCString follow momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp
 // NiStream::SaveStream, NiStream::SaveCString: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiStream::SaveRTTI: only its body follows the sibling, which names the function differently; the name is the one main's stream header declares.
+// RtStream::NiStream_SaveRTTI: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the body that NiStream::SaveRTTI follows.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xee6670 NiStream::SaveStream
 // CI hash: 0xee6670 ?SaveStream@NiStream@@UEAA_NXZ

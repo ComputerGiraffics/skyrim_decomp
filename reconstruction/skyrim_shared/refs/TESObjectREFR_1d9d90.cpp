@@ -39,7 +39,7 @@
 #include <cstring>
 
 // Refreshes the collision of a door's 3D when the door starts to open or close; true for those two events.
-// Open and Close are the names of the two animation events a door sends here.
+// Open, Close: OBSERVED; the event names the compared function compares the payload with
 bool TESObjectREFR::sub_1401893D0(TESObjectREFR* a_ref, const BSAnimationGraphEvent* a_event)
 {
     bool doorEvent = false;

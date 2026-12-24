@@ -33,8 +33,9 @@ public:
             ++read;
             Page* page = head;
             Page** pageEnd = &page->next;
-            if (read >= reinterpret_cast<T*>(pageEnd))
+            if (read >= reinterpret_cast<T*>(pageEnd)) {
                 FreeFrontPage(page, *pageEnd);
+            }
             --count;
         }
         while (head) {

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xfd0740 BSMultiBoundOBB::MoveToWorld
 // CI hash: 0xfd0740 ?MoveToWorld@BSMultiBoundOBB@@UEAA_NAEBUNiTransform@@@Z
-// Adapted bodies: the bodies of this unit are taken over from pull request 1841 by TaylorTurnerIT, closed unmerged, and finished; none of them is from a sibling or community source. The helpers they call are those of NiNode_ee1330.h, which names their sources.
+// Adapted bodies: the bodies of this unit are taken over from pull request 1841 by TaylorTurnerIT, closed unmerged, and finished; none of them is from a sibling or community source. Functionfd0af0 is declared by this unit; the other helpers they call are those of NiNode_ee1330.h, which names their sources.
 #include "BSMultiBoundOBB_fd0740.h"
 
 // Moves, scales and turns the box into the space of a_transform; the half sizes turn with it only while the box is
