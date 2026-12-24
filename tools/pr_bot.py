@@ -993,7 +993,7 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 # Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
 # merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
-OLD_BASE_COMMENT = ('Main changed files your units use after the last CI run of this branch, so the bot merged main into '
+OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
                     'head. You only need to act if a later status here asks you to.')
 
@@ -6170,6 +6170,11 @@ class Bot:
                     # A cancelled run was superseded (the probe's own draft/ready toggle or a newer push cancels
                     # the run in flight through the workflow's concurrency group); it says nothing about the
                     # run that replaced it, so the wait goes on.
+                    # CI lints with the rules of the PR's recorded base, which a probe does not move: an older main
+                    # can refuse what today's allows. Merging main moves it (HeadMoved). Once is enough: a run that
+                    # fails on a current base has another cause.
+                    if state is not None and not state.get('old_base_merges'):
+                        self.merge_newer_main(dict(number=number, headRefOid=head), state)
                     raise Stop('hash check left no result')
                 elif probed_at is None:
                     probed_at = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
@@ -6269,7 +6274,7 @@ class Bot:
             return None
         State(self.work / 'state', number, sha).set('old_base_merges', [*merges, time.time()])
         self.say(number, sticky_body(sha, OLD_BASE_COMMENT), create=False)
-        raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the CI run compiled an older '
+        raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the branch was behind '
                         'main; the new head is checked next')
 
     def refresh_base(self, number, head):

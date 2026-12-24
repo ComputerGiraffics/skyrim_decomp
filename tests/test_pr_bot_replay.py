@@ -1596,13 +1596,34 @@ class OldBaseTests(Replay):
         return pr_bot.decision_waits_on_author(decision)
 
     def test_the_bot_merges_main_itself_and_pays_for_no_review(self):
-        with self.assertRaisesRegex(pr_bot.HeadMoved, 'compiled an older main'):
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
             self.run_pr()
         self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
                          [self.old, git(self.w.origin, 'rev-parse', 'main')])
         self.assertEqual(self.w.reviewers.calls, [])
         self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
         self.assertFalse(self.w.state(self.bot, 7).get('done'))
+
+    def ci_leaves_no_result(self):
+        """CI refuses the head before it compiles, and again when the bot asks for a fresh run."""
+        self.w.ci.runs.clear()
+        self.w.ci.add(self.old, None)
+        self.w.ci.policy[self.old] = lambda: self.w.ci.add(self.old, None, started=FUTURE)
+
+    def test_a_ci_run_without_a_result_on_an_older_main_is_cured_by_merging_main(self):
+        self.ci_leaves_no_result()
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
+                         [self.old, git(self.w.origin, 'rev-parse', 'main')])
+        self.assertEqual(len(self.w.state(self.bot, 7, self.branch()).get('old_base_merges')), 1)
+
+    def test_a_ci_run_without_a_result_after_such_a_merge_is_a_stop(self):
+        self.ci_leaves_no_result()
+        self.w.state(self.bot, 7).set('old_base_merges', [time.time()])
+        with self.assertRaisesRegex(pr_bot.Stop, 'left no result'):
+            self.run_pr()
+        self.assertEqual(self.branch(), self.old)
 
     def test_a_branch_the_bot_may_not_push_to_waits_on_its_author_and_is_not_checked_again(self):
         self.w.github.prs[7]['can_modify'] = False
