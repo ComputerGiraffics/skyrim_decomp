@@ -34,7 +34,7 @@ public:
 };
 
 // A script function with the frame it was made in (a guess); either one may be held without a count.
-// GASFunctionObject_d18720.h has a plain view of the same three members, without the copying and the release.
+// GASFunctionObject_d18720.h has a plain view of the same three members, without the release.
 struct FunctionReferenced11220
 {
     static constexpr std::uint8_t kFrameNotCounted = 1;     // flag: the frame is held without a count
@@ -109,6 +109,7 @@ public:
         unk58(nullptr),
         unk60(0)
     {
+        // NOTE: original drops the prototype once more here, although the base has just started without one
         ClearPrototype();
     }
     ~GASObject() override;

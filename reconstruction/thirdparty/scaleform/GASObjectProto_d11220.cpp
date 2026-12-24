@@ -16,7 +16,8 @@ GASObjectProto::GASObjectProto(GASStringContext* a_context, const FunctionRefere
     AddFunctions_d13360(this, a_context, g_functions_1a27d50, MemberFlagsd11220(1));
 }
 
-// Frees the list, then drops the counted references of both function references, the second one first.
+// Frees the list, then drops the counted references of both function references, the second one first, each step as in the merged
+// Functiond11940.
 GASPrototypeBase::~GASPrototypeBase()
 {
     delete unk38;

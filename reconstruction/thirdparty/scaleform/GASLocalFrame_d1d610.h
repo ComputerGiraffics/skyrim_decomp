@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASLocalFrame, GASLocalFrame::~GASLocalFrame, GASValue, GASValue::~GASValue: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GASLocalFrame::unk20, GASLocalFrame::unk28, GASLocalFrame::unk30, GASLocalFrame::unk48, GASLocalFrame::unk68, GASValue::unk00: GUESS(low)
-// VariableSetd1d610, VariableSetd1d610::~VariableSetd1d610, VariableSetd1d610::table: STANDIN GUESS(low); the callee is the compared GHashSetBase::Clear of the open pull request 4082, whose header is not merged
+// VariableSetd1d610, VariableSetd1d610::~VariableSetd1d610, VariableSetd1d610::Cleard1ca50, VariableSetd1d610::table: STANDIN GUESS(low); Cleard1ca50 is the compared GHashSetBase::Clear of the open pull request 4082, whose header is not merged
 // CollectablePtrd1d610, CollectablePtrd1d610::~CollectablePtrd1d610, CollectablePtrd1d610::Drop, node, a_node, a_object: STANDIN GUESS(low)
 // GRefCountBaseGC, GRefCountBaseGC::~GRefCountBaseGC, GASRefCountBase: from GASObject.h; GCNode: from GASRefCountCollector.h; GMemory: from GHashSetBase_de8370.h; labelled there
 #pragma once
@@ -19,8 +19,10 @@
 class VariableSetd1d610
 {
 public:
+    ~VariableSetd1d610() { Cleard1ca50(); }
+
     // Presumably gives the names back, destroys the values and frees the table.
-    ~VariableSetd1d610();  // callee at 0xd1ca50, declared only
+    void Cleard1ca50();  // callee at 0xd1ca50, declared only
 
     void* table;  // 00
 };

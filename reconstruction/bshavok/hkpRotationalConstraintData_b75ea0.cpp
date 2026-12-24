@@ -6,9 +6,9 @@
 // Adapted bodies: SetIdentity, from reconstruction/bshavok/hkpRotationalConstraintData_b75e10.h of open pull request 4172 (commit 718529bc42, same contributor, MIT)
 #include "hkpRotationalConstraintData_b75ea0.h"
 
-// Makes the first rotation the identity and passes the key on to the second one, which is presumably set from it.
-void hkpRotationalConstraintData::Functionb75ea0(const hkAlignSceneToNodeKey& a_key)
+// Makes the first rotation the identity and passes the source on to the second one, which is presumably set from it.
+void hkpRotationalConstraintData::Functionb75ea0(const Sourceb75ea0& a_source)
 {
     SetIdentity(rotationA);
-    rotationB.sub_1409C7FC0(a_key);
+    rotationB.Functionaa3f40(a_source);
 }

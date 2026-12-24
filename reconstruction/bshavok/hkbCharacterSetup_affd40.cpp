@@ -26,6 +26,7 @@ inline void ReleaseElements(hkHeapArray<hkRefPtr<hkReferencedObject>>& a_array)
 }
 
 // Releases the single references, last member first, then the array of mappers and its storage.
+// The merged hkRefPtr only holds the pointer and has no destructor, so each reference is given up by name.
 // NOTE: original leaves characterPropertyIdMap and criticalSection alone here. CommonLibSSE-NG has the first as a counted pointer; that
 // its reference is not given up suggests a plain pointer in this build.
 hkbCharacterSetup::~hkbCharacterSetup()

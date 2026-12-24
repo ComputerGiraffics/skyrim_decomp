@@ -2,7 +2,7 @@
 // Code origin: the item type was taken from Item1358f60.h in unmapped/support of open pull request 4278 (commit 99008f48d8, same contributor, CC0-1.0); the vector and its destructor are the template of the merged unmapped/support/HookedVector_12735a0, included unchanged.
 // SPDX-License-Identifier: CC0-1.0
 // Item1359e90, Part1359e90, Buffer1359e90, Entry1359e90: GUESS(low) STANDIN; only the members that the destruction shows
-// part0000, part5750, part5CF8, unk5D00, partA0F8, unkA100, lists, items, unk00, list00, list18, unk30: GUESS(low)
+// part0000, part5750, part5CF8, unk5D00, partA0F8, unkA100, unkAB50, lists, items, unk00, list00, list18, unk30: GUESS(low)
 // HookedVector, Item5A8, Obj126df90, Obj126dfc0, Function_126e7a0: from the included headers of the same names (HookedVector and Item5A8: HookedVector_12735a0.h), labelled there
 #pragma once
 

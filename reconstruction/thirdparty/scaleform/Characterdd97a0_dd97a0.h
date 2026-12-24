@@ -23,7 +23,8 @@ void Functiond310b0(GFxChild* a_child, GFxMovieRoot* a_movie);
 class Characterdd97a0
 {
 public:
-    // Flags of flagsE8, here and in the children; what they mean is not known.
+    // Flags of flagsE8, here and in the children; what they mean is not known. Tests read one bit by its position,
+    // changes use the mask.
     static constexpr std::uint32_t kChildFlagBit = 7;     // in flags96 of a child
     static constexpr std::uint32_t kInputFlagBit = 0x13;  // in flagsE8
     static constexpr std::uint32_t kFlag04Bit = 2;

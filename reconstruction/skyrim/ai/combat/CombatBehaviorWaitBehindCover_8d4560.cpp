@@ -24,6 +24,7 @@ void CombatBehaviorWaitBehindCover::Update()
             thread->Ascend();
         } else if (!pathing->IsRunning()) {
             object08 = nullptr;
+            // NOTE: original starts the timer again with its own interval
             StartTimer(timer10, timer10.timer);
         }
     } else if (g_clock324430c - timer10.aiTimer > timer10.timer) {
