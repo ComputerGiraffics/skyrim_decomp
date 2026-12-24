@@ -163,7 +163,8 @@ inline bool IsAcceptedResult593320(BSPlatform::BNetResult a_result)
 void Function587640(std::uint32_t a_event, const ContentArray593320& a_items, std::uint32_t a_number, bool a_flag);  // callee at 0x587640
 
 // Handles the responses to requests for user content; probably a part of the menu that lists it.
-// Its functions are in four files, because ContentArray593320::Clear is inlined only in a file with one caller.
+// Its functions are in four files, because ContentArray593320::Clear is inlined only in a file with one caller. How the original
+// files were divided is unknown.
 class Owner593320
 {
 public:

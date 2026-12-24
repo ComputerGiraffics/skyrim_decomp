@@ -25,8 +25,9 @@ struct ItemList137d220
     ~ItemList137d220() { Clear(); }
 
     // Destroys every item and keeps the heap block; declared only.
-    // noexcept: the exception data of 0x137d220 differs when this may throw. Both callees, 0x137e9c0 and 0x137ea60, call only the
-    // destructor of the items, 0x137d4a0, and the exception data of 0x137d4a0 has a terminate state.
+    // noexcept: the terminate state in the exception data of 0x137d220 does not cover the call to 0x137ea60, and the compare of that
+    // data fails when this may throw. Both callees, 0x137e9c0 and 0x137ea60, call only the destructor of the items, 0x137d4a0, whose
+    // own exception data has a terminate state.
     void Clear() noexcept;
 
     std::vector<T, HookAllocator1281c90<T>>       heap;            // 00

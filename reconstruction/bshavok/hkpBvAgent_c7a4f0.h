@@ -7,7 +7,7 @@
 // bvAgent, childAgent, CreateAgent_c7a4f0, createAgent, dispatcher, types, typeA, typeB, a_typeA, a_typeB: GUESS(low)
 // hkpCollisionInput_c7a4f0, hkpLinearCastCollisionInput: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the first is a view of hkpCollisionInput with three more of its members
 // filter, convexListFilter, createPredictiveAgents, hkpProcessCollisionOutput, firstFreeContactPoint, constraintOwner: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// unk10, unk30, unk60: GUESS(low); the rest of the collision output, of the collision input and of the cast input, not used here
+// unk10, unk2C, unk60: GUESS(low); the rest of the collision output, of the collision input and of the cast input, not used here
 // hkpBvShape, hkpSingleShapeContainer: EXE_RTTI STANDIN; the bounding volume shape and the part of it that holds the child
 // boundingVolumeShape, childShape: OBSERVED; names and offsets from the image's reflection data
 // hkpFlagCdBodyPairCollector, hkpCdBodyPairCollector, hkpSimpleClosestContactCollector, hkpCdPointCollector: EXE_RTTI STANDIN; the two tables the functions store, and their bases
@@ -133,9 +133,10 @@ struct hkpCollisionInput_c7a4f0 : hkpCollisionInput
     void*        filter;                  // 18
     void*        convexListFilter;        // 20
     std::int32_t createPredictiveAgents;  // 28
-    std::uint8_t unk30[0x30];             // 30
+    std::uint8_t unk2C[0x34];             // 2C
 };
 static_assert(offsetof(hkpCollisionInput_c7a4f0, createPredictiveAgents) == 0x28, "hkpCollisionInput_c7a4f0::createPredictiveAgents offset");
+static_assert(offsetof(hkpCollisionInput_c7a4f0, unk2C) == 0x2C, "hkpCollisionInput_c7a4f0::unk2C offset");
 static_assert(sizeof(hkpCollisionInput_c7a4f0) == 0x60, "hkpCollisionInput size");
 
 // The input of a cast. The functions here only pass it on, so its path and other members are one unnamed range.
