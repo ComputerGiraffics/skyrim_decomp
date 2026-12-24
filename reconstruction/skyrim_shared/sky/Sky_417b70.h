@@ -1,17 +1,19 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and the image's run-time type information through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sky, NiColor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Sky declared again because the merged headers that have its members up to 0x270 bring in second definitions of the handle or smart pointer types the save buffer uses
+// Sky: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers that have its members up to 0x270 bring in second definitions of the handle or smart pointer types the save buffer uses
 // Sky::root, Sky::moonsRoot, Sky::auroraRoot, Sky::auroraDBHandle, Sky::extLightingOverride, Sky::currentRoom, Sky::previousRoom, Sky::lightingTransition, Sky::lightingTransitionTimer, Sky::currentClimate, Sky::currentWeather, Sky::lastWeather, Sky::defaultWeather, Sky::overrideWeather, Sky::region, Sky::atmosphere, Sky::stars, Sky::sun, Sky::clouds, Sky::masser, Sky::secunda, Sky::precip, Sky::skyColor, Sky::unk174, Sky::unk178, Sky::unk180, Sky::windSpeed, Sky::windAngle, Sky::fogNear, Sky::fogFar, Sky::unk19C, Sky::unk1A0, Sky::unk1A4, Sky::fogPower, Sky::fogClamp, Sky::currentGameHour, Sky::lastWeatherUpdate, Sky::currentWeatherPct, Sky::mode, Sky::skySoundList, Sky::flash, Sky::flashTime, Sky::lastMoonPhaseUpdate, Sky::flags, Sky::currentReferenceEffect, Sky::lastReferenceEffect, NiColor::red, NiColor::green, NiColor::blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); mode and flags are plain words here, and the 8-byte unk178 of CommonLibSSE-NG is split in two because the function writes its halves one by one
-// TESClimate, TESWeather, TESRegion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base is declared; declared again, like NiColor, because no merged header that defines them uses the TESForm of the included ReferenceEffect_5db810.h
-// BSMultiBoundNode, NiNode, BGSLightingTemplate, Atmosphere, Stars, Sun, Clouds, Moon, Precipitation, SkySoundList417b70: GUESS(low); forward declarations, the first nine with their CommonLibSSE-NG names; the last stands for the sound list of Sky
-// BGSSaveGameBuffer, ReferenceEffect, ObjectRefHandle, NiPointer: from skyrim_shared/tempeffects/ReferenceEffect_5db810.h and the headers it includes, labelled there
+// TESClimate, TESWeather, TESRegion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base is declared; declared again because no merged header that defines them uses the TESForm of the included ReferenceEffect_5db810.h
+// BSMultiBoundNode, NiNode, BGSLightingTemplate, Atmosphere, Stars, Sun, Clouds, Moon, Precipitation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only forward declared
+// SkySoundList417b70: GUESS(low); only forward declared, stands for the sound list of Sky
+// NiColor: from gamebryo/nimain/NiColor_ef2e80.h; BGSSaveGameBuffer, ReferenceEffect, ObjectRefHandle, NiPointer: from skyrim_shared/tempeffects/ReferenceEffect_5db810.h and the headers it includes, labelled there
 // Sky::SaveGame, Sky::unk17C, Sky::unk1CC, Sky::unk1E0, a_buffer, effectFlags, kHasCurrentEffect, kHasLastEffect: GUESS(low); unk17C is the second half of unk178
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../gamebryo/nimain/NiColor_ef2e80.h"
 #include "../tempeffects/ReferenceEffect_5db810.h"
 
 class BSMultiBoundNode;
@@ -35,13 +37,6 @@ class TESWeather : public TESForm
 
 class TESRegion : public TESForm
 {
-};
-
-struct NiColor
-{
-    float red;    // 0
-    float green;  // 4
-    float blue;   // 8
 };
 
 class Sky

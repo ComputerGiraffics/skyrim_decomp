@@ -5,7 +5,7 @@
 // ImageSpaceModifierInstanceTemp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers do not derive it from the reference-counted base that the list holds, except ImageSpaceModifierInstanceTemp_2a4630.h, whose own ImageSpaceModifierInstance and NiPointer conflict with the included ImageSpaceModifierInstance.h
 // ImageSpaceModifierInstanceTemp::ImageSpaceModifierInstanceTemp: CRASHLOGGER_PDB(59818@2026.10.24); the merged constructor at 0x2a4630
 // ImageSpaceModifierInstanceTemp::duration, ImageSpaceModData::data, kTotal, kRadialBlurStrength, kRadialBlurRampup, kRadialBlurStart, kRadialBlurRampdown, kRadialBlurDownStart, kRadialBlurCenterX, kRadialBlurCenterY: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ImageSpaceModData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers that have it lack the radial blur indices
+// ImageSpaceModData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers that have it name at most two of the radial blur indices
 // ImageSpaceModifierInstanceRB: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged headers of this class do not derive it from the reference-counted base that the list holds
 // ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB: CRASHLOGGER_PDB(59818@2026.10.24); the merged constructor at 0x2a4ca0, which types the last parameter as a pointer to two floats
 // NiPoint2, NiPoint2::x, NiPoint2::y: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a two-float point, declared as in the merged unit bsscript/ConsoleFunctions_373110.h
@@ -31,8 +31,8 @@ public:
 };
 static_assert(sizeof(NiPoint2) == 0x8, "NiPoint2 size");
 
-// This and the next two are declared again as in the merged ImageSpaceModifierInstanceDOF_2a4720.h, which cannot be included here because it
-// has its own ImageSpaceModifierInstanceTemp.
+// This and the next two are declared again as in the merged ImageSpaceModifierInstanceRB_2a4da0.h, which cannot be included here because it
+// has its own ImageSpaceModifierInstanceRB.
 struct Vec2
 {
     float x;  // 00

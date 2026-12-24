@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing).
 // Code origin: written from the pinned image listing; the body follows the merged unit skyrim/ai/BGSProcedureAcquireExecState_45e700 (same class family, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSProcedureUseWeaponExecState: EXE_RTTI STANDIN; the compared function is slot 6 of the vftable; declared again because the merged headers of the class have no save function and no members after 0x18
+// BGSProcedureUseWeaponExecState: EXE_RTTI STANDIN; the compared function is slot 6 of the vftable; declared again because the merged headers of the class have no save function and leave out the members after 0x18 or keep them as plain numbers or bytes
 // IAIWorldLocation, Function639b90, IProcedureTreeExecState, BGSSaveGameBuffer, TESForm, ObjectRefHandle, RefrPointer17ebe0: from skyrim/ai/BGSProcedureUseMagicExecState_490860.h, skyrim/ai/BGSProcedureAcquireExecState_45e700.h and skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 // BGSProcedureUseWeaponExecState::SaveGame, loc08, loc10, proc18, unk20, unk28, unk2C, unk30, unk34, unk36, unk38, unk3C, a_buffer, a_context, hasFirstLocation, hasSecondLocation, hasProcedure, handle, refr: GUESS(low); loc08, loc10 and proc18 as in the merged unit BGSProcedureUseWeaponExecState_493980.h
 #pragma once
