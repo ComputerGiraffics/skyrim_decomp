@@ -8,6 +8,7 @@
 // GetType, CalcAabb, AddOverlappingCollidable, IsOverlappingCollidableAdded, RemoveOverlappingCollidable, EnsureDeterministicOrder, Clone, UpdateShapeCollectionFilter, DeallocateInternalArrays, SetPositionAndLinearCast, SetTransformAndLinearCast, GetClosestPoints, GetPenetrations, hkpPhantomType, overlapListeners, phantomListeners: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkMotionState and its members, motionState, collisionDetails, orderDirty: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpSimpleShapePhantom::CollisionDetail: SYMBOLS(tesv-2013-map)
+// kPhantomBroadPhaseType, a_shape: GUESS(low)
 // CollisionDetail::collidable: GUESS(low); named like the member of hkpCachingShapePhantom::CollisionDetail in CommonLibSSE-NG (MIT)
 #pragma once
 
@@ -55,6 +56,14 @@ static_assert(sizeof(hkMotionState) == 0xB0, "hkMotionState size");
 class hkpPhantom : public hkpWorldObject
 {
 public:
+    // guess: the kind of broad phase object that a phantom is.
+    static constexpr std::int32_t kPhantomBroadPhaseType = 2;
+
+    explicit hkpPhantom(const hkpShape* a_shape) :
+        hkpWorldObject(a_shape, kPhantomBroadPhaseType)
+    {
+        m_kCollidable.SetOwnerPointer(this);
+    }
     ~hkpPhantom() override;
 
     virtual hkpPhantomType GetType() const = 0;                                                  // 06

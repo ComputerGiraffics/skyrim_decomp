@@ -7,13 +7,11 @@
 
 #include <cstdint>
 
-class GFxState
-{
-public:
-    enum class StateType : std::uint32_t;
-};
+#include "GFxState_e6d820.h"
 
-class GFxStateBag
+class GFxFileConstants {};
+
+class GFxStateBag : public GFxFileConstants
 {
 protected:
     virtual GFxStateBag* GetStateBagImpl() const;  // 00

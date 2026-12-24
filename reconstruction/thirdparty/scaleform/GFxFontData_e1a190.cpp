@@ -10,9 +10,9 @@ std::int32_t GFxFontData::GetCharValue(std::uint32_t a_glyphIndex) const
 {
     for (FontCodeMap::ConstIterator it = codeTable.Begin(); !it.IsEnd(); ++it)
     {
-        if (it->glyphIndex == a_glyphIndex)
+        if (it->value.glyphIndex == a_glyphIndex)
         {
-            return it->charCode;
+            return it->value.charCode;
         }
     }
     return -1;
