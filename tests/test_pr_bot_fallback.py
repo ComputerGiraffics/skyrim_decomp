@@ -70,6 +70,8 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(claude[2]['input'], b'prompt')
         self.assertEqual(claude[2]['cwd'], self.dir)
         self.assertEqual(claude[1][claude[1].index('--tools') + 1], 'Read,Grep,Glob')
+        self.assertLessEqual({'--strict-mcp-config', '--disable-slash-commands'}, set(claude[1]))  # no operator extras
+        self.assertNotIn('--mcp-config', claude[1])
         self.assertIn('claude-sonnet-5-5', claude[1])
 
     def test_a_review_cached_by_an_earlier_process_is_reused_on_a_fresh_thread(self):
