@@ -18,6 +18,7 @@ class TESTopic;
 // The flags and the reset time of a topic info.
 struct TOPIC_INFO_DATA
 {
+    // Whether the info turns the speaker down.
     bool IsRefusal() const { return infoRefusal; }
 
     std::uint16_t unk00 : 4;        // 00, bits 0 to 3

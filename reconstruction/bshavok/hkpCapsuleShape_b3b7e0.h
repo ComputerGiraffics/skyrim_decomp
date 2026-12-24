@@ -4,7 +4,7 @@
 // hkpCapsuleShape, hkpCylinderShape, hkpTriangleShape: EXE_RTTI STANDIN; partial views on the merged hkpConvexShape, only the points the compared code reads
 // vertexA, vertexB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the capsule members
 // hkpCylinderShape::unk30, hkpCylinderShape::unk40, hkpTriangleShape::unk30, hkpTriangleShape::unk40, hkpTriangleShape::unk50: GUESS(low); offsets and sizes are from the listing
-// Functionb3b7e0, Functionb42df0, Functionb44420, a_result: GUESS(low); placeholders for virtual slot 0x11, whose name is unknown
+// Functionb3b7e0, Functionb42df0, Functionb44420, a_result: GUESS(low); placeholders for virtual slot 0x11, whose name is unknown; not declared virtual, because the slots before it are not declared
 // g_vector19ba490: GUESS(low); named by address
 #pragma once
 

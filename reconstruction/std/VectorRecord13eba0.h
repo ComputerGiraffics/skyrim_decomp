@@ -19,7 +19,7 @@ struct Value13eba0
     {
     }
 
-    // Copies the four parts.
+    // Copies the four parts. It passes them on together, because a copy reads all four before it writes the first.
     Value13eba0(const Value13eba0& a_other) :
         Value13eba0(a_other.unk00, a_other.unk04, a_other.unk08, a_other.unk0C)
     {

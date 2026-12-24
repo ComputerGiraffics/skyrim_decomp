@@ -6,7 +6,8 @@
 // Adapted bodies: none.
 #include "BGSTerrainUtils_51cd10.h"
 
-// Writes the name of a world's level-of-detail settings file, with or without the data folder in front.
+// Writes a file name that contains the world's name, in one of two formats. The function's neighbours suggest that it is the world's
+// level-of-detail settings file, and the parameter that one format has the data folder in front (a guess).
 void BGSTerrainUtils::Function51cd10(char* a_buffer, unsigned int a_bufferLen, const char* a_worldName, bool a_fromData)
 {
     const char* format = g_format18e3548;

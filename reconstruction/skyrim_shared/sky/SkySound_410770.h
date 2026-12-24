@@ -18,6 +18,9 @@ struct BSSoundHandle
     // A handle that holds no sound yet.
     BSSoundHandle() : soundID(kInvalidID), assumeSuccess(false), state(0) {}
 
+    // Starts without a sound, then takes over the other handle.
+    BSSoundHandle(const BSSoundHandle& a_rhs) : soundID(kInvalidID), assumeSuccess(false), state(0) { *this = a_rhs; }
+
     // Copies another handle member by member.
     BSSoundHandle& operator=(const BSSoundHandle& a_rhs)
     {

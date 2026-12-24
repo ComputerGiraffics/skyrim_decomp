@@ -13,7 +13,6 @@ Obje07f80::Obje07f80() :
     unk10(nullptr),
     unk18(0),
     unk20(nullptr),
-    unk2C{},
     unk34(1.0f),
     unk38(false),
     unk39(false)

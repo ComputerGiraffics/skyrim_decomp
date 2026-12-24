@@ -2,7 +2,7 @@
 // Code origin: follows the merged unmapped/support/FreeFunction_52cdb0 (0x52cdb0); written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Recipe reason: the four distance comparisons have no unordered-result check, which is fast floating-point behaviour.
+// Recipe reason: the four distance tests match only under the fast floating-point recipe.
 // 0x52ce50 FreeFunction52ce50
 // Adapted bodies: FreeFunction52ce50, from Function52cdb0 in unmapped/support/FreeFunction_52cdb0.cpp (CC0-1.0)
 #include "FreeFunction_52ce50.h"

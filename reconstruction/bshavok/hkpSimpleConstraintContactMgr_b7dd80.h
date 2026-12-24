@@ -43,6 +43,7 @@ class hkpSimpleConstraintContactMgr
 public:
     void Functionb7dd80(std::uint64_t a_unk1, float a_unk2, std::uint64_t a_unk3, std::uint64_t a_unk4);  // compared: 0xb7dd80
 
+    // The constraint data that every manager holds inside itself.
     hkpSimpleContactConstraintData& GetConstraintData() { return contactConstraintData; }
 
     std::uint64_t                  unk00[5];               // 00; the table pointer and members that are not read here

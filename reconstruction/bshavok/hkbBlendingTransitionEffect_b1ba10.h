@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbBlendingTransitionEffect: EXE_RTTI STANDIN; declared again because the merged hkbBlendingTransitionEffect_b1b970.h does not declare the function compared here
-// Functionb1ba10: GUESS(low); a placeholder for virtual slot 0x18, whose name is unknown
+// Functionb1ba10: GUESS(low); a placeholder for virtual slot 0x18, whose name is unknown; not declared virtual, because the slots before it are not declared
 // unk50, unk60, unk68, unk70: GUESS(low); the types of 0x60 and 0x68 are those of the merged header
 #pragma once
 

@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj805ab0: GUESS(low) STANDIN; probably the object that the constructor at 0x805a40 sets up with the same values, its real class is not known
 // Obj805ab0::Function805ab0, unk00, unk08, unk09, unk0C, unk10, unk18, unkA8, unkB0: GUESS(low)
 // Handle805ab0, Handle805ab0::Handle805ab0, Handle805ab0::operator=, Handle805ab0::value, a_rhs: GUESS(low) STANDIN; a four-byte number with its own empty state, probably a handle
@@ -9,6 +9,8 @@
 #include <cstddef>
 #include <cstdint>
 
+// guess: an object handle. BSUntypedPointerHandle of CommonLibSSE-NG (b93280e, MIT) also starts at zero and has a written-out
+// assignment from a temporary.
 class Handle805ab0
 {
 public:

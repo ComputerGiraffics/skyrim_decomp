@@ -32,6 +32,7 @@ struct CONDITION_ITEM_DATA
     // The flag that says the parameters come from package data.
     static constexpr std::int32_t kUsePackData = 1 << 3;
 
+    // Whether that flag is set.
     bool UsesPackData() const { return (flags & kUsePackData) != 0; }
 
     void*         comparisonValue;  // 00

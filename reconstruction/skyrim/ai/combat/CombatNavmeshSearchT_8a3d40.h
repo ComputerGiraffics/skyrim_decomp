@@ -34,6 +34,7 @@ static_assert(sizeof(BSFastNavmeshTriLocation) == 0x18, "BSFastNavmeshTriLocatio
 class CombatPathingGoalPolicyFindHideCover
 {
 public:
+    // The cover that is looked for.
     const CoverFilter814fc0* GetCover() const { return cover; }
 
     const CoverFilter814fc0* cover;  // 00
@@ -42,6 +43,7 @@ public:
 class CombatPathingGoalPolicyFindCover
 {
 public:
+    // The cover that is looked for.
     const CoverFilter814fc0* GetCover() const { return cover; }
 
     const CoverFilter814fc0* cover;  // 00
