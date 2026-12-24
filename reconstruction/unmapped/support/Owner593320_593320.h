@@ -102,8 +102,7 @@ public:
     // The element with this index.
     BSPlatform::BSUserContent& operator[](std::uint32_t a_index) { return static_cast<BSPlatform::BSUserContent*>(data)[a_index]; }
 
-    // Tells whether the array holds less than one element.
-    // Whether there is no element. The test is written this way because size == 0 does not match.
+    // Tells whether the array holds less than one element; written this way because size == 0 does not match.
     bool Empty() const { return size < 1; }
 
     // Destroys the elements in order, then gives the storage back.

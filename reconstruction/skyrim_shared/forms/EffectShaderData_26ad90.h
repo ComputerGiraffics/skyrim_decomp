@@ -98,8 +98,8 @@ struct Color
 };
 static_assert(sizeof(Color) == 0x4, "Color size");
 
-// The settings of an effect shader. No merged header declares all of them: skyrim_shared/forms/TESEffectShader_26cf70.h
-// has the first ones, up to the alpha pulse of the edge effect, and the other TESEffectShader headers have fewer.
+// The settings of an effect shader. The generated CrashLogger layout of this name has the same members, but not the compared function.
+// Of the hand-written headers, TESEffectShader_26cf70.h in this folder has the first members, and the others have a few.
 struct EffectShaderData
 {
     // Turns the record from the file's byte order into the machine's, or back.
