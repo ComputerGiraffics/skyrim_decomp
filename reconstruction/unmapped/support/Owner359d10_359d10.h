@@ -1,37 +1,30 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Actor_75d1d0.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Actor_75d1d0.h and skyrim/interface/ConsoleLog_90f1b0.h and skyrim_shared/world/TESObjectCELL.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_e_o2.cpp:283
 // Adapted bodies: Owner359d10::Function359d10, from src/f4staging/f4blk_1404f0000_e_o2.cpp (0x1404fe600) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// SCRIPT_PARAMETER, TESForm, TESFullName, GetFullName, MagicItemBase, SpellItem, TESObjectREFR, PlayerCharacter, Script, ParseParameters, apParameters, apRefObject, apContainer, apScript, apScriptLocals, auiOffset, bResult, pActor, pparamForm, iwhichHand, pSpell, pSpellName, pLog, pHand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SCRIPT_PARAMETER, TESFullName, GetFullName, MagicItemBase, SpellItem, TESObjectREFR, PlayerCharacter, Script, ParseParameters, apParameters, apRefObject, apContainer, apScript, apScriptLocals, auiOffset, bResult, pActor, pparamForm, iwhichHand, pSpell, pSpellName, pLog, pHand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// unk60: GUESS(low); guess: the parent cell of the reference
 // apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // afReturnValue: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// Owner359d10, Function359d10, ScriptData, ScriptLocals, formType, unk08, unk1B, unk20, Unk_01 to Unk_04, kFormType3E, kLastHand, g_player3230778, g_31dfb70, g_emptyText17f95a0, g_text1b54478, g_text1b54480, g_format183e398, Script_tls_0x600: GUESS(low)
+// Owner359d10, Function359d10, ScriptData, ScriptLocals, unk20, Unk_01 to Unk_04, kFormType3E, kLastHand, AsType3E, g_player3230778, g_31dfb70, g_emptyText17f95a0, g_text1b54478, g_text1b54480, g_format183e398, Script_tls_0x600: GUESS(low)
 // GetReferenceName: GUESS(low); as repository unit 0x2f0b30 names it
+// TESForm, formType, TESObjectCELL: from skyrim_shared/world/TESObjectCELL.h, labelled there
 // ConsoleLog, Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // Actor_75d1d0, Form_75d1d0, EquipMgr_75d1d0, Function6dc560, g_equipMgr31a42f8: from skyrim_shared/actors/Actor_75d1d0.h, labelled there
-// The image uses form type 3E and a name part at 30 of the spell, where the sibling uses 41 and 68.
+// Form type 3E and a name part at 30 of the spell here; the sibling has 41 and 68. The parent cell pointer, unk60, is at 60 here and at
+// b8 in the sibling. Owner369c70_369c70.h uses these declarations too.
 #pragma once
 
 #include "skyrim/interface/ConsoleLog_90f1b0.h"
 #include "skyrim_shared/actors/Actor_75d1d0.h"
+#include "skyrim_shared/world/TESObjectCELL.h"
 
 #include <cstdint>
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
 class ScriptLocals;
-
-// The base of a form; only the type byte at 1A is used, the unknown members keep their places.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[5];     // 1B
-};
 
 // The name part of a form; only table slot 05 is used.
 class TESFullName
@@ -57,13 +50,22 @@ class SpellItem : public MagicItemBase, public TESFullName
 {
 };
 
-// A view of a reference; only the name getter is added to the form.
+// A view of a reference; only the name getter and the parent cell are added to the form.
 class TESObjectREFR : public TESForm
 {
 public:
     static constexpr std::uint8_t kFormType3E = 0x3E;
 
+    // Returns this pointer when the form type is 3E, else null (main's AsActor, bsscript/Actor_a02f90.h, has this form).
+    TESObjectREFR* AsType3E()
+    {
+        return formType == kFormType3E ? this : nullptr;
+    }
+
     const char* GetReferenceName();  // compared callee: 0x2f0b30
+
+    std::uint64_t  unk20[8];    // 20
+    TESObjectCELL* unk60;  // 60
 };
 
 class PlayerCharacter;

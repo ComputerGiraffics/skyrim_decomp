@@ -11,22 +11,22 @@
 // the stream.
 void Owner11dd960::Function11dd960(Stream11dd960* a_stream)
 {
-    a_stream->Vfunc04(unk00);
-    a_stream->Vfunc01(unk04);
-    a_stream->Vfunc01(unk08);
-    a_stream->Vfunc01(unk0C);
-    a_stream->Vfunc01(unk10);
-    a_stream->Vfunc01(unk14);
-    a_stream->Vfunc01(unk18);
-    a_stream->Vfunc01(unk1C);
-    a_stream->Vfunc01(unk20);
+    a_stream->Unk_04(unk00);
+    a_stream->Unk_01(unk04);
+    a_stream->Unk_01(unk08);
+    a_stream->Unk_01(unk0C);
+    a_stream->Unk_01(unk10);
+    a_stream->Unk_01(unk14);
+    a_stream->Unk_01(unk18);
+    a_stream->Unk_01(unk1C);
+    a_stream->Unk_01(unk20);
     const std::uint32_t total = unk00 * unk00;
     for (std::uint32_t i = 0; i < total; ++i) {
         const Entry11dd960& entry = unk28[i];
         const std::uint32_t count = entry.count;
-        a_stream->Vfunc04(count);
+        a_stream->Unk_04(count);
         for (std::uint32_t j = 0; j < count; ++j) {
-            a_stream->Vfunc06(entry.data[j]);
+            a_stream->Unk_06(entry.data[j]);
         }
     }
 }

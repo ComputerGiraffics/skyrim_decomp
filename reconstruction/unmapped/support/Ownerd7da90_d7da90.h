@@ -50,7 +50,7 @@ public:
     std::int32_t unkD4;        // D4
     std::uint8_t unkD8[0x60];  // D8
     GLock        lock;         // 138
-    std::uint8_t table;        // 160
+    std::uint8_t table;        // 160, start of the table; only its address is used, its size is not known
 };
 static_assert(offsetof(Ownerd7da90, unkD4) == 0xD4, "unkD4 offset");
 static_assert(offsetof(Ownerd7da90, lock) == 0x138, "lock offset");

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Actor_75d1d0.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Actor_75d1d0.h and skyrim/interface/ConsoleLog_90f1b0.h and skyrim_shared/world/TESObjectCELL.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -16,7 +16,7 @@ bool Owner359d10::Function359d10(const SCRIPT_PARAMETER* apParameters, ScriptDat
                                  std::uint32_t& auiOffset)
 {
     bool bResult = true;
-    TESObjectREFR* pActor = apRefObject->formType == TESObjectREFR::kFormType3E ? apRefObject : nullptr;
+    TESObjectREFR* pActor = apRefObject->AsType3E();
     if (pActor) {
         TESForm* pparamForm = nullptr;
         std::uint32_t iwhichHand = 0;

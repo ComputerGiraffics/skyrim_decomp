@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Ownerddb830, Ownerddb830::Functionddb830, Streamddb830, EnsureBufferSize, Align, ReadU8, ReadU16, SkipU32, GetStream, unusedBits, pos, dataSize, buffer, altStream, stream, unk00, unk2A, unk54, unk68, a_bits, a_size, a_owner: GUESS(low)
-// unk49, i, j: GUESS(low)
+// unkB8, i, j: GUESS(low)
 // in, hasEnvelope, hasLoops, hasOutPoint, pointCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReadUInt, value: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // FixedArgumentTargetd78540, FixedArgumentContinuation, Invoked78530: from leaves/FixedArgumentContinuation.h, labelled there
@@ -71,13 +71,13 @@ public:
     static void Functionddb830(Ownerddb830* a_owner);  // compared: 0xddb830
 
     // The alternate stream when set, otherwise the one stored inside.
-    Streamddb830* GetStream() { return altStream ? altStream : reinterpret_cast<Streamddb830*>(&stream); }
+    Streamddb830* GetStream() { return altStream ? altStream : &stream; }
     // Reads two bytes from the current stream.
     std::uint16_t ReadU16() { return GetStream()->ReadU16(); }
 
     std::uint8_t  unk00[0x48];  // 00
-    std::uint8_t  stream;       // 48
-    std::uint8_t  unk49[0x39F];   // 49
+    Streamddb830  stream;        // 48
+    std::uint8_t  unkB8[0x330];  // B8
     Streamddb830* altStream;    // 3E8
 };
 static_assert(offsetof(Streamddb830, unusedBits) == 0x29, "unusedBits offset");

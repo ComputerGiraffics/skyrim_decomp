@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_9_o2.cpp:392
 // Adapted bodies: Function789a20, from src/f4staging/f4blk_140f10000_9_o2.cpp (0x140f19450) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // ref, actor, process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// AsCharacterType: GUESS(low)
 // a_ref, flags, formType, currentProcess, actorFlags, IsDeleted, IsDisabled, IsRefreshPending, a_other, a_actor: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Owner789a20, Owner789a20::Function789a20, kCharacterType, kNoValue, kDeletedBit, kDisabledBit, kRefreshBit, unk08, unk14, unk1B, unk100, Unk_01, Unk_02, Check99, CheckE3, Function69ff80, Function6e7fc0, a_flag: GUESS(low)
 // Character, Character::Function6a00c0, PlayerCharacter, AIProcess: from skyrim_shared/actors/Character_6a00c0.h, labelled there
@@ -32,6 +33,14 @@ struct Process_789a20
 class Actor_789a20
 {
 public:
+    static constexpr std::uint8_t  kCharacterType = 0x3E;
+
+    // Returns this pointer when the form type is the character type, else null (main's AsActor, bsscript/Actor_a02f90.h, has this form).
+    Actor_789a20* AsCharacterType()
+    {
+        return formType == kCharacterType ? this : nullptr;
+    }
+
     static constexpr std::uint32_t kDeletedBit = 5;
     static constexpr std::uint32_t kDisabledBit = 11;
     static constexpr std::uint32_t kRefreshBit = 28;
@@ -114,7 +123,7 @@ static_assert(offsetof(Actor_789a20, actorFlags) == 0x204, "actorFlags offset");
 class Owner789a20
 {
 public:
-    static constexpr std::uint8_t  kCharacterType = 0x3E;
+
     static constexpr std::uint32_t kNoValue = 0xFFFFFFFF;
 
     // Always returns 1. For a character-type object that is not the player, has a process, is neither deleted nor disabled and

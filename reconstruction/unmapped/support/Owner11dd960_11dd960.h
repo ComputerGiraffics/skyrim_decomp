@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Owner11dd960, Owner11dd960::unk00, Owner11dd960::unk04, Owner11dd960::unk08, Owner11dd960::unk0C, Owner11dd960::unk10, Owner11dd960::unk14, Owner11dd960::unk18, Owner11dd960::unk1C, Owner11dd960::unk20, Owner11dd960::unk28, Stream11dd960, Entry11dd960, Entry11dd960::data, Entry11dd960::unk08, Entry11dd960::count, a_stream, a_value: GUESS(low)
 // Owner11dd960::Function11dd960: GUESS(low); name chosen here, body adapted from the file named in the .cpp
-// Unk_00, Vfunc01, Unk_02, Unk_03, Vfunc04, Unk_05, Vfunc06, total, entry, i, j: GUESS(low)
+// Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, total, entry, i, j: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,12 +14,12 @@ class Stream11dd960
 {
 public:
     virtual void Unk_00();                       // 00
-    virtual void Vfunc01(float a_value);         // 01
+    virtual void Unk_01(float a_value);         // 01
     virtual void Unk_02();                       // 02
     virtual void Unk_03();                       // 03
-    virtual void Vfunc04(std::uint32_t a_value);  // 04
+    virtual void Unk_04(std::uint32_t a_value);  // 04
     virtual void Unk_05();                       // 05
-    virtual void Vfunc06(std::uint16_t a_value);  // 06
+    virtual void Unk_06(std::uint16_t a_value);  // 06
 };
 
 // One list of 16-bit elements with its count.

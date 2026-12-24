@@ -10,6 +10,7 @@
 // Reverses the byte order of three four-byte fields, three eight-byte fields and the stack trace.
 void Owner1598d40::DoEndianConvert()
 {
+    // NOTE: original does not reverse uiMessageExtra.
     ByteSwap32_1598d40(reinterpret_cast<char*>(&uiMessageType));
     ByteSwap32_1598d40(reinterpret_cast<char*>(&uiMessageSize));
     ByteSwap32_1598d40(reinterpret_cast<char*>(&uiMessageFlags));

@@ -34,6 +34,7 @@ struct StackTrace_1598d40
     void DoEndianConvert()
     {
         ByteSwap32_1598d40(reinterpret_cast<char*>(&uiDepth));
+        // NOTE: original does not limit the depth to the 45 frames of the array.
         for (std::uint32_t i = 0; i < uiDepth; i++) {
             ByteSwap32_1598d40(reinterpret_cast<char*>(&uiFrames[i]));
         }

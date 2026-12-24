@@ -5,9 +5,9 @@
 // Adapted bodies: Owner2e9e40::Function2e9e40, from src/f4staging/f4blk_140400000_3_o2.cpp (0x1404033c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // flags, type, ref, IsFlag15, Check: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// Owner2e9e40, Owner2e9e40::Function2e9e40, Ref2e9e40, Unk_00 to Unk_41, unk00, unk08, unk14, unk1B, kFormType3E, g_value1b5bfd0, Unk_00, Unk_41: GUESS(low)
+// Owner2e9e40, Owner2e9e40::Function2e9e40, Ref2e9e40, Unk_00 to Unk_41, unk00, unk08, unk14, unk1B, kFormType3E, g_value1b5bfd0, Unk_00, Unk_41, AsType3E: GUESS(low)
 // TESBoundObject, TESBoundObject::Function277a80: from skyrim_shared/forms/TESBoundObject_277a80.h (included by the .cpp), labelled there
-// The image uses slot 42, type 3E and offset 40 where the sibling uses slot 7, type 41 and offset E0.
+// Slot 42, type 3E and offset 40 here; the sibling has slot 7, type 41 and offset E0.
 #pragma once
 
 #include <cstdint>
@@ -97,9 +97,15 @@ class Owner2e9e40
 public:
     static constexpr std::uint8_t kFormType3E = 0x3E;
 
-    // True when flag 8000 or bit 15 of the base object's flags is set; else false for form type 3E or when slot 42 of the base
+    // True when the object's own flag 8000 or bit 15 of the base object's flags is set; else false for form type 3E or when slot 42 of the base
     // object answers true; else whether Function277a80 of the base object exceeds g_value1b5bfd0.
     bool Function2e9e40();
+
+    // Returns this pointer when the form type is 3E, else null (main's AsActor, bsscript/Actor_a02f90.h, has this form).
+    Owner2e9e40* AsType3E()
+    {
+        return type == kFormType3E ? this : nullptr;
+    }
 
     std::uint64_t unk00[2];  // 00
     std::uint32_t flags;     // 10

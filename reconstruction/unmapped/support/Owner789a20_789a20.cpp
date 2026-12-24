@@ -16,7 +16,7 @@ std::uint32_t Owner789a20::Function789a20(Actor_789a20** a_ref)
     if (!ref) {
         return 1;
     }
-    Actor_789a20* actor = ref->formType == kCharacterType ? ref : nullptr;
+    Actor_789a20* actor = ref->AsCharacterType();
     if (actor && actor != reinterpret_cast<Actor_789a20*>(g_player3230778) && actor->currentProcess && !actor->IsDeleted() &&
         !actor->IsDisabled() && !actor->CheckE3() && !actor->Check99(true)) {
         if (!reinterpret_cast<Character*>(actor)->Function6a00c0() && !actor->Function69ff80(g_player3230778)) {

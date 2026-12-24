@@ -9,15 +9,16 @@
 #include "Owner2e9e40_2e9e40.h"
 #include "skyrim_shared/forms/TESBoundObject_277a80.h"
 
-// True when flag 8000 or bit 15 of the base object's flags is set; else false for form type 3E or when slot 42 of the base
-// object answers true; else whether Function277a80 of the base object exceeds g_value1b5bfd0.
+// True when the object's own flag 8000 or bit 15 of the base object's flags is set; else false for form type 3E or when
+// slot 42 of the base object answers true; else whether Function277a80 of the base object exceeds g_value1b5bfd0.
 bool Owner2e9e40::Function2e9e40()
 {
     bool result = false;
     if ((flags & 0x8000) || (ref && ref->IsFlag15())) {
         result = true;
     }
-    if (!result && !(type == kFormType3E ? this : nullptr) && !(ref && ref->Check())) {
+    if (!result && !AsType3E() && !(ref && ref->Check())) {
+        // NOTE: original calls this on a null base object when ref is null and neither test above ended the function.
         if (reinterpret_cast<TESBoundObject*>(ref)->Function277a80() > g_value1b5bfd0) {
             result = true;
         }

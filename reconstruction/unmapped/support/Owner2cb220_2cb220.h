@@ -6,7 +6,7 @@
 // FlaggedData, FlaggedData::flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner2cb220::status, Owner2cb220::data, mask, set: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Owner2cb220, Owner2cb220::Function2cb220, FlaggedData::unk00, FlaggedData::Change, Owner2cb220::unk00, Owner2cb220::unk41: GUESS(low)
-// The image places the pointer at 68, the sibling at 50.
+// The pointer is at 68 here and at 50 in the sibling.
 #pragma once
 
 #include <cstdint>
@@ -32,7 +32,7 @@ struct FlaggedData
 class Owner2cb220
 {
 public:
-    // When bit 1 of status is set and data is not null, sets the mask bits in the data's flags when set is true and clears them when it is false.
+    // When bit 0 of status is set and data is not null, sets the mask bits in the data's flags when set is true and clears them when it is false.
     void Function2cb220(std::uint32_t mask, bool set);
 
     std::uint8_t unk00[0x40];  // 00

@@ -11,7 +11,7 @@
 // When the form type is 3E, sets flag 200 when a_set is true and clears it when a_set is false; other types are left alone.
 void Owner2e3cb0::Function2e3cb0(bool a_set)
 {
-    Owner2e3cb0* form = m_formType == kFormType3E ? this : nullptr;
+    Owner2e3cb0* form = AsType3E();
     if (form) {
         if (a_set) {
             m_flags |= kFlag200;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/world/TESObjectCELL.h, skyrim/interface/ConsoleLog_90f1b0.h and skyrim_shared/forms/BGSImpactManager_661bd0.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/world/TESObjectCELL.h, skyrim/interface/ConsoleLog_90f1b0.h and skyrim_shared/forms/BGSImpactManager_661bd0.h, labelled there; Owner359d10_359d10.h of this batch and through it skyrim_shared/actors/Actor_75d1d0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -25,7 +25,7 @@ bool Owner369c70::Function369c70(const SCRIPT_PARAMETER* apParameters, ScriptDat
     if (Script::ParseParameters(apParameters, apScriptData, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
                                 pstring, pnodeString, &pickDir.x, &pickDir.y, &pickDir.z, &fpickLength,
                                 &uiapplyNodeRotation, &uiuseNodeLocalRotation)) {
-        if (apRefObject && apRefObject->parentCell && apRefObject->parentCell->GetbhkWorld()) {
+        if (apRefObject && apRefObject->unk60 && apRefObject->unk60->GetbhkWorld()) {
             NiPoint3_369c70 dir = { pickDir.x, pickDir.y, pickDir.z };
             const bool applyRotation = uiapplyNodeRotation != 0;
             const bool localRotation = uiuseNodeLocalRotation != 0;
