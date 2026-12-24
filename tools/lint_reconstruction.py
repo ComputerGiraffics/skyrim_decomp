@@ -67,12 +67,15 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
 
 The byte-data rules (`\\x` strings, byte lists) are heuristics: they catch the obvious ways of
 smuggling code or data bytes into source, not every way. The Reviewer remains responsible for
-rejecting source whose content is raw bytes in any spelling (docs/verification.md).
+rejecting source whose content is raw bytes in any spelling (docs/verification.md). The one exception is a
+recorded lookup table of an MIT library (LIBRARY_TABLES).
 
     python3 tools/lint_reconstruction.py [files...]   # default: every file under reconstruction/
     python3 tools/lint_reconstruction.py --skeleton-ok [files...]   # a fresh skeleton: all else must pass
     python3 tools/lint_reconstruction.py --compact [files...]       # also the compact-header budget
 """
+import bisect
+import functools
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -110,6 +113,7 @@ FREE_FUNCTION_TOKENS = re.compile(
 # A second unit of a split class is named `<Class>_<lowest rva>`; the class it declares is the base.
 SPLIT_TAG = re.compile(r'_[0-9a-f]{3,8}$')
 CODEGEN_DECLSPEC = r'naked|code_seg|allocate|safebuffers'
+CODEGEN_WORD = re.compile(rf'(?<![A-Za-z0-9_])(?:{CODEGEN_DECLSPEC})(?![A-Za-z0-9_])')
 # The member every standard allocator must have, `T* allocate(std::size_t a_count)`, declared, defined or
 # explicitly instantiated. In a `__declspec` list MSVC skips tokens it does not know, so a `*` before the word
 # proves nothing there; what does is that only the segment name may follow `allocate(`. A type is a syntax
@@ -135,7 +139,7 @@ BANNED = (
     (re.compile(r'##'), 'token pasting (##)'),
     # Refused as bare words, not only inside a parsed `__declspec(...)`: the keyword can reach its
     # argument list through an identity macro or with a comment before the parenthesis.
-    (re.compile(rf'(?<![A-Za-z0-9_])(?:{CODEGEN_DECLSPEC})(?![A-Za-z0-9_])'),
+    (CODEGEN_WORD,
      'codegen-only __declspec word (naked, code_seg, allocate, safebuffers)'),
     # A numeric literal with a separator; `u8'a'` and other prefixed character literals start
     # with a letter and are not matched.
@@ -239,18 +243,35 @@ def spliced_text(blob, name):
     return '\n'.join(logical_lines(blob, name))
 
 
+@functools.lru_cache(maxsize=4)
+def newlines(text):
+    """The positions of the line feeds in `text`."""
+    return [m.start() for m in re.finditer('\n', text)]
+
+
 def line_of(text, pos):
-    return text.count('\n', 0, pos) + 1
+    # Not a count from the start: a hostile file can have a finding on every line.
+    return bisect.bisect_left(newlines(text), pos) + 1
 
 
-def declspec_arguments(text):
-    """(position, argument text) of every `__declspec(...)`, up to its balanced closing parenthesis."""
+def codegen_declspecs(text):
+    """The position of every `__declspec(...)` with a codegen-only word before its balanced closing parenthesis, or
+    before the end of the text when it has none. The text is read once, however many there are or how they nest."""
+    words = [m.span() for m in CODEGEN_WORD.finditer(text)]
+    if not words:
+        return []
+    closing, opened = {}, []
+    for paren in re.finditer(r'[()]', text):
+        if paren.group() == '(':
+            opened.append(paren.start())
+        elif opened:
+            closing[opened.pop()] = paren.start()
+    out = []
     for m in DECLSPEC.finditer(text):
-        depth, i = 1, m.end()
-        while i < len(text) and depth:
-            depth += {'(': 1, ')': -1}.get(text[i], 0)
-            i += 1
-        yield m.start(), text[m.end():i - 1]
+        after = bisect.bisect_left(words, (m.end(), 0))
+        if after < len(words) and words[after][1] <= closing.get(m.end() - 1, len(text)):
+            out.append(m.start())
+    return out
 
 
 def literal_value(item):
@@ -306,6 +327,57 @@ def recipe_macro_problems(name, blob):
             for _ in [0] if any(re.match(r'\s*[/-](?:[DU]|u\s*\Z)', f) for f in flags)]
 
 
+# Lookup tables of an MIT library that a unit may define although they are lists of bytes (PROVENANCE.md, "Library
+# lookup tables"): SHA-256 of the initializer (`table_digest`) -> (repository, where its published source has it).
+# Computed from that source, never from the image. Add one in a tooling PR that a reviewer checks against the source.
+LIBRARY_TABLES = {
+    '3db0fcfa50fed17af480e607ed6acc48728c41d4bc6789cefe3afe550a3c00db':
+        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aWeights3'),
+    'ab2a4d08c30d35ff8865ed7eb10300337cbef3a09f374024983321fae6373760':
+        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aWeights4'),
+    '015315aaac86e2550e7c78482e0b771c3ca370bbad6105410bf39068422277c0':
+        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aPartitionTable'),
+    '389cbffbc2f2d44105a74e8b7587b1f958fe572d2965989e1e5ffde739a0e281':
+        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC6H::ms_aInfo'),
+    '8f7287d73745a625219f56e159c8a253af4cbceddb23418b108485404b940ae6':
+        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC7::ms_aInfo'),
+}
+C_COMMENT = re.compile(r'/\*.*?(?:\*/|\Z)|//[^\n]*', re.S)  # an unclosed one runs to the end, which keeps this linear
+TABLE_START = re.compile(r'=\s*\{')
+OPEN_BRACE = re.compile(r'\{')
+
+
+def table_digest(initializer):
+    """SHA-256 of a braced initializer without comments, white space and trailing commas."""
+    return hashlib.sha256(re.sub(r',(?=\})', '', re.sub(r'\s+', '', C_COMMENT.sub('', initializer))).encode()).hexdigest()
+
+
+def library_table_braces(text):
+    """The positions of every `{` in `text` that belongs to a table of LIBRARY_TABLES whose library the file labels.
+
+    Untrusted files of any size come here, so each part of the text is read a fixed number of times.
+    """
+    tables = {digest for digest, (repository, _) in LIBRARY_TABLES.items() if f'COMMUNITY({repository}@' in text}
+    if not tables:
+        return set()
+    code = C_COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
+    ends, opened = {}, []
+    for brace in re.finditer(r'[{}]', code):
+        if brace.group(0) == '{':
+            opened.append(brace.start())
+        elif opened:
+            ends[opened.pop()] = brace.end()
+    out, done = set(), 0
+    for start in TABLE_START.finditer(code):
+        first = start.end() - 1
+        if first < done or first not in ends:  # inside the last initializer, or never closed
+            continue
+        done = ends[first]
+        if table_digest(code[first:done]) in tables:
+            out.update(m.start() for m in OPEN_BRACE.finditer(code, first, done))
+    return out
+
+
 def construct_problems(name, text):
     """Banned-construct findings for one file's spliced text."""
     problems = []
@@ -318,9 +390,8 @@ def construct_problems(name, text):
     if pos is not None:
         problems.append(f'{name}:{line_of(text, pos)}: the word define followed by size_t, size_type, std, '
                         'const, a codegen-only __declspec argument or a /* on the same line is not allowed')
-    for pos, args in declspec_arguments(text):
-        if re.search(rf'(?<![A-Za-z0-9_])(?:{CODEGEN_DECLSPEC})(?![A-Za-z0-9_])', args):
-            problems.append(f'{name}:{line_of(text, pos)}: codegen-only __declspec is not allowed')
+    for pos in codegen_declspecs(text):
+        problems.append(f'{name}:{line_of(text, pos)}: codegen-only __declspec is not allowed')
     lines = text.split('\n')
     for pattern, what in JUSTIFIED:
         for hit in pattern.finditer(text):
@@ -333,10 +404,15 @@ def construct_problems(name, text):
         if DEFINE_BANNED.search(m.group(1)):
             problems.append(f'{name}:{line_of(text, m.start())}: #define naming __declspec, a pragma operator, '
                             'assembly, __emit or a codegen-only __declspec argument is not allowed')
+    library_tables = None
     for m in BRACED.finditer(text):
         values = [literal_value(x.strip()) for x in m.group(1).split(',') if x.strip()]
         values = [v for v in values if v is not None]
         if len(values) >= 8 and all(v <= 0xFF for v in values):
+            if library_tables is None:
+                library_tables = library_table_braces(text)
+            if m.start() in library_tables:
+                continue
             problems.append(f'{name}:{line_of(text, m.start())}: braced list of 8+ byte-sized integer or '
                             'character literals (raw bytes?)')
     for m in PRAGMA_LINE.finditer(text):
@@ -518,7 +594,7 @@ def label_problems(name, text, header, ext):
     return problems
 
 
-GPL_LABEL = re.compile(r'COMMUNITY\([^)]*,\s*(?:A|L)?GPL', re.I)
+GPL_LABEL = re.compile(r'COMMUNITY\([^()]*,\s*(?:A|L)?GPL', re.I)  # not past the next `(`, or many unclosed labels take minutes
 # The licence word each known community repository's labels carry (docs/drafter-card.md and
 # docs/authorizations.md): a label stating another licence for one of these misstates provenance.
 # A repository not listed here is not refused by this rule; the Reviewer judges its licence word.
