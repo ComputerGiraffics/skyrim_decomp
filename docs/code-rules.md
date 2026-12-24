@@ -106,7 +106,7 @@ by intent: genuine code passes, and so can a determined fake, which stays the Re
 | R1 | a type name defined in two files with different bodies (anonymous-namespace types excluded); a type declared both `class` and `struct` (advisory: `type-duplicated`, identical definition in two files) |
 | R2 | an `extern` variable declared in a `.cpp`; one global declared with different types |
 | R4 | a constant (a literal, or a constant named `...Offset`) added to a byte-pointer cast, the sum cast to another pointer; an offset macro outside `offsetof` |
-| R13 | a virtual named `pad...` or `dummy...` |
+| R13 | a virtual named `pad...` or `dummy...`; refused at intake: a virtual in another slot than the CrashLogger type records (see below) |
 | R17 | `volatile` on a local, or elsewhere without a `// volatile: <evidence>` comment; an empty `if` or `else` body; a bare `;` statement (empty loop bodies and `case X: ;` pass); `do { } while (0)` outside a macro; self-assignment; `+ 0`; `* 1`; a member named `pad...` |
 | R18 | the inline-assembly tokens |
 | R38 | `#pragma optimize`, `#pragma intrinsic`, `#pragma function`; `_ReadWriteBarrier`; `noinline` with no `// noinline: <evidence>` comment on the same or previous line |
@@ -115,6 +115,15 @@ by intent: genuine code passes, and so can a determined fake, which stays the Re
 
 The checker skips `reconstruction/generated/`. Those files are machine-generated declarations, not
 reconstructed units, and are not scored.
+
+Intake also refuses one part of R13. In a changed file, a class with no base whose `<Class>_vtbl` type
+is in `reconstruction/generated/crashlogger_pdb/types/` must have each named virtual in the recorded
+slot: a byte match does not catch a wrong slot, and a later caller through the class would call the
+wrong function (#3547). Declare every virtual before the ones you name. Only a method name that occurs
+once on each side is judged, `GMemoryHeap` is left out while its recorded order is in doubt, and a
+slot the file already had wrong at the PR's base is not refused. Only a class declared at the start of
+a line is judged: an indented one (as in an indented `namespace` block), or one with `alignas` or
+`__declspec` before its name, is not. It does not change the totals.
 
 R38-R40 differ from the other [match] rows in one way: contributor intake also refuses them
 (`tools/contrib_validation.py`, through `check_code_rules.refusals`) in every file the change
@@ -144,7 +153,12 @@ which over-reports for functions that never touch the flagged declaration.
   and the other recipes under `reconstruction/recipes/`. No `/std` flag, so the compiler's
   default (C++14 with its extensions): `nullptr`, `auto`, `override`, `<cstdint>` are accepted;
   `static_assert` needs a message (`docs/contributor-card.md`). Which standard the original
-  source was written to is not established.
+  source was written to is not established. The `-c` recipes (`/TC`) compile a unit as C, for
+  library code whose upstream source is C: no `nullptr`, and `<stdint.h>` instead of `<cstdint>`.
+  Use one only after the C++ recipe with the same flags was tried and does not match, and only for a
+  unit whose code carries the library's `COMMUNITY` label.
+  The common mistakes that C only warns about (an undeclared function, a pointer of another type)
+  are errors there; apart from that, C accepts more than C++.
 - **Annotation format.** Unit header lines: `Source exposure:`, the SPDX line, `Code origin:`,
   one `// 0x<rva> <Class::Method>` line per compared function, label lines
   `// <names>: <LABEL>` (`reconstruction/README.md`). There is no parking mechanism: a function

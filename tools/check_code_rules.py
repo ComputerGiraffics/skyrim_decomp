@@ -34,7 +34,7 @@ It changes no gate. `matched` stays the two-host comparison plus one review
       a comment (the label lines `COMMUNITY(`, `SIBLING(`, `SYMBOLS(`, `CRASHLOGGER_PDB(`, the SPDX
       line, `Sibling source:` and `CI hash:` are exempt).
 
-R38-R40 are also refused for the files a PR changes (`refusals`, called from
+R38-R40, and a virtual in another slot than the CrashLogger vtable type records (R13), are also refused for the files a PR changes (`refusals`, called from
 tools/contrib_validation.py and tools/pr_bot.py), so new code cannot add to the count while the
 existing units stay as debt in the totals. A comment the file already had at the PR's base is not
 refused (R40).
@@ -61,6 +61,7 @@ declaration.
 import argparse
 import bisect
 import collections
+import functools
 import hashlib
 import json
 import os
@@ -503,18 +504,97 @@ def added_comments(unit, base_text):
     return added
 
 
-def refusals(name, text, base_text=None):
+VTABLE_TYPES = 'reconstruction/generated/crashlogger_pdb/types'
+VTABLE_STRUCT = re.compile(r'struct (\w+?)_vtbl\w* \{(.*?)\n\};', re.S)
+VTABLE_SLOT = re.compile(r'\(\*(\w+)\)\s*\(')
+BASELESS_CLASS = re.compile(r'^(?:class|struct)\s+(\w+)\s*(?:final\s*)?\{', re.M)
+VIRTUAL = re.compile(r'\bvirtual\b')
+VIRTUAL_NAME = re.compile(r'virtual\b[^;{}()]*?(~?\w+)\s*\(')
+# Classes whose recorded order is itself in doubt (#3547): GMemoryHeap's matched callers sit one slot later.
+UNSETTLED_VTABLES = frozenset(('GMemoryHeap',))
+
+
+@functools.lru_cache(maxsize=4)
+def vtable_types(root):
+    """Method names in slot order by class, from the committed CrashLogger `<Class>_vtbl` types.
+    Every member is a slot; one that is not a function pointer has the name ''."""
+    found = {}
+    for path in Path(root, VTABLE_TYPES).glob('*_vtbl*.h'):
+        match = VTABLE_STRUCT.search(path.read_text(encoding='utf-8', errors='replace'))
+        if match:
+            members = (VTABLE_SLOT.search(d) for d in match[2].split(';') if d.strip())
+            names = [m[1] if m else '' for m in members]
+            found.setdefault(match[1], []).append(['~' + match[1] if s.startswith('_dtor') else s for s in names])
+    return found
+
+
+def own_declarations(code, start):
+    """The body of the class opened just before `start`, without nested classes and inline bodies."""
+    depth, out = 1, []
+    for c in code[start:]:
+        if c == '}':
+            depth -= 1
+            if not depth:
+                break
+            if depth == 1:
+                c = ';'
+        if depth == 1:
+            out.append(c)
+        if c == '{':
+            depth += 1
+    return ''.join(out)
+
+
+def slot_rows(code, root):
+    """(offset, message) for each virtual of a class without a base that sits in another slot than the
+    CrashLogger type records. Judged only where the method name occurs once on each side."""
+    if 'virtual' not in code:
+        return
+    for m in BASELESS_CLASS.finditer(code):
+        options = None if m[1] in UNSETTLED_VTABLES else vtable_types(str(root)).get(m[1])
+        if not options:
+            continue
+        body = own_declarations(code, m.end())
+        # Every virtual is a slot, also one whose name is not read (`operator==`).
+        ours = [name[1] if (name := VIRTUAL_NAME.match(body, v.start())) else '' for v in VIRTUAL.finditer(body)]
+        wrong = min(([(n, ours.index(n), theirs.index(n)) for n in ours
+                      if n and ours.count(n) == 1 and theirs.count(n) == 1 and ours.index(n) != theirs.index(n)]
+                     for theirs in options), key=len)  # one name can have several tables; the closest counts
+        for method, have, want in wrong:
+            yield m.start(), (f'`{m[1]}::{method}` is in vtable slot {have}, CrashLogger records slot {want}; '
+                              'declare every virtual before it, in the recorded order')
+
+
+def slot_refusals(name, text, base_text, root):
+    """R13 diagnostics for slots that `base_text` does not already get wrong."""
+    def found(source):
+        unit = Unit(name, source)
+        return [(unit.line(offset), message) for offset, message in slot_rows(unit.code, root)]
+    old = collections.Counter(message for _line, message in found(base_text)) if base_text is not None else {}
+    out = []
+    for line, message in found(text):
+        if old.get(message):
+            old[message] -= 1
+        else:
+            out.append(f'{name}:{line}: R13 vtable-slot: {message}')
+    return out
+
+
+def refusals(name, text, base_text=None, root=None):
     """Diagnostics for the [match] rows R38-R40 in one file, for the PR gate. Each names the rule,
     file, line, offending text and the fix. Generated trees are not reconstructed units.
 
     `base_text` is the file at the PR's base, or None for a new file. A comment that is already there
-    is not the PR's, so R40 leaves it out, as many times as the base has it; another copy is refused."""
+    is not the PR's, so R40 leaves it out, as many times as the base has it; another copy is refused.
+
+    With `root`, the checkout holding the CrashLogger vtable types, wrong vtable slots (R13) are refused too."""
     if name.startswith(SKIPPED_ROOTS) or not name.endswith(('.h', '.cpp')):
         return []
     unit = Unit(name, text)
     refusal_rows(unit, added_comments(unit, base_text))
+    slots = slot_refusals(name, text, base_text, root) if root is not None else []
     return [f'{name}:{line}: {rule} {code}: {message}' for line, rule, code, message, _f in sorted(
-        unit.findings, key=lambda f: f[:3]) if rule in ('R38', 'R39', 'R40') and is_match(rule, code)]
+        unit.findings, key=lambda f: f[:3]) if rule in ('R38', 'R39', 'R40') and is_match(rule, code)] + slots
 
 
 def members_of(unit, scope):
@@ -866,7 +946,7 @@ def locate(arg, root, cwd=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('files', nargs='*', help='repository-relative files to report on (default: totals only)')
-    parser.add_argument('--verbose', action='store_true', help='show every finding')
+    parser.add_argument('--verbose', action='store_true', help='show every finding, not only the first')
     parser.add_argument('--list', action='store_true', help='print one line per finding in the named files')
     parser.add_argument('--level', choices=('all', 'match'), default='all',
                         help='which finding tiers to print for named files (default: all)')
@@ -927,7 +1007,7 @@ def main(argv=None):
                 where = f' in {function.name}' if function is not None else ''
                 finding_lines.append(f"{name}:{line}: {rule} {code} [{'match' if matching else 'advisory'}]{where}: {message}")
     if named and (args.list or args.strict or (not args.json_path and not os.environ.get('CI'))):
-        if args.verbose or os.environ.get('CI'):
+        if args.verbose or args.list or os.environ.get('CI'):
             for finding in finding_lines:
                 print(finding)
         else:
