@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; community headers; Fallout 4 sibling bodies named for their resemblance only, not opened; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the cited CommonLibSSE-NG bodies (the growable array and its policy); the rest is original reconstruction from the pinned image listing; names as labelled below
 // GFxMovieRoot, GFxFocusGroupDescr, GFxMouseState, GMatrix3D: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)

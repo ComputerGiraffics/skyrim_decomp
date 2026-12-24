@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts through GFxStateBagImpl_d48a80.h; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts through GFxStateBagImpl_d48a80.h; Fallout 4 sibling bodies named for their resemblance only, not opened; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_1_f4.cpp:172 resembles GetStatesAddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)

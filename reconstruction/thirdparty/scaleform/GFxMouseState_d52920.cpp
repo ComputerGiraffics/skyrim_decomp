@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers through GFxMovieRoot.h; CrashLogger PDB names and layouts through GFxMouseState_d52920.h; the pinned image listing).
+// Source exposure: mixed (community headers through GFxMovieRoot.h; CrashLogger PDB names and layouts through GFxMouseState_d52920.h; Fallout 4 sibling bodies named for their resemblance only, not opened; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_a_o2.cpp:97 resembles GFxMouseState::SetTopmostEntity (not opened while drafting; nothing was adapted from it; CC0-1.0)

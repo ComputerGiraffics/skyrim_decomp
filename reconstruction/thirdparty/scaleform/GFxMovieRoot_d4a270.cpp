@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers through GFxMovieRoot.h; CrashLogger PDB names and layouts through GFxMovieRoot_d4a270.h; the pinned image listing).
+// Source exposure: mixed (community headers through GFxMovieRoot.h; CrashLogger PDB names and layouts through GFxMovieRoot_d4a270.h; Fallout 4 sibling bodies named for their resemblance only, not opened; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // focused, group: GUESS(low)
