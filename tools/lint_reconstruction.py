@@ -1304,6 +1304,12 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
                        or not (root / recipe.group(1).rstrip('.,;')).is_file()):
             problems.append(f'{name}: "Recipe:" must name an existing reconstruction/recipes/<name>.json; '
                             'leave it out for the default recipe')
+        # The compile takes the first recipe path anywhere in the unit (ci_target_hash_check.unit_recipe).
+        built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', text)
+        if (built_with and '/msvc-19.00.23506-' in built_with[0]
+                and not any(f'COMMUNITY({repository}@' in text for repository in LIBRARY_NOTICES)):
+            problems.append(f'{name}: the msvc-19.00.23506 recipes are for units of recorded libraries only; '
+                            'label the library\'s code "COMMUNITY(<repository>@<revision>, <licence>)"')
         if ('"', f'{cls}.h') not in targets:
             problems.append(f'{name}: must include its own header as #include "{cls}.h"')
         if not (root / f'reconstruction/{area}/{cls}.h').is_file():

@@ -1905,6 +1905,32 @@ class Host1Tests(unittest.TestCase):
             self.host1()
         self.assertEqual(probed, [])
 
+    def test_a_hash_job_without_the_units_compiler_is_a_host_failure_that_names_it_not_a_failed_unit(self):
+        self.artifacts = [{'name': 'hash-result', 'expired': False}]
+        self.job['conclusion'] = 'failure'
+        self.files.pop('hash-result.json')
+        self.files['target-result.json'] = {'error': 'toolset 19.00.23506 not installed'}
+        self.bot.probe_hash_run = lambda *a, **k: False  # no fresh run to be had
+        with self.assertRaises(pr_bot.HostFailure) as caught:
+            self.host1()
+        self.assertEqual(caught.exception.public, 'hash job: toolset 19.00.23506 not installed')
+
+    def test_a_hash_job_without_the_compiler_is_run_again_once_per_bot_revision(self):
+        self.artifacts = [{'name': 'hash-result', 'expired': False}]
+        self.job.update(conclusion='failure', started_at='2000-01-01T00:00:00Z')
+        self.files.pop('hash-result.json')
+        self.files['target-result.json'] = {'error': 'toolset 19.00.23506 not installed'}
+        probed = []
+        self.bot.probe_hash_run = lambda number, head, force=False: probed.append(number) or True
+        kept = {}
+        state = mock.Mock(get=kept.get, set=kept.__setitem__)
+        with self.assertRaises(pr_bot.Waiting):
+            self.bot.host1(7, HEAD, [0x10], state)
+        kept.pop('rows_at')  # as if the fresh run had started and lacked the compiler too
+        with self.assertRaises(pr_bot.HostFailure):
+            self.bot.host1(7, HEAD, [0x10], state)
+        self.assertEqual(probed, [7])
+
     def test_check_runs_are_read_from_every_page(self):
         pages = [{'check_runs': [dict(self.job, name='tests (0)')]}, {'check_runs': [self.job]}]
         self.bot.gh_json = lambda *a: pages

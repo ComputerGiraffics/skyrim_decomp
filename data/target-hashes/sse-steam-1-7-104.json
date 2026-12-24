@@ -10,6 +10,12 @@
   "offered_inventory_sha256": "2d9ecd254a2aaa59dca396e525a4dfceadb1c9f4d5e28604c9e9533e4326df8c",
   "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
   "recipe_sha256": {
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs-c-reconstruction.json": "9786d3b6da3baaa527f35445382a15385a1c22e148c0dc688d2b94677485897b",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs-c-root-includes.json": "ae259bcd5f3579bed0c6e79c688069fb0e4d5732f891526fe72d8db50fa5d9bc",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs-c.json": "f9528cfbfa31e8147115429f955d4ff07351a1ffdd179e017adaf5f6f211b1af",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs-reconstruction.json": "ad08b6214df332d5115394b99d360068f1c80ea9640558cb11534cd118b71afd",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs-root-includes.json": "8ddfcc1ff5d551cd0ed44d690c1a59a891f80d47317a7dc8294f2ff198bbcce2",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs.json": "5ac3864e65676608c7dd19b6f7d796430fed5369eb3ff391b01173156989815c",
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-gs-reconstruction.json": "a54815c479a9400c976315a1499c808bc0cf77c3e3b01deaa537f2ccc0bc5996",
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-gs-root-includes.json": "0ac520adebae1471c29856546ce7316c49e204c5a43d99185c898af9b45c6da9",
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-gs.json": "cb70d81a3ff87c6e7619d59f7796c05be9ab351bd4049fd3a739a850184705c2",

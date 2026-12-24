@@ -5792,7 +5792,17 @@ class Bot:
                 meta = self.gh_json('api', f'repos/{REPOSITORY}/actions/runs/{run_id.group(1)}')
                 if meta.get('head_sha') != head or str(meta.get('id')) != run_id.group(1):
                     raise Stop('hash run belongs to another revision')
-                found = self.download_hash_result(run_id.group(1), target)
+                try:
+                    found = self.download_hash_result(run_id.group(1), target)
+                except HostFailure:
+                    # The run may predate the workflow installing the compiler: ask once per bot revision for a
+                    # fresh one, or the same old run fails the head again after every deploy.
+                    if (state is None or self.dry_run or state.get('toolset_rerun') == self.code_sha
+                            or not self.probe_hash_run(number, head, force=True)):
+                        raise
+                    state.set('toolset_rerun', self.code_sha)
+                    state.set('rows_at', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+                    raise Waiting('the hash run lacked a compiler; a fresh run is checked on the next tick')
                 if not found and run.get('conclusion') == 'success' and self.compile_skipped(run_id.group(1)):
                     skipped = True
                     # The job requested no function (a comment-only change to units of accepted functions), so it
@@ -5960,6 +5970,11 @@ class Bot:
             found = sorted(target.rglob('hash-result.json'))
             if found:
                 return found
+            for report in target.rglob('target-result.json'):
+                # The job's machine lacks the compiler a recipe names: a host failure, never a result about the unit.
+                lacking = re.search(r'"error": "(toolset [\d.]+ not installed)"', report.read_text())
+                if lacking:
+                    raise HostFailure(f'hash job: {lacking[1]}')
             if listed and attempt < 2:
                 time.sleep(self.config.get('download_retry_wait', 5))
         if listed:
