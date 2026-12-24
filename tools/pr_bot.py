@@ -3128,17 +3128,26 @@ class Bot:
         self.login = operator_login(self.run, self.github_env)
 
     def resolve_maintainers(self):
-        override = repo_slug.configured_maintainers(self.github_env)
-        if override is not None:
-            self.maintainers = override
-        else:
-            try:
-                pages = self.gh_json('api', '--paginate', '--slurp',
-                                     f'repos/{REPOSITORY}/collaborators?per_page=100', timeout=30)
-                self.maintainers = repo_slug.collaborator_maintainers(row for page in pages for row in page)
-            except (Stop, OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
-                print('GitHub collaborators lookup failed; using the legacy maintainer set. '
-                      'Set SR_MAINTAINERS if needed.', file=sys.stderr)
+        """GitHub's maintainers plus any in SR_MAINTAINERS. The setting cannot replace the list: a copy goes stale, and a
+        bot that does not know a new maintainer takes the PRs that maintainer's bot is working on."""
+        configured = repo_slug.configured_maintainers(self.github_env)
+        try:
+            pages = self.gh_json('api', '--paginate', '--slurp',
+                                 f'repos/{REPOSITORY}/collaborators?per_page=100', timeout=30)
+            listed = repo_slug.collaborator_maintainers(row for page in pages for row in page)
+        except (Stop, OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+            used = 'the legacy maintainer set' if configured is None else 'only SR_MAINTAINERS'
+            print(f'GitHub collaborators lookup failed; using {used}. '
+                  'A maintainer missing from it is ignored, and so are their claims: set SR_MAINTAINERS to all of them.',
+                  file=sys.stderr)
+            if configured is not None:
+                self.maintainers = configured
+            return
+        missing = sorted(listed - configured) if configured else []
+        if missing:
+            print(f'SR_MAINTAINERS lacks {", ".join(missing)}; counting them, as GitHub lists them as maintainers',
+                  file=sys.stderr)
+        self.maintainers = listed | (configured or frozenset())
 
     def authenticate(self):
         self.identify()
@@ -9495,9 +9504,22 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
         except OSError:
             print('another pr_bot --poll holds the lock', file=sys.stderr)
             return 1
+        clear_git_locks(bot.work)
         return _poll(bot, interval, restart_after, workers, gh, sleep, rounds,
                      refill_every, await_housekeeping, restart_on, watcher, watch_every, drain_timeout,
                      force_exit, clock, board)
+
+
+def clear_git_locks(work):
+    """Remove the `index.lock` a killed git left in a scratch tree; every checkout in that tree fails until it is gone.
+    Only for the holder of poll.lock: the trees are its own, and none of its git commands runs yet."""
+    for lock in sorted(work.glob('tree*/.git/index.lock')):
+        try:
+            lock.unlink()
+        except OSError as exc:
+            print(f'cannot remove the leftover git lock {lock}: {exc}', file=sys.stderr)
+        else:
+            print(f'removed the leftover git lock {lock}', flush=True)
 
 
 def watch_main_held(env):
