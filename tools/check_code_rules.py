@@ -32,12 +32,14 @@ It changes no gate. `matched` stays the two-host comparison plus one review
       `extraout_`, `unaff_` are advisory);
 - R40 clean comments: no model, tool or pipeline name, checkpoint id, host path or e-mail address in
       a comment (the label lines `COMMUNITY(`, `SIBLING(`, `SYMBOLS(`, `CRASHLOGGER_PDB(`, the SPDX
-      line, `Sibling source:` and `CI hash:` are exempt).
+      line, `Sibling source:` and `CI hash:` are exempt);
+- R41 no null test of a loop's own iterator: `for (; it != end; ++it) if (it) ...`. An iterator that
+      is stepped through a range is never null, so the test is copied from the listing.
 
-R38-R40, and a virtual in another slot than the CrashLogger vtable type records (R13), are also refused for the files a PR changes (`refusals`, called from
+R38-R41, and a virtual in another slot than the CrashLogger vtable type records (R13), are also refused for the files a PR changes (`refusals`, called from
 tools/contrib_validation.py and tools/pr_bot.py), so new code cannot add to the count while the
-existing units stay as debt in the totals. A comment the file already had at the PR's base is not
-refused (R40).
+existing units stay as debt in the totals. A comment (R40) or an iterator test (R41) the file already
+had at the PR's base is not refused.
 
 Advisory rows never make a function pending: R7 placeholder and address-derived names, R25
 prototypes declared in a .cpp, R33 function definitions with no comment above them, R35 bodies
@@ -76,7 +78,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = 'reconstruction'
 # Machine-generated declarations (reconstruction/generated/crashlogger_pdb/README.md) are not reconstructed units.
 SKIPPED_ROOTS = ('reconstruction/generated/',)
-MATCH_RULES = ('R1', 'R2', 'R4', 'R13', 'R17', 'R18', 'R38', 'R39', 'R40')
+MATCH_RULES = ('R1', 'R2', 'R4', 'R13', 'R17', 'R18', 'R38', 'R39', 'R40', 'R41')
 ADVISORY_RULES = ('R7', 'R25', 'R33', 'R35', 'R37', 'F')
 # Finding codes of a [match] rule that are only advisory.
 ADVISORY_CODES = frozenset((('R1', 'type-duplicated'), ('R39', 'decompiler-name')))
@@ -488,6 +490,57 @@ def refusal_rows(unit, comments=None):
                     unit.findings.append((line, 'R40', 'comment', f'{what} `{hit.group()}` in a comment; {fix}', None))
 
 
+FOR = re.compile(r'\bfor\s*\(')
+STEP = re.compile(r'(?:\+\+\s*(\w+)|(\w+)\s*(?:\+\+|\+=))')
+INTEGER = r'(?:int|unsigned|short|long|char|size_t|ptrdiff_t|u?int\d+_t|DWORD|WORD|BYTE)'
+
+
+def iterator_rows(unit):
+    """R41: a `for` whose body starts by testing the pointer its own header steps."""
+    code = unit.code
+    for m in FOR.finditer(code):
+        end = closing_paren(code, m.end() - 1)
+        header = code[m.end():end - 1].split(';')
+        step = STEP.search(header[2]) if end > 0 and len(header) == 3 else None
+        if step is None:
+            continue
+        name = step.group(1) or step.group(2)
+        null = r'(?:nullptr|NULL|0)'
+        test = re.match(rf'\s*\{{?\s*if\s*\(\s*(?:!\s*{name}\b|{name}\b(?:\s*[!=]=\s*{null}\b)?|{null}\s*[!=]=\s*{name}\b)'
+                        r'\s*(?:\)|&&|\|\|)', code[end:end + 400])
+        # An index may well be zero, so `if (i)` on an integer is an ordinary test.
+        counts = (re.search(rf'\b{name}\s*=\s*\d', header[0])
+                  or re.search(rf'\b{INTEGER}\s+(?:const\s+)?{name}\b', code[:end]))
+        if test and not counts:
+            function = unit.function_at(m.start())
+            where = f' in `{function.name}`' if function is not None else ''
+            unit.add(m.start(), 'R41', 'iterator-null-test', f'the loop{where} null-tests its own iterator `{name}`, which '
+                     'is never null; move the test into the inline helper that owns it (the class\'s placement new, or a '
+                     '`Destroy(T* item)` that destroys one element) and call that from the loop')
+
+
+def beyond_base(found, inherited):
+    """The (line, message) rows of `found` without those `inherited` already has, counted by message."""
+    old = collections.Counter(message for _line, message in inherited)
+    out = []
+    for line, message in found:
+        if old[message]:
+            old[message] -= 1
+        else:
+            out.append((line, message))
+    return out
+
+
+def iterator_refusals(name, text, base_text):
+    """R41 diagnostics for the loops that `base_text` does not already have."""
+    def found(source):
+        unit = Unit(name, source)
+        iterator_rows(unit)
+        return sorted((line, message) for line, _rule, _code, message, _function in unit.findings)
+    rows = beyond_base(found(text), found(base_text) if base_text is not None else ())
+    return [f'{name}:{line}: R41 iterator-null-test: {message}' for line, message in rows]
+
+
 def added_comments(unit, base_text):
     """The unit's comments by line without those `base_text` already has; all of them when it is None."""
     if base_text is None:
@@ -570,22 +623,17 @@ def slot_refusals(name, text, base_text, root):
     def found(source):
         unit = Unit(name, source)
         return [(unit.line(offset), message) for offset, message in slot_rows(unit.code, root)]
-    old = collections.Counter(message for _line, message in found(base_text)) if base_text is not None else {}
-    out = []
-    for line, message in found(text):
-        if old.get(message):
-            old[message] -= 1
-        else:
-            out.append(f'{name}:{line}: R13 vtable-slot: {message}')
-    return out
+    rows = beyond_base(found(text), found(base_text) if base_text is not None else ())
+    return [f'{name}:{line}: R13 vtable-slot: {message}' for line, message in rows]
 
 
 def refusals(name, text, base_text=None, root=None):
-    """Diagnostics for the [match] rows R38-R40 in one file, for the PR gate. Each names the rule,
+    """Diagnostics for the [match] rows R38-R41 in one file, for the PR gate. Each names the rule,
     file, line, offending text and the fix. Generated trees are not reconstructed units.
 
     `base_text` is the file at the PR's base, or None for a new file. A comment that is already there
     is not the PR's, so R40 leaves it out, as many times as the base has it; another copy is refused.
+    An iterator test (R41) is treated the same way.
 
     With `root`, the checkout holding the CrashLogger vtable types, wrong vtable slots (R13) are refused too."""
     if name.startswith(SKIPPED_ROOTS) or not name.endswith(('.h', '.cpp')):
@@ -594,7 +642,7 @@ def refusals(name, text, base_text=None, root=None):
     refusal_rows(unit, added_comments(unit, base_text))
     slots = slot_refusals(name, text, base_text, root) if root is not None else []
     return [f'{name}:{line}: {rule} {code}: {message}' for line, rule, code, message, _f in sorted(
-        unit.findings, key=lambda f: f[:3]) if rule in ('R38', 'R39', 'R40') and is_match(rule, code)] + slots
+        unit.findings, key=lambda f: f[:3]) if rule in ('R38', 'R39', 'R40') and is_match(rule, code)] + iterator_refusals(name, text, base_text) + slots
 
 
 def members_of(unit, scope):
@@ -723,6 +771,7 @@ def analyse(root=ROOT, names=None):
         offset_cast_rows(unit)
         fake_code_rows(unit)
         refusal_rows(unit)
+        iterator_rows(unit)
         types, forwards, externs = declaration_rows(unit)
         readability_rows(unit)
         for qualified, keyword, digest, position, anonymous in types:

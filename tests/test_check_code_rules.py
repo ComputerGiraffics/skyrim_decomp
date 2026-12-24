@@ -563,6 +563,37 @@ class IncludeClosureTest(unittest.TestCase):
             self.assertIn('reconstruction/a/Item.h:2: R17 padding-member [match]', done.stdout)
 
 
+class IteratorNullTestTests(unittest.TestCase):
+    NAME = 'reconstruction/area/Widget.cpp'
+
+    @staticmethod
+    def loop(header, body):
+        return f'void Clear(Item* first, Item* last, std::uint32_t index)\n{{\n    for ({header}) {{\n        {body}\n    }}\n}}\n'
+
+    def test_a_loop_that_tests_its_own_pointer_is_refused(self):
+        for header, body in (('Item* it = first; it != last; ++it', 'if (it) it->~Item();'),
+                             ('; first != last; first++', 'if (first != nullptr) { Release(first); }'),
+                             ('auto it = first; it != last; it += 1', 'if (!it) continue;'),
+                             ('auto* it = first; it != last; ++it', 'if (nullptr == it || it->empty) continue;')):
+            found = rules.refusals(self.NAME, self.loop(header, body))
+            self.assertEqual(len(found), 1, header)
+            self.assertRegex(found[0], r'Widget\.cpp:3: R41 iterator-null-test: the loop in `Clear` .*move the test into the inline helper')
+
+    def test_ordinary_tests_in_a_loop_pass(self):
+        for header, body in (('Item* it = first; it != last; ++it', 'Destroy(it);'),
+                             ('Item* it = first; it != last; ++it', 'if (it->next) Release(it->next);'),
+                             ('Item** it = begin; it != end; ++it', 'if (*it) Release(*it);'),
+                             ('Item* it = first; it; it = it->next', 'if (it) Release(it);'),
+                             ('int i = 0; i != count; ++i', 'if (i) Separator();'),
+                             ('; index != count; ++index', 'if (!index) continue;')):
+            self.assertEqual(rules.refusals(self.NAME, self.loop(header, body)), [], header + body)
+
+    def test_only_a_loop_the_change_adds_is_refused(self):
+        old = self.loop('Item* it = first; it != last; ++it', 'if (it) it->~Item();')
+        self.assertEqual(rules.refusals(self.NAME, '// Moved down.\n' + old, old), [])
+        self.assertEqual(len(rules.refusals(self.NAME, old + old, old)), 1)
+
+
 class VtableSlotTests(unittest.TestCase):
     NAME = 'reconstruction/area/Foo.h'
 

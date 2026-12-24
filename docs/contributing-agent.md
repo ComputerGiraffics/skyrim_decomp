@@ -51,11 +51,13 @@ function mismatched or needed many attempts and no note is staged, and the bot's
 
 ## Big batches: use subagents
 
-Don't try to do it all in one go; spawn subagents (Claude Code's Agent tool, Codex subagents or any
-equivalent). Cheaper models are fine for drafting.
+Subagents (Claude Code's Agent tool, Codex subagents or any equivalent) keep a big batch out of one
+context. Cheaper models are fine for drafting. **The person says how many may run at once; without a
+number it is 2.** A batch with more parts than that runs them in turn. In Claude Code
+`tools/agent_launch_guard.py` refuses a launch above the number.
 
 1. The lead agent picks one family or class and runs `start` for 50 to 150 functions.
-2. It splits them into batches of 10 to 15 and gives each subagent one batch.
+2. It splits them into batches of 10 to 15 and gives each subagent one batch, the next one as an earlier one finishes.
 3. Each subagent works in its own worktree and its own new unit files, one unit per function. It
    never edits a shared header or an already matched unit, since parallel edits there conflict; it
    reports the declarations it needs, and the lead adds them (see "Extending a shared header").

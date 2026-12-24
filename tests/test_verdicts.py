@@ -86,8 +86,8 @@ class Strikes(unittest.TestCase):
         text = '| R1 | match | a |\n| R38 | match | b |\nR40 in prose is not a row\n| R39 | match | c |\n'
         self.assertEqual(verdicts.rules_in_force(text), ['R1', 'R38', 'R39'])
         self.assertEqual(verdicts.rules_in_force(None), [])
-        self.assertEqual(verdicts.rules_in(['x.cpp:1: R38 pragma: y', 'x.cpp:2: R40 comment: z', 'R3 is not one']),
-                         ['R38', 'R40'])
+        self.assertEqual(verdicts.rules_in(['x.cpp:1: R38 pragma: y', 'x.cpp:2: R40 comment: z', 'x.cpp:3: R41 loop: w', 'R3 is not one']),
+                         ['R38', 'R40', 'R41'])
 
 
 class Comment(unittest.TestCase):
