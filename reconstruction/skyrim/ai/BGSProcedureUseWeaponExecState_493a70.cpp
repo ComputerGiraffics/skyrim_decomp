@@ -7,7 +7,7 @@
 #include "BGSProcedureUseWeaponExecState_493a70.h"
 
 // Writes whether each of two locations and a child state follows, each with its data when there is one, then a form,
-// a reference and the remaining values.
+// a value, a reference and four more values. unk30 is not written.
 void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveGameBuffer* a_buffer, void* a_context)
 {
     const bool hasFirstLocation = loc08 != nullptr;

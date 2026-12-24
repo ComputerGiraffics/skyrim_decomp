@@ -16,8 +16,9 @@
 #include "../skyrim_shared/actors/PlayerCharacter_75c430.h"
 
 // Declared again: apart from the generated type lists, the merged headers that define it are those of other classes.
-struct NiPoint2
+class NiPoint2
 {
+public:
     float x;  // 00
     float y;  // 04
 };

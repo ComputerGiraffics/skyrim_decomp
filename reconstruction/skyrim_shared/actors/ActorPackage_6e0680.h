@@ -8,7 +8,7 @@
 // BGSSaveFormBuffer: EXE_RTTI STANDIN; the class whose member at 0x28 is the form being saved; declared again because the merged headers that have the class bring in a second definition of the buffer class or of TESForm
 // BGSSaveFormBuffer::form, BGSSaveFormBuffer::unk18, BGSSaveFormBuffer::unk20: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorPackageData: EXE_RTTI STANDIN; declared again because the merged headers of the class have no slot 5
-// ActorPackage::SaveGame, ActorPackageData::GetType, ActorPackageData::SaveGame, ActorPackage::unk00, ActorPackage::unk2C, TESForm::unk08, TESForm::unk18, TESPackage::unk2C, RefrPointer17ebe0, ObjectRefHandle, kNoType, a_buffer, actor, packageType, dataType, savedForm, handle, refr: GUESS(low); the slots 1 and 5 of ActorPackageData are named after what the function does with them
+// ActorPackage::SaveGame, ActorPackageData::GetType, ActorPackageData::SaveGame, ActorPackage::unk00, ActorPackage::unk2C, TESForm::unk08, TESForm::unk18, PACKAGE_DATA::unk05, TESPackage::unk2C, RefrPointer17ebe0, ObjectRefHandle, kNoType, a_buffer, actor, packageType, dataType, savedForm, handle, refr: GUESS(low); the slots 1 and 5 of ActorPackageData are named after what the function does with them
 // TESForm::Slot01 to TESForm::Slot3A, TESPackage::Slot3B to TESPackage::Slot3E, ActorPackageData::Slot02 to ActorPackageData::Slot04: GUESS(low); virtual slots the function does not call
 // BGSSaveGameBuffer, TESDataHandler, dataHandler, BSPointerHandle, BSHandleRefObject, HandleManager17ebe0: from skyrim_shared/saveload/BGSSaveGameBuffer.h, skyrim/controls/TESDataHandler.h and skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
@@ -107,8 +107,9 @@ struct PACKAGE_DATA
 {
     std::uint32_t packFlags;  // 00
     std::int8_t   packType;   // 04
+    std::uint8_t  unk05[0x7];  // 05
 };
-static_assert(sizeof(PACKAGE_DATA) == 0x8, "PACKAGE_DATA stand-in size");
+static_assert(sizeof(PACKAGE_DATA) == 0xC, "PACKAGE_DATA size");
 
 class TESPackage : public TESForm
 {
@@ -123,6 +124,7 @@ public:
     std::uint8_t unk2C[0xB4];  // 2C
 };
 static_assert(offsetof(TESPackage, packData) == 0x20, "TESPackage::packData offset");
+static_assert(offsetof(TESPackage, unk2C) == 0x2C, "TESPackage::unk2C offset");
 
 // Collects what one form saves.
 class BGSSaveFormBuffer : public BGSSaveGameBuffer

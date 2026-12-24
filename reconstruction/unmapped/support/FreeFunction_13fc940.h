@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // FreeFunction_13fc940, a_json, a_result, a_state, a_message: GUESS(low)
 // Record13fc940, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60: GUESS(low) STANDIN; the original names are unknown
-// ReadTime_1448540, ReadInteger_1448370, a_reader, a_key, a_value, a_quiet, a_quietErr, a_quietMissing: GUESS(low); the parameters follow the merged JsonFieldExtractors1
+// ReadTime_1448540, ReadInteger_1448370, a_reader, a_key, a_value, a_quiet, a_quietErr, a_quietMissing: GUESS(low); 0x1448370 is merged as Function1448370 in FreeFunction_1448370.h, which has a context type of its own for the reader; the parameters follow the merged JsonFieldExtractors1
 // Text_1afa418, Text_1b0fb98, Text_1b0fba8, Text_1b0fbb4, Text_1b0fbc0, Text_1b0fbcc, Text_1b0fc00, Text_1b0fc20, Text_1b0fc30, Text_1b0fc40, Text_1b0fc48, Text_1b0fc58, Text_1b0fc68, Text_1b0fc70: GUESS(low); texts named after their addresses
 // JsonFieldExtractors1, JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf: GUESS(low) STANDIN; declared in the included headers
 #pragma once

@@ -7,7 +7,7 @@
 #include "BGSProcedureUseMagicExecState_490860.h"
 
 // Writes whether each of two locations and a child state follows, each with its data when there is one, then the
-// spell, the two references and the remaining values.
+// spell, two values, the two references and five more values. unk58 is not written.
 void BGSProcedureUseMagicExecState::SaveGame(BGSSaveGameBuffer* a_buffer, void* a_context)
 {
     const bool hasFirstLocation = loc20 != nullptr;
