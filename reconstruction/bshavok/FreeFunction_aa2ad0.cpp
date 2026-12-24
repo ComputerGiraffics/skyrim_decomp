@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: written from the pinned image listing; the lock state stand-in follows reconstruction/bshavok/hkReferencedObject.cpp, whose 0xaa2ab0 sets the same member.
+// Code origin: written from the pinned image listing; the lock state stand-in follows reconstruction/bshavok/hkReferencedObject.cpp (marked MIT for its community declarations; the lock state is original there), whose 0xaa2ab0 sets the same member.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // Recipe reason: Havok is built with the older compiler and without exceptions.

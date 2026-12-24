@@ -4,6 +4,7 @@
 // BShkbHkxDB, DBData, hkLoader: STANDIN EXE_RTTI; class names and bases from the type information, only the members the constructor sets
 // BShkbHkxDB::DBData::DBData: GUESS(low); the function that stores the table of the class
 // unk10, unk20: GUESS(low); the merged deleting destructor of the class, 0xbc6cd0, gives the size 0x28
+// hkReferencedObject, EmptyArray: from bshavok/hkbAnimationBindingWithTriggers_af9940.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -8,14 +8,14 @@
 
 // Default values of a bone entry: no bone index, the second axis in both vectors, 180 (presumably an angle limit
 // in degrees), 0.05 twice (presumably gains) and the flag set.
-BSLookAtModifier::Bone* BSLookAtResetBone(BSLookAtModifier::Bone* a_bone)
+LookAtBonebb9bb0* BSLookAtResetBone(LookAtBonebb9bb0* a_bone)
 {
     const __m128 axis = _mm_setr_ps(0.0f, 1.0f, 0.0f, 0.0f);  // the entry holds four-float SSE vectors
     a_bone->index = -1;
     a_bone->unk10 = axis;
-    a_bone->unk20 = kBits180;
-    a_bone->unk24 = kBits005;
-    a_bone->unk28 = kBits005;
+    a_bone->unk20 = kDefaultUnk20;
+    a_bone->unk24 = kDefaultGain;
+    a_bone->unk28 = kDefaultGain;
     a_bone->unk2C = 1;
     a_bone->unk30 = axis;
     return a_bone;

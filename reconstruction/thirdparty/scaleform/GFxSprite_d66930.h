@@ -43,7 +43,7 @@ public:
 
     virtual void Slot00();
 
-    // Virtual slot 0x52 in the image, the one GFxMovieRoot::SetPlayState calls; declared as a plain member here.
+    // The function GFxMovieRoot::SetPlayState calls on a sprite.
     void SetPlayState(GFxMovie::PlayState a_state);  // compared: 0xd66930
 
     // True when the flag kUnloaded is set.

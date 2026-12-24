@@ -11,7 +11,7 @@
 // root (a guess). Nothing happens without a movie root.
 void Characterdd97a0::Functiondd97a0()
 {
-    bool state = static_cast<bool>((flagsE8 >> 3) & 1u);
+    bool state = static_cast<bool>((flagsE8 >> kFlag08Bit) & 1u);
     GFxMovieRoot* movie = Slot15();
     if (movie) {
         for (std::uint32_t i = 0; i < childCount; ++i) {
@@ -19,9 +19,9 @@ void Characterdd97a0::Functiondd97a0()
             if (childPtr) {
                 GFxChild* child = static_cast<bool>((childPtr->flags96 >> 7) & 1u) ? childPtr : nullptr;
                 if (child) {
-                    bool set = static_cast<bool>((flagsE8 >> 3) & 1u) || state;
+                    bool set = static_cast<bool>((flagsE8 >> kFlag08Bit) & 1u) || state;
                     std::uint32_t childFlags = child->flagsE8;
-                    child->flagsE8 = set ? (childFlags | 8u) : (childFlags & ~8u);
+                    child->flagsE8 = set ? (childFlags | kFlag08) : (childFlags & ~kFlag08);
                     child->Slot4A();
                     bool input = static_cast<bool>((child->flagsE8 >> 0x13) & 1u);
                     int kind = child->Slot49(input);
@@ -38,7 +38,7 @@ void Characterdd97a0::Functiondd97a0()
 // The same for flag 4, with the other notification.
 void Characterdd97a0::Functiondd98d0()
 {
-    bool state = static_cast<bool>((flagsE8 >> 2) & 1u);
+    bool state = static_cast<bool>((flagsE8 >> kFlag04Bit) & 1u);
     GFxMovieRoot* movie = Slot15();
     if (movie) {
         for (std::uint32_t i = 0; i < childCount; ++i) {
@@ -46,9 +46,9 @@ void Characterdd97a0::Functiondd98d0()
             if (childPtr) {
                 GFxChild* child = static_cast<bool>((childPtr->flags96 >> 7) & 1u) ? childPtr : nullptr;
                 if (child) {
-                    bool set = static_cast<bool>((flagsE8 >> 2) & 1u) || state;
+                    bool set = static_cast<bool>((flagsE8 >> kFlag04Bit) & 1u) || state;
                     std::uint32_t childFlags = child->flagsE8;
-                    child->flagsE8 = set ? (childFlags | 4u) : (childFlags & ~4u);
+                    child->flagsE8 = set ? (childFlags | kFlag04) : (childFlags & ~kFlag04);
                     child->Slot4B();
                     bool input = static_cast<bool>((child->flagsE8 >> 0x13) & 1u);
                     int kind = child->Slot49(input);

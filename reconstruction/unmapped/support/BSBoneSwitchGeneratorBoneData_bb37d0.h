@@ -5,6 +5,7 @@
 // variableBindingSet, cachedBindables, areBindablesCached: CRASHLOGGER_PDB(59818@2026.10.24); as the merged hkbNode.h has them
 // BSBoneSwitchGeneratorBoneData::BSBoneSwitchGeneratorBoneData, hkbBindable::hkbBindable: GUESS(low); the function that stores the table of the class
 // unk30, unk38: GUESS(low)
+// hkReferencedObject, EmptyArray: from bshavok/hkbAnimationBindingWithTriggers_af9940.h; hkBool: from bshavok/hkBool.h; labelled there
 // Both classes are declared again: the merged BSBoneSwitchGeneratorBoneData_bb3990.h and hkbNode.h have no hkbBindable default constructor, and neither can stand beside the hkReferencedObject used here.
 #pragma once
 
