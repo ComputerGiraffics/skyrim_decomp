@@ -32,8 +32,8 @@ A bot on a machine with fewer than 8 logical cores leaves a PR that changes more
 later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
 limit, and anything that is not a number is ignored.
 
-A large PR is reviewed in batches, one model call each: up to 120 functions with Claude, and 40 with `codex` or `agy`,
-where larger batches have not been measured. A Claude review that stands in for `codex` keeps the batches of 40.
+A large PR is reviewed in batches, one model call each: 40 functions with `codex` or `agy`, where larger
+batches have not been measured, and up to 120 in a desktop session.
 Every call pays again for the fixed instructions, so larger batches cost less per function, but one reviewer then
 judges more functions. To choose the number yourself, for any reviewer, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
 
@@ -116,9 +116,12 @@ GitHub reports Maintain as `permission: write` with `role_name: maintain`, so
 Set `SR_BOT_SERVICE_CONFIG` or use `--config FILE` on every command to choose a
 different config file. The generated service captures the installation PATH. Set
 `extra_env.PATH` in the config to override it. Put any other environment settings
-in `[extra_env]`, such as `SR_REVIEW_BACKEND` (`codex`, `claude`, or `agy`) and
+in `[extra_env]`, such as `SR_REVIEW_BACKEND` (`codex` or `agy`) and
 `SR_REVIEW_MODEL` (for example `gemini-4-neon-high` with `agy`; any model used
 for live acceptance must still be admitted in [verification.md](verification.md)).
+The bot refuses `SR_REVIEW_BACKEND = "claude"` and never falls back to the Claude CLI: a few such reviews used up a
+large part of a plan's usage limit. To review with Claude, take
+[one PR from a desktop session](#one-pr-from-a-desktop-session).
 An optional `low_disk_hook` runs before startup as a command and argument list.
 
 To enable automatic deployment, use a clean separate source checkout and set
@@ -190,10 +193,9 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
-When Claude reports a used-up usage limit with a reset time, Claude reviews stop until a minute after that time (at most
-6 hours, then Claude is asked again). A PR that waits for a review is not tried before then, or for 2 hours if that is
-sooner; with Codex as the first reviewer it waits for whichever is back first. Any other account failure pauses that
-reviewer, Claude or Codex, for 30 minutes. The `agy` backend has no pause.
+When Codex reports an account or capacity failure (out of credits, rate limit, expired login), or its binary is missing,
+its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. A timeout makes only
+that PR wait. The `agy` backend has no pause.
 
 ### One PR from a desktop session
 

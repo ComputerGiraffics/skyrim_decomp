@@ -967,6 +967,18 @@ class CompactHeaderTests(LintTests):
             self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.compact(header.replace(f'// {line}\n', ''))), repo)
             self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'), repo)
 
+    def test_a_subversion_revision_is_a_label_for_gameswf_only(self):
+        label = 'COMMUNITY(tu-testbed/gameswf@r1714, public-domain)'
+        self.assertEqual(lint.COMMUNITY_LABEL.match(label).group(2), 'r1714')
+        line = lint.OTHER_LIBRARIES['tu-testbed/gameswf'][0]
+        self.copy_licence('licenses/gameswf-r1714.txt')
+        header = HEADER.replace('// Widget, Get, value: GUESS(low)', f'// {line}\n// Widget, Get, value: {label}')
+        self.assertEqual(self.compact(header), [])
+        for bad in (label.replace('tu-testbed/gameswf', 'madler/zlib'), label.replace('r1714', 'r'),
+                    label.replace('r1714', 'r17a')):
+            self.assertIsNone(lint.COMMUNITY_LABEL.match(bad), bad)
+            self.assertTrue(self.compact(header.replace(label, bad)), bad)
+
     def test_the_libpng_line_is_the_one_provenance_gives(self):
         line, _path, _copyright = lint.OTHER_LIBRARIES['pnggroup/libpng']
         self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'))

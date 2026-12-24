@@ -75,7 +75,6 @@ import tempfile
 import threading
 import time
 import traceback
-import zoneinfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bounded_run  # noqa: E402
@@ -134,14 +133,15 @@ MAPPING_CHECKS = ('mapping', 'pr-check / mapping')
 SCOPE_CHECKS = ('scope', 'pr-check / scope')
 CHECK_JOBS = ('check', 'Infrastructure checks / check')
 REVIEW_MODEL = 'gpt-6.1-terra'
-# Fallback reviewer when codex fails for an account or capacity reason; read-only tools only.
-CLAUDE_BIN = shutil.which('claude') or str(Path.home() / '.local/bin/claude')
-CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-6'
+CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-6'  # the default of the `session` backend
 AGY_BIN = shutil.which('agy') or 'agy'
 AGY_REVIEW_MODEL = 'gemini-4-neon-high'
 AGY_EFFORT_SUFFIX = re.compile(r'-(?:low|medium|high|xhigh|max)$')
 # `session` starts no program: the prompt goes to a file and a reviewer subagent of a desktop session answers it.
-REVIEW_BACKENDS = ('codex', 'claude', 'agy', 'session')
+REVIEW_BACKENDS = ('codex', 'agy', 'session')
+CLAUDE_CLI_REFUSED = ('the bot does not review through the Claude CLI: a few reviews can use up a large part of a plan\'s '
+                      'usage limit. Set SR_REVIEW_BACKEND to codex or agy, or review one PR at a time from a desktop '
+                      'session with `python3 tools/pr_bot_service.py session NUMBER` (docs/pr-bot-service.md)')
 SESSION_POLL = 2  # seconds between looks for a session reviewer's answer
 # Session-only read-only permissions for headless `agy`: allow workspace + `.local/` reads, deny writes/shell/net/MCP.
 AGY_SETTINGS = json.dumps({
@@ -153,16 +153,13 @@ AGY_SETTINGS = json.dumps({
 }, separators=(',', ':'))
 # One review call is bounded by the model's context and the call timeout, so a big PR is reviewed in
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
-REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'claude': 120, 'agy': 40, 'session': 120}  # 120 was measured with Claude only
+REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'agy': 40, 'session': 120}  # 120 was measured with Claude only
 REVIEW_CHUNK_WORKERS = 6
 FNV_INDEX = '.local/analysis/fnv_index.jsonl'
-CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure that names no reset time
-CLAUDE_RETRY_WAIT = 20  # seconds before the one retry of a Claude call that failed on a busy server
+CODEX_PAUSE = 1800  # seconds codex is skipped after an account failure
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
                              r'\bauth\b|authentication|token expired|not authenticated|hit your (?:(?!token|context)[\w.-]+ ){0,4}limit', re.I)
-# The account failures that pass within seconds; a used-up limit or a missing sign-in does not.
-SERVER_BUSY = re.compile(r'overloaded|too many requests|\b(?:429|503|529)\b', re.I)
 CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
 
 
@@ -171,53 +168,6 @@ def review_chunk_size(value):
     from 1 up."""
     text = str(value or '').strip()
     return int(text) if text.isascii() and text.isdigit() and int(text) else None
-
-
-def claude_failure(result, failure):
-    """Why a Claude call failed, in the CLI's own words: its reported error, else its last output line."""
-    if failure:
-        return failure
-    tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
-    return tail[-1][:200] if tail else result.returncode
-
-
-# "You've hit your 5-hour limit · resets 3:40am (America/New_York)"; a weekly limit also names the date.
-LIMIT_RESET = re.compile(r'hit your [^\n]{0,40}?limit\b[^\n]{0,20}?\bresets (?:at )?'
-                         r'(?:(?P<month>[a-z]{3}) (?P<day>\d{1,2})(?:,| at) )?'
-                         r'(?P<hour>\d{1,2})(?::(?P<minute>\d\d))?(?P<half>am|pm)(?: \((?P<zone>[\w/+-]+)\))?', re.I)
-MONTHS = ('jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec')
-LIMIT_SLACK = 60  # seconds after the stated reset before Claude is asked again
-LIMIT_JUST_PASSED = 600  # a stated time this recently gone is the reset just passed, not tomorrow's
-LIMIT_PAUSE_CAP = 6 * 3600  # a weekly limit is probed this often: the operator may have changed the account
-
-
-def claude_pause(said, now):
-    """Seconds to skip Claude after it said `said` at `now`: until the reset time it gives, else CODEX_PAUSE."""
-    match = LIMIT_RESET.search(said)
-    if not match:
-        return CODEX_PAUSE
-    try:
-        zone = zoneinfo.ZoneInfo(match['zone']) if match['zone'] else None
-    except (zoneinfo.ZoneInfoNotFoundError, ValueError, OSError):
-        zone = None  # Windows Python has no zone data; the CLI names this machine's own zone, so local time is right
-    try:
-        hour = int(match['hour'])
-        if not 1 <= hour <= 12:
-            return CODEX_PAUSE
-        # Naive local time without a zone: timestamp() then applies the machine's own rules, daylight saving included.
-        today = datetime.datetime.fromtimestamp(now, zone)
-        reset = today.replace(hour=hour % 12 + (12 if match['half'].lower() == 'pm' else 0),
-                              minute=int(match['minute'] or 0), second=0, microsecond=0)
-        if match['month']:
-            reset = reset.replace(month=MONTHS.index(match['month'].lower()) + 1, day=int(match['day']))
-            near = [reset.replace(year=reset.year + n) for n in (-1, 0, 1)]
-        else:
-            near = [reset + datetime.timedelta(days=n) for n in (-1, 0, 1)]
-        # The first of them that is not long gone: read just after midnight, 11:59pm is yesterday's.
-        wait = next(w for w in (at.timestamp() - now for at in near) if w >= -LIMIT_JUST_PASSED)
-    except (ValueError, OverflowError, OSError):
-        return CODEX_PAUSE  # not a date or time
-    return min(wait + LIMIT_SLACK, LIMIT_PAUSE_CAP) if wait > -LIMIT_SLACK else CODEX_PAUSE
 
 
 def codex_diagnostic(stderr, prompt):
@@ -384,6 +334,8 @@ EXPOSURE = ("Exposure authorization: docs/authorizations.md, Notes, profile `cla
 
 def review_backend_name(value=None):
     name = (value or 'codex').strip().lower()
+    if name == 'claude':
+        raise ValueError(CLAUDE_CLI_REFUSED)
     if name not in REVIEW_BACKENDS:
         raise ValueError(f'unknown review backend {value!r}; expected one of {", ".join(REVIEW_BACKENDS)}')
     return name
@@ -3131,7 +3083,7 @@ class Bot:
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
         self.config = {**dict(model_timeout=3000, review_effort='high',
                             review_chunk=review_chunk_size(os.environ.get('SR_REVIEW_CHUNK')),
-                            review_backend=review_backend_name(os.environ.get('SR_REVIEW_BACKEND')),
+                            review_backend=self.configured_backend(dry_run),
                             review_model=os.environ.get('SR_REVIEW_MODEL', '').strip(),
                             require_self_review=os.environ.get('SR_REQUIRE_SELF_REVIEW', '1') != '0',
                             allow_self_review_v1=os.environ.get('SR_ALLOW_SELF_REVIEW_V1', '1') != '0',
@@ -3146,7 +3098,6 @@ class Bot:
         self.step_posts = {}  # PR -> time of its last posted step, shared by every slot
         self.used = threading.local()  # the reviewer of this thread's latest review
         self.codex_paused_until = [0.0]  # shared by every slot: one dead account is skipped by all of them
-        self.claude_paused_until = [0.0]
         self.carry_targets = {}  # revision -> RVAs with a published target hash there, for the comment-only carry
         self.demand = [0]  # shared by every slot: PRs the poll has ready to run but no free slot for
         self.record_waits = {}  # (PR, head) -> (time of the next record retry, delay); shared by the slots
@@ -3490,69 +3441,12 @@ class Bot:
                 retry = None
         return GhFailure(f'{kind}: {line}' if line else f'gh failed ({kind})', kind, retry)
 
-    def claude_call(self, model, prompt, out, argv):
-        """One Claude call, made once more after a short wait when the server was only busy.
-
-        A failed call stops this PR's review, and most such failures pause the reviewer for every slot too, so one
-        that passes within seconds is worth a second try.
-        The log line carries Claude's own words, which the pause message does not.
-        """
-        for last in (False, True):
-            result = self.model_call('claude', model, None, prompt, out, argv)
-            reply, failure = pr_bot_usage.claude_reply(result.stdout)
-            if result.returncode == 0 and not failure:
-                return result
-            said = '\n'.join(filter(None, (failure or '', (result.stderr + b'\n' + result.stdout).decode(errors='replace'))))
-            why = str(claude_failure(result, failure))
-            busy = SERVER_BUSY.search(why)
-            if not busy and not ACCOUNT_FAILURE.search(said):
-                return result
-            retry = busy and not last
-            print(f'{stamp()} claude account or capacity error: {why}'
-                  + (f'; one retry in {CLAUDE_RETRY_WAIT} s' if retry else ''), file=sys.stderr, flush=True)
-            if not retry:
-                return result
-            time.sleep(CLAUDE_RETRY_WAIT)
-            if self.clock() < self.claude_paused_until[0]:
-                return result  # another call paused the reviewer meanwhile
-        return result
-
-    def run_claude(self, prompt, out, model=CLAUDE_REVIEW_MODEL):
-        if self.clock() < self.claude_paused_until[0]:
-            raise ReviewerPaused('claude reviewer paused after a provider failure', self.claude_paused_until[0])
-        text, pause = None, CODEX_PAUSE
-        try:
-            # Without the operator's connected MCP tools and skills: the reviewer may not use them, and their
-            # descriptions alone can be over 100,000 tokens in every request.
-            result = self.claude_call(model, prompt, out, [
-                CLAUDE_BIN, '-p', '--model', model, '--tools', 'Read,Grep,Glob',
-                '--strict-mcp-config', '--disable-slash-commands',
-                '--permission-mode', 'dontAsk', '--no-session-persistence', '--output-format', 'json'])
-        except FileNotFoundError:
-            why = 'claude binary missing'
-        except subprocess.TimeoutExpired:
-            # No pause. Waiting keeps the error breaker out; the head's failure ledger still backs it off.
-            print(f'{stamp()} claude timed out; this call only', file=sys.stderr, flush=True)
-            raise Waiting('claude reviewer timed out') from None
-        else:
-            reply, failure = pr_bot_usage.claude_reply(result.stdout)
-            if result.returncode == 0 and not failure:
-                text = reply
-                Path(out).write_text(text)
-            else:
-                combined = '\n'.join(filter(None, (failure or '', (result.stderr + b'\n' + result.stdout).decode(errors='replace'))))
-                if ACCOUNT_FAILURE.search(combined):
-                    why = 'account or capacity error'
-                    pause = claude_pause(str(claude_failure(result, failure)), self.clock())
-                else:
-                    raise Stop(f'claude failed ({claude_failure(result, failure)})')
-        if text is None:
-            # Calls of one PR fail together; a busy server's short pause never cuts a known reset time short.
-            until = self.claude_paused_until[0] = max(self.claude_paused_until[0], self.clock() + pause)
-            print(f'{stamp()} claude unavailable ({why}); claude skipped for {round((until - self.clock()) / 60)} min',
-                  file=sys.stderr, flush=True)
-            raise ReviewerPaused(f'claude reviewer paused after a provider failure ({why})', until)
-        return text, model
+    @staticmethod
+    def configured_backend(dry_run):
+        """The backend `SR_REVIEW_BACKEND` names. A dry run calls no reviewer, so it accepts the refused `claude`:
+        otherwise automatic deployment would turn this revision down and leave an older one reviewing with Claude."""
+        name = os.environ.get('SR_REVIEW_BACKEND', '')
+        return 'codex' if dry_run and name.strip().lower() == 'claude' else review_backend_name(name)
 
     def run_agy(self, prompt, out, effort=None):
         model = self.config.get('review_model') or AGY_REVIEW_MODEL
@@ -3618,12 +3512,44 @@ class Bot:
                 raise Waiting(f'no usable session review for prompt {sha[:12]}' + (f' ({problem})' if problem else ''))
             time.sleep(SESSION_POLL)
 
+    def run_codex(self, prompt, out, effort=None):
+        if self.clock() < self.codex_paused_until[0]:
+            raise ReviewerPaused('codex reviewer paused after an account or capacity failure', self.codex_paused_until[0])
+        model = self.config.get('review_model') or REVIEW_MODEL
+        chosen_effort = effort or self.config['review_effort']
+        try:
+            # --json puts the token counts on stdout, and the errors there too instead of on stderr.
+            result = self.model_call('codex', model, chosen_effort, prompt, out, [
+                'codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
+                model, '-c', f'model_reasoning_effort="{chosen_effort}"', '--sandbox', 'read-only',
+                '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
+                '--json', '-'])
+        except FileNotFoundError:
+            why = 'codex binary missing'
+        except subprocess.TimeoutExpired:
+            # No pause. Waiting keeps the error breaker out; the head's failure ledger still backs it off.
+            print(f'{stamp()} codex timed out; this call only', file=sys.stderr, flush=True)
+            raise Waiting('codex reviewer timed out') from None
+        else:
+            if result.returncode == 0:
+                return Path(out).read_text(), 'codex' if model == REVIEW_MODEL else model
+            stderr_errors, stderr_diag = codex_diagnostic(result.stderr.decode(errors='replace'), prompt)
+            json_errors = pr_bot_usage.codex_errors(result.stdout, b'')
+            errors = stderr_errors + json_errors
+            diagnostic = '\n'.join(filter(None, ('\n'.join(json_errors), stderr_diag)))
+            if not ACCOUNT_FAILURE.search(diagnostic):
+                raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
+            why = errors[-1][:200] if errors else 'account or capacity error'
+        until = self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
+        print(f'{stamp()} codex unavailable ({why}); codex skipped for {CODEX_PAUSE // 60} min', file=sys.stderr, flush=True)
+        raise ReviewerPaused(f'codex reviewer paused after a provider failure ({why})', until)
+
     def run_model(self, prompt, out, effort=None):
-        """One review via the configured backend (`codex` with Claude fallback, `claude`, `agy`, or `session`).
+        """One review via the configured backend (`codex`, `agy`, or `session`); no other one stands in for it.
 
         A review verdict or malformed output is never a failure here; only the invocation is judged. An account or
-        capacity failure (or a missing binary) pauses that reviewer for every slot; a timeout is a property of the
-        one request, so it only moves this call to the other reviewer."""
+        capacity failure of codex (or a missing binary) pauses it for every slot; a timeout is a property of the one
+        request, so only this PR waits."""
         if self.dry_run:
             raise WouldSpend('review')
         backend = review_backend_name(self.config.get('review_backend'))
@@ -3632,49 +3558,8 @@ class Bot:
             Path(out).write_text(text, encoding='utf-8')
         elif backend == 'agy':
             text, reviewer = self.run_agy(prompt, out, effort=effort)
-        elif backend == 'claude':
-            text, reviewer = self.run_claude(prompt, out, model=self.config.get('review_model') or CLAUDE_REVIEW_MODEL)
         else:
-            codex_model = self.config.get('review_model') or REVIEW_MODEL
-            chosen_effort = effort or self.config['review_effort']
-            text, reviewer = None, ('codex' if codex_model == REVIEW_MODEL else codex_model)
-            if self.clock() >= self.codex_paused_until[0]:
-                pause = True
-                try:
-                    # --json puts the token counts on stdout, and the errors there too instead of on stderr.
-                    result = self.model_call('codex', codex_model, chosen_effort, prompt, out, [
-                        'codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
-                        codex_model, '-c', f'model_reasoning_effort="{chosen_effort}"', '--sandbox', 'read-only',
-                        '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
-                        '--json', '-'])
-                except FileNotFoundError:
-                    why = 'codex binary missing'
-                except subprocess.TimeoutExpired:
-                    why, pause = 'codex timed out', False
-                else:
-                    if result.returncode == 0:
-                        text = Path(out).read_text()
-                    else:
-                        stderr_errors, stderr_diag = codex_diagnostic(result.stderr.decode(errors='replace'), prompt)
-                        json_errors = pr_bot_usage.codex_errors(result.stdout, b'')
-                        errors = stderr_errors + json_errors
-                        diagnostic = '\n'.join(filter(None, ('\n'.join(json_errors), stderr_diag)))
-                        if not ACCOUNT_FAILURE.search(diagnostic):
-                            raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
-                        why = errors[-1][:200] if errors else 'account or capacity error'
-                if text is None:
-                    if pause:
-                        self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
-                    skipped = f'codex skipped for {CODEX_PAUSE // 60} min' if pause else 'this call only'
-                    print(f'{stamp()} codex unavailable ({why}); {skipped}', file=sys.stderr, flush=True)
-            if text is None:
-                try:
-                    text, reviewer = self.run_claude(prompt, out, model=CLAUDE_REVIEW_MODEL)
-                except ReviewerPaused as exc:
-                    # Codex is the first choice here, so the PR waits for whichever of the two is back first.
-                    if self.clock() >= self.codex_paused_until[0]:
-                        raise Waiting(str(exc)) from None
-                    raise ReviewerPaused(str(exc), min(exc.until, self.codex_paused_until[0])) from None
+            text, reviewer = self.run_codex(prompt, out, effort=effort)
         print(f'{stamp()} reviewer: {reviewer}', file=sys.stderr, flush=True)
         self.used.reviewer = reviewer
         return text
@@ -4860,9 +4745,20 @@ class Bot:
         raise Stop('push of the merge kept losing the race; retry next tick')
 
     def reports_present(self, tag, verdicts):
-        """True when this slot's tree holds a comparator report for every function the cached Mac verdict names."""
-        return all(next(self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{int(r):x}/report.json'), None)
-                   for r in verdicts)
+        """True when this slot's tree holds a comparator report for every function the cached Mac verdict names.
+
+        A cached `pass` needs a passing one. A compare that stopped before it isolated the static helpers leaves only
+        failed reports, and with those a full review was paid for before every record was refused (#4500).
+        """
+        def usable(rva, verdict):
+            for report in self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{int(rva):x}/report.json'):
+                try:
+                    if verdict != 'pass' or json.loads(report.read_text(encoding='utf-8')).get('result') == 'pass':
+                        return True
+                except (OSError, ValueError, AttributeError):
+                    pass  # an unreadable report proves nothing
+            return False
+        return all(usable(rva, verdict) for rva, verdict in verdicts.items())
 
     def adopt_reports(self, tag, verdicts):
         """Copy the PR head's comparator tasks from the slot tree that ran them; True when this tree then has them.
@@ -5013,17 +4909,14 @@ class Bot:
                          cwd=tree, check=False, timeout=300).stdout.decode(errors='replace').strip()
                 for batch in bounded_run.batches(files)]
         backend = review_backend_name(self.config.get('review_backend'))
-        index = self.fnv_index_readable(backend)
+        index = (tree / FNV_INDEX).is_file()
         gap = 'the note "FNV index not available on this host" on the first function only. '
-        # The prompt written for Codex also goes to Claude when Codex is unavailable.
-        refused = (f'If that read is refused, do not try again, and do not reject for it: record it once, as {gap}'
-                   if index and backend == 'codex' and not self.fnv_index_readable('claude') else '')
         out += ['', '## Mechanical readiness lint (tools/lint_review_readiness.py on the unit files)',
                 '\n'.join(filter(None, lint)) or 'clean',
                 '', '## Body origin (tools/check_origin.py)',
                 *self.body_origin([f for f in sorted(files) if changed is None or f in changed], old_flags),
                 '', '## Private reading', f'Function packs: {", ".join(packs) or "none found"}.',
-                (f'For the provenance comparison read {FNV_INDEX} and the pinned FNV source files it identifies. {refused}'
+                (f'For the provenance comparison read {FNV_INDEX} and the pinned FNV source files it identifies.'
                  if index else
                  f'The file {FNV_INDEX} cannot be read on this host: do not look for it. Everything else in checklist '
                  'item 2 applies unchanged: compare an FNV function that a pack lists where its source opens, and '
@@ -5039,12 +4932,6 @@ class Bot:
                    'no adaptation; "unverified" alone is not a ground to reject.' if index else
                    'the missing index or "unverified" alone is not a ground to reject.')]
         return '\n'.join(out)
-
-    def fnv_index_readable(self, backend):
-        """Whether `backend` can open the FNV index. The Claude CLI refuses a file outside its working directory,
-        also behind a link inside it, and each reviewer that was sent there anyway spent turns on the refusals."""
-        path = self.tree / FNV_INDEX
-        return path.is_file() and (backend != 'claude' or path.resolve().is_relative_to(self.tree.resolve()))
 
     def body_origin(self, files, old_flags=()):
         """Lines for the runbook's provenance item, which starts from the list of bodies like a community one.
@@ -10576,8 +10463,8 @@ def main(argv=None):
     if not a.poll and not (a.dry_run and a.command is None) and (a.command != 'pr' or not a.number):
         p.error('give `pr NUMBER` or --poll')
     standalone_dry_run = a.dry_run and a.command is None
-    bot = Bot(root=a.root, work=a.work, dry_run=a.dry_run, host1=a.host1)
     try:
+        bot = Bot(root=a.root, work=a.work, dry_run=a.dry_run, host1=a.host1)
         bot.authenticate()
     except GhFailure as exc:
         print(f'pr-bot: {exc}', file=sys.stderr)

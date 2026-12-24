@@ -458,3 +458,16 @@ Third-party skills import (PR #572, recorded by an Engineer). lemiur, author of 
 - **Gemini 4 Neon** (`gemini-4-neon-xhigh`, `gemini-4-neon-high`, `gemini-4-neon-medium`): admitted for any review (ordinary, delta and full) and for the strong duties (confirmation of non-Opus escalations, and reviews of comparator, validator, verifier and acceptance-rule changes).
 - **Gemini 4 Hydrogen** (`gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`, `gemini-4-hydrogen-medium`): admitted for ordinary, delta and full reviews (strong duties remain with Gemini 4 Neon, Sonnet, Sol or Opus).
 Admitted by maintainer decision WITHOUT a calibration, as Sol and Sonnet were; no calibration pass or parity claim is made. Limits: Reviewer independence is per run; nothing game-derived is published; and the deterministic two-host comparator evidence, validator, lint and definition of a match are unchanged.
+
+### gameswf and FaceGenBaseLibrary as sources (#4386, 2026-12-24)
+
+Decided 2026-12-24 by maintainer Staff-Member in
+[#4386](https://github.com/Mudcrab-Team/skyrim_decomp/issues/4386). The source of gameswf (public domain, Subversion
+r1714) and of FaceGenBaseLibrary (MIT, `b114073e`, `source/LibFgBase` only) may be read and adapted from. Both are an
+**exception to "in the target"** (the section on permissive libraries): neither library is shown to be in the image.
+
+- gameswf is related on its author's word only (his page calls Scaleform GFx a commercial fork), FaceGenBaseLibrary
+  only as a probable later rewrite. Neither is evidence about the target; only a byte match is acceptance.
+- For gameswf only files covered by the author's public domain dedication; a file with another notice or from someone
+  else is left out.
+- Scaleform's own SDK source stays forbidden, as does any other proprietary or leaked code.

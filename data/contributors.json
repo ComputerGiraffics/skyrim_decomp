@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 148,
-      "matched_bytes": 5642
+      "verified_matches": 570,
+      "matched_bytes": 65294
     },
     "brekembe": {
       "handle": "brekembe",
@@ -61,8 +61,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 425,
-      "matched_bytes": 31451
+      "verified_matches": 423,
+      "matched_bytes": 30945
     },
     "buffgwen725-afk": {
       "handle": "buffgwen725-afk",
@@ -250,8 +250,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2221,
-      "matched_bytes": 114219
+      "verified_matches": 2099,
+      "matched_bytes": 111118
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -286,8 +286,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 31098,
-      "matched_bytes": 1577671
+      "verified_matches": 30985,
+      "matched_bytes": 1551945
     },
     "struggle387": {
       "handle": "struggle387",
@@ -331,8 +331,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2378,
-      "matched_bytes": 234639
+      "verified_matches": 2958,
+      "matched_bytes": 247103
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -394,8 +394,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5061,
-      "matched_bytes": 707647
+      "verified_matches": 5060,
+      "matched_bytes": 707633
     }
   }
 }

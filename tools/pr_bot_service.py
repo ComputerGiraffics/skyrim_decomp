@@ -208,11 +208,11 @@ def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which)
                         '--global, or GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL '
                         'under [extra_env]')
     backend = env.get('SR_REVIEW_BACKEND', '').strip().lower() or 'codex'
-    if backend not in ('codex', 'claude', 'agy'):
-        problems.append(f'SR_REVIEW_BACKEND must be one of codex, claude, agy (got {backend!r})')
-    elif backend == 'codex':
-        if not any(which(cli, path=env.get('PATH')) for cli in ('codex', 'claude')):
-            problems.append('a reviewer CLI (codex or claude) is missing from the service PATH')
+    if backend == 'claude':
+        from pr_bot import CLAUDE_CLI_REFUSED
+        problems.append(CLAUDE_CLI_REFUSED)
+    elif backend not in ('codex', 'agy'):
+        problems.append(f'SR_REVIEW_BACKEND must be one of codex, agy (got {backend!r})')
     elif not which(backend, path=env.get('PATH')):
         problems.append(f'reviewer CLI ({backend}) is missing from the service PATH')
     try:

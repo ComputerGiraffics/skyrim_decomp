@@ -748,9 +748,14 @@ class ProcessTests(unittest.TestCase):
         bot = pr_bot.Bot(self.work, work=self.work / 'w')
         report = bot.tree / '.local/tasks/prbot-7-aaaaaaaa-0/attempts/001/0x10/report.json'
         report.parent.mkdir(parents=True)
-        report.write_text('{}')
+        report.write_text('{"result": "pass"}')
         self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
         self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass', '32': 'pass'}))
+        for text in ('{"result": "fail"}', '{}', '[]', '{cut'):
+            with self.subTest(text=text):
+                report.write_text(text)
+                self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
+                self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'fail'}))
 
     def test_a_new_head_after_a_conflict_is_processed_normally(self):
         bot = FakeBot(self.work)
@@ -2478,30 +2483,12 @@ class ReviewContextTests(unittest.TestCase):
         index = self.tree / pr_bot.FNV_INDEX
         index.parent.mkdir(parents=True)
         index.write_text('{}\n')
-        for backend in ('codex', 'claude'):
+        for backend in ('codex', 'session'):
             self.bot.config['review_backend'] = backend
             text = self.context()
             self.assertIn(self.READ_INDEX, text)
             self.assertNotIn(self.NO_INDEX, text)
             self.assertIn('a clean body origin report plus your own spot check of the FNV index is enough', text)
-
-    def test_claude_is_not_sent_to_an_index_outside_its_working_directory(self):
-        refused = 'If that read is refused, do not try again, and do not reject for it: record it once, as ' + self.NO_INDEX
-        with tempfile.TemporaryDirectory() as other:
-            (Path(other) / 'fnv_index.jsonl').write_text('{}\n')
-            link = (self.tree / pr_bot.FNV_INDEX).parent
-            if sys.platform == 'win32':
-                import _winapi
-                _winapi.CreateJunction(other, str(link))  # as the bot links it; needs no symlink privilege
-            else:
-                link.symlink_to(other, target_is_directory=True)
-            self.addCleanup(link.rmdir if sys.platform == 'win32' else link.unlink)
-            for backend, sent, warned in (('codex', True, True), ('agy', True, False), ('claude', False, False)):
-                with self.subTest(backend=backend):
-                    self.bot.config['review_backend'] = backend
-                    text = self.context()
-                    self.assertEqual((self.READ_INDEX in text, refused in text), (sent, warned))
-                    self.assertEqual(self.NO_INDEX in text, backend != 'agy')
 
     def test_the_runbook_checklist_is_read_from_the_runbook_not_copied(self):
         text = pr_bot.runbook_checklist(ROOT)
