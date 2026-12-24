@@ -31,6 +31,7 @@ struct hkpCdBody
 static_assert(offsetof(hkpCdBody, shapeKey) == 0x08, "hkpCdBody::shapeKey offset");
 static_assert(offsetof(hkpCdBody, parent) == 0x18, "hkpCdBody::parent offset");
 
+// A whole body of the world. Partial view: only its first part is declared, and hkpLinkedCollidable_b3df90.h has the full size.
 struct hkpCollidable : hkpCdBody
 {
 };

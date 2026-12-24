@@ -11,7 +11,7 @@
 #include "../../bshavok/hkBool.h"
 
 // An open-addressed hash map from one word to another. It hashes the key as it is, where hkMapBase_ac5550 first
-// drops the low bits of its key.
+// drops the low bits of its key. Probably the same map as hkMapBase_ac4a10 in hkMapBase_ac49e0.h.
 class hkMapBase_ac55d0
 {
 public:

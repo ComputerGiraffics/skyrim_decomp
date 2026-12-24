@@ -5,7 +5,8 @@
 // Adapted bodies: none.
 #include "SideBar_15fc0d0.h"
 
-// Hides the item at the index and, for one of the first nine items, lowers the counter at 0xC4.
+// Only for an index outside the list: hides the item found there and, below nine, lowers the counter at 0xC4. An index
+// inside the list does nothing, which is presumably the wrong way round.
 // Does nothing when the item is hidden already.
 void SideBar::Function15fc0d0(std::int32_t a_index)
 {

@@ -36,6 +36,7 @@ class GFxEditTextCharacter
 {
 public:
     // Sets or clears one flag of the editor. It fills slot 0x62 of the table at 0x1a2fd20, so it is virtual in the image.
+    // Declared as a plain member, because nothing is known of the slots before it.
     void Functiond9c130(bool a_set);  // compared: 0xd9c130
 
     std::uint8_t       unk000[0x118];  // 000

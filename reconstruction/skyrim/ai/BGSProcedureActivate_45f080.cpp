@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the dispatch on the owner's state follows the merged unit reconstruction/skyrim/ai/BGSProcedureActivateExecState_45f430.cpp
 // SPDX-License-Identifier: CC0-1.0
 // 0x45f080 BGSProcedureActivate::Slot0C
-// Adapted bodies: the owner state dispatch from reconstruction/skyrim/ai/BGSProcedureActivateExecState_45f430.cpp (BGSProcedureActivateExecState::Process)
+// Adapted bodies: HasReadyTarget and the owner state dispatch, from reconstruction/skyrim/ai/BGSProcedureActivateExecState_45f430.cpp (BGSProcedureActivateExecState::Process)
 #include "BGSProcedureActivate_45f080.h"
 
 // Whether the state has all three of its objects and the activation can go ahead.

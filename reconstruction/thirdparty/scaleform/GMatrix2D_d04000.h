@@ -19,6 +19,7 @@ public:
 using GPointF = GPoint<float>;
 static_assert(sizeof(GPointF) == 0x8, "GPointF size");
 
+// The merged GMatrix2D.h has the same layout but does not declare this function.
 class GMatrix2D
 {
 public:

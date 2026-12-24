@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh.json
 // Recipe reason: Havok is built with the older compiler, without exceptions and with fast floating point; the distance comparison has no unordered-result check.
 // 0xc81990 hkpSphereSphereAgent::staticGetPenetrations
-// Adapted bodies: none
+// Adapted bodies: LengthSquared3, treated as adapted: the sum has the order of Dot3 in the merged unmapped/support/AlignedDotVector.h
 // distanceSquared, radiusSum: GUESS(low)
 #include "hkpSphereSphereAgent_c81990.h"
 

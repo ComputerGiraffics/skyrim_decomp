@@ -24,7 +24,8 @@ private:
     void Resize(std::int32_t a_numSlots);  // callee at 0xac5af0
 };
 
-// The map with plain integer keys: its insert function (0xac54c0) hashes all low bits of a key.
+// The map with plain integer keys: its insert function (0xac54c0) hashes all low bits of a key. Probably the map whose check
+// function is in hkMapBase_ac55d0.h; that is not certain, so each has its own class.
 class hkMapBase_ac4a10
 {
 public:

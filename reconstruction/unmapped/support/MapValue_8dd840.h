@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: written from the pinned image listing; the pointer assignment has the shape of the merged bsscript/SkyrimVM_9d7250.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSmartPointer, BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shared bscore/BSTSmartPointer.h has no assignment and no IncRef
 // MapValue, MapValue::operator=: STANDIN GUESS(low); the owner is not identified, the only caller found is an insert into a hash table that keeps these values

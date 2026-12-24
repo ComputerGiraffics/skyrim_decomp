@@ -51,6 +51,7 @@ struct CharacterHandlePtrdaaa90
 class ASObjectdaaa90 : public GASObject
 {
 public:
+    // Slot 0x01 of the table. Declared as a plain member, because the merged GASObject has no virtual functions.
     void Functiondaaa90();  // compared: 0xdaaa90
 
     void*                    unk68;   // 68

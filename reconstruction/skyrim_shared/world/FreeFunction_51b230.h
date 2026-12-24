@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and sibling declarations through the included header; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and sibling declarations through the included header; fo4-private through the merged unit named below; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: written from the pinned image listing; the loop has the shape of the merged unit reconstruction/skyrim_shared/world/BGSQueuedObjectUpgrade_51c600.cpp
 // SPDX-License-Identifier: CC0-1.0
 // Function51b230, a_request, TestBit, a_flags, a_bit, kNodeReadyBit, kChildCount, kChildReadyMask, node, child, i: GUESS(low)

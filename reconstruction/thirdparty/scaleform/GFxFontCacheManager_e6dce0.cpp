@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the executable's RTTI; CommonLibSSE-NG declarations labelled below and through GHashSetBase_de8370.h).
-// Code origin: original reconstruction from the pinned image listing; the table clearing comes from GHashSetBase_de8370.h, which adapts it from CommonLibSSE-NG, and the layout of GFxFontCacheManager follows reconstruction/thirdparty/scaleform/GFxTextClipboard_d8eb20.h on contrib/batch-54 (pull request 4096, commit 7d97c9fb04, same contributor, MIT).
+// Code origin: written from the pinned image listing; the empty GFxState destructor follows the merged GFxRenderConfig_e77f20.h; the table clearing comes from GHashSetBase_de8370.h, which adapts it from CommonLibSSE-NG, and the layout of GFxFontCacheManager follows reconstruction/thirdparty/scaleform/GFxTextClipboard_d8eb20.h on contrib/batch-54 (pull request 4096, commit 7d97c9fb04, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xe6dce0 GFxFontCacheManager::~GFxFontCacheManager

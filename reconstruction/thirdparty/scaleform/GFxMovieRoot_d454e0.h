@@ -35,6 +35,7 @@ struct LevelEntryd487e0
 };
 static_assert(sizeof(LevelEntryd487e0) == 0x10, "LevelEntryd487e0 size");
 
+// Partial view up to the timers. The merged unmapped/support/GFxMovieRoot.h keeps the levels and the timers inside unnamed bytes.
 class GFxMovieRoot
 {
 public:

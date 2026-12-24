@@ -4,8 +4,8 @@
 // hkpLinkedCollidable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the type record with this name gives 0x80 as the size and 0xb3d0b0 as its clean-up function, and that one only calls the function compared here
 // hkpLinkedCollidable::CollisionEntry, agentEntry, partner, collisionEntries, hkpAgentNnEntry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCollidable, shape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the shape and the size matter here
-// unk08, DeleteLinkedCollidable, a_object, a_ptr, a_size, router: GUESS(low)
-// hkMemoryRouter, hkMemoryAllocator, allocator58, g_hkMemoryRouterTlsSlot, TlsGetValue: from bshavok/hkReferencedObjectInlineView.h, labelled there
+// unk08, DeleteLinkedCollidable, a_object, a_ptr, a_size: GUESS(low)
+// hkSizedBlock, hkSizedBlock::Free: from bshavok/hkSizedBlock.h, labelled there
 // Sharedaa2770: from bshavok/hkpUnaryAction_b50130.h, labelled there; it stands for the shape
 // hkHeapArray, ClearAndDeallocate: from bshavok/hkHeapArray_b96a60.h, labelled there
 #pragma once
@@ -14,14 +14,13 @@
 #include <cstdint>
 
 #include "bshavok/hkHeapArray_b96a60.h"
-#include "bshavok/hkReferencedObjectInlineView.h"
+#include "bshavok/hkSizedBlock.h"
 #include "bshavok/hkpUnaryAction_b50130.h"
 
 struct hkpAgentNnEntry;
 
-class hkpCollidable
+struct hkpCollidable
 {
-public:
     Sharedaa2770* shape;        // 00
     std::uint8_t  unk08[0x68];  // 08
 };
@@ -46,8 +45,7 @@ public:
     static void operator delete(void* a_ptr, std::size_t a_size)
     {
         if (a_ptr) {
-            auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
-            router->allocator58->BlockFree(a_ptr, static_cast<std::int32_t>(a_size));
+            hkSizedBlock::Free(a_ptr, a_size);
         }
     }
 

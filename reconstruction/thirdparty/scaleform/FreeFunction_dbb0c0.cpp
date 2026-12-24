@@ -16,7 +16,7 @@ void DateGetUTCDay_dbb0c0(const Calldbb0c0& a_call)
 
     // NOTE: original reads the time of the target object without a null check
     const GASDate* date = static_cast<GASDate*>(a_call.thisPtr);
-    // NOTE: original gives a negative day for times five or more days before the first day of the time count
+    // NOTE: original can give a negative day for times five or more days before the first day of the time count
     const double weekday = (static_cast<std::int32_t>(date->gmtTime / kMsPerDay) + kEpochWeekday) % 7;
     a_call.result->SetNumber(weekday);
 }
