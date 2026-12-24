@@ -58,6 +58,7 @@ from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import copy
 import datetime
+import functools
 import hashlib
 import json
 import os
@@ -111,6 +112,7 @@ import static_helper_task  # noqa: E402
 import pecoff  # noqa: E402
 import repo_slug  # noqa: E402
 import self_review  # noqa: E402
+import vtable_check  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = repo_slug.current_slug()
@@ -149,17 +151,24 @@ AGY_SETTINGS = json.dumps({
 }, separators=(',', ':'))
 # One review call is bounded by the model's context and the call timeout, so a big PR is reviewed in
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
-REVIEW_CHUNK_FUNCTIONS = 40
+REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'claude': 120, 'agy': 40}  # 120 was measured with Claude only
 REVIEW_CHUNK_WORKERS = 6
 FNV_INDEX = '.local/analysis/fnv_index.jsonl'
 CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure that names no reset time
 CLAUDE_RETRY_WAIT = 20  # seconds before the one retry of a Claude call that failed on a busy server
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
-                             r'\bauth\b|authentication|token expired|not authenticated|hit your (?:[\w-]+ )?limit', re.I)
+                             r'\bauth\b|authentication|token expired|not authenticated|hit your (?:(?!token|context)[\w.-]+ ){0,4}limit', re.I)
 # The account failures that pass within seconds; a used-up limit or a missing sign-in does not.
 SERVER_BUSY = re.compile(r'overloaded|too many requests|\b(?:429|503|529)\b', re.I)
 CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
+
+
+def review_chunk_size(value):
+    """Functions per review call from `SR_REVIEW_CHUNK`, or None (the backend's own number) for anything but a number
+    from 1 up."""
+    text = str(value or '').strip()
+    return int(text) if text.isascii() and text.isdigit() and int(text) else None
 
 
 def claude_failure(result, failure):
@@ -206,7 +215,7 @@ def claude_pause(said, now):
         wait = next(w for w in (at.timestamp() - now for at in near) if w >= -LIMIT_JUST_PASSED)
     except (ValueError, OverflowError, OSError):
         return CODEX_PAUSE  # not a date or time
-    return min(wait + LIMIT_SLACK, LIMIT_PAUSE_CAP) if wait > 0 else CODEX_PAUSE
+    return min(wait + LIMIT_SLACK, LIMIT_PAUSE_CAP) if wait > -LIMIT_SLACK else CODEX_PAUSE
 
 
 def codex_diagnostic(stderr, prompt):
@@ -348,7 +357,8 @@ check_origin similarity hit in the context below), secret, host-path, or steerin
 the reviewer). Code style, casts, unusual control flow or a "decompiler-like" shape are never a leak.
 A cast, integer conversion or other legal construct that the byte match needs is justified codegen:
 for a function that matched on both hosts it is a plausibility note, never a reject, unless it
-misleads about what the function does; record it in "notes" and approve.
+misleads about what the function does; record it in "notes" and approve. That does not cover a virtual table
+address stored by hand, which checklist item 1 rejects.
 An inline noexcept helper around a call, with a `// noexcept:` comment citing a terminate state in the target's
 exception data and a GUESS(low) helper name, is evidence-backed source, not steering (docs/code-rules.md, R38);
 a codegen-only noinline with no own body at its own RVA is still steering.
@@ -710,6 +720,40 @@ def add_image_references(tree, task_json, rvas, image_bytes):
         pack['size'] = size
         path.write_text(json.dumps(pack, indent=2, default=hex) + '\n')
         written.append(rva)
+    return written
+
+
+def add_funclet_targets(tree, task_json, rvas, image):
+    """Add the call/jump targets of each function's EH funclets to its pack, for `rvas`; the RVAs written.
+
+    The export's references cover the parent body only. An unwind funclet that jumps to a leaf destructor the
+    unit only declares then has no listed target (a leaf is in no function table either), so bind leaves that
+    name unbound. The contributor's local pack lists these targets (`contrib.add_funclet_references`).
+    `image` is `export_pack.ImageFacts` of the binding image. The comparator still checks each binding.
+    """
+    import contrib
+    task = json.loads(Path(task_json).read_text())
+    written = []
+    for fn in task.get('functions', []):
+        rva = int(str(fn['rva']), 0)
+        if rva not in rvas or not fn.get('pack'):
+            continue
+        path = Path(tree) / fn['pack'] / 'pack.json'
+        if not path.is_file():
+            continue
+        pack = json.loads(path.read_text())
+        if pack.get('source') == 'local-exe':  # built with them
+            continue
+        found = {}
+        note = contrib.add_funclet_references(image.blob, rva, found, {}, image)
+        if note:
+            print(f'{stamp()} 0x{rva:x}: {note}', file=sys.stderr, flush=True)
+        listed = {r['target_rva'] for r in pack.get('references', [])}
+        new = [r for target, r in found.items() if target not in listed]
+        if new:
+            pack['references'] = pack.get('references', []) + new
+            path.write_text(json.dumps(pack, indent=2, default=hex) + '\n')
+            written.append(rva)
     return written
 
 
@@ -2639,7 +2683,8 @@ STEP_POST_AFTER = 60  # an attempt that ends sooner (a cached retry, a wait) pos
 STEP_POST_TICK = 15  # seconds between two looks at whether a post is due
 STEP_POST_FOR = 86400  # no steps for a head first tried this long ago: each post renews the claim's 24 hours
 # Steps with nothing to count: how old their entry is says nothing about a hang.
-UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'ci-wait', 'checks', 'finish'})
+UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'ci-wait', 'checks', 'finish', 'land-wait',
+                             'land-merge', 'land-build', 'land-again', 'land-records', 'land-push', 'comment'})
 STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs no compare',
               'accepted': 'looking for accepted functions this PR affects',
               'pack-export': 'exporting the functions to compare', 'compare-batch': 'comparing functions',
@@ -2647,7 +2692,18 @@ STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs n
               'compare-static-helpers': 'comparing functions', 'ci-wait': 'waiting for the CI hash result',
               'checks': 'checking the compared functions', 'review': 'AI review', 'finish': 'writing the result',
               'record-confirm': 'writing the result: re-checking functions',
-              'record-build': 'writing the result: building records'}
+              'record-build': 'writing the result: building records',
+              'land-wait': 'writing the result: waiting for its turn to merge',
+              'land-merge': 'writing the result: merging',
+              'land-build': 'writing the result: building the commit for main',
+              'land-again': 'writing the result: building the commit again because main moved',
+              'land-records': 'writing the result: adding the records',
+              'land-push': 'writing the result: pushing to main',
+              'comment': 'writing the result: posting the comment',
+              # Work that no merge can run beside.
+              'hold-rows': 'keeping merges waiting: publishing target rows',
+              'hold-retry': 'keeping merges waiting: writing a late record',
+              'hold-rendering': 'keeping merges waiting: updating the rendering page'}
 WORK = bot_status.WorkMeter(STEP_NAMES)
 
 
@@ -3052,7 +3108,8 @@ class Bot:
         self.notice_audited = set()  # (PR, head) whose live sticky was compared with its saved state this run
         self.notice_retry = {}  # (PR, head) -> when a sticky that could not be read or put back is tried again
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
-        self.config = {**dict(model_timeout=3000, review_effort='high', review_chunk=REVIEW_CHUNK_FUNCTIONS,
+        self.config = {**dict(model_timeout=3000, review_effort='high',
+                            review_chunk=review_chunk_size(os.environ.get('SR_REVIEW_CHUNK')),
                             review_backend=review_backend_name(os.environ.get('SR_REVIEW_BACKEND')),
                             review_model=os.environ.get('SR_REVIEW_MODEL', '').strip(),
                             require_self_review=os.environ.get('SR_REQUIRE_SELF_REVIEW', '1') != '0',
@@ -3212,6 +3269,32 @@ class Bot:
 
     def progress_of(self, tag):
         return getattr(self, 'progress_by_tag', {}).get(tag)
+
+    def step(self, number, head, stage):
+        """Show and time `stage`, a step without a count, as what this PR is doing now. A PR that showed no step so far
+        (a notes PR, for one) still shows none: it would get a status comment for it."""
+        if (progress := self.progress_of(f'{number}-{head[:8]}')) is not None and progress.entry is not None:
+            progress.begin(stage, 1)
+
+    @contextlib.contextmanager
+    def landing(self, number, head):
+        """This PR's turn at main, with the wait for it timed apart: merges, the history merge and the record push to
+        main take turns."""
+        self.step(number, head, 'land-wait')
+        with self.land_lock:
+            self.step(number, head, 'land-merge')
+            yield
+        self.step(number, head, 'finish')
+
+    @contextlib.contextmanager
+    def holding(self, step):
+        """A turn at main for work that is no PR's landing. All of it is counted as `step`, whether or not a merge waits."""
+        with self.land_lock:
+            began = time.monotonic()
+            try:
+                yield
+            finally:
+                WORK.add(step, time.monotonic() - began)
 
     def mark_done(self, state):
         """Finish a head, stamped with the code revision that did, so a later deploy can tell a stale failure."""
@@ -4867,18 +4950,23 @@ class Bot:
         lint = [self.run([sys.executable, 'tools/lint_review_readiness.py', '--root', tree, *batch],
                          cwd=tree, check=False, timeout=300).stdout.decode(errors='replace').strip()
                 for batch in bounded_run.batches(files)]
-        index = self.fnv_index_readable()
+        backend = review_backend_name(self.config.get('review_backend'))
+        index = self.fnv_index_readable(backend)
+        gap = 'the note "FNV index not available on this host" on the first function only. '
+        # The prompt written for Codex also goes to Claude when Codex is unavailable.
+        refused = (f'If that read is refused, do not try again, and do not reject for it: record it once, as {gap}'
+                   if index and backend == 'codex' and not self.fnv_index_readable('claude') else '')
         out += ['', '## Mechanical readiness lint (tools/lint_review_readiness.py on the unit files)',
                 '\n'.join(filter(None, lint)) or 'clean',
                 '', '## Body origin (tools/check_origin.py)',
                 *self.body_origin([f for f in sorted(files) if changed is None or f in changed], old_flags),
                 '', '## Private reading', f'Function packs: {", ".join(packs) or "none found"}.',
-                (f'For the provenance comparison read {FNV_INDEX} and the pinned FNV source files it identifies. '
+                (f'For the provenance comparison read {FNV_INDEX} and the pinned FNV source files it identifies. {refused}'
                  if index else
                  f'The file {FNV_INDEX} cannot be read on this host: do not look for it. Everything else in checklist '
                  'item 2 applies unchanged: compare an FNV function that a pack lists where its source opens, and '
                  'undeclared reuse or a false origin or licence statement is a blocking ground. Record the gap once, as '
-                 'the note "FNV index not available on this host" on the first function only. ') + exposure_notice(self.config.get('review_backend')),
+                 + gap) + exposure_notice(backend),
                 '', 'Records under reports/ for these functions, if any, are older acceptances of earlier source; '
                 'the evidence for this PR is the comparator report and CI result listed above. Review the files this '
                 'PR changes in full; files marked unchanged from main were accepted with earlier functions, so read '
@@ -4890,14 +4978,11 @@ class Bot:
                    'the missing index or "unverified" alone is not a ground to reject.')]
         return '\n'.join(out)
 
-    def fnv_index_readable(self):
-        """Whether the reviewer can open the FNV index. The Claude CLI refuses a file outside its working directory,
+    def fnv_index_readable(self, backend):
+        """Whether `backend` can open the FNV index. The Claude CLI refuses a file outside its working directory,
         also behind a link inside it, and each reviewer that was sent there anyway spent turns on the refusals."""
         path = self.tree / FNV_INDEX
-        if not path.is_file():
-            return False
-        return (review_backend_name(self.config.get('review_backend')) != 'claude'
-                or path.resolve().is_relative_to(self.tree.resolve()))
+        return path.is_file() and (backend != 'claude' or path.resolve().is_relative_to(self.tree.resolve()))
 
     def body_origin(self, files, old_flags=()):
         """Lines for the runbook's provenance item, which starts from the list of bodies like a community one.
@@ -4937,7 +5022,8 @@ class Bot:
         self.check_head(number, head, 'review')
         paths = origin_units(units or (), changed or ())
         old_flags = self.base_origin_flags(paths, base, f'{number}-{head[:8]}') if paths else set()
-        chunks = review_chunks(functions, units, self.config['review_chunk']) if units else [sorted(functions)]
+        size = self.config['review_chunk'] or REVIEW_CHUNK_FUNCTIONS[review_backend_name(self.config.get('review_backend'))]
+        chunks = review_chunks(functions, units, size) if units else [sorted(functions)]
         out = self.work / 'reviews' / f'pr{number}-{head[:12]}.txt'
         out.parent.mkdir(parents=True, exist_ok=True)
         if len(chunks) <= 1:
@@ -5414,7 +5500,8 @@ class Bot:
         out, why = {}, {}
         def sizes(rvas):
             return published_sizes(self.tree, rvas)
-        image = []  # read once, and only when a function was sized from its published row
+        image = []  # read once, when first needed
+        facts = []  # export_pack.ImageFacts of it, for the funclet targets
         for task, (cpp, rvas) in zip(tasks, sorted(units.items())):
             hints = ci_hash_hints((self.tree / cpp).read_text(), rvas)
             # A task the export did not write has no records to hint from.
@@ -5437,6 +5524,21 @@ class Bot:
                     elif listed:
                         print(f'{stamp()} {tid_of(task)}: references from the image for '
                               f'{", ".join(hex(r) for r in listed)}', flush=True)
+                try:  # the attempt still runs without them; bind then names what it left unbound
+                    if not image:
+                        image.append(binding_image_bytes(self.tree))
+                    if image[0]:
+                        if not facts:
+                            import contrib  # noqa: F401  puts export_pack on the path
+                            import export_pack
+                            facts.append(export_pack.ImageFacts(blob=image[0]))
+                        listed = add_funclet_targets(self.tree, made, set(rvas), facts[0])
+                        if listed:
+                            print(f'{stamp()} {tid_of(task)}: EH funclet targets listed for '
+                                  f'{", ".join(hex(r) for r in listed)}', flush=True)
+                except Exception as exc:
+                    print(f'{stamp()} {tid_of(task)}: no funclet targets listed ({type(exc).__name__}: {exc})',
+                          file=sys.stderr, flush=True)
             hints = {**recorded_symbol_hints(json.loads(made.read_text()) if made.is_file() else {}, rvas), **hints}
             if hints:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
@@ -6662,6 +6764,48 @@ class Bot:
                         state.set('decision', decision)
         return self.finish(pr, state, decision, started)
 
+    def vtable_image(self):
+        """The target image for the check of hand-written virtual tables, or None (said in the log) without one."""
+        blob = binding_image_bytes(self.tree)
+        configured = os.environ.get('SR_TARGET_IMAGE')
+        try:
+            if blob is None and configured:
+                blob = Path(configured).read_bytes()
+            if blob is not None:
+                return vtable_check.Image(blob)
+            why = 'no target image is configured'
+        except (OSError, ValueError, struct.error) as exc:
+            why = f'the target image cannot be read ({type(exc).__name__})'
+        print(f'{stamp()} precheck: hand-written virtual tables not checked: {why}', file=sys.stderr, flush=True)
+        return None
+
+    def hand_vtables(self, image, closure, reports, sides):
+        """Finding lines for the virtual tables the PR sets up by hand in one unit, from the symbols its compares verified.
+        `sides()` gives the texts of the PR's files now and at the base."""
+        names = set()
+        for task in {Path(report).parents[3] for report in reports if report}:
+            try:
+                names.update(vtable_check.hand_written(image, json.loads((task / 'symbols.json').read_text())['symbols']))
+            except (OSError, ValueError, KeyError, struct.error) as exc:
+                print(f'{stamp()} precheck: hand-written virtual tables not checked for {task.name}: its symbols.json '
+                      f'cannot be read ({type(exc).__name__})', file=sys.stderr, flush=True)
+        return vtable_check.findings(sorted(names), closure, *sides()) if names else []
+
+    def pr_sides(self, files, base):
+        """({file: text} now, {file: text} at the base) of the source files the PR touches. Files it leaves alone are
+        not read, because what main holds is not the PR's; a renamed file has its new name on both sides."""
+        files = [f for f in files if f['filename'].startswith('reconstruction/')]
+        now = {f['filename']: (self.tree / f['filename']).read_text(errors='replace')
+               for f in files if f.get('status') != 'removed'}
+        old = {f['filename']: self.base_text(base, f.get('previous_filename') or f['filename'])
+               for f in files if f.get('status') != 'added'} if base else {}
+        return now, {name: text for name, text in old.items() if text is not None}
+
+    def base_text(self, base, name):
+        """`name` as the commit `base` has it, or None."""
+        shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
+        return None if shown.returncode else shown.stdout.decode(errors='replace')
+
     def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
         """{rva: [line]} for functions that passed both hosts but that a program can refuse before a review.
 
@@ -6692,12 +6836,15 @@ class Bot:
         origin_text = {line for _file, line in origin_lines}
         findings += origin_lines
         evidence = self.review_evidence(tag, sorted(passed), host1, host2, state)
-        out, bot_side = {}, []
+        out, bot_side, image = {}, [], self.vtable_image()
+        sides = functools.cache(lambda: self.pr_sides(files, state.get('base_sha')))
         for cpp, rvas in sorted(units.items()):
             closure = include_closure(tree, cpp)
             digest = tu_digest(tree, closure)
             stem = cpp.rsplit('.', 1)[0]
             unit_lines = [line for file, line in findings if file in closure or file.rsplit('.', 1)[0] == stem]
+            if image is not None:
+                unit_lines += self.hand_vtables(image, closure, [evidence[r]['report'] for r in rvas if r in evidence], sides)
             for rva in rvas:
                 if rva not in passed:
                     continue
@@ -6885,7 +7032,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 if any(draft_bundle.owner(f['filename']) for f in files):
                     self.run(['git', 'fetch', '--quiet', 'origin', 'main'])
                     found = giveup.git_pair_problems(self.root, [f['filename'] for f in files], head, 'origin/main')
@@ -6991,7 +7138,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 plural = 's' if len(files) != 1 else ''
@@ -7106,7 +7253,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 merged = self.merge_pr(number, head, *deletion_squash_message(number, login, uid, len(names)),
@@ -7274,7 +7421,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 plural = 's' if len(files) != 1 else ''
@@ -7329,7 +7476,7 @@ class Bot:
             return summary
         if (decision['merge'] and not state.get('merged')) or (state.get('merged') and not state.get('compacted')):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 if decision['merge'] and not state.get('merged'):
                     login = pr['author']['login']
                     uid = self.gh_json('api', f'users/{login}')['id']
@@ -7409,7 +7556,7 @@ class Bot:
             return summary
         if (decision['merge'] and not state.get('merged')) or (state.get('merged') and not state.get('regenerated')):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 if decision['merge'] and not state.get('merged'):
                     login = pr['author']['login']
                     uid = self.gh_json('api', f'users/{login}')['id']
@@ -7479,7 +7626,7 @@ class Bot:
         # takes its turn with merges and records. Holding the lock for the count made a merge wait behind it.
         left = self.offered_open()
         if left < threshold:
-            with self.land_lock:
+            with self.holding('hold-rows'):
                 self.regenerate(None)
         return left
 
@@ -7645,7 +7792,7 @@ class Bot:
                 if not mine or State(directory, number, head).get('recorded'):
                     return False  # its worker is between the merge and the end of its own record step, or past it
                 self.republish_rows(rvas)
-                with self.land_lock:
+                with self.holding('hold-retry'):
                     slot.rebind_unit_maps(number, head, rvas)
                     slot.record(pr, State(directory, number, head), rvas)
         finally:
@@ -7729,7 +7876,7 @@ class Bot:
         wanted = sorted(set(wanted) & set(missing))
         if not wanted:
             return []
-        with self.land_lock:
+        with self.holding('hold-rows'):
             self.regenerate(None, extra=wanted)
         got = sorted(set(wanted) & self.target_rvas())
         print(f'{stamp()} published again the target rows for {", ".join(hex(r) for r in got)}', flush=True)
@@ -7775,7 +7922,7 @@ class Bot:
         doc = 'docs/milestones/rendering.md'
         changed = render_inventory.update_doc(self.tree / doc, inv)
         if changed:
-            with self.land_lock:
+            with self.holding('hold-rendering'):
                 self.run(['git', 'commit', '--quiet', '-m', 'Refresh rendering milestone [skip ci]', '--', doc],
                          cwd=self.tree)
                 self.run(['git', 'push', '--quiet', 'origin', 'HEAD:main'], cwd=self.tree)
@@ -7927,7 +8074,7 @@ class Bot:
             wanted, _refused = target_hash_offers.select_on_demand(table, known, missing)
             if not wanted:
                 return dict(published=[], asked=before)
-            with self.land_lock:
+            with self.holding('hold-rows'):
                 self.regenerate(None, extra=wanted)
                 got = sorted(set(missing) & self.target_rvas())
             if not got:
@@ -7968,7 +8115,7 @@ class Bot:
         )
         if needs_land:
             refused = False
-            with self.land_lock:  # merges, the history merge and the record push to main take turns
+            with self.landing(number, head):
                 if decision['merge'] and not state.get('merged') and not self.still_open(number):
                     return self.closed(pr, state)
                 if decision['merge'] and not state.get('merged'):
@@ -7986,6 +8133,7 @@ class Bot:
                         state.set('merged', True)
                         state.set('recorded', True)
                     else:
+                        self.step(number, head, 'land-merge')
                         merged = self.merge_pr(number, head, subject, body, judged=state.get('delta'), check=False)
                         if merged.returncode:
                             refused = True
@@ -8002,10 +8150,12 @@ class Bot:
                         comment = ('Everything in this PR is already on main, but its commit history cannot be merged as it '
                                    'is, so the PR stays open for the maintainer.')
                 if not refused and state.get('merged') and not state.get('recorded') and decision['merge']:
+                    self.step(number, head, 'land-records')
                     self.record(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'])
             if refused:
                 return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
+            self.step(number, head, 'comment')
             body, create = finish_sticky(head, state, decision, comment, leak_codes,
                                          code_sha=self.code_sha, leak_policy=self.leak_policy)
             self.post_final_comment(state, number, body, create)
@@ -8678,7 +8828,8 @@ class Bot:
 
         task_id = f'pr-bot-{number}-{head[:8]}'
         credits = None
-        for _ in range(3):
+        for attempt in range(3):
+            self.step(number, head, 'land-again' if attempt else 'land-build')
             git('fetch', '--quiet', 'origin', 'main')
             main = git('rev-parse', 'origin/main').stdout.decode().strip()
             if main != checked_main:
@@ -8697,6 +8848,7 @@ class Bot:
             todo = [r for r in rvas if r not in matched or not self.settled(build, r, task_id)]
             files = []
             if todo:
+                self.step(number, head, 'land-records')
                 # The clean above removed the untracked unit symbol maps the records need.
                 self.rebind_unit_maps(number, head, todo)
                 if credits is None:  # once: a lost race does not change who wrote them
@@ -8733,6 +8885,7 @@ class Bot:
                 f'Merge contributor PR #{number} from {pr["author"]["login"]}\n\n'
                 f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
                 f'merged and leaves the tree as it is.', head)
+            self.step(number, head, 'land-push')
             if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
                 return True
             # Lost the race to another push: rebuild on the new main rather than rebasing a record.
