@@ -868,12 +868,12 @@ SCOPE_COMMENT = ('This PR changes files outside reconstruction/, docs/cookbook-n
 def symbol_rerecord_problems(changes, pr_body, names=None):
     """Problems when companion accepted functions change recorded symbols (#2266 / #3221).
 
-    `changes` is an iterable of `(rva, old_symbol, new_symbol)`. Only mangling-only
-    `class`/`struct` keyword changes (`_is_keyword_only_variant`) are permitted, and each
+    `changes` is an iterable of `(rva, old_symbol, new_symbol)`. Only `class`/`struct` keyword
+    changes and plain return type corrections (`_is_allowed_symbol_change`) are permitted, and each
     re-recorded function must be explicitly named in `pr_body` (by `0x<rva>`, function name,
     or new symbol).
     """
-    from contrib_dependents import _is_keyword_only_variant
+    from contrib_dependents import _is_allowed_symbol_change
 
     body = pr_body or ''
     names = names or {}
@@ -883,7 +883,7 @@ def symbol_rerecord_problems(changes, pr_body, names=None):
         if rva in seen or not old_symbol or not new_symbol or old_symbol == new_symbol:
             continue
         seen.add(rva)
-        if not _is_keyword_only_variant(old_symbol, new_symbol):
+        if not _is_allowed_symbol_change(old_symbol, new_symbol):
             problems.append(dict(rva=rva, kind='non-mangling-change',
                                  old_symbol=old_symbol, new_symbol=new_symbol))
             continue
@@ -2441,12 +2441,13 @@ def outcome_body(sha, decision, leak_codes=()):
         for item in decision.get('rerecord_problems', []):
             rva = item['rva']
             if item['kind'] == 'non-mangling-change':
-                lines.append(f'- 0x{rva:x}: non-mangling-only symbol change '
+                lines.append(f'- 0x{rva:x}: symbol change that is not allowed '
                              f'({item["old_symbol"]} -> {item["new_symbol"]})')
             else:
-                lines.append(f'- 0x{rva:x}: mangling-only symbol re-record not named in the PR description '
+                lines.append(f'- 0x{rva:x}: symbol re-record not named in the PR description '
                              f'({item["old_symbol"]} -> {item["new_symbol"]})')
-        lines.append('Only mangling-only `class`/`struct` keyword changes are allowed for accepted symbols, '
+        lines.append('For accepted symbols only a `class`/`struct` keyword change or a plain return type '
+                     'correction (such as `void` to `bool`) is allowed, '
                      'and each re-recorded function must be explicitly named in the PR description. '
                      'If you only need to add names to the description, edit the PR description and push '
                      'a new commit (or ask a maintainer to re-run); otherwise revert the symbol change.')
