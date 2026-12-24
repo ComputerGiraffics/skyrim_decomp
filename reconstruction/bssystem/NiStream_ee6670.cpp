@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4294 (NiStream::SaveStream)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4180 (NiStream::SaveRTTI)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4180 (declared there as RtStream::NiStream_SaveRTTI; followed by NiStream::SaveRTTI)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:1746 (NiStream::SaveCString)
 // Adapted bodies: NiStream::SaveStream, NiStream::SaveRTTI, NiStream::SaveCString follow momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp
 // NiStream::SaveStream, NiStream::SaveCString: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiStream::SaveRTTI: only its body follows the sibling, which names the function differently; the name is the one main's stream header declares.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xee6670 NiStream::SaveStream
 // CI hash: 0xee6670 ?SaveStream@NiStream@@UEAA_NXZ

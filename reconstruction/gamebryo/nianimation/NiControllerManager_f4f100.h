@@ -23,7 +23,7 @@
 class BSAnimNoteListener;
 class NiControllerSequence;
 
-// The key of the sequence map: a pooled string that is compared without regard to case.
+// The key of the sequence map: a pooled string. Keys are compared by their pool pointers.
 class BSFixedStringCI : public BSFixedString
 {
 public:

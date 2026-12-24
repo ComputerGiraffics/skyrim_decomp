@@ -39,6 +39,7 @@
 #include <cstring>
 
 // Refreshes the collision of a door's 3D when the door starts to open or close; true for those two events.
+// The two event names are the strings that the image's function compares with.
 bool TESObjectREFR::sub_1401893D0(TESObjectREFR* a_ref, const BSAnimationGraphEvent* a_event)
 {
     bool doorEvent = false;
@@ -194,6 +195,7 @@ TESForm* TESObjectREFR::GetOwner()
         }
         if (!owner) {
             TESForm* base = data.objectReference;
+            // NOTE: original tests the base form for null before the first comparison only
             if (!((base && base->formType == kFurniture) || base->formType == kDoor || base->formType == kActivator)) {
                 BGSEncounterZone* zone = GetEncounterZone();
                 if (zone && zone != gDefaultEncounterZone) {
@@ -215,6 +217,7 @@ std::int32_t TESObjectREFR::Function300640() const
     std::int32_t rank = extraList.GetRank();
     if (rank == -1) {
         DoorTeleportData* teleport = extraList.GetTeleportData();
+        // NOTE: original does not test the teleport record for null before the call
         {
             const ObjectRefHandle noHandle{g_nullRefHandle219e55c};
             RefPtr17ed00          door(noHandle);
@@ -258,6 +261,7 @@ BSExtraData* TESObjectREFR::GetLockData()
 HandleRecord* TESObjectREFR::Function301b00(const ObjectRefHandle& a_handle)
 {
     RefPtr17ebe0    refr(a_handle);
+    // NOTE: original does not test the handle's target for null
     TESBoundObject* base = refr->data.objectReference;
     if (base != g_handleRecordBase3df240 && base != g_handleRecordBase3df250) {
         return nullptr;
@@ -300,13 +304,13 @@ void TESObjectREFR::Function303590()
     }
 }
 
-// Moves the actor to the world marker of this reference's current location; false when there is none.
+// Moves the actor to the horse marker of this reference's current location; false when there is none.
 bool TESObjectREFR::Function6ac8e0(Actor* a_actor)
 {
     bool moved = false;
     if (a_actor) {
         if (BGSLocation* location = GetCurrentLocation()) {
-            const ObjectRefHandle handle = location->worldLocMarker;
+            const ObjectRefHandle handle = location->horseLocMarker;
             RefPtr17ed00          marker(handle);
             if (TESObjectREFR* ref = marker.get()) {
                 moved = true;

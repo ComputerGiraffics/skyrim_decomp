@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESObjectCELL::GetOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::cellFlags, TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Names labelled meh321/AddressLibraryDatabase are used with the author's permission as reported by the maintainer.
 // TESObjectCELL::GetbhkWorld: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectCELL::SetExteriorWorldSpace, TESObjectCELL::CellRank, TESObjectCELL::kInterior, TESObjectCELL::unk20: GUESS(low)
 #pragma once

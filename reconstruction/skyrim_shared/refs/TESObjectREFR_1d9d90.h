@@ -10,12 +10,13 @@
 // TESObjectREFR, OBJ_REFR, TESBoundObject, TESObjectLIGH, Actor, PlayerCharacter, BGSEncounterZone, ENCOUNTER_ZONE_DATA, BGSLocation, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraData, BaseExtraList, ExtraDataList, ExtraDataType, DoorTeleportData, BSAnimationGraphEvent, MagicTarget, NonActorMagicTarget, TESMagicTargetForm, ActiveEffect, SpellDispelData, BSSimpleList, LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::As, TESObjectREFR::GetCurrentLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, BGSEncounterZone::data, ENCOUNTER_ZONE_DATA::zoneOwner, ENCOUNTER_ZONE_DATA::location, ENCOUNTER_ZONE_DATA::ownerRank, BGSLocation::worldLocMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, BGSEncounterZone::data, ENCOUNTER_ZONE_DATA::zoneOwner, ENCOUNTER_ZONE_DATA::location, ENCOUNTER_ZONE_DATA::ownerRank, BGSLocation::horseLocMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraData::next, BaseExtraList::PresenceBitfield, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, ExtraDataList::Add: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataType::kLock, ExtraDataType::kNonActorMagicTarget, ExtraDataType::kUnkB4, DoorTeleportData::linkedDoor, ObjectRefHandle, BSAnimationGraphEvent::tag, BSAnimationGraphEvent::holder, BSAnimationGraphEvent::payload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::postUpdateDispelList, MagicTarget::flags, NonActorMagicTarget::activeEffects, NonActorMagicTarget::targetObject, BSSimpleList::item, BSSimpleList::next, BSSimpleList::empty, GetObjectByName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::sub_1401893D0, TESObjectREFR::GetOwner, TESObjectREFR::GetLockData, TESObjectREFR::GetEncounterZone: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::GetMagicLightData, ExtraDataList::GetLight, ExtraDataList::GetTeleportData, IsTaskPoolRequired, SetMotionType: CRASHLOGGER_PDB(59818@2026.10.24)
+// Names labelled meh321/AddressLibraryDatabase are used with the author's permission as reported by the maintainer.
 // TESObjectREFR::GetTeleportData, TESObjectREFR::GetWorldSpace, GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // CanBeMagicTarget: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ExtraDataList::GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -224,7 +225,8 @@ public:
 class NonActorMagicTarget : public BSExtraData, public MagicTarget
 {
 public:
-    // throw(): the original tests the new block for null before it runs the constructor
+    // throw(): in the image GetMagicTarget (0x2e8dd0) tests the new block for null before the constructor runs, which is what a heap
+    // operator new that does not throw asks for.
     static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     // Makes the target of one reference.
@@ -302,7 +304,7 @@ class DoorTeleportData
 {
 public:
     // Fills the out pointer with the reference on the other side of the door.
-    // noinline: the callee has its own body at 0x304ae0 and is not inlined in the target
+    // noinline: the image has this body at 0x304ae0 of its own, and Function300640 (0x300640) calls it there
     __declspec(noinline) void Function304ae0(NiPointer<TESObjectREFR>& a_out)
     {
         BSPointerHandleLookup::Lookup(linkedDoor, a_out);
@@ -377,9 +379,9 @@ class BGSLocation : public TESForm
 {
 public:
     std::uint8_t    unk20[0x48];     // 20
-    ObjectRefHandle worldLocMarker;  // 68
+    ObjectRefHandle horseLocMarker;  // 68
 };
-static_assert(offsetof(BGSLocation, worldLocMarker) == 0x68, "BGSLocation::worldLocMarker offset");
+static_assert(offsetof(BGSLocation, horseLocMarker) == 0x68, "BGSLocation::horseLocMarker offset");
 
 // The two base objects whose references carry a handle record.
 extern TESBoundObject* g_handleRecordBase3df240;

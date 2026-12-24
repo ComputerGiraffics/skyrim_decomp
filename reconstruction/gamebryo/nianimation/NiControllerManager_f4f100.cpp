@@ -38,7 +38,7 @@ NiObject* NiControllerManager::CreateClone(NiCloningProcess& a_cloning)
     return clone;
 }
 
-// Loads every sequence of a file, gives each one without an accumulation root the target's name, and adds them all.
+// Loads every sequence of a file, gives each one without an accumulation root the target's name, and adds them; once an add fails, no further one is added.
 bool NiControllerManager::AddSequencesFromFile(const char* a_fileName)
 {
     NiTObjectArray<NiPointer<NiControllerSequence>> sequences(0, 1);

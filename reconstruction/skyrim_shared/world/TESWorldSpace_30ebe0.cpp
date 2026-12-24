@@ -19,7 +19,7 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* a_cell)
     std::int32_t cellX;
     std::int32_t cellY;
     a_cell->GetCoordinates(cellX, cellY);
-    // the map's key packs both cell coordinates into one word, x in the upper half
+    // the map's key packs both cell coordinates into one word, x in the upper half, as the image builds it
     const std::int32_t key = (static_cast<std::int16_t>(cellX) << 16) | static_cast<std::uint16_t>(cellY);
 
     BSWriteLockGuard lock(g_worldSpaceLock);
