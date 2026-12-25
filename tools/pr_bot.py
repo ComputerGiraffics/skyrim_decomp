@@ -910,7 +910,7 @@ def symbol_rerecord_problems(changes, pr_body, names=None):
     """Problems when companion accepted functions change recorded symbols (#2266 / #3221).
 
     `changes` is an iterable of `(rva, old_symbol, new_symbol)`. Only `class`/`struct` keyword
-    changes and plain return type corrections (`_is_allowed_symbol_change`) are permitted, and each
+    changes, plain return type corrections and added trailing parameters (`_is_allowed_symbol_change`) are permitted, and each
     re-recorded function must be explicitly named in `pr_body` (by `0x<rva>`, function name,
     or new symbol).
     """
@@ -2742,8 +2742,8 @@ def outcome_body(sha, decision, leak_codes=()):
             else:
                 lines.append(f'- 0x{rva:x}: symbol re-record not named in the PR description '
                              f'({item["old_symbol"]} -> {item["new_symbol"]})')
-        lines.append('For accepted symbols only a `class`/`struct` keyword change or a plain return type '
-                     'correction (such as `void` to `bool`) is allowed, '
+        lines.append('For accepted symbols only a `class`/`struct` keyword change, a plain return type '
+                     'correction (such as `void` to `bool`) or added trailing parameters are allowed, '
                      'and each re-recorded function must be explicitly named in the PR description. '
                      'If you only need to add names to the description, edit the PR description and push '
                      'a new commit (or ask a maintainer to re-run); otherwise revert the symbol change.')
