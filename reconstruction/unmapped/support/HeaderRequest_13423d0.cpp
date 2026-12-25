@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the included ServiceRequest.h reaches headers that took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
-// Code origin: reconstruction written from the pinned image listing; the stand-ins follow unmapped/support/HeaderOwner_13d3060.h of open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0).
+// Code origin: reconstruction written from the pinned image listing; the stand-ins follow unmapped/support/HeaderOwner_13d3060.h of merged pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: AddHeader and the first constructor of RequestHeader, from HeaderOwner and Header_13d3060 in unmapped/support/HeaderOwner_13d3060.h of open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0).
+// Adapted bodies: AddHeader and the first constructor of RequestHeader, from HeaderOwner and Header_13d3060 in unmapped/support/HeaderOwner_13d3060.h of merged pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0).
 // 0x13423d0 HeaderRequest::AddHeader
 // 0x1349860 HeaderRequest::AddHeader
 // CI hash: 0x13423d0 ?AddHeader@HeaderRequest@@QEAAXPEB_WAEBQEB_W@Z

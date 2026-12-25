@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; CrashLogger PDB names and layouts and community declarations through the included shared headers).
-// Code origin: written from the pinned image listing; the destructor over owning arrays follows ArrayOwner_ad6f80 (reconstruction/bshavok/ArrayOwner_ad6f80.h) in open pull request 4096 (contrib/batch-54, commit 7d97c9fb04, same contributor, MIT).
+// Code origin: written from the pinned image listing; the destructor over owning arrays follows ArrayOwner_ad6f80 (reconstruction/bshavok/ArrayOwner_ad6f80.h) in merged pull request 4096 (contrib/batch-54, commit 7d97c9fb04, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpSerializedAgentNnEntry, hkpSerializedAgentNnEntry::~hkpSerializedAgentNnEntry: EXE_RTTI STANDIN; the destructor stores the virtual table that carries this type. The merged headers that declare the class give it a base whose destructor is out of line
 // Memberba6760, Memberba6760::~Memberba6760: STANDIN GUESS(low); a member destroyed out of line

@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names and community declarations; the pinned image listing).
-// Code origin: written from the pinned image listing; the class layouts follow CommonLibSSE-NG, and the owner class and the timed call follow FreeFunction_b872a0 (reconstruction/bshavok/FreeFunction_b872a0.cpp) in open pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
+// Code origin: written from the pinned image listing; the class layouts follow CommonLibSSE-NG, and the owner class and the timed call follow FreeFunction_b872a0 (reconstruction/bshavok/FreeFunction_b872a0.cpp) in merged pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Functionb87570, Functionb830f0: GUESS(low); placeholder names
 // hkpConstraintOwner, AddConstraintToCriticalLockedIsland, RemoveConstraintFromCriticalLockedIsland, AddCallbackRequest, CheckAccessRW: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

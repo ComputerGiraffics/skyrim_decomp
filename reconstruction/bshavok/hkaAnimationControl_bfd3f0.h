@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; CrashLogger PDB names and layouts through the included shared headers).
-// Code origin: written from the pinned image listing; the layout follows CommonLibSSE-NG, and the destructor that walks its last array follows hkpGenericConstraintData_b787f0 (reconstruction/bshavok/hkpGenericConstraintData_b787f0.cpp) in open pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
+// Code origin: written from the pinned image listing; the layout follows CommonLibSSE-NG, and the destructor that walks its last array follows hkpGenericConstraintData_b787f0 (reconstruction/bshavok/hkpGenericConstraintData_b787f0.cpp) in merged pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaAnimationControl, hkaAnimationControl::~hkaAnimationControl: EXE_RTTI STANDIN; the destructor stores the virtual table that carries this type
 // localTime, weight, transformTrackWeights, floatTrackWeights, binding, listeners, motionTrackWeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; type names in the pinned image and CrashLogger PDB function boundaries through the included headers).
-// Code origin: adapted from MovedPayloadBinders1418cc0 in unmapped/wrappers of the open pull request 4108 at 37670cbba4 (same contributor, CC0-1.0), which follows the merged SboPayloadBinders3::Bind; sizes, tables and callees are checked against the pinned image listing.
+// Code origin: adapted from MovedPayloadBinders1418cc0 in unmapped/wrappers of the merged pull request 4108 at 37670cbba4 (same contributor, CC0-1.0), which follows the merged SboPayloadBinders3::Bind; sizes, tables and callees are checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Bind and the two callable constructors, from MovedPayloadBinders1418cc0, MovedCallableBase1418cc0 and MovedCallable1418cc0 of pull request 4108 at 37670cbba4 (same contributor, CC0-1.0)
 // MovedPayloadBinders12f4f00, Bind, MovedCallableBase12f4f00, MovedCallable12f4f00, MovedCallableBase12f4f00::MovedCallableBase12f4f00, MovedCallable12f4f00::MovedCallable12f4f00, Capture138c180: GUESS(low) STANDIN; the image has no type information for these callables

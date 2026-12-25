@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names and community declarations; the pinned image listing).
-// Code origin: written from the pinned image listing; the class layouts follow CommonLibSSE-NG, and the owner class and the timed call follow FreeFunction_b872a0 (reconstruction/bshavok/FreeFunction_b872a0.cpp) in open pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
+// Code origin: written from the pinned image listing; the class layouts follow CommonLibSSE-NG, and the owner class and the timed call follow FreeFunction_b872a0 (reconstruction/bshavok/FreeFunction_b872a0.cpp) in merged pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xb87570 Functionb87570
-// Adapted bodies: the timed call, from FreeFunction_b872a0 (reconstruction/bshavok/FreeFunction_b872a0.cpp) in open pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
+// Adapted bodies: the timed call, from FreeFunction_b872a0 (reconstruction/bshavok/FreeFunction_b872a0.cpp) in merged pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
 #include "FreeFunction_b87570.h"
 
 // Checks access to the owner, calls 0xb830f0 for the modifier that makes the solver ignore the constraint, then clears

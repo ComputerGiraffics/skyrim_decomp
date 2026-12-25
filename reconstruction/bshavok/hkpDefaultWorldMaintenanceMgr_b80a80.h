@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names and community declarations; the pinned image listing).
-// Code origin: written from the pinned image listing; the class and the timed call follow hkpDefaultWorldMaintenanceMgr_b80b80 (reconstruction/bshavok/hkpDefaultWorldMaintenanceMgr_b80b80.cpp) in open pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
+// Code origin: written from the pinned image listing; the class and the timed call follow hkpDefaultWorldMaintenanceMgr_b80b80 (reconstruction/bshavok/hkpDefaultWorldMaintenanceMgr_b80b80.cpp) in merged pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpDefaultWorldMaintenanceMgr: EXE_RTTI STANDIN; the function is in slot 0x4 of its virtual table. Its base hkpWorldMaintenanceMgr is folded into this view
 // hkpDefaultWorldMaintenanceMgr::Functionb80a80, Functionb60870: GUESS(low); placeholder names; CrashLogger lists 0xb60870 as a member of the world without a real name

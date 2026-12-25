@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names and layouts; the pinned image listing; community declarations through the included shared headers).
-// Code origin: written from the pinned image listing; the owning array and the destructor over owning arrays follow ArrayOwner_ad6f80 (reconstruction/bshavok/ArrayOwner_ad6f80.h) in open pull request 4096 (contrib/batch-54, commit 7d97c9fb04, same contributor, MIT).
+// Code origin: written from the pinned image listing; the owning array and the destructor over owning arrays follow ArrayOwner_ad6f80 (reconstruction/bshavok/ArrayOwner_ad6f80.h) in merged pull request 4096 (contrib/batch-54, commit 7d97c9fb04, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaDefaultAnimationControlMapperData, hkaDefaultAnimationControlMapperData::~hkaDefaultAnimationControlMapperData: EXE_RTTI STANDIN; the destructor stores the virtual table that carries this type
 // mapper, srcBoneToTrackIndices, dstBoneToTrackIndices, dstTrackToBoneIndices: CRASHLOGGER_PDB(59818@2026.10.24); the PDB layout without its member prefix

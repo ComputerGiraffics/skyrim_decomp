@@ -1,10 +1,10 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: written from the pinned image listing; the shape and the names follow unmapped/support/FreeFunction_56e880 of the open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0), which fills the other five rows of the same table.
+// Code origin: written from the pinned image listing; the shape and the names follow unmapped/support/FreeFunction_56e880 of the merged pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0), which fills the other five rows of the same table.
 // SPDX-License-Identifier: CC0-1.0
 // 0x56ebf0 Function56ebf0
 // CI hash: 0x56ebf0 ?Function56ebf0@@YAXXZ
 // s_dispatch3204990: GUESS(low); placeholder name
-// Adapted bodies: Function56e880, from unmapped/support/FreeFunction_56e880.cpp of the open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0)
+// Adapted bodies: Function56e880, from unmapped/support/FreeFunction_56e880.cpp of the merged pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0)
 #include "FreeFunction_56ebf0.h"
 
 // The handler table at 0x3204990: a row for each kind of the first object, an entry in the row for each kind of the second.

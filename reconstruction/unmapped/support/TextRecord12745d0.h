@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; declarations from the included FixedVector1281c90.h).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: written from the pinned image listing; the container and its clear are those of unmapped/support/FixedVector1281c90, and the shape of the records follows TextRecord134fc90.h and TextPair1293bc0.h in unmapped/support of open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0).
+// Code origin: written from the pinned image listing; the container and its clear are those of unmapped/support/FixedVector1281c90, and the shape of the records follows TextRecord134fc90.h and TextPair1293bc0.h in unmapped/support of merged pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0).
 // TextRecord12745d0, unk000, unk720, unk738, unk7A0, TextRecords12745d0, VectorText12745d0, heap, length, inlineText: GUESS(low) STANDIN; what the record and its texts mean is unknown
 // ItemList12745d0, Clear, count, inlineItems: GUESS(low) STANDIN
 // TextPair1274840, first, second, TextPairs1274840: GUESS(low) STANDIN; what the two texts mean is unknown

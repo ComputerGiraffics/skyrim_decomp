@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through CombatActorRef.h, CommonLibSSE-NG declarations; through CombatBehaviorThread.h, GPL-3.0 CommonLibSSE fork declarations and sibling decompilation code; CrashLogger PDB declarations).
-// Code origin: written from the pinned image listing; the weapon state constants and the body follow skyrim/ai/combat/CombatBehaviorEquipSpell_88d680 of the open pull request 4108 (commit 37670cbba4, same contributor, MIT)
+// Code origin: written from the pinned image listing; the weapon state constants and the body follow skyrim/ai/combat/CombatBehaviorEquipSpell_88d680 of the merged pull request 4108 (commit 37670cbba4, same contributor, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Licence note: the GPL-3.0 CommonLibSSE fork declarations are only included, through CombatBehaviorThread.h, which states that licence; nothing in this file is adapted from them.
 // CombatBehaviorThread, g_currentThread_tls_0x6a0, CombatBehaviorThread::Ascend: from the merged header CombatBehaviorThread.h, labelled there; CombatController, CombatActorLock, Actor, Actor::actorState2: from the merged header CombatActorRef.h, labelled there

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the included ServiceRequest.h reaches headers that took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
-// Code origin: reconstruction written from the pinned image listing; the stand-ins follow unmapped/support/HeaderOwner_13d3060.h of open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0).
+// Code origin: reconstruction written from the pinned image listing; the stand-ins follow unmapped/support/HeaderOwner_13d3060.h of merged pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // HeaderRequest, unk0000, headers, RequestHeaderList, Add, first, last, end, count, inlineItems, RequestHeader, name, value, a_name, a_value, a_header: GUESS(low) STANDIN; the original owner is unknown
 // AddHeader: GUESS(low); the merged ServiceRequest.h declares 0x1349860 under this name with constant references, but both texts are moved out of

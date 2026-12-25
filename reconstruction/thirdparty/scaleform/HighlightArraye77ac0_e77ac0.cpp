@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and, through Arraye77a20_e77a20.h, CommonLibSSE-NG src/RE/G/GMemory.cpp and executable RTTI; the pinned image listing).
+// Source exposure: mixed (community headers and, through Arrayd36de0_d36de0.h, CommonLibSSE-NG src/RE/G/GMemory.cpp and executable RTTI; the pinned image listing).
 // Code origin: the resize follows the merged 0xd820d0 (reconstruction/thirdparty/scaleform/SpriteEntryArrayd820d0_d820d0.cpp); checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
@@ -14,7 +14,7 @@ void HighlightArraye77ac0::Resize(UPInt a_newSize)
     const UPInt oldSize = size;
     ResizeNoConstruct(this, a_newSize);
     if (a_newSize > oldSize) {
-        Elemente77a20* slot = data + oldSize;
+        HighlightEntrye77ac0* slot = data + oldSize;
         for (UPInt remaining = a_newSize - oldSize; remaining != 0; --remaining) {
             ::new (slot) HighlightEntrye77ac0();
             ++slot;

@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: adapted from MovedCallback14252e0 in unmapped/support of the open pull request 4108 at 37670cbba4 (same contributor, CC0-1.0), with the parameters of another reply; offsets, sizes and callees are checked against the pinned image listing.
+// Code origin: adapted from MovedCallback14252e0 in unmapped/support of the merged pull request 4108 at 37670cbba4 (same contributor, CC0-1.0), with the parameters of another reply; offsets, sizes and callees are checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the constructors, destructor, moves, Reset and ReleaseHeld of CallableOwner12f51b0, ReplyFunction12f51b0 and MovedCallback12f51b0, from CallableOwner14252e0, ReplyFunction14252e0 and MovedCallback14252e0 of pull request 4108 at 37670cbba4 (same contributor, CC0-1.0)
 // MovedCallback12f51b0, MovedCallbackBase12f51b0: STANDIN EXE_RTTI; the image names them bnet::Callback and bnet::detail::CallbackImpl. The merged Callback.h has those names already, without the move that the compared function makes

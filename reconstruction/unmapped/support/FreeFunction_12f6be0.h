@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the merged headers ServiceRequest.h and Holder1305700.h, which state their own sources).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from FreeFunction_12f67d0 in unmapped/support of the open pull request 4108 at 37670cbba4 (same contributor, CC0-1.0); kinds, settings and callees are checked against the pinned image listing.
+// Code origin: adapted from FreeFunction_12f67d0 in unmapped/support of the merged pull request 4108 at 37670cbba4 (same contributor, CC0-1.0); kinds, settings and callees are checked against the pinned image listing.
 // Function12f6be0, Function12f7100, a_element, a_unk08, a_unk00, a_callback: GUESS(low); the original names are unknown
 // Text12f6be0, Options12f6be0, heap, length, inlineText, unk00, unk08, text: GUESS(low) STANDIN; the owner of these is unknown
 // Request12f5e40, Function12f5e40, a_kind, a_options, a_time, Callback12f6be0, kKind1, kKind4: GUESS(low) STANDIN; declared only, the callee is not reconstructed

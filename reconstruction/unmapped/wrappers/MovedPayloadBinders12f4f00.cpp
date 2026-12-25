@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; type names in the pinned image and CrashLogger PDB function boundaries through the included headers).
-// Code origin: adapted from MovedPayloadBinders1418cc0 in unmapped/wrappers of the open pull request 4108 at 37670cbba4 (same contributor, CC0-1.0), which follows the merged SboPayloadBinders3::Bind; sizes, tables and callees are checked against the pinned image listing.
+// Code origin: adapted from MovedPayloadBinders1418cc0 in unmapped/wrappers of the merged pull request 4108 at 37670cbba4 (same contributor, CC0-1.0), which follows the merged SboPayloadBinders3::Bind; sizes, tables and callees are checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x12f4f00 MovedPayloadBinders12f4f00::Bind
 // CI hash: 0x12f4f00 ??$Bind@VMovedCallback12f51b0@@$1?Cleanup_12f75c0@@YAXXZ$1?Cleanup_12f4ec0@@YAXXZ@MovedPayloadBinders12f4f00@@SA?AUSboPayloadBinders3SboBinding@@$$QEAVMovedCallback12f51b0@@PEAX_K@Z
