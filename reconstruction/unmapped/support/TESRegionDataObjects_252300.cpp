@@ -49,6 +49,8 @@ bool TESRegionDataObjects252300::Func8(TESRegionDataObjectsFile* file)
         }
 
         nodes[i] = new TESRegionNode252300(parent, &records[i]);
+        // The game's heap returns null when it is full, and then there is no node to ask.
+        // NOTE: original tests the new node as well as its object.
         if (nodes[i] && nodes[i]->GetObject()) {
             if (parent) {
                 parent->children->Add(nodes[i]);

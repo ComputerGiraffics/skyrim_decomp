@@ -89,6 +89,7 @@ private:
         const std::size_t heapSize = heap.capacity();
         const std::size_t oldLength = length;
         if (heapSize == 0 && newLength <= kInlineCapacity) {
+            // NOTE: original checks the length again here, although the branch above has already settled it.
             CheckFits(newLength);
             const std::size_t left = Free();
             const std::size_t copied = a_count < left ? a_count : left;

@@ -38,6 +38,7 @@ void InlineText131ad50::Append(const char* a_text, unsigned __int64 a_count)
 inline void InlineText131ad50::AppendInPlace(const char* a_text, unsigned __int64 a_count)
 {
     GuardedLogEmitters2::Wrap131b190(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
+    // NOTE: original asks for the capacity of whichever store is in use, although the text stands in place here.
     unsigned __int64 room = Capacity() - length;
     if (a_count < room) {
         room = a_count;

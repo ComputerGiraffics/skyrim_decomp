@@ -42,6 +42,7 @@ inline void InlineText1300740::AppendText(const char* a_text, unsigned __int64 a
     const unsigned __int64 oldLength = length;
     const unsigned __int64 newLength = oldLength + a_count;
     if (heapSize == 0 && newLength <= kInlineCapacity) {
+        // NOTE: original checks the length again here, although the branch above has already settled it.
         CheckFits(newLength);
         unsigned __int64 room = Capacity() - length;
         if (a_count < room) {

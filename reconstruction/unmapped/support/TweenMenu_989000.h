@@ -1,9 +1,10 @@
-// Source exposure: mixed (CrashLogger PDB names; the image's run-time type information; the pinned image listing; DialogueMenu_92bbe0.h and BSTArray_73c7e0.h labelled there).
+// Source exposure: mixed (CrashLogger PDB names; the image's run-time type information; community headers; the pinned image listing; DialogueMenu_92bbe0.h and BSTArray_73c7e0.h labelled there).
 // Code origin: adapted from this project's reconstruction of 0x92bbe0 (reconstruction/unmapped/support/DialogueMenu_92bbe0.cpp)
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TweenMenu: EXE_RTTI
 // BSTArray: from bscore/BSTArray_73c7e0.h, labelled there
-// TweenMenu::CreateMenu, TweenMenu::items, TweenMenu::pointer48, TweenMenuItem, TweenMenuItem::unk00: GUESS(low)
+// TweenMenu::CreateMenu, TweenMenu::items, TweenMenu::pointer48, TweenMenuItem: GUESS(low)
+// TweenMenuItem::fileHash, TweenMenuItem::fileName: COMMUNITY(CommonLibSSE-NG)
 // Adapted bodies: TweenMenu::CreateMenu and TweenMenu::TweenMenu, adapted from 0x92bbe0 as above
 // compared: 0x989000
 // a_ptr, a_size: GUESS(low) STANDIN; placeholder names
@@ -20,7 +21,8 @@ extern const char kText_1981900[];  // data: 0x1981900
 // One entry of the menu's list.
 struct TweenMenuItem
 {
-    std::uint8_t unk00[0x10];  // 00
+    const void* fileHash;  // 00
+    const char* fileName;  // 08
 };
 static_assert(sizeof(TweenMenuItem) == 0x10, "TweenMenuItem size");
 

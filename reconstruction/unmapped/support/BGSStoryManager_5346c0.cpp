@@ -38,7 +38,7 @@ void BGSStoryManager_5346c0::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEv
     case StartEvent: {
         char peventbuf[1024];
         std::uint32_t eventIndex = apEvent->eventIndex;
-        ValueEntry5331e0* eventData = BGSStoryEventManager::GetSingleton()->registeredEvents.lookup.Function5331e0(eventIndex);
+        ValueEntry5331e0* eventData = BGSStoryEventManager::GetSingleton()->registeredEvents.Function5331e0(eventIndex);
         Function533630(BGSStoryEventManager::GetSingleton(), peventbuf, sizeof(peventbuf), const_cast<BGSStoryEvent_5346c0*>(apEvent));
         std::uint32_t eventID = apEvent->eventID;
         Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e7590, eventID, eventData->named.Function532f30(), peventbuf);

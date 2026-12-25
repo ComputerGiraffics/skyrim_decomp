@@ -1,4 +1,5 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing and its run-time type information; unmapped/support/MovementPlannerArbiter_1226d10.h labelled there).
+// Source exposure: mixed (CrashLogger PDB function boundaries; the pinned image listing and its run-time type information; unmapped/support/MovementPlannerArbiter_1226d10.h labelled there).
+// Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: adapted from this project's reconstruction of 0x1226d10 (reconstruction/unmapped/support/MovementPlannerArbiter_1226d10).
 // SPDX-License-Identifier: CC0-1.0
 // MovementAgentPathFollowerVirtual, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing: EXE_RTTI

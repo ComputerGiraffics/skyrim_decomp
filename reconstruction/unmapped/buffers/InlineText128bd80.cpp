@@ -6,6 +6,11 @@
 // 0x128bd80 InlineText128bd80::Append
 // CI hash: 0x128bd80 ?Append@InlineText128bd80@@QEAAXPEBD_K@Z
 // AppendInPlace: GUESS(low)
+// LogFilter_1258690, LogSinkEn_12584b0, kWarningLevel, gLogLevels_20d4ff0: from unmapped/support/FreeFunction_128bf80.h, labelled there
+// gLogChannel_20d5024, Text_1acd380, Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
+// gUnk3351380: from unmapped/support/FreeFunction_128c380.h, labelled there
+// Obj12586a0, Function12586a0: from unmapped/support/Obj12586a0.h; Obj12586e0, Function12586e0: from unmapped/support/Obj12586e0.h, labelled there
+// INLINETEXT_WARN: GUESS(low)
 // heapSize, oldLength, newLength, room: GUESS(low) STANDIN; placeholder names
 #include "InlineText128bd80.h"
 
@@ -39,6 +44,7 @@ void InlineText128bd80::Append(const char* a_text, unsigned __int64 a_count)
 inline void InlineText128bd80::AppendInPlace(const char* a_text, unsigned __int64 a_count)
 {
     Check128c100(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
+    // NOTE: original asks for the capacity of whichever store is in use, although the text stands in place here.
     unsigned __int64 room = Capacity() - length;
     if (a_count < room) {
         room = a_count;

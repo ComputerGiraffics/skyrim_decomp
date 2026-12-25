@@ -12,6 +12,7 @@ InlineText141cf80::InlineText141cf80(const char* a_text, std::size_t a_count) :
     length(0)
 {
     inlineText[0] = 0;
+    // NOTE: original clears the heap vector here, although it has only just been constructed empty.
     heap.clear();
     Append(a_text, a_count);
 }

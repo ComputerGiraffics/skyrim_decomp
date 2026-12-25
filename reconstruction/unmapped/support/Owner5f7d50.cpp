@@ -1,4 +1,5 @@
-// Source exposure: mixed (the pinned image listing; the image's RTTI; CrashLogger PDB names; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; the image's RTTI; CrashLogger PDB function boundaries; CommonLibSSE-NG declarations).
+// Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: written from the pinned image listing; adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; declarations of unmapped/leaves/Unk5331e0_5331e0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStoryEventManager, BSTSingletonImplicit: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -17,14 +17,9 @@ struct BSTSingletonImplicit
 };
 
 // Growable array header: storage pointer, capacity and element count.
-struct StoryEventArray
+struct StoryEventArray : Unk5331e0
 {
-    // 00
-    union
-    {
-        void*     data;
-        Unk5331e0 lookup;  // the same pointer, with the lookup by index
-    };
+    // 00, the storage pointer, is the base's values
     // 08
     std::uint32_t capacity;
     // 0C
