@@ -86,6 +86,7 @@ import bot_stall  # noqa: E402
 import bot_status  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
+import gh_reads  # noqa: E402
 import record_store  # noqa: E402
 import symbol_map  # noqa: E402
 import target_hash_store  # noqa: E402
@@ -1483,6 +1484,7 @@ class GhMeter:
     def __init__(self, clock=time.time):
         self.clock, self.lock = clock, threading.Lock()
         self.since, self.calls, self.failures = clock(), collections.Counter(), collections.Counter()
+        self.free = 0
 
     @staticmethod
     def label(argv):
@@ -1496,6 +1498,10 @@ class GhMeter:
         with self.lock:
             self.calls[self.label(argv)] += 1
 
+    def unchanged(self):
+        with self.lock:
+            self.free += 1
+
     def failed(self, kind):
         with self.lock:
             self.failures[kind] += 1
@@ -1508,8 +1514,10 @@ class GhMeter:
             top = ', '.join(f'{name} {n}' for name, n in self.calls.most_common(5))
             lost = ', '.join(f'{kind} {n}' for kind, n in sorted(self.failures.items())) or 'none'
             line = (f'gh calls in {minutes:.0f} min: {total} ({total / max(ticks, 1):.1f} per tick, '
-                    f'{total / minutes:.1f} per min; {top or "none"}); failures: {lost}')
+                    f'{total / minutes:.1f} per min; {top or "none"}); unchanged, not counted by GitHub: {self.free}; '
+                    f'failures: {lost}')
             self.since, self.calls, self.failures = self.clock(), collections.Counter(), collections.Counter()
+            self.free = 0
             return line
 
 
@@ -3591,6 +3599,7 @@ class Bot:
     def __init__(self, root=ROOT, work=None, dry_run=False, host1='check-run', config=None):
         self.root = Path(root)
         self.work = Path(work or self.root / '.local/pr-bot')
+        self.gh_reads = gh_reads.Store(self.work / 'gh-reads', METER.unchanged)
         self.dry_run = dry_run
         self.host1_mode = host1
         self.login = None
@@ -3908,6 +3917,11 @@ class Bot:
         if os.name == 'nt' and name in ('codex', 'agy'):
             argv = [shutil.which(name) or name, *argv[1:]]
         env = None
+        if name == 'gh' and input is None and gh_reads.path_of(argv):
+            result = gh_reads.read(argv, lambda page: self.run(page, cwd=cwd, timeout=timeout, check=False), self.gh_reads)
+            if check and result.returncode:
+                raise self.gh_failure(result, getattr(self, 'github_env', None))
+            return result
         if name == 'gh':
             METER.call(argv)
             if input is None:
@@ -7429,7 +7443,7 @@ class Bot:
         It writes nothing to GitHub and nothing to the bot's own state, so it needs no claim. It keeps its state in a
         folder of its own, since a replay shares the usual dry-run folder.
         """
-        with self.root_lock:  # before the copy below, for which a clone is a refused write
+        with self.root_lock:  # the slot's own tree, made before the dry-run copy below
             self._ensure_clone()
             self._link_local()
         probe = copy.copy(self)
@@ -7452,10 +7466,13 @@ class Bot:
         Runs under a claim. It does not use the failure ledger of `attempt`: a fault here must not stop other PRs
         from starting, and a normal slot meets the head again anyway. For the same reason a run that ends without an
         answer leaves no saved steps behind: a normal slot would take over lists made before it published the rows.
+        None when there is nothing to say, and False when another process has the PR.
         """
         with self.pr_lock(pr['number']) as mine:
+            if not mine:
+                return False
             state = State(self.work / 'state', pr['number'], pr['headRefOid'])
-            if not mine or self.already_rejected(pr) or self.adopt_peer_sticky(pr, state):
+            if self.already_rejected(pr) or self.adopt_peer_sticky(pr, state):
                 return None
             before, answered = dict(state.data), False
             try:
@@ -8760,16 +8777,17 @@ class Bot:
         return summary
 
     def compact_records(self, number):
-        """Fold the loose records a carried PR just landed into their shards, in one follow-up commit on main.
+        """After a carried PR, fold the loose records into shards if record_store.FOLD_AT of them have piled up.
 
-        An owner PR carries one file per record; leaving them loose would regrow reports/ by the file.
+        An owner PR carries one file per record; the fold is one follow-up commit on main.
         Only files under reports/ may change, so a stray edit never rides along.
         """
         for attempt in range(3):
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
             self.run(['git', 'checkout', '--quiet', '--force', '-B', 'compact', 'origin/main'], cwd=self.tree)
             self.run(['git', 'clean', '-fdq', 'reports'], cwd=self.tree, check=False)
-            self.run([sys.executable, 'tools/record_store.py', 'pack'], cwd=self.tree, timeout=1800)
+            self.run([sys.executable, 'tools/record_store.py', 'pack', '--at-least', str(record_store.FOLD_AT)],
+                     cwd=self.tree, timeout=1800)
             names = self.run(['git', 'status', '--porcelain', '--untracked-files=all'],
                              cwd=self.tree).stdout.decode().splitlines()
             changed = {line[3:] for line in names}
@@ -9152,7 +9170,7 @@ class Bot:
             except subprocess.TimeoutExpired as exc:
                 raise GhFailure('gh timed out', 'timeout') from exc
 
-        return claims.GitHub(self.tree, runner=run)
+        return claims.GitHub(self.tree, runner=run, reads=self.gh_reads)
 
     def close_done_claims(self):
         """Close claim issues that are fully matched on origin/main or have lapsed. Returns (matched, lapsed)."""
@@ -11177,13 +11195,13 @@ def early_due(bot, pr, state, now):
     """True when the early check may look at a PR that no slot took this tick. It looks once at each head, and once
     more when main has moved into a conflict with it.
 
-    A head that waits for its self-review has the recheck lane, one with a failure or a merge decision is a normal
-    slot's, and one that another maintainer holds is being answered.
+    A head that waits for its self-review has the recheck lane, one with a failure, a counted bot error or a merge
+    decision is a normal slot's, and one that another maintainer holds is being answered.
     """
     seen = state.get('early') or {}
     conflict = pr.get('mergeable') == 'CONFLICTING' and seen.get('found') != 'conflict'
-    if (seen.get('done') and not conflict or awaiting_self_review(state) or state.get('failure') or state.get('decision')
-            or bot.already_rejected(pr) or bot.bot_error_blocked(pr)
+    if (seen.get('done') and not conflict or awaiting_self_review(state) or state.get('failure')
+            or state.get('bot_error') or state.get('decision') or bot.already_rejected(pr) or bot.bot_error_blocked(pr)
             or settled(state, pr, bot.code_sha, bot.leak_policy, is_newer=getattr(bot, 'code_is_newer', None))):
         return False
     return not (any(pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
@@ -11197,14 +11215,29 @@ def early_check(slots, gh, pr):
     the finding is kept and answered on a later tick.
     """
     slot = slots.get()
+    try:
+        _early_check(slot, gh, pr)
+    except Exception as exc:  # saving the outcome failed too, as on a full disk; the slot must still come back
+        print(f"{stamp()} pr {pr['number']}: early check: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+    finally:
+        slots.put(slot)
+
+
+def _early_check(slot, gh, pr):
     number, head = pr['number'], pr['headRefOid']
     state = State(slot.work / 'state', number, head)
+    # A claim from before is a normal slot's only when that slot left work on this head; any other is a leftover.
+    keep_claim = holds_claim(slot, pr) and bool(set(state.data) - {'early'})
 
     def seen(**values):
         # Read again: the check itself may have written this head's state.
         State(slot.work / 'state', number, head).set('early', {**values, 'at': time.time()})
-    tries = (state.get('early') or {}).get('tries', 0) + 1
-    found = 'conflict' if pr.get('mergeable') == 'CONFLICTING' else (state.get('early') or {}).get('found')
+    saved = state.get('early') or {}
+    tries = saved.get('tries', 0) + 1
+    listed_conflict = pr.get('mergeable') == 'CONFLICTING'
+    found = 'conflict' if listed_conflict else saved.get('found')
+    if found == 'conflict' and pr.get('mergeable') == 'MERGEABLE':
+        found = None  # it went away while the answer waited for a claim
     try:
         if slot.adopt_peer_sticky(pr, state):
             return seen(done=True, found=found)
@@ -11218,13 +11251,19 @@ def early_check(slots, gh, pr):
         live = current(slot, {**pr, 'listed_at': 0})  # the look took a while, and an answer must fit the head
         if live is None or live['headRefOid'] != head:
             return seen(done=True, found=found)
+        if listed_conflict and live.get('mergeable') != 'CONFLICTING':
+            # Gone since the listing, or GitHub is working it out again. Not saved as found, or the next conflict would not be looked at.
+            return seen(done=bool(saved.get('done')))
         acquired = slot.pr_claims.take(number)
         try:
             with slot.claim_pr(live, acquired=acquired):
                 result = slot.early_answer(live)
-            seen(done=True, found=found)
+            if result is False:
+                keep_claim = True  # another process of this bot works on the PR, under the same claim
+            gone = not result and live.get('mergeable') != 'CONFLICTING'
+            seen(done=True, found=None if gone else found)
         finally:
-            if not holds_claim(slot, pr):  # it waits for its author or a normal slot now, also after a failure
+            if not keep_claim:  # it waits for its author or a normal slot now, also after a failure
                 slot.pr_claims.release(number, missing_ok=True)
         said = outcome(result, pr) if result else {'pr': number}
         print(f'{stamp()} pr {number}: early check found {found}: {json.dumps(said)}', flush=True)
@@ -11234,16 +11273,14 @@ def early_check(slots, gh, pr):
         seen(done=True, found=found)
         print(f'{stamp()} poll: early check: {exc}', flush=True)
     except GhFailure as exc:
+        delay = gh.failed(exc)
         # A call that keeps failing for this head would hold up the whole bot again after every backoff.
         seen(done=not is_transient_gh_failure(exc) or tries >= EARLY_TRIES, found=found, tries=tries)
-        delay = gh.failed(exc)
         print(f'{stamp()} pr {number}: early check: gh failed ({exc}); GitHub calls back off for {delay:.0f}s',
               file=sys.stderr, flush=True)
     except Exception as exc:  # a normal slot does the same checks and handles the failure
         seen(done=True, found=found)
         print(f'{stamp()} pr {number}: early check: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-    finally:
-        slots.put(slot)
 
 
 def offer_summary(output):
@@ -11799,8 +11836,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         issue_retry[number] = now + FAULT_ISSUE_RETRY
                         print(f'{stamp()} poll: PR #{number}: no issue filed about the fault: {error_signature(exc)}',
                               file=sys.stderr, flush=True)
+            # Not during a fault either: it may be the bot that is broken, and then its findings are wrong too.
             if (at_once is not None and bot.pr_claims is not None and not bot.dry_run and not gh.remaining()
-                    and early_pool not in fast_lanes.values()):
+                    and not faults and early_pool not in fast_lanes.values()):
                 for pr in candidates:
                     number = pr['number']
                     try:

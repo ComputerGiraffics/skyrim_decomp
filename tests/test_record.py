@@ -284,7 +284,8 @@ class RecordTests(GateFixture, unittest.TestCase):
         for run in self.record['runs']:
             run['report']['symbol_map_sha256'] = pinned
         self.save_record(keep_build=True)
-        out = self.apply()
+        with mock.patch.object(record_store, 'FOLD_AT', 1):
+            out = self.apply()
         self.assertEqual(out['recorded'], [self.fn['rva']])
         # Records and unit maps are committed as shards; the map and its history share one.
         self.assertIn('reports/synthetic-fixture/packs/sym-' + name.rsplit('/', 1)[1][:2] + '.xz', out['files'])
@@ -419,7 +420,7 @@ class CarriedRecordTests(GateFixture, unittest.TestCase):
         self.assertEqual((out['recorded'], out['refused']), ([self.fn['rva']], {}))
         new = json.loads(record_store.read_text((self.root / RECORD)))
         self.assertEqual(new['source']['digest'], tu_digest(self.root, [CPP, HDR], DIGEST_METHOD))
-        self.assertIn('reports/synthetic-fixture/packs/match-000.xz', out['files'])
+        self.assertIn(RECORD, out['files'])
         review = json.loads(record_store.read_text((self.root / REVIEW)))
         self.assertEqual(review['source_digest'], new['source']['digest'])
         validate(json.loads((self.root / 'data/progress.json').read_text()), self.target, self.root)
