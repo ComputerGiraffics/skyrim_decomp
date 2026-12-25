@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // NearestFeaturePolicy, hkGeometryProcessingInternals: EXE_RTTI
 // ClosestPointCollector_1123f80: EXE_RTTI STANDIN; ClosestPointCollector of hkAabbTreeQueryUtils in the image
-// Slot01, Node, aabb, min, max, point, bestDistanceSquared, unk24, nearest, g_vector19ba490, Dot3, center, difference, distanceSquared, a_left, a_right, a_node, product, result, xy: GUESS(low)
+// Slot01, Node, aabb, min, max, point, bestDistanceSquared, nearest, g_vector19ba490, Dot3, center, difference, distanceSquared, a_left, a_right, a_node, product, result, xy: GUESS(low)
 #pragma once
 
 #include <cstddef>

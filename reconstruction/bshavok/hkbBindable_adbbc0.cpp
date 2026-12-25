@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names and layouts through hkbGenerator_bb1150.h; sibling decompilation code through hkaSkeleton_bf2d40.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/convex/convexvertices/hkpconvexverticesshape.cpp:1170 resembles ExpandBy (that body was not read while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/convex/convexvertices/hkpconvexverticesshape.cpp:1170 resembles ExpandBy (only a call of that body was read while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xadbbc0 hkbBindable::CacheBindablesCollector::Visit
 #include "hkbBindable_adbbc0.h"

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // hkaSkeletonUtils, hkaSkeletonUtils::getModelSpaceScale: SYMBOLS(fnv-x360-pdb)
-// g_vector19ba680, scale, a_skeleton, a_transforms, a_bone, a_product: GUESS(low)
+// g_vector19ba680, one, scale, a_skeleton, a_transforms, a_bone, a_product: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/animation/animation/rig/hkaskeletonutils.cpp:697 (CC0-1.0); names, and the steps of the body in the .cpp file
 #pragma once
 

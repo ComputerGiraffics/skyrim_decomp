@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // hkbBindableCollector, CacheBindablesCollector: EXE_RTTI
-// Visit, Unk_01, owner, bindings, cached, index, ExpandBy, a_count, oldSize, needed, capacity, doubled, numElements, a_array, a_bindable: GUESS(low)
+// Visit, Unk_01, owner, bindings, cached, ExpandBy, a_count, oldSize, needed, capacity, doubled, numElements, a_array, a_bindable: GUESS(low)
 #pragma once
 
 #include <cstdint>

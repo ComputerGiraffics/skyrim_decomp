@@ -12,7 +12,8 @@
 void hkaSkeletonUtils::getModelSpaceScale(const hkaSkeleton_bf2d40& a_skeleton, const hkQsTransform* a_transforms, std::int32_t a_bone, hkVector4& a_product)
 {
     // Starts with a scale of one in every lane.
-    __m128 scale = _mm_castsi128_ps(_mm_load_si128(reinterpret_cast<const __m128i*>(&g_vector19ba680)));
+    const hkVector4 one = g_vector19ba680;
+    __m128 scale = _mm_load_ps(one.quad);  // the whole vector
     while (a_bone != -1) {
         // All axes of the bone's own scale at once.
         scale = _mm_mul_ps(scale, _mm_load_ps(a_transforms[a_bone].scale.quad));

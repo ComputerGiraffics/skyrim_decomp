@@ -16,8 +16,8 @@ void bhkThreadMemorySource_10e24d0::GetMemoryStats(MemoryStats* a_stats)
 {
     a_stats->name = g_name20d2f00;
     a_stats->usedSize = totalAllocated;
-    a_stats->committedSize = (addressSpaceEnd - blockPageCommit) - reinterpret_cast<std::uintptr_t>(allocBase) + reinterpret_cast<std::uintptr_t>(commitEnd);
+    a_stats->committedSize = (commitEnd - allocBase) + (addressSpaceEnd - blockPageCommit);
     a_stats->reservedSize = addressSpaceSize;
     a_stats->overhead = static_cast<std::uint32_t>(totalBlocks * kBlockHeaderSize + (blockStart - allocBase) + sizeof(*this));
-    a_stats->freeSize = reinterpret_cast<std::uintptr_t>(commitEnd) - totalBlocks * kBlockHeaderSize - totalAllocated - reinterpret_cast<std::uintptr_t>(allocBase);
+    a_stats->freeSize = (commitEnd - allocBase) - totalBlocks * kBlockHeaderSize - totalAllocated;
 }

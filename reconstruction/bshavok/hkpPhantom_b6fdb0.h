@@ -5,7 +5,7 @@
 // setBoundingVolumeData: SYMBOLS(fnv-x360-pdb)
 // hkpWorld_b6fdb0: STANDIN GUESS(low); the first members of hkpWorld up to collisionInput
 // collisionInput, offsetLow, offsetHigh, scale: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// AabbInteger, minimum, maximum, expansionMin, expansionMax, expansionShift, shapeKeyByte, g_largestInteger20c65f0, g_vector19ba670, StoreInteger, unk00, unk10, unk18, unk70, a_aabb, a_corner, a_largest, a_offset, a_scale, boundingVolume, hkpCollisionInput_b6fdb0, input, largest, value, world: GUESS(low)
+// AabbInteger, minimum, maximum, expansionMin, expansionMax, expansionShift, shapeKeyByte, g_largestInteger20c65f0, g_vector19ba670, StoreInteger, unk00, unk10, unk18, a_aabb, a_corner, a_largest, a_offset, a_scale, boundingVolume, hkpCollisionInput_b6fdb0, input, largest, value, world: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/phantom/hkpphantom.cpp:243 (CC0-1.0); names, and the steps of the body in the .cpp file
 #pragma once
 

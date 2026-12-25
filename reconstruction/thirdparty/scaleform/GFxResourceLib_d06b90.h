@@ -174,7 +174,7 @@ public:
     GPtr<GFxResourceWeakLib> lib;  // 10
     // volatile: waiting threads read the state that the loading thread sets
     volatile ResolveState state;   // 18
-    // volatile: set by the loading thread together with the state
+    // volatile: CommonLibSSE-NG declares it so; the loading thread sets it together with the state
     GFxResource* volatile resource;  // 20
     GFxResourceKey key;              // 28
     GString errorMessage;            // 38

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through NiQuaternionInterpolator_f85aa0.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling bodies named for their resemblance only, not opened; CrashLogger PDB names and layouts through NiQuaternionInterpolator_f85aa0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiQuaternionInterpolator::GetActiveTimeRange, a_beginKeyTime, a_endKeyTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiInterpolator declares it there

@@ -7,7 +7,8 @@
 // finishWorldCollidable, hkStringPtr::Finish: GUESS(low); local names for completion helpers
 // BoundingVolumeData (invalidation body): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); bounds invalidation and finishing helpers
 // m_parent, m_ownerOffset, m_broadPhaseHandle, m_boundingVolumeData, m_collisionEntries, m_world, m_userData, m_kCollidable, m_multiThreadCheck, m_name, m_properties, m_treeData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// hkpShape, hkpShapeModifier, hkMotionState, hkpWorld, hkpProperty, hkWorldOperation::Result, hkpWorldObject::SetShape, hkpWorldObject::UpdateShape, hkpWorldObject::GetMotionState, a_shape, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpShape, hkpShapeModifier, hkMotionState, hkpWorld, hkpProperty, hkWorldOperation::Result, hkpWorldObject::SetShape, hkpWorldObject::UpdateShape, hkpWorldObject::GetMotionState, a_shape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_type: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkpCollidable.h:38 (BoundingVolumeData::invalidate) and 106-111
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkpLinkedCollidable.h:35
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkpWorldObject.h:41-48
