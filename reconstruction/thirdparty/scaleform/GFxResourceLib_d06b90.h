@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxResourceLib::ResourceSlot: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_rhs, GFxResourceLib, GFxResourceKey, KeyInterface, GetKeyType, GetHashCode, KeyEquals, GetFileURL, KeyType, ResolveState, lib, state, resource, key, errorMessage, resolveComplete, GPtr, GEvent, a_data, a_other, GFxResource, KeyHandle, _keyData, _keyInterface, _ptr, kFail, kFile, kGradient, kInProgress, kSubImage, kSuccess, kUnique: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxResourceWeakLib, unk00, a_lib, a_key, a_signaled, a_manualReset, a_object: GUESS(low)
+// a_rhs, GFxResourceLib, GFxResourceKey, KeyInterface, GetKeyType, GetHashCode, KeyEquals, GetFileURL, KeyType, ResolveState, lib, state, resource, key, errorMessage, resolveComplete, GPtr, GEvent, temporary, stateMutex, stateWaitCondition, GWaitable, HandlerArray, handlers, GAcquireInterface, CanAcquire, TryAcquire, TryAcquireCommit, TryAcquireCancel, GMutex, GMutexImpl, impl, GWaitCondition, GWaitConditionImpl, a_data, a_other, GFxResource, KeyHandle, _keyData, _keyInterface, _ptr, kFail, kFile, kGradient, kInProgress, kSubImage, kSuccess, kUnique: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxResourceWeakLib, a_lib, a_key, a_signaled, a_manualReset, a_object: GUESS(low)
 // GEvent::GEvent is the function at 0xd74770, recovered as GRefCountImplCore::GRefCountImplCore in unmapped/support/GRefCountImplCore_d74770.h; its table and its use here say event.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_7_f4.cpp:66 resembles GPtr::operator= (not opened while drafting; nothing was adapted from it; the sibling marks its class as taken from the vendor SDK, which stays excluded)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_7_f4.cpp:117 resembles GFxResourceKey::operator= (not opened while drafting; nothing was adapted from it; the sibling marks its class as taken from the vendor SDK, which stays excluded)
@@ -92,14 +92,59 @@ public:
 };
 static_assert(sizeof(GFxResourceKey) == 0x10, "GFxResourceKey size");
 
+// Something that threads can wait for; the handlers are called when it changes.
+class GWaitable : public GRefCountImpl
+{
+public:
+    struct HandlerArray;
+
+    ~GWaitable() override;  // 00
+
+    HandlerArray* handlers;  // 10
+};
+static_assert(sizeof(GWaitable) == 0x18, "GWaitable size");
+
+// What a wait for several objects at once asks of each of them.
+class GAcquireInterface
+{
+public:
+    virtual ~GAcquireInterface();     // 00
+    virtual bool CanAcquire();        // 01
+    virtual bool TryAcquire();        // 02
+    virtual bool TryAcquireCommit();  // 03
+    virtual bool TryAcquireCancel();  // 04
+};
+
+class GMutexImpl;
+class GWaitConditionImpl;
+
+class GMutex : public GWaitable, public GAcquireInterface
+{
+public:
+    GMutexImpl* impl;  // 20
+};
+static_assert(sizeof(GMutex) == 0x28, "GMutex size");
+
+class GWaitCondition
+{
+public:
+    GWaitConditionImpl* impl;  // 00
+};
+
 // An event that threads wait for.
-class GEvent
+class GEvent : public GWaitable, public GAcquireInterface
 {
 public:
     GEvent(bool a_signaled, bool a_manualReset);  // 0xd74770
 
-    std::uint8_t unk00[0x58];  // 00
+    // volatile: waiting threads read what the signalling thread sets; CommonLibSSE-NG declares both members volatile
+    volatile bool  state;               // 20
+    volatile bool  temporary;           // 21
+    GMutex         stateMutex;          // 28
+    GWaitCondition stateWaitCondition;  // 50
 };
+static_assert(offsetof(GEvent, state) == 0x20, "GEvent::state offset");
+static_assert(sizeof(GEvent) == 0x58, "GEvent size");
 
 // The library that finds resources by key without keeping them alive.
 class GFxResourceWeakLib : public GRefCountImpl

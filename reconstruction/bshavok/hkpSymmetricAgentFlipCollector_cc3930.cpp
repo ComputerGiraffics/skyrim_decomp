@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation code; community headers through hkpAllCdPointCollector_3ffbe0.h; CrashLogger PDB names and layouts through hkpSymmetricAgentFlipCollector_cc3930.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
+// Source exposure: mixed (sibling bodies named for their resemblance only, not opened; community headers through hkpAllCdPointCollector_3ffbe0.h; CrashLogger PDB names and layouts through hkpSymmetricAgentFlipCollector_cc3930.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/agent/util/symmetric/hkpsymmetricagentlinearcast.cpp:114 resembles AddCdPoint (not opened while drafting; nothing was adapted from it; CC0-1.0)

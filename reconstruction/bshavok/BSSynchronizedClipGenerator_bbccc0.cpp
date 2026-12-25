@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation code; community headers, CrashLogger PDB names and layouts through hkbGenerator_bb1150.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
+// Source exposure: mixed (sibling decompilation code through hkaSkeleton_bf2d40.h; sibling bodies named for their resemblance only, not opened; community headers, CrashLogger PDB names and layouts through hkbGenerator_bb1150.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // kNothingToPlay, Smaller, CopyTransform, numData, count, pose, i, a_left, a_right, a_to, a_from: GUESS(low)

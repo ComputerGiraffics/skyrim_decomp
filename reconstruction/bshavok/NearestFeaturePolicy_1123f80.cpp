@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation code; community headers, CrashLogger PDB names and layouts through hkAabbTreeQueryUtils.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
+// Source exposure: mixed (sibling bodies named for their resemblance only, not opened; community headers, CrashLogger PDB names and layouts through hkAabbTreeQueryUtils.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp:114 resembles Dot3 (not opened while drafting; nothing was adapted from it; CC0-1.0)

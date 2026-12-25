@@ -1,10 +1,11 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; sibling bodies named for their resemblance only, not opened; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkTimerCommand, hkMonitorStream, g_hkMonitorStreamTlsIndex, name, time, start, current, capacity, end: GUESS(low); the same names as in bshavok/hkpWorld_b5a190.h, which cannot be included together with the behavior classes
 // g_timerEnd, g_timerRayCastCached, g_timerCyclicBlendUpdate: GUESS(low); timer names in the image, bound by address
 // AddTimerCommand, stream, command, a_name: GUESS(low)
 // a_index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_3_f2.cpp:25 resembles AddTimerCommand (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
