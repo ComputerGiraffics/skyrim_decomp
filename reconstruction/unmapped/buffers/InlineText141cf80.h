@@ -6,16 +6,7 @@
 // HookAllocator1268750: from the included header, labelled there
 // Adapted bodies: the constructor, from HookedText (unmapped/buffers/HookedText_1268750.h); Append and AppendText, from InlineText13fc280 (reconstruction/unmapped/buffers/InlineText13fc280.cpp).
 // blockSize, copied, heapSize, left, newLength, oldLength: GUESS(low) STANDIN; placeholder names
-// CheckedCopy1421070, Copy: from unmapped/buffers/CheckedCopy1421070.h, labelled there
-// InlineTextShared, Reserve1268070, text1acd350: from unmapped/buffers/InlineTextShared.h, labelled there
-// GuardedLogEmitters3, Text_1acd380, Wrap141e010, gLogChannel_20d5024: from unmapped/wrappers/GuardedLogEmitters3.h, labelled there
-// Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
-// Function128c340, Owner128c340: from bssystem/Owner128c340.h, labelled there
-// Function128c1a0: from unmapped/support/FreeFunction_128c1a0.h, labelled there
-// Function128c360: from unmapped/support/FreeFunction_128c360.h, labelled there
-// Function128c380: from unmapped/support/FreeFunction_128c380.h, labelled there
-// Function12586a0, Obj12586a0: from unmapped/support/Obj12586a0.h, labelled there
-// Function12586e0, Obj12586e0: from unmapped/support/Obj12586e0.h, labelled there
+// CheckedCopy1421070, Copy: from unmapped/buffers/CheckedCopy1421070.h; InlineTextShared, Reserve1268070, text1acd350: from unmapped/buffers/InlineTextShared.h; GuardedLogEmitters3, Text_1acd380, Wrap141e010, gLogChannel_20d5024: from unmapped/wrappers/GuardedLogEmitters3.h; Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h; Function128c340, Owner128c340: from bssystem/Owner128c340.h; Function128c1a0: from unmapped/support/FreeFunction_128c1a0.h; Function128c360: from unmapped/support/FreeFunction_128c360.h; Function128c380: from unmapped/support/FreeFunction_128c380.h; Function12586a0, Obj12586a0: from unmapped/support/Obj12586a0.h; Function12586e0, Obj12586e0: from unmapped/support/Obj12586e0.h, labelled there
 #pragma once
 #include <cstddef>
 #include <cstdint>

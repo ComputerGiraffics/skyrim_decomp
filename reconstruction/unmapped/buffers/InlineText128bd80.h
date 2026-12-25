@@ -4,10 +4,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // InlineText128bd80, Append, AppendText, a_text, a_count, a_message, kInlineCapacity: GUESS(low)
 // heapBegin, heapEnd, heapCapacityEnd, length, inlineText: GUESS(low)
-// Check128c100: from unmapped/support/FreeFunction_128c100.h, labelled there
-// CheckedCopy128e660, Copy: from unmapped/buffers/CheckedCopy128e660.h, labelled there
-// InlineTextShared, Reserve1268070, text1acd350, text1acfa70: from unmapped/buffers/InlineTextShared.h, labelled there
-// gLogLevels_20d4ff0: from unmapped/support/FreeFunction_128bf80.h, labelled there
+// Check128c100: from unmapped/support/FreeFunction_128c100.h; CheckedCopy128e660, Copy: from unmapped/buffers/CheckedCopy128e660.h; InlineTextShared, Reserve1268070, text1acd350, text1acfa70: from unmapped/buffers/InlineTextShared.h; gLogLevels_20d4ff0: from unmapped/support/FreeFunction_128bf80.h, labelled there
 #pragma once
 
 #include "../support/FreeFunction_128c100.h"
@@ -19,9 +16,9 @@ class InlineText128bd80
 public:
     static constexpr unsigned __int64 kInlineCapacity = 0x82f;
 
-    // Appends a_count characters of a_text; a missing text is reported.
+    // Appends a_count characters of a_text, moving the text to the heap once it no longer fits in place.
     void Append(const char* a_text, unsigned __int64 a_count);  // compared: 0x128bd80
-    // Appends a_count characters that are known to be there.
+    // Appends a_count characters of a_text; an empty run changes nothing.
     void AppendText(const char* a_text, unsigned __int64 a_count);
 
     char* heapBegin;        // 00

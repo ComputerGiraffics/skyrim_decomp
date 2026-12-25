@@ -5,10 +5,8 @@
 // Function121d30, Function10ec50: GUESS(low) STANDIN
 // g_first369adc8: from Obj121420.h; Global369add0, Global369add8: from their headers, labelled there
 // Adapted bodies: Obj121b60::EmplaceReallocate, adapted from 0x10e400 as above
-// compared: 0x121b60
 // bytes, myEnd, myFirst, myLast, newCapacity, newSize, newVec, oldCapacity, oldSize, whereOff: GUESS(low) STANDIN; placeholder names
-// Global369add0, unk: from unmapped/support/Global369add0.h, labelled there
-// Global369add8, unk: from unmapped/support/Global369add8.h, labelled there
+// Global369add0, unk: from unmapped/support/Global369add0.h; Global369add8, unk: from unmapped/support/Global369add8.h, labelled there
 #pragma once
 #include <cstddef>
 #include <memory>
@@ -27,7 +25,9 @@ void* Function10ec50(std::size_t a_size);
 class Obj121b60
 {
 public:
-    // Puts a_value at a_where in a larger block and returns where it went.
+    // guess: the vector is full; moves it to storage half again as large, putting a_value at a_where, and returns
+    // where it went
+    // Moves the full list to storage half again as large, with a_value at a_where, and returns where it went.
     void** EmplaceReallocate(void** a_where, void* const& a_value);
 
     // Gives the start of the global list.

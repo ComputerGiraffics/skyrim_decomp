@@ -5,10 +5,7 @@
 // Text, SinkText: GUESS(low)
 // ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: declared and labelled in the included WideText12fd9f0.h
 // addedSize, oldLength, oldSize, storage, wideLength: GUESS(low) STANDIN; placeholder names
-// CheckedCopy1421070, Copy: from unmapped/buffers/CheckedCopy1421070.h, labelled there
-// InlineText141cf80, heap: from unmapped/buffers/InlineText141cf80.h, labelled there
-// Function1420bd0, Obj1420bd0, data: from unmapped/support/Obj1420bd0.h, labelled there
-// ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: from unmapped/support/WideText12fd9f0.h, labelled there
+// CheckedCopy1421070, Copy: from unmapped/buffers/CheckedCopy1421070.h; InlineText141cf80, heap: from unmapped/buffers/InlineText141cf80.h; Function1420bd0, Obj1420bd0, data: from unmapped/support/Obj1420bd0.h; ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: from unmapped/support/WideText12fd9f0.h, labelled there
 #pragma once
 #include <cstddef>
 #include <cstring>

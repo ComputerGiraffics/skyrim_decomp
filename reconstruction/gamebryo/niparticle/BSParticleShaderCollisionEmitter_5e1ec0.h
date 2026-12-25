@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations, the image's run-time type information, the pinned image listing; gamebryo/niparticle/BSParticleShaderEmitter_15355b0.h labelled there).
+// Source exposure: mixed (community declarations, the image's run-time type information, the pinned image listing; locations in the Fallout siblings reported by the origin check, not opened; gamebryo/niparticle/BSParticleShaderEmitter_15355b0.h labelled there).
 // Code origin: original; adapted from this project's reconstruction of 0xf8d3c0 (reconstruction/gamebryo/nianimation/BSTreadTransfInterpolator_f8d3c0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSParticleShaderCollisionEmitter::~BSParticleShaderCollisionEmitter, adapted from 0xf8d3c0 as above
 // BSParticleShaderCollisionEmitter, NiTArray, NiTNewInterface, NiPointer: EXE_RTTI
 // BSParticleShaderEmitter, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in BSParticleShaderEmitter_15355b0.h
-// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140000000_9_f4.cpp:42 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:42 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // compared: 0x5e1ec0
 // a_object, count: GUESS(low) STANDIN; placeholder names
 // DeleteThis, _refCount: from gamebryo/niparticle/BSParticleShaderEmitter_15355b0.h, labelled there
