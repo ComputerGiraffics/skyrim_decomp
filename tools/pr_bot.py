@@ -1415,6 +1415,8 @@ def is_write(argv):
 
 MAIN_CHECK_WORKFLOW = 'check.yml'  # "Infrastructure checks"
 MAIN_RED_TTL = 120  # seconds one lookup of main's newest finished run is reused
+# Commits that a newer one overtook are listed as finished too (cancelled), so a failure can be well down the list.
+MAIN_CHECK_RUNS = 100
 
 
 class MainWatch:
@@ -5119,7 +5121,7 @@ class Bot:
 
     def fetch_main_red(self):
         out = self.run(['gh', 'api', f'repos/{REPOSITORY}/actions/workflows/{MAIN_CHECK_WORKFLOW}/runs'
-                        '?branch=main&event=push&status=completed&per_page=5']).stdout
+                        f'?branch=main&event=push&status=completed&per_page={MAIN_CHECK_RUNS}']).stdout
         return red_run((json.loads(out) if out.strip() else {}).get('workflow_runs') or [])
 
     def refuse_unreviewed(self, number, head, judged, main=None):
@@ -5582,6 +5584,11 @@ class Bot:
         shown = {name: self.run(['git', 'show', f'{ref}:{name}'], check=False) for name in names}
         return {name: done.stdout if done.returncode == 0 else None for name, done in shown.items()}
 
+    def blob_texts(self, ref, names):
+        """Read a revision's unit texts in one Git process, keeping absent and empty files distinct."""
+        return {name: data.decode('utf-8', 'replace') if data is not None else None
+                for name, data in self.blobs(ref, names).items()}
+
     def head_blobs(self, head, names):
         """`head_blob` for many files."""
         found = self.blobs(head, names)
@@ -5701,7 +5708,7 @@ class Bot:
         Best effort: a range git cannot read here yields none, and the CI `scope` job still holds the rule.
         """
         try:
-            return header_check.check(self.root, base, head)
+            return header_check.check(self.root, base, head, read_texts=self.blob_texts)
         except subprocess.CalledProcessError:
             return []
 
@@ -6152,8 +6159,8 @@ class Bot:
         return [(fn, found[fn['report']]) for fn in rows if fn['report'] in found]
 
     @check_source_digest.source_digest_cache()
-    def companions(self, units, files, functions):
-        """{unit: [rva]} of accepted functions the PR does not name whose acceptance the PR makes stale.
+    def affected_accepted(self, units, files, functions):
+        """Return unnamed stale companions by unit and all stale RVAs, including those the PR names.
 
         A matched function's record binds the digest of its unit's include closure, so any change to
         that closure leaves the record stale, whether or not the PR lists the function. The unit is
@@ -6165,17 +6172,19 @@ class Bot:
         changed = {f['filename'] for f in files}
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
         inventory = self.progress_inventory(tree)
-        named, current, out = set(functions), {}, {}
+        named, current, out, stale = set(functions), {}, {}, set()
         for fn, source in self.accepted_sources(
-                tree, inventory, target, named,
+                tree, inventory, target, set(),
                 lambda source: source['compiled'] in units or changed & set(source.get('translation_unit') or ())):
             unit = source['compiled']
             key = (unit, source.get('digest_method'))
             if key not in current:
                 current[key] = tu_digest(tree, include_closure(tree, unit), key[1]) if (tree / unit).is_file() else None
             if current[key] is not None and current[key] != source.get('digest'):
-                out.setdefault(unit, []).append(fn['rva'])
-        return {u: sorted(rs) for u, rs in out.items()}
+                stale.add(fn['rva'])
+                if fn['rva'] not in named:
+                    out.setdefault(unit, []).append(fn['rva'])
+        return {u: sorted(rs) for u, rs in out.items()}, sorted(stale)
 
     def removed_accepted(self, units, files, named):
         """RVAs of accepted functions whose unit the PR changes but whose RVA no unit of the PR names any more.
@@ -6280,10 +6289,6 @@ class Bot:
                 if before is not None and before == after:
                     out.add(rva)
         return out
-
-    def stale_accepted(self, units, files):
-        """RVAs of every accepted function of a changed unit whose record the change outdates, named or not."""
-        return sorted({r for rs in self.companions(units, files, []).values() for r in rs})
 
     def targets_at(self, ref=None):
         """RVAs with a usable published target hash at `ref` (a revision of the bot's clone), or in the tree when None."""
@@ -7908,10 +7913,12 @@ class Bot:
         # Accepted functions of the changed units are confirmed and reviewed with the PR's own. Results cached
         # before the companions were known are for a smaller set, so these stages use their own cache keys.
         progress.begin('accepted', 1)
-        extra_units = state.once('companions', lambda: self.companions(units, files, functions))
+        # Keep both checkpoints for retries, but read the records only once when both answers are missing.
+        affected = functools.cache(lambda: self.affected_accepted(units, files, functions))
+        extra_units = state.once('companions', lambda: affected()[0])
         extra = sorted({r for rs in extra_units.values() for r in rs})
         # Named functions go stale too; the companion list leaves them out because they are reviewed as the PR's own.
-        stale = state.once('stale', lambda: self.stale_accepted(units, files))
+        stale = state.once('stale', lambda: affected()[1])
         check_units = {u: sorted(set(units.get(u, [])) | set(extra_units.get(u, []))) for u in {*units, *extra_units}}
         everything = functions + extra
         sfx = '-c' if extra else ''
@@ -8258,15 +8265,16 @@ class Bot:
         shutil.rmtree(scratch, ignore_errors=True)
         flags = set()
         try:
-            for pair in origin_pairs(units):
+            pairs = list(origin_pairs(units))
+            before = self.blobs(base, (name for pair in pairs for name in pair))
+            for pair in pairs:
                 files = []
                 for name in pair:
-                    shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
-                    if shown.returncode:
+                    if before[name] is None:
                         continue
                     path = scratch / name
                     path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_bytes(shown.stdout)
+                    path.write_bytes(before[name])
                     files.append(path)
                 for hit in check_origin.check_unit(files, clones, root=scratch) if files else ():
                     if hit.get('trivial') or hit.get('fork_of'):
@@ -9904,17 +9912,14 @@ class Bot:
         """{path: (new text, [kinds])} for the PR's changed unit files that a mechanical repair applies to."""
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         edits = {}
-        for item in files:
-            name = item['filename']
-            if item.get('status') == 'removed' or not name.startswith(SCOPE_PREFIX) or not name.endswith(('.h', '.cpp')):
-                continue
+        names = [item['filename'] for item in files if item.get('status') != 'removed'
+                 and item['filename'].startswith(SCOPE_PREFIX) and item['filename'].endswith(('.h', '.cpp'))]
+        for name, main_text in self.blob_texts('origin/main', names).items():
             path = self.tree / name
             try:
                 text = path.read_bytes().decode('utf-8')
             except (OSError, UnicodeDecodeError):
                 continue
-            there = self.run(['git', 'show', f'origin/main:{name}'], check=False)
-            main_text = there.stdout.decode('utf-8', 'replace') if there.returncode == 0 else None
             new, kinds = pr_autofix.fix_unit(name, text, main_text, accepted, only_with_new=True)
             if new == text:
                 continue
