@@ -11,6 +11,7 @@
 
 // guess: returns the clone that stands for a_node in this graph. Returns a_node itself when it is a clone already, when
 // the graph has no map, or when the map has no entry for it.
+// CrashLogger's prototype has no parameter and returns void; the compiled code reads a node argument and returns a node.
 hkbNode* hkbBehaviorGraph::Functionace3b0(hkbNode* a_node) const
 {
     if (a_node->cloneState != kClone && nodeTemplateToCloneMap) {
