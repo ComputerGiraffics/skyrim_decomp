@@ -2273,8 +2273,10 @@ class HashYieldAndReportsTests(Replay):
 class IncludeRefusalTests(Replay):
     """The verifier refuses a unit whose header its recipe cannot resolve; that is a finding, not a host failure."""
 
-    def compare(self, code):
+    def compare(self, *codes, status=None):
+        """Compare one unit whose attempts end with `codes` in turn; one with `status` leaves it as its error."""
         cpp, tag = unit_path(0x1000), '7-abcdef12'
+        self.runs = runs = []
         (self.bot.tree / cpp).parent.mkdir(parents=True, exist_ok=True)
         (self.bot.tree / cpp).write_text(unit(0x1000))
         (self.bot.tree / 'builds').mkdir(exist_ok=True)
@@ -2290,6 +2292,14 @@ class IncludeRefusalTests(Replay):
             if name.endswith('compare_batch.py'):
                 return subprocess.CompletedProcess(argv, 0, b'', b'')
             if name.endswith('attempt'):  # the refusal is printed on stdout, so stderr is empty
+                code = codes[min(len(runs), len(codes) - 1)]
+                runs.append(code)
+                kept = task / f'attempts/{len(runs):03d}'
+                (kept / '0x1000').mkdir(parents=True)
+                if code == 0:
+                    (kept / '0x1000/report.json').write_text(json.dumps(dict(result='pass')))
+                elif status:
+                    (kept / 'error.json').write_text(json.dumps(dict(status=status, detail='x')))
                 return subprocess.CompletedProcess(argv, code, b'REFUSED include (not counted)\n', b'')
             raise AssertionError(argv)
         with mock.patch.object(self.bot, 'run', run):
@@ -2311,6 +2321,19 @@ class IncludeRefusalTests(Replay):
         text = pr_bot.reason_text(decision, 0x1000, 'host2')
         self.assertIn('did not compile', text)
         self.assertNotIn('byte', text)
+
+    def test_a_compile_that_only_ran_out_of_time_is_tried_again(self):
+        result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT, 0, status='compile-timeout')
+        self.assertEqual((result, why, len(self.runs)), ({0x1000: 'pass'}, {}, 2))
+
+    def test_a_compile_that_runs_out_of_time_twice_is_the_hosts_failure_and_not_the_units(self):
+        with self.assertRaisesRegex(pr_bot.HostFailure, 'compile time'):
+            self.compare(pr_bot.COMPILE_FAILED_EXIT, status='compile-timeout')
+        self.assertEqual(len(self.runs), 2)
+
+    def test_a_real_compile_error_is_not_tried_again(self):
+        result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT)
+        self.assertEqual((result, why, len(self.runs)), ({0x1000: 'fail'}, {0x1000: 'compile'}, 1))
 
     def test_any_other_unexpected_exit_is_still_a_host_failure(self):
         with self.assertRaises(pr_bot.HostFailure):

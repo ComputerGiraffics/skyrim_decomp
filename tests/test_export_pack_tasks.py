@@ -76,6 +76,28 @@ class ComparePackExport(unittest.TestCase):
 
 
 class RegressionSymbols(unittest.TestCase):
+    def test_warm_index_preserves_legacy_unit_and_malformed_record_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build = root / 'reports/synthetic'
+            build.mkdir(parents=True)
+            (root / 'data').mkdir()
+            rows = [dict(id=str(i), name='Example', status='matched', rva=i, size=8,
+                         report=f'reports/synthetic/0x{i}.json') for i in (1, 2)]
+            (root / 'data/progress.json').write_text(json.dumps({'functions': rows}))
+            (build / '0x1.json').write_text(json.dumps({'runs': [{'report': {
+                'source': {'path': 'legacy.cpp'}, 'function': {'symbol': 'Example'}}}]}))
+            (build / '0x2.json').write_text('bad json')
+            record_store.pack_build(build)
+            (build / '0x2.json').write_text('{}')
+            self.assertEqual(ep.shared_unit_functions(root)['legacy.cpp'][0]['symbol'], 'Example')
+            (build / '0x2.json').unlink()
+            record_store._cache.clear()
+            with patch.object(record_store.lzma, 'decompress', side_effect=AssertionError('cache miss')):
+                with self.assertRaises(json.JSONDecodeError) as error:
+                    ep.shared_unit_functions(root)
+                self.assertEqual(error.exception.doc, 'bad json')
+
     def test_packed_records_supply_the_accepted_symbols_and_reference_maps(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

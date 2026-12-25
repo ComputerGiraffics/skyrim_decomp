@@ -1277,6 +1277,22 @@ class CompanionDiscoveryTests(unittest.TestCase):
         self.accept(0x30, 'reconstruction/e/F.cpp', digest='0' * 64)
         self.assertEqual(self.find(['reconstruction/a/B.h'], {'reconstruction/a/B.cpp': [0x10]}), {})
 
+    def test_warm_unit_index_finds_a_shared_header_edit_and_keeps_named_stale_functions(self):
+        import record_store
+        header = 'reconstruction/a/B.h'
+        units = {'reconstruction/a/B.cpp': [0x10]}
+        self.accept(0x10, 'reconstruction/a/B.cpp')
+        self.accept(0x20, 'reconstruction/c/D.cpp')
+        self.accept(0x30, 'reconstruction/e/F.cpp')
+        self.write('reports/b/0x30.json', 'not json')
+        record_store.pack_build(self.tree / 'reports/b')
+        self.assertEqual(self.find([header], units), {})
+        self.write(header, 'int changed();\n')
+        record_store._cache.clear()  # a new process can reuse the index too
+        with mock.patch.object(record_store.lzma, 'decompress', side_effect=AssertionError('cache miss')):
+            self.assertEqual(self.find([header], units), {'reconstruction/c/D.cpp': [0x20]})
+            self.assertEqual(self.bot.stale_accepted(units, [{'filename': header}]), [0x10, 0x20])
+
     def test_packed_and_unreadable_records_and_the_inventory_order(self):
         import record_store
         for rva in (0x13, 0x11, 0x12):

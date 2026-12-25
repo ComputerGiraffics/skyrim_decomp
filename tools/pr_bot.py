@@ -464,6 +464,26 @@ COMPILE_FAILED_EXIT = 3
 REFUSED_INCLUDE_EXIT = 4
 # The exits that mean the unit was compared (or refused for its own content); any other exit is the host's.
 COMPARE_EXITS = (0, 1, REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT)
+
+
+def last_attempt(task):
+    """The folder of the task's newest attempt, or None."""
+    return max((Path(task) / 'attempts').glob('[0-9]*'), default=None)
+
+
+def compile_timed_out(task, code):
+    """True when the attempt that ended with `code` was stopped by the compile time limit.
+
+    It exits like a unit that does not compile, but on a machine that is short of CPU it says nothing about the unit.
+    """
+    if code != COMPILE_FAILED_EXIT:
+        return False
+    try:
+        return json.loads((last_attempt(task) / 'error.json').read_text())['status'] == 'compile-timeout'
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 RECORD_CALL = """import json, sys
 sys.path.insert(0, sys.argv[1] + '/tools')
 import record
@@ -6122,7 +6142,7 @@ class Bot:
         rows = [fn for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'
                 and fn['rva'] not in skip and fn.get('report')]
         found = {}
-        for path, text in record_store.read_many(tree, {fn['report'] for fn in rows}):
+        for path, text in record_store.read_many(tree, {fn['report'] for fn in rows}, unit_fields=True):
             try:
                 source = json.loads(text).get('source') or {}
             except ValueError:
@@ -6594,11 +6614,13 @@ class Bot:
 
         def attempt(task):
             ran = attempt_once(task)
-            if ran.returncode not in COMPARE_EXITS:
+            if ran.returncode not in COMPARE_EXITS or compile_timed_out(task, ran.returncode):
                 # A host that drops out mid-run fails the units it held with an infrastructure exit. The
                 # second run probes the hosts again and skips the dead one; without it the single exit
                 # discards every other unit's finished comparison once the whole batch ends.
                 ran = attempt_once(task)
+                if compile_timed_out(task, ran.returncode):
+                    raise HostFailure(f'verifier host ran out of compile time twice ({tid_of(task)})')
             if progress:
                 progress.advance(ran.returncode == 0)
             return ran
@@ -6665,10 +6687,9 @@ class Bot:
                     if done.returncode:
                         shutil.rmtree(retry)
                         continue
-                    isolated = retry / 'attempts/001' / f'0x{rva:x}' / 'report.json'
                     try:
-                        report = json.loads(isolated.read_text())
-                    except (OSError, ValueError):
+                        report = json.loads((last_attempt(retry) / f'0x{rva:x}' / 'report.json').read_text())
+                    except (OSError, ValueError, TypeError):
                         raise HostFailure(f'isolated verifier compare wrote no report ({retry.name})') from None
                     if report.get('result') != 'pass':
                         # A finished comparison that did not pass is a result about the unit, not a host fault
@@ -6693,10 +6714,9 @@ class Bot:
                     if done.returncode not in COMPARE_EXITS:
                         raise HostFailure(f'static helper compare did not complete (exit {done.returncode}, {retry.name})',
                                           error=self.publishable_error(done.stderr, done.stdout))
-                    isolated = retry / 'attempts/001' / f'0x{rva:x}' / 'report.json'
                     try:
-                        report = json.loads(isolated.read_text())
-                    except (OSError, ValueError):
+                        report = json.loads((last_attempt(retry) / f'0x{rva:x}' / 'report.json').read_text())
+                    except (OSError, ValueError, TypeError):
                         report = {}
                     if report.get('result') != 'pass':
                         # The helper's own reason replaces the external boundary's, which says nothing about it.

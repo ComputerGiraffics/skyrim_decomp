@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 840,
-      "matched_bytes": 108507
+      "verified_matches": 842,
+      "matched_bytes": 108818
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -88,8 +88,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1599,
-      "matched_bytes": 308399
+      "verified_matches": 1704,
+      "matched_bytes": 320963
     },
     "david581": {
       "handle": "david581",
@@ -142,8 +142,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 70,
-      "matched_bytes": 6917
+      "verified_matches": 116,
+      "matched_bytes": 7530
     },
     "hinkiii": {
       "handle": "hinkiii",
@@ -340,8 +340,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4504,
-      "matched_bytes": 466697
+      "verified_matches": 4608,
+      "matched_bytes": 490476
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -403,8 +403,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6757,
-      "matched_bytes": 864488
+      "verified_matches": 7007,
+      "matched_bytes": 901776
     }
   }
 }

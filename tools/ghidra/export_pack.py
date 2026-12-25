@@ -1786,7 +1786,8 @@ def shared_unit_functions(root=None, *, functions=None, units=None, symbol_maps=
         functions = progress_io.load(root / 'data/progress.json')['functions']
     found = {}
     # Only the record names its unit. Read every report, but retain just the units being exported.
-    for path, text in record_store.read_many(root, {fn['report'] for fn in functions if fn.get('report')}):
+    for path, text in record_store.read_many(root, {fn['report'] for fn in functions if fn.get('report')},
+                                             unit_fields=True):
         record = json.loads(text)
         run = (record.get('runs') or [{}])[0].get('report', {})
         unit = (record.get('source') or {}).get('compiled') or (run.get('source') or {}).get('path')
