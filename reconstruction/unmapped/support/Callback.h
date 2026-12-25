@@ -7,6 +7,7 @@
 // Invoke, CopyTo, MoveTo, callable, storage, Run, GetResult, Clone, MoveToHeap, function, params, isFilled: GUESS(low)
 // requestId, response, result, info, service, httpStatus, platformCode, first, second, unk000, length, text: GUESS(low)
 // bnet::UniquePtr: declared and labelled in the included header
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1425f0000_d_o2.cpp:745 resembles bnet::ResponseText::ResponseText (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
