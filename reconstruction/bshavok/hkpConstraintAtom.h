@@ -4,7 +4,8 @@
 // hkpConstraintAtom, AtomType, SolvingMethod, type, kInvalid, kBridge, kSetLocalTransforms, kSetLocalTranslations, kSetLocalRotations, kBallSocket, kStiffSpring, kLin, kLinSoft, kLinLimit, kLinFriction, kLinMotor, k2DAng, kAng, kAngLimit, kTwistLimit, kConeLimit, kAngFriction, kAngMotor, kRagdollMotor, kPulley, kRackAndPinion, kCogWheel, kSetupStabilization, kOverwritePivot, kContact, kModifier_SoftContact, kModifier_MassChanger, kModifier_ViscousSurface, kModifier_MovingSurface, kModifier_IgnoreConstraint, kModifier_CenterOfMassChanger, kMAX, kStabilized, kOld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpSetupStabilizationAtom, enabled, maxAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk02_0F, unk04, unk08, unk58: GUESS(low); parts of the atoms that nothing here reads, named by offset (the community headers call some of them padding)
-// hkpBallSocketConstraintAtom, solvingMethod, bodiesToNotify, velocityStabilizationFactor, maxImpulse, inertiaStabilizationFactor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); velocityStabilizationFactor is the byte that the community header's hkUFloat8 holds
+// hkpBallSocketConstraintAtom, solvingMethod, bodiesToNotify, velocityStabilizationFactor, maxImpulse, inertiaStabilizationFactor, hkUFloat8, hkUFloat8::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkUFloat8::operator=, a_value: GUESS(low)
 // hkpSetLocalTransformsConstraintAtom, transformA, transformB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CommonLibSSE-NG types each as an hkTransform (four hkVector4: three rotation columns, then the translation); here each is the same 64 bytes as float[4][4], for the reason the comment above the role-named atoms gives
 // hkp2dAngConstraintAtom, freeRotationAxis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpAngLimitConstraintAtom, limitAxis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -25,6 +26,14 @@
 #include "hkVector4.h"
 
 class hkpConstraintMotor;
+
+// A float packed into one byte: the place of the value in a table.
+struct hkUFloat8
+{
+    hkUFloat8& operator=(const float& a_value);  // callee at 0xaa4190
+
+    std::uint8_t value;  // 00
+};
 
 struct hkpConstraintAtom
 {
@@ -101,7 +110,7 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 {
     SolvingMethod solvingMethod;                // 02
     std::uint8_t  bodiesToNotify;               // 03
-    std::uint8_t  velocityStabilizationFactor;  // 04
+    hkUFloat8     velocityStabilizationFactor;  // 04
     float         maxImpulse;                   // 08
     float         inertiaStabilizationFactor;   // 0C
 };

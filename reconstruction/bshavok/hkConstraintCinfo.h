@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers; sibling names through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows hkConstraintCinfo::SaveBinary (reconstruction/bshavok/hkConstraintCinfo_1091180.cpp) and the CreateConstraintData functions of the same classes
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkConstraintCinfo, hkpConstraintData, hkpConstraintMotor: EXE_RTTI
@@ -10,7 +10,7 @@
 // hkConstraintCinfo::CreateConstraintData: GUESS(low); the name hkFixedConstraintCinfo_10b81e0.h gives this slot
 // hkConstraintCinfo::LoadBinary, hkConstraintCinfo::SaveBinary: GUESS(low); after the NiObject functions with these jobs
 // hkRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VectorFactor, VectorFactor::lanes, CloneConstraintData, SwapTransform, Scale, kConstraintMemoryContext, kLastVersionWithoutMotors: GUESS(low)
+// VectorFactor, VectorFactor::lanes, CloneConstraintData, SwapTransform, Scale, Product, ScalePivot, kConstraintMemoryContext, kLastVersionWithoutMotors: GUESS(low)
 // hkpConstraintData::addReference, hkpConstraintData::removeReference, hkpConstraintMotor::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
 #pragma once
 
@@ -146,4 +146,16 @@ static_assert(sizeof(VectorFactor) == 0x10, "VectorFactor size");
 inline void Scale(__m128& a_vector, VectorFactor a_factor)
 {
     a_vector = _mm_mul_ps(a_vector, a_factor.lanes);  // Havok vectors are four-float SSE values
+}
+
+// The product of two vectors, lane by lane.
+inline __m128 Product(__m128 a_left, __m128 a_right)
+{
+    return _mm_mul_ps(a_left, a_right);  // Havok vectors are four-float SSE values
+}
+
+// Moves the pivot of a constraint with the scale of its body.
+inline void ScalePivot(__m128& a_pivot, VectorFactor a_factor)
+{
+    a_pivot = Product(a_pivot, a_factor.lanes);
 }
