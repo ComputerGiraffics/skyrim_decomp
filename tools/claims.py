@@ -385,14 +385,15 @@ class GitHub:
         """Open claim issues of any author.
 
         By default they are parsed without the per-issue timeline reads `issues` makes; `with_activity`
-        adds those reads so comments, renewals and linked pull requests count toward `updated_at`.
+        adds those reads so comments, renewals and linked pull requests count toward `updated_at`. It may be a
+        function of the parsed claim that says whether this one needs the read.
         """
         result = []
         for page in range(1, 101):
             rows = self.api(f'repos/{REPO}/issues?state=open&per_page=100&page={page}')
             for raw in rows:
                 if 'pull_request' not in raw and (raw.get('title') or '').startswith('claim:'):
-                    if with_activity:
+                    if with_activity(parse_issue(raw)) if callable(with_activity) else with_activity:
                         raw['updated_at'] = activity(self.api, REPO, raw)
                     result.append(parse_issue(raw))
             if len(rows) < 100:
@@ -778,9 +779,13 @@ def sweep(gh, public, dry_run=False, now=None):
     A claim whose functions are all matched closes as done even when it is also silent; a silent claim
     with unmatched functions closes as lapsed; a recently active claim with unmatched functions stays.
     Claims are advisory, so closing only tidies the list; the single comment says why.
+
+    The timeline is read (one GitHub call each) only for a claim that its listing alone would close as lapsed: the
+    timeline can only show later activity, so it cannot make a claim listed as recently updated lapse any sooner than
+    a day after that update.
     """
     done, stale = [], []
-    for item in gh.open_claims(with_activity=True):
+    for item in gh.open_claims(with_activity=lambda item: not completed(item, public) and lapsed(item, now)):
         if completed(item, public):
             reason, bucket = DONE_COMMENT, done
         elif lapsed(item, now):

@@ -833,7 +833,12 @@ class GhFailureTests(WorkDir):
     def test_backoff_doubles_to_a_cap_and_resets_on_success(self):
         now = [100.0]
         gh = pr_bot.GhBackoff(clock=lambda: now[0])
-        self.assertEqual([gh.failed() for _ in range(6)], [60, 120, 240, 480, 900, 900])
+        waits = []
+        for _ in range(6):  # each failure comes after the last wait is over
+            waits.append(gh.failed())
+            now[0] += waits[-1]
+        self.assertEqual(waits, [60, 120, 240, 480, 900, 900])
+        now[0] -= 900
         self.assertEqual(gh.remaining(), 900)
         now[0] += 901
         self.assertEqual(gh.remaining(), 0)
@@ -896,16 +901,76 @@ class GhCauseTests(WorkDir):
         def waits(kind, count, retry=None):
             now = [0.0]
             gh = pr_bot.GhBackoff(clock=lambda: now[0])
-            return [gh.failed(pr_bot.GhFailure('x', kind, retry)) for _ in range(count)]
+            out = []
+            for _ in range(count):
+                out.append(gh.failed(pr_bot.GhFailure('x', kind, retry)))
+                now[0] += out[-1]
+            return out
         self.assertEqual(waits('server', 5), [15, 30, 60, 120, 120])
         self.assertEqual(waits('network', 3), [15, 30, 60])
         self.assertEqual(waits('timeout', 3), [30, 60, 120])
         self.assertEqual(waits('secondary', 5), [120, 240, 480, 900, 900])
         self.assertEqual(waits('rate-limit', 2, retry=1800), [1800, 1800])
         self.assertEqual(waits('rate-limit', 2, retry=90000), [3600, 3600])
+        self.assertEqual(waits('rate-limit', 2, retry=30), [30, 30])  # a named reset is not padded to the first wait
+        self.assertEqual(waits('rate-limit', 5, retry=-25), [15, 30, 60, 120, 120])  # this clock runs ahead
+        self.assertEqual(waits('rate-blip', 5), [15, 30, 60, 120, 120])
         self.assertEqual(waits('other', 3), [60, 120, 240])
         gh = pr_bot.GhBackoff(clock=lambda: 0.0)
         self.assertEqual(gh.failed(ValueError('not a gh error')), 60)
+
+    def test_calls_refused_together_do_not_double_the_wait(self):
+        now = [0.0]
+        gh = pr_bot.GhBackoff(clock=lambda: now[0])
+        limited = pr_bot.GhFailure('x', 'rate-limit')
+        self.assertEqual(gh.failed(limited), 300)
+        self.assertEqual(gh.failed(limited), 300)
+        now[0] = 30.0
+        self.assertEqual(gh.failed(pr_bot.GhFailure('x', 'network')), 270)  # never shortens the wait
+        self.assertEqual(gh.failed(pr_bot.GhFailure('x', 'rate-limit', 600)), 600)  # a later reset does count
+        now[0] = 630.0
+        self.assertEqual(gh.failed(limited), 600)  # the next failure after the wait is the second
+
+    def refused(self, argv, answer):
+        """(GhFailure, probe argv) of a quota refusal while `rate_limit` shows quota left and the endpoint `answer`s."""
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        limited = subprocess.CompletedProcess(argv, 1, b'', b'gh: API rate limit exceeded for user ID 1.\n')
+        status = subprocess.CompletedProcess(['gh'], 0, json.dumps({'resources': {
+            'core': {'remaining': 4624, 'reset': 1900}}}).encode(), b'')
+        with mock.patch.object(subprocess, 'run', side_effect=[limited, status, answer]) as run, \
+                mock.patch.object(time, 'time', return_value=1000.0):
+            with self.assertRaises(pr_bot.GhFailure) as raised:
+                bot.run(argv)
+        return raised.exception, run.call_args.args[0]
+
+    def test_a_counter_the_quota_page_does_not_show_names_its_own_reset(self):
+        path = 'repos/o/r/issues/7/comments?per_page=100'
+        used_up = subprocess.CompletedProcess(['gh'], 1, (
+            b'HTTP/2.0 403 Forbidden\r\nAccess-Control-Expose-Headers: X-RateLimit-Reset\r\n'
+            b'X-Ratelimit-Remaining: 0\r\nX-Ratelimit-Reset: 1540\r\n\r\n{}'), b'gh: API rate limit exceeded')
+        error, probe = self.refused(['gh', 'api', '--paginate', path], used_up)
+        self.assertEqual((error.kind, error.retry_after), ('rate-limit', 545.0))
+        self.assertEqual(probe, ['gh', 'api', '-i', path])
+
+    def test_a_refusal_that_is_already_over_is_retried_soon(self):
+        fine = subprocess.CompletedProcess(['gh'], 0, b'HTTP/2.0 200 OK\r\nX-Ratelimit-Remaining: 4000\r\n'
+                                                      b'X-Ratelimit-Reset: 1540\r\n\r\n{}', b'')
+        error, probe = self.refused(['gh', 'pr', 'list'], fine)
+        self.assertEqual((error.kind, error.retry_after), ('rate-blip', None))
+        self.assertIn('graphql', probe)
+        self.assertTrue(pr_bot.is_transient_gh_failure(error))
+
+    def test_the_probe_asks_only_an_endpoint_the_refused_call_used(self):
+        self.assertEqual(pr_bot.quota_probe(['gh', 'api', 'users/alice']), ['gh', 'api', '-i', 'users/alice'])
+        self.assertIn('graphql', pr_bot.quota_probe(['gh', 'api', 'graphql', '-f', 'query=x']))
+        self.assertIsNone(pr_bot.quota_probe(['gh', 'run', 'rerun', '5']))
+        self.assertIsNone(pr_bot.quota_probe(['gh', 'api', 'unknown']))
+
+    def test_an_unreadable_answer_keeps_the_cautious_wait(self):
+        for answer in (b'', b'HTTP/2.0 200 OK\r\nX-Ratelimit-Remaining: 9\r\n\r\n{"errors":[]}', b'HTTP/2.0 403 Forbidden\r\n\r\n{}', b'HTTP/2.0 502 Bad Gateway\r\n\r\n'):
+            with self.subTest(answer=answer):
+                error, _ = self.refused(['gh', 'pr', 'list'], subprocess.CompletedProcess(['gh'], 1, answer, b''))
+                self.assertEqual((error.kind, error.retry_after), ('rate-limit', None))
 
     def test_the_meter_counts_calls_by_kind_and_failures_by_cause_per_window(self):
         now = [0.0]

@@ -152,17 +152,11 @@ To enable automatic deployment, use a clean separate source checkout and set
 run `git clone https://github.com/Mudcrab-Team/skyrim_decomp.git .local/pr-bot/source`
 and set `bot_source = ".local/pr-bot/source"`. On startup and while polling,
 the service checks `origin/main`, skips commits that change only reconstruction
-content, reports, charts or inventory data since the pinned revision, and tests
-any bot/tooling/policy change in a disposable worktree before updating its
-approved revision pin.
-The replay looks for up to ten recently updated PRs of at most 40 changed files, plus open heads of
-that size with a saved bot error, and ends once the new version did real work on three of them. Change
-`dry_run_sample` to adjust the ten. If no small PR tested anything, it goes on with the smallest
-of the larger ones until one does. The replay refuses
-GitHub writes and paid work. It skips a PR whose head moved, that has to wait, or
-whose `gh` call hit a rate limit, 5xx, network error or timeout. Any other error
-fails it, as does a replay that skipped every PR. A failed update keeps the previous
-approved revision.
+content, reports, charts or inventory data since the pinned revision, and for
+any bot/tooling/policy change checks that the new version starts (`pr_bot.py --help`, about a
+second) before updating its approved revision pin. A version that does not start keeps the previous
+approved revision. The tests that ran on the PR are what checks the rest; to replay
+open PRs by hand without writing anything, run `pr_bot.py --dry-run`.
 
 Each time the bot starts polling (after a deploy, and at its hourly restart), it also spends up to five
 minutes fetching any public source clone under `.local/sources` that is missing or not at the revision the running code pins (the community headers and the public decompilations). A new source or a
@@ -172,26 +166,15 @@ the bot, and is tried again at a later restart. On a connection too slow for tha
 is left alone, and so is the anonymous sibling, which stays a manual step. Set `SR_BOT_FETCH_SOURCES=0` in
 `[extra_env]` to turn this off.
 
-Before a replay the bot writes the whole candidate to a temporary folder and says so
-(`auto-deploy: checking out ...`). That step may take 600 seconds.
-
-One replay may take 300 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
-to a positive number of seconds in `[extra_env]`. It applies to the replay at startup
-and to the replays the running bot makes. The heads with a saved bot error run first.
-Once half of the limit is gone, one PR with real work is enough. Skipped, conflicting and already settled PRs do not
-count. If a PR failed, the replay fails whatever the others did. A replay that reaches the limit is stopped and counts as failed.
-Versions from before this limit replay far more, so going back to one needs `SR_BOT_DRY_RUN_TIMEOUT = "3600"`.
-
 While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, set by the service) also looks at
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
 and can be older than the bot it starts, so it cannot be what enables the watch. If the watch cannot run the
 log says `poll: NOT watching origin/main`, and an unreadable `origin/main` is logged once. A new
-head is replayed in the background and then pinned; the poll loop sees the pin change within a tick,
+head whose start check passes is pinned; the poll loop sees the pin change within a tick,
 takes no new PR, lets the running PRs finish and exits, and the service restarts it on the new revision.
 A merged bot fix therefore reaches the live bot in about two minutes when it is idle (one poll interval,
-the 30-second restart delay and startup), not at the next hourly restart. A head whose replay failed is not
-replayed again until `origin/main` moves, except that a head whose replay skipped every PR is replayed again
-after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
+the 30-second restart delay and startup), not at the next hourly restart. A head that does not start is
+tried again after 30 minutes, or as soon as `origin/main` moves. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
 A new revision checks an unchanged PR head again only when the last answer to it is at least 12 hours old
@@ -217,7 +200,9 @@ identical peer sticky in place instead of posting a duplicate and minimizing the
 The bot also logs `gh calls in N min: ...` every ten minutes: GitHub calls by kind, per tick, and failures by
 cause. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
-time for an exhausted quota. A held self-review is looked at again only when its PR changes.
+time for an exhausted quota. GitHub keeps more than one counter for an account and `gh api rate_limit` does not show
+them all, so when it shows quota left the bot asks the refused endpoint itself: its headers name the reset, and if it
+answers again the bot retries within seconds. Several calls refused at once count as one failure. A held self-review is looked at again only when its PR changes.
 
 When Codex reports an account or capacity failure (out of credits, rate limit, expired login), or its binary is missing,
 its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
@@ -289,19 +274,21 @@ It posts when something changes and at least every 15 minutes. Give each bot a n
 `.local/pr-bot/bot-status.json`. Do not copy that file to another host: two bots would share one comment.
 
 Once an hour the comment also says where the last hour went: how often each step ran and for how long, the PRs in work
-and their step, the number and length of the AI review calls, and the machine's load and free memory. "Writing the
-result" is split into its parts: the wait for the PR's turn to merge, building the commit for main, adding the records,
-pushing, and the comment. "Building the commit again" counts the pushes that lost a race to another one, and "keeping
+and their step, the number and length of the AI review calls, the errors of review calls that failed, how long the
+computer slept, and the machine's load and free memory. "Writing the result" is split into its parts: the wait for the
+PR's turn to merge, building the commit for main, adding the records, pushing, and the comment. "Building the commit again" counts the pushes that lost a race to another one, and "keeping
 merges waiting" is the time other work of the bot had the turn, whether or not a merge was waiting. The comment's edit
 history keeps the earlier hours, so a slow bot can be looked into without its log. A restart takes a last summary, which
-stays up until the next one is due an hour later. On a PR, the bot's status comment
-says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and
+stays up until the next one is due an hour later. The comment also says how the run before this one
+ended: the reason the bot gave, or, if it could give none, when it was last alive and whether the computer was
+restarted since. On Windows, stopping the service ends the bot without a reason. Errors are shown with paths and tokens
+censored. On a PR, the bot's status comment says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and
 goes away with the result.
 
 An account with write access can comment `/update`, or `/update NAME` for one bot. The bot drops the retry delay of a
-failed update, replays the newest `origin/main` as usual, waits at most an hour for running PRs (never cutting a merge
+failed update, checks that the newest `origin/main` starts as usual, waits at most an hour for running PRs (never cutting a merge
 or a push to main), restarts, and then writes the revision it runs in its comment. The command cannot name a revision
-or skip the replay. A bot held with `SR_BOT_WATCH_MAIN=0`, or one that neither watches `main` nor restarts by itself (a
+or skip that check. A bot held with `SR_BOT_WATCH_MAIN=0`, or one that neither watches `main` nor restarts by itself (a
 bare `--poll`), answers that it cannot, and keeps running. Write each command as a new comment: bots ignore edited
 ones, because an edit may be someone else's. In Git Bash use `gh issue comment --body-file`, since `--body /update`
 is turned into a Windows path there.
@@ -315,8 +302,11 @@ and what came of it. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/
 When the poll loop starts no new turn, or a status update does not finish, for about 10 minutes beyond any wait the
 loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
 posts one line on the board issue; it stops and restarts nothing.
-The bot does nothing while its host sleeps, so keep the host awake (on macOS, for example with `caffeinate -i`); the
-watchdog only logs how long it slept, and only on macOS and Linux hosts.
+The bot does nothing while its host sleeps. On Windows and macOS it asks the system not to sleep when idle for as long
+as it runs, also on battery; the screen may still turn off. `SR_BOT_KEEP_AWAKE=0` in `[extra_env]` leaves the system's
+own sleep settings in charge. A sleep that somebody starts, such as closing a laptop's lid, still stops the bot, and on
+Linux the host's own settings decide. The hourly lines in the bot's comment say how often and how long the computer was
+asleep or the bot frozen; the times of the steps can include it.
 
 ### Merged functions without a record
 

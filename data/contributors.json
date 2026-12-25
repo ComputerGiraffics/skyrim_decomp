@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1949,
-      "matched_bytes": 514418
+      "verified_matches": 2048,
+      "matched_bytes": 560750
     },
     "brekembe": {
       "handle": "brekembe",
@@ -295,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 30614,
-      "matched_bytes": 1491731
+      "verified_matches": 30704,
+      "matched_bytes": 1500186
     },
     "struggle387": {
       "handle": "struggle387",
@@ -403,8 +403,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5836,
-      "matched_bytes": 801370
+      "verified_matches": 5973,
+      "matched_bytes": 807962
     }
   }
 }
