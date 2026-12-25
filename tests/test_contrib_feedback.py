@@ -356,7 +356,7 @@ class GhTests(unittest.TestCase):
         runner = self.run_gh
 
         def moved(argv, **kw):
-            if argv[1:] == ['api', 'repos/example/project/pulls/1']:
+            if argv[1:3] == ['api', 'repos/example/project/pulls/1']:
                 value = pr()
                 value['head']['sha'] = OLD
                 return subprocess.CompletedProcess(argv, 0, json.dumps(value), '')
@@ -592,6 +592,19 @@ class GhTests(unittest.TestCase):
         code, data = self.invoke(('self-review', '1', '--json'))
         self.assertIn('Coverage\n\n- None.', data['brief'])
         self.assertEqual(data['functions'], 0)
+
+    def test_self_review_brief_judges_by_the_reviewers_own_rule(self):
+        self.coverage_fixture()
+        runbook = Path(self.tmp.name) / 'runbook.md'
+        runbook.write_text('## Order\n\n1. **Plausible source.** A rule\n   - with a {brace} part.\n2. **Provenance.** Other.\n')
+        with patch.object(self_review, 'RUNBOOK', runbook):
+            _code, data = self.invoke(('self-review', '1', '--json'))
+        self.assertIn('**Plausible source.** A rule\n   - with a {brace} part.\n\nUse ready', data['brief'])
+        self.assertNotIn('**Provenance.**', data['brief'])
+        runbook.write_text('## Order\n')
+        with patch.object(self_review, 'RUNBOOK', runbook), self.assertRaisesRegex(ValueError, 'runbook.md has no'):
+            self_review.plausible_source()
+        self.assertIn('hidden in opaque storage', self_review.plausible_source())
 
     def test_self_review_post_refuses_incomplete_coverage(self):
         unit = self.coverage_fixture()
