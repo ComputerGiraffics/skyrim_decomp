@@ -27,6 +27,7 @@ struct KinectSourceOwner
 
 extern KinectSourceOwner* gKinectSourceOwner;
 
+// The menu that listens to the events of the Kinect source.
 class KinectMenu : public TutorialMenuBase, public p117_3ccde0::Sink
 {
 public:
@@ -52,7 +53,7 @@ public:
 
     void sub_14053BBA0();
 
-    // guess: operator new of the container, written as the compared body needs it.
+    // Takes the memory from the interface heap.
     static void* operator new(std::size_t a_size)
     {
         return g_tutorialGlobalHeap->Alloc(a_size, 0u);

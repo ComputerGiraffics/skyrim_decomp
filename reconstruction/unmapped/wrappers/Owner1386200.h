@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Owner1386200, CallableBase1386200, CopyableCallable1386200, Capture1386200: GUESS(low) STANDIN
 // Slot1, Slot2, Slot3, capture, state, reference, source, storage, capacity, Function1386200: GUESS(low)
+// gAllocFn_3356368: from unmapped/wrappers/SboPayloadBinders1.h, labelled there
 // ConditionalCallAt1386040: GUESS(low)
 // LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, SboPayloadBinders1CleanupFunction, SboPayloadBinders1SboBinding, Text_1acd8d0, cleanup, gLogChannel_20d5024, instance: from unmapped/wrappers/SboPayloadBinders1.h, labelled there
 // Dispatch, VirtualTail13884f0: from unmapped/leaves/VirtualTail13884f0.h, labelled there

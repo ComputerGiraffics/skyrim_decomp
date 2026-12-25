@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function25fae0.
 // Function25fae0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling decompilation
-// EntryRegistry_25fae0, NamedEntry_25fae0, EntryNode_25fae0, orderedEntries, value, next, registry, entry, root, inserted, node, previous, existing, order, oldHead, replacement, size, data, block: GUESS(low); the words are those of the sibling file named in the .cpp or chosen here, not known as names of the engine
-// NamedEntry_25fae0::priority, NamedEntry_25fae0::name: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
+// EntryRegistry_25fae0, NamedEntry_25fae0, EntryNode_25fae0, orderedEntries, value, next, registry, entry, root, inserted, node, previous, existing, order, oldHead, replacement, size, data, block, name, priority: GUESS(low); the words are those of the sibling file named in the .cpp or chosen here, not known as names of the engine
 // unk00, unk01, unk02, unk04: GUESS(low); names chosen here, they say the place
+// MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: from bscore/BSSimpleList_1c7780.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -27,10 +27,6 @@ struct NamedEntry_25fae0
 struct EntryNode_25fae0
 {
     // Takes a node from the game heap, setting the heap up on first use.
-// MemMgrGuard_369ac98: from bscore/BSSimpleList_1c7780.h, labelled there
-// MemMgrInst_369a810: from bscore/BSSimpleList_1c7780.h, labelled there
-// MemMgrEnsure_cde810: from bscore/BSSimpleList_1c7780.h, labelled there
-// MemMgrAlloc_cde250: from bscore/BSSimpleList_1c7780.h, labelled there
     // hot path: a thin layer over the two heap calls, a call of its own should not be paid here
     static __forceinline void* operator new(std::size_t size) throw()
     {

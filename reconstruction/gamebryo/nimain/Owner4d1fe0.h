@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community headers; declarations of reconstruction/gamebryo/nimain/BSPortalGraph_fda140.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0xfda140 (reconstruction/gamebryo/nimain/BSPortalGraph_fda140.cpp).
-// Owner4d1fe0, Function4d1fe0, roomArray, a_room: GUESS(low)
+// Owner4d1fe0, Function4d1fe0, roomArray, a_room, index: GUESS(low)
 // Adapted bodies: Owner4d1fe0::Function4d1fe0 removes a room as reconstruction/gamebryo/nimain/BSPortalGraph_fda140.cpp does.
 // BSMultiBoundRoom: from gamebryo/nimain/BSPortalGraph_fda140.h, labelled there
 #pragma once

@@ -19,6 +19,7 @@ namespace
 bool Ownercdc3d0::Functioncdc3d0()
 {
     AutoMemContext context(kAllocationContext);
+    // NOTE: original looks only at the status of the query; the value that it receives in result is never read.
     std::uint64_t result;
     return source->Query0A(&result, 0) == 0;
 }

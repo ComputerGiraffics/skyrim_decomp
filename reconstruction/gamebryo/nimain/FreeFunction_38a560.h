@@ -5,7 +5,7 @@
 // Function38a560, a_slot, object, skin, slot, parts, kReplacementOffset: GUESS(low)
 // BSDismemberSkinInstance, NiRTTI_BSDismemberSkinInstance, netimmerse_cast: from gamebryo/nimain/FreeFunction_38a660.h, labelled there
 // FlagOwner21fe10, Function21fe10: from unmapped/support/FreeFunction_21fe10.h, labelled there
-// node, geometry: GUESS(low); names chosen here
+// node, geometry, i: GUESS(low); names chosen here
 #pragma once
 
 #include "FreeFunction_38a660.h"

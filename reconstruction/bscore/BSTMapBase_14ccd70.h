@@ -6,7 +6,7 @@
 // Adapted bodies: the removal loop, from 0x641700 (bscore/BSTSetBase_641700)
 // CRC32Calculator, SizeOf64: from bscore/BSTSetBase_641700.h, labelled there
 // Part383b70: from bsscript/SetPapyrusVarFunctor_384cd0.h, labelled there
-// removed, entry, previous, found, hash: GUESS(low); names chosen here
+// removed, entry, previous, found, hash, next: GUESS(low); names chosen here
 #pragma once
 
 #include <cstddef>
@@ -47,6 +47,7 @@ struct BSTMapEntry_14ccd70
 };
 static_assert(sizeof(BSTMapEntry_14ccd70) == 0x20, "BSTMapEntry_14ccd70 size");
 
+// Tells the table which type its entries have.
 struct BSTMapTraits_14ccd70
 {
     using EntryType = BSTMapEntry_14ccd70;
@@ -75,7 +76,7 @@ public:
 };
 static_assert(offsetof(BSTMapBase_14ccd70, table) == 0x08, "BSTMapBase_14ccd70::table offset");
 
-// guess: RemoveAt of the container, written as the compared body needs it.
+// Finds a_key, takes its entry out of the chain and destroys its value; tells whether it did.
 inline bool BSTMapTable_14ccd70::RemoveAt(BSTMapEntry_14ccd70* a_table, std::uint32_t a_hash, const std::uint64_t& a_key)
 {
     bool removed = false;

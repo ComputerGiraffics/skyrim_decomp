@@ -4,7 +4,7 @@
 // Owner7d8c40, Function7d8c40, Entry7d8c40, NamedForm7d8c40, Forcer7d8c40, reference, form, forcer, state, flags, formID, a_buffer, unk00, unk04, unk18, unk21: GUESS(low) STANDIN
 // BGSSaveGameBuffer::SaveFormID: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 // BSTArray, size: from skyrim_shared/refs/RefValueList_18cd60.h, labelled there
-// entries, count: GUESS(low); names chosen here
+// entries, count, i: GUESS(low); names chosen here
 #pragma once
 
 #include <cstddef>
@@ -41,8 +41,8 @@ static_assert(sizeof(Entry7d8c40) == 0x28, "Entry7d8c40 size");
 // A partial view of the list's owner; its name is a placeholder.
 struct Owner7d8c40
 {
-    // compared: 0x7d8c40
-    void Function7d8c40(BGSSaveGameBuffer* a_buffer);
+    // Saves the number of entries, then the reference, the form number and the state of each one.
+    void Function7d8c40(BGSSaveGameBuffer* a_buffer);  // compared: 0x7d8c40
 
     std::uint8_t          unk00[0x08];  // 00
     BSTArray<Entry7d8c40> entries;      // 08

@@ -7,8 +7,8 @@
 // BSTArrayIterator_ebe4f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTArrayIterator (leaves/BSTEventSource.h): as the sibling has it
 // BSTArray_ebe4f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTArray (bscore/BSTArray.h): as the sibling has it
 // JobListLocal_ebe4f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
-// data, capacity, size, IAllocatorFunctor, Value, pCurrent, PendingA, Remaining, Initial, Counters, pad60, hDoneEvent, pad70, unkA8, padB0, unkB8, padBC, unkC4, unkC8, padCC, uiFlags, count, itemSize, minCount, frontCount, shiftCount, backCount, items, destIndex, srcIndex, unk60, unk70, unkB0, unkBC, unkCC: GUESS(low); names chosen here
-// allocator, index, newCapacity, aValue, apCurrent, arOther: GUESS(low); names chosen here
+// data, capacity, size, IAllocatorFunctor, Value, pCurrent, PendingA, Remaining, Initial, Counters, hDoneEvent, unkA8, unkB8, unkC4, unkC8, uiFlags, count, itemSize, minCount, frontCount, shiftCount, backCount, items, destIndex, srcIndex, unk60, unk70, unkB0, unkBC, unkCC: GUESS(low); names chosen here
+// allocator, index, newCapacity, aValue, apCurrent, arOther, arDest: GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>
@@ -50,7 +50,7 @@ struct BSTArrayBase_ebe4f0
     std::uint32_t size;
 };
 
-// A view as the sibling declares it; only what the code uses counts.
+// A number that is set by assignment. guess: the original sets it atomically elsewhere.
 template <class T>
 class BSTAtomicValue_ebe4f0
 {
@@ -63,20 +63,19 @@ class BSTAtomicValue_ebe4f0
     T Value;
 };
 
-// A view as the sibling declares it; only what the code uses counts.
-// guess: BSTArrayIterator_ebe4f0 of the container, written as the compared body needs it.
-// guess: iterator of the list, written as the compared body needs it.
+// Walks the elements of an array by pointer.
 template <class T>
 struct BSTArrayIterator_ebe4f0
 {
+    // Starts at the element apCurrent.
     BSTArrayIterator_ebe4f0(T* apCurrent) : pCurrent(apCurrent)
     {}
-    // guess: operator* of the container, written as the compared body needs it.
+    // Returns the element it stands on.
     T& operator*() const
     {
         return *pCurrent;
     }
-    // guess: operator++ of the container, written as the compared body needs it.
+    // Moves on to the next element.
     BSTArrayIterator_ebe4f0& operator++()
     {
         ++pCurrent;
@@ -97,22 +96,22 @@ class BSTArray_ebe4f0 : public Allocator, public BSTArrayBase_ebe4f0
     typedef BSTArrayIterator_ebe4f0<T> iterator;
     template <class U, class A>
     bool CopyTo(BSTArray_ebe4f0<U, A>& arDest) const;
-    // guess: QData of the container, written as the compared body needs it.
+    // The first element of the storage.
     T* QData()
     {
         return static_cast<T*>(this->data);
     }
-    // guess: begin of the container, written as the compared body needs it.
+    // The first element, or null when the array is empty.
     iterator begin()
     {
         return iterator(size == 0 ? 0 : QData());
     }
-    // guess: end of the container, written as the compared body needs it.
+    // The end of the elements, or null when the array is empty.
     iterator end()
     {
         return iterator(size == 0 ? 0 : QData() + size);
     }
-    // guess: clear of the container, written as the compared body needs it.
+    // Forgets the elements and keeps the storage.
     void clear()
     {
         if (this->data) {

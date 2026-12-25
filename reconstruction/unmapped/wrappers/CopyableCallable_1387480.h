@@ -30,5 +30,7 @@ private:
 };
 
 // Moves a capture into a new callable.
+// NOTE: original also takes a storage and its capacity (see the unit of 0x1386200). Clone hands on its own two unchanged; the merged Function_1283e30::Clone
+// declares neither, so they are missing here too.
 template <class Capture>
 UniqueHandle_1283e30<CopyableCallable_1387480<Capture>> MakeCallable_1386200(Capture&& a_capture);  // callee at 0x1386200

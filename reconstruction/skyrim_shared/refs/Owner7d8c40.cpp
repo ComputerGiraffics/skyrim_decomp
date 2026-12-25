@@ -6,7 +6,7 @@
 // 0x7d8c40 Owner7d8c40::Function7d8c40
 #include "Owner7d8c40.h"
 
-// compared: 0x7d8c40
+// Saves the number of entries, then the reference, the form number and the state of each one.
 void Owner7d8c40::Function7d8c40(BGSSaveGameBuffer* a_buffer)
 {
     std::uint32_t count = entries.size();

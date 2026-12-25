@@ -1,23 +1,25 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (the sibling decompilation, through an earlier draft; the pinned image listing; declarations of bscore/PairArray_17916d0.h and leaves/RecordUpdates.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: Function90ec30.
+// Code origin: adapted from the sibling decompilation (see the .cpp), written again with the array type of bscore/PairArray_17916d0.h.
 // Function90ec30: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// Function10d6a0, Functionce0ed0, Functionce7660, Function90eb50, g_value_3256038, g_value_3256048, g_value_3256050, g_value_3256060, g_value_20ba940, g_value_20ba928, a_first, first, second, third: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// Array17a4d30: from bscore/PairArray_17916d0.h, labelled there
+// RecordUpdates, IsWhitespace_ce7660: from leaves/RecordUpdates.h, labelled there
+// Target90eb50, Function90eb50, g_target20ba928, g_target20ba940, a_text, a_target, a_first: GUESS(low); names chosen here
+// g_array3256038, g_array3256050: GUESS(low); the names that bscore/PairArray_17916d0.cpp gives to the same arrays
 #pragma once
 
-#include <cstdint>
+#include "../../bscore/PairArray_17916d0.h"
 
-extern std::uint64_t g_value_20ba928;  // address 0x20ba928
-extern std::uint64_t g_value_20ba940;  // address 0x20ba940
-extern std::uint64_t g_value_3256038;  // address 0x3256038
-extern std::uint32_t g_value_3256048;  // address 0x3256048
-extern std::uint64_t g_value_3256050;  // address 0x3256050
-extern std::uint32_t g_value_3256060;  // address 0x3256060
+// guess: one of two global objects that receive the text.
+struct Target90eb50;
 
-void Function90eb50(std::uint64_t, std::uint64_t, std::uint8_t);  // callee at 0x90eb50
-void Function10d6a0(std::uint64_t);  // callee at 0x10d6a0
-void Functionce0ed0(std::uint64_t);  // callee at 0xce0ed0
-std::uint64_t Functionce7660(std::uint64_t);  // callee at 0xce7660
+extern Array17a4d30 g_array3256038;     // address 0x3256038
+extern Array17a4d30 g_array3256050;     // address 0x3256050
+extern Target90eb50* g_target20ba928;  // address 0x20ba928
+extern Target90eb50* g_target20ba940;  // address 0x20ba940
 
-// guess: empties two global arrays of records, destroying two members of each record, then skips leading white space of a_first and passes the rest to Function90eb50 for two global objects.
-void Function90ec30(std::uint8_t* a_first);
+// guess: gives a_text to a_target.
+void Function90eb50(Target90eb50* a_target, const char* a_text, bool a_first);  // callee at 0x90eb50, declared only
+
+// guess: empties two global arrays of records, skips the leading white space of a_text and gives the rest to two global objects.
+void Function90ec30(const char* a_text);

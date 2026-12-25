@@ -8,10 +8,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_8_f4.cpp:140 resembles Ref::~Ref (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: adapted from this project's reconstruction of 0x2db8a0 (unmapped/support/TESObjectCELL_2db8a0).
-// Cell2db8a0Array, Cell2db8a0Adapter: declared in the included header of 0x2db8a0
 // Owner11f6ed0, Function11f6ed0, Object, Destroy, Release, unknown08, refs, unknown2C, flag88, flag89, Ref, ptr, Slot, key, value, next, Set, unknown00, capacity, slots, Walker, current, limit, Visit, output: GUESS(low)
-// Append, count, data: from unmapped/support/TESObjectCELL_2db8a0.h, labelled there
-// set, visit, a_free, a_other, a_set, a_atEnd, destination, index, entries: GUESS(low); names chosen here
+// Cell2db8a0Array, Cell2db8a0Adapter, Append, count, data: from unmapped/support/TESObjectCELL_2db8a0.h, labelled there
+// set, visit, a_free, a_other, a_set, a_atEnd, destination, index, entries, found, slot: GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>
@@ -25,8 +24,8 @@ public:
     // A counted object with two flags.
     struct Object
     {
-        // Destroys the object and frees its memory when asked to; runs from Ref's destructor, so it must not throw.
-        // noexcept: it is called from the destructor of Ref.
+        // Destroys the object and frees its memory when asked to.
+        // noexcept: the compared cleanup opens no terminate state around this call, which a call that may throw gets inside an inlined destructor (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
         virtual void Destroy(std::uint32_t a_free) noexcept;
 
         // Drops one reference and deletes the object with the last one.

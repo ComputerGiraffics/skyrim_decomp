@@ -14,15 +14,15 @@ void Functionbedf10(Object_bedf10* apArg1, void* apArg2, void* apArg3, int apArg
     if (apArg1->value84 == 0) {
         Object2_bedf10* result = (Object2_bedf10*)(Functiona9f100(apArg2, apArg2, apArg3, apArg4));
         void* first = result->pointer00;
-        Object3_bedf10* second = (Object3_bedf10*)Functiona9f0e0(apArg3);
+        Object2_bedf10* second = (Object2_bedf10*)Functiona9f0e0(apArg3);
         void* third = second->pointer00;
-        Object4_bedf10* fourth = (Object4_bedf10*)Functionaa00a0(apArg3);
+        Object2_bedf10* fourth = (Object2_bedf10*)Functionaa00a0(apArg3);
         Functionbecaa0(apArg1, first, third, fourth->pointer00, apArg4);
     } else {
         if (apArg1->value84 == 1) {
-            Object3_bedf10* fifth = (Object3_bedf10*)Functiona9f0e0(apArg2);
+            Object2_bedf10* fifth = (Object2_bedf10*)Functiona9f0e0(apArg2);
             void* sixth = fifth->pointer00;
-            Object5_bedf10* seventh = (Object5_bedf10*)Functionaa0070(apArg3);
+            Object2_bedf10* seventh = (Object2_bedf10*)Functionaa0070(apArg3);
             Functionbed670(apArg1, sixth, seventh->pointer00, 0);
         }
     }

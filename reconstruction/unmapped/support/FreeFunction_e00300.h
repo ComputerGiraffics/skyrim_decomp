@@ -5,7 +5,6 @@
 // other, first, second, tagged, target, dest, src, str, ch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // TaggedString_e00300, stringData_e00300, string, cleanup, flags, data: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here or with an address added here
 // Object_e00300: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
-// Object_e00300::flags, Object_e00300::string, Object_e00300::cleanup: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
 // Functioncfeb40, Functioncfe2f0, Functiond4fb80, Functioncfd1f0, Callee1_e00300, a_object, unk00, unk10, unk38, unk40: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 
@@ -34,9 +33,9 @@ void* Functioncfeb40(void*);  // callee at 0xcfeb40
 int Functioncfe2f0(const char*, const char*);  // callee at 0xcfe2f0
 void Functiond4fb80(void* target);  // callee at 0xd4fb80
 void Functioncfd1f0(TaggedString_e00300* dest, TaggedString_e00300* src);  // callee at 0xcfd1f0
-char* Callee1_e00300(const char* str, int ch);  // declared onlyress of this callee: no use is aligned
+char* Callee1_e00300(const char* str, int ch);  // declared only; guess: looks for a character in a text
 
-// guess: copies the tagged string of the other object into this one.
+// Returns the text behind a tagged pointer: the two low bits are taken off and the header before the characters is passed over.
 inline char* stringData_e00300(void* tagged)
 {
     return (char*)((std::uintptr_t)tagged & ~(std::uintptr_t)3) + 0xc;

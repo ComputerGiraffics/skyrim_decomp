@@ -3,7 +3,6 @@
 // Code origin: adapted from this project's reconstruction of 0x5f76e0 (reconstruction/unmapped/support/FreeFunction_5f76e0.cpp).
 // 0x5f69e0 Function5f69e0
 // Adapted bodies: Function5f69e0, from reconstruction/unmapped/support/FreeFunction_5f76e0.cpp.
-// store, lock, removed, entry, text: GUESS(low)
 // CI hash: 0x5f69e0 ?Function5f69e0@@YA_NPEAUStoreOwner5f69e0@@IPEAX1@Z
 #include "FreeFunction_5f69e0.h"
 
