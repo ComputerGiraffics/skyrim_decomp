@@ -10,6 +10,7 @@
 // a_ptr, a_size: GUESS(low) STANDIN; placeholder names
 // context20, depthPriority18, flags1C, movie10, AllocMem, DialogueIMenuBase, DialogueMemCtxGuard, LoadMovie, g_dialogueMemMgr, g_dialogueScaleform: from unmapped/support/DialogueMenu_92bbe0.h, labelled there
 // kText_1981900: GUESS(low)
+// 0xcc01: OBSERVED; the value the image writes to flags1C; its meaning is not known
 #pragma once
 
 #include "DialogueMenu_92bbe0.h"
@@ -36,7 +37,7 @@ public:
         return g_dialogueMemMgr->AllocMem(static_cast<std::uint32_t>(a_size), 0);
     }
 
-    static void operator delete(void* a_ptr);
+    static void operator delete(void* a_ptr);  // declared only
 
     // Sets up the list and loads the movie.
     inline TweenMenu() : items(3), pointer48(nullptr)

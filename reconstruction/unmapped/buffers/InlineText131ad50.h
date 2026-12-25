@@ -14,7 +14,7 @@
 #include "CheckedCopy131b3e0.h"
 #include "InlineTextShared.h"
 
-// Text with room for 3 characters in place; longer text moves to a heap block.
+// Guess from the sizes: text with room for 3 characters in place; longer text moves to a heap block.
 class InlineText131ad50
 {
 public:

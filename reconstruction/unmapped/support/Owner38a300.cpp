@@ -14,7 +14,7 @@ inline bool IsFlagSet_38a300(std::uint32_t a_flags, std::uint32_t a_index)
     return ((a_flags >> a_index) & 1) != 0;
 }
 
-// Resolves the stored form IDs of the part. Guess from the test: flag 3 says that this is done already.
+// Resolves the stored form IDs of the part. Guess from the flag test in the compared body: flag 3 says that this is done already.
 void Owner38a300::Function38a300(BGSBodyPartData* a_data)
 {
     if (!a_data || IsFlagSet_38a300(a_data->formFlags, 3)) {

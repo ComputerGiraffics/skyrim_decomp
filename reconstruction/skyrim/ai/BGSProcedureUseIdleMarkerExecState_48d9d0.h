@@ -11,6 +11,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include "BGSProcedureFlightGrabExecState_46e340.h"
 
 // The state of the procedure that uses an idle marker.

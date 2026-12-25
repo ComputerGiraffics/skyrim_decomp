@@ -42,7 +42,7 @@ public:
         FormID id;    // 00
     };
 
-    // Resolves the stored form IDs of the part. Guess from the test: flag 3 says that this is done already.
+    // Resolves the stored form IDs of the part. Guess from the flag test in the compared body: flag 3 says that this is done already.
     void Function38a300(BGSBodyPartData* a_data);  // compared: 0x38a300
 
     std::uint8_t           unknown00[0x88];

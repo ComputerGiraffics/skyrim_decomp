@@ -31,7 +31,7 @@ ContainerMenu::ContainerMenu()
         }
     }
     depth20 = 3u;
-    unk18[0] = 0;
+    unk18 = 0;
     RefreshContainer90fc30();
     InitGiftHook(g_giftInitStr);
     IncrementGiftBlur(g_giftBlurMgr);

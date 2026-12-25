@@ -1,6 +1,6 @@
 // Source exposure: mixed (the sibling decompilation; the pinned image listing; unmapped/support/FreeFunction_1c9540.h labelled there).
 // Code origin: adapted from this project's reconstruction of 0x1c9540 (reconstruction/unmapped/support/FreeFunction_1c9540.cpp).
-// Functioneebd60, Arrayeebd60, Arrayeebd60::vftable, Arrayeebd60::base, Arrayeebd60::maxSize, Arrayeebd60::size, Arrayeebd60::elemCount, Arrayeebd60::growBy: GUESS(low)
+// Functioneebd60, Arrayeebd60, Arrayeebd60::~Arrayeebd60, Arrayeebd60::base, Arrayeebd60::maxSize, Arrayeebd60::size, Arrayeebd60::elemCount, Arrayeebd60::growBy: GUESS(low)
 // a_element, a_index, a_newSize, a_this, i, oldBase: GUESS(low) STANDIN; placeholder names
 // Functioneac790, Functioneaca30: from unmapped/support/FreeFunction_1c9540.h, labelled there
 #pragma once
@@ -11,7 +11,8 @@
 // A growable array of 16-bit values.
 struct Arrayeebd60
 {
-    void*          vftable;   // 00
+    virtual ~Arrayeebd60();   // 00; declared only, the compared function does not destroy the array
+
     std::uint16_t* base;      // 08
     std::uint16_t  maxSize;   // 10
     std::uint16_t  size;      // 12

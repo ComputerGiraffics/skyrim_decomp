@@ -4,7 +4,7 @@
 // Adapted bodies: BGSBodyPartData::~BGSBodyPartData, adapted from this project's reconstruction of 0x38b1a0 (reconstruction/unmapped/support/BGSBodyPartData_38b1a0.cpp).
 // BGSBodyPartData::ClearParts: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// 0x38c590 BGSBodyPartData::~BGSBodyPartData
+// 0x38c590 BGSBodyPartData::~BGSBodyPartData (scalar deleting destructor)
 // CI hash: 0x38c590 ??_GBGSBodyPartData@@UEAAPEAXI@Z
 #include "BGSBodyPartData_38c590.h"
 

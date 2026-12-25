@@ -7,6 +7,7 @@
 // BGSMaterialObject::~BGSMaterialObject, BGSMaterialObject::ClearData, AutoMemContext, fileData, properties: declared in the included header, labelled there
 // BGSMaterialObject: EXE_RTTI
 // Clear: from skyrim_shared/audio/BGSMaterialObject_320fc0.h, labelled there
+// 0x65: OBSERVED; the allocation context number that the image passes in ClearData; the accepted skyrim_shared/forms/BGSKeywordForm_1d8d90.cpp passes the same
 #pragma once
 
 #include "BGSMaterialObject_320fc0.h"
@@ -15,7 +16,7 @@
 // Frees the raw blocks and releases the property list inside the form allocation context.
 inline void BGSMaterialObject::ClearData()
 {
-    AutoMemContext ctx(0x65);  // the context number that the image passes here
+    AutoMemContext ctx(0x65);
     fileData.Clear(true);
     properties.Clear();
 }
