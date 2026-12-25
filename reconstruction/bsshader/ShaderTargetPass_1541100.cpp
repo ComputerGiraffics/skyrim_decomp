@@ -20,7 +20,7 @@ std::int32_t ShaderTargetPass_1541100::Function1541100(std::int32_t a_source)
     ID3D11ShaderResourceView* const view = GetDepthView(BSGraphics::g_renderer, depthTarget);
     if (BSGraphics::g_shadowState.psResourceViews[0] != view) {
         BSGraphics::g_shadowState.psResourceModifiedBits |= 1u;
-        BSGraphics::g_shadowState.unknown00 |= 1u;
+        BSGraphics::g_shadowState.stateUpdateFlags |= BSGraphics::RendererShadowState::DIRTY_RENDERTARGET;
         BSGraphics::g_shadowState.psResourceViews[0] = view;
         gFlag_1555260 = true;
     }
