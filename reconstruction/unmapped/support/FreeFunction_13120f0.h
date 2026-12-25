@@ -1,0 +1,32 @@
+// Source exposure: mixed (the pinned image listing and its strings; the included FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
+// FinishWithCode_12daef0, ReleaseRequest_130f940: GUESS(low)
+// PurchaseByPriceIdRequest_13a0b80, PurchaseByPriceId13120f0, a_priceId: GUESS(low); after the path and field names that the request's constructor writes
+// a_code, a_factory, a_request, a_response, a_session, a_sessionId, response, session: GUESS(low) STANDIN; placeholder names
+// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, g_noSession_3358030, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
+#pragma once
+
+#include <cstdint>
+#include <memory>
+
+#include "FreeFunction_13128e0.h"
+
+void ReleaseRequest_130f940(void* a_request);  // 0x130f940, declared only
+
+// Ends a request with a result code before it is sent.
+// Obj12daef0.h declares the same function with its own result type and a pointer in place of the code; the callers here pass constants.
+Obj13109a0 FinishWithCode_12daef0(std::uint64_t a_code, WalletResponsePtr&& a_response);  // 0x12daef0, declared only
+
+// The request for a purchase at a price.
+class PurchaseByPriceIdRequest_13a0b80 : public ServiceRequest<WalletResponse>
+{
+public:
+    PurchaseByPriceIdRequest_13a0b80(std::shared_ptr<Session> a_session, std::uint64_t a_priceId, WalletResponsePtr&& a_response);  // 0x13a0b80, declared only
+
+    void Unk_03() override;  // 03
+    void Unk_04() override;  // 04
+};
+static_assert(sizeof(PurchaseByPriceIdRequest_13a0b80) == 0x23040, "PurchaseByPriceIdRequest_13a0b80 size");
+
+Obj13109a0 PurchaseByPriceId13120f0(std::uint64_t a_sessionId, std::uint64_t a_priceId, WalletResponseFactory* a_factory);  // compared: 0x13120f0

@@ -1,0 +1,33 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h and the included headers; unmapped/buffers/CheckedCopy128e660.h, unmapped/buffers/InlineTextShared.h, unmapped/support/FreeFunction_128c100.h labelled there).
+// Code origin: adapted from this project's reconstruction of 0x13e00b0 (unmapped/buffers/InlineText13e00b0.cpp) and 0x1270e50 (unmapped/buffers/InlineText1270e50.cpp).
+// Adapted bodies: InlineText128bd80::Append and AppendText, from unmapped/buffers/InlineText13e00b0.cpp (this project, CC0-1.0)
+// SPDX-License-Identifier: CC0-1.0
+// InlineText128bd80, Append, AppendText, a_text, a_count, a_message, kInlineCapacity: GUESS(low)
+// heapBegin, heapEnd, heapCapacityEnd, length, inlineText: GUESS(low)
+// Check128c100: from unmapped/support/FreeFunction_128c100.h, labelled there
+// CheckedCopy128e660, Copy: from unmapped/buffers/CheckedCopy128e660.h, labelled there
+// InlineTextShared, Reserve1268070, text1acd350, text1acfa70: from unmapped/buffers/InlineTextShared.h, labelled there
+// gLogLevels_20d4ff0: from unmapped/support/FreeFunction_128bf80.h, labelled there
+#pragma once
+
+#include "../support/FreeFunction_128c100.h"
+#include "CheckedCopy128e660.h"
+#include "InlineTextShared.h"
+
+class InlineText128bd80
+{
+public:
+    static constexpr unsigned __int64 kInlineCapacity = 0x82f;
+
+    // Appends a_count characters of a_text; a missing text is reported.
+    void Append(const char* a_text, unsigned __int64 a_count);  // compared: 0x128bd80
+    // Appends a_count characters that are known to be there.
+    void AppendText(const char* a_text, unsigned __int64 a_count);
+
+    char* heapBegin;        // 00
+    char* heapEnd;          // 08
+    char* heapCapacityEnd;  // 10
+    unsigned __int64 length;  // 18
+    char inlineText[kInlineCapacity + 1];  // 20
+};
+static_assert(sizeof(InlineText128bd80) == 0x850, "InlineText128bd80 size");

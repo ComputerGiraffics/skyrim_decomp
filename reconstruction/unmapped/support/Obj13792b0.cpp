@@ -1,0 +1,13 @@
+// Source exposure: mixed (pinned image listing; the labels of the included headers); reads this project's Obj1328840 and Buffer128b600 units.
+// Code origin: adapted from this project's reconstruction of 0x1328840 (reconstruction/unmapped/support/Obj1328840.cpp).
+// SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: Obj13792b0::~Obj13792b0 from this project's Obj1328840 destructor.
+// 0x13792b0 Obj13792b0::~Obj13792b0
+// CI hash: 0x13792b0 ??_GObj13792b0@@UEAAPEAXI@Z
+#include "Obj13792b0.h"
+
+// Creates the object with its second holder empty.
+// emission helper, not compared
+Obj13792b0::Obj13792b0()
+{
+}

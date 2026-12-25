@@ -1,0 +1,51 @@
+// Source exposure: mixed (CrashLogger PDB names; the image's run-time type information; the pinned image listing; DialogueMenu_92bbe0.h and BSTArray_73c7e0.h labelled there).
+// Code origin: original; adapted from this project's reconstruction of 0x92bbe0 (reconstruction/unmapped/support/DialogueMenu_92bbe0.cpp)
+// SPDX-License-Identifier: CC0-1.0
+// TweenMenu: EXE_RTTI
+// BSTArray: from bscore/BSTArray_73c7e0.h, labelled there
+// TweenMenu::CreateMenu, TweenMenu::items, TweenMenu::pointer48, TweenMenuItem, TweenMenuItem::unk00: GUESS(low)
+// Adapted bodies: TweenMenu::CreateMenu and TweenMenu::TweenMenu, adapted from 0x92bbe0 as above
+// compared: 0x989000
+// a_ptr, a_size: GUESS(low) STANDIN; placeholder names
+// AllocMem, DialogueIMenuBase, DialogueMemCtxGuard, LoadMovie, g_dialogueMemMgr, g_dialogueScaleform: from unmapped/support/DialogueMenu_92bbe0.h, labelled there
+#pragma once
+
+#include "DialogueMenu_92bbe0.h"
+#include "../../bscore/BSTArray_73c7e0.h"
+
+// One entry of the menu's list.
+struct TweenMenuItem
+{
+    std::uint8_t unk00[0x10];  // 00
+};
+static_assert(sizeof(TweenMenuItem) == 0x10, "TweenMenuItem size");
+
+// The menu that leads to the other in-game menus.
+class TweenMenu : public DialogueIMenuBase
+{
+public:
+    // Takes the menu from the engine heap.
+    static void* operator new(std::size_t a_size)
+    {
+        return g_dialogueMemMgr->AllocMem(static_cast<std::uint32_t>(a_size), 0);
+    }
+
+    static void operator delete(void* a_ptr);
+
+    // Sets up the list and loads the movie.
+    inline TweenMenu() : items(3), pointer48(nullptr)
+    {
+        flags1C = 0xcc01;
+        g_dialogueScaleform->LoadMovie(this, &movie10, "TweenMenu", 2, 0.0f);
+        context20 = 1;
+        depthPriority18 = 0;
+    }
+
+    ~TweenMenu() override;
+
+    static DialogueIMenuBase* CreateMenu();
+
+    BSTArray<TweenMenuItem> items;  // 30
+    void* pointer48;                    // 48
+};
+static_assert(sizeof(TweenMenu) == 0x50, "TweenMenu size");

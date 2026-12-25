@@ -1,0 +1,69 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h and the included headers).
+// Code origin: adapted from this project's reconstruction of 0x13e00b0 (unmapped/buffers/InlineText13e00b0.cpp) and 0x1270e50 (unmapped/buffers/InlineText1270e50.cpp).
+// Adapted bodies: InlineText128bd80::Append and AppendText, from unmapped/buffers/InlineText13e00b0.cpp (this project, CC0-1.0)
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/o2-fpfast.json
+// 0x128bd80 InlineText128bd80::Append
+// CI hash: 0x128bd80 ?Append@InlineText128bd80@@QEAAXPEBD_K@Z
+// heapSize, oldLength, newLength, used, capacity, room: GUESS(low) STANDIN; placeholder names
+#include "InlineText128bd80.h"
+
+// guess: a logging macro; the warning sequence is repeated at each use.
+// Logs one warning line through the console and the log sink, unless the channel filters it out.
+#define INLINETEXT_WARN(a_message)                                                                     \
+    do {                                                                                               \
+        if (!LogFilter_1258690(kWarningLevel)) {                                                       \
+            if (gUnk3351380 && gLogLevels_20d4ff0[static_cast<int>(gLogChannel_20d5024)] <= kWarningLevel) { \
+                Obj12586a0::Function12586a0(kWarningLevel, Text_1acd380, a_message);                   \
+            }                                                                                          \
+            if (LogSinkEn_12584b0(kWarningLevel)) {                                                    \
+                Obj12586e0::Function12586e0(kWarningLevel, Text_1acd380, a_message);                   \
+            }                                                                                          \
+        }                                                                                              \
+    } while (0)
+
+// Appends a_count characters of a_text, moving the text to the heap once it no longer fits in place.
+void InlineText128bd80::Append(const char* a_text, unsigned __int64 a_count)
+{
+    if (a_text) {
+        AppendText(a_text, a_count);
+        return;
+    }
+    if (a_count) {
+        INLINETEXT_WARN(Text_1acd328);
+    }
+}
+
+// Appends a_count characters of a_text; an empty run changes nothing.
+inline void InlineText128bd80::AppendText(const char* a_text, unsigned __int64 a_count)
+{
+    if (a_count == 0) {
+        return;
+    }
+    const unsigned __int64 heapSize = heapCapacityEnd - heapBegin;
+    const unsigned __int64 oldLength = length;
+    const unsigned __int64 newLength = oldLength + a_count;
+    if (heapSize == 0 && newLength <= kInlineCapacity) {
+        Check128c100(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
+        const unsigned __int64 used = heapCapacityEnd - heapBegin;
+        const unsigned __int64 capacity = used ? used - 1 : kInlineCapacity;
+        unsigned __int64 room = capacity - length;
+        if (a_count < room) {
+            room = a_count;
+        }
+        CheckedCopy128e660::Copy(inlineText + length, room, a_text, room);
+        length += room;
+        inlineText[length] = 0;
+        return;
+    }
+
+    InlineTextShared::Reserve1268070(this, newLength + 1, this);
+    if (heapSize == 0) {
+        INLINETEXT_WARN(InlineTextShared::text1acfa70);
+        CheckedCopy128e660::Copy(heapBegin, heapCapacityEnd - heapBegin, inlineText, oldLength);
+        inlineText[0] = 0;
+    }
+    CheckedCopy128e660::Copy(heapBegin + oldLength, heapCapacityEnd - heapBegin - oldLength, a_text, a_count);
+    heapBegin[newLength] = 0;
+    length = newLength;
+}

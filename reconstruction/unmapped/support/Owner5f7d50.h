@@ -1,0 +1,18 @@
+// Source exposure: mixed (the pinned image listing; the image's RTTI; CrashLogger PDB names; CommonLibSSE-NG declarations; unmapped/support/BNETRequester_5f8e60.h labelled there).
+// Code origin: written from the pinned image listing; adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60)
+// BNETRequester::RequestResponse, BNETRequester::ResponseQueue, BNETRequester::Request: declared in the included header, labelled there
+// Owner5f7d50, Function5f7d50: GUESS(low)
+// a_request, a_result, response: GUESS(low) STANDIN; placeholder names
+// name: from unmapped/support/BNETRequester_5f8e60.h, labelled there
+#pragma once
+#include "BNETRequester_5f8e60.h"
+
+// The queue of waiting responses, seen with the call that answers a request with no content.
+class Owner5f7d50 : public BNETRequester::ResponseQueue
+{
+public:
+    // Queues the response to a finished request.
+    void Function5f7d50(const BNETRequester::Request& a_request, std::uint32_t a_result);  // compared: 0x5f7d50
+};
