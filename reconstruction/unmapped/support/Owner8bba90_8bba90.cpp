@@ -7,15 +7,15 @@
 // CI hash: 0x8bba90 ?Function8bba90@Owner8bba90@@QEAAPEAV1@PEBUItem8bba90@@_N@Z
 #include "Owner8bba90_8bba90.h"
 
-// Sets the bits of argument2 in the holder's flags when argument3 is true and clears them when it is false; returns the
+// Sets the bits of a_item in the holder's flags when a_set is true and clears them when it is false; returns the
 // object itself.
-Owner8bba90* Owner8bba90::Function8bba90(const Item8bba90* argument2, bool argument3)
+Owner8bba90* Owner8bba90::Function8bba90(const Item8bba90* a_item, bool a_set)
 {
     Holder8bba90* holder = reinterpret_cast<Thread8bba90*>(g_currentThread_tls_0x6a0)->controller->state->holder;
-    if (argument3) {
-        holder->flags |= argument2->flags;
+    if (a_set) {
+        holder->flags |= a_item->flags;
     } else {
-        holder->flags &= ~argument2->flags;
+        holder->flags &= ~a_item->flags;
     }
     return this;
 }

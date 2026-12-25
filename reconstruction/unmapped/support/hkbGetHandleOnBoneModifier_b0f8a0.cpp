@@ -9,10 +9,10 @@
 #include "hkbGetHandleOnBoneModifier_b0f8a0.h"
 
 // Copies the modifier, the string and the two 16-bit values, and leaves unk50 empty.
-hkbGetHandleOnBoneModifier_b0f8a0::hkbGetHandleOnBoneModifier_b0f8a0(const hkbGetHandleOnBoneModifier_b0f8a0& argument2) :
-    hkbModifier(argument2),
+hkbGetHandleOnBoneModifier_b0f8a0::hkbGetHandleOnBoneModifier_b0f8a0(const hkbGetHandleOnBoneModifier_b0f8a0& a_rhs) :
+    hkbModifier(a_rhs),
     unk50(nullptr),
-    unk58(argument2.unk58),
-    unk60(argument2.unk60),
-    unk62(argument2.unk62)
+    unk58(a_rhs.unk58),
+    unk60(a_rhs.unk60),
+    unk62(a_rhs.unk62)
 {}

@@ -34,6 +34,7 @@ void Ownereb44d0::Functioneb44d0(bool a_useArchives, const char* a_masterFile, c
     if (a_masterFile) {
         strcpy_s(g_masterFile33016d0, sizeof(g_masterFile33016d0), a_masterFile);
     } else {
+        // literal: OBSERVED; empty string
         strcpy_s(g_masterFile33016d0, sizeof(g_masterFile33016d0), "");
     }
     g_bufferSize33017d4 = a_bufferSize;

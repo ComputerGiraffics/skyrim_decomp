@@ -16,6 +16,7 @@ bool Owner369c70::Function369c70(const SCRIPT_PARAMETER* apParameters, ScriptDat
                                  std::uint32_t& auiOffset)
 {
     char pstring[260];
+    // literal: OBSERVED; empty string
     char pnodeString[128] = "";
     NiPoint3_369c70 pickDir = { -g_point207e540.x, -g_point207e540.y, -g_point207e540.z };
     float fpickLength = g_value18121cc;

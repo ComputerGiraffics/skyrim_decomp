@@ -1,15 +1,20 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through hkbBlenderGenerator.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its RTTI and the names its reflection data holds; through hkbBlenderGenerator.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbPoseMatchingGenerator: EXE_RTTI; the RTTI name of the vtable that holds this Clone
 // hkbPoseMatchingGenerator::Clone: GUESS(low); the body copies the object
-// unkD4, unkD8, unkDC, unkE0, unkE4, unkE8: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy)
-// unkA0: GUESS(low); ranges the copy constructor does not store member by member (copied as a block, built by a call, or left alone)
-// hkbPoseMatchingGenerator::hkbPoseMatchingGenerator (copy constructor): GUESS(low); not reconstructed here
+// worldFromModelRotation, blendSpeed, minSpeedToSwitch, minSwitchTimeNoError, minSwitchTimeFullError: OBSERVED; member names and types in the image's reflection data of the class
+// startPlayingEventId, startMatchingEventId, rootBoneIndex, otherBoneIndex, anotherBoneIndex, pelvisIndex, mode: OBSERVED; member names and types in the image's reflection data of the class
+// currentMatch, bestMatch, timeSinceBetterMatch, error, resetCurrentMatchLocalTime, poseMatchingUtility: OBSERVED; member names and types in the image's reflection data of the class
+// hkbPoseMatchingUtility: GUESS(low); only pointed to here, named after the member that holds it
+// hkbPoseMatchingGenerator::hkbPoseMatchingGenerator (copy constructor): GUESS(low); reconstructed in hkbPoseMatchingGenerator_b04210.cpp
 #pragma once
 
 #include "hkbBlenderGenerator.h"
+#include "hkVector4.h"
 #include <cstddef>
+
+class hkbPoseMatchingUtility;
 
 class hkbPoseMatchingGenerator : public hkbBlenderGenerator
 {
@@ -19,18 +24,31 @@ public:
 
     hkbPoseMatchingGenerator* Clone() const;
 
-    std::uint8_t  unkA0[0x34];  // A0
-    std::uint32_t unkD4;        // D4
-    std::uint32_t unkD8;        // D8
-    std::uint32_t unkDC;        // DC
-    std::uint32_t unkE0;        // E0
-    std::uint8_t  unkE4;        // E4
-    std::uint64_t unkE8;        // E8
+    hkVector4               worldFromModelRotation;      // A0 (a quaternion)
+    float                   blendSpeed;                  // B0
+    float                   minSpeedToSwitch;            // B4
+    float                   minSwitchTimeNoError;        // B8
+    float                   minSwitchTimeFullError;      // BC
+    std::int32_t            startPlayingEventId;         // C0
+    std::int32_t            startMatchingEventId;        // C4
+    std::int16_t            rootBoneIndex;               // C8
+    std::int16_t            otherBoneIndex;              // CA
+    std::int16_t            anotherBoneIndex;            // CC
+    std::int16_t            pelvisIndex;                 // CE
+    std::int8_t             mode;                        // D0
+    std::int32_t            currentMatch;                // D4
+    std::int32_t            bestMatch;                   // D8
+    float                   timeSinceBetterMatch;        // DC
+    float                   error;                       // E0
+    bool                    resetCurrentMatchLocalTime;  // E4
+    hkbPoseMatchingUtility* poseMatchingUtility;         // E8
 };
 static_assert(sizeof(hkbPoseMatchingGenerator) == 0xF0, "hkbPoseMatchingGenerator size");
-static_assert(offsetof(hkbPoseMatchingGenerator, unkD4) == 0xD4, "hkbPoseMatchingGenerator::unkD4 offset");
-static_assert(offsetof(hkbPoseMatchingGenerator, unkD8) == 0xD8, "hkbPoseMatchingGenerator::unkD8 offset");
-static_assert(offsetof(hkbPoseMatchingGenerator, unkDC) == 0xDC, "hkbPoseMatchingGenerator::unkDC offset");
-static_assert(offsetof(hkbPoseMatchingGenerator, unkE0) == 0xE0, "hkbPoseMatchingGenerator::unkE0 offset");
-static_assert(offsetof(hkbPoseMatchingGenerator, unkE4) == 0xE4, "hkbPoseMatchingGenerator::unkE4 offset");
-static_assert(offsetof(hkbPoseMatchingGenerator, unkE8) == 0xE8, "hkbPoseMatchingGenerator::unkE8 offset");
+static_assert(offsetof(hkbPoseMatchingGenerator, worldFromModelRotation) == 0xA0, "hkbPoseMatchingGenerator::worldFromModelRotation offset");
+static_assert(offsetof(hkbPoseMatchingGenerator, mode) == 0xD0, "hkbPoseMatchingGenerator::mode offset");
+static_assert(offsetof(hkbPoseMatchingGenerator, currentMatch) == 0xD4, "hkbPoseMatchingGenerator::currentMatch offset");
+static_assert(offsetof(hkbPoseMatchingGenerator, bestMatch) == 0xD8, "hkbPoseMatchingGenerator::bestMatch offset");
+static_assert(offsetof(hkbPoseMatchingGenerator, timeSinceBetterMatch) == 0xDC, "hkbPoseMatchingGenerator::timeSinceBetterMatch offset");
+static_assert(offsetof(hkbPoseMatchingGenerator, error) == 0xE0, "hkbPoseMatchingGenerator::error offset");
+static_assert(offsetof(hkbPoseMatchingGenerator, resetCurrentMatchLocalTime) == 0xE4, "hkbPoseMatchingGenerator::resetCurrentMatchLocalTime offset");
+static_assert(offsetof(hkbPoseMatchingGenerator, poseMatchingUtility) == 0xE8, "hkbPoseMatchingGenerator::poseMatchingUtility offset");

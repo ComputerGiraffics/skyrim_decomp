@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // hkbGetHandleOnBoneModifier_b0f8a0::hkbGetHandleOnBoneModifier_b0f8a0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
-// unk50, unk58, unk60, unk62, argument2: GUESS(low)
+// unk50, unk58, unk60, unk62, a_rhs: GUESS(low)
 // hkbModifier, hkbNode, unk48: from gamebryo/nianimation/BSIsActiveModifier_bb8630.h, labelled there
 // hkStringPtr: from unmapped/support/hkbCharacter_ad7c90.h, labelled there
 #pragma once
@@ -17,7 +17,7 @@ class hkbGetHandleOnBoneModifier_b0f8a0 : public hkbModifier
 {
 public:
     // Copies the modifier, the string and the two 16-bit values, and leaves unk50 empty.
-    hkbGetHandleOnBoneModifier_b0f8a0(const hkbGetHandleOnBoneModifier_b0f8a0& argument2);  // compared: 0xb0f8a0
+    hkbGetHandleOnBoneModifier_b0f8a0(const hkbGetHandleOnBoneModifier_b0f8a0& a_rhs);  // compared: 0xb0f8a0
 
     void*         unk50;  // 50
     hkStringPtr   unk58;  // 58
