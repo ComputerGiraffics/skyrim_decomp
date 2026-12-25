@@ -87,7 +87,7 @@ static_assert(sizeof(JobLock147f2e0) == 0x08, "JobLock147f2e0 size");
 class QueueJob147f2e0 : public JobBase147f2e0
 {
 public:
-    // Copies the callback with its own class's copy, since what is passed here is never of a derived class. The queue comes by reference.
+    // Copies the callback with the copy function of its class, not through the table. guess: nothing of a derived class is passed here. The queue comes by reference.
     QueueJob147f2e0(const SocketCallback147f2e0& a_callback, void* const& a_queue) :
         flag18(false),
         flag19(false),

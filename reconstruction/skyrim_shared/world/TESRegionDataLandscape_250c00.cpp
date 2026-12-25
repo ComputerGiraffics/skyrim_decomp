@@ -10,6 +10,14 @@
 
 #include <cmath>
 
+namespace
+{
+    // The highest priority, in percent.
+    constexpr int kFullPriority = 100;
+    // Turns the sum of the weighted priorities into a priority: half of a percent.
+    constexpr float kBlendScale = 0.005f;
+}
+
 // Merges another landscape record into this one if a_copy is not zero. With the byte at 0x9 set here, everything is taken
 // over; with it set there only, nothing is. Otherwise the record with flags wins, the higher priority decides between two
 // of them, and two records without flags share a blended priority and the icon name of the higher one.
@@ -54,10 +62,10 @@ void TESRegionDataLandscape::CopyFrom(TESRegionData* a_src, std::uint32_t a_copy
             }
             const int current = GetPriority();
             const int incoming = source->GetPriority();
-            const float weighted = static_cast<float>((100 - current) * incoming) +
+            const float weighted = static_cast<float>((kFullPriority - current) * incoming) +
                                    static_cast<float>(current * current) +
-                                   static_cast<float>((100 - incoming) * current + incoming * incoming);
-            Function24ff10(static_cast<std::uint8_t>(std::floor(weighted * 0.005f)));
+                                   static_cast<float>((kFullPriority - incoming) * current + incoming * incoming);
+            Function24ff10(static_cast<std::uint8_t>(std::floor(weighted * kBlendScale)));
         }
     }
 }

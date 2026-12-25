@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:97 (RemoveHead; adapted; CC0-1.0)
 // BGSNote, TESForm, TESBoundObject, BSSimpleList, AutoMemContext: from skyrim_shared/quest/BGSNote_394330.h and the headers it includes, labelled there
 // BSSimpleList::IsEmpty, BSSimpleList::RemoveHead: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// BSSimpleList::Remove, node, previous, follower, a_item: GUESS(low); the list steps as in the merged TESQuestStage_3e1820.h
+// BSSimpleList::Remove, node, previous, follower, a_item: GUESS(low); Remove follows the merged TESQuestStage_3e1820.h, but writes the step for the first element out instead of calling RemoveHead
 // quest, id: GUESS(low)
 // TESQuest, TESTopic, TESActorBase: STANDIN EXE_RTTI; the cast targets, reduced to their TESForm base, declared again so that they share the TESForm of BGSNote_394330.h
 // BGSSoundDescriptorForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

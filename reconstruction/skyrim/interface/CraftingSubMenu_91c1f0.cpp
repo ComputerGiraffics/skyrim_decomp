@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "CraftingSubMenu_91c1f0.h"
 
-// Deletes the item card and the value at 030, calls the 3D manager's function while its member at 034 is not
+// Deletes the item card and the value at 030, calls the 3D manager's function once if its member at 034 is not
 // zero, and stops listening to furniture events; the members are released afterwards.
 CraftingSubMenus::CraftingSubMenu::~CraftingSubMenu()
 {

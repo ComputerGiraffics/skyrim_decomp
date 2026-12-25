@@ -34,6 +34,7 @@ void TESReactionForm::Function1efe90(TESForm* a_form, std::int32_t a_reaction)
             }
         }
         if (a_reaction != 0) {
+            // NOTE: original leaves fightReaction of the new entry unset
             GROUP_REACTION* entry = new GROUP_REACTION;
             entry->form = a_form;
             entry->reaction = a_reaction;

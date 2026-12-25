@@ -3,7 +3,7 @@
 // Adapted bodies: the constructor of NativeFunction3_a3ba00, after NativeFunction2_a34130 in the unit named above
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESLevItem: EXE_RTTI; the template argument in the table names of the registered functions
-// NativeFunction3_a3ba00: GUESS(low) STANDIN; a view of BSScript::NativeFunction3 with its constructor
+// NativeFunction3_a3ba00: GUESS(low) STANDIN; a view of BSScript::NativeFunction3 with its constructor; declared again because the merged ones derive from NativeFunctionBase, not from the view in FreeFunction_a2ebd0.h
 // TESForm, NativeType_a2ebd0, NativeFunctionBase_a2ebd0, NativeFunction0_a2ebd0, VM, Data_19a2500, Data_19a2530: declared and labelled in FreeFunction_a2ebd0.h and FreeFunction_a3b180.h
 // RegisterLeveledItemNatives, Stub, stub, Base, R, A0, A1, A2, context, a_name, a_className, a_stub, a_vm, a_stackId, a_self, a_arg0, a_arg1, a_arg2: GUESS(low)
 #pragma once

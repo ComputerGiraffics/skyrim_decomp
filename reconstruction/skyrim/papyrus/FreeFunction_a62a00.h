@@ -6,7 +6,7 @@
 // papyrus::Sound::Play, papyrus::Sound::PlayAndWait: CRASHLOGGER_PDB(59818@2026.10.24)
 // papyrus::Sound::StopInstance, papyrus::Sound::SetInstanceVolume: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names without their old-build address suffix
 // papyrus, papyrus::Sound: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the four registered callbacks are declared; declared again because the merged one in skyrim/papyrus/Sound_a62690.h has only Play
-// NativeLatentFunction1_a62a00: GUESS(low) STANDIN; a view of BSScript::NativeLatentFunction1 with its constructor
+// NativeLatentFunction1_a62a00: GUESS(low) STANDIN; a view of BSScript::NativeLatentFunction1 with its constructor; declared again because the merged one derives from another NativeFunction1 than the view in FreeFunction_a2ebd0.h
 // Function9cd2c0, g_storage325a3e0: GUESS(low); the constructor of the sound callback manager, and the place its one instance lives in
 // NativeType_a2ebd0, NativeFunction1_a2ebd0, NativeFunction2_a3b180, VM, BSScript::StaticFunctionTag, SkyrimScript::SoundCallbackMgr, g_instance3259130, Obj9fece0, Source9fece0, Result9fece0: declared and labelled in the included headers
 // RegisterSoundNatives, Data_199c790, Data_19b17b8, Data_19b17c8, Data_19b17d8, Base, R, A0, a_name, a_className, a_stub, a_vm, a_stackId, a_self, a_source, a_instance, a_volume, a_storage: GUESS(low)

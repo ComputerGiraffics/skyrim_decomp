@@ -14,8 +14,8 @@ inline void EnterFindAttackLocation892440()
         static_cast<CombatController_892440*>(g_currentThread_tls_0x6a0->controller->combatController);
     AITimeStamp storage = {};
     const AITimeStamp& last = combat->blackboard->Get(g_blackboardKey20b9e90, storage);
-    const CombatAimController_892440* aim;
-    if (g_currentAITime324430c - last.timeStamp >= kRetryDelay && (aim = combat->currentAimController) != nullptr && aim->TestFlag(kAimFlag7)) {
+    const CombatAimController_892440* const aim = g_currentAITime324430c - last.timeStamp >= kRetryDelay ? combat->currentAimController : nullptr;
+    if (aim && aim->TestFlag(kAimFlag7)) {
         if (Function856750(combat->state) && !aim->TestFlag(kAimFlag5)) {
             CombatBehaviorAccessors::Fail();
         }

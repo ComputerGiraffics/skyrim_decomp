@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
 // 0xd7eca0 GFxMovieDefImpl::CreateMemoryContext
 // CI hash: 0xd7eca0 ?CreateMemoryContext@GFxMovieDefImpl@@UEAAPEAVMemoryContext@GFxMovieDef@@PEBDAEBUMemoryParams@3@_N@Z
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:42048 resembles operator new (operatornew in the origin check) (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:42048 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none; only layouts follow the two merged headers named above.
 #include "GFxMovieDefImpl_d7eca0.h"
 

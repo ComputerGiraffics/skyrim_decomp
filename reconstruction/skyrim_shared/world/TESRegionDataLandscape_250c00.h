@@ -10,7 +10,7 @@
 // Function24ff10: GUESS(low); the callee at 0x24ff10, named as in the merged TESRegionData.h, which declares it with the same signature
 // a_src, a_dst, a_mod, a_name, a_arg1, a_form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_copy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a 32-bit value here, as in the merged header: slot 5 passes the value 2
-// GetPriority, a_value, iconName, source, current, incoming, weighted: GUESS(low)
+// GetPriority, a_value, iconName, source, current, incoming, weighted, kFullPriority, kBlendScale: GUESS(low)
 #pragma once
 
 #include <cstddef>

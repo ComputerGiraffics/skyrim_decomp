@@ -4,7 +4,7 @@
 // Adapted bodies: ImageSpaceShaderParam::ResizeConstantGroup, from reconstruction/bsshader/ImageSpaceEffectGetHit_1582c10.h (MIT)
 // ImageSpaceShaderParam, MemoryManager, AutoMemContext: from the included headers, labelled there
 // ImageSpaceShaderParam::ResizeConstantGroup, a_vertexCount, a_pixelCount: GUESS(low); declared in the included ImageSpaceShaderParam_152ae10.h
-// a_size, a_block, context, kConstantGroupContext: GUESS(low)
+// operator new[], operator delete[], a_size, a_block, context, kConstantGroupContext: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,7 +21,7 @@ inline void* operator new[](std::size_t a_size)
 }
 
 // Hands an array back to the process allocator.
-inline void operator delete[](void* a_block) noexcept  // noexcept: the image's exception data has a terminate state around each release
+inline void operator delete[](void* a_block)
 {
     MemoryManager::Instance().Deallocate(a_block, false);
 }
