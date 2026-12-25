@@ -1,4 +1,4 @@
-// Source exposure: mixed (run-time type information; community headers; CrashLogger PDB names and layouts; sibling decompilation code through hkaSkeleton_bf2d40.h; the pinned image listing).
+// Source exposure: mixed (run-time type information; community headers; CrashLogger PDB names and layouts; sibling decompilation code; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbNode, hkbGenerator, hkbModifier, hkbBindable, hkbVariableBindingSet, hkbCharacter, hkbCharacterSetup: EXE_RTTI
@@ -6,8 +6,9 @@
 // indexOfActivationBinding, needsValueAtActivation, bindings, bindingPath, arrayElementSize, memberOffset, arrayElementOffset, variableIndex, bitIndex, bindingMode, memberType, Binding::flags, cacheBindables: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_context, retargetingSkeletonMappers, animationSkeleton, ragdollToAnimationSkeletonMapper, animationToRagdollSkeletonMapper, animationBindingSet, data, unscaledAnimationSkeleton, mirroredSkeleton, characterPropertyIdMap, criticalSection, hkbAttachmentManager, hkbBehaviorGraph, hkbBehaviorGraphData, hkbEventQueue, hkbGeneratorOutputListener, hkbProjectData, hkbRagdollDriver, nearbyCharacters, currentLOD, numTracksInLOD, ragdollDriver, characterControllerDriver, footIkDriver, handIkDriver, setup, behaviorGraph, projectData, raycastInterface, world, eventQueue, worldFromModel, poseLocal, numPoseLocal, deleteWorldFromModel, deletePoseLocal, character, behavior, nodeToIndexMap, sharedEventQueue, generatorOutputListener, eventTriggeredTransition, attachmentManager, animationCache, flags, Unk_03, Unk_04, variableBindingSet, cachedBindables, areBindablesCached, kDefault, kTemplate, kClone, kShareable, kActiveOnly, kGeneratorsOnly, kIgnoreReferencedBehaviour, Activate, Update, Unk_06, Deactivate, Unk_08, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, userData, id, cloneState, Generate, Unk_18, UpdateSync, Unk_1A, Unk_1B, Unk_17, enable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbGeneratorOutput: CRASHLOGGER_PDB(59818@2026.10.24)
-// TrackIndex, TrackHeader, Tracks, kWorldFromModel, kExtractedMotion, kPose: GUESS(low)
-// GetChildren, ChildInfo, ChildrenInfo, CachedBindable, node, children, bindable, unk08, unk0A, a_flags, a_children, a_activeChildrenOutput, a_output, a_bindable, capacity, numData, dataOffset, elementSizeBytes, onFraction, numBytes, numTracks, tracks, unk0C, unk18, unk23: GUESS(low)
+// TrackIndex, kWorldFromModel, kExtractedMotion, kPose: GUESS(low)
+// ChildInfo, ChildrenInfo, TrackHeader, Tracks, capacity, numData, dataOffset, elementSizeBytes, onFraction, numBytes, numTracks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
+// GetChildren, CachedBindable, node, children, bindable, unk08, unk0A, a_flags, a_children, a_activeChildrenOutput, a_output, a_bindable, tracks, unk0C, unk18, unk23: GUESS(low)
 #pragma once
 
 #include <cstddef>

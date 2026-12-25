@@ -137,9 +137,8 @@ class GEvent : public GWaitable, public GAcquireInterface
 public:
     GEvent(bool a_signaled, bool a_manualReset);  // 0xd74770
 
-    // volatile: waiting threads read what the signalling thread sets; CommonLibSSE-NG declares both members volatile
-    volatile bool  state;               // 20
-    volatile bool  temporary;           // 21
+    volatile bool  state;               // volatile: waiting threads read what the signalling thread sets
+    volatile bool  temporary;           // volatile: CommonLibSSE-NG declares it so, like the state
     GMutex         stateMutex;          // 28
     GWaitCondition stateWaitCondition;  // 50
 };
@@ -174,10 +173,10 @@ public:
     GPtr<GFxResourceWeakLib> lib;  // 10
     // volatile: waiting threads read the state that the loading thread sets
     volatile ResolveState state;   // 18
-    // volatile: CommonLibSSE-NG declares it so; the loading thread sets it together with the state
-    GFxResource* volatile resource;  // 20
+    GFxResource* volatile resource;  // volatile: CommonLibSSE-NG declares it so; the loading thread sets it together with the state
     GFxResourceKey key;              // 28
     GString errorMessage;            // 38
     GEvent resolveComplete;          // 40
 };
+static_assert(offsetof(GFxResourceLib::ResourceSlot, resource) == 0x20, "ResourceSlot::resource offset");
 static_assert(sizeof(GFxResourceLib::ResourceSlot) == 0x98, "ResourceSlot size");

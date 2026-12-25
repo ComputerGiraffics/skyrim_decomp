@@ -1,11 +1,12 @@
-// Source exposure: mixed (run-time type information; sibling decompilation code; names from a sibling symbol file; community headers through hkAabb_b6fdb0.h; the pinned image listing).
+// Source exposure: mixed (run-time type information; sibling decompilation code; names from a sibling symbol file; community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpPhantom_b6fdb0: EXE_RTTI STANDIN; hkpPhantom in the image, with the bounding volume as whole lanes
 // setBoundingVolumeData: SYMBOLS(fnv-x360-pdb)
 // hkpWorld_b6fdb0: STANDIN GUESS(low); the first members of hkpWorld up to collisionInput
 // collisionInput, offsetLow, offsetHigh, scale: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// AabbInteger, minimum, maximum, expansionMin, expansionMax, expansionShift, shapeKeyByte, g_largestInteger20c65f0, g_vector19ba670, StoreInteger, unk00, unk10, unk18, a_aabb, a_corner, a_largest, a_offset, a_scale, boundingVolume, hkpCollisionInput_b6fdb0, input, largest, value, world: GUESS(low)
+// expansionMin, expansionMax, expansionShift: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AabbInteger, minimum, maximum, shapeKeyByte, g_largestInteger20c65f0, g_vector19ba670, StoreInteger, unk00, unk10, unk18, a_aabb, a_corner, a_largest, a_offset, a_scale, boundingVolume, hkpCollisionInput_b6fdb0, input, largest, value, world: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/phantom/hkpphantom.cpp:243 (CC0-1.0); names, and the steps of the body in the .cpp file
 #pragma once
 

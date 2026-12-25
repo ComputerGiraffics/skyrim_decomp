@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiQuaternionInterpolator::GetActiveTimeRange, a_beginKeyTime, a_endKeyTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiInterpolator declares it there
-// Min, Max, a_lhs, axis, axisKeySize, axisKeys, begin, end, euler, numAxisKeys: GUESS(low)
+// Min, Max, a_lhs, a_rhs, axis, axisKeySize, axisKeys, begin, end, euler, numAxisKeys: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:29680 resembles Min (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/font.cpp:2686 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:7509 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)
