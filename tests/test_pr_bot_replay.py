@@ -539,11 +539,8 @@ class ReplayBot(pr_bot.Bot):
     def header_sizes(self, units):
         return {}
 
-    def companions(self, units, files, functions):
-        return {}
-
-    def stale_accepted(self, units, files):
-        return list(self.world.stale)
+    def affected_accepted(self, units, files, functions):
+        return {}, list(self.world.stale)
 
     def removed_accepted(self, units, files, named):
         return []
@@ -1409,6 +1406,32 @@ class StaleRecordedHintTests(Replay):
         self.assertEqual(self.w.bound, [self.bot.tree.name] * 2)
         self.assertEqual(json.loads((task / 'bind-hints.json').read_text()), {})
         self.assertEqual([f['rva'] for f in json.loads((task / 'task.json').read_text())['functions']], ['0x1000'])
+
+    def test_a_unit_map_the_clean_removed_is_put_back_without_binding(self):
+        smap = {'schema': 1, 'build_id': 'b', 'symbols': {}, 'folds': [], '_provenance': {'entries': []}}
+        name = f'reports/b/unit-symbols/{pr_bot.symbol_map.sha256(pr_bot.symbol_map.serialize(smap))}.json'
+        task, info = self.task({}, unit(0x1000))
+        info['symbols'] = name
+        (task / 'task.json').write_text(json.dumps(info))
+        pr_bot.symbol_map.create(self.bot.tree, name, smap)
+        history = pr_bot.symbol_map.history_name(name)
+        want = [(self.bot.tree / n).read_bytes() for n in (name, history)]
+
+        def clean():
+            for n in (name, history):
+                (self.bot.tree / n).unlink()
+        clean()
+        (task / 'unit-map.json').write_text(json.dumps(smap))
+        self.assertEqual(self.bot.bind_unit_map(task, info, {0x1000}), info)
+        self.assertEqual(self.w.bound, [])
+        self.assertEqual([(self.bot.tree / n).read_bytes() for n in (name, history)], want)
+        # A copy that is not the named map is never used: the map is bound again.
+        clean()
+        (task / 'unit-map.json').write_text(json.dumps(dict(smap, build_id='other')))
+        self.assertIsNotNone(self.bot.bind_unit_map(task, info, {0x1000}))
+        self.assertEqual(self.w.bound, [self.bot.tree.name])
+        # Binding keeps a copy of what it wrote.
+        self.assertEqual((task / 'unit-map.json').read_bytes(), (self.bot.tree / name).read_bytes())
 
     def test_a_hint_the_unit_itself_states_stays_fatal(self):
         self.w.stale_hints = {self.STATED_NAME}
@@ -2312,6 +2335,14 @@ class IncludeRefusalTests(Replay):
         self.assertEqual(why, {0x1000: 'include'})
         decision = dict(verdicts={0x1000: 'fail:host2'}, host_why={0x1000: {'host2': 'include'}})
         self.assertIn('-root-includes', pr_bot.reason_text(decision, 0x1000, 'host2'))
+
+    def test_a_header_the_host_did_not_recognise_is_not_the_units_fault(self):
+        result, why = self.compare(pr_bot.REFUSED_INCLUDE_EXIT, status='include-outside')
+        self.assertEqual((result, why), ({0x1000: 'fail'}, {0x1000: 'host-include'}))
+        decision = dict(verdicts={0x1000: 'fail:host2'}, host_why={0x1000: {'host2': 'host-include'}})
+        text = pr_bot.reason_text(decision, 0x1000, 'host2')
+        self.assertIn('not your source', text)
+        self.assertNotIn('-root-includes', text)
 
     def test_a_failed_compile_is_not_reported_as_a_byte_difference(self):
         result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT)
