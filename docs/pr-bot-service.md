@@ -198,7 +198,9 @@ replacing the comment. An older bot revision never overwrites a newer peer's sti
 identical peer sticky in place instead of posting a duplicate and minimizing the previous one.
 
 The bot also logs `gh calls in N min: ...` every ten minutes: GitHub calls by kind, per tick, and failures by
-cause. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
+cause. Reads through `gh api` name the ETag of their previous answer (`tools/gh_reads.py`, shared with `tools/claims.py`
+and `tools/contrib.py`); the ones listed as unchanged do not count toward the 5,000 an hour of the account. The kept
+answers are in `gh-reads/` of the work folder and can be deleted at any time. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. GitHub keeps more than one counter for an account and `gh api rate_limit` does not show
 them all, so when it shows quota left the bot asks the refused endpoint itself: its headers name the reset, and if it
@@ -264,6 +266,21 @@ pass, under the same checks as in a session run; without one it asks Codex again
 
 A bot ignores PRs opened by the account it runs under; another maintainer's bot takes them. Set `SR_BOT_OWN_PRS=1` in
 `[extra_env]` to let it take them, for example in a repository with one bot.
+
+### Early check
+
+Beside its slots the bot has one that is always open and looks at the PRs still waiting for a slot, one at a time and
+once per pushed head, plus once when main moves into a conflict with it. It checks what needs no compare and no review: conflicts with main, the linked claim, the
+self-review, files out of scope, functions already on main, the limits per PR, and the header, lint and note rules. A PR
+without a finding is left alone and waits for its slot. On a finding the bot takes the claim, repairs the PR or posts its
+usual comment, and gives the claim back. The comment is the ordinary status comment, so the other bots read it too and do
+not repeat the check. It does not look at failed CI jobs, nor at the source of a PR whose target rows the bot still has to
+publish; a normal slot does. A PR first held for its self-review is not looked at again when the review arrives: its
+source problems wait for a normal slot, unless the author pushes. A repair here may compile, beside the normal workers.
+
+An early comment is an ordinary hold or rejection, so the 24 hours to fix it start then, also when no slot would have
+reached the PR for hours. While a fault keeps other PRs from starting, no early check starts either. A GitHub failure in
+an early check backs off the whole bot, as in any slot.
 
 ### Status board
 

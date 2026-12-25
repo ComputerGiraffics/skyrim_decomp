@@ -29,6 +29,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bounded_run  # noqa: E402
 import build_index  # noqa: E402
 import claimable  # noqa: E402
 import giveup  # noqa: E402
@@ -374,7 +375,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
                 if (root / 'data/scope.json').is_file():
                     (root / name).write_text(render(root), encoding='utf-8', newline='\n')
                     out['files'].append(name)
-    # Records are committed as shards; the loose files written above were only the working copy.
+    # Records stay loose until enough have piled up, then all go into the shards at once.
     out['files'] = record_store.fold(root, out['files'])
     # Untracked files can vanish under a shared tree (a reset and clean by another run); folding then packs nothing
     # while progress.json still says matched. Refuse to hand such a result to a commit.
@@ -399,6 +400,12 @@ def git_failure(action, done):
     return f'git {action} exited {done.returncode}: {detail}'
 
 
+def add(root, files):
+    """`git add` in batches: a fold lists more paths than one command line holds."""
+    for batch in bounded_run.batches(files):
+        git(root, 'add', '--', *batch)
+
+
 def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwargs):
     """Apply, commit and push; each retry after a lost race starts from the fetched main."""
     last = None
@@ -412,7 +419,7 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
                 last = apply(root, build_id, rvas, review_blob, **kwargs)
                 if not last['recorded']:
                     return last
-                git(root, 'add', '--', *last['files'])
+                add(root, last['files'])
                 git(root, 'commit', '-q', '-m', message)
             else:
                 retired = [name for rva in last['recorded'] for name in giveup.retire(root, build_id, rva)]
@@ -424,7 +431,7 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
             last = apply(root, build_id, rvas, review_blob, **kwargs)
             if not last['recorded']:
                 return last
-            git(root, 'add', '--', *last['files'])
+            add(root, last['files'])
             git(root, 'commit', '-q', '-m', message)
         if not push:
             return last

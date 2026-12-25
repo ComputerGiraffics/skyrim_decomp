@@ -59,6 +59,7 @@ import urllib.parse
 import urllib.request
 
 import profiles
+import gh_reads
 import rest_fallback
 import rva_headers
 import agent_advice
@@ -1186,6 +1187,7 @@ class GitHub:
         self._gh = None
         self._gh_lock = threading.Lock()
         self.rest = rest_fallback.Fallback(self.repo, self.run_gh)
+        self.reads = gh_reads.Store(ctx.shared / 'gh-reads')
 
     def run_gh(self, argv):
         try:
@@ -1210,7 +1212,8 @@ class GitHub:
         gh = self.gh()
         if gh:
             if not self.rest.spent:
-                proc = self.ctx.run([gh, 'api', path], capture_output=True, text=True)
+                proc = gh_reads.read([gh, 'api', path], lambda argv: self.ctx.run(
+                    argv, capture_output=True, text=True, encoding='utf-8'), self.reads)
                 if proc.returncode == 0:
                     return json.loads(proc.stdout)
                 if not rest_fallback.limited(proc.stderr):

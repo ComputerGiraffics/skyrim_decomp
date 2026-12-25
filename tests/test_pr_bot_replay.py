@@ -128,7 +128,7 @@ class FakeGitHub:
                     headRefName=pr['branch'], headRepository={'name': 'fork'}, headRepositoryOwner={'login': pr['author']})
 
     def handle(self, argv):
-        a = [str(x) for x in argv[1:]]
+        a = [str(x) for x in argv[1:] if x != '-i']  # answered without headers, so nothing is reused
         with self.lock:
             self.calls.append(a)
             return self.route(a)
@@ -148,12 +148,12 @@ class FakeGitHub:
             return self.ok((head + '\n').encode())
         m = re.search(r'pulls/(\d+)/files', line)
         if m:
-            return self.ok([w.files_of(int(m[1]))])
+            return self.ok(w.files_of(int(m[1])))
         m = re.search(r'issues/(\d+)/comments\?per_page=100$', line)
-        if m and a[:3] == ['api', '--paginate', '--slurp']:
+        if m and a[0] == 'api':
             pr = self.prs[int(m[1])]
-            return self.ok([[dict(user=dict(login=pr['author'], type='User'),
-                                  body=f'<!-- self-review v1 head={pr.get("self_reviewed", pr["head"])} -->\nready\nFindings\n- None.')]])
+            return self.ok([dict(user=dict(login=pr['author'], type='User'),
+                                 body=f'<!-- self-review v1 head={pr.get("self_reviewed", pr["head"])} -->\nready\nFindings\n- None.')])
         if a[:3] == ['api', 'graphql', '--paginate']:
             number = int(a[-1].split('=', 1)[1])
             return self.ok(''.join(json.dumps(c) + '\n' for c in self.comments.get(number, [])).encode())
@@ -227,7 +227,7 @@ class FakeGitHub:
             return self.ok()
         if 'check-runs' in line:
             head = re.search(r'commits/(\w+)/check-runs', line)[1]
-            return self.ok([{'check_runs': ci.runs.get(head, [])}])
+            return self.ok({'check_runs': ci.runs.get(head, [])})
         m = re.search(r'actions/runs/(\d+)/artifacts', line)
         if m:
             found = ci.artifacts.get(int(m[1]))
