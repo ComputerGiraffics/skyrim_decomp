@@ -1,0 +1,67 @@
+// Source exposure: mixed (sibling decompilation; names and declarations from momusdigital/f4_decomp@ac7151ed; bshavok/hkReferencedObject.h, labelled there; unmapped/support/FreeFunction_aa66b0.h, labelled there; unmapped/support/Objaa6680.h, labelled there; unmapped/leaves/Leafaa6510.h, labelled there; bshavok/LocalPointerArray_1b2b10.h, labelled there; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Ownerb2d920::~Ownerb2d920: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Ownerb2d920, Itemsb2d920, Mapb2d920, size, capacity, table, items, map, unk08, kItemSize, data: GUESS(low)
+// hkBaseObject: from bshavok/hkReferencedObject.h, labelled there
+// Objaa6680, Functionaa66b0: from unmapped/support/Objaa6680.h and unmapped/support/FreeFunction_aa66b0.h, labelled there
+// Invoke: GUESS(low); as unmapped/leaves/Leafaa6510.h names them
+// ArrayHeap, GetArrayHeap, BlockFree: from bshavok/LocalPointerArray_1b2b10.h, labelled there
+// Leafaa6510: from unmapped/leaves/Leafaa6510.h, labelled there
+#pragma once
+
+#include "../../bshavok/LocalPointerArray_1b2b10.h"
+#include "../../bshavok/hkReferencedObject.h"
+#include "../leaves/Leafaa6510.h"
+#include "FreeFunction_aa66b0.h"
+#include "Objaa6680.h"
+
+#include <cstdint>
+
+// An array that gives its block back to the array heap unless the top bit of the capacity is set.
+struct Itemsb2d920
+{
+    static constexpr int kItemSize = 4;
+
+    // Empties the array and frees its block when the array owns it.
+    ~Itemsb2d920()
+    {
+        size = 0;
+        if (capacity >= 0) {
+            GetArrayHeap().BlockFree(data, (capacity & 0x3fffffff) * kItemSize);
+        }
+        data = nullptr;
+        capacity = 0x80000000;
+    }
+
+    void*        data;      // 00
+    std::int32_t size;      // 08
+    std::int32_t capacity;  // 0C
+};
+
+// A hash table together with the steps that end it.
+class Mapb2d920 : public Leafaa6510
+{
+public:
+    // Empties the table with the array heap, then passes itself to the callee.
+    ~Mapb2d920()
+    {
+        // the array heap is passed as the allocator the callee takes
+        Functionaa66b0(table, reinterpret_cast<hkMemoryAllocator&>(GetArrayHeap()));
+        Invoke();
+    }
+
+    Objaa6680 table;  // 00
+};
+
+// An object that owns an array of items and a hash table.
+class __declspec(novtable) Ownerb2d920 : public hkBaseObject
+{
+public:
+    virtual ~Ownerb2d920();
+
+    std::uint64_t unk08;  // 08
+    Itemsb2d920   items;  // 10
+    Mapb2d920     map;    // 20
+};
+static_assert(sizeof(Ownerb2d920) == 0x30, "Ownerb2d920 size");
