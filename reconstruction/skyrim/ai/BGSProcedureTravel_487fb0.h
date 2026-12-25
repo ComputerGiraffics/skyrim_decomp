@@ -4,8 +4,7 @@
 // BGSProcedureTravel, BGSProcedureTravelExecState: EXE_RTTI STANDIN; the compared function is slot 0xC of the BGSProcedureTravel vftable, which contradicts the CrashLogger name of a combat inventory item
 // pDestination: SYMBOLS(fo4-pdb); as in the merged unit skyrim/ai/BGSProcedureTravelExecState_4884f0.h
 // BGSProcedureTravel::Slot01 to BGSProcedureTravel::Slot0C: GUESS(low); virtual slots whose names are unknown
-// Character: STANDIN GUESS(low)
-// Character::Function6af250, process: GUESS(low); the names of the merged unit skyrim_shared/actors/Character_6af250.h
+// Character, Character::Function6af250, ProcessData: from skyrim_shared/actors/Character_6af250.h, labelled there
 // Unk45c380, Unk45c380::Function45c380, a_index, a_context: STANDIN GUESS(low); the names of the merged unit unmapped/leaves/Unk45c380_45c380.h, which gives the result as a number; declared again for that reason
 // TravelParameter, unk00, flags, IsSet, TravelOwner, character, unk08, unk10, TravelContext, owner, execState, parameters, parameter, key, kParameterIndex: STANDIN GUESS(low)
 // BGSProcedureTravelExecState::Function488980, BGSProcedureTravelExecState::Function4893d0, BGSProcedureTravelExecState::Function4899c0, a_flag, flag: GUESS(low)
@@ -17,17 +16,7 @@
 #include <cstdint>
 
 #include "BGSProcedureWanderExecState_495060.h"
-
-// Declared again: the merged Character_6af250.h fills its unknown ranges with padding members, of which none is needed here.
-class Character
-{
-public:
-    int Function6af250();  // compared callee: 0x6af250
-
-    std::uint8_t unk00[0xF8];  // 00
-    void*        process;      // F8
-};
-static_assert(offsetof(Character, process) == 0xF8, "Character::process offset");
+#include "../../skyrim_shared/actors/Character_6af250.h"
 
 // guess: the value of one parameter of a procedure
 struct TravelParameter

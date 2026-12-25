@@ -94,12 +94,12 @@ public:
 template <class>
 class BSTEventSink;
 
-// Its second virtual function, which gets the events, is left out: nothing here calls it.
 template <>
 class BSTEventSink<CellAttachDetachEvent>
 {
 public:
     virtual ~BSTEventSink();  // 00
+    virtual void Slot01();    // 01, gets the events; its parameters are not declared
 };
 
 // Declared again: the merged StaticAvoidNodeManager_7b59e0.h and StaticAvoidNodeManager_7b67f0.h have neither the slots

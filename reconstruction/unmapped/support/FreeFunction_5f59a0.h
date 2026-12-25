@@ -7,7 +7,7 @@
 // Platform31e0138::Function1257860, ContentListCallback: GUESS(low); the merged unmapped/support/Obj1257860.h has the function on a class of its own, with a callback whose parameters were not known
 // kNotAvailable, kNotStarted, kNoRequest, unk00, a_requester, a_kind, a_name, a_code, a_requests, a_key, a_callback, a_result, a_requestId, a_content, requestId: GUESS(low)
 // BSPlatform::BNetResult, BSPlatform::BSUserContent, BSStringT_5f8e60: from unmapped/support/BSUserContent.h; BSTArray: from bscore/BSTArray.h; both labelled there
-// ContentKey5f59a0, unk18, a_text, a_other: GUESS(low) STANDIN; declared again because the merged unmapped/support/TextTarget_125ac30.h lacks the copy constructor and the assignment, and the merged unmapped/support/Owner125ad10.h the one from a text; other merged views of the same 0x18 bytes are in Content125ac80.h and std/Lambda22f0981d_5ae5a0.h
+// ContentKey5f59a0, unk18, a_text, a_other: GUESS(low) STANDIN; declared again because the merged unmapped/support/TextTarget_125ac30.h lacks the copy constructor and the assignment, and the merged unmapped/support/Owner125ad10.h the one from a text; other merged views of the same 0x28 bytes, without all of these members, are in Content125ac80.h and std/Lambda22f0981d_5ae5a0.h
 // Adapted bodies: Function5f59a0 from Function5f49c0 of the merged unmapped/support/FreeFunction_5f49c0.cpp
 #pragma once
 

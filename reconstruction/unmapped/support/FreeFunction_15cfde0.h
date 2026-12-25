@@ -2,8 +2,8 @@
 // Code origin: written from the pinned image listing; the item and its list follow the merged header unmapped/support/FreeFunction_15ce6e0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function15cfde0: GUESS(low)
-// RegisteredItem15cfde0, itemText, unk20, unk38, kind, unk54: STANDIN GUESS(low); the items that the merged FreeFunction_15ce6e0.h declares with untyped bytes in front of the kind, and the class CreationsRequest of the merged skyrim/interface/CreationsRequest.h, whose destructor is declared out of line while the image has it inline here; that the text comes first is a guess from the way its storage is released
-// RegisteredItemList15cfde0, a_index, g_registeredItems15cfde0: STANDIN GUESS(low); the list at 0x369adb0, which FreeFunction_15ce6e0.h declares for its own item type and without a way to clear it
+// RegisteredItem15cfde0, itemText, unk20, unk38, kind, unk54: STANDIN GUESS(low); the items that the merged FreeFunction_15ce6e0.h declares with untyped bytes in front of the kind, and the class CreationsRequest of the merged skyrim/interface/CreationsRequest.h, whose destructor is declared out of line while the image has it inline here; the text comes first there too
+// RegisteredItemList15cfde0, a_index, g_registeredItems15cfde0: STANDIN GUESS(low); the list at 0x369adb0, which FreeFunction_15ce6e0.h declares for its own item type and without a way to clear it, and CreationsRequest.h as a member of that class
 // BSTArray, BSTArray::Clear: from bscore/BSTArray.h, labelled there
 #pragma once
 

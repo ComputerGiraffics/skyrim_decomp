@@ -14,11 +14,8 @@
 // TESForm::GetEquippedItemTypeId: CRASHLOGGER_PDB(59818@2026.10.24)
 // AnimationFileManagerSingleton: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again with the one callee used here
 // Functionbe7920, request, item, g_unk31e0b30: GUESS(low); names as in the merged units, where the global has no type yet
-// BSPathingLocation: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPathingLocation::BSPathingLocation, BSPathingLocation::~BSPathingLocation, BSPathingLocation::operator=, BSPathingLocation::unk0C, BSPathingLocation::unk2C, a_rhs: GUESS(low)
-// BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData, BSNavmeshInfo, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/pathfinding/BSPathingStart.h
 // IAnimationSetCallbackFunctor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the target type of the pointer in RE/H/HighProcessData.h; declared again because the merged headers of the class add a second virtual function or an inline destructor
-// BSSpinLock, BSSpinLockGuard, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSSpinLock.h, bscore/BSSpinLockGuard_199fa0.h and bscore/BSTSmartPointer.h, labelled there
+// BSPathingLocation: from skyrim_shared/pathfinding/BSPathingNode.h; BSSpinLock, BSSpinLockGuard, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSSpinLock.h, bscore/BSSpinLockGuard_199fa0.h and bscore/BSTSmartPointer.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -26,6 +23,7 @@
 
 #include "bscore/BSSpinLockGuard_199fa0.h"
 #include "bscore/BSTSmartPointer.h"
+#include "skyrim_shared/pathfinding/BSPathingNode.h"
 
 class TESForm
 {
@@ -33,35 +31,11 @@ public:
     static std::uint16_t GetEquippedItemTypeId(TESForm* item);  // callee at 0x1d74a0
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
-
-// Declared again: the merged skyrim_shared/pathfinding/BSPathingStart.h has this class without a constructor, and
-// Pathing_4d71a0.h, which has all three members, defines its own BSTSmartPointer.
-class BSPathingLocation
-{
-public:
-    BSPathingLocation();                                          // callee at 0x11b65c0
-    ~BSPathingLocation();                                         // callee at 0x11b6ab0
-    BSPathingLocation& operator=(const BSPathingLocation& a_rhs);  // callee at 0x11b6ae0
-
-    float          location[3];       // 00
-    std::uint32_t  unk0C;             // 0C
-    BSNavmeshInfo* navMeshInfo;       // 10
-    void*          navMeshInfoArray;  // 18; an engine array of BSNavmeshInfo pointers
-    BSPathingCell* pathingCell;       // 20; a counted pointer in BSPathingStart.h
-    std::uint16_t  triangle;          // 28
-    std::uint8_t   flags;             // 2A
-    std::uint8_t   clientData;        // 2B
-    std::uint32_t  unk2C;             // 2C
-};
-static_assert(offsetof(BSPathingLocation, triangle) == 0x28, "BSPathingLocation::triangle offset");
-static_assert(sizeof(BSPathingLocation) == 0x30, "BSPathingLocation size");
-
 class IAnimationSetCallbackFunctor : public BSIntrusiveRefCounted
 {
 public:
     virtual ~IAnimationSetCallbackFunctor();  // 00
+    virtual void Slot01();                    // 01; Function798bf0 with its parameters in the merged MovementControllerNPC_795ea0.h
 };
 
 // The merged header of this class declares its own BSSpinLock, so the one member needed is declared here.

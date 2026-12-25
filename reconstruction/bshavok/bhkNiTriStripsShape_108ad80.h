@@ -68,7 +68,8 @@ public:
 };
 static_assert(sizeof(NiTLargeObjectArray<hkNiTriStripsData>) == 0x20, "NiTLargeObjectArray size");
 
-// The settings of the wrapper. The merged bhkNiTriStripsShape_108aed0.h has the same record without the array and without
+// The settings of the wrapper. The merged hkNiTriStripsShapeCinfo_108ba90.h has the record of the wrapped shape with the same members,
+// and no constructor either. The merged bhkNiTriStripsShape_108aed0.h has the same record without the array and without
 // the values it starts with.
 struct bhkNiTriStripsShapeCinfo : bhkShapeCinfo
 {
