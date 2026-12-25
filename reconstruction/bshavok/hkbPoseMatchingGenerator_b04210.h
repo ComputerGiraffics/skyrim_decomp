@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xb04210 hkbPoseMatchingGenerator::hkbPoseMatchingGenerator
 // CI hash: 0xb04210 ??0hkbPoseMatchingGenerator@@QEAA@AEBV0@@Z
-// Labels: hkbPoseMatchingGenerator_b04b30.h.
 // Owneraa5f70::Functionaa5f70: from bshavok/Owneraa5f70.h, labelled there
 // a_rhs, kSettingsSize: GUESS(low)
 // hkbPoseMatchingGenerator, worldFromModelRotation: from bshavok/hkbPoseMatchingGenerator_b04b30.h, labelled there
