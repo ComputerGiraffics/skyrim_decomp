@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: written from the pinned image listing; the key and the table layout follow unmapped/support/PairMapc670b0.h.
 // SPDX-License-Identifier: CC0-1.0
-// PairMap_c66e90, Key, Value, Entry, first, second, unk00, key, value, entries, numEntries, hashMod: STANDIN GUESS(low); a Havok hash map from a pair of words to another pair, its real type is not known
+// PairMap_c66e90, Key, Value, Entry, first, second, unk00, unk08, key, value, entries, numEntries, hashMod: STANDIN GUESS(low); a Havok hash map from a pair of words to another pair, its real type is not known
 // Functionc66e90, Functionc66a30, a_key, a_value: GUESS(low)
 // hkResult: CRASHLOGGER_PDB(59818@2026.10.24); from generated/crashlogger_pdb/types/hkResult.h
 #pragma once
@@ -23,7 +23,8 @@ public:
 
     struct Value
     {
-        std::uint64_t unk00[2];  // 00
+        std::uint64_t unk00;  // 00
+        std::uint64_t unk08;  // 08
     };
 
     struct Entry
