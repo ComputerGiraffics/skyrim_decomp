@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; hkbWorld_ad98a0.h, hkpEntity_b4af40.h and hkpConstrainedSystemFilter_ba56a0.h on main, which draw on CrashLogger names, the image's type information, the sibling decompilation and community declarations; unit 0xb82550 (unmapped/support/Ownerb82550_b82550), whose source this copies and whose header it includes; names from the included headers are labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xb82550 (unmapped/support/Ownerb82550_b82550): source copied, names replaced by placeholders (the event type and its member keep their CrashLogger names), the event type, the listener slot and the timer name changed.
+// Code origin: adapted from 0xb82550 (unmapped/support/Ownerb82550_b82550): source copied, names replaced by placeholders (the event type and its member keep their CrashLogger names), the event type, the listener slot and the timer name changed.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 // 0xb826b0 Ownerb826b0::Functionb826b0
 // CI hash: 0xb826b0 ?Functionb826b0@Ownerb826b0@@SAXPEAUhkpConstraintRepairedEvent@@@Z

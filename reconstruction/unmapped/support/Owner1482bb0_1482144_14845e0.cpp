@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included header Owner1482bb0_1482144.h and the headers it includes, which state their own sources).
+// Source exposure: mixed (the pinned image listing; the included header Owner1482bb0_1482144.h and the headers it includes, which state their own sources; repository unit unmapped/support/FreeFunction_12fc360.cpp, which states its own).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: from the pinned image listing; the claim of unk08 and flag11 is adapted from repository unit 0x12fc360.
 // 0x14845e0 Owner1482bb0_1482144::Slot05

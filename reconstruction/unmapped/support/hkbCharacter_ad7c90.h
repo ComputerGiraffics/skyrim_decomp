@@ -4,7 +4,8 @@
 // hkbCharacter, hkbCharacter::getName, hkbCharacterSetup, hkbCharacterData, hkbCharacterStringData: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkStringPtr, stringAndFlag, name, setup, data, stringData: STANDIN GUESS(low)
 // poseLocal, deletePoseLocal: CRASHLOGGER_PDB(59818@2026.10.24); the PDB leaves the element type of poseLocal open
-// Functionad7d00, Functionad8060, Functionad80f0, unk58, unk98: GUESS(low); CrashLogger files the three functions under hkbCharacter
+// hkQsTransform as the element type of poseLocal, bool as the type of deletePoseLocal: GUESS(low); Functionad8060 makes poseLocal with 48 bytes for each entry, the size of hkQsTransform, and the code only tests and clears deletePoseLocal
+// Functionad7d00, Functionad8060, Functionad80f0, unk58, unk98: GUESS(low); CrashLogger files the three functions under hkbCharacter and gives Functionad7d00 no result, although it returns the pose
 // hkQsTransform: from bshavok/hkQsTransform.h, labelled there
 #pragma once
 

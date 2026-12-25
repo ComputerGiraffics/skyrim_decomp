@@ -8,7 +8,6 @@
 #include "hkbCharacter_ad7d00.h"
 
 // Returns poseLocal, first calling Functionad8060 when it is not set.
-// CrashLogger's prototype returns void; this function returns the pose.
 hkQsTransform* hkbCharacter::Functionad7d00()
 {
     if (!poseLocal) {

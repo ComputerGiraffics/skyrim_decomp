@@ -19,7 +19,7 @@ static_assert(offsetof(Params1302af0, info) == 0x18, "Params1302af0::info offset
 static_assert(offsetof(Params1302af0, service) == 0x238, "Params1302af0::service offset");
 static_assert(sizeof(Params1302af0) == 0x240, "Params1302af0 size");
 
-// The callback of such a request. Its table is at 0x1ae7b00, the table of its base CallbackImpl at 0x1ae7ae8.
+// The callback of such a request. In the pinned image its table is at 0x1ae7b00 and the table of its base CallbackImpl at 0x1ae7ae8.
 using TextCallback1302af0 = bnet::Callback<bnet_std::void_t, InlineText134ddb0<0x1FF>>;
 static_assert(sizeof(TextCallback1302af0) == 0x2C0, "TextCallback1302af0 size");
 

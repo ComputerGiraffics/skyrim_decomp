@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; hkbWorld_ad98a0.h, hkpEntity_b4af40.h and hkpGunProjectile_ba8760.h on main, which draw on CrashLogger names, the image's type information, the sibling decompilation and community declarations; unit 0xb68ab0 (unmapped/support/Ownerb68ab0_b68ab0), whose source this copies; names from the included headers are labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xb68ab0 (unmapped/support/Ownerb68ab0_b68ab0): source copied, names replaced by placeholders (the event type and its member keep their CrashLogger names), the event type, the listener slot and the timer name changed.
+// Code origin: adapted from 0xb68ab0 (unmapped/support/Ownerb68ab0_b68ab0): source copied, names replaced by placeholders (the event type and its member keep their CrashLogger names), the event type, the listener slot and the timer name changed.
 // hkTimerCommandAdd, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
 // hkpEntity, hkSmallArray, contactListeners, m_data, m_size: from bshavok/hkpEntity_b4af40.h, labelled there
 // hkpContactListener, contactPointRemovedCallback: from skyrim_shared/refs/hkpGunProjectile_ba8760.h, labelled there

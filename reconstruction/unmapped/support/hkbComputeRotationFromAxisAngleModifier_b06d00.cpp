@@ -15,5 +15,5 @@ constexpr float kDegreesToRadiansb06d00 = 0.0174532924f;
 // guess: builds in unk50 a rotation from the axis unk60 and the angle unk70, which is given in degrees; a_context and a_output are not used.
 void hkbComputeRotationFromAxisAngleModifier::Vfunc17(const hkbContext&, hkbGeneratorOutput&)
 {
-    return Functionaa46d0(unk50.quad, unk60.quad, unk70 * kDegreesToRadiansb06d00);
+    Functionaa46d0(unk50.quad, unk60.quad, unk70 * kDegreesToRadiansb06d00);
 }
