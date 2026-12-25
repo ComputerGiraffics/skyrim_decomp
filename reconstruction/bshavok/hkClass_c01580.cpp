@@ -18,6 +18,7 @@ namespace
     }
 
     // Clears the field that held the vtable mark in version 1. The description of hkClass itself gives its offset.
+    // RULE-EXCEPTION: R4, the offset is only known at run time, from that description.
     inline void ClearVtableMark(hkClass* a_class, int a_offset)
     {
         *reinterpret_cast<std::uint64_t*>(reinterpret_cast<char*>(a_class) + a_offset) = 0;
@@ -44,6 +45,7 @@ void updateClassVersion1Inplace(hkClass* a_class, hkClassFlagMap& a_flags)
         }
 
         // A topmost parent with a vtable now counts it as an interface.
+        // RULE-EXCEPTION: R4, both offsets are only known at run time, from the description of hkClass.
         if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(top) + hasVtableOffset)) {
             int numInterfacesOffset = g_hkClassClass.getMemberByName(g_numImplementedInterfacesName)->m_offset;
             ++*reinterpret_cast<std::int32_t*>(reinterpret_cast<char*>(top) + numInterfacesOffset);

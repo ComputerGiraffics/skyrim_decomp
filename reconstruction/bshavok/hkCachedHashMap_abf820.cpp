@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger PDB names; Fallout 4 PDB names).
 // Code origin: adapted from the sibling body cited below, with the constants and the layout of the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
@@ -14,20 +14,20 @@
 void hkCachedHashMap::remove(std::uint64_t a_index)
 {
     std::uint64_t index = a_index;
-    --numElements;
-    elements[index].hash = kNoHash;
+    --m_numElems;
+    m_elem[index].hash = kNoHash;
 
     // The first entry of the run that the gap lies in.
-    std::uint64_t lowest = (index + hashMod) & hashMod;
-    while (elements[lowest].hash != kNoHash) {
-        lowest = (lowest + hashMod) & hashMod;
+    std::uint64_t lowest = (index + m_hashMod) & m_hashMod;
+    while (m_elem[lowest].hash != kNoHash) {
+        lowest = (lowest + m_hashMod) & m_hashMod;
     }
-    lowest = (lowest + 1) & hashMod;
+    lowest = (lowest + 1) & m_hashMod;
 
     std::uint64_t gap = index;
-    for (index = (index + 1) & hashMod; elements[index].hash != kNoHash; index = (index + 1) & hashMod) {
+    for (index = (index + 1) & m_hashMod; m_elem[index].hash != kNoHash; index = (index + 1) & m_hashMod) {
         // An entry whose search starts between the gap and the entry itself has to stay.
-        const std::uint64_t start = elements[index].hash & hashMod;
+        const std::uint64_t start = m_elem[index].hash & m_hashMod;
         if (index >= lowest && start > gap) {
             continue;
         }
@@ -37,10 +37,10 @@ void hkCachedHashMap::remove(std::uint64_t a_index)
         if (start > gap && start < lowest) {
             continue;
         }
-        elements[gap].hash = elements[index].hash;
-        elements[gap].key = elements[index].key;
-        elements[gap].value = elements[index].value;
-        elements[index].hash = kNoHash;
+        m_elem[gap].hash = m_elem[index].hash;
+        m_elem[gap].key = m_elem[index].key;
+        m_elem[gap].value = m_elem[index].value;
+        m_elem[index].hash = kNoHash;
         gap = index;
     }
 }

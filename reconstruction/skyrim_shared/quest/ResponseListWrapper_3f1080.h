@@ -1,8 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; sibling sources, sibling-build symbol names and community headers through the included headers).
-// Code origin: original declarations from the pinned image listing; names as labelled below.
+// Code origin: original declarations from the pinned image listing; the body of Append adapted from the sibling body cited below; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14061f190.cpp:59 ResponseListWrapper::CopyResponseList (CC0-1.0)
+// Adapted bodies: ResponseListWrapper::Append, the linking part of that body
 // TESResponse, TESResponse::Copy, ResponseListWrapper, ClearResponseList, CopyResponseList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// text, next, head, unk00, unk04, unk08, unk10, unk18, unk20, unk30, unk38, a_size, a_other, a_first: GUESS(low)
+// text, next, head, unk00, unk04, unk08, unk10, unk18, unk20, unk30, unk38, a_size, a_other, a_first, Append, a_previous, a_line, last: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -39,8 +41,25 @@ class ResponseListWrapper
 {
 public:
     // noexcept: the exception data of the compared copy gives this call no place of its own before the first state.
-    void ClearResponseList() noexcept;                    // callee at 0x3f1010
+    void ClearResponseList() noexcept;                    // callee at 0x3f1010, compared as BSShaderProperty::RenderPassArray::Clear, a list with the same layout
     void CopyResponseList(const TESResponse* a_first);  // compared: 0x3f1080
 
     TESResponse* head;  // 00
+
+private:
+    // Links a line behind a_previous or, when the caller has none, at the end of the list.
+    void Append(TESResponse* a_previous, TESResponse* a_line)
+    {
+        if (a_previous) {
+            a_previous->next = a_line;
+        } else if (!head) {
+            head = a_line;
+        } else {
+            TESResponse* last = head;
+            while (last->next) {
+                last = last->next;
+            }
+            last->next = a_line;
+        }
+    }
 };

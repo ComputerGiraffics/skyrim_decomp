@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger PDB names; Fallout 4 PDB names).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // hkCachedHashMap: CRASHLOGGER_PDB(59818@2026.10.24); there a template
+// m_elem: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged FreeFunction_ab59d0.h
+// m_numElems, m_hashMod: SYMBOLS(fo4-pdb); as in the merged FreeFunction_ab59d0.h
 // remove: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Entry, hash, key, value, kNoHash, elements, numElements, hashMod, a_index: GUESS(low)
+// Entry, hash, key, value, kNoHash, a_index: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -25,8 +27,8 @@ private:
     // The hash of an entry that holds nothing.
     static constexpr std::uint64_t kNoHash = ~std::uint64_t(0);
 
-    Entry*       elements;     // 00
-    std::int32_t numElements;  // 08
-    std::int32_t hashMod;      // 0C; the capacity less one
+    Entry*       m_elem;      // 00
+    std::int32_t m_numElems;  // 08
+    std::int32_t m_hashMod;   // 0C; the capacity less one
 };
 static_assert(sizeof(hkCachedHashMap) == 0x10, "hkCachedHashMap size");

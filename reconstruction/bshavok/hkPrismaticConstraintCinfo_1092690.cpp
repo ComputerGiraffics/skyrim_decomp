@@ -22,8 +22,7 @@ void hkPrismaticConstraintCinfo::CloneConstraintData(hkpConstraintData* a_data, 
 
     const float scale = a_cloning.scaleX;
     if (scale != 1.0f) {
-        ScalePivot(data->transforms.transformA.origin, scale);
-        ScalePivot(data->transforms.transformB.origin, scale);
+        ScalePivots(data->transforms.transformA.origin, data->transforms.transformB.origin, scale);
         data->unkE0 *= scale;
         data->unkE4 *= scale;
     }

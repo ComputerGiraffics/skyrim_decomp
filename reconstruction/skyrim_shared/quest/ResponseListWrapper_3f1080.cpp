@@ -6,7 +6,7 @@
 // CI hash: 0x3f1080 ?CopyResponseList@ResponseListWrapper@@QEAAXPEBVTESResponse@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14061f190.cpp:59 ResponseListWrapper::CopyResponseList (CC0-1.0)
 // Adapted bodies: ResponseListWrapper::CopyResponseList
-// kResponseContext, previous, source, context, copy, last: GUESS(low)
+// kResponseContext, previous, source, context, copy: GUESS(low)
 #include "ResponseListWrapper_3f1080.h"
 
 // Replaces the lines by copies of another list, in the same order.
@@ -22,17 +22,7 @@ void ResponseListWrapper::CopyResponseList(const TESResponse* a_first)
         AutoMemContext context(kResponseContext);
         TESResponse* copy = new TESResponse;
         copy->Copy(source);
-        if (previous) {
-            previous->next = copy;
-        } else if (!head) {
-            head = copy;
-        } else {
-            TESResponse* last = head;
-            while (last->next) {
-                last = last->next;
-            }
-            last->next = copy;
-        }
+        Append(previous, copy);
         previous = copy;
         source = source->next;
     }

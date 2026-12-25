@@ -23,8 +23,7 @@ void hkWheelConstraintCinfo::CloneConstraintData(hkpConstraintData* a_data, NiCl
 
     const float scale = a_cloning.scaleX;
     if (scale != 1.0f) {
-        ScalePivot(data->transforms.transformA.origin, scale);
-        ScalePivot(data->transforms.transformB.origin, scale);
+        ScalePivots(data->transforms.transformA.origin, data->transforms.transformB.origin, scale);
     }
     hkConstraintCinfo::CloneConstraintData(data, a_cloning);
 }

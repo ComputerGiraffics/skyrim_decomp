@@ -62,7 +62,8 @@ inline void SetUpAtom(hkpBallSocketConstraintAtom& a_atom)
     a_atom.inertiaStabilizationFactor = 0.0F;
 }
 
-// The atoms of a ragdoll constraint as its constructor leaves them.
+// The atoms of a ragdoll constraint as its constructor leaves them. A stand-in for the block itself: the shared header
+// declares the block without a constructor, for the accepted units that use it.
 struct NewRagdollAtoms : public hkpRagdollConstraintData::Atoms
 {
     NewRagdollAtoms();  // compared: 0xb65a60

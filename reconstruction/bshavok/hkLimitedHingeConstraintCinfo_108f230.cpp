@@ -22,8 +22,7 @@ void hkLimitedHingeConstraintCinfo::CloneConstraintData(hkpConstraintData* a_dat
 
     const float scale = a_cloning.scaleX;
     if (scale != 1.0f) {
-        ScalePivot(data->transforms.transformA.origin, scale);
-        ScalePivot(data->transforms.transformB.origin, scale);
+        ScalePivots(data->transforms.transformA.origin, data->transforms.transformB.origin, scale);
     }
 
     if (source->angMotor.motor) {

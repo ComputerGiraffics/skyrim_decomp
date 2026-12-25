@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpShape, userData, bhkShape, materialID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCdBody, shape, shapeKey, motion, parent, hkpCollidable, shapeSizeOnSpu, broadPhaseHandle, hkpTypedBroadPhaseHandle, id, type, objectQualityType, collisionFilterInfo: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpCdBody::ownerOffset, hkpCollidable::ownerOffset, hkpTypedBroadPhaseHandle::ownerOffset, forceCollideOntoPpu, allowedPenetrationDepth: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpCollidable::ownerOffset, hkpTypedBroadPhaseHandle::ownerOffset, forceCollideOntoPpu, allowedPenetrationDepth: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES, NiPoint3: declared in bsmain/TES.h, labelled there
 // GetMaterialAt404480, GetFallbackMaterial1051d50, g_tes32303b8, kLayerMask, kLayerGround, a_collidable, a_point, unk00, unk0C, unk30, unk07, unk6C: GUESS(low)
 #pragma once
@@ -58,7 +58,7 @@ struct hkpCollidable : hkpCdBody
 {
     // The collision layer stands in the low bits of the filter info.
     static constexpr std::uint32_t kLayerMask = 0x7F;
-    static constexpr std::uint8_t  kLayerGround = 0x11;
+    static constexpr std::uint32_t kLayerGround = 0x11;
 
     std::int8_t              ownerOffset;              // 20
     std::uint8_t             forceCollideOntoPpu;      // 21

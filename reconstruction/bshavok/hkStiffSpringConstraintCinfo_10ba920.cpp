@@ -20,8 +20,7 @@ void hkStiffSpringConstraintCinfo::CloneConstraintData(hkpConstraintData* a_data
 
     const float scale = a_cloning.scaleX;
     if (scale != 1.0f) {
-        Scale(data->unk30, scale);
-        Scale(data->unk40, scale);
+        ScalePivots(data->unk30, data->unk40, scale);
     }
     hkConstraintCinfo::CloneConstraintData(data, a_cloning);
 }

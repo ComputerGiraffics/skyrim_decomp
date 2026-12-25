@@ -6,7 +6,8 @@
 // Adapted bodies: none known. The origin check reports hkFlags::hkFlags as similar to the sibling files named here; they were not opened while drafting and nothing was adapted from them.
 // hkClass, hkClassEnum, hkClassMember, hkCustomAttributes, hkFlags, m_storage, m_name, m_parent, m_objectSize, m_numImplementedInterfaces, m_declaredEnums, m_numDeclaredEnums, m_declaredMembers, m_numDeclaredMembers, m_defaults, m_attributes, m_flags, m_describedVersion: CRASHLOGGER_PDB(59818@2026.10.24)
 // m_class, m_enum, m_type, m_subtype, m_cArraySize, m_offset, getDeclaredMember: CRASHLOGGER_PDB(59818@2026.10.24)
-// getClass, getParent, getMemberByName, getNumDeclaredMembers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// getClass, getMemberByName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// getParent, getNumDeclaredMembers: GUESS(low); after the members m_parent and m_numDeclaredMembers, which they read
 // hkClass::hkClass: GUESS(low); the body fills a whole descriptor and returns it
 // a_name, a_parent, a_objectSize, a_interfaces, a_numInterfaces, a_enums, a_numEnums, a_members, a_numMembers, a_defaults, a_attributes, a_flags, a_version, a_bits, a_index: GUESS(low)
 #pragma once

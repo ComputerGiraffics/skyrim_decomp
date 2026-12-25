@@ -10,7 +10,7 @@
 // hkConstraintCinfo::CreateConstraintData: GUESS(low); the name hkFixedConstraintCinfo_10b81e0.h gives this slot
 // hkConstraintCinfo::LoadBinary, hkConstraintCinfo::SaveBinary: GUESS(low); after the NiObject functions with these jobs
 // hkRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VectorFactor, VectorFactor::lanes, CloneConstraintData, SwapTransform, Scale, Product, ScalePivot, kConstraintMemoryContext, kLastVersionWithoutMotors: GUESS(low)
+// VectorFactor, VectorFactor::lanes, CloneConstraintData, SwapTransform, Scale, ScalePivots, kConstraintMemoryContext, kLastVersionWithoutMotors: GUESS(low)
 // hkpConstraintData::addReference, hkpConstraintData::removeReference, hkpConstraintMotor::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
 #pragma once
 
@@ -148,14 +148,9 @@ inline void Scale(__m128& a_vector, VectorFactor a_factor)
     a_vector = _mm_mul_ps(a_vector, a_factor.lanes);  // Havok vectors are four-float SSE values
 }
 
-// The product of two vectors, lane by lane.
-inline __m128 Product(__m128 a_left, __m128 a_right)
+// Moves the two pivots of a constraint with the scale of the object.
+inline void ScalePivots(__m128& a_pivotA, __m128& a_pivotB, float a_scale)
 {
-    return _mm_mul_ps(a_left, a_right);  // Havok vectors are four-float SSE values
-}
-
-// Moves the pivot of a constraint with the scale of its body.
-inline void ScalePivot(__m128& a_pivot, VectorFactor a_factor)
-{
-    a_pivot = Product(a_pivot, a_factor.lanes);
+    Scale(a_pivotA, a_scale);
+    Scale(a_pivotB, a_scale);
 }
