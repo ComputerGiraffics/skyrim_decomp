@@ -8,7 +8,7 @@
 // Adapted bodies: TweenMenu::CreateMenu and TweenMenu::TweenMenu, adapted from 0x92bbe0 as above
 // compared: 0x989000
 // a_ptr, a_size: GUESS(low) STANDIN; placeholder names
-// AllocMem, DialogueIMenuBase, DialogueMemCtxGuard, LoadMovie, g_dialogueMemMgr, g_dialogueScaleform: from unmapped/support/DialogueMenu_92bbe0.h, labelled there
+// context20, depthPriority18, flags1C, movie10, AllocMem, DialogueIMenuBase, DialogueMemCtxGuard, LoadMovie, g_dialogueMemMgr, g_dialogueScaleform: from unmapped/support/DialogueMenu_92bbe0.h, labelled there
 // kText_1981900: GUESS(low)
 #pragma once
 

@@ -1,8 +1,11 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names through the included header; the executable's run-time type information; the pinned image listing; skyrim_shared/forms/ConcreteFormFactory_3ed690.h labelled there).
+// Source exposure: mixed (community declarations and CrashLogger PDB names through the included header; the executable's run-time type information; the pinned image listing; skyrim_shared/forms/ConcreteFormFactory_3ed690.h labelled there; declarations of skyrim_shared/forms/TESForm_2636c0.h, bscore/MemoryManager.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; class declarations from ConcreteFormFactory_3ed690.h, labelled there.
 // SPDX-License-Identifier: CC0-1.0
 // TESTopic: EXE_RTTI
 // TESTopicInfo, TESTopicInfo::Function3f2620, kAllInfoIndices, a_index, info, i, FreeLineArray, a_array: GUESS(low) STANDIN
+// numTopicInfos, topicInfos: from skyrim_shared/forms/ConcreteFormFactory_3ed690.h, labelled there
+// ClearData, Deallocate, TESForm: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
+// Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstdint>

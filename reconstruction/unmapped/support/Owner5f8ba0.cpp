@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; through the included headers, labelled there, CrashLogger PDB names and CommonLibSSE-NG declarations, of which no text stands in this file).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; through the included headers, labelled there, CrashLogger PDB names and CommonLibSSE-NG declarations, of which no text stands in this file; declarations of unmapped/support/BSUserContent.h, labelled there).
 // Code origin: written from the pinned image listing; adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60)

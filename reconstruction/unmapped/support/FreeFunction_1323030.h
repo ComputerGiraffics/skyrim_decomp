@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its strings; the included FreeFunction_13128e0.h, ServiceRequest_13b8c00.h and the NullCheckedLogForwarders.h behind them took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
+// Source exposure: mixed (the pinned image listing and its strings; the included FreeFunction_13128e0.h, ServiceRequest_13b8c00.h and the NullCheckedLogForwarders.h behind them took function boundaries from CrashLogger's PDB, no name or layout here comes from it; declarations of unmapped/support/Obj13109a0.h, unmapped/support/ServiceRequest.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
 // LinkableAccountsResponse13bab90, sessionId, LinkableAccountsResponsePtr, LinkableAccountsResponseFactory, Unk_00, Unk_01, Unk_02, MakeResponse, MakeLinkableAccountsResponse, MakeReleasingRequest: GUESS(low)
@@ -7,6 +7,8 @@
 // a_args, a_code, a_factory, a_release, a_request, a_response, a_session, a_sessionId, block, response, session: GUESS(low) STANDIN; placeholder names
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, ReleasingPtr, Session, Submit_13485b0, data, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 // Response13b8c00: from unmapped/support/ServiceRequest_13b8c00.h, labelled there
+// Obj13109a0: from unmapped/support/Obj13109a0.h, labelled there
+// ServiceRequest, ServiceRequestBase, Unk_03, Unk_04, gGlobalAllocFn: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
 #include <cstddef>

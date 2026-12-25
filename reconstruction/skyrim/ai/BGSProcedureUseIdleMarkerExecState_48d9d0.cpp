@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; what BGSProcedureFlightGrabExecState_46e340.h was written from).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; what BGSProcedureFlightGrabExecState_46e340.h was written from; declarations of skyrim/ai/BGSProcedureAcquireExecState_45e700.h, skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, skyrim_shared/refs/BSPointerHandleLookup.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x46e340 (reconstruction/skyrim/ai/BGSProcedureFlightGrabExecState_46e340.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json

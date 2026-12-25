@@ -1,11 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its strings; the included SessionResponseFactory.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; unmapped/support/FreeFunction_1305590.h labelled there).
+// Source exposure: mixed (the pinned image listing and its strings; the included SessionResponseFactory.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; unmapped/support/FreeFunction_1305590.h labelled there; declarations of unmapped/support/Obj13109a0.h, unmapped/support/ServiceRequest.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
 // GetSecondaryIdsRequest_13c1fe0, GetSecondaryIds1324470, ExternalIdList1324470, items, count, a_token, a_service, a_externalIds: GUESS(low); after the path and field names that the request's constructor writes
 // FinishWithCode_131f000, ReleaseRequest_131d530, g_noSession_3358f98, a_code, a_factory, a_request, a_response, a_sessionId, response, session, token: GUESS(low) STANDIN; placeholder names
-// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, MakeResponse, MakeWalletResponse, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
-// Session: from unmapped/support/SessionResponseFactory.h, labelled there
-// Function1305590: from unmapped/support/FreeFunction_1305590.h, labelled there
+// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, MakeResponse, MakeWalletResponse, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue, Session, Function1305590, Obj13109a0, ServiceRequest, Unk_03, Unk_04: from unmapped/support/FreeFunction_13128e0.h, unmapped/support/SessionResponseFactory.h, unmapped/support/FreeFunction_1305590.h, unmapped/support/Obj13109a0.h and unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
 #include <cstddef>

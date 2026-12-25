@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations, the image's run-time type information, the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: bodies written from the pinned image listing; declarations of the classes named in the label lines from CommonLibSSE-NG (MIT)
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json

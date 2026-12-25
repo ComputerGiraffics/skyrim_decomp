@@ -50,8 +50,7 @@ bool TESRegionDataObjects252300::Func8(TESRegionDataObjectsFile* file)
         }
 
         nodes[i] = new TESRegionNode252300(parent, &records[i]);
-        // A node that could not be made has no object to ask for.
-        // NOTE: original tests the new node as well as its object.
+        // NOTE: original tests the slot as well as its object, as the accepted 0x252550 does; guess: a slot is tested wherever it is read, like the parent's above.
         if (nodes[i] && nodes[i]->GetObject()) {
             if (parent) {
                 parent->children->Add(nodes[i]);

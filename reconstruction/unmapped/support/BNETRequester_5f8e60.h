@@ -70,7 +70,7 @@ public:
     struct Request
     {
         Request();  // callee at 0x5fbe40
-        // A request made from a number and a name alone; the name may be missing.
+        // A request made from a number and a name alone; the name may be missing. Used by 0x5f6f50.
         Request(std::uint32_t a_unk00, const char* a_name)
             : unk00(a_unk00), name(a_name ? a_name : BSStringT_5f8e60::EMPTY)
         {}

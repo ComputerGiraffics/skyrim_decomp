@@ -5,7 +5,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x1470b0 (unmapped/support/BGSDualCastData_1470b0).
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // BGSBodyPart, BGSBodyPartData, TESForm, FormID: declared in the included header, labelled there
-// BGSExplosion, BGSDebris, BGSImpactDataSet: EXE_RTTI
+// BGSExplosion, BGSDebris, BGSImpactDataSet: EXE_RTTI STANDIN; only the names and the base are used here
 // Owner38a300, Function38a300, Link, form, id, debris88, explosion90, debrisA8, explosionB0, impactsD8, impactsE0, unknown00, unknown98, unknownB8, IsFlagSet_38a300: GUESS(low)
 // a_data, a_flags, a_index: GUESS(low) STANDIN; placeholder names
 // AddCompileIndex, GetFile, LookupByID, formFlags: from skyrim_shared/actors/BGSBodyPartData_38b5d0.h, labelled there

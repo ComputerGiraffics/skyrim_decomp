@@ -3,7 +3,7 @@
 // Code origin: adapted from this project's reconstruction of 0x1226d10 (reconstruction/unmapped/support/MovementPlannerArbiter_1226d10.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: adapted from this project's reconstruction of 0x1226d10 (reconstruction/unmapped/support/MovementPlannerArbiter_1226d10.cpp)
-// 0x122ac30 MovementAgentPathFollowerVirtual::~MovementAgentPathFollowerVirtual
+// 0x122ac30 MovementAgentPathFollowerVirtual::~MovementAgentPathFollowerVirtual (deleting destructor)
 // Unregister: GUESS(low)
 // CI hash: 0x122ac30 ??_GMovementAgentPathFollowerVirtual@@UEAAPEAXI@Z
 #include "MovementAgentPathFollowerVirtual_122ac30.h"

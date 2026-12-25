@@ -40,7 +40,7 @@ public:
 class Obj13792b0 : public Mid13792b0
 {
 public:
-    // Creates the object with its holders empty.
+    // Creates the object with its second holder empty.
     Obj13792b0();
 
     Holder1328840 holder2;  // 23040

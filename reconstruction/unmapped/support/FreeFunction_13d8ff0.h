@@ -1,10 +1,12 @@
-// Source exposure: mixed (the pinned image listing and its strings; the included FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
+// Source exposure: mixed (the pinned image listing and its strings; the included FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; declarations of unmapped/support/Obj13109a0.h, unmapped/support/ServiceRequest.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
 // CatalogContentsQuery1441770, g_noSession_3359f80, FinishWithCode_13d8600, ReleaseRequest_13d7eb0: GUESS(low)
 // GetCatalogContentsRequest_1441770, GetCatalogContentsById13d8ff0, a_query, a_byExternalId: GUESS(low); after the path and field names that the request's constructor writes
 // a_code, a_factory, a_request, a_response, a_session, a_sessionId, response, session, unk23040, unk23048, unk23050: GUESS(low) STANDIN; placeholder names
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
+// Obj13109a0: from unmapped/support/Obj13109a0.h, labelled there
+// ServiceRequest, Unk_03, Unk_04: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
 #include <cstdint>

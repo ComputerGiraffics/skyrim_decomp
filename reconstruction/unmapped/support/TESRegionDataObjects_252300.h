@@ -4,7 +4,7 @@
 // TESRegionDataObjects: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESRegionDataObjects252300, TESRegionDataObjects252300::Func8, TESRegionRecord252300, TESRegionRecord252300::id, TESRegionRecord252300::parent, TESRegionRecord252300::unknown06, TESRegionNode252300, TESRegionNode252300::GetObject, TESRegionNode252300::children: GUESS(low)
 // count, file, i, nodes, parent, record, records, remainder, size: GUESS(low) STANDIN; placeholder names
-// Add, GetRoots, GetService, Prepare, Read, TESRegionDataObjectsCurrent, TESRegionDataObjectsFile, TESRegionDataObjectsList, TESRegionDataObjectsNode, Tag, provider: from unmapped/support/TESRegionDataObjects_252550.h, labelled there
+// methods, Add, GetRoots, GetService, Prepare, Read, TESRegionDataObjectsCurrent, TESRegionDataObjectsFile, TESRegionDataObjectsList, TESRegionDataObjectsNode, Tag, provider: from unmapped/support/TESRegionDataObjects_252550.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -11,7 +11,7 @@
 #include "FreeFunction_1305590.h"
 #include "FreeFunction_13128e0.h"
 
-// A session of the service, which FreeFunction_13128e0.h declares without a body. The view that Function1305590 reads the
+// Partial view of a session of the service, which FreeFunction_13128e0.h declares without a body. The view that Function1305590 reads the
 // token from is its beginning.
 class Session : public Owner1305590
 {

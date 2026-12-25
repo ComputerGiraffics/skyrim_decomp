@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; through the included headers, labelled there, CrashLogger PDB names and CommonLibSSE-NG declarations, of which no text stands in this file; unmapped/support/BNETRequester_5f8e60.h labelled there).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; through the included headers, labelled there, CrashLogger PDB names and CommonLibSSE-NG declarations, of which no text stands in this file; unmapped/support/BNETRequester_5f8e60.h labelled there; declarations of unmapped/support/BSUserContent.h, labelled there).
 // Code origin: written from the pinned image listing; adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60)
@@ -6,7 +6,8 @@
 // StringStringRequestResponse: EXE_RTTI
 // Owner5f8ba0, Function5f8ba0, firstText, secondText, a_first, a_second: GUESS(low)
 // a_name, a_request, a_result, a_unk00, response: GUESS(low) STANDIN; placeholder names
-// Push, details, name: from unmapped/support/BNETRequester_5f8e60.h, labelled there
+// responses, Push, details, name: from unmapped/support/BNETRequester_5f8e60.h, labelled there
+// BSStringT_5f8e60, c_str: from unmapped/support/BSUserContent.h, labelled there
 #pragma once
 #include "BNETRequester_5f8e60.h"
 

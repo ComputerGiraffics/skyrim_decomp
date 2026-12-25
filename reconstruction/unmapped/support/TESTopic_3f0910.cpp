@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names through the included header; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations and CrashLogger PDB names through the included header; the executable's run-time type information; the pinned image listing; declarations of skyrim_shared/forms/TESForm_2636c0.h, bscore/MemoryManager.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; class declarations from ConcreteFormFactory_3ed690.h, labelled there.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none

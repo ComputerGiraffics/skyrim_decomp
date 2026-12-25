@@ -6,6 +6,7 @@
 // g_containerMenuName90fc30, g_containerMenuRoot90fc30, RefreshContainer90fc30: GUESS(low)
 // propVal: GUESS(low) STANDIN; placeholder names
 // GetMember, GiftArray58, GiftGfxValue, GiftMenuBase, IncrementGiftBlur, InitGiftHook, LoadGiftScaleform, g_giftBlurMgr, g_giftInitStr, g_giftMenuMgr, g_giftPropName, getVar88, vtable00: from unmapped/support/GiftMenu_92eb30.h, labelled there
+// GiftMenuBase::movie10, GiftMenuBase::unk18, GiftMenuBase::flags1C, GiftMenuBase::depth20: GUESS(low); declared in the included GiftMenu_92eb30.h
 #pragma once
 
 #include <cstddef>

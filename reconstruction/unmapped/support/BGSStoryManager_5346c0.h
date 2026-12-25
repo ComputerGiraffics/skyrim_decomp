@@ -7,6 +7,7 @@
 // a_size, a_memory, unk00, unk08, unk10, unk14, unk18, unk20, unk28, unk30, unk38, unk40, unk42, g_flag2_5346c0, g_value_20b3b28, Unk_00 to Unk_31: GUESS(low); names chosen here
 // Function118990, Unlock118990: from bscore/Unlock118990.h; Function532f30, Owner532f30: from skyrim_shared/audio/Owner532f30.h; BGSStoryEventManager, registeredEvents: from skyrim_shared/quest/BGSStoryEventManager_36dc90.h; Function5331e0, Unk5331e0, ValueEntry5331e0, named: from unmapped/leaves/Unk5331e0_5331e0.h; Function533630: from unmapped/support/FreeFunction_533630.h; Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // kText_18e7590, kText_18e75c0, kText_18e75e0, kText_18e7600, kText_18e7618, kText_18e7640, kText_18e7690, kText_18e76e0, kText_18e7720, kText_18e7730, kText_18e7740, kText_18e7760, kText_18e7788, kText_18e77b0, kText_18e77e0, kText_18e77f8: GUESS(low)
+// GetSingleton: from skyrim_shared/quest/BGSStoryEventManager_36dc90.h, labelled there
 #pragma once
 
 #include <cstddef>
