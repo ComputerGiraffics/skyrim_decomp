@@ -51,13 +51,11 @@ function mismatched or needed many attempts and no note is staged, and the bot's
 
 ## Big batches: use subagents
 
-Subagents (Claude Code's Agent tool, Codex subagents or any equivalent) keep a big batch out of one
-context. Cheaper models are fine for drafting. **The person says how many may run at once; without a
-number it is 2.** A batch with more parts than that runs them in turn. In Claude Code
-`tools/agent_launch_guard.py` refuses a launch above the number.
+Don't try to do it all in one go; spawn subagents (Claude Code's Agent tool, Codex subagents or any
+equivalent). Cheaper models are fine for drafting.
 
 1. The lead agent picks one family or class and runs `start` for 50 to 150 functions.
-2. It splits them into batches of 10 to 15 and gives each subagent one batch, the next one as an earlier one finishes.
+2. It splits them into batches of 10 to 15 and gives each subagent one batch.
 3. Each subagent works in its own worktree and its own new unit files, one unit per function. It
    never edits a shared header or an already matched unit, since parallel edits there conflict; it
    reports the declarations it needs, and the lead adds them (see "Extending a shared header").
@@ -77,22 +75,26 @@ Worktree and storage setup for this is in [contributor-parallel.md](contributor-
 
 ## Extending a shared header
 
-A PR may add members or declarations to a shared header, or fold duplicate declarations into one,
-when its new units need them, instead of keeping private copies of those types (R1). The rule is the
+A PR may add members or declarations to a shared header, fold duplicate declarations into one, or
+generalise a definition there (such as a template constructor body), provided accepted instances still
+match, when its new units need them, instead of keeping private copies of those types (R1). The rule is the
 gate itself: every already matched function whose include closure the edit touches must still byte-match
 on both hosts against your version. The bot finds them, compares them with your functions, re-reviews
 only those whose own definition changed, writes their new records into the merge commit and blocks the
 merge if any one fails. `./sr preflight` lists them as `project re-confirmation needed (no action for
 you)`, and `./sr compare --dependents` (or `preflight --base <ref>`) rechecks them locally first.
 `tools/check.py` on your branch reports them as `Stale acceptance (unit changed)`; that is expected
-until the bot merges, and is not a contributor check. Keep the edit additive: a change that moves an
-existing member or alters a matched function's code fails the compare and blocks the PR. The header
+until the bot merges, and is not a contributor check. Do not move an existing
+member or change a matched function's code: either fails the compare and blocks the PR. The header
 ships in the same PR as the units that use it.
 
-The recorded symbol of a matched function may change in two ways only, and the PR description has to
-name each such function (RVA or name): the `class`/`struct` keyword of a type, and a wrong return type
-corrected between plain types (`void`, `bool`, integers, floats), for example `void` to `bool`. The
-function must still byte-match. A name, parameter, pointer or class return change stays blocked.
+The recorded symbol of a matched function may change in three ways only, and the PR description has to
+name each such function (RVA or name): the `class`/`struct` keyword of a type; a wrong return type
+corrected between plain types (`void`, `bool`, integers, floats), for example `void` to `bool`; and
+missing trailing parameters added after the existing ones (plain types, pointers or references), which
+do not change the function's bytes (unused, or only passed on), when a caller in your PR passes them. The
+function must still byte-match. A name change, a changed, removed or reordered parameter and a pointer or class return change
+stay blocked.
 If the unit has a `// CI hash:` line naming the old symbol, update it, or the second host cannot bind the
 function. Keep the corrected definition out of any file that also adds a new function: the bot's autofix
 restores accepted definitions in such a file to main's copy.

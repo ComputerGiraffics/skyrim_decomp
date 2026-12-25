@@ -33,7 +33,7 @@ class SessionBackendTests(unittest.TestCase):
         self.dir = Path(tmp.name)
         self.out = self.dir / 'review.txt'
         self.bot = pr_bot.Bot(root=ROOT, work=self.dir / 'w',
-                              config=dict(review_backend='session', review_model='', model_timeout=0))
+                              config=dict(review_backend='session', review_model='', session_timeout=0))
         self.bot.tree = self.dir
         self.bot.run = mock.Mock(side_effect=AssertionError('the session backend started a program'))
         patch = mock.patch.object(pr_bot, 'SESSION_POLL', 0.01)
@@ -128,8 +128,12 @@ class SessionBackendTests(unittest.TestCase):
             self.assertIn(Path(part).name, said)
         self.assertFalse(self.out.exists())
 
+    def test_a_session_gets_longer_than_a_reviewer_program(self):
+        config = pr_bot.Bot(root=ROOT, work=self.dir / 'd', config=dict(review_backend='session')).config
+        self.assertEqual((config['model_timeout'], config['session_timeout']), (600, 3000))
+
     def test_an_answer_that_arrives_while_waiting_is_used_and_names_the_reviewer(self):
-        self.bot.config['model_timeout'] = 30
+        self.bot.config['session_timeout'] = 30
         target = self.path()
 
         def reviewer():
@@ -156,14 +160,14 @@ class SessionBackendTests(unittest.TestCase):
         self.out = self.dir / 'pr1-otherhead.txt'
         self.assertIsInstance(self.ask()[0], pr_bot.Waiting)
 
-    def main(self, process=None):
+    def main(self, *options, process=None):
         view = dict(number=7, headRefOid='a' * 40, author=dict(login='someone'))
         with mock.patch.dict('os.environ', SR_REVIEW_BACKEND='session'), \
                 mock.patch.object(pr_bot.Bot, 'authenticate'), \
                 mock.patch.object(pr_bot.Bot, 'gh_json', return_value=view), \
                 mock.patch.object(pr_bot.Bot, 'process', side_effect=process, return_value={}) as ran, \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
-            return pr_bot.main(['pr', '7', '--work', str(self.dir / 'm')]), ran.called, err.getvalue()
+            return pr_bot.main(['pr', '7', '--work', str(self.dir / 'm'), *options]), ran.called, err.getvalue()
 
     def test_the_run_ends_with_one_line_when_it_must_wait_or_the_pr_is_refused(self):
         self.assertEqual(self.main()[0], 0)
@@ -171,6 +175,14 @@ class SessionBackendTests(unittest.TestCase):
             with self.subTest(exc=exc):
                 code, _, err = self.main(process=exc)
                 self.assertEqual((code, err.count('\n')), (1, 1))
+
+    def test_a_fix_goes_on_with_the_head_that_has_main_merged_in(self):
+        heads = []
+        with mock.patch.object(pr_bot.Bot, 'push_small_fix', return_value='b' * 40), \
+                mock.patch.object(pr_bot.Bot, 'merge_main_after_fix',
+                                  side_effect=lambda pr: heads.append(pr['headRefOid']) or 'c' * 40):
+            self.assertEqual(self.main('--fix', process=lambda pr, **kw: heads.append(pr['headRefOid']) or {})[0], 0)
+        self.assertEqual(heads, ['b' * 40, 'c' * 40])
 
     def test_the_run_refuses_while_another_one_has_the_scratch_trees(self):
         (self.dir / 'm').mkdir()

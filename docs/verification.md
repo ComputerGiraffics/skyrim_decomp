@@ -155,13 +155,15 @@ A function is accepted only when ALL of these hold:
    decision WITHOUT a calibration (`docs/authorizations.md`, Notes). The Gemini 4 Hydrogen class
    as a Reviewer is admitted as `gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`, and
    `gemini-4-hydrogen-medium`, under every profile, for ordinary, delta and full reviews (not
-   strong duties).
+   strong duties). The Gemini Helium class replaces Hydrogen in that role, with the same limits, as
+   `gemini-helium-xhigh`, `gemini-helium-high`, and `gemini-helium-medium`; Hydrogen stays admitted
+   for reviews already made and for operators still set to it.
 
    The Sol class as the strong Reviewer is admitted only as `gpt-6.1-sol` under `claude-low`
    for any review. Terra is the default Reviewer. For the strong duties (confirmation of a
    non-Opus `escalate` before the maintainer, and reviews of comparator, validator, verifier or
    acceptance-rule changes) the tools admit Gemini 4 Neon, Sonnet, Sol or Opus, never Terra or
-   Gemini 4 Hydrogen. Unlike Terra,
+   Gemini Hydrogen or Helium. Unlike Terra,
    Sol was admitted by maintainer decision WITHOUT a calibration:
    "sol is goood enough dont waste time" (`docs/authorizations.md`, Notes). Sol may give a fresh
    function review when confirming an escalation. Outside `claude-low`, Gemini 4 Neon, Sonnet or
@@ -613,11 +615,12 @@ when the unit changed with no verified base, the Reviewer reads the whole unit.
 
 ### Small fixes from a session
 
-A maintainer's desktop session may correct small review findings with one commit on the contributor's branch
+A maintainer's desktop session may correct small problems that the precheck or the review found with one commit on the contributor's branch
 (`pr_bot_service.py session N --fix`). Every function of the new head needs its two host results again. An approval from the
 review of the direct parent head stands for a function only when the commit edited neither file of its unit and the unit's
 source digest over its whole include closure is still the one that review read. Every other function gets a new review by a fresh reviewer who
-did not make the fix; no tool can check that, so the operator answers for it. The author's self-review of the parent head still counts for that one commit; any later push makes
+did not make the fix; no tool can check that, so the operator answers for it. The same digest rule carries the approvals of a session
+review over the bot's own merge of main into the branch. The author's self-review of the parent head still counts for that one commit; any later push makes
 it stale as usual.
 
 ### Temporary holds
