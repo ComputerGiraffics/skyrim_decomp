@@ -5,7 +5,9 @@
 // ResultHandler13963c0, ReplyHandler141b790: GUESS(low) STANDIN; the callables of two replies, named by address
 // Response13963c0, Response141b790: GUESS(low); what the replies carry is not known
 // ResultParams, ResultFunction, ReplyParams, ReplyFunction: GUESS(low)
-// Function13938b0, Function141b1d0, unk00, unk08, callback, a_params, a_result: GUESS(low)
+// Function13938b0, Function141b1d0, unk00, unk08, object, text, unk68, unk70, unk78, callback, a_params, a_result: GUESS(low)
+// Object13963c0: GUESS(low) STANDIN; declared only
+// MovedText: from unmapped/support/MovedText.h, labelled there
 // CallableBase, ICopyableCallable, FunctionImpl, Copyable, CallbackParams, BaseCallback, UniquePtr: declared and labelled in Callback.h and UniquePtr.h
 // Status12eea70: GUESS(low) STANDIN; declared in the included header FreeFunction_130b4b0.h. bnet::HttpResponseInfo has the same members, but the compiler writes out its move here, which the image does not
 // guess: the tables of these wrappers are of that class. The image has no type information for them; they have the same four slots, and the parameters the same order
@@ -13,10 +15,15 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 
 #include "Callback.h"
 #include "FreeFunction_130b4b0.h"
+#include "MovedText.h"
 #include "UniquePtr.h"
+
+// What the first handler holds without keeping it alive. Declared only.
+struct Object13963c0;
 
 struct Response13963c0;
 struct Response141b790;
@@ -39,8 +46,15 @@ struct ResultHandler13963c0
     // guess: goes on with the next request when the result is zero, and reports the failure otherwise.
     void Function13938b0(std::uint64_t a_result);  // callee at 0x13938b0
 
-    std::uint64_t unk00[0x90 / 8];  // 00
+    std::shared_ptr<void>               unk00;     // 00
+    std::weak_ptr<Object13963c0>        object;    // 10, asked for before the next request is made
+    MovedText<0x28>                     text;      // 20
+    std::uint64_t                       unk68;     // 68
+    void*                               unk70;     // 70
+    void*                               unk78;     // 78
+    bnet::UniquePtr<bnet::BaseCallback> callback;  // 80, handed on to the next request
 };
+static_assert(offsetof(ResultHandler13963c0, callback) == 0x80, "ResultHandler13963c0::callback offset");
 static_assert(sizeof(ResultHandler13963c0) == 0x90, "the deleting destructor at 0x1392410 frees a wrapper of 0x98");
 
 // Hands a reply on to a callback of its own.

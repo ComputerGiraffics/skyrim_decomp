@@ -7,13 +7,10 @@
 // Adapted bodies: the loop of the destructor, from hkpSerializedDisplayMarkerList::~hkpSerializedDisplayMarkerList (reconstruction/bshavok/hkpSerializedDisplayMarkerList_b9bbb0.cpp, pull request 4148, commit 45c50e6b17, same contributor, MIT).
 #include "CstringArrayImplementation_c5d850.h"
 
-#include "unmapped/support/Objaa5e50.h"
-
 // Frees every text in the array, then hands over to the base class, which frees the array's storage.
 CstringArrayImplementation::~CstringArrayImplementation()
 {
     for (int i = 0; i < array10._size; ++i) {
-        // The merged callee is a member of an unidentified class; here it receives the text itself.
-        reinterpret_cast<Objaa5e50*>(array10._data[i])->Functionaa5e50();
+        FreeText_aa5e50(array10._data[i]);
     }
 }

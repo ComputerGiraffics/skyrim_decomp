@@ -4,7 +4,9 @@
 // BSStringT, BSString, BSStringT::_data, BSStringT::_size, BSStringT::_capacity, BSStringT::c_str, BSStringT::set_cstr, a_str, a_len: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's template and its BSString alias reduced to what the elements need
 // g_emptyText1b58020: GUESS(low); the name that merged units use
 // StdElement1289ce0, StdElement1289e40, StdElement12f47a0, StdElement12f4850, StdElement12f4900: GUESS(low) STANDIN; the element types are unknown, the members are those that copying and destroying an element shows
-// Part1288d20, Part12a1270, Block12f4850: GUESS(low) STANDIN; members of the elements
+// Part1288d20, Block1288d20, Part12a1270, Block12f4850: GUESS(low) STANDIN; members of the elements
+// Item12886c0, Item1288480, Item12888f0: GUESS(low) STANDIN; declared only
+// unk000, text008, name018, name038, name058, text078, name088, unk0A8, text0B0, text0C0, text0D0, unk0E0, list0F8, list110, unk128, list130, unk148: GUESS(low); as the copy constructor at 0x1288d20 and the destructor at 0x12893f0 treat them
 // unk00, unk08, unk10, unk18, unk1C, unk20, unk21, unk28, unk38, unk68, unk70, part, text, first, second, items, name: GUESS(low)
 // a_other, a_size: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
@@ -58,14 +60,45 @@ public:
 using BSString = BSStringT;
 static_assert(sizeof(BSStringT) == 0x10, "BSStringT size");
 
-// The first part of StdElement1289ce0, copied and destroyed by functions of its own.
+// What the three lists of the next class hold; the types are unknown. Declared only.
+struct Item12886c0;
+struct Item1288480;
+struct Item12888f0;
+
+// Three numbers that are copied as one block.
+struct Block1288d20
+{
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+};
+
+// The first part of StdElement1289ce0, copied and destroyed by functions of its own, which show the members.
 struct Part1288d20
 {
     Part1288d20(const Part1288d20& a_other);  // callee at 0x1288d20
     ~Part1288d20();                           // callee at 0x12893f0
 
-    std::uint8_t unk00[0x150];  // 000
+    std::uint64_t            unk000;   // 000
+    BSString                 text008;  // 008
+    std::string              name018;  // 018
+    std::string              name038;  // 038
+    std::string              name058;  // 058
+    BSString                 text078;  // 078
+    std::string              name088;  // 088
+    std::uint32_t            unk0A8;   // 0A8
+    BSString                 text0B0;  // 0B0
+    BSString                 text0C0;  // 0C0
+    BSString                 text0D0;  // 0D0
+    Block1288d20             unk0E0;   // 0E0
+    std::vector<Item12886c0> list0F8;  // 0F8, copied by 0x12886c0
+    std::vector<Item1288480> list110;  // 110, copied by 0x1288480
+    std::uint8_t             unk128;   // 128
+    std::vector<Item12888f0> list130;  // 130, copied by 0x12888f0
+    std::uint32_t            unk148;   // 148
 };
+static_assert(offsetof(Part1288d20, text0B0) == 0x0B0, "Part1288d20::text0B0 offset");
+static_assert(offsetof(Part1288d20, list130) == 0x130, "Part1288d20::list130 offset");
 static_assert(sizeof(Part1288d20) == 0x150, "Part1288d20 size");
 
 // Numbers and two texts, a member of two of the element types. The image has its copy constructor at 0x12a1270.

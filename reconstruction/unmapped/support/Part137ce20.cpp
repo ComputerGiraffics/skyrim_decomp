@@ -6,9 +6,11 @@
 // Names as labelled in the header.
 #include "Part137ce20.h"
 
-// The image has these three moves as functions of their own, at 0x137c310, 0x137c520 and 0x137c470; 0x137ce20 calls them.
+// noinline: 0x137ce20 calls this move at 0x137c310
 extern template MovedText<0x20>::MovedText(MovedText<0x20>&&) noexcept;
+// noinline: 0x137ce20 calls this move at 0x137c520
 extern template MovedText<0x80>::MovedText(MovedText<0x80>&&) noexcept;
+// noinline: 0x137ce20 calls this move at 0x137c470
 extern template MovedText<0x40>::MovedText(MovedText<0x40>&&) noexcept;
 
 // Takes over the four texts and copies the number.

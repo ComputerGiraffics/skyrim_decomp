@@ -4,6 +4,7 @@
 // TextRecord13f24a0, TextRecord13f29c0, TextRecord13ce6a0, NumberedText13d10c0, FlaggedText13e5aa0, Part13cf4c0, TextBuffer13cc0a0, Item1459ab0, Object1457c90: GUESS(low) STANDIN; the original owners are unknown
 // text, text00, text30, text68, text000, text060, text0A8, text558, text5A8, text5F8, numbered008, part070, buffer648, object40, length, a_other: GUESS(low)
 // unk00, unk08, unk60, unk000, unk5A0, unk5F0, unk640, unk758, unk8C8, unk8D0, unkFC0, unkFC1: GUESS(low)
+// NumberList13cf4c0, numbered000, text068, numbered150, numbered1B8, numbered220, numbered288, text2F0, buffer360, unk470, unk474, unk475, unk476, numbers478, first, last, end, count, inlineItems: GUESS(low) STANDIN
 // MovedText, kSilentGrowth, bnet::UniquePtr: from the included headers, labelled there
 #pragma once
 
@@ -81,16 +82,6 @@ static_assert(offsetof(FlaggedText13e5aa0, unkFC0) == 0xFC0, "FlaggedText13e5aa0
 static_assert(offsetof(FlaggedText13e5aa0, unkFC1) == 0xFC1, "FlaggedText13e5aa0::unkFC1 offset");
 static_assert(sizeof(FlaggedText13e5aa0) == 0xFC8, "FlaggedText13e5aa0 size");
 
-// A part of the next record that is only moved by a call here.
-struct Part13cf4c0
-{
-    // noexcept: the exception data of 0x13cf4c0 marks it as a function that cannot throw.
-    Part13cf4c0(Part13cf4c0&& a_other) noexcept;  // callee at 0x13cf4c0
-
-    std::uint64_t unk000[0x9D];  // 000
-};
-static_assert(sizeof(Part13cf4c0) == 0x4E8, "Part13cf4c0 size");
-
 // Text in a fixed buffer of 0x100 characters, laid out like the merged bnet::ResponseText.
 struct TextBuffer13cc0a0
 {
@@ -104,6 +95,42 @@ struct TextBuffer13cc0a0
 static_assert(offsetof(TextBuffer13cc0a0, length) == 0x08, "TextBuffer13cc0a0::length offset");
 static_assert(offsetof(TextBuffer13cc0a0, text) == 0x10, "TextBuffer13cc0a0::text offset");
 static_assert(sizeof(TextBuffer13cc0a0) == 0x110, "TextBuffer13cc0a0 size");
+
+// Up to ten numbers in place; more are kept in a block.
+struct NumberList13cf4c0
+{
+    std::uint64_t* first;            // 00
+    std::uint64_t* last;             // 08
+    std::uint64_t* end;              // 10
+    std::size_t    count;            // 18
+    std::uint64_t  inlineItems[10];  // 20
+};
+static_assert(sizeof(NumberList13cf4c0) == 0x70, "NumberList13cf4c0 size");
+
+// A part of the next record that is only moved by a call here. The members are those that the call moves one by one.
+struct Part13cf4c0
+{
+    // noexcept: the exception data of 0x13cf4c0 marks it as a function that cannot throw.
+    Part13cf4c0(Part13cf4c0&& a_other) noexcept;  // callee at 0x13cf4c0
+
+    NumberedText13d10c0 numbered000;  // 000
+    MovedText<0xC8>     text068;      // 068
+    NumberedText13d10c0 numbered150;  // 150
+    NumberedText13d10c0 numbered1B8;  // 1B8
+    NumberedText13d10c0 numbered220;  // 220
+    NumberedText13d10c0 numbered288;  // 288
+    MovedText<0x50>     text2F0;      // 2F0
+    TextBuffer13cc0a0   buffer360;    // 360
+    std::uint32_t       unk470;       // 470
+    std::uint8_t        unk474;       // 474
+    std::uint8_t        unk475;       // 475
+    std::uint8_t        unk476;       // 476
+    NumberList13cf4c0   numbers478;   // 478
+};
+static_assert(offsetof(Part13cf4c0, numbered150) == 0x150, "Part13cf4c0::numbered150 offset");
+static_assert(offsetof(Part13cf4c0, buffer360) == 0x360, "Part13cf4c0::buffer360 offset");
+static_assert(offsetof(Part13cf4c0, numbers478) == 0x478, "Part13cf4c0::numbers478 offset");
+static_assert(sizeof(Part13cf4c0) == 0x4E8, "Part13cf4c0 size");
 
 // A large record of numbers and texts.
 class TextRecord13ce6a0

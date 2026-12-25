@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Item1403800, Item1403f10, Item14030c0, Body1455cd0, Item1455cd0, Item146dfd0: GUESS(low) STANDIN; the size of each item, and the members that its move and its destruction show
 // ItemText1403f10, Part1452c40, List1452700: GUESS(low) STANDIN; members whose moves are only called here; the item that holds them destroys them
+// Element1452700, unk08, unk10, unk11, unk14, text18, unk50, unk58, last, end, count, inlineItems: GUESS(low) STANDIN; as the move at 0x1452700 treats them
 // List126e6c0: GUESS(low) STANDIN; the merged unit of 0x126e6c0 declares that destructor on Obj126e6c0, a class without members, which cannot stand for the memory here
 // Release126ff30, Release12a2660, a_flags, Room, a_other: GUESS(low)
 // block, length, text, elements, list00, list18, unk30, first, unk48, second, unkB0, unkB8, text30, text70, textC0, unk00, unk108, text08, unk78, part80, part1A0, list2C0, list5E0: GUESS(low)
@@ -14,6 +15,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <type_traits>
 
 #include "HookAllocator139b460.h"
 
@@ -109,13 +111,35 @@ static_assert(offsetof(Part1452c40, text) == 0x20, "Part1452c40::text offset");
 static_assert(offsetof(Part1452c40, unk108) == 0x108, "Part1452c40::unk108 offset");
 static_assert(sizeof(Part1452c40) == 0x120, "Part1452c40 size");
 
-// A list with room for some elements in place.
+// One element of the next list: numbers, a short text and a value that can be missing.
+struct Element1452700
+{
+    std::uint64_t         unk00;   // 00
+    std::uint64_t         unk08;   // 08
+    std::uint8_t          unk10;   // 10
+    std::uint8_t          unk11;   // 11
+    std::uint32_t         unk14;   // 14
+    ItemText1403f10<0x10> text18;  // 18, moved by 0x144aca0
+    std::uint64_t         unk48;   // 48
+    std::uint64_t         unk50;   // 50, guess: only valid when the next byte is set
+    bool                  unk58;   // 58
+};
+static_assert(offsetof(Element1452700, text18) == 0x18, "Element1452700::text18 offset");
+static_assert(offsetof(Element1452700, unk58) == 0x58, "Element1452700::unk58 offset");
+static_assert(sizeof(Element1452700) == 0x60, "the step of the list's move from element to element");
+
+// A list with room for eight elements in place; more are kept in a block.
 struct List1452700
 {
     List1452700(List1452700&& a_other) noexcept;  // callee at 0x1452700, declared only
 
-    std::uint64_t unk00[0x320 / 8];  // 000
+    Element1452700* first;    // 000
+    Element1452700* last;     // 008
+    Element1452700* end;      // 010
+    std::size_t     count;    // 018
+    std::aligned_storage_t<sizeof(Element1452700), alignof(Element1452700)> inlineItems[8];  // 020
 };
+static_assert(offsetof(List1452700, inlineItems) == 0x20, "List1452700::inlineItems offset");
 static_assert(sizeof(List1452700) == 0x320, "List1452700 size");
 
 // The members of the item below: a text, two parts and two lists.

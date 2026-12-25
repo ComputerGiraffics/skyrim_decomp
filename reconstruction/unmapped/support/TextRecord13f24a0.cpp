@@ -17,12 +17,16 @@
 using ShortString10 = MovedText<0x10, kSilentGrowth>::String;
 using ShortString32 = MovedText<0x32, kSilentGrowth>::String;
 
-// The image has these moves as functions of their own, at 0x13f9910, 0x13f9860, 0x137c3c0, 0x13f9a70 and 0x13cede0. guess: the last two
-// are the moves of the string itself, as they contain its append.
+// noinline: 0x13f24a0 calls this move at 0x13f9910
 extern template MovedText<0x40, kSilentGrowth>::MovedText(MovedText<0x40, kSilentGrowth>&&) noexcept;
+// noinline: 0x13f24a0 calls this move at 0x13f9860
 extern template MovedText<0x28, kSilentGrowth>::MovedText(MovedText<0x28, kSilentGrowth>&&) noexcept;
+// noinline: 0x13ce6a0 calls this move at 0x137c3c0
 extern template MovedText<0x24>::MovedText(MovedText<0x24>&&) noexcept;
+// guess: the next two are the moves of the string itself, as they contain its append.
+// noinline: 0x13f29c0 calls this move at 0x13f9a70
 extern template ShortString10::FixedString(ShortString10&&) noexcept;
+// noinline: 0x13ce6a0 calls this move at 0x13cede0
 extern template ShortString32::FixedString(ShortString32&&) noexcept;
 
 // Takes over the three texts and copies the two numbers.

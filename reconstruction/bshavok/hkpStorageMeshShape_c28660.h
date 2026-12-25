@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the body follows hkpConstraintChainInstance (reconstruction/bshavok/hkpConstraintChainInstance_b78480.cpp, pull request 4148, commit 45c50e6b17, same contributor, MIT); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpStorageMeshShape, hkpMeshShape, hkpShapeContainer: EXE_RTTI STANDIN; the class whose table the destructor stores, the base it hands over to and the base at 0x20
-// unk28, unk80, items, i: GUESS(low); offsets from the image, purposes unknown
+// unk28, unk80, ReleaseAll, a_items, i: GUESS(low); offsets from the image, purposes unknown
 // hkpShape: from bshavok/hkpShape.h, labelled there
 // Sharedaa2770, hkHeapArray, ClearAndDeallocate: from bshavok/hkpUnaryAction_b50130.h and bshavok/hkHeapArray_b96a60.h, labelled there
 #pragma once

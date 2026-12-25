@@ -4,12 +4,15 @@
 // CstringArrayImplementation: EXE_RTTI STANDIN; the class whose table the destructor stores
 // i: GUESS(low)
 // BasicArrayImplementation, array10: from leaves/HavokRouterArrayTeardownDeallocators.h, labelled there
-// Objaa5e50, Functionaa5e50: from unmapped/support/Objaa5e50.h, labelled there
+// FreeText_aa5e50, a_text: GUESS(low); the merged unmapped/support/Objaa5e50.h declares the callee as a member of an unidentified class, but what it receives here is a text
 #pragma once
 
 #include <cstddef>
 
 #include "leaves/HavokRouterArrayTeardownDeallocators.h"
+
+// Gives a text back to the memory it came from.
+void FreeText_aa5e50(char* a_text);  // callee at 0xaa5e50, declared only
 
 // An array of text pointers in Havok's reflected data that owns the texts.
 struct CstringArrayImplementation : BasicArrayImplementation<char*, 10>

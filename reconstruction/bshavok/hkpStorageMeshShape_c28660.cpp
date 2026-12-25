@@ -7,13 +7,17 @@
 // Adapted bodies: the destructor, from hkpConstraintChainInstance::~hkpConstraintChainInstance (reconstruction/bshavok/hkpConstraintChainInstance_b78480.cpp, pull request 4148, commit 45c50e6b17, same contributor, MIT).
 #include "hkpStorageMeshShape_c28660.h"
 
+// Gives up the reference to every object in an array.
+static inline void ReleaseAll(hkHeapArray<Sharedaa2770*>& a_items)
+{
+    for (std::int32_t i = 0; i < a_items._size; ++i) {
+        a_items._data[i]->RemoveReference();
+    }
+}
+
 // Gives up the reference to every object in the array, frees the array's storage, then hands over to hkpMeshShape.
 hkpStorageMeshShape::~hkpStorageMeshShape()
 {
-    // A reference to the member, because the loop only matches when it goes through one.
-    hkHeapArray<Sharedaa2770*>& items = unk80;
-    for (std::int32_t i = 0; i < items._size; ++i) {
-        items._data[i]->RemoveReference();
-    }
-    items.ClearAndDeallocate();
+    ReleaseAll(unk80);
+    unk80.ClearAndDeallocate();
 }
