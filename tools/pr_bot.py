@@ -3874,7 +3874,8 @@ class Bot:
         if not self.dry_run:
             if self.login not in self.maintainers:
                 raise Stop(f'{self.login} is outside the maintainer set (check SR_MAINTAINERS and repository access)')
-            cap = int(self.github_env.get('SR_PR_CLAIM_LIMIT', str(POOL_SIZE + WAITING_PRS)))
+            cap = int(self.github_env.get('SR_PR_CLAIM_LIMIT',
+                                          str(max(POOL_SIZE, prs_at_once(self.github_env)) + WAITING_PRS)))
             if cap < 1:
                 raise Stop('SR_PR_CLAIM_LIMIT must be a positive integer')
             self.pr_claims = pr_claims.Claims(self.claim_api, REPOSITORY, self.login, self.maintainers, cap=cap)
@@ -5783,7 +5784,7 @@ class Bot:
         A retry takes whichever slot is free. Dropping the cached verdict because the report files are in another
         slot's tree repeated a compare of hundreds of units that had already finished.
         """
-        for index in (*range(POOL_SIZE), 'merge', 'maint', 'conflict'):
+        for index in (*range(MAX_POOL_SIZE), 'merge', 'maint', 'conflict'):
             donor = self.for_slot(index)
             if donor.tree == self.tree or not donor.reports_present(tag, verdicts):
                 continue
@@ -9242,7 +9243,7 @@ class Bot:
         """Every slot whose tree holds the PR's confirm tasks: another tree may have copied them to land the PR. A copy
         that broke off has fewer of them and is left out."""
         found = {}
-        for index in (*range(POOL_SIZE), 'merge'):
+        for index in (*range(MAX_POOL_SIZE), 'merge'):
             slot = self.for_slot(index)
             found[slot] = len(list((slot.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*')))
         return [slot for slot, count in found.items() if count and count == max(found.values())]
@@ -10738,6 +10739,7 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
 
 
 POOL_SIZE = 3
+MAX_POOL_SIZE = 6  # the most that SR_PRS_AT_ONCE may ask for; trees of slots up to here are searched for finished work
 # How many PRs may wait for an outside job (CI, a review) besides those being worked on, before no new one starts.
 # The bot holds a claim on each, so this also bounds its claims.
 WAITING_PRS = 2
@@ -10767,7 +10769,7 @@ NOTICE_AUDITS_PER_TICK = 6  # sticky comments read per poll to confirm a held he
 # Parallel verifier attempts inside one PR's compare. A host that takes more compiles at once gets more; the host's
 # own slots, shared by every PR of the pool, still bound how many run.
 COMPARE_WORKERS = 4
-# A third compile starts only while the machine is not already overloaded by the first two; the 1-minute load
+# A third compile or a later one starts only while the machine is not already overloaded by the others; the 1-minute load
 # is compared with this many times the core count.
 EXTRA_SLOT_LOAD_FACTOR = 2
 EXTRA_SLOT_CPU_SHARE = 0.9  # on Windows, which has no load average: the most of all cores that may have been in use
@@ -10855,7 +10857,7 @@ def slot_free(running, workers, load=None, cores=None, cpu_share=None):
     """True when another PR may take a pool slot.
 
     The first BASE_SLOTS are always open; each further one only while the 1-minute load average is at most
-    EXTRA_SLOT_LOAD_FACTOR times the core count, so a busy machine keeps running two compiles, not three.
+    EXTRA_SLOT_LOAD_FACTOR times the core count, so a busy machine keeps running two compiles, not more.
     Windows has no load average: there it is open while the cores are not all in use.
     """
     if running >= workers:
@@ -11030,9 +11032,9 @@ def announce_fault(bot, pr, state, fault, held):
 
 
 def prs_at_once(env):
-    """How many PRs the poll takes at once: `SR_PRS_AT_ONCE`, default and at most POOL_SIZE."""
+    """How many PRs the poll takes at once: `SR_PRS_AT_ONCE`, default POOL_SIZE and at most MAX_POOL_SIZE."""
     value = str(env.get('SR_PRS_AT_ONCE') or '').strip()
-    return min(max(int(value), 1), POOL_SIZE) if value.isdecimal() else POOL_SIZE
+    return min(max(int(value), 1), MAX_POOL_SIZE) if value.isdecimal() else POOL_SIZE
 
 
 def open_work(bot, candidates, directory, inflight, leak_policy, now, last_heads=None):
@@ -11610,8 +11612,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             if pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY:
                 if not pin_noted:
                     pin_noted = True
-                    print(f'{stamp()} poll: a new revision is pinned; restarting onto it when no PR is running; in '
-                          f'{round((UPDATE_EVERY - tick_now + started) / 60)} min no new PR is taken until then', flush=True)
+                    print(f'{stamp()} poll: a new revision is pinned; restarting onto it when no PR is running; if some '
+                          f'still run in {round((UPDATE_EVERY - tick_now + started) / 60)} min, no new PR starts from then on', flush=True)
             elif pinned:
                 draining = True
                 drain_started = tick_now
