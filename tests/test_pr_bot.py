@@ -87,7 +87,7 @@ class PollableTests(unittest.TestCase):
         class Bot:
             maintainers = MAINTAINERS
 
-            def changed_files(self, number):
+            def changed_files(self, number, head=None):
                 calls.append(number)
                 return [{'filename': 'reconstruction/a/B.cpp'}] if number == 1 else [{'filename': 'tools/x.py'}]
         mixed = dict(self.pr(owner), number=2, headRefOid='b' * 40)
@@ -448,7 +448,7 @@ class FakeBot(pr_bot.Bot):
     def gh_json(self, *a):
         return {'id': 99, 'headRefOid': HEAD, 'state': 'OPEN'}
 
-    def changed_files(self, number):
+    def changed_files(self, number, head=None):
         self.calls.append(['changed_files'])
         return self.files
 
@@ -1835,14 +1835,14 @@ class Host1Tests(unittest.TestCase):
     def test_warm_probes_only_a_head_with_no_run_and_in_scope(self):
         probed = []
         self.bot.probe_hash_run = lambda number, head: probed.append(number)
-        self.bot.changed_files = lambda number: [{'filename': 'reconstruction/a/B.cpp'}]
+        self.bot.changed_files = lambda number, head=None: [{'filename': 'reconstruction/a/B.cpp'}]
         pr = {'number': 7, 'headRefOid': HEAD}
         self.bot.warm(pr)
         self.assertEqual(probed, [])  # the head already has a hash run
         self.job['name'] = 'other'
         self.bot.warm(pr)
         self.assertEqual(probed, [7])
-        self.bot.changed_files = lambda number: [{'filename': 'tools/x.py'}]
+        self.bot.changed_files = lambda number, head=None: [{'filename': 'tools/x.py'}]
         self.bot.warm(pr)
         self.assertEqual(probed, [7])
 
