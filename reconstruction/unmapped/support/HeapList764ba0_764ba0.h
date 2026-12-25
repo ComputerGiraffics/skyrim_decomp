@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: the copy steps adapted from the merged unmapped/support/CopyList205860.h and unmapped/support/FreeFunction_5fa200.h.
 // HeapList764ba0, HeapList764ba0::Reserve, HeapList764ba0::AppendAll, HeapList764ba0::Append, HeapList764ba0::Construct, Element764ba0, ScratchList764ba0, T, Source, a_other, a_value, a_start, a_count, value, functor, index, items, first, i: GUESS(low) STANDIN; the type that the pointers point to is not known
-// CopyList205860, EmptyBlock205860: from unmapped/support/CopyList205860.h; ListStorage_5fa200, ListSize_5fa200, CopyElement_5fa200, Allocate_ce09f0, AppendIndex, data, capacity, size: from unmapped/support/FreeFunction_5fa200.h; array_reserve, BSTArrayAllocatorFunctor: from unmapped/represented/BSTArrayReserve.h; all labelled there
-// Adapted bodies: HeapList764ba0 with Reserve, AppendAll, Append and Construct, from CopyList205860 of the merged unmapped/support/CopyList205860.h and CopiedList_5fa200 of the merged unmapped/support/FreeFunction_5fa200.h
+// CopyList205860, EmptyBlock205860, begin, end: from unmapped/support/CopyList205860.h; ListStorage_5fa200, ListSize_5fa200, CopyElement_5fa200, Allocate_ce09f0, AppendIndex, data, capacity, size: from unmapped/support/FreeFunction_5fa200.h; array_reserve, BSTArrayAllocatorFunctor: from unmapped/represented/BSTArrayReserve.h; all labelled there
+// Adapted bodies: HeapList764ba0 with Reserve, AppendAll, Append, Construct, begin and end, from CopyList205860 of the merged unmapped/support/CopyList205860.h and CopiedList_5fa200 of the merged unmapped/support/FreeFunction_5fa200.h
 #pragma once
 
 #include <cstdint>
@@ -17,14 +17,21 @@ class Element764ba0;
 using ScratchList764ba0 = CopyList205860<Element764ba0*, EmptyBlock205860>;
 static_assert(sizeof(ScratchList764ba0) == 0x20, "ScratchList764ba0 size");
 
-// An engine array in heap storage that copies a scratch array. The merged CopiedList_5fa200 only copies its own
+// An engine array in heap storage that copies another heap or scratch array. The merged CopiedList_5fa200 only copies its own
 // kind, and the merged CopyList205860 copies elements by their own copy constructor only.
 template <class T>
 class HeapList764ba0 : public ListStorage_5fa200, public ListSize_5fa200
 {
 public:
+    // Copies an array of the same kind, for the replies in bssystem/ListReply5f2f00_5f2f00.h that hold one.
+    HeapList764ba0(const HeapList764ba0& a_other) { AppendAll(a_other); }
+
     // Copies a scratch array.
     explicit HeapList764ba0(const CopyList205860<T, EmptyBlock205860>& a_other) { AppendAll(a_other); }
+
+    // The first element and the end of the elements; both are null when there is none.
+    const T* begin() const { return size ? static_cast<const T*>(data) : nullptr; }
+    const T* end() const { return size ? static_cast<const T*>(data) + size : nullptr; }
 
 private:
     // Asks for a block with room for a_count elements.
