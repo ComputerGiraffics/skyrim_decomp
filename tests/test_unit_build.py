@@ -151,7 +151,7 @@ class Pure(unittest.TestCase):
 
 
 class StableSource(unittest.TestCase):
-    """The compiler names an unnamed namespace after the source's full path, so that path must not vary by run."""
+    """The compiler names unnamed namespaces and lambdas after the source's full path, so it must not vary by run."""
 
     CPP, HEADER = 'reconstruction/a/B.cpp', 'reconstruction/a/B.h'
 
@@ -207,10 +207,19 @@ class StableSource(unittest.TestCase):
             self.source(repo)
         self.assertEqual(raised.exception.code, ub.EXIT_SYNC)
 
-    def test_a_unit_without_an_unnamed_namespace_compiles_in_its_own_copy(self):
-        repo = self.run_copy('run-1', '#include "B.h"\nnamespace named {\nint x;\n}\n')
-        self.assertEqual(self.source(repo), repo)
-        self.assertFalse(self.base.exists())
+    def test_every_unit_compiles_in_the_stable_copy(self):
+        for number, cpp in enumerate(('auto f = [] { return 1; };\n', 'namespace /* c */ {\nint x;\n}\n', 'int x;\n')):
+            with self.subTest(cpp):
+                runs = [self.source(self.run_copy(f'run-{number}-{n}', '#include "B.h"\n' + cpp)) for n in (1, 2)]
+                self.assertEqual(runs[0], runs[1])
+                self.assertEqual(runs[0].parent, self.base / ub.STABLE_COPIES)
+
+    def test_a_file_that_cannot_be_read_is_not_a_failed_comparison(self):
+        repo = self.run_copy('run-1')
+        (repo / self.HEADER).unlink()
+        with self.assertRaises(ub.UnitError) as raised:
+            self.source(repo)
+        self.assertEqual(raised.exception.code, ub.EXIT_SYNC)
 
     def test_without_a_host_directory_the_run_copy_is_used(self):
         repo = self.run_copy('run-1')
@@ -326,8 +335,8 @@ class HostRun(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('prep cached' if ub.boot_id() else 'prep checked', out)
 
-    def test_a_unit_with_an_unnamed_namespace_compiles_in_the_stable_copy(self):
-        (self.repo / 'reconstruction/synth/Synth.cpp').write_text('#include "Synth.h"\nnamespace {\nint x;\n}\n')
+    def test_a_unit_compiles_in_the_stable_copy(self):
+        (self.repo / 'reconstruction/synth/Synth.cpp').write_text('#include "Synth.h"\nauto f = [] { return 1; };\n')
         code, out = self.run_build()
         self.assertEqual(code, 0, out)
         copies = list((self.tmp / ub.STABLE_COPIES).iterdir())

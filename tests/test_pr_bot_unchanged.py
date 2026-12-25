@@ -336,6 +336,18 @@ class TemplateMemberTests(unittest.TestCase):
     def test_a_dropped_include_is_a_change(self):
         self.assertEqual(self.unchanged(self.HEADER, before='#include "Special.h"\n' + self.HEADER), set())
 
+    def test_an_added_include_of_an_existing_file_counts_only_for_what_it_brings(self):
+        special = 'template <>\nvoid Node<Cover>::Enter() { z(); }\n'
+        for text, expected in ((special, {0x20}), ('#define Log(x)\n', set()), ('#pragma once\nclass Cover;\n', {0x10, 0x20})):
+            for line in ('#include "Extra.h"\n', '#include <a/Extra.h>\n'):
+                with self.subTest(text=text, line=line):
+                    self.write('reconstruction/a/Extra.h', text)
+                    self.assertEqual(self.unchanged(line + self.HEADER), expected)
+                    self.assertEqual(self.unchanged(self.HEADER, self.CPP + line), expected)
+        self.write('reconstruction/a/Extra.h', special)
+        self.write('reconstruction/a/Middle.h', '#include "Extra.h"\n')
+        self.assertEqual(self.unchanged('#include "Middle.h"\n' + self.HEADER), {0x20})
+
 
 class CommentSizeTests(unittest.TestCase):
     def decision(self, lines):

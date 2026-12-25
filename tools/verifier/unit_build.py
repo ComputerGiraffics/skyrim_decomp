@@ -411,25 +411,24 @@ def sync_copy(repo, files):
                 os.unlink(os.path.join(dirpath, fn))
 
 
-UNNAMED_NAMESPACE = re.compile(rb'\bnamespace\s*\{')
 STABLE_COPIES = 'stable-src'
 STABLE_COPY_AGE = 24 * 3600
 
 
 def stable_source(repo, closure, base):
-    """The directory to compile in: `repo`, or for a unit with an unnamed namespace a copy at a stable path.
+    """The directory to compile in: a copy at a stable path, or `repo` where the host names no directory `base`.
 
-    The compiler names an unnamed namespace after the full path of the source file (`?A0x<hash>`), and every
-    run's copy has its own directory. A symbol map bound on one run's object then names nothing in the next
-    run's. The copy's path depends only on the host's work directory and the names and bytes of the closure, so
-    every run of the same files on a host gets the same names. The source digest cannot name it: it leaves out
-    comments and paths, so two different sources can share one, and each would replace the copy the other is
-    being compiled in. The copy holds exactly the closure, checked against `repo`.
+    The compiler names an unnamed namespace (`?A0x<hash>`) and many lambdas (`<lambda_<hash>>`) after the full
+    path of the source file, and every run's copy has its own directory. A symbol map bound on one run's object
+    then names nothing in the next run's. The copy's path depends only on the host's work directory and the names
+    and bytes of the closure, so every run of the same files on a host gets the same names. The source digest
+    cannot name it: it leaves out comments and paths, so two different sources can share one, and each would
+    replace the copy the other is being compiled in. The copy holds exactly the closure, checked against `repo`.
     """
-    sources = {name: (repo / name).read_bytes() for name in closure}
-    if not base or not any(UNNAMED_NAMESPACE.search(blob) for blob in sources.values()):
+    if not base:
         return repo
     try:
+        sources = {name: (repo / name).read_bytes() for name in closure}
         return stable_copy(sources, Path(base).resolve() / STABLE_COPIES)
     except OSError as exc:
         raise UnitError(EXIT_SYNC, 'sync-mismatch', f'the stable source copy failed: {type(exc).__name__}')
@@ -440,12 +439,14 @@ def stable_copy(sources, root):
     listing = [[name, hashlib.sha256(blob).hexdigest()] for name, blob in sorted(sources.items())]
     final = root / hashlib.sha256(json.dumps(listing).encode()).hexdigest()[:16]
     root.mkdir(parents=True, exist_ok=True)
-    for old in root.iterdir():
-        try:
-            if old != final and time.time() - old.stat().st_mtime > STABLE_COPY_AGE:
-                discard(old)
-        except OSError:
-            pass
+    # Every compile looks at every copy, so the times come from one directory scan where the system gives them.
+    with os.scandir(root) as copies:
+        for old in copies:
+            try:
+                if old.name != final.name and time.time() - old.stat().st_mtime > STABLE_COPY_AGE:
+                    discard(Path(old.path))
+            except OSError:
+                pass
     for _ in range(2):
         if not final.is_dir():
             fresh = Path(tempfile.mkdtemp(prefix='new-', dir=root))
