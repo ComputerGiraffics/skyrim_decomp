@@ -17,7 +17,8 @@ class TESObjectCELL;
 class TESChildCell
 {
 public:
-    virtual TESObjectCELL* GetSaveParentCell();
+    virtual ~TESChildCell();                     // 00
+    virtual TESObjectCELL* GetSaveParentCell();  // 01
 };
 
 struct OBJ_LAND
