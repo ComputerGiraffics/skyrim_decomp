@@ -630,6 +630,67 @@ class UpdateSelfTest(Replay):
         self.assertTrue(self.w.reviewers.calls, log)
 
 
+class PeerHoldReplay(Replay):
+    def held(self, number, status='stale'):
+        head = self.w.make_pr(number, {unit_path(number * 0x1000): unit(number * 0x1000)})
+        self.bot.maintainers |= {'peer'}
+        body = pr_bot.sticky_body(head, pr_bot.self_review_hold_text(number, status),
+                                  meta=dict(head=head, kind='self-review', status=status))
+        self.w.github.comments[number] = [dict(id=number, login='peer', body=body, updated_at=OLD)]
+        return head
+
+    def ticks(self, *times):
+        # End each poll between ticks so only persisted state survives a restart.
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            for now in times:
+                pr_bot.poll(self.bot, 60, workers=1, at_once=1, clock=lambda: now, sleep=lambda _: None, rounds=1)
+
+    def test_an_unchanged_peer_hold_cannot_requeue_a_ready_head_forever(self):
+        self.held(1)
+        # Observed spacing of a stale hold, a ready recheck and the next admission attempt.
+        self.ticks(0, 107)
+        self.assertFalse(self.w.compiled)
+        self.ticks(412)
+        self.assertTrue(self.merged(1))
+        self.assertEqual(len(self.w.compiled), 1)
+
+    def test_a_burst_of_peer_holds_shares_one_slot_with_an_ordinary_pr(self):
+        self.held(1, 'claim-first')
+        self.held(2, 'missing')
+        self.w.make_pr(3, {unit_path(0x3000): unit(0x3000)})
+        self.ticks(0, 90, 180, 270)
+        self.assertEqual([n for n in (1, 2, 3) if self.merged(n)], [1, 2, 3])
+
+    def test_an_edited_peer_hold_is_adopted_and_checked_again(self):
+        self.held(1)
+        self.ticks(0, 60)
+        self.w.github.comments[1][0]['updated_at'] = FUTURE
+        self.ticks(120)
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 1)))
+        self.ticks(180, 240)
+        self.assertTrue(self.merged(1))
+
+    def test_a_push_while_waiting_cannot_use_the_cleared_heads_review(self):
+        head = self.held(1)
+        self.ticks(0, 60)
+        self.w.github.prs[1]['self_reviewed'] = head
+        self.w.push_to_pr(1, {unit_path(0x1000): unit(0x1000, 'int another;')})
+        self.ticks(120)
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 1)))
+        self.assertFalse(self.w.compiled)
+        self.assertFalse(self.merged(1))
+
+    def test_a_review_removed_after_recheck_still_blocks_work(self):
+        self.held(1)
+        self.ticks(0, 60)
+        self.w.github.prs[1]['self_reviewed'] = 'a' * 40
+        self.ticks(120)
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 1)))
+        self.assertFalse(self.w.compiled)
+        self.assertFalse(self.w.reviewers.calls)
+        self.assertFalse(self.merged(1))
+
+
 class SelfTestCommandTests(unittest.TestCase):
     """The real command, so outside Replay, whose world answers every subprocess."""
 
@@ -1450,7 +1511,7 @@ class StaleRecordedHintTests(Replay):
 class ParallelCompareTests(Replay):
     """A PR near the function cap has hundreds of units; their attempts must overlap, and one failure ends the compare."""
 
-    def compare(self, count, attempt, workers=4):
+    def compare(self, count, attempt, workers=4, reuse=False):
         rvas = [0x1000 + 0x10 * i for i in range(count)]
         units = {unit_path(r): [r] for r in rvas}
         tag = '7-abcdef13'
@@ -1460,6 +1521,9 @@ class ParallelCompareTests(Replay):
             (self.bot.tree / cpp).parent.mkdir(parents=True, exist_ok=True)
             (self.bot.tree / cpp).write_text(unit(rs[0]))
         self.bot.config['compare_workers'] = workers
+        script = self.bot.tree / 'tools/verifier/attempt'
+        script.parent.mkdir(parents=True, exist_ok=True)
+        script.write_text('--reuse-local-object' if reuse else '--no-advisory')
 
         def run(argv, **kw):
             name = str(argv[1])
@@ -1475,6 +1539,7 @@ class ParallelCompareTests(Replay):
             if name.endswith('compare_batch.py'):
                 return subprocess.CompletedProcess(argv, 0, b'compare_batch: nothing prefetched\n', b'')
             if name.endswith('attempt'):
+                self.assertEqual('--reuse-local-object' in argv, reuse)
                 return attempt(Path(str(argv[2])))
             raise AssertionError(argv)
         with mock.patch.object(self.bot, 'run', run):
@@ -1490,7 +1555,7 @@ class ParallelCompareTests(Replay):
             seen.append(task.name)
             (report / 'report.json').write_text(json.dumps(dict(result='pass' if len(seen) % 2 else 'fail')))
             return subprocess.CompletedProcess([], 0, b'', b'')
-        result, rvas = self.compare(3, attempt, workers=3)
+        result, rvas = self.compare(3, attempt, workers=3, reuse=True)
         self.assertEqual(sorted(result), rvas)
         self.assertEqual(sorted(result.values()), ['fail', 'pass', 'pass'])
 
@@ -1499,6 +1564,12 @@ class ParallelCompareTests(Replay):
             return subprocess.CompletedProcess([], 5, b'', b'boom\n')
         with self.assertRaises(pr_bot.HostFailure):
             self.compare(6, attempt)
+
+    def test_a_lost_result_archive_is_not_a_mismatch(self):
+        def attempt(task):
+            return subprocess.CompletedProcess([], 1, b'', b'')
+        with self.assertRaises(pr_bot.HostFailure):
+            self.compare(1, attempt)
 
     def test_a_unit_whose_host_dropped_is_run_again_before_the_compare_gives_up(self):
         runs = {}

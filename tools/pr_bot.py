@@ -5398,6 +5398,12 @@ class Bot:
         kind = meta.get('kind')
         peer_code = meta.get('code') or ''
         answered = comment_time(last)
+        # A successful recheck clears the hold's summary but leaves the notice. Adopting that same
+        # notice again would alternate between hold and ready forever. The worker still checks the
+        # claim and the live self-review before doing any review work.
+        if (kind == 'self-review' and answered is not None and answered == state.get('answered_at')
+                and not state.get('summary') and state.get('self_review_said') == sticky_text(last['body'])):
+            return False
         state.set('answered_at', answered)
         for key in ('told', 'blocked_told'):  # the peer's status is the newer one
             state.drop(key)
@@ -6640,9 +6646,14 @@ class Bot:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
         # hundreds of them: one after another they outlast the head's chance to stay unchanged.
+        # A replay can pin a tree whose verifier predates the optional recompare path.
+        script = self.tree / 'tools/verifier/attempt'
+        reuse = ['--reuse-local-object'] if script.is_file() and b'--reuse-local-object' in script.read_bytes() else []
+
         def attempt_once(task):
             try:
-                return self.run([sys.executable, 'tools/verifier/attempt', task, '--agent', 'tools/pr_bot.py', '--no-advisory'],
+                return self.run([sys.executable, 'tools/verifier/attempt', task, '--agent', 'tools/pr_bot.py',
+                                 '--no-advisory', *reuse],
                                 cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             except subprocess.TimeoutExpired:
                 raise HostFailure(f'verifier host timed out ({tid_of(task)})')
@@ -6699,10 +6710,10 @@ class Bot:
                     report_path = attempts[-1] / f'0x{rva:x}' / 'report.json'
                     report = json.loads(report_path.read_text())
                 except (IndexError, OSError, ValueError):
-                    out[rva] = 'fail'
-                    why[rva] = host_category(None)
-                    continue
-                out[rva] = 'pass' if report.get('result') == 'pass' else 'fail'
+                    raise HostFailure(f'verifier compare wrote no readable report ({tid_of(task)})') from None
+                if not isinstance(report, dict) or report.get('result') not in ('pass', 'fail'):
+                    raise HostFailure(f'verifier compare wrote no verdict ({tid_of(task)})')
+                out[rva] = report['result']
                 if out[rva] == 'fail':
                     why[rva] = host_category(report.get('reason') or 'differs')
                     retry = self.isolate_vftable_compare(task, info, fn, report)
@@ -10860,9 +10871,10 @@ AT_ONCE_WAIT = 3600
 WAIT_RETRY = 60
 # After a failed try to file the issue of `announce_fault`, the next one waits this long.
 FAULT_ISSUE_RETRY = 3600
+FAULT_ISSUE_TITLE = 'PR bot stuck: no other PR starts'
 FAULT_ISSUE = """The PR bot run by {login} is stuck on PR #{number}, so it starts no other PR.
 
-- Reason: `{error}`
+- Reason: `{error}`{also}
 - Failed {count} times in a row at head `{head}`, on bot revision `{code}`
 - Waiting behind it: {held} PR(s) ({named}{more})
 
@@ -11116,29 +11128,83 @@ def in_hand(state, now):
             and now - ledger.get('since', now) < AT_ONCE_WAIT)
 
 
-def announce_fault(bot, pr, state, fault, held):
-    """File one issue for a fault that retries did not clear while `held` ([number]) wait behind it; True when filed.
+def fault_key(fault):
+    """A short label of `fault` that is the same for every PR and head: numbers, hashes, paths and the pointer to
+    the log are left out."""
+    text = re.split(r';\s*see |\(details:', fault)[0]
+    text = re.sub(r'\S*(?:[\\/]|<path>)\S*', '<path>', text)
+    text = re.sub(r'0x[0-9a-fA-F]+|\b[0-9a-fA-F]{7,40}\b|\d+', '#', text)
+    return hashlib.sha256(' '.join(text.split()).encode()).hexdigest()[:12]
 
-    An unattended bot otherwise says so only in its own log. One open issue per PR, whichever bot or run filed it."""
+
+def open_fault_issue(bot, url):
+    """True once the issue at `url`, filed about this fault before, is open again; False when it cannot be.
+
+    A failure of GitHub or of the sign-in is raised: it says nothing about the issue, so the next try asks again."""
+    try:
+        state = bot.gh_json('issue', 'view', url, '-R', REPOSITORY, '--json', 'state')['state']
+    except GhFailure as exc:
+        if exc.kind != 'client':  # only a deleted or unknown issue; gh's offline text is `other`
+            raise
+        return False
+    if state == 'OPEN':
+        return True
+    try:
+        bot.run(['gh', 'issue', 'reopen', url, '-R', REPOSITORY])
+    except GhFailure as exc:
+        if exc.kind not in ('client', 'other'):
+            raise
+        return False
+    bot.run(['gh', 'issue', 'comment', url, '-R', REPOSITORY, '--body',
+             'The same fault holds this bot up again, so the issue is open again.'])
+    return True
+
+
+def announce_fault(bot, pr, state, fault, held):
+    """Put a fault that retries did not clear on an issue while `held` ([number]) wait behind the PR; True when done.
+
+    An unattended bot otherwise says so only in its own log. One issue per fault and bot machine (`fault-issues.json`
+    in its work folder): a later PR stuck the same way is added to it, and a closed one is reopened. Where this
+    account may not reopen it, a new one names it."""
     count = max((state.get(key) or {}).get('count', 0) for key in ('bot_error', 'failure'))
     if (bot.dry_run or state.get('fault_issue') or not held
             or count < FAILURE_THRESHOLD and state.get('blocked') != 'bot-error'):
         return False
     number = pr['number']
-    title = f'PR bot stuck on PR {number}: no other PR starts'
-    found = bot.gh_json('issue', 'list', '-R', REPOSITORY, '--state', 'open', '--search', f'"{title}" in:title',
-                        '--json', 'title,url')
-    known = next((row['url'] for row in found if row['title'] == title), None)
-    if known is None:
+    # A blocked head's `bot_error` words a host failure unlike the ledger does; key on one of the two.
+    ledger = str((state.get('failure') or {}).get('signature') or '')
+    host = f'{HostFailure.__name__}:'
+    key = f'{bot.login} {fault_key(ledger if fault.startswith(host) and ledger.startswith(host) else fault)}'
+    path = bot.work / 'fault-issues.json'
+    try:
+        records = json.loads(path.read_text())
+    except (OSError, ValueError):
+        records = {}
+    record = records.get(key) or {}
+    url, earlier = record.get('url'), record.get('prs', [])
+    known = bool(url) and open_fault_issue(bot, url)
+    if not known or number not in earlier:
+        others = [n for n in earlier if n != number]
+        also = ''
+        if others:
+            also += f'\n- Same fault before on: {", ".join(f"#{n}" for n in others[-CAP_LINE_NUMBERS:])}'
+        if url and not known:
+            also += f'\n- Filed before as {url}'
         named = ', '.join(f'#{n}' for n in held[:CAP_LINE_NUMBERS])
         body = FAULT_ISSUE.format(
-            login=bot.login, number=number, head=pr['headRefOid'], error=bot.publishable_error(fault), count=count,
-            code=(bot.code_sha or 'unknown')[:10], held=len(held), named=named,
+            login=bot.login, number=number, head=pr['headRefOid'], error=bot.publishable_error(fault), also=also,
+            count=count, code=(bot.code_sha or 'unknown')[:10], held=len(held), named=named,
             more=' and more' if len(held) > CAP_LINE_NUMBERS else '')
-        known = bot.run(['gh', 'issue', 'create', '-R', REPOSITORY, '--title', title, '--label', 'tooling',
-                         '--body', body]).stdout.decode(errors='replace').strip()
-        print(f'{stamp()} poll: PR #{number}: filed {known or "an issue"} about the fault', flush=True)
-    state.set('fault_issue', known or 'filed')
+        if known:
+            bot.run(['gh', 'issue', 'edit', url, '-R', REPOSITORY, '--body', body])
+        else:
+            url = bot.run(['gh', 'issue', 'create', '-R', REPOSITORY, '--title', FAULT_ISSUE_TITLE, '--label',
+                           'tooling', '--body', body]).stdout.decode(errors='replace').strip()
+        print(f'{stamp()} poll: PR #{number}: put on {url or "an issue"} about the fault', flush=True)
+    if url:
+        records[key] = dict(url=url, prs=[*(n for n in earlier if n != number), number])
+        write_json_atomic(path, records)
+    state.set('fault_issue', url or 'filed')
     return True
 
 
