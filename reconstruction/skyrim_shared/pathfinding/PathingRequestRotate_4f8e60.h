@@ -1,6 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; sibling-build symbol names; the creator template from the sibling declarations).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; sibling-build symbol names; the creator template from the sibling declarations; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing, except the creator template, which comes from the shared header; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e503b0.cpp:519; BSPathingLocation::SetFlag resembles it (CC0-1.0; found by the project's origin check during review)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153; BSPathingRequest::operatornew resembles it (CC0-1.0; found by the project's origin check during review)
 // PathingRequestRotate: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the class named by the type descriptor of the creator whose vftable holds 0x4f8e60
 // PathingRequestRotate::PathingRequestRotate: GUESS(low); the image only has it inlined into the creator
 // BSPathingRequest, PathingRequest: EXE_RTTI STANDIN; the bases the type descriptors list

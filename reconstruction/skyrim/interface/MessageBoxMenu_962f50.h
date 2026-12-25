@@ -1,6 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413a0000_5_f4.cpp:44; BSTSmartPointer::~BSTSmartPointer resembles it (CC0-1.0; found by the project's origin check during review)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_e_f4_mbstarray.cpp:127; BSTSmartPointer::operator= resembles it (CC0-1.0; found by the project's origin check during review)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_a_o2.cpp:324; BSTArray::back resembles it (CC0-1.0; found by the project's origin check during review)
 // MessageBoxMenu, MessageBoxMenu::ProcessButtonPress, MessageBoxMenu::RemoveMessageFromQueue: CRASHLOGGER_PDB(59818@2026.10.24)
 // MessageBoxMenu::unk30, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/M/MessageBoxMenu.h and the callback type of RE/F/FxDelegateHandler.h
 // MessageBoxMenu::ShowNextMessage, a_box: GUESS(low); the method as in the merged unit skyrim/interface/MessageBoxMenu_963050.h

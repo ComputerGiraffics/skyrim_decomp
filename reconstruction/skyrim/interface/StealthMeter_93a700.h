@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below; the inline GFxValue::GotoAndPlay follows CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_7_f4.cpp:61; GFxValue::IsDisplayObject resembles it (CC0-1.0; found by the project's origin check during review)
 // StealthMeter::ProcessMessage: CRASHLOGGER_PDB(59818@2026.10.24); slot 2 of the StealthMeter vftable holds it
 // StealthMeter, HUDObject, HUDObject::~HUDObject, HUDObject::Update, HUDObject::ProcessMessage, HUDObject::view, HUDObject::root, a_message: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StealthMeter::stealthMeter, StealthMeter::sneakAnim, StealthMeter::sneakTextHolder, StealthMeter::sneakText, StealthMeter::unk88, StealthMeter::unk8C, StealthMeter::unk90, StealthMeter::unk91: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x28, 0x40, 0x58, 0x70, 0x88, 0x8C, 0x90 and 0x91

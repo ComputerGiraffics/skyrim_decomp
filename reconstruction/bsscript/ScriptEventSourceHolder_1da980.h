@@ -1,6 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling source f3_decomp and fnv_decomp, cited for a resemblance only).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53; BSHandleRefObject::IncRefCount resembles it (CC0-1.0; found by the project's origin check during review)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18; BSHandleRefObject::DecRefCount resembles it (CC0-1.0; found by the project's origin check during review)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_4_o2.cpp:902; NiPointer::NiPointer resembles it (CC0-1.0; found by the project's origin check during review)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963; NiPointer::~NiPointer resembles it (CC0-1.0; found by the project's origin check during review)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513; NiPointer::~NiPointer resembles it (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535; NiPointer::~NiPointer resembles it (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // ScriptEventSourceHolder, ScriptEventSourceHolder::SendOpenCloseEvent: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; sibling-build symbol names; the creator template from the sibling declarations).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; sibling-build symbol names; the creator template from the sibling declarations; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing, except the creator template, which comes from the shared header; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_0_f4.cpp:524; MovementMessage::operatornew resembles it (CC0-1.0; found by the project's origin check during review)
 // MovementMessageMovementTypeChange: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the class named by the type descriptor of the creator whose vftable holds 0x7a70f0
 // MovementMessageMovementTypeChange::MovementMessageMovementTypeChange: CRASHLOGGER_PDB(59818@2026.10.24); the default form, which the image only has inlined into the creator
 // MovementMessage: EXE_RTTI STANDIN; the base the type descriptor lists
