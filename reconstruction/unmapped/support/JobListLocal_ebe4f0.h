@@ -8,11 +8,13 @@
 // BSTArray_ebe4f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTArray (bscore/BSTArray.h): as the sibling has it
 // JobListLocal_ebe4f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
 // data, capacity, size, IAllocatorFunctor, Value, pCurrent, PendingA, Remaining, Initial, Counters, hDoneEvent, unkA8, unkB8, unkC4, unkC8, uiFlags, count, itemSize, minCount, frontCount, shiftCount, backCount, items, destIndex, srcIndex, unk60, unk70, unkB0, unkBC, unkCC: GUESS(low); names chosen here
-// allocator, index, newCapacity, aValue, apCurrent, arOther, arDest: GUESS(low); names chosen here
+// ResetEvent: OBSERVED; imported from kernel32, declared as the Windows interface has it
+// allocator, a_event, index, newCapacity, aValue, apCurrent, arOther, arDest: GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>
-#include <windows.h>
+
+extern "C" __declspec(dllimport) std::int32_t __stdcall ResetEvent(void* a_event);
 
 class BSTArrayHeapAllocator_ebe4f0;
 struct BSTArrayBase_ebe4f0;
@@ -130,7 +132,7 @@ class JobListLocal_ebe4f0
     BSTArray_ebe4f0<BSTAtomicValue_ebe4f0<std::int64_t>, BSTArrayHeapAllocator_ebe4f0> Initial;
     BSTArray_ebe4f0<BSTAtomicValue_ebe4f0<int>, BSTArrayHeapAllocator_ebe4f0> Counters;
     std::uint8_t unk60[0x68 - 0x60];
-    HANDLE hDoneEvent;
+    void* hDoneEvent;
     std::uint8_t unk70[0xa8 - 0x70];
     std::uint64_t unkA8;
     std::uint8_t unkB0[0xb8 - 0xb0];
