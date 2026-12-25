@@ -7,7 +7,7 @@
 // MessageBoxMenu::~MessageBoxMenu, operator delete, a_ptr, IMenu::unk08: GUESS(low)
 // MessageBoxMenu::unk30: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a byte in the community header
 // QueuedMessageData, QueuedMessageArray: GUESS(low) STANDIN; the queue of messages waiting for the box
-// FreeFactions, a_array, g_queuedMessages3258408, g_messageBoxMenu32583f8, current, end, slot, _data, _capacity, unk0C, _size, unk14, QueuedMessageArray::Clear: GUESS(low); the names the merged unit uses, the unknown words are named by offset here
+// FreeFactions, a_array, g_queuedMessages3258408, g_messageBoxMenu32583f8, message, begin, end, _data, _capacity, unk0C, _size, unk14, QueuedMessageArray::Clear: GUESS(low); the names the merged unit uses, the unknown words are named by offset here
 #pragma once
 
 #include <cstddef>

@@ -33,6 +33,7 @@ MagicEntry* MagicItemList::Function956c10()
         root.GetMember(g_memberName196f650, &indexValue);
         if (indexValue.IsNumber()) {
             double index = indexValue.GetNumber();
+            // NOTE: original asks whether the index is not past the end; the plain less-than does not give the same function.
             if (index >= 0.0 && !(index >= items.size)) {
                 return items[static_cast<std::uint32_t>(index)];
             }

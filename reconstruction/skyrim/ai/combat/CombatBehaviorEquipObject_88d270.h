@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through CombatActorRef.h, CommonLibSSE-NG declarations; through CombatBehaviorThread.h, GPL-3.0 CommonLibSSE fork declarations and sibling decompilation code; CrashLogger PDB declarations).
-// Code origin: written from the pinned image listing; the weapon state constants and the body follow skyrim/ai/combat/CombatBehaviorEquipSpell_88d680 of the merged pull request 4108 (commit 37670cbba4, same contributor, MIT)
+// Code origin: written from the pinned image listing; the body follows skyrim/ai/combat/CombatBehaviorEquipSpell_88d680 of the merged pull request 4108 (commit 37670cbba4, same contributor, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Licence note: the GPL-3.0 CommonLibSSE fork declarations are only included, through CombatBehaviorThread.h, which states that licence; nothing in this file is adapted from them.
 // CombatBehaviorThread, g_currentThread_tls_0x6a0, CombatBehaviorThread::Ascend: from the merged header CombatBehaviorThread.h, labelled there; CombatController, CombatActorLock, Actor, Actor::actorState2: from the merged header CombatActorRef.h, labelled there
@@ -7,9 +7,10 @@
 // CombatBehaviorEquipObject_88d270: EXE_RTTI STANDIN; the class CombatBehaviorEquipObject of the image, see the comment at the class
 // CombatBehaviorEquipObject_88d270::Update: GUESS(low); the name the merged CombatBehaviorTreeNodeObjectBase_879640.h gives it
 // WEAPON_STATE, kDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the state the code compares with
-// kWeaponStateMask, kWeaponStateShift: GUESS(low); the place of the weapon state in the actor's second state word, as CommonLibSSE-NG's bit fields give it
+// ActorState2, weaponState, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/actors/Character_675b90.h
+// ActorState88d270, ActorState2::unk00, ActorState2::unk08, attacker, lock: STANDIN GUESS(low)
 // ActorProcess, ActorProcess::Function720f60: STANDIN GUESS(low); the class and the name the merged unit skyrim/ai/ActorProcess gives 0x720f60
-// ProcessActor88d270, ProcessActor88d270::unkD0: STANDIN GUESS(low); the actor again, with one more member than CombatActorRef.h declares
+// ProcessActor88d270, ProcessActor88d270::unkD0: STANDIN GUESS(low); the actor again, with the members that CombatActorRef.h leaves out
 // currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of Actor in RE/A/Actor.h, declared here on ProcessActor88d270; it is at 0xF8 in this build
 #pragma once
 
@@ -25,23 +26,38 @@ enum class WEAPON_STATE : std::uint32_t
     kDrawn = 3
 };
 
-// Bits 5 to 7 of the actor's second state word hold the weapon state.
-constexpr std::uint32_t kWeaponStateShift = 5;
-constexpr std::uint32_t kWeaponStateMask = 7u << kWeaponStateShift;
-
 class ActorProcess
 {
 public:
     bool Function720f60() const;  // compared callee: 0x720f60
 };
 
-// The merged CombatActorRef.h ends its Actor before the process pointer, which this code reads.
-class ProcessActor88d270 : public Actor
+// The state of an actor, with the weapon state named; the merged CombatActorRef.h has it among unknown bits.
+class ActorState88d270
+{
+public:
+    struct ActorState2
+    {
+        std::uint32_t unk00 : 5;        // 0:00
+        WEAPON_STATE  weaponState : 3;  // 0:05
+        std::uint32_t unk08 : 24;       // 0:08
+    };
+    static_assert(sizeof(ActorState2) == 0x4, "ActorState2 size");
+
+    virtual ~ActorState88d270();  // 00
+
+    std::uint32_t actorState1;  // 08
+    ActorState2   actorState2;  // 0C
+};
+
+// The attacker with the members this code reads. The merged CombatActorRef.h ends its Actor before the process pointer.
+class ProcessActor88d270 : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState88d270
 {
 public:
     std::uint8_t  unkD0[0x28];     // D0
     ActorProcess* currentProcess;  // F8
 };
+static_assert(offsetof(ProcessActor88d270, actorState2) == offsetof(Actor, actorState2), "ProcessActor88d270::actorState2 offset");
 static_assert(offsetof(ProcessActor88d270, currentProcess) == 0xF8, "ProcessActor88d270::currentProcess offset");
 
 // The behavior that waits until an object is equipped. Slot 04 of the image's node classes
