@@ -71,7 +71,7 @@ public:
 class BSParticleShaderCollisionEmitter : public BSParticleShaderEmitter
 {
 public:
-    // Creates the emitter; the destructor is implicit and comes into being with the class table there.
+    // Creates the emitter; the destructor is implicit and comes into being with the class table.
     BSParticleShaderCollisionEmitter();
 
     NiPointer<NiRefObject> unkED0;                                              // ED0

@@ -11,6 +11,10 @@
 // heapSize, oldLength, newLength, room: GUESS(low) STANDIN; placeholder names
 #include "InlineText128bd80.h"
 
+#include "../support/FreeFunction_128c380.h"
+#include "../support/Obj12586a0.h"
+#include "../support/Obj12586e0.h"
+
 // guess: a logging macro; the warning sequence is repeated at each use.
 // Logs one warning line through the console and the log sink, unless the channel filters it out.
 #define INLINETEXT_WARN(a_message)                                                                     \

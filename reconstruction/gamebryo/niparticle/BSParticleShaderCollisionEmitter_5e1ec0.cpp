@@ -8,7 +8,7 @@
 #include "BSParticleShaderCollisionEmitter_5e1ec0.h"
 
 // emission helper, not compared
-// Creates the emitter; the destructor is implicit and comes into being with the class table here.
+// Creates the emitter; the destructor is implicit and comes into being with the class table.
 BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter()
 {
 }
