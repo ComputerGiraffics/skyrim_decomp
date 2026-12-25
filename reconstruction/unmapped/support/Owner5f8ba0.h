@@ -6,7 +6,7 @@
 // StringStringRequestResponse: EXE_RTTI
 // Owner5f8ba0, Function5f8ba0, firstText, secondText, a_first, a_second: GUESS(low)
 // a_name, a_request, a_result, a_unk00, response: GUESS(low) STANDIN; placeholder names
-// responses, Push, details, name: from unmapped/support/BNETRequester_5f8e60.h, labelled there
+// responses, Push, details, name, unk00: from unmapped/support/BNETRequester_5f8e60.h, labelled there
 // BSStringT_5f8e60, c_str: from unmapped/support/BSUserContent.h, labelled there
 #pragma once
 #include "BNETRequester_5f8e60.h"

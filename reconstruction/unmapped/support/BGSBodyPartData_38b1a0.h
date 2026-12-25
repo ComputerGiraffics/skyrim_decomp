@@ -53,7 +53,7 @@ class BGSBodyPartData : public TESForm, public TESModel, public BGSPreloadable
 public:
     ~BGSBodyPartData() override;
 
-    void         ClearParts();  // defined where the destructor at 0x38c590 is
+    inline void  ClearParts();  // defined where the destructor at 0x38c590 is
     BGSBodyPart* parts[6];  // 50
     std::uint64_t unk80;    // 80
 };

@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its strings; the included SessionResponseFactory.h, ServiceRequest_13707c0.h, FreeFunction_1305bc0.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; declarations of unmapped/support/ServiceRequest.h, unmapped/support/Obj13109a0.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its strings; the included SessionResponseFactory.h, ServiceRequest_13707c0.h, FreeFunction_1305bc0.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; declarations of unmapped/support/ServiceRequest.h, unmapped/support/Obj13109a0.h, labelled there; unmapped/support/ServiceResultCodes.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
 // UploadPartRequest_136fff0, RequestUploadPart12e9a40, UploadId12e9a40, UploadPart12e9a40, a_uploadId, a_part: GUESS(low); after the path and field names that the request's constructor writes
 // FinishWithCode_12da340, ReleaseRequest_12d7bc0, a_code, a_factory, a_request, a_response, a_session, a_sessionId, response, session: GUESS(low) STANDIN; placeholder names
-// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, queue, MakeResponse, MakeSessionResponse, Session, SessionResponseFactory, Response13707c0, Function1305bc0, ServiceRequest, Unk_03, Unk_04, Obj13109a0: from unmapped/support/FreeFunction_13128e0.h, unmapped/support/SessionResponseFactory.h, unmapped/support/ServiceRequest_13707c0.h, unmapped/support/FreeFunction_1305bc0.h, unmapped/support/ServiceRequest.h and unmapped/support/Obj13109a0.h, labelled there
+// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, queue, MakeResponse, MakeSessionResponse, Session, SessionResponseFactory, Response13707c0, Function1305bc0, ServiceRequest, Unk_03, Unk_04, Obj13109a0, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/FreeFunction_13128e0.h, unmapped/support/SessionResponseFactory.h, unmapped/support/ServiceRequest_13707c0.h, unmapped/support/FreeFunction_1305bc0.h, unmapped/support/ServiceRequest.h and unmapped/support/Obj13109a0.h and unmapped/support/ServiceResultCodes.h, labelled there
 #pragma once
 
 #include <cstdint>
@@ -12,6 +12,7 @@
 #include "FreeFunction_1305bc0.h"
 #include "ServiceRequest_13707c0.h"
 #include "SessionResponseFactory.h"
+#include "ServiceResultCodes.h"
 
 // The identifier of an upload that the server has started.
 class UploadId12e9a40;

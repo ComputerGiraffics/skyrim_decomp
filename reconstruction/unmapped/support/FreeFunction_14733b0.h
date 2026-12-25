@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its strings; the included SessionResponseFactory.h, ServiceRequest_134aa20.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; unmapped/support/FreeFunction_1305590.h labelled there; declarations of unmapped/support/ServiceRequest.h, unmapped/support/Obj13109a0.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its strings; the included SessionResponseFactory.h, ServiceRequest_134aa20.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; unmapped/support/FreeFunction_1305590.h labelled there; declarations of unmapped/support/ServiceRequest.h, unmapped/support/Obj13109a0.h, labelled there; unmapped/support/ServiceResultCodes.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
 // UpdateEntitlementsRequest_1487b90, UpdateEntitlements14733b0, a_token: GUESS(low); after the path and field names that the request's constructor writes
 // FinishWithCode_12da290, ReleaseRequest_14729e0, g_noSession_33d36a8, a_code, a_factory, a_request, a_response, a_sessionId, response, session, token: GUESS(low) STANDIN; placeholder names
-// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, queue, MakeResponse, MakeSessionResponse, Session, SessionResponseFactory, Response134aa20, Function1305590, ServiceRequest, Unk_03, Unk_04, Obj13109a0: from unmapped/support/FreeFunction_13128e0.h, unmapped/support/SessionResponseFactory.h, unmapped/support/ServiceRequest_134aa20.h, unmapped/support/FreeFunction_1305590.h, unmapped/support/ServiceRequest.h and unmapped/support/Obj13109a0.h, labelled there
+// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, queue, MakeResponse, MakeSessionResponse, Session, SessionResponseFactory, Response134aa20, Function1305590, ServiceRequest, Unk_03, Unk_04, Obj13109a0, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/FreeFunction_13128e0.h, unmapped/support/SessionResponseFactory.h, unmapped/support/ServiceRequest_134aa20.h, unmapped/support/FreeFunction_1305590.h, unmapped/support/ServiceRequest.h and unmapped/support/Obj13109a0.h and unmapped/support/ServiceResultCodes.h, labelled there
 #pragma once
 
 #include <cstdint>
@@ -12,6 +12,7 @@
 #include "FreeFunction_1305590.h"
 #include "ServiceRequest_134aa20.h"
 #include "SessionResponseFactory.h"
+#include "ServiceResultCodes.h"
 
 extern std::shared_ptr<Session> g_noSession_33d36a8;  // 0x33d36a8
 

@@ -104,7 +104,7 @@ static_assert(sizeof(BlendItem_f573e0) == 0x20, "BlendItem_f573e0 size");
 // Partial view of NiBlendInterpolator: the items and the sums that are cached from them.
 struct NiBlendInterpolator_f573e0
 {
-    // Stores the time, weight and ease spinner of one item and drops the cached sums.
+    // Updates one item and drops the cached sums; for the only item of the blend just its time is stored.
     inline void SetItem(std::uint8_t ucIndex, float fWeight, float fEaseSpinner, float fTime)
     {
         if (m_ucInterpCount == 1 && ucIndex == m_ucSingleIdx) {

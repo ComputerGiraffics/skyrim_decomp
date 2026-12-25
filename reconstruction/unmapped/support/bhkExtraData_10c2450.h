@@ -1,4 +1,5 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through AutoMemContext.h, FO4 PDB hints and sibling sources; through Obj10c23b0.h, CommonLibSSE-NG declarations; the image's run-time type information; unmapped/support/bhkRagdollTemplate_109e660.h labelled there).
+// Source exposure: mixed (CrashLogger PDB function boundaries; the pinned image listing; through AutoMemContext.h, FO4 PDB hints and sibling sources; through Obj10c23b0.h, CommonLibSSE-NG declarations; the image's run-time type information; unmapped/support/bhkRagdollTemplate_109e660.h labelled there).
+// Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: adapted from this project's reconstruction of 0x109e660 (reconstruction/unmapped/support/bhkRagdollTemplate_109e660).
 // SPDX-License-Identifier: CC0-1.0
 // bhkExtraData: EXE_RTTI

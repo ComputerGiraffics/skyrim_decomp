@@ -9,5 +9,5 @@
 #pragma once
 #include "FixedVector_139e5c0.h"
 
-// Collects the children of the list node at a path. Returns 0 on success, else an error code.
+// Collects the children of the list node at a path. Returns the result of the search for that node; the children are collected only when it is 0.
 int Function1408db0(const ConfigNode* a_root, const char* a_path, FixedVector<const ConfigNode*, 256>& a_out);  // compared: 0x1408db0

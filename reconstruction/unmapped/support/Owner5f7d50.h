@@ -6,7 +6,7 @@
 // BNETRequester::RequestResponse, BNETRequester::ResponseQueue, BNETRequester::Request: declared in the included header, labelled there
 // Owner5f7d50, Function5f7d50: GUESS(low)
 // a_request, a_result, response: GUESS(low) STANDIN; placeholder names
-// Push, name: from unmapped/support/BNETRequester_5f8e60.h, labelled there
+// Push, name, unk00: from unmapped/support/BNETRequester_5f8e60.h, labelled there
 // c_str: from unmapped/support/BSUserContent.h, labelled there
 #pragma once
 #include "BNETRequester_5f8e60.h"

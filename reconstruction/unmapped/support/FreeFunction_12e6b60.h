@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its strings; the included FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; unmapped/support/FreeFunction_1305bc0.h labelled there; declarations of unmapped/support/Obj13109a0.h, unmapped/support/ServiceRequest.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its strings; the included FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; unmapped/support/FreeFunction_1305bc0.h labelled there; declarations of unmapped/support/Obj13109a0.h, unmapped/support/ServiceRequest.h, labelled there; unmapped/support/ServiceResultCodes.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
 // CuratedSettings1369db0, unk000, list, CheckedList12e9ed0, heapBegin, heapEnd, heapCapacityEnd, size, inlineValues, CheckList_12e9ed0, FinishWithCode_12db050, ReleaseRequest_12d7840: GUESS(low)
@@ -7,7 +7,7 @@
 // Function1305bc0: from unmapped/support/FreeFunction_1305bc0.h, labelled there
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 // Obj13109a0: from unmapped/support/Obj13109a0.h, labelled there
-// ServiceRequest, Unk_03, Unk_04: from unmapped/support/ServiceRequest.h, labelled there
+// ServiceRequest, Unk_03, Unk_04, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -16,13 +16,14 @@
 
 #include "FreeFunction_1305bc0.h"
 #include "FreeFunction_13128e0.h"
+#include "ServiceResultCodes.h"
 
 // The list of values that is read out of the settings and checked; it keeps up to eight in place.
 // guess: from its constructor and the check.
 struct CheckedList12e9ed0
 {
     CheckedList12e9ed0(const CheckedList12e9ed0& a_other);  // 0x126be60, declared only
-    ~CheckedList12e9ed0();
+    ~CheckedList12e9ed0();  // declared only
 
     std::uint64_t* heapBegin;        // 00, null while the values stand in place
     std::uint64_t* heapEnd;          // 08
