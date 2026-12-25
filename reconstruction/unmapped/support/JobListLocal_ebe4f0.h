@@ -7,7 +7,7 @@
 // BSTArrayIterator_ebe4f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTArrayIterator (leaves/BSTEventSource.h): as the sibling has it
 // BSTArray_ebe4f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTArray (bscore/BSTArray.h): as the sibling has it
 // JobListLocal_ebe4f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
-// data, capacity, size, IAllocatorFunctor, Value, pCurrent, PendingA, Remaining, Initial, Counters, pad60, hDoneEvent, pad70, unkA8, padB0, unkB8, padBC, unkC4, unkC8, padCC, uiFlags, count, itemSize, minCount, frontCount, shiftCount, backCount, items, destIndex, srcIndex: GUESS(low); names chosen here
+// data, capacity, size, IAllocatorFunctor, Value, pCurrent, PendingA, Remaining, Initial, Counters, pad60, hDoneEvent, pad70, unkA8, padB0, unkB8, padBC, unkC4, unkC8, padCC, uiFlags, count, itemSize, minCount, frontCount, shiftCount, backCount, items, destIndex, srcIndex, unk60, unk70, unkB0, unkBC, unkCC: GUESS(low); names chosen here
 // allocator, index, newCapacity, aValue, apCurrent, arOther: GUESS(low); names chosen here
 #pragma once
 

@@ -2,7 +2,7 @@
 // Code origin: adapted from this project's reconstruction of 0x18cd60 (reconstruction/skyrim_shared/refs/RefValueList_18cd60.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner7d8c40, Function7d8c40, Entry7d8c40, NamedForm7d8c40, Forcer7d8c40, reference, form, forcer, state, flags, formID, a_buffer, unk00, unk04, unk18, unk21: GUESS(low) STANDIN
-// BGSSaveGameBuffer::SaveFormID: from skyrim_shared/saveload/BGSSaveGameBuffer_639a80.h, labelled there
+// BGSSaveGameBuffer::SaveFormID: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 // BSTArray, size: from skyrim_shared/refs/RefValueList_18cd60.h, labelled there
 // entries, count: GUESS(low); names chosen here
 #pragma once
