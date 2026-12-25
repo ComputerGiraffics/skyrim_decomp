@@ -7260,9 +7260,8 @@ class Bot:
         return reused
 
     def confirm_all(self, dests, checked=None):
-        """Confirm every one-function directory: a few batches on the preferred runner first, then the rest one
-        by one in parallel on the ordinary host. A directory whose kept result is current is not run again, so a
-        restarted record build carries on where it stopped. A run that never completes stops the build.
+        """Confirm every one-function directory, sharing a compile for siblings that all pass.
+        A restarted build skips current results. A run that never completes stops the build.
         Each directory is added to the set `checked` once the ordinary host is through with it."""
         reused = self.reuse_confirms(dests)
         if checked is not None:
@@ -7287,8 +7286,29 @@ class Bot:
                         checked.add(dest)
                     return
             raise Stop('record build did not complete')
+
+        def together(group):
+            try:
+                done = self.run([sys.executable, 'tools/verifier/wine_confirm.py', '--unit'], cwd=self.tree,
+                                input=json.dumps(list(map(str, group))).encode(), check=False,
+                                timeout=self.config['compare_timeout'])
+            except (Stop, subprocess.TimeoutExpired, OSError):
+                return False
+            return done.returncode == 0
+
+        # Leave existing verdicts (including failures and prefetch results) to the ordinary key check.
+        groups = collections.defaultdict(list)
+        for dest in dests:
+            groups[dest if (dest / '.confirm-done.json').is_file() else dest.parent].append(dest)
         with ThreadPoolExecutor(max_workers=self.record_workers(dests)) as pool:
-            for future in [pool.submit(confirm, dest) for dest in dests]:
+            grouped = [(pool.submit(together, group), group) for group in groups.values() if len(group) > 1]
+            singles = [pool.submit(confirm, group[0]) for group in groups.values() if len(group) == 1]
+            for run, group in grouped:
+                if not run.result():
+                    singles.extend(pool.submit(confirm, dest) for dest in group)
+                elif checked is not None:
+                    checked.update(group)
+            for future in singles:
                 future.result()
 
     def companion_symbol_changes(self, records_dir, companions):

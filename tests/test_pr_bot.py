@@ -2093,14 +2093,16 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertLess(self.calls.index(self.seen('bind.py')[0]), self.calls.index(self.seen('wine_confirm.py')[0]))
         sub = json.loads((self.task / 'confirm-0x10/task.json').read_text())
         self.assertTrue(sub['symbols'].startswith('reports/b/unit-symbols/'))
-        self.assertEqual(len(self.seen('wine_confirm.py')), 2)
+        self.assertEqual([c[2] for c in self.seen('wine_confirm.py')], ['--unit'])
 
-    def test_confirmations_run_in_parallel_after_one_batch_request_for_every_function(self):
+    def test_a_failed_unit_run_leaves_the_individual_confirmations_parallel(self):
         both = threading.Barrier(2, timeout=5)
         plain = self.fake_run
 
         def run(argv, **kw):
             if str(argv[1]).endswith('wine_confirm.py'):
+                if argv[2] == '--unit':
+                    return subprocess.CompletedProcess(argv, 1)
                 both.wait()  # passes only when the two confirmations overlap
             return plain(argv, **kw)
         self.bot.run = run

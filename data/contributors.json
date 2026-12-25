@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 7266,
-      "matched_bytes": 426152
+      "verified_matches": 7288,
+      "matched_bytes": 430586
     },
     "bastard07": {
       "handle": "bastard07",
@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3372,
-      "matched_bytes": 717395
+      "verified_matches": 3476,
+      "matched_bytes": 750345
     },
     "brekembe": {
       "handle": "brekembe",
@@ -142,8 +142,17 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 116,
-      "matched_bytes": 7530
+      "verified_matches": 277,
+      "matched_bytes": 10914
+    },
+    "godschildgaming": {
+      "handle": "godschildgaming",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 20,
+      "matched_bytes": 203
     },
     "hinkiii": {
       "handle": "hinkiii",
@@ -259,8 +268,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2394,
-      "matched_bytes": 141416
+      "verified_matches": 2405,
+      "matched_bytes": 146620
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -340,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4608,
-      "matched_bytes": 490476
+      "verified_matches": 4764,
+      "matched_bytes": 517043
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -403,8 +412,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 7007,
-      "matched_bytes": 901776
+      "verified_matches": 7109,
+      "matched_bytes": 924947
     }
   }
 }
