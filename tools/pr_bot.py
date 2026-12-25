@@ -11700,7 +11700,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             pin_now = marker_text(restart_on) if restart_on else None
             if pin_now is not None and pin_now != pin_seen:  # None: the file could not be read at this look
                 pin_seen, updates = pin_now, updates + 1
-            pinned = restart_on and not draining and pin_now != marker_at_start
+            pinned = pin_now is not None and not draining and pin_now != marker_at_start
             urgent = watcher is None or board is not None and board.hurry
             if (pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY
                     and updates < UPDATES_AT_MOST):
