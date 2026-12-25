@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing; the labels of the included headers); reads this project's Obj1328840 and Buffer128b600 units; declarations of unmapped/support/Obj1328840.h, unmapped/support/Buffer128b600.h, labelled there.
 // Code origin: adapted from this project's reconstruction of 0x1328840 (reconstruction/unmapped/support/Obj1328840.h).
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: Mid13792b0::~Mid13792b0 from this project's Obj1328840 destructor.
+// Adapted bodies: none. The destructor of Mid13792b0 has nothing of its own to do, as that of this project's Obj1328840.
 // Base13792b0, Mid13792b0, Obj13792b0, unk00008, part, unk22FF8, holder, unk23038, holder2: GUESS(low)
 // Buffer128b600: from unmapped/support/Buffer128b600.h, labelled there
 // Holder1328840: from unmapped/support/Obj1328840.h, labelled there

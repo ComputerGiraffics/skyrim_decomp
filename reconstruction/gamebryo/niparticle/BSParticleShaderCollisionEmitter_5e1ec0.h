@@ -52,7 +52,8 @@ class NiTNewInterface
 
 // NiTArray::base, NiTArray::maxSize, NiTArray::eSize, NiTArray::growBy: GUESS(low)
 // NiTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// An array that owns its element block, which was made with new[].
+// An array that owns its element block and gives it back with delete[]. Allocator is part of the array's run-time type name;
+// what is written here does not call it.
 template <class T, class Allocator>
 class NiTArray
 {

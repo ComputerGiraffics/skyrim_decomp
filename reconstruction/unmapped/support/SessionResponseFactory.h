@@ -30,7 +30,7 @@ public:
 
 // Makes a response that remembers which session it is for.
 template <class Response>
-ReleasingPtr<Response> MakeSessionResponse(SessionResponseFactory<Response>* a_factory, std::uint64_t a_sessionId)
+inline ReleasingPtr<Response> MakeSessionResponse(SessionResponseFactory<Response>* a_factory, std::uint64_t a_sessionId)
 {
     ReleasingPtr<Response> response = a_factory->MakeResponse();
     response.data->sessionId = a_sessionId;

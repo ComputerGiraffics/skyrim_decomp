@@ -5,6 +5,7 @@
 // 0x48d9d0 BGSProcedureUseIdleMarkerExecState::SaveGame
 // CI hash: 0x48d9d0 ?SaveGame@BGSProcedureUseIdleMarkerExecState@@UEAAXPEAVBGSSaveGameBuffer@@PEAX@Z
 // Adapted bodies: BGSProcedureUseIdleMarkerExecState::SaveGame, adapted from 0x46e340 as above
+// RefrPointer17ebe0: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 #include "BGSProcedureUseIdleMarkerExecState_48d9d0.h"
 
 // Writes the state to the save: its values, the target and form references, and the path object.

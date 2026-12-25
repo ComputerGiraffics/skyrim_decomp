@@ -3,7 +3,7 @@
 // Code origin: written from the pinned image listing; the destructor shape is adapted from this project's reconstruction of 0x25caa0 (unmapped/support/BGSApparatus_25caa0).
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Adapted bodies: adapted from this project's reconstruction of 0x25caa0 (unmapped/support/BGSApparatus_25caa0).
-// 0x14fb70 IngredientItem::~IngredientItem
+// 0x14fb70 IngredientItem::~IngredientItem (deleting destructor)
 // CI hash: 0x14fb70 ??_GIngredientItem@@UEAAPEAXI@Z
 #include "IngredientItem_14fb70.h"
 

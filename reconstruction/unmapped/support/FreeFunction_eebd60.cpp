@@ -2,6 +2,7 @@
 // Code origin: adapted from this project's reconstruction of 0x1c9540 (reconstruction/unmapped/support/FreeFunction_1c9540.cpp).
 // Adapted bodies: SetSize, SetAt and Functioneebd60 follow this project's reconstruction of 0x1c9540 (reconstruction/unmapped/support/FreeFunction_1c9540.cpp), which took SetSize and SetAt from the sibling's NiTArray; the label below names that first source.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00bc0000_o2.cpp:7759 (similar body: NiTArray::SetSize)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:94 (similar body: NiTArray::SetAt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:115 (similar bodies: NiTArray::Add, NiTArray::SetAtGrow)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
