@@ -4,7 +4,7 @@
 // Reader: CRASHLOGGER_PDB(59818@2026.10.24); there in an unnamed namespace
 // hkDataWorld: CRASHLOGGER_PDB(59818@2026.10.24)
 // m_parser, m_depth: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// m_world, m_scopes, m_names, m_cachedTexts, unk100, unk110, unk128, m_rootObjectName, cache, g_rootObjectName, a_stream, a_world, a_text: GUESS(low)
+// m_world, m_scopes, m_names, m_cachedTexts, unk100, unk110, unk128, m_rootObjectName, cache, g_rootObjectName, g_emptyText19bfc31, a_stream, a_world, a_text: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,7 +16,8 @@
 
 class hkDataWorld;
 
-extern const char g_rootObjectName[];  // data at 0x1a18eb8
+extern const char g_rootObjectName[];    // data at 0x1a18eb8
+extern const char g_emptyText19bfc31[];  // data at 0x19bfc31, the empty string
 
 // Reads the objects of a tagged XML file into a data world.
 class Reader
