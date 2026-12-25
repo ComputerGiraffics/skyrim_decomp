@@ -7,7 +7,10 @@
 // Labels: hkbPoseMatchingGenerator_b04b30.h.
 // Owneraa5f70::Functionaa5f70: from bshavok/Owneraa5f70.h, labelled there
 // a_rhs, kSettingsSize: GUESS(low)
+// hkbPoseMatchingGenerator, worldFromModelRotation: from bshavok/hkbPoseMatchingGenerator_b04b30.h, labelled there
 // Adapted bodies: none.
 #pragma once
+
+#include <cstddef>
 
 #include "hkbPoseMatchingGenerator_b04b30.h"

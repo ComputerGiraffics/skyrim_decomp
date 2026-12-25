@@ -7,12 +7,14 @@
 // Labels: hkbPoseMatchingGenerator_b04b30.h.
 // Owneraa5f70::Functionaa5f70: from bshavok/Owneraa5f70.h, labelled there
 // a_rhs, kSettingsSize: GUESS(low)
+// hkbPoseMatchingGenerator, worldFromModelRotation: from bshavok/hkbPoseMatchingGenerator_b04b30.h, labelled there
 // Adapted bodies: none.
 #include "hkbPoseMatchingGenerator_b04210.h"
 #include "Owneraa5f70.h"
 
 // Copies the generator: the settings, from worldFromModelRotation through mode, are taken over as one block and
 // the state of the matching starts afresh.
+// noexcept: Havok is built without exceptions.
 hkbPoseMatchingGenerator::hkbPoseMatchingGenerator(const hkbPoseMatchingGenerator& a_rhs) noexcept :
     hkbBlenderGenerator(a_rhs),
     currentMatch(-1),
