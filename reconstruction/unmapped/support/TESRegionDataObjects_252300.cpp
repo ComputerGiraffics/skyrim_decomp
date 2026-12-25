@@ -50,7 +50,8 @@ bool TESRegionDataObjects252300::Func8(TESRegionDataObjectsFile* file)
         }
 
         nodes[i] = new TESRegionNode252300(parent, &records[i]);
-        // NOTE: original tests the slot as well as its object, as the accepted 0x252550 does; guess: a slot is tested wherever it is read, like the parent's above.
+        // The node's class has its own operator new, which hands on what the engine's heap gives. That is null when the heap
+        // has no room, and then there is no node to ask for its object.
         if (nodes[i] && nodes[i]->GetObject()) {
             if (parent) {
                 parent->children->Add(nodes[i]);

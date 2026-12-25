@@ -65,7 +65,7 @@ public:
     char                                          inlineText[kInlineCapacity + 1];  // 20
 
 private:
-    // Logs one warning line through the console and the log sink, unless the channel filters it out.
+    // guess: logs one warning line to a console and to a log sink, unless the channel filters it out.
     static void LogNullText()
     {
         constexpr int kWarning = 3;

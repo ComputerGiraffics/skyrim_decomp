@@ -8,7 +8,8 @@
 // CI hash: 0x38c590 ??_GBGSBodyPartData@@UEAAPEAXI@Z
 #include "BGSBodyPartData_38c590.h"
 
-// Deletes each owned body-part entry and empties its slot.
+// Deletes each owned body-part entry and empties its slot. The form's virtual table has the same helper as a function of
+// its own (0x38b250); called through that, the form lives on, so no slot may keep a pointer to a deleted entry.
 inline void BGSBodyPartData::ClearParts()
 {
     for (std::size_t i = 0; i < 6; ++i) {

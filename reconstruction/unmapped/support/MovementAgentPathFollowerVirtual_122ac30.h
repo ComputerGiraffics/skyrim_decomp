@@ -104,7 +104,9 @@ public:
     ~MovementAgentPathFollowerVirtual() override;
     // compared: 0x122ac30 (deleting dtor)
 
-    // Takes the agent's interfaces out of the registry, when there is one, and forgets the registry.
+    // Takes the agent's interfaces out of the registry, when there is one, and forgets the registry. The agent's virtual
+    // table has the same helper as a function of its own (0x1229e70); after that call the agent lives on and can be
+    // registered again (0x1229e20 stores the next registry here).
     void Unregister()
     {
         if (registry != nullptr) {

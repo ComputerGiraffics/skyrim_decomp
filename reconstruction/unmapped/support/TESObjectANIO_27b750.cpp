@@ -6,6 +6,7 @@
 // CI hash: 0x27b750 ?Load@TESObjectANIO@@QEAA_NPEAUBGSStaticCollectionFile@@@Z
 // Adapted bodies: TESObjectANIO::Load, adapted from 0x266b80 as above
 // text: GUESS(low) STANDIN; placeholder names
+// DNBO, DIDE, DAMV, LDOM, DDOM, DSOM, TDOM, SDOM, MANB: OBSERVED; the numbers the image compares the tags with, as letters
 #include "TESObjectANIO_27b750.h"
 
 // Reads the record of an animated object from the file; a record of another type is refused.

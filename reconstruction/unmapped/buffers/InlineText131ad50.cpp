@@ -4,20 +4,24 @@
 // 0x131ad50 InlineText131ad50::Append
 // CI hash: 0x131ad50 ?Append@InlineText131ad50@@QEAAXPEBD_K@Z
 // Adapted bodies: adapted from this project's reconstruction of 0x1270740 (unmapped/buffers/InlineText1270740).
-// AppendInPlace, INLINETEXT_WARN: GUESS(low)
+// AppendInPlace, INLINETEXT_WARN, kWarningLevel: GUESS(low)
 // heapSize, oldLength, newLength, room: GUESS(low) STANDIN; placeholder names
 #include "InlineText131ad50.h"
+
+// The level the log gives to a warning.
+constexpr int kWarningLevel = 3;
 
 // A logging macro: the warning is written out at each place that reports it.
 // Logs one warning line through the console and the log sink, unless the channel filters it out.
 #define INLINETEXT_WARN(a_message)                                                          \
     do {                                                                                    \
-        if (!LogFilter_128c360(gLogChannel_20d5024, 3)) {                                   \
-            if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5024) <= 3) { \
-                LogConsole_12586a0(3, Text_1acd380, a_message);                             \
+        if (!LogFilter_128c360(gLogChannel_20d5024, kWarningLevel)) {                       \
+            if (LogConsoleEn_128c380() &&                                                   \
+                LogVerbosity_128c340(gLogChannel_20d5024) <= kWarningLevel) {               \
+                LogConsole_12586a0(kWarningLevel, Text_1acd380, a_message);                 \
             }                                                                               \
-            if (LogSinkEn_128c1a0(3, gLogChannel_20d5024)) {                                \
-                LogSink_12586e0(3, Text_1acd380, a_message);                                \
+            if (LogSinkEn_128c1a0(kWarningLevel, gLogChannel_20d5024)) {                    \
+                LogSink_12586e0(kWarningLevel, Text_1acd380, a_message);                    \
             }                                                                               \
         }                                                                                   \
     } while (0)

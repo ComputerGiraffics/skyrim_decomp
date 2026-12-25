@@ -16,7 +16,8 @@ inline void FreeLineArray(TESTopicInfo** a_array) noexcept
     MemoryManager::Instance().Deallocate(a_array, false);
 }
 
-// Deletes the topic's lines and releases their array.
+// Deletes the topic's lines and releases their array. The topic is left with no lines, because ClearData is called on it
+// afterwards and its virtual functions are still the topic's own at that point.
 inline void TESTopic::ClearTopicInfos()
 {
     // guess: stands for all entries of a line

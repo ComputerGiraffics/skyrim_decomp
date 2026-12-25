@@ -10,7 +10,9 @@
 // a_ptr, a_size: GUESS(low) STANDIN; placeholder names
 // context20, depthPriority18, flags1C, movie10, AllocMem, DialogueIMenuBase, DialogueMemCtxGuard, LoadMovie, g_dialogueMemMgr, g_dialogueScaleform: from unmapped/support/DialogueMenu_92bbe0.h, labelled there
 // kText_1981900: GUESS(low)
-// 0xcc01: OBSERVED; the value the image writes to flags1C; its meaning is not known
+// 0xcc01, 1, 0: OBSERVED; the values the image writes to flags1C, context20 and depthPriority18; their meaning is not known
+// 2, 0.0f: OBSERVED; the last two values the image passes to LoadMovie; their meaning is not known
+// 0x46: OBSERVED; the memory context the image passes to DialogueMemCtxGuard in CreateMenu
 #pragma once
 
 #include "DialogueMenu_92bbe0.h"

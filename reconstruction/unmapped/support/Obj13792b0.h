@@ -16,16 +16,16 @@
 class Base13792b0
 {
 public:
-    Base13792b0();
+    Base13792b0();  // declared only
     virtual ~Base13792b0();  // 00, declared only
 };
 
-// The middle level: owns the large block, the buffer and the first holder.
+// The middle level: a large part that is not known here, the buffer and the first holder.
 class Mid13792b0 : public Base13792b0
 {
 public:
     // Constructs the middle level.
-    Mid13792b0();
+    Mid13792b0();  // declared only
     // Releases only the members.
     ~Mid13792b0() override {}
 
