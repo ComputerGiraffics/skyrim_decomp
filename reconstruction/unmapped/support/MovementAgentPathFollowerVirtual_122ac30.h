@@ -17,7 +17,7 @@ extern const InterfaceName g_pathManagerInterfaceName;
 class MovementAgent
 {
 public:
-    virtual ~MovementAgent();
+    virtual ~MovementAgent();  // callee at 0x12200c0, declared only
 
     std::uint8_t unk08[0x10];  // 0x08
 };
@@ -25,31 +25,32 @@ public:
 class IMovementPlannerAgent
 {
 public:
-    virtual ~IMovementPlannerAgent();
+    virtual ~IMovementPlannerAgent();  // callee at 0x1215fc0, declared only
 };
 
 class IMovementPathManagerAgent
 {
 public:
-    virtual ~IMovementPathManagerAgent();
+    virtual ~IMovementPathManagerAgent();  // callee at 0x1215fc0, declared only
 };
 
 class IMovementQueryPathFollowing
 {
 public:
-    virtual ~IMovementQueryPathFollowing();
+    virtual ~IMovementQueryPathFollowing();  // callee at 0x11cc5a0, declared only
 };
 
 class IMovementSetPathFollowing : public IMovementInterface
 {
 public:
+    // Has nothing of its own to release.
     ~IMovementSetPathFollowing() override {}
 };
 
 // A shared block with its own reference count at the start.
 struct PathFollowerData
 {
-    ~PathFollowerData();
+    ~PathFollowerData();  // callee at 0x11d7300, declared only
 
     long         refCount;  // 0x00
     std::uint8_t unk04[0xAC];  // 0x04

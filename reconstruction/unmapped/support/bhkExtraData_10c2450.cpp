@@ -10,16 +10,10 @@
 // Releases every held reference and frees the array storage.
 inline void ReleaseAll(Obj10c23b0& a_array)
 {
-    SmartPtr10c23b0* current = a_array.m_data;
-    if (current) {
+    if (SmartPtr10c23b0* const items = a_array.m_data) {
         const std::uint32_t size = a_array.m_size;
-        if (size != 0) {
-            std::uint64_t count = size;
-            do {
-                current->~SmartPtr10c23b0();
-                ++current;
-                --count;
-            } while (count != 0);
+        for (std::uint32_t i = 0; i < size; ++i) {
+            items[i].~SmartPtr10c23b0();
         }
         a_array.Deallocate();
         a_array.m_size = 0;

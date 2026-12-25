@@ -36,7 +36,7 @@ struct Handle14e2d20 : Objeb1100
     void* value = nullptr;  // 00
 };
 
-// An object with two names and a set of scratch tables.
+// Guess from its members: an object with two names and a set of scratch tables.
 class Owner14e2d20
 {
 public:

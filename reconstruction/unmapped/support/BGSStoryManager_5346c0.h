@@ -1,8 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; what is labelled there in the included bscore/MemoryManager.h, among it community declarations and Fallout 4 (FO4) PDB names; main's skyrim_shared/quest/BGSStoryEventManager_36dc90.h, skyrim_shared/audio/Owner532f30.h, bscore/Unlock118990.h, unmapped/support/FreeFunction_533630.h, unmapped/leaves/Unk5331e0_5331e0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BGSStoryManager_5346c0::AddLogEntry.
-// NodePassed, UnfilledAliases, TimedOutEvent, MaxQuests, QuestPassed, FinishedEvent, NodeFailed, QuestFailed, RunOnce, StartEvent, WaitingForReset, TimedOutAliases, cbuf, cparentDashes, depth, parent, i, peventbuf, eventData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp
-// BGSStoryManager_5346c0::AddLogEntry, BSLog_5346c0, LOG_ENTRY_TYPE, GetFormEditorID, WriteEntry, pLog, eventID, eventIndex, pParent, aeType, apEvent, apForm, apParentForm, abConsumedEvent, afTimePassed, afTimeUntilReset: GUESS(low); the sibling's words, in a class named here
+// AddLogEntry, NodePassed, UnfilledAliases, TimedOutEvent, MaxQuests, QuestPassed, FinishedEvent, NodeFailed, QuestFailed, RunOnce, StartEvent, WaitingForReset, TimedOutAliases, cbuf, cparentDashes, depth, parent, i, peventbuf, eventData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp
+// BSLog_5346c0, LOG_ENTRY_TYPE, GetFormEditorID, WriteEntry, pLog, eventID, eventIndex, pParent, aeType, apEvent, apForm, apParentForm, abConsumedEvent, afTimePassed, afTimeUntilReset: GUESS(low); the sibling's words, in a class named here
 // BGSStoryManager_5346c0, BGSStoryEvent_5346c0, BGSStoryManagerTreeForm_5346c0, BGSStoryManagerNodeBase_5346c0: STANDIN GUESS(low); partial views of the classes of those names: what the code uses
 // a_size, a_memory, unk00, unk08, unk10, unk14, unk18, unk20, unk28, unk30, unk38, unk40, unk42, g_flag2_5346c0, g_value_20b3b28, Unk_00 to Unk_31: GUESS(low); names chosen here
 // Function118990, Unlock118990: from bscore/Unlock118990.h; Function532f30, Owner532f30: from skyrim_shared/audio/Owner532f30.h; BGSStoryEventManager, registeredEvents: from skyrim_shared/quest/BGSStoryEventManager_36dc90.h; Function5331e0, Unk5331e0, ValueEntry5331e0, named: from unmapped/leaves/Unk5331e0_5331e0.h; Function533630: from unmapped/support/FreeFunction_533630.h; Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
@@ -118,7 +118,7 @@ struct BSLog_5346c0
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
     static void operator delete(void* a_memory, std::size_t a_size);  // external: 0x15a743c
 
-    // Opens the log file of that name.
+    // Guess from its texts: opens a log file.
     BSLog_5346c0(const char *, const char *, bool, std::uint32_t, std::uint32_t);
     // Adds one line to the log.
     bool WriteEntry(const char *, bool);

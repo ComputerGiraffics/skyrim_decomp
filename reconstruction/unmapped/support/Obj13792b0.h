@@ -17,7 +17,7 @@ class Base13792b0
 {
 public:
     Base13792b0();
-    virtual ~Base13792b0();  // 00
+    virtual ~Base13792b0();  // 00, declared only
 };
 
 // The middle level: owns the large block, the buffer and the first holder.

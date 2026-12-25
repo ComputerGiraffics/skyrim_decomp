@@ -79,3 +79,5 @@ public:
     TESObjectANIOText unloadEvent;  // 60
 };
 static_assert(offsetof(TESObjectANIO, unloadEvent) == 0x60, "TESObjectANIO::unloadEvent offset");
+static_assert(offsetof(TESObjectANIOOps, bounds) == 0x130, "TESObjectANIOOps::bounds offset");
+static_assert(offsetof(TESObjectANIOOps, setEditorID) == 0x198, "TESObjectANIOOps::setEditorID offset");

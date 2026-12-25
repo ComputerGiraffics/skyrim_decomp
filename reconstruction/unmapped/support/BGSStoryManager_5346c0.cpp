@@ -6,11 +6,12 @@
 // CI hash: 0x5346c0 ?AddLogEntry@BGSStoryManager_5346c0@@QEAAXW4LOG_ENTRY_TYPE@1@PEBUBGSStoryEvent_5346c0@@PEAVBGSStoryManagerTreeForm_5346c0@@PEAVBGSStoryManagerNodeBase_5346c0@@_NMM@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_e_f4.cpp:103
 // Adapted bodies: BGSStoryManager_5346c0::AddLogEntry, from src/f4staging/f4blk_1407e0000_e_f4.cpp (0x1407eebe0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// AddLogEntry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); its name and its body
 #include "BGSStoryManager_5346c0.h"
 
 namespace
 {
-// Turns days into hours.
+// Guess from its value: the hours of a day.
 // kHour: GUESS(low)
 constexpr float kHour = 24.0f;
 }

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // bhkExtraData: EXE_RTTI
 // bhkExtraData::bones, ReleaseAll, a_array: GUESS(low)
-// count, current, size: GUESS(low) STANDIN; placeholder names
+// i, items, size: GUESS(low) STANDIN; placeholder names
 // NiExtraData: from unmapped/support/bhkRagdollTemplate_109e660.h, labelled there
 // Deallocate, Obj10c23b0, SmartPtr10c23b0, m_data, m_size: from unmapped/support/Obj10c23b0.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there

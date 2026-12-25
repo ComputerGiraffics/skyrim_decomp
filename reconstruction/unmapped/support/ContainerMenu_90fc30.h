@@ -15,7 +15,7 @@ extern const char g_containerMenuName90fc30[];
 extern const char g_containerMenuRoot90fc30[];
 void RefreshContainer90fc30();
 
-// The menu that moves items between the player and a container.
+// Guess from its name: the menu that moves items between the player and a container.
 class ContainerMenu : public GiftMenuBase
 {
 public:

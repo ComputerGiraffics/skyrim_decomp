@@ -18,19 +18,21 @@ extern const InterfaceName g_goalInterfaceName;
 class IMovementSetGoal : public IMovementInterface
 {
 public:
+    // Has nothing of its own to release.
     ~IMovementSetGoal() override {}
 };
 
 class IMovementQueryPathingState : public IMovementInterface
 {
 public:
+    // Has nothing of its own to release.
     ~IMovementQueryPathingState() override {}
 };
 
 // What a shared pathing block holds after its count.
 struct PathingRecords
 {
-    ~PathingRecords();
+    ~PathingRecords();  // callee at 0x71c030, declared only
 
     std::uint64_t unk00;  // 0x00
 };

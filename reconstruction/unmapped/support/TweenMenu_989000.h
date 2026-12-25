@@ -47,7 +47,7 @@ public:
         depthPriority18 = 0;
     }
 
-    ~TweenMenu() override;
+    ~TweenMenu() override;  // declared only
 
     static DialogueIMenuBase* CreateMenu();
 

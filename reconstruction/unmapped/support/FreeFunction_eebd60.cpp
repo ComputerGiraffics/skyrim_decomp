@@ -1,6 +1,6 @@
 // Source exposure: mixed (the sibling decompilation; the pinned image listing).
 // Code origin: adapted from this project's reconstruction of 0x1c9540 (reconstruction/unmapped/support/FreeFunction_1c9540.cpp).
-// Adapted bodies: SetSize, SetAt and Functioneebd60, adapted from this project's reconstruction of 0x1c9540 (reconstruction/unmapped/support/FreeFunction_1c9540.cpp).
+// Adapted bodies: SetSize, SetAt and Functioneebd60 follow this project's reconstruction of 0x1c9540 (reconstruction/unmapped/support/FreeFunction_1c9540.cpp), which took SetSize and SetAt from the sibling's NiTArray; the label below names that first source.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:94 (similar body: NiTArray::SetAt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:115 (similar bodies: NiTArray::Add, NiTArray::SetAtGrow)

@@ -16,7 +16,7 @@
 class Item14d1d0
 {
 public:
-    virtual ~Item14d1d0();  // 00
+    virtual ~Item14d1d0();  // 00, declared only
 };
 
 // The bytes in front of the list.
