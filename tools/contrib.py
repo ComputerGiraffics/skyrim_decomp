@@ -378,6 +378,20 @@ def git(ctx, *args, check=True, cwd=None):
     return proc.stdout.strip()
 
 
+def git_push(ctx, remote, refspec):
+    """git push that first asks the server which commits it has.
+
+    A push otherwise compares only branch tips. Once main has moved past the last fetch no tip is known here,
+    and git uploads the whole history, hundreds of megabytes, for a change of a few files.
+    """
+    count = int(ctx.env.get('GIT_CONFIG_COUNT') or 0)
+    env = {**ctx.env, 'GIT_CONFIG_COUNT': str(count + 1), f'GIT_CONFIG_KEY_{count}': 'push.negotiate',
+           f'GIT_CONFIG_VALUE_{count}': 'true'}
+    proc = ctx.run(['git', 'push', remote, refspec], cwd=ctx.repo, env=env, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise Stop(USAGE, f'git push {remote} {refspec} failed: {proc.stderr.strip()[:300]}')
+
+
 PATHS_PER_CALL = 100  # keeps one command line well under the 32,767 characters Windows allows (#3313)
 
 
@@ -5369,7 +5383,7 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
     if (submit_branch(ctx, allow_default=not internal) != branch
             or git(ctx, 'rev-parse', pushed + '^{tree}') != index_tree):
         raise Stop(USAGE, 'branch or committed tree changed after preflight; inspect the commit before retrying')
-    git(ctx, 'push', push, f'{pushed}:refs/heads/{branch}')
+    git_push(ctx, push, f'{pushed}:refs/heads/{branch}')
     for tdir_i, task_i in picked:
         task_i['contrib']['submitted'] = branch
         (tdir_i / 'task.json').write_text(json.dumps(task_i, indent=2) + '\n')
