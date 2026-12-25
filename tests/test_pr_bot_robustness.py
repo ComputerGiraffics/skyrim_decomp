@@ -10,6 +10,7 @@ import sys
 import tempfile
 import threading
 import time
+import types
 import unittest
 from unittest import mock
 
@@ -1064,6 +1065,12 @@ class RecordRebindTests(WorkDir):
 
 
 class PoolTests(WorkDir):
+    def setUp(self):
+        super().setUp()
+        spacing = mock.patch.object(pr_bot, 'UPDATE_EVERY', 0)  # a new pin restarts the bot at once, unless a test says otherwise
+        spacing.start()
+        self.addCleanup(spacing.stop)
+
     class PoolBot(FakeBot):
         def close_done_claims(self):
             return ([], [])
@@ -1431,6 +1438,55 @@ class PoolTests(WorkDir):
         self.assertEqual(pr_bot.poll(bot, 0, workers=1, sleep=sleep, restart_on=marker), 0)
         # One slot, one PR started before the pin changed; the other never started and the loop ended by itself.
         self.assertEqual(len(calls), 1)
+
+    def pinned_while_busy(self, board=None, step=60.0, watcher=types.SimpleNamespace(check=lambda: 'current')):
+        """The PRs taken by a bot whose PR 1 runs while a new revision is pinned at the first tick."""
+        marker = Path(tempfile.mkdtemp()) / 'pin'
+        marker.write_text('old')
+        release, first = threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        now, listing, taken, ticks = [0.0], [1], [], []
+
+        def arrived(pr, tree):
+            taken.append(pr['number'])
+            if pr['number'] == 1:
+                first.set()
+                release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(*listing), arrived)
+        bot.work.mkdir(parents=True, exist_ok=True)
+
+        def sleep(seconds):
+            ticks.append(1)
+            first.wait(5)
+            if len(ticks) == 1:
+                marker.write_text('new')
+                listing.append(2)
+            if len(ticks) == 6:
+                release.set()
+                listing.clear()
+            now[0] += step
+            self.assertLess(len(ticks), 500)
+            time.sleep(0.02)
+        with mock.patch.object(pr_bot, 'UPDATE_EVERY', 3600):
+            self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=sleep, restart_on=marker, board=board, watcher=watcher,
+                                         clock=lambda: now[0]), 0)
+        return sorted(set(taken))  # the stand-in never settles a PR, so PR 2 is taken again each tick
+
+    def test_a_busy_bot_keeps_taking_prs_after_a_new_pin_and_restarts_when_none_runs(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(self.pinned_while_busy(), [1, 2])
+        self.assertEqual(out.getvalue().count('restarting onto it when no PR is running'), 1)
+
+    def test_a_busy_bot_that_ran_long_enough_restarts_onto_a_new_pin(self):
+        self.assertEqual(self.pinned_while_busy(step=3600.0), [1])
+
+    def test_a_pin_that_an_operator_wrote_does_not_wait_for_the_spacing(self):
+        self.assertEqual(self.pinned_while_busy(watcher=None), [1])
+
+    def test_an_update_command_does_not_wait_for_the_spacing(self):
+        board = types.SimpleNamespace(hurry=True, restart=False, due=lambda: False, end=lambda why: None,
+                                      keep_work=lambda: None)
+        self.assertEqual(self.pinned_while_busy(board), [1])
 
     def test_a_watcher_that_pins_a_new_revision_stops_the_loop_without_waiting_for_the_hourly_restart(self):
         marker = Path(tempfile.mkdtemp()) / 'pin'

@@ -22,7 +22,6 @@ import copy
 from datetime import datetime, timezone
 import hashlib
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -130,7 +129,7 @@ def build_match_record(root, task_dir, ci_run, out):
     inventory = {f['rva']: f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == task['build_id']}
     if fn['rva'] not in inventory:
         # A function claimed without an inventory entry is validated as the entry record.apply will add.
-        fresh = claimable.resolve(root, task['build_id'], fn['rva'], set(inventory), private_table(root, [fn['rva']]))
+        fresh = claimable.resolve(root, task['build_id'], fn['rva'], set(inventory))
         ci_confirmation.require(fresh is not None, 'function is in neither the inventory nor the published target list')
         inventory[fn['rva']] = fresh
     dest = Path(out) / task['build_id'] / f'0x{fn["rva"]:x}.json'
@@ -193,12 +192,6 @@ def build_carried_record(root, build_id, rva, out, note):
     finally:
         scratch.unlink(missing_ok=True)
     return dest
-
-
-def private_table(root, rvas):
-    """The private function table's rows of `rvas` when this host has one; None means the published bounds alone."""
-    import claimable
-    return claimable.load_table(os.environ.get('SR_FUNCTION_TABLE') or Path(root) / '.local/analysis/functions.jsonl', rvas)
 
 
 def _write_json(path, value):
@@ -281,7 +274,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             # Published bounds make a function claimable without bulk mapping; its entry is made here,
             # and only if the validator then accepts the match.
             if published is None:
-                published = claimable.resolve_many(root, build_id, set(rvas) - set(by_rva), private_table(root, rvas))
+                published = claimable.resolve_many(root, build_id, set(rvas) - set(by_rva))
             fn = published.get(rva)
             if fn is None:
                 out['refused'][rva] = 'not in inventory'
