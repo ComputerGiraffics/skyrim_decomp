@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaSkeleton_bf2d40: EXE_RTTI STANDIN; hkaSkeleton in the image, whose merged headers do not have the members used here
-// name, hkaBone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// parentIndices, bones, referencePose: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkaBone, parentIndices, bones, referencePose: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>
