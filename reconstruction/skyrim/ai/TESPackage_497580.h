@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the choice of the location and the package data views follow TESPackage::GetLocationRadius in the merged skyrim/ai/TESPackage_49e750.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESPackage, TESPackageData: EXE_RTTI STANDIN; declared again because no merged header has all the members the location test reads
-// PACKAGE_DATA, packFlags, packType, packData, data, packLoc, PACKAGE_PROCEDURE_TYPE, kFind, kFollow, kEscort, kEat, kUseItemAt, kAmbush, kSandbox, kDialogue, kUseWeapon, kFind2, kInGameDialogue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image reads the type as a signed byte, CommonLibSSE-NG has it unsigned; declared again because of that type
+// PACKAGE_DATA, packFlags, packType, packData, data, packLoc, PACKAGE_PROCEDURE_TYPE, kFind, kFollow, kEscort, kEat, kUseItemAt, kAmbush, kSandbox, kDialogue, kUseWeapon, kFind2, kInGameDialogue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image reads the type as a signed byte, CommonLibSSE-NG has it unsigned, as the merged TESPackage_499a90.h does with a signed one; declared again because that header declares TESPackage too
 // TESPackage::Function497580, TESPackage::GetProcedureDataPointer: GUESS(low); the names of the merged unit TESPackage_4972b0.h
 // PackageDataLocationAt08, PackageDataLocationAt10, PackageDataLocationAt18, location, unk05, unk08, unk10, unk00, unk2C: STANDIN GUESS(low); the views of the merged unit TESPackage_49e750.h
 // GetType, GetDataLocation, type, kLocationType7: GUESS(low)

@@ -10,31 +10,18 @@
 // ResourceSlot::lib, ResourceSlot::state, ResourceSlot::resource, ResourceSlot::key, ResourceSlot::errorMessage, ResourceSlot::resolveComplete, ResourceSlot::ResolveState, kInProgress, kSuccess, kFail: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxResourceWeakLib, GFxResourceKey, GFxResourceKey::KeyInterface, KeyInterface::~KeyInterface, KeyInterface::AddRef, KeyInterface::Release, a_data, GString, GEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GFxResourceKey and GString are declared again because the merged headers that have them bring another GFxResource or another string
 // GString::DataDesc, DataDesc::capacity, DataDesc::refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ResourceTable, ResourceTable::entries, SectionLock, CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: STANDIN GUESS(low); declared again because the merged GFxResourceWeakLib.h, which has them, also defines the ResourceSlot named above
+// ResourceTable, ResourceTable::entries, SectionLock: STANDIN GUESS(low); declared again because the merged GFxResourceWeakLib.h, which has them, also defines the ResourceSlot named above
+// CriticalSection, EnterCriticalSection, LeaveCriticalSection: from bscore/BSThread_ce3fe0.h, labelled there
 // GFxResourceWeakLib::resourceLock, GFxResourceWeakLib::resources: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxResourceKey::~GFxResourceKey, pKeyInterface, hKeyData, GString::~GString, GString::GetData, kFlagMask, textBits, stringData, GEvent::~GEvent, ResourceTable::Remove, SectionLock::SectionLock, SectionLock::~SectionLock, held, section, EnterCriticalSection, LeaveCriticalSection, ResourceSlot::ResourceSlot, unk00, a_slotKey: GUESS(low)
+// GFxResourceKey::~GFxResourceKey, pKeyInterface, hKeyData, GString::~GString, GString::GetData, kFlagMask, textBits, stringData, GEvent::~GEvent, ResourceTable::Remove, SectionLock::SectionLock, SectionLock::~SectionLock, held, section, ResourceSlot::ResourceSlot, unk00, a_slotKey: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+#include "../../bscore/BSThread_ce3fe0.h"
 #include "../../bscore/MemoryContextImpl_d7d810.h"
-
-// The lock of the Windows library.
-struct CriticalSection
-{
-    void*         debugInfo;       // 00
-    std::int32_t  lockCount;       // 08
-    std::int32_t  recursionCount;  // 0C
-    void*         owningThread;    // 10
-    void*         lockSemaphore;   // 18
-    std::uint64_t spinCount;       // 20
-};
-static_assert(sizeof(CriticalSection) == 0x28, "CriticalSection size");
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* section);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection* section);
 
 // A counted resource; only its release is used here.
 class GFxResource

@@ -29,7 +29,7 @@ Request1359b30::Request1359b30(std::uint32_t a_number, const Input13599a0& a_inp
 // Starts the request with the path made from a_input and sets the usual headers.
 Request137f8a0::Request137f8a0(const Input137f980& a_input, RequestCallback<Reply137f7f0>&& a_callback) :
     // const_cast: the merged WebRequest takes the path as a plain void pointer.
-    WebRequest<Reply137f7f0>(kMethod12, const_cast<char*>(TextOf13560f0(MakePath1380320(a_input))), kPriority0, std::move(a_callback), false, false)
+    WebRequest<Reply137f7f0>(kMethod18, const_cast<char*>(TextOf13560f0(MakePath1380320(a_input))), kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);
 }

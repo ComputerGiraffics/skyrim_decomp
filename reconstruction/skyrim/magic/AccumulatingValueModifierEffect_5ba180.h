@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AccumulatingValueModifierEffect: EXE_RTTI; the class whose virtual table the new object gets
 // ActiveEffect, ValueModifierEffect, MagicTarget, MagicItem, EffectSetting, Function4220b0: from skyrim/magic/ValueModifierEffect_5ba0c0.h; MemoryManager: from bscore/MemoryManager.h; AutoMemContext: from bscore/AutoMemContext.h; all labelled there
-// EffectItem, EffectItem::GetMagnitude: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the callee at 0x1488a0, declared as in the merged unit 0x5ba0c0; EffectItem is declared again because no merged header has the callee as a member
+// EffectItem, EffectItem::GetMagnitude: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the callee at 0x1488a0, declared as in the merged unit 0x5ba0c0; EffectItem is declared again because the merged headers do not have the callee on it; skyrim_shared/magic/Effect_1488a0.h has it on Effect
 // CreateAccumulatingValueModifierEffect, kEffectMemoryContext, operator new, a_size, a_target, a_spell, a_item, context, scale, skill, setting: GUESS(low)
 // Adapted bodies: AccumulatingValueModifierEffect::AccumulatingValueModifierEffect from the merged skyrim/magic/ValueModifierEffect_5ba0c0.cpp
 #pragma once

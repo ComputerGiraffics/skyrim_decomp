@@ -1,83 +1,85 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
-// Code origin: written from the pinned image listing; the bounds test follows the merged Function1611be0 in unmapped/support/FreeFunction_1611be0.cpp
+// Source exposure: mixed (the pinned image listing; its run-time type information; names from CommonLibSSE-NG, the CrashLogger PDB and the Fallout 4 program database through the included headers).
+// Code origin: written from the pinned image listing; OfflineLoadOrder has the members of the merged skyrim/interface/OfflineLoadOrder.h
 // SPDX-License-Identifier: CC0-1.0
 // 0x15def90 OfflineLoadOrder::HitTest
-// CI hash: 0x15def90 ?HitTest@OfflineLoadOrder@@UEAA_NAEBUUIPoint@@AEAUUIHitResult@@@Z
+// CI hash: 0x15def90 ?HitTest@OfflineLoadOrder@@UEAA_NAEBUUIPoint@@PEAUUIHit@@@Z
 // 0x15f6600 LoadOrder::HitTest
-// CI hash: 0x15f6600 ?HitTest@LoadOrder@@UEAA_NAEBUUIPoint@@AEAUUIHitResult@@@Z
+// CI hash: 0x15f6600 ?HitTest@LoadOrder@@UEAA_NAEBUUIPoint@@PEAUUIHit@@@Z
 // Adapted bodies: ContainsPoint, from the bounds test of Function1611be0 in unmapped/support/FreeFunction_1611be0.cpp
+// ContainsPoint, a_bounds: GUESS(low)
 #include "OfflineLoadOrder_15def90.h"
 
-// Says whether the point lies inside the element's rectangle, its edges included.
-inline bool ContainsPoint(const UI_element& element, const UIPoint& point)
+// Says whether the point lies inside the rectangle, its edges included. The merged UIRect::Contains asks the same with other
+// comparisons, which differ for a coordinate that is not a number.
+inline bool ContainsPoint(const UIRect& a_bounds, const UIPoint& a_point)
 {
-    return !(point.x > element.right) && point.x >= element.left &&
-           !(point.y > element.bottom) && point.y >= element.top;
+    return !(a_point.x > a_bounds.right) && a_point.x >= a_bounds.left &&
+           !(a_point.y > a_bounds.bottom) && a_point.y >= a_bounds.top;
 }
 
 // Asks the panels of the page in turn for a hit; the page itself is the hit when none of them takes it. A point outside
 // the page leaves no element in the result.
-bool OfflineLoadOrder::HitTest(const UIPoint& point, UIHitResult& result)
+bool OfflineLoadOrder::HitTest(const UIPoint& a_point, UIHit* a_hit)
 {
-    if (!ContainsPoint(*this, point)) {
-        result.hitElement = nullptr;
-        result.hitKind = kHitNothing;
+    if (!ContainsPoint(bounds, a_point)) {
+        a_hit->element = nullptr;
+        a_hit->kind = kPlainKind;
         return false;
     }
     if (usesOtherPanel) {
-        if (otherPanel->HitTest(point, result)) {
+        if (otherPanel->HitTest(a_point, a_hit)) {
             return true;
         }
-    } else if (defaultPanel->HitTest(point, result)) {
-        result.unk10 = kHitDefaultPanel;
+    } else if (bar->HitTest(a_point, a_hit)) {
+        a_hit->unk10 = kHitBar;
         return true;
     }
-    if (entryList->Function1602a20(point, result)) {
+    if (Function1602a20(list, a_point, a_hit)) {
         return true;
     }
     if (!usesOtherPanel) {
-        if (sidePanel->HitTest(point, result)) {
-            result.unk10 = kHitSidePanel;
+        if (description->HitTest(a_point, a_hit)) {
+            a_hit->unk10 = kHitSidePanel;
             return true;
         }
-        if (entryList->HitTest(point, result)) {
+        if (list->HitTest(a_point, a_hit)) {
             return true;
         }
     }
-    result.hitElement = this;
-    result.hitKind = kind;
+    a_hit->element = this;
+    a_hit->kind = kind;
     return true;
 }
 
 // The same test as in OfflineLoadOrder, for the page with the panels at other offsets.
-bool LoadOrder::HitTest(const UIPoint& point, UIHitResult& result)
+bool LoadOrder::HitTest(const UIPoint& a_point, UIHit* a_hit)
 {
-    if (!ContainsPoint(*this, point)) {
-        result.hitElement = nullptr;
-        result.hitKind = kHitNothing;
+    if (!ContainsPoint(bounds, a_point)) {
+        a_hit->element = nullptr;
+        a_hit->kind = kPlainKind;
         return false;
     }
     if (usesOtherPanel) {
-        if (otherPanel->HitTest(point, result)) {
+        if (otherPanel->HitTest(a_point, a_hit)) {
             return true;
         }
-    } else if (defaultPanel->HitTest(point, result)) {
-        result.unk10 = kHitDefaultPanel;
+    } else if (bar->HitTest(a_point, a_hit)) {
+        a_hit->unk10 = kHitBar;
         return true;
     }
-    if (entryList->Function1602a20(point, result)) {
+    if (Function1602a20(list, a_point, a_hit)) {
         return true;
     }
     if (!usesOtherPanel) {
-        if (sidePanel->HitTest(point, result)) {
-            result.unk10 = kHitSidePanel;
+        if (sidePanel->HitTest(a_point, a_hit)) {
+            a_hit->unk10 = kHitSidePanel;
             return true;
         }
-        if (entryList->HitTest(point, result)) {
+        if (list->HitTest(a_point, a_hit)) {
             return true;
         }
     }
-    result.hitElement = this;
-    result.hitKind = kind;
+    a_hit->element = this;
+    a_hit->kind = kind;
     return true;
 }

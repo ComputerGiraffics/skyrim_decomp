@@ -14,9 +14,6 @@
 #include <cstddef>
 #include <cstdint>
 
-#include <cstddef>
-#include <cstdint>
-
 #include "../../skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 #include "FreeFunction_4547c0.h"
 
@@ -71,7 +68,7 @@ class BGSPackageDataObjectList : public BGSNamedPackageData<IAITarget>
 {
 };
 
-// A list of package data with a number for each entry. Its merged headers have no constructor and no destructor.
+// A list of package data with a number for each entry. Declared again: the merged headers of the class lack the callee at 0x44c300 or the typed members.
 class BGSPackageDataList
 {
 public:

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the image's run-time type information; CrashLogger PDB names; community declarations; sibling source f3_decomp and fnv_decomp through the included header; the pinned image listing).
-// Code origin: written from the pinned image listing; the body follows Function4547c0 in the merged unit unmapped/support/FreeFunction_4547c0, whose table and scope classes are used.
+// Code origin: written from the pinned image listing; the body follows Function4547c0 in the merged unit unmapped/support/FreeFunction_4547c0, whose table classes are used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x4524f0 Function4524f0
 // CI hash: 0x4524f0 ?Function4524f0@@YAXPEAVTESObjectREFR@@@Z

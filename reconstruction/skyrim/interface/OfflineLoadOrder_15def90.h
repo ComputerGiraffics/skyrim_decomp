@@ -1,70 +1,62 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
-// Code origin: written from the pinned image listing; the bounds test follows the merged Function1611be0 in unmapped/support/FreeFunction_1611be0.cpp
+// Source exposure: mixed (the pinned image listing; its run-time type information; names from CommonLibSSE-NG, the CrashLogger PDB and the Fallout 4 program database through the included headers).
+// Code origin: written from the pinned image listing; OfflineLoadOrder has the members of the merged skyrim/interface/OfflineLoadOrder.h
 // SPDX-License-Identifier: CC0-1.0
-// OfflineLoadOrder, LoadOrder: EXE_RTTI STANDIN; the classes whose tables hold the two functions, in slot 0x4
-// EntryList15def90: STANDIN GUESS(low); the class of the element at 0x68 is not known, only that it has the hit test slot and the function at 0x1602a20
-// EntryList15def90::Function1602a20: GUESS(low); the callee at 0x1602a20, whose merged unit names no owner either
-// OfflineLoadOrder::HitTest, LoadOrder::HitTest: GUESS(low); named after the same slot in UI_bar_1606cc0.h
-// ContainsPoint, element, point, result, kHitDefaultPanel, kHitSidePanel, kHitNothing, defaultPanel, unk60, entryList, unk70, usesOtherPanel, unk75, unk88, unk89, sidePanel, unkA0, otherPanel: GUESS(low); offsets from the image, purposes guessed from the hit test
-// UI_element, UI_element::HitTest, UIPoint, UIHitResult: from UI_bar_1606cc0.h, labelled there
-// OfflineLoadOrder and LoadOrder are declared again: the merged headers for their destructors (0x122050, 0x15e0550, 0x1330c0, 0x15f7a00) have no slot 0x4 and leave the members that it reads untyped.
+// OfflineLoadOrder, LoadOrder: EXE_RTTI STANDIN; the classes whose tables hold the two functions, in slot 0x4. Declared again: the merged OfflineLoadOrder.h ends before the panel at 0x90 and has a plain number at 0x74; the merged headers of LoadOrder, LoadOrder_1330c0.h and LoadOrder_15f7a00.h, have no slot 0x4 and leave the members read here untyped
+// OfflineLoadOrder::HitTest, list, focus, unk78, description: GUESS(low); as in the merged OfflineLoadOrder.h
+// LoadOrder::HitTest, usesOtherPanel, unk75, unk88, otherPanel, unk70, unk89, sidePanel, unkA0, kHitBar, kHitSidePanel: GUESS(low); offsets from the image, purposes guessed from the hit test
+// Function1602a20, a_list, a_point, a_hit: GUESS(low); the callee at 0x1602a20, whose merged unit names no owner either
+// UI_page, bar, manager, UI_element, UIPoint, UIHit, LoadOrderBox, DescriptionBox: from the headers included below, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "UI_bar_1606cc0.h"
+#include "DescriptionBox.h"
+#include "LoadOrderBox.h"
+#include "UI_page.h"
 
-// What a page writes into UIHitResult::unk10 for a hit on one of its panels, and into hitKind for no hit at all.
-constexpr std::uint32_t kHitDefaultPanel = 1;
-constexpr std::uint32_t kHitSidePanel = 3;
-constexpr std::int32_t  kHitNothing = 0x10;
+// What a page writes into UIHit::unk10 for a hit on its bar or on the panel at its side.
+constexpr std::int32_t kHitBar = 1;
+constexpr std::int32_t kHitSidePanel = 3;
 
-// The element that presumably shows the plugin entries of a load order page.
-class EntryList15def90 : public UI_element
+// guess: a second hit test of the list. A free function, because the included LoadOrderBox.h does not declare it.
+bool Function1602a20(LoadOrderBox* a_list, const UIPoint& a_point, UIHit* a_hit);  // callee at 0x1602a20
+
+// The load order page while the online store is out of reach.
+class OfflineLoadOrder : public UI_page
 {
 public:
-    bool Function1602a20(const UIPoint& point, UIHitResult& result);  // callee at 0x1602a20
-};
+    bool HitTest(const UIPoint& a_point, UIHit* a_hit) override;  // compared: 0x15def90
 
-class OfflineLoadOrder : public UI_element
-{
-public:
-    bool HitTest(const UIPoint& point, UIHitResult& result) override;  // compared: 0x15def90
-
-    UI_element*       defaultPanel;    // 58
-    std::uint64_t     unk60;           // 60
-    EntryList15def90* entryList;       // 68
-    std::uint32_t     unk70;           // 70
-    bool              usesOtherPanel;  // 74
-    std::uint8_t      unk75[0xB];      // 75
-    UI_element*       sidePanel;       // 80
-    std::uint64_t     unk88;           // 88
-    UI_element*       otherPanel;      // 90
+    LoadOrderBox*   list;            // 68
+    std::int32_t    focus;           // 70
+    bool            usesOtherPanel;  // 74
+    std::uint8_t    unk75[0x3];      // 75
+    std::uint64_t   unk78;           // 78
+    DescriptionBox* description;     // 80
+    std::uint64_t   unk88;           // 88
+    UI_element*     otherPanel;      // 90
 };
-static_assert(offsetof(OfflineLoadOrder, defaultPanel) == 0x58, "OfflineLoadOrder::defaultPanel offset");
-static_assert(offsetof(OfflineLoadOrder, entryList) == 0x68, "OfflineLoadOrder::entryList offset");
+static_assert(offsetof(OfflineLoadOrder, list) == 0x68, "OfflineLoadOrder::list offset");
 static_assert(offsetof(OfflineLoadOrder, usesOtherPanel) == 0x74, "OfflineLoadOrder::usesOtherPanel offset");
-static_assert(offsetof(OfflineLoadOrder, sidePanel) == 0x80, "OfflineLoadOrder::sidePanel offset");
+static_assert(offsetof(OfflineLoadOrder, description) == 0x80, "OfflineLoadOrder::description offset");
 static_assert(offsetof(OfflineLoadOrder, otherPanel) == 0x90, "OfflineLoadOrder::otherPanel offset");
 
-class LoadOrder : public UI_element
+// The load order page.
+class LoadOrder : public UI_page
 {
 public:
-    bool HitTest(const UIPoint& point, UIHitResult& result) override;  // compared: 0x15f6600
+    bool HitTest(const UIPoint& a_point, UIHit* a_hit) override;  // compared: 0x15f6600
 
-    UI_element*       defaultPanel;    // 58
-    std::uint64_t     unk60;           // 60
-    EntryList15def90* entryList;       // 68
-    std::uint64_t     unk70[0x3];      // 70
-    bool              usesOtherPanel;  // 88
-    std::uint8_t      unk89[0xF];      // 89
-    UI_element*       sidePanel;       // 98
-    std::uint64_t     unkA0;           // A0
-    UI_element*       otherPanel;      // A8
+    LoadOrderBox* list;            // 68
+    std::uint64_t unk70[0x3];      // 70
+    bool          usesOtherPanel;  // 88
+    std::uint8_t  unk89[0xF];      // 89
+    UI_element*   sidePanel;       // 98
+    std::uint64_t unkA0;           // A0
+    UI_element*   otherPanel;      // A8
 };
-static_assert(offsetof(LoadOrder, defaultPanel) == 0x58, "LoadOrder::defaultPanel offset");
-static_assert(offsetof(LoadOrder, entryList) == 0x68, "LoadOrder::entryList offset");
+static_assert(offsetof(LoadOrder, list) == 0x68, "LoadOrder::list offset");
 static_assert(offsetof(LoadOrder, usesOtherPanel) == 0x88, "LoadOrder::usesOtherPanel offset");
 static_assert(offsetof(LoadOrder, sidePanel) == 0x98, "LoadOrder::sidePanel offset");
 static_assert(offsetof(LoadOrder, otherPanel) == 0xA8, "LoadOrder::otherPanel offset");

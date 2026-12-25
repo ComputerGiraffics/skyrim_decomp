@@ -16,7 +16,8 @@ extern std::uint32_t g_bhkActionCount_3337a98;
 extern std::uint32_t g_bhkUnaryActionCount_3337a50;
 
 // The wrappers of Havok actions, declared again with their constructors: the merged classes in bhkActionCinfo.h and
-// bhkOrientHingedBodyAction_10c0430.h, which hold the settings used here, have none.
+// bhkOrientHingedBodyAction_10c0430.h, which hold the settings used here, have none, and the ones in bhkSerializable_1082510.h, which
+// have the same constructors, are built on another view of bhkSerializable.
 class bhkAction_10c00b0 : public bhkSerializable
 {
 public:

@@ -5,7 +5,7 @@
 // GArrayDefaultPolicy, UPInt: from thirdparty/scaleform/Arrayd36de0_d36de0.h, labelled there
 // GArrayDataBase::ResizeNoConstruct, a_heapAddr, a_newSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NG names, used here for the same method and parameters of Arraye680f0
 // Arraye680f0, Elemente680f0, Arraye680f0Part: STANDIN GUESS(low); the array of the merged Arraye67d70_e67d70.h, whose element has no members
-// Arraye680f0::Resize, Arraye680f0::ResizeNoConstruct, DestructArraye65440, oldSize, count, left, next, Elemente680f0::Elemente680f0, Arraye680f0Part::Arraye680f0Part, block, capacity, unk00, unk04, unk10, unk14, unk18, unk30, unk38: GUESS(low)
+// Arraye680f0::Resize, DestructArraye65440, oldSize, count, left, next, Elemente680f0::Elemente680f0, Arraye680f0Part::Arraye680f0Part, block, capacity, unk00, unk04, unk10, unk14, unk18, unk30, unk38: GUESS(low)
 #pragma once
 
 #include <cstddef>

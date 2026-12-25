@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatInventoryItem: EXE_RTTI STANDIN; the run-time type information has CombatObject as its base
 // CombatEquipment, items, slot, maxRange, optimalRange, minRange, score: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatEquipment::SaveGame, a_buffer, GetItems, count, i: GUESS(low)
+// CombatEquipment::SaveGame, a_buffer, SaveItems, a_items, count, i: GUESS(low)
 // SaveObject854fa0, a_object: GUESS(low); the name the merged unit CombatBehaviorSearchInvestigateDoor_8c8990.h gives the callee
 // SaveVariable639cd0, a_value: GUESS(low); BGSSaveGameBuffer::SaveVariable in the merged header BGSSaveGameBuffer.h
 // CombatObject, BGSSaveGameBuffer, SaveValue, BSTArray: from skyrim/ai/combat/CombatAreaReference_80ef80.h and bscore/BSTArray_73c7e0.h, labelled there
@@ -49,6 +49,7 @@ static_assert(sizeof(CombatEquipment) == 0x30, "CombatEquipment size");
 // Writes the number of items and each of them; without an array it writes that there are none.
 inline void SaveItems(BGSSaveGameBuffer* a_buffer, const BSTArray<CombatInventoryItem*>* a_items)
 {
+    // NOTE: original tests the pointer to the array, although its caller passes a member
     const std::uint32_t count = a_items ? a_items->_size : 0;
     SaveVariable639cd0(a_buffer, count);
     for (std::uint32_t i = 0; i < count; ++i) {

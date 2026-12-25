@@ -5,7 +5,7 @@
 // Request1359b30, Request137f8a0, Input13599a0, Input137f980, a_number, a_input, a_callback: GUESS(low) STANDIN; web requests, named by address
 // MakePath135a930, MakePath1380320: GUESS(low); they return a path, what they read from the input is not declared here
 // SetHeader13d4160, a_request, a_value: GUESS(low); the merged Obj13d4160 knows 0x13d4160 only on an owner of its own
-// kMethod12: GUESS(low); what the number stands for is unknown
+// kMethod18: GUESS(low); what the number stands for is unknown
 // UrlText_13e5980, text, TextOf13560f0, PrepareRequest13d4000, kMethod10, kPriority0, WebRequest, WebRequestBase, RequestCallback, Reply13598f0, Reply137f7f0: from unmapped/support/QueryRequest13560f0.h, unmapped/support/UrlText_13e5980.h and bssystem/WebRequest_1353b50.h, labelled there
 #pragma once
 
@@ -25,7 +25,7 @@ UrlText_13e5980 MakePath1380320(const Input137f980& a_input);  // callee at 0x13
 void SetHeader13d4160(WebRequestBase* a_request, std::uint32_t a_value);  // callee at 0x13d4160
 
 // The method that the second request passes on.
-constexpr std::uint32_t kMethod12 = 0x12;
+constexpr std::uint32_t kMethod18 = 18;
 
 // A web request without a body whose path comes from a function of its own. It passes a number on.
 class Request1359b30 : public WebRequest<Reply13598f0>

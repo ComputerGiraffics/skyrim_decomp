@@ -27,8 +27,8 @@ void ActorProcess::Function6f1190()
     }
 }
 
-// Tells whether the item types in the two hands differ from the stored pair. The answer is always true when a_always is
-// set, and false when there is no middle-high data or the counter at 0x38 of its record is zero.
+// Tells whether the item types in the two hands differ from the stored pair. With a_always the pair
+// counts as changed in any case. The answer is false when there is no middle-high data or the counter at 0x38 of its record is zero.
 bool ActorProcess::Function6f2b20(bool a_always)
 {
     bool changed = false;
