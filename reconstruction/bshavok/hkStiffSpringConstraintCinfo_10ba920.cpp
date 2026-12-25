@@ -14,13 +14,13 @@ void hkStiffSpringConstraintCinfo::CloneConstraintData(hkpConstraintData* a_data
 
     const hkpStiffSpringConstraintData* source = static_cast<const hkpStiffSpringConstraintData*>(constraintData);
     hkpStiffSpringConstraintData* data = a_data ? static_cast<hkpStiffSpringConstraintData*>(a_data) : new hkpStiffSpringConstraintData;
-    data->unk30 = source->unk30;
-    data->unk40 = source->unk40;
-    data->SetUnk54(source->unk54);
+    data->pivotA = source->pivotA;
+    data->pivotB = source->pivotB;
+    data->SetLength(source->length);
 
     const float scale = a_cloning.scaleX;
     if (scale != 1.0f) {
-        ScalePivots(data->unk30, data->unk40, scale);
+        ScalePivots(data->pivotA, data->pivotB, scale);
     }
     hkConstraintCinfo::CloneConstraintData(data, a_cloning);
 }

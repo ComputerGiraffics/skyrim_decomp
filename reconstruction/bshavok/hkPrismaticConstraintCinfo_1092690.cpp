@@ -16,22 +16,22 @@ void hkPrismaticConstraintCinfo::CloneConstraintData(hkpConstraintData* a_data, 
     hkpPrismaticConstraintData* data = a_data ? static_cast<hkpPrismaticConstraintData*>(a_data) : new hkpPrismaticConstraintData;
     data->transforms.transformA = source->transforms.transformA;
     data->transforms.transformB = source->transforms.transformB;
-    data->SetUnkE4(source->unkE4);
-    data->SetUnkE0(source->unkE0);
-    data->SetUnkCC(source->unkCC);
+    data->SetMaxLimit(source->maxLimit);
+    data->SetMinLimit(source->minLimit);
+    data->SetMaxFrictionForce(source->maxFrictionForce);
 
     const float scale = a_cloning.scaleX;
     if (scale != 1.0f) {
         ScalePivots(data->transforms.transformA.origin, data->transforms.transformB.origin, scale);
-        data->unkE0 *= scale;
-        data->unkE4 *= scale;
+        data->minLimit *= scale;
+        data->maxLimit *= scale;
     }
 
-    if (source->unkC0) {
-        hkpConstraintMotor* motor = source->unkC0->Clone();
+    if (source->motor) {
+        hkpConstraintMotor* motor = source->motor->Clone();
         data->SetMotor(motor);
         motor->removeReference();
-        data->unkB2 = source->unkB2;
+        data->motorEnabled = source->motorEnabled;
     }
     hkConstraintCinfo::CloneConstraintData(data, a_cloning);
 }

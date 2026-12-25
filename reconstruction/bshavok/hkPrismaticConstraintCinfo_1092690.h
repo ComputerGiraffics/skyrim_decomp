@@ -4,8 +4,9 @@
 // hkPrismaticConstraintCinfo, hkpPrismaticConstraintData: EXE_RTTI
 // hkpPrismaticConstraintData::transforms: GUESS(low); after hkLimitedHingeConstraintCinfo_108f230.h
 // hkpPrismaticConstraintData::SetMotor: GUESS(low); after hkPrismaticConstraintCinfo_1092860.h
-// hkpPrismaticConstraintData::SetUnkE4, hkpPrismaticConstraintData::SetUnkE0, hkpPrismaticConstraintData::SetUnkCC: GUESS(low)
-// unkB0, unkB2, unkB3, unkC0, unkC8, unkCC, unkD0, unkE0, unkE4, unkE8, a_motor, a_value: GUESS(low); the members are named by offset
+// hkpPrismaticConstraintData::SetMaxLimit, hkpPrismaticConstraintData::SetMinLimit, hkpPrismaticConstraintData::SetMaxFrictionForce: GUESS(low)
+// maxLimit, minLimit, maxFrictionForce, motor, motorEnabled: GUESS(medium); the values that lie at these places in the atoms of the merged hkpPrismaticConstraintData_b50920.h
+// unkB0, unkB3, unkC8, unkD0, unkE8, a_motor, a_value: GUESS(low); the members are named by offset
 #pragma once
 
 #include "hkConstraintCinfo.h"
@@ -17,21 +18,21 @@ public:
 
     void SetMotor(hkpConstraintMotor* a_motor);  // callee at 0xb4fdb0, compared as Ownerb4fdb0::Functionb4fdb0
 
-    void SetUnkE4(float a_value) { unkE4 = a_value; }
-    void SetUnkE0(float a_value) { unkE0 = a_value; }
-    void SetUnkCC(float a_value) { unkCC = a_value; }
+    void SetMaxLimit(float a_value) { maxLimit = a_value; }
+    void SetMinLimit(float a_value) { minLimit = a_value; }
+    void SetMaxFrictionForce(float a_value) { maxFrictionForce = a_value; }
 
     alignas(16) hkpSetLocalTransformsConstraintAtom transforms;  // 20
-    std::uint8_t        unkB0[2];     // B0
-    bool                unkB2;        // B2
-    std::uint8_t        unkB3[0xD];   // B3
-    hkpConstraintMotor* unkC0;        // C0
-    std::uint8_t        unkC8[4];     // C8
-    float               unkCC;        // CC
-    std::uint8_t        unkD0[0x10];  // D0
-    float               unkE0;        // E0
-    float               unkE4;        // E4
-    std::uint8_t        unkE8[8];     // E8
+    std::uint8_t        unkB0[2];          // B0
+    bool                motorEnabled;      // B2
+    std::uint8_t        unkB3[0xD];        // B3
+    hkpConstraintMotor* motor;             // C0
+    std::uint8_t        unkC8[4];          // C8
+    float               maxFrictionForce;  // CC
+    std::uint8_t        unkD0[0x10];       // D0
+    float               minLimit;          // E0
+    float               maxLimit;          // E4
+    std::uint8_t        unkE8[8];          // E8
 };
 static_assert(sizeof(hkpPrismaticConstraintData) == 0xF0, "the allocation size the wrapper requests");
 

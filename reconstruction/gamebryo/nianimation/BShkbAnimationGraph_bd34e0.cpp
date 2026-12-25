@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the public Fallout 4 sibling decompilation; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
+// Code origin: adapted in part from the sibling body cited below, the rest from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbd34e0 BShkbAnimationGraph::GetGraphVariableInt

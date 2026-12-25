@@ -16,10 +16,10 @@ void hkWheelConstraintCinfo::CloneConstraintData(hkpConstraintData* a_data, NiCl
     hkpWheelConstraintData* data = a_data ? static_cast<hkpWheelConstraintData*>(a_data) : new hkpWheelConstraintData;
     data->transforms.transformA.origin = source->transforms.transformA.origin;
     data->transforms.transformB.origin = source->transforms.transformB.origin;
-    data->SetUnkB4(source->unkB4);
-    data->SetUnkB8(source->unkB8);
-    data->SetUnkC0(source->unkC0);
-    data->SetUnkC4(source->unkC4);
+    data->SetMinLimit(source->minLimit);
+    data->SetMaxLimit(source->maxLimit);
+    data->SetTau(source->tau);
+    data->SetDamping(source->damping);
 
     const float scale = a_cloning.scaleX;
     if (scale != 1.0f) {

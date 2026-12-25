@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASObject, GASObjectInterface, GASEnvironment, GRefCountBaseGC, Unk_00, Unk_01, refCount, __proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GRenderer, BlurFilterParams, mode, blurX, blurY, passes, offset, color, color2, strength, cxform, GPointF, x, y, GColor, colorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GRenderer, BlurFilterParams, mode, blurX, blurY, passes, offset, color, color2, strength, cxform, GPoint, GPointF, x, y, GColor, colorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASBitmapFilterObject, a_environment, a_unk68, a_mode, unk08, unk18, unk28, unk38, unk68, unk6C, params: GUESS(low) STANDIN; the constructors of the filter objects that scripts make call it with a mode of their own
 // Cxformd6dcf0: declared in unmapped/support/Cxformd6dcf0.h, labelled there
 // GASObject, GASObjectInterface and GRefCountBaseGC are partial views: other members and virtual functions are left out.

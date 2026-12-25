@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and sibling names through the included headers; the pinned image listing).
+// Source exposure: mixed (names from the sibling; community headers and sibling names through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the class name is the one of the merged skyrim_shared/world/BGSTerrainChunk_5105f0.h.
 // SPDX-License-Identifier: CC0-1.0
 // BGSTerrainChunk: declared again here with its members; the name is labelled in skyrim_shared/world/BGSTerrainChunk_5105f0.h: SIBLING(fo4-private@1b765c70, author-permission)

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing; the merged unit leaves/EntryChecks.cpp; sibling names through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the search is the one of the merged 0xac4d20 (reconstruction/leaves/EntryChecks.cpp), written over a class.
 // SPDX-License-Identifier: CC0-1.0
-// PointerMultiMapac4d80, countKey, Entry, key, value, kNoKey, Hash, elements, numElements, hashMod, a_key: GUESS(low)
+// PointerMultiMapac4d80, countKey, Entry, key, value, kNoKey, Hash, HashPointer, a_hashMod, elements, numElements, hashMod, a_key: GUESS(low)
 #pragma once
 
 #include <cstdint>

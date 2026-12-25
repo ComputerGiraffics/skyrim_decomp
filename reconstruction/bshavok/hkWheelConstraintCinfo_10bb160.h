@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkWheelConstraintCinfo, hkpWheelConstraintData: EXE_RTTI
 // hkpWheelConstraintData::transforms: GUESS(low); after hkLimitedHingeConstraintCinfo_108f230.h
-// hkpWheelConstraintData::SetUnkB4, hkpWheelConstraintData::SetUnkB8, hkpWheelConstraintData::SetUnkC0, hkpWheelConstraintData::SetUnkC4: GUESS(low)
-// unkB0, unkB4, unkB8, unkBC, unkC0, unkC4, unkC8, a_value: GUESS(low); the members are named by offset
+// hkpWheelConstraintData::SetMinLimit, hkpWheelConstraintData::SetMaxLimit, hkpWheelConstraintData::SetTau, hkpWheelConstraintData::SetDamping: GUESS(low)
+// minLimit, maxLimit, tau, damping: GUESS(medium); the values that lie at these places in the atoms of the merged hkpWheelConstraintData_b50af0.h
+// unkB0, unkBC, unkC8, a_value: GUESS(low); the members are named by offset
 #pragma once
 
 #include "hkConstraintCinfo.h"
@@ -14,18 +15,18 @@ class hkpWheelConstraintData : public hkpConstraintData
 public:
     hkpWheelConstraintData();  // callee at 0xb75170
 
-    void SetUnkB4(float a_value) { unkB4 = a_value; }
-    void SetUnkB8(float a_value) { unkB8 = a_value; }
-    void SetUnkC0(float a_value) { unkC0 = a_value; }
-    void SetUnkC4(float a_value) { unkC4 = a_value; }
+    void SetMinLimit(float a_value) { minLimit = a_value; }
+    void SetMaxLimit(float a_value) { maxLimit = a_value; }
+    void SetTau(float a_value) { tau = a_value; }
+    void SetDamping(float a_value) { damping = a_value; }
 
     alignas(16) hkpSetLocalTransformsConstraintAtom transforms;  // 20
     std::uint8_t unkB0[4];     // B0
-    float        unkB4;        // B4
-    float        unkB8;        // B8
+    float        minLimit;     // B4
+    float        maxLimit;     // B8
     std::uint8_t unkBC[4];     // BC
-    float        unkC0;        // C0
-    float        unkC4;        // C4
+    float        tau;          // C0
+    float        damping;      // C4
     std::uint8_t unkC8[0xA8];  // C8
 };
 static_assert(sizeof(hkpWheelConstraintData) == 0x170, "the allocation size the wrapper requests");

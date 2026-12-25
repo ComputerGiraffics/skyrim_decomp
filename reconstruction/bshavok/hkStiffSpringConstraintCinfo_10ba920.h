@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows hkBallAndSocketConstraintCinfo::CloneConstraintData (reconstruction/bshavok/hkBallAndSocketConstraintCinfo_10b5af0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkStiffSpringConstraintCinfo, hkpStiffSpringConstraintData: EXE_RTTI
-// hkpStiffSpringConstraintData::SetUnk54: GUESS(low)
-// unk18, unk30, unk40, unk50, unk54, unk58, a_value: GUESS(low); the members are named by offset
+// hkpStiffSpringConstraintData::SetLength: GUESS(low)
+// length, pivotA, pivotB: GUESS(medium); the values that lie at these places in the atoms of the merged hkpStiffSpringConstraintData_b50a80.h
+// unk18, unk50, unk58, a_value: GUESS(low); the members are named by offset
 #pragma once
 
 #include "hkConstraintCinfo.h"
@@ -13,13 +14,13 @@ class hkpStiffSpringConstraintData : public hkpConstraintData
 public:
     hkpStiffSpringConstraintData();  // callee at 0xb750b0
 
-    void SetUnk54(float a_value) { unk54 = a_value; }
+    void SetLength(float a_value) { length = a_value; }
 
     std::uint8_t unk18[0x18];  // 18
-    __m128       unk30;        // 30
-    __m128       unk40;        // 40
+    __m128       pivotA;       // 30
+    __m128       pivotB;       // 40
     std::uint8_t unk50[4];     // 50
-    float        unk54;        // 54
+    float        length;       // 54
     std::uint8_t unk58[8];     // 58
 };
 static_assert(sizeof(hkpStiffSpringConstraintData) == 0x60, "the allocation size the wrapper requests");

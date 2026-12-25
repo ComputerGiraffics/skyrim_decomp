@@ -55,6 +55,7 @@ private:
         } else if (!head) {
             head = a_line;
         } else {
+            // NOTE: original has this case, although its caller has just emptied the list and so never gets here.
             TESResponse* last = head;
             while (last->next) {
                 last = last->next;

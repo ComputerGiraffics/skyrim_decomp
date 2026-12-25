@@ -10,7 +10,7 @@
 // hkConstraintCinfo::CreateConstraintData: GUESS(low); the name hkFixedConstraintCinfo_10b81e0.h gives this slot
 // hkConstraintCinfo::LoadBinary, hkConstraintCinfo::SaveBinary: GUESS(low); after the NiObject functions with these jobs
 // hkRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VectorFactor, VectorFactor::lanes, CloneConstraintData, SwapTransform, Scale, ScalePivots, kConstraintMemoryContext, kLastVersionWithoutMotors: GUESS(low)
+// VectorFactor, VectorFactor::lanes, CloneConstraintData, SwapTransform, Scale, ScalePivots, a_pivotA, a_pivotB, a_scale, kConstraintMemoryContext, kLastVersionWithoutMotors: GUESS(low)
 // hkpConstraintData::addReference, hkpConstraintData::removeReference, hkpConstraintMotor::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
 #pragma once
 

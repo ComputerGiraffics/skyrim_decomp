@@ -13,7 +13,7 @@
 // How many kinds of infinity and not-a-number have a text of their own.
 constexpr int kSpecialFloatCount = 6;
 
-extern const char* const g_specialFloatTexts[kSpecialFloatCount];  // data at 0x1a1edc8
+extern const char* const g_specialFloatTexts[];                    // data at 0x1a1edc8
 extern const int         g_specialFloatBits[kSpecialFloatCount];   // data at 0x1a1edb0
 
 class hkFloatParseUtil
