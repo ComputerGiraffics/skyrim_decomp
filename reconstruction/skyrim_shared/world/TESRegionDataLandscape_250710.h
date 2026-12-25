@@ -8,6 +8,7 @@
 // TESRegionDataLandscape::icon, TESTexture::textureName, TESTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionDataLandscape::TESRegionDataLandscape, TESRegionData::TESRegionData, TESTexture::TESTexture, BSFixedString::operator=, a_size, a_other, a_text, text, entry, newIcon, fileName, kFormContext: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_c_f4.cpp:113 resembles TESTexture::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

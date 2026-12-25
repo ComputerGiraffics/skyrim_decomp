@@ -13,6 +13,7 @@
 // TESForm::SetInitialized, TESModelTextureSwap::Function1ed110, BGSDestructibleObjectForm::Function1d2dc0, BGSPickupPutdownSounds::Function1db770, BGSKeywordForm::Function1d89d0: GUESS(low); callees named by address, SetInitialized as the merged unit unmapped/support/TESObjectLIGH_273fb0.h names it
 // Slot01 to Slot12, unk08, unk14, unk20, TestBit, g_ammoWeightFloor207a980, kInitializedBit, a_owner, a_done, a_word, a_bit, projectileID: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it; found by the similarity scan; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

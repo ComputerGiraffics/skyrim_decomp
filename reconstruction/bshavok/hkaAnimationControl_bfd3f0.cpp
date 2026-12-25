@@ -5,6 +5,7 @@
 // 0xbfd3f0 hkaAnimationControl::~hkaAnimationControl
 // CI hash: 0xbfd3f0 ??1hkaAnimationControl@@UEAA@XZ
 // Adapted bodies: the destructor that walks its last array, from hkpGenericConstraintData_b787f0 (reconstruction/bshavok/hkpGenericConstraintData_b787f0.cpp) in merged pull request 4108 (contrib/batch-55, commit 37670cbba4, same contributor, MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419a0000_b_f4.cpp:197 resembles hkaAnimationControl::~hkaAnimationControl (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "hkaAnimationControl_bfd3f0.h"
 
 // Calls slot 0x0 of every listener with this control; the array members then destroy themselves, last one first.

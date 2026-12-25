@@ -13,6 +13,8 @@
 // BSSimpleList, m_item, m_pkNext, AddHead, RemoveAll: SIBLING(fo4-private@1b765c70, author-permission)
 // BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::Remove, a_size, a_create, a_item, a_delete, a_data, node, previous: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/BSSimpleList.h:19 resembles BSSimpleList::AddHead (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
