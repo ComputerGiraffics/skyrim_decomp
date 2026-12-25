@@ -1,9 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SkyrimSpeechRecognition, BSTEventSink, SpeechRecognitionEvents, MenuOpenCloseEvent: EXE_RTTI
 // BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer: EXE_RTTI
-// SkyrimSpeechRecognition::ctor, SkyrimSpeechRecognition::sub_1409B8EA0: CRASHLOGGER_PDB(59818@2026.10.24)
+// SkyrimSpeechRecognition::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSingletonSDMBase::instance, SkyrimSpeechRecognition::field29, field2C, field30, field38: GUESS(low)
 #pragma once
 
@@ -72,8 +72,6 @@ class SkyrimSpeechRecognition
 public:
     SkyrimSpeechRecognition();  // compared: 0xa66920
     ~SkyrimSpeechRecognition() override;
-
-    void sub_1409B8EA0();  // compared: 0xa66ff0
 
     uint8_t field29;
     int32_t field2C;

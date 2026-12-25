@@ -13,22 +13,22 @@ namespace
     constexpr FormType kShoutForm = static_cast<FormType>(0x77);
 }
 
-// Carries out the change of voice power that a recognised phrase asked for, then forgets it. field38 is the shout or
-// the spell to equip; without one, field30 goes to the function at 0x6dce10,
+// Carries out the change of voice power that a recognised phrase asked for, then forgets it. form38 is the shout or
+// the spell to equip; without one, unk30 goes to the function at 0x6dce10,
 // which the CrashLogger PDB also calls EquipShout and Actor_75d1d0.h calls UnequipShout.
 void SkyrimSpeechRecognition::sub_1409B8EA0()
 {
-    if (field38) {
-        if (static_cast<TESForm*>(field38)->formType == kShoutForm) {
-            g_actorEquipManager31a42f8->EquipShout(g_player3230778, static_cast<TESShout*>(field38));
+    if (form38) {
+        if (static_cast<TESForm*>(form38)->formType == kShoutForm) {
+            g_actorEquipManager31a42f8->EquipShout(g_player3230778, static_cast<TESShout*>(form38));
         } else {
             Actor* player = g_player3230778;
             ActorEquipManager* equipManager = g_actorEquipManager31a42f8;
-            equipManager->EquipSpell(player, static_cast<SpellItem*>(field38), BGSDefaultObjectManager::GetVoiceEquip());
+            equipManager->EquipSpell(player, static_cast<SpellItem*>(form38), BGSDefaultObjectManager::GetVoiceEquip());
         }
     } else {
-        g_actorEquipManager31a42f8->EquipShout(g_player3230778, field30);
+        g_actorEquipManager31a42f8->EquipShout(g_player3230778, unk30);
     }
-    field30 = nullptr;
-    field38 = nullptr;
+    unk30 = nullptr;
+    form38 = nullptr;
 }
