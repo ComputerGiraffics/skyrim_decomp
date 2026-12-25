@@ -1257,6 +1257,22 @@ class CompanionDiscoveryTests(unittest.TestCase):
         self.assertEqual(self.find(['reconstruction/a/B.h'], {'reconstruction/a/B.cpp': [0x10]}),
                          {'reconstruction/c/D.cpp': [0x20]})
 
+    def test_include_lookups_are_shared_only_within_one_pass(self):
+        header = 'reconstruction/a/B.h'
+        units = {'reconstruction/a/B.cpp': [0x10], 'reconstruction/c/D.cpp': [0x20]}
+        for unit, (rva,) in units.items():
+            self.accept(rva, unit)
+        with mock.patch.object(os, 'listdir', wraps=os.listdir) as listing:
+            self.assertEqual(self.find([header], units, named=()), {})
+        folder = (self.tree / header).resolve().parent
+        self.assertEqual(sum(Path(c.args[0]) == folder for c in listing.call_args_list), 1)
+
+        self.write(header, '#include "new.h"\n')
+        with self.assertRaisesRegex(ValueError, 'new.h'):
+            self.find([header], units, named=())
+        self.write('reconstruction/a/new.h', 'int added();\n')
+        self.assertEqual(self.find([header], units, named=()), units)
+
     def test_an_unrelated_unit_is_left_alone(self):
         self.accept(0x30, 'reconstruction/e/F.cpp', digest='0' * 64)
         self.assertEqual(self.find(['reconstruction/a/B.h'], {'reconstruction/a/B.cpp': [0x10]}), {})
@@ -2429,6 +2445,19 @@ class ReviewContextTests(unittest.TestCase):
         self.assertIn('.local/tasks/prbot-7-aaaaaaaa-0/attempts/001/0x10/report.json: result pass: agree', prompt)
         self.assertNotIn('DIFFER', prompt)
         self.assertIn('second-host run 555 on head ' + HEAD[:12] + ': pass; its source digest agrees, its recipe hash agrees', prompt)
+
+    def test_a_later_review_sees_a_changed_include_and_reports_the_old_binding(self):
+        units = {'reconstruction/a/B.cpp': [0x10]}
+        evidence = self.evidence()
+        first = self.bot.review_context(units, {0x10}, evidence)
+        self.assertNotIn('DIFFER', first)
+        self.assertIn('reconstruction/a/B.h', first)
+        (self.tree / 'reconstruction/a/B.h').write_text('#include "new.h"\n')
+        (self.tree / 'reconstruction/a/new.h').write_text('int added();\n')
+        second = self.bot.review_context(units, {0x10}, evidence)
+        self.assertIn('reconstruction/a/new.h', second)
+        self.assertIn('source revision equals the tu digest and unit path: DIFFER', second)
+        self.assertIn('its source digest DIFFERS', second)
 
     def test_the_sheet_names_the_digest_method_so_the_reviewer_does_not_hash_with_v1(self):
         self.bot.review(7, HEAD, BASE, [0x10], (False, []), {'reconstruction/a/B.cpp': [0x10]}, self.evidence())

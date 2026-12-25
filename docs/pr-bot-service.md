@@ -127,7 +127,9 @@ python3.13 tools/pr_bot_service.py status
 ~~~
 
 The installer loads a LaunchAgent in the current user's login session. Launchd
-keeps it alive and throttles restarts. [LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
+keeps it alive and throttles restarts. The job runs as `ProcessType` `Interactive`, so launchd does not hold back its
+CPU and disk use while the machine is busy. Updates do not rewrite the installed job: a service installed without that
+type gets it from `uninstall`, then `install`. [LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 
 ## Updates, logs and handover
 

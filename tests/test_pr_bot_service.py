@@ -165,6 +165,7 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(mac['ProgramArguments'], args)
         self.assertTrue(mac['KeepAlive'])
         self.assertEqual(mac['ThrottleInterval'], 30)
+        self.assertEqual(mac['ProcessType'], 'Interactive', 'any other type is throttled, with every compile under it')
         linux = service.service_definition('linux', 'fake-service', args + ['%i/$TEST']).decode()
         self.assertIn('"path with a space/service.py"', linux)
         self.assertIn('"%%i/$$TEST"', linux)
