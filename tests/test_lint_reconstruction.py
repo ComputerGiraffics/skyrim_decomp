@@ -62,6 +62,15 @@ class LintTests(unittest.TestCase):
         found = self.problems()
         self.assertTrue(any(needle in p for p in found), f'{needle!r} not in {found}')
 
+    def test_several_processes_give_the_same_findings_in_the_same_order(self):
+        for number in range(5):
+            (self.root / f'reconstruction/misc/Bad{number}.cpp').write_text(f'int bad{number};\n')
+        self.write(header=HEADER.replace('// Widget', '// SPDX-License-Identifier: GPL-3.0-only\n// Widget'))
+        alone = lint.lint_tree(self.root)
+        self.assertGreater(len(alone), 4)
+        with mock.patch.object(lint, 'LINT_CHUNK', 2):
+            self.assertEqual(lint.lint_tree(self.root, jobs=2), alone)
+
     def test_good_unit_passes(self):
         self.assertEqual(self.problems(), [])
 
@@ -182,6 +191,16 @@ class LintTests(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(self.refusals(text), (False, False))
 
+    def test_the_word_in_a_string_is_accepted_by_both_tools(self):
+        for text in (
+            'void F() { Report(state, "No room to allocate it."); }\n',
+            'Report(state,\n       "Can\'t allocate it");\n',
+            'Report("a", "nothing to allocate");\n',
+            '/* a note\nReport("nothing to allocate");\n*/\n',
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.refusals(text), (False, False))
+
     def test_every_other_use_of_the_word_stays_refused_by_both_tools(self):
         for text in (
             '__declspec(allocate("seg")) int a;\n',
@@ -220,6 +239,18 @@ class LintTests(unittest.TestCase):
             'const char* s = "#/*";\n#define /*/\n*/ size_t "seg"\n',
             '/**/#/*\n*/ define size_t "seg"\n',
             '/*\n// */ #define size_t "seg"\n',
+            # Quotes that do not pair up as they stand, or that a comment before the line turns around.
+            '/*\n" */ ID(DECL)(allocate(SEGMENT)) int a; /* "\n*/\n',
+            '/*\n*/ "" ID(DECL)(allocate SEGMENT) int a; ""\n',
+            'char q = \'"\'; ID(DECL)(allocate SEGMENT) int a; char r = \'"\';\n',
+            'F("a\\" , "); ID(DECL)(allocate SEGMENT) int a; G("");\n',
+            'F("a\\\n"); ID(DECL)(allocate SEGMENT) int a; G("\\\nb");\n',
+            'F("a"); ID(DECL)(allocate SEGMENT) int a; G("b");\n',
+            'F("no room to allocate");  // allocate\n',
+            # Nothing but the word, which a compiler extension could take for a name.
+            'F("allocate");\n', 'F(u8"allocate");\n', 'F(" allocate ");\n', 'F("no room", "allocate");\n', 'F("no room to " "allocate");\n',
+            'F("allocate allocate");\n', 'F("room:allocate");\n',
+            '#define TEXT "allocate"\n',
             'int allocate(std::size_t n);\n',
             'T* allocate(SEGMENT);\n',
             'T* allocate("seg");\n',
@@ -228,6 +259,34 @@ class LintTests(unittest.TestCase):
         ):
             with self.subTest(text):
                 self.assertEqual(self.refusals(text), (True, True))
+
+    def test_a_name_made_from_a_string_is_refused_by_both_tools(self):
+        from contrib_screen import screen
+        for text in ('int __identifier(value);\n', '_declspec(__identifier("allocate")("seg")) int a;\n',
+                     '_declspec(__identifier("allo" "cate")("seg")) int a;\n',
+                     '#define ID(x) x\nID(__declspec)(__identi\\\nfier("allocate")("seg")) int a;\n'):
+            with self.subTest(text):
+                found = lint.construct_problems('a.h', lint.spliced_text(text.encode(), 'a.h'))
+                self.assertTrue(any('__identifier' in p for p in found))
+                self.assertIn('assembly-or-pragma-operator', screen(text.encode(), 'reconstruction/misc/A.h'))
+        self.assertEqual(self.refusals('int my__identifier;\n'), (False, False))
+
+    def test_the_pasting_macros_of_the_standard_headers_are_refused_by_both_tools(self):
+        from contrib_screen import screen
+        for word in ('CSALCAT1 CSALCAT2 _ATOMIC_COMPARE_EXCHANGE_STRONG _ATOMIC_COMPARE_EXCHANGE_WEAK '
+                    '_ATOMIC_EXCHANGE _ATOMIC_FETCH_ADD _ATOMIC_FETCH_AND _ATOMIC_FETCH_OR _ATOMIC_FETCH_SUB '
+                    '_ATOMIC_FETCH_XOR _ATOMIC_LOAD _ATOMIC_LOCKING_PRIMITIVE_NAME '
+                    '_ATOMIC_LOCK_FREE_PRIMITIVE_NAME _ATOMIC_STORE _CONCAT _CONCATX _CRT_CONCATENATE '
+                    '_CRT_CONCATENATE_ _Create_lock_level_ _Csalcat1_ _Csalcat2_ _IMPLEMENT_INVOKE '
+                    '_INTRIN_ACQUIRE _INTRIN_RELAXED _INTRIN_RELEASE _Internal_create_CSAL_identifier_ '
+                    '_Lock_level_order_ __GENSYM __MKID ___MKID __declare_lock_level __lock_level_order ').split():
+            with self.subTest(word):
+                text = f'int {word}(a, b);\n'
+                found = lint.construct_problems('a.h', lint.spliced_text(text.encode(), 'a.h'))
+                self.assertTrue(any('token pasting' in p for p in found))
+                self.assertIn('token-pasting', screen(text.encode(), 'reconstruction/misc/A.h'))
+        for text in ('int _ATOMIC_COUNT;\n', 'int MY_CONCAT;\n', 'std::atomic<int> a;\n'):
+            self.assertFalse(any('token pasting' in p for p in lint.construct_problems('a.h', text)), text)
 
     def test_characters_the_compiler_reads_differently_are_refused_by_both_tools(self):
         from contrib_screen import screen
@@ -297,6 +356,14 @@ class LintTests(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         self.assert_problem('evidence', source=SOURCE.replace('#include', '// Evidence: findings/none.md\n#include'))
         self.assert_problem('Recipe:', source=SOURCE.replace('#include', '// Recipe: reconstruction/recipes/none.json\n#include'))
+        # The Update 1 compiler is admitted for library code only.
+        (self.root / 'reconstruction/recipes/msvc-19.00.23506-o2-gs.json').write_text('{}\n')
+        update1 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n#include', 1)
+        self.assert_problem('recorded libraries only', source=update1)
+        self.assert_problem('recorded libraries only',
+                            source=SOURCE + '// reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n')
+        self.write(source=update1 + '// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n')
+        self.assertFalse(any('recorded libraries only' in p for p in self.problems()))
         self.write(source=SOURCE)
         self.assert_problem('name origin', header=HEADER.replace('GUESS(low)', 'guessed'))
         # The legacy form of the compared-function line still passes.
@@ -502,7 +569,8 @@ class LibraryTableTests(unittest.TestCase):
     LABEL = '// g_toy: COMMUNITY(someone/toylib@0123abcd, MIT)\n'
 
     def setUp(self):
-        known = {lint.table_digest('{ %s }' % self.ROWS): ('someone/toylib', 'toy.cpp at 0123abcd, g_toy')}
+        known = {lint.table_digest('{ %s }' % self.ROWS): {'someone/toylib': 'toy.cpp at 0123abcd, g_toy',
+                                                             'someone/twin': 'twin.c at 4567cdef, g_twin'}}
         patch = mock.patch.object(lint, 'LIBRARY_TABLES', known)
         patch.start()
         self.addCleanup(patch.stop)
@@ -514,6 +582,9 @@ class LibraryTableTests(unittest.TestCase):
     def test_the_recorded_table_is_accepted_in_any_layout(self):
         self.assertEqual(self.hits(self.ROWS), 0)
         self.assertEqual(self.hits(self.ROWS.replace(' ', '').rstrip(',') + ' // the last row'), 0)
+
+    def test_the_same_values_in_a_second_library_are_accepted_under_its_label(self):
+        self.assertEqual(self.hits(self.ROWS, '// g_twin: COMMUNITY(someone/twin@4567cdef, Zlib)\n'), 0)
 
     def test_the_library_label_is_required(self):
         for label in ('', '// g_toy: COMMUNITY(someone/other@0123abcd, MIT)\n'):
@@ -550,10 +621,18 @@ class LibraryTableTests(unittest.TestCase):
 
 class LibraryTableRecordTests(unittest.TestCase):
     def test_every_recorded_table_names_a_known_library_and_its_revision(self):
-        for digest, (repository, place) in lint.LIBRARY_TABLES.items():
+        for digest, places in lint.LIBRARY_TABLES.items():
             self.assertRegex(digest, r'\A[0-9a-f]{64}\Z')
-            self.assertIn(repository, lint.MIT_LIBRARIES)
-            self.assertRegex(place, r' at [0-9a-f]{8}, \S')
+            self.assertTrue(places)
+            for repository, place in places.items():
+                self.assertIn(repository, lint.LIBRARY_NOTICES)
+                self.assertRegex(place, r' at [0-9a-f]{8}, \S')
+
+    def test_every_listed_table_can_be_looked_up_by_its_digest(self):
+        for (repository, revision), files in lint.LIBRARY_TABLE_SOURCES.items():
+            for file, tables in files.items():
+                for name, digest in tables.items():
+                    self.assertIn(f'{file} at {revision}, {name}', lint.LIBRARY_TABLES[digest][repository].split('; '))
 
 
 class LineNumberTests(unittest.TestCase):
@@ -570,6 +649,48 @@ class LineNumberTests(unittest.TestCase):
             self.assertIn(f':{count}: ', problems[-1])
         self.assertIsNone(lint.GPL_LABEL.search('// COMMUNITY(\n' * 100000))
         self.assertLess(time.monotonic() - started, 20)
+
+    def test_hostile_patterns_stay_fast(self):
+        started = time.monotonic()
+        for text in ('"' + '\\x41' * 10000, '\\"' * 30000 + '\\x41' * 4, '__forceinline//' * 4000, '__forceinline ' * 4000 + '/' * 9000,
+                     '// ' + '*' * 60000, '// Source exposure: ' + 'fnv ' * 15000, 'a\n' * 30000, 'a a()\n' * 10000):
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'reconstruction/a/FreeFunction_1000.h'
+                path.parent.mkdir(parents=True)
+                path.write_text('// SIBLING(a/b@0123456, MIT)\n' + text + '\n', newline='\n')
+                self.assertTrue(lint.lint_file(tmp, 'reconstruction/a/FreeFunction_1000.h', BUILD, compact=True))
+        self.assertLess(time.monotonic() - started, 60)
+
+    def test_a_header_included_in_many_spellings_is_read_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            header = Path(tmp) / 'reconstruction/a/Z.h'
+            header.parent.mkdir(parents=True)
+            header.write_text('class Z {};\n')
+            targets = [('"', f'q{n}/../Z.h') for n in range(50)]
+            with mock.patch.object(lint, 'strip_comments', wraps=lint.strip_comments) as strip:
+                self.assertFalse(lint.declared_by_include(Path(tmp), 'reconstruction/a/B.h', targets, {'B'}))
+                self.assertEqual(strip.call_count, 1)
+            self.assertTrue(lint.declared_by_include(Path(tmp), 'reconstruction/a/B.h', targets, {'Z'}))
+
+    def test_an_oversized_unit_is_refused_unread(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'reconstruction/a/B.h'
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b' ' * (lint.MAX_UNIT_BYTES + 1))
+            self.assertEqual(lint.lint_file(tmp, 'reconstruction/a/B.h', BUILD),
+                             ['reconstruction/a/B.h: larger than 256 KiB; split the unit'])
+
+    def test_byte_string_reads_escapes_like_the_compiler(self):
+        four = r'\x41\x42\x43\x44'
+        for text, position in ((f'"{four}"', 0), (f'a\n "{four}"', 3), (f'"{four}', None), (f'"{four}\n"', None),
+                               (r'"\x41\x42\x43"', None), (rf'"\\{four[1:]}"', None), (rf'"a\"b{four}c"', 0),
+                               (rf'"a" "{four}"', 4), (rf'"{four}\"', None)):
+            self.assertEqual(lint.byte_string(text), position, text)
+
+    def test_octal_and_very_long_numbers_do_not_stop_the_lint(self):
+        for item, value in (('010', 8), ('0', 0), ('0x1F', 31), ('255u', 255), ('09', 9), ('0' * 5000 + '7', 7), ('9' * 5000, 1 << 64),
+                            ('\u0660' * 30, 0)):
+            self.assertEqual(lint.literal_value(item), value, item[:9])
 
     def test_codegen_word_is_found_up_to_the_closing_parenthesis(self):
         for text, count in (('__declspec(noinline, naked) x', 1), ('__declspec(a(b) naked) x', 1), ('__declspec(a) naked', 0),
@@ -835,6 +956,45 @@ class CompactHeaderTests(LintTests):
         self.assertTrue(any('is licensed "Libpng"' in p for p in self.compact(header(line, label.replace('Libpng)', 'MIT)')))))
         (self.root / path).write_text((self.root / path).read_text().replace('Truta', 'X'))
         self.assertTrue(any('is not the complete upstream licence text' in p for p in self.compact(header(line))))
+
+    def test_libraries_may_share_a_licence_word_and_have_cc0(self):
+        def row(library, licence):
+            return f'SPDX-License-Identifier: {licence} ({library}, Someone; full text: licenses/{library}.txt)', f'licenses/{library}.txt', 'Someone'
+
+        added = {'a/firstlib': row('firstlib', 'BSD-2-Clause'), 'b/dedicated': row('dedicated', 'CC0-1.0')}
+        with mock.patch.dict(lint.OTHER_LIBRARIES, added), mock.patch.dict(lint.LIBRARY_NOTICES, added):
+            for line, _path, _copyright in lint.OTHER_LIBRARIES.values():
+                self.assertEqual(lint.spdx_problems('a.h', f'// {line}\n'), [], line)
+            self.assertEqual(lint.spdx_problems('a.h', f'// {lint.SPDX_CC0}\n'), [])
+            first = added['a/firstlib'][0]
+            self.assertEqual(lint.spdx_problems('a.h', '// ' + first.replace('Someone', 'X') + '\n'),
+                             [f'a.h: write the library notice as "// {first}"'])
+            self.assertEqual(lint.spdx_problems('a.h', '// SPDX-License-Identifier: CC0-1.0 (ours)\n'),
+                             [f'a.h: write the dedication as "// {lint.SPDX_CC0}"'])
+
+    def test_every_other_library_has_its_text_line_and_label(self):
+        self.assertLessEqual({'pnggroup/libpng', 'madler/zlib', 'lz4/lz4', 'libtom/libtomcrypt'}, set(lint.OTHER_LIBRARIES))
+        self.assertIn('open-source-parsers/jsoncpp', lint.MIT_LIBRARIES)
+        for repo, (line, path, _copyright) in lint.OTHER_LIBRARIES.items():
+            self.assertEqual(lint.licence_text_problems(ROOT, path), [], repo)
+            self.copy_licence(path)
+            label = f'COMMUNITY({repo}@0123abcd, {lint.COMMUNITY_LICENCES[repo]})'
+            header = HEADER.replace('// Widget, Get, value: GUESS(low)', f'// {line}\n// Widget, Get, value: {label}')
+            self.assertEqual(self.compact(header), [], repo)
+            self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.compact(header.replace(f'// {line}\n', ''))), repo)
+            self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'), repo)
+
+    def test_a_subversion_revision_is_a_label_for_gameswf_only(self):
+        label = 'COMMUNITY(tu-testbed/gameswf@r1714, public-domain)'
+        self.assertEqual(lint.COMMUNITY_LABEL.match(label).group(2), 'r1714')
+        line = lint.OTHER_LIBRARIES['tu-testbed/gameswf'][0]
+        self.copy_licence('licenses/gameswf-r1714.txt')
+        header = HEADER.replace('// Widget, Get, value: GUESS(low)', f'// {line}\n// Widget, Get, value: {label}')
+        self.assertEqual(self.compact(header), [])
+        for bad in (label.replace('tu-testbed/gameswf', 'madler/zlib'), label.replace('r1714', 'r'),
+                    label.replace('r1714', 'r17a')):
+            self.assertIsNone(lint.COMMUNITY_LABEL.match(bad), bad)
+            self.assertTrue(self.compact(header.replace(label, bad)), bad)
 
     def test_the_libpng_line_is_the_one_provenance_gives(self):
         line, _path, _copyright = lint.OTHER_LIBRARIES['pnggroup/libpng']
