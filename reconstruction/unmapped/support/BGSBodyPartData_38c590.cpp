@@ -12,6 +12,7 @@ BGSBodyPartData::~BGSBodyPartData()
 {
     for (std::size_t i = 0; i < 6; ++i) {
         delete parts[i];
+        // NOTE: original clears each entry here although nothing reads it afterwards.
         parts[i] = nullptr;
     }
 }

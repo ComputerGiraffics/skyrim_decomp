@@ -9,7 +9,16 @@
 #include <cstdint>
 #include <cstddef>
 
-struct ValueEntry5331e0 { std::uint64_t values[5]; };
+#include "../../skyrim_shared/audio/Owner532f30.h"
+
+struct ValueEntry5331e0
+{
+    union
+    {
+        std::uint64_t values[5];
+        Owner532f30   named;  // the leading part, as the reader of the editor name sees it
+    };
+};
 
 class Unk5331e0
 {

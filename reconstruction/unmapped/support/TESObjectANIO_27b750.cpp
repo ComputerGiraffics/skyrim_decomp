@@ -1,5 +1,5 @@
 // Source exposure: mixed (the image's run-time type information; CrashLogger PDB names through BGSStaticCollection_266b80.h; the pinned image listing).
-// Code origin: original; adapted from this project's reconstruction of 0x266b80 (reconstruction/unmapped/support/BGSStaticCollection_266b80.cpp)
+// Code origin: adapted from this project's reconstruction of 0x266b80 (reconstruction/unmapped/support/BGSStaticCollection_266b80.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x27b750 TESObjectANIO::Load

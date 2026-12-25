@@ -13,6 +13,7 @@ MovementPathManagerArbiter::~MovementPathManagerArbiter()
     if (registry != nullptr) {
         registry->RemoveInterface(g_queryInterfaceName);
         registry->RemoveInterface(g_goalInterfaceName);
+        // NOTE: original clears the pointer here although nothing reads it afterwards.
         registry = nullptr;
     }
 }

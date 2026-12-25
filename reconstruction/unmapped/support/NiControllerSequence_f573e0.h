@@ -180,7 +180,7 @@ public:
         MORPHSOURCE
     };
 
-    virtual bool Deactivate(float fEaseOutTime, bool bTransition);  // 25
+    virtual bool Deactivate(float fEaseOutTime, bool bTransition);  // 26
     void Update(float fTime, bool bUpdateInterpolators);
     float FindCorrespondingMorphFrame(NiControllerSequence_f573e0* pkSourceSequence, float fSourceSequenceTime);  // external: 0xf587f0
     float ComputeScaledTime(float fTime, bool bUpdateLastTime);  // external: 0xf58a80

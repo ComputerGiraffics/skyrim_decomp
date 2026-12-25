@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h).
-// Code origin: original; adapted from this project's reconstruction of 0x1379400 (reconstruction/unmapped/buffers/InlineText1379400.cpp)
+// Code origin: adapted from this project's reconstruction of 0x1379400 (reconstruction/unmapped/buffers/InlineText1379400.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x1300740 InlineText1300740::Append
@@ -43,9 +43,7 @@ inline void InlineText1300740::AppendText(const char* a_text, unsigned __int64 a
     const unsigned __int64 newLength = oldLength + a_count;
     if (heapSize == 0 && newLength <= kInlineCapacity) {
         Check128bf80(this, newLength <= kInlineCapacity, InlineTextShared::text1acd350);
-        const unsigned __int64 used = heapCapacityEnd - heapBegin;
-        const unsigned __int64 capacity = used ? used - 1 : kInlineCapacity;
-        unsigned __int64 room = capacity - length;
+        unsigned __int64 room = Capacity() - length;
         if (a_count < room) {
             room = a_count;
         }

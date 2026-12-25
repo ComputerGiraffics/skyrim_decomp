@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; unmapped/support/Objea3ab0.h, unmapped/support/FreeFunction_ea43f0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionea9830.
-// Functionea9830, RecordReader_ea9830, RecordFields_ea9830, DecodedRecord_ea9830, reader, source, longHeader, record, fields, offset, version, mode, flags, parameters, group, index, firstValue, values, rangeA, rangeB, limits: GUESS(low); the sibling's words or names chosen here for the use
-// type, flag10, flag20, flag40, flag80, option01, option02, option04, option08, option10, option20, option40, option80, swapA, swapB, leading, trailing, value0, speeds, padding, subIndex, spare, count, unk00, unk20, unk0A, unk19, unk26, unk29: GUESS(low); names chosen here: unk names say the place, the others the use
+// Functionea9830: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body follows the sibling's
+// RecordReader_ea9830, RecordFields_ea9830, DecodedRecord_ea9830, reader, source, longHeader, record, fields, offset, version, mode, flags, parameters, group, index, firstValue, values, rangeA, rangeB, limits: GUESS(low); the sibling's words or names chosen here for the use
+// type, flag10, flag20, flag40, flag80, option01, option02, option04, option08, option10, option20, option40, option80, swapA, swapB, leading, trailing, value0, speeds, padding, subIndex, spare, count, unk00, unk20, unk0A, unk19, unk26, unk29, RangePart_ea9830, RangeBlock_ea9830, range, limits, part: GUESS(low); names chosen here: unk names say the place, the others the use
+// kFixed_ea9830, kBlock_ea9830: GUESS(low); names chosen here for the use
 // data: GUESS(low) STANDIN; placeholder names
 // Functionea43f0: from unmapped/support/FreeFunction_ea43f0.h, labelled there
 // Functionea3ab0, Objea3ab0: from unmapped/support/Objea3ab0.h, labelled there
@@ -30,7 +32,7 @@ struct RecordFields_ea9830
     std::uint8_t flag10 : 1;    // 04
     std::uint8_t flag20 : 1;    // 04
     std::uint8_t flag40 : 1;    // 04
-    std::uint8_t flag80 : 1;    // 04; read through the sign of the byte
+    std::uint8_t flag80 : 1;    // 04
     std::uint8_t option01 : 1;  // 05
     std::uint8_t option02 : 1;  // 05
     std::uint8_t option04 : 1;  // 05
@@ -38,14 +40,14 @@ struct RecordFields_ea9830
     std::uint8_t option10 : 1;  // 05
     std::uint8_t option20 : 1;  // 05
     std::uint8_t option40 : 1;  // 05
-    std::uint8_t option80 : 1;  // 05; read through the sign of the byte
+    std::uint8_t option80 : 1;  // 05
     std::uint8_t swapA : 1;     // 06
     std::uint8_t swapB : 1;     // 06
     std::uint8_t group : 6;     // 06
     std::uint8_t trailing[2];   // 07
-    std::uint8_t value0[2];     // 09
+    Objea3ab0    value0;        // 09
     std::uint8_t mode;          // 0B
-    std::uint8_t speeds[6][2];  // 0C
+    Objea3ab0    speeds[6];     // 0C
     std::uint8_t padding[5];    // 18
     std::uint8_t subIndex : 7;  // 1D
     std::uint8_t spare : 1;     // 1D
@@ -53,6 +55,21 @@ struct RecordFields_ea9830
     std::uint8_t count;         // 20
 };
 static_assert(sizeof(RecordFields_ea9830) == 0x21, "RecordFields_ea9830 size");
+
+// One range of a block: its number and two twelve-bit limits packed into three bytes.
+struct RangePart_ea9830
+{
+    std::uint8_t range;      // 00
+    std::uint8_t limits[3];  // 01
+};
+
+// One of the blocks that follow the fixed part, one for each count.
+struct RangeBlock_ea9830
+{
+    std::uint8_t     unk00;    // 00
+    RangePart_ea9830 part[2];  // 01
+};
+static_assert(sizeof(RangeBlock_ea9830) == 9, "RangeBlock_ea9830 size");
 
 // The record after unpacking.
 struct DecodedRecord_ea9830

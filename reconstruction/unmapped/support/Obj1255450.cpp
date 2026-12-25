@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; the labels of the included headers); reads this project's Obj1254e20 and Capture584b00 units.
+// Source exposure: mixed (pinned image listing; the labels of the included headers); reads this project's Obj1254e20 and Capture584b00 units; declarations of unmapped/support/Obj1254e20.h, labelled there.
 // Code origin: adapted from this project's reconstruction of 0x1254e20 (reconstruction/unmapped/support/Obj1254e20.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Obj1255450::Add from Obj1254e20::Add.

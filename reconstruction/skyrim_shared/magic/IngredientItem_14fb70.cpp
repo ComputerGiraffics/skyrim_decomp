@@ -10,6 +10,6 @@
 // Releases the effects and clears the form before the parts of the ingredient are destroyed.
 IngredientItem::~IngredientItem()  // compared: 0x14fb70
 {
-    static_cast<MagicItemEffects_14fb70*>(static_cast<MagicItem*>(this))->sub_1401019B0();
+    sub_1401019B0();
     TESForm::ClearData();
 }

@@ -23,11 +23,14 @@ struct TagThird14e2d20;
 struct TagFourth14e2d20;
 
 // The constructors of these tables are defined with the table template.
+// noinline: the target calls this instance out of line
 extern template ScrapTableOwner<Tag14e2a80>::ScrapTableOwner();
+// noinline: the target calls this instance out of line
 extern template ScrapTableOwner<Tag14e2b00>::ScrapTableOwner();
+// noinline: the target calls this instance out of line
 extern template ScrapTableOwner<Tag14e2c00>::ScrapTableOwner();
 
-// A pointer that starts empty and releases what it holds.
+// A pointer that starts empty.
 struct Handle14e2d20 : Objeb1100
 {
     void* value = nullptr;  // 00

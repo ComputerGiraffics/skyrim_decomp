@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the image's run-time type information; the pinned image listing; DialogueMenu_92bbe0.h and BSTArray_73c7e0.h labelled there).
-// Code origin: original; adapted from this project's reconstruction of 0x92bbe0 (reconstruction/unmapped/support/DialogueMenu_92bbe0.cpp)
+// Code origin: adapted from this project's reconstruction of 0x92bbe0 (reconstruction/unmapped/support/DialogueMenu_92bbe0.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // TweenMenu: EXE_RTTI
 // BSTArray: from bscore/BSTArray_73c7e0.h, labelled there
@@ -8,10 +8,14 @@
 // compared: 0x989000
 // a_ptr, a_size: GUESS(low) STANDIN; placeholder names
 // AllocMem, DialogueIMenuBase, DialogueMemCtxGuard, LoadMovie, g_dialogueMemMgr, g_dialogueScaleform: from unmapped/support/DialogueMenu_92bbe0.h, labelled there
+// kText_1981900: GUESS(low)
 #pragma once
 
 #include "DialogueMenu_92bbe0.h"
 #include "../../bscore/BSTArray_73c7e0.h"
+
+// Texts of the game, referenced by address.
+extern const char kText_1981900[];  // data: 0x1981900
 
 // One entry of the menu's list.
 struct TweenMenuItem
@@ -36,7 +40,7 @@ public:
     inline TweenMenu() : items(3), pointer48(nullptr)
     {
         flags1C = 0xcc01;
-        g_dialogueScaleform->LoadMovie(this, &movie10, "TweenMenu", 2, 0.0f);
+        g_dialogueScaleform->LoadMovie(this, &movie10, kText_1981900, 2, 0.0f);
         context20 = 1;
         depthPriority18 = 0;
     }

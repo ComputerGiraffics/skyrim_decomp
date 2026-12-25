@@ -22,7 +22,7 @@ Obj12da290 Function12e9170(std::uint64_t a_session, const TokenText12e9170& a_to
         return Fail_12da290(0x3000000000000, std::move(callback));
     }
 
-    const char* const token = Function1305590(reinterpret_cast<Owner1305590*>(session.get()));
+    const char* const token = Function1305590(session.get());
     return GetContext_12fc5f0()->client->Submit_13485b0(
         UniquePtr12e9170<Request_1373ff0>(
             New12e9170<Request_1373ff0>(token, a_token, std::move(callback)),

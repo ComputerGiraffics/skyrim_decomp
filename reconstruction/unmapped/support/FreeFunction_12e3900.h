@@ -58,6 +58,7 @@ public:
         if (release) {
             release(data);
         }
+        // NOTE: original clears the pointer here although nothing reads it afterwards.
         data = nullptr;
     }
 
@@ -98,7 +99,7 @@ class DownloadOptions12e3900;
 class Request_1360ce0 : public ServiceRequest<Response12e3900>
 {
 public:
-    Request_1360ce0(std::shared_ptr<Session> a_session, const char* a_collectionId, const DownloadOptions12e3900& a_options, UniquePtr12e3900<Response12e3900>&& a_callback);  // 0x13a2730, declared only
+    Request_1360ce0(std::shared_ptr<Session> a_session, const char* a_collectionId, const DownloadOptions12e3900& a_options, UniquePtr12e3900<Response12e3900>&& a_callback);  // 0x1360ce0, declared only
     ~Request_1360ce0() override;  // 00
     void Unk_03() override;      // 03
     void Unk_04() override;      // 04

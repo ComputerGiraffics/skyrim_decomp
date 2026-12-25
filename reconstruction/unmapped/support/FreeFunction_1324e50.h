@@ -59,6 +59,7 @@ public:
         if (release) {
             release(data);
         }
+        // NOTE: original clears the pointer here although nothing reads it afterwards.
         data = nullptr;
     }
 
@@ -90,13 +91,16 @@ public:
     virtual UniquePtr1324e50<Response1324e50> Clone() const;  // 03
 };
 
-class Session;
+// A session of the service. The view that Function1305590 reads the token from is its beginning.
+class Session : public Owner1305590
+{
+};
 
 // The request. Its constructor keeps the callback as the response that the request fills in.
 class Request_13bc1a0 : public ServiceRequest<Response1324e50>
 {
 public:
-    Request_13bc1a0(const char* a_sessionToken, UniquePtr1324e50<Response1324e50>&& a_callback);  // 0x13a2730, declared only
+    Request_13bc1a0(const char* a_sessionToken, UniquePtr1324e50<Response1324e50>&& a_callback);  // 0x13bc1a0, declared only
     ~Request_13bc1a0() override;  // 00
     void Unk_03() override;      // 03
     void Unk_04() override;      // 04

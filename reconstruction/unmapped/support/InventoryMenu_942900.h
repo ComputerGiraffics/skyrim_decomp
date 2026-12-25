@@ -5,6 +5,8 @@
 // InventoryMenuBase, InventoryMenuMovie, InventoryMenuMovieTable, InventoryMenuValue, InventoryMenuStorage, InventoryMenuCount, InventoryMenuArray, InventoryMenuLoader, InventoryMenuControls, InventoryMenuBlur, g_InventoryMenuLoader, g_InventoryMenuControls, g_InventoryMenuBlur, g_InventoryMenuName, g_InventoryMenuRoot, g_InventoryMenuProperty, g_InventoryMenuEvent, InventoryMenuNotify, InventoryMenuRefresh, Load, GetVariable, GetMember, IsManaged, ReleaseValue, Push, Increment, table, slots, movie, depth, flags, interfacePtr, type, object, root, items, count, first, second, active, index, available, reserved, unk08, unk20, selected, entries, capacity: GUESS(low)
 #pragma once
 
+#include <cstddef>
+
 class InventoryMenu;
 struct InventoryMenuValue;
 struct InventoryMenuMovie;
@@ -107,6 +109,11 @@ class InventoryMenu : public InventoryMenuBase
 {
 public:
     InventoryMenu();
+    ~InventoryMenu() override;
+
+    // Takes the memory from the interface heap.
+    static void* operator new(std::size_t a_size);
+    static void  operator delete(void* a_memory);  // callee at 0x1216b0, declared only
 
 private:
     InventoryMenuValue root;

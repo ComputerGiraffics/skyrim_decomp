@@ -1,5 +1,5 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; what BGSProcedureFlightGrabExecState_46e340.h was written from).
-// Code origin: original; adapted from this project's reconstruction of 0x46e340 (reconstruction/skyrim/ai/BGSProcedureFlightGrabExecState_46e340.cpp)
+// Code origin: adapted from this project's reconstruction of 0x46e340 (reconstruction/skyrim/ai/BGSProcedureFlightGrabExecState_46e340.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureUseIdleMarkerExecState: EXE_RTTI
 // BGSProcedureUseIdleMarkerExecState::unk08, BGSProcedureUseIdleMarkerExecState::target, BGSProcedureUseIdleMarkerExecState::form10, BGSProcedureUseIdleMarkerExecState::unk18, BGSProcedureUseIdleMarkerExecState::pathObject, BGSProcedureUseIdleMarkerExecState::unk28: GUESS(low)

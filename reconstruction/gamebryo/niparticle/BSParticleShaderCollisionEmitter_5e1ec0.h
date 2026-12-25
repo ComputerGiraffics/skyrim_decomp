@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations, the image's run-time type information, the pinned image listing; locations in the Fallout siblings reported by the origin check, not opened; gamebryo/niparticle/BSParticleShaderEmitter_15355b0.h labelled there).
-// Code origin: original; adapted from this project's reconstruction of 0xf8d3c0 (reconstruction/gamebryo/nianimation/BSTreadTransfInterpolator_f8d3c0.cpp)
+// Code origin: adapted from this project's reconstruction of 0xf8d3c0 (reconstruction/gamebryo/nianimation/BSTreadTransfInterpolator_f8d3c0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSParticleShaderCollisionEmitter::~BSParticleShaderCollisionEmitter, adapted from 0xf8d3c0 as above
 // BSParticleShaderCollisionEmitter, NiTArray, NiTNewInterface, NiPointer: EXE_RTTI

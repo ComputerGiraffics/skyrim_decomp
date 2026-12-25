@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information).
-// Code origin: original; adapted from this project's reconstruction of 0x10e400 (reconstruction/unmapped/support/Obj10e400.cpp)
+// Code origin: adapted from this project's reconstruction of 0x10e400 (reconstruction/unmapped/support/Obj10e400.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x121b60 Obj121b60::EmplaceReallocate
@@ -13,9 +13,9 @@
 void** Obj121b60::EmplaceReallocate(void** a_where, void* const& a_value)
 {
     constexpr std::size_t maxSize = static_cast<std::size_t>(-1) / sizeof(void*);
-    void**& myFirst = First();
-    void**& myLast = Last();
-    void**& myEnd = End();
+    void**& myFirst = g_list369adc8.first;
+    void**& myLast = g_list369adc8.last;
+    void**& myEnd = g_list369adc8.end;
     const std::size_t whereOff = static_cast<std::size_t>(a_where - myFirst);
     const std::size_t oldSize = static_cast<std::size_t>(myLast - myFirst);
     if (oldSize == maxSize) {
@@ -32,11 +32,7 @@ void** Obj121b60::EmplaceReallocate(void** a_where, void* const& a_value)
             newCapacity = newSize;
         }
     }
-    std::size_t bytes = newCapacity * sizeof(void*);
-    if (newCapacity > maxSize) {
-        bytes = static_cast<std::size_t>(-1);  // the allocator then fails the request
-    }
-    void** const newVec = static_cast<void**>(Function10ec50(bytes));
+    void** const newVec = static_cast<void**>(Function10ec50(std::_Get_size_of_n<sizeof(void*)>(newCapacity)));
     newVec[whereOff] = a_value;
     if (a_where == myLast) {
         std::uninitialized_copy(myFirst, myLast, newVec);

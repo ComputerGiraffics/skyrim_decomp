@@ -1,9 +1,11 @@
-// Source exposure: mixed (pinned image listing; sibling source read through this project's Func_14c970 unit).
+// Source exposure: mixed (pinned image listing; sibling source read through this project's Func_14c970 unit; declarations of unmapped/support/Func_14c970.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x1561200 (reconstruction/bsshader/BSBatchRenderer.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Owner14d1d0::DeleteItems from BSBatchRenderer::ClearRecycledPassNodes and the list clearing loop of Func_14c970.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62
-// Item14d1d0, Prefix14d1d0, Owner14d1d0, DeleteItems, unk00: GUESS(low)
+// RemoveAll: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the clearing of the chain in DeleteItems is shaped like it
+// DeleteItems: GUESS(low)
+// Item14d1d0, Prefix14d1d0, Owner14d1d0, unk00: GUESS(low)
 // entry, following, list: GUESS(low) STANDIN; placeholder names
 // Func_14c970, item, next: from unmapped/support/Func_14c970.h, labelled there
 #pragma once

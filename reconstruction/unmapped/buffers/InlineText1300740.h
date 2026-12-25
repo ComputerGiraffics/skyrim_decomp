@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h; leaves/RecordUpdates.h, unmapped/buffers/CheckedCopy1301770.h, unmapped/buffers/InlineTextShared.h labelled there).
-// Code origin: original; adapted from this project's reconstruction of 0x1379400 (reconstruction/unmapped/buffers/InlineText1379400.cpp)
+// Code origin: adapted from this project's reconstruction of 0x1379400 (reconstruction/unmapped/buffers/InlineText1379400.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // InlineText1300740, InlineText1300740::Append, InlineText1300740::AppendText, a_text, a_count, heapBegin, heapEnd, heapCapacityEnd, length, inlineText, kInlineCapacity: GUESS(low)
 // RecordUpdates, CountCharacters_128eb90: from leaves/RecordUpdates.h; LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, Text_1acd328, Text_1acd380, gLogChannel_20d5024: from unmapped/wrappers/NullCheckedLogForwarders.h; CheckedCopy1301770, Copy: from unmapped/buffers/CheckedCopy1301770.h; InlineTextShared, Reserve1268070, text1acd350: from unmapped/buffers/InlineTextShared.h, labelled there
@@ -30,5 +30,12 @@ public:
     char* heapCapacityEnd;                 // 10
     unsigned __int64 length;               // 18
     char inlineText[kInlineCapacity + 1];  // 20
+
+    // The number of characters that fit where the text stands now.
+    inline unsigned __int64 Capacity() const
+    {
+        const unsigned __int64 used = heapCapacityEnd - heapBegin;
+        return used ? used - 1 : kInlineCapacity;
+    }
 };
 static_assert(sizeof(InlineText1300740) == 0x1020, "InlineText1300740 size");

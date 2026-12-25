@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included headers took names and function boundaries from CrashLogger's PDB).
+// Source exposure: mixed (the pinned image listing; the included headers took names and function boundaries from CrashLogger's PDB; declarations of unmapped/support/FreeFunction_1449a70.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x1449a70 (unmapped/support/FreeFunction_1449a70.cpp), for a vector with 256 places inside the object.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json

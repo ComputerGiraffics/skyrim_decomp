@@ -59,6 +59,7 @@ public:
         if (release) {
             release(data);
         }
+        // NOTE: original clears the pointer here although nothing reads it afterwards.
         data = nullptr;
     }
 
@@ -90,7 +91,10 @@ public:
     virtual UniquePtr1324470<Response1324470> Clone() const;  // 03
 };
 
-class Session;
+// A session of the service. The view that Function1305590 reads the token from is its beginning.
+class Session : public Owner1305590
+{
+};
 
 // A list of external identifiers: the first entry and the number of entries.
 struct ExternalIdList1324470
@@ -103,7 +107,7 @@ struct ExternalIdList1324470
 class Request_13c1fe0 : public ServiceRequest<Response1324470>
 {
 public:
-    Request_13c1fe0(const char* a_sessionToken, std::int32_t a_service, ExternalIdList1324470 a_externalIds, UniquePtr1324470<Response1324470>&& a_callback);  // 0x13a2730, declared only
+    Request_13c1fe0(const char* a_sessionToken, std::int32_t a_service, ExternalIdList1324470 a_externalIds, UniquePtr1324470<Response1324470>&& a_callback);  // 0x13c1fe0, declared only
     ~Request_13c1fe0() override;  // 00
     void Unk_03() override;      // 03
     void Unk_04() override;      // 04

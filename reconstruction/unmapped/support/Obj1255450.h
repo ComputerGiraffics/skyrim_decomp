@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing; std/Lambda22f0981d_5ae5a0.h labelled there).
+// Source exposure: mixed (binary-analysis of the pinned image listing; std/Lambda22f0981d_5ae5a0.h labelled there; declarations of unmapped/support/Obj1254e20.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x1254e20 (reconstruction/unmapped/support/Obj1254e20.h).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Obj1255450::Add from Obj1254e20::Add.

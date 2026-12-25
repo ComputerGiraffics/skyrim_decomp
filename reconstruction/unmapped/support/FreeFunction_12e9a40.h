@@ -58,6 +58,7 @@ public:
         if (release) {
             release(data);
         }
+        // NOTE: original clears the pointer here although nothing reads it afterwards.
         data = nullptr;
     }
 
@@ -101,7 +102,7 @@ class UploadPart12e9a40;
 class Request_136fff0 : public ServiceRequest<Response12e9a40>
 {
 public:
-    Request_136fff0(std::shared_ptr<Session> a_session, const UploadId12e9a40& a_uploadId, const UploadPart12e9a40& a_part, UniquePtr12e9a40<Response12e9a40>&& a_callback);  // 0x13a2730, declared only
+    Request_136fff0(std::shared_ptr<Session> a_session, const UploadId12e9a40& a_uploadId, const UploadPart12e9a40& a_part, UniquePtr12e9a40<Response12e9a40>&& a_callback);  // 0x136fff0, declared only
     ~Request_136fff0() override;  // 00
     void Unk_03() override;      // 03
     void Unk_04() override;      // 04

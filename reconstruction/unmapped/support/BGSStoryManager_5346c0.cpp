@@ -38,64 +38,64 @@ void BGSStoryManager_5346c0::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEv
     case StartEvent: {
         char peventbuf[1024];
         std::uint32_t eventIndex = apEvent->eventIndex;
-        ValueEntry5331e0* eventData = reinterpret_cast<Unk5331e0*>(BGSStoryEventManager::GetSingleton())->Function5331e0(eventIndex);
+        ValueEntry5331e0* eventData = BGSStoryEventManager::GetSingleton()->registeredEvents.lookup.Function5331e0(eventIndex);
         Function533630(BGSStoryEventManager::GetSingleton(), peventbuf, sizeof(peventbuf), const_cast<BGSStoryEvent_5346c0*>(apEvent));
         std::uint32_t eventID = apEvent->eventID;
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "Started processing event %08X: %s - %s\r\n", eventID, reinterpret_cast<Owner532f30*>(eventData)->Function532f30(), peventbuf);
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e7590, eventID, eventData->named.Function532f30(), peventbuf);
         break;
     }
     case TimedOutEvent: {
         char peventbuf[1024];
         Function533630(BGSStoryEventManager::GetSingleton(), peventbuf, sizeof(peventbuf), const_cast<BGSStoryEvent_5346c0*>(apEvent));
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "Timed out processing event\r\n");
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e75c0);
         break;
     }
     case FinishedEvent: {
         char peventbuf[1024];
         Function533630(BGSStoryEventManager::GetSingleton(), peventbuf, sizeof(peventbuf), const_cast<BGSStoryEvent_5346c0*>(apEvent));
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "Finished process event.\r\n");
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e75e0);
         break;
     }
     case NodePassed: {
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "%sNode '%s' passed\r\n", cparentDashes, apForm->GetFormEditorID());
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e7600, cparentDashes, apForm->GetFormEditorID());
         break;
     }
     case NodeFailed: {
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "%sNode '%s' failed conditions\r\n", cparentDashes, apForm->GetFormEditorID());
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e7618, cparentDashes, apForm->GetFormEditorID());
         break;
     }
     case WaitingForReset: {
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "%sQuest '%s' under Node '%s' waiting for reset (%4.2f/%4.2f hours)\r\n", cparentDashes, apForm->GetFormEditorID(), apParentForm->GetFormEditorID(), afTimePassed * kHour, afTimeUntilReset * kHour);
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e7640, cparentDashes, apForm->GetFormEditorID(), apParentForm->GetFormEditorID(), afTimePassed * kHour, afTimeUntilReset * kHour);
         break;
     }
     case RunOnce: {
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "%sQuest '%s' under Node '%s' has already been run and cannot be run again.\r\n", cparentDashes, apForm->GetFormEditorID(), apParentForm->GetFormEditorID());
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e7690, cparentDashes, apForm->GetFormEditorID(), apParentForm->GetFormEditorID());
         break;
     }
     case MaxQuests: {
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "%sNode '%s' has reached its maximum number of running quests\r\n", cparentDashes, apForm->GetFormEditorID());
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e76e0, cparentDashes, apForm->GetFormEditorID());
         break;
     }
     case QuestPassed: {
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "%sQuest '%s' passed %s\r\n", cparentDashes, apForm->GetFormEditorID(), abConsumedEvent ? "(ate event)" : "(shared event)");
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e7740, cparentDashes, apForm->GetFormEditorID(), abConsumedEvent ? kText_18e7720 : kText_18e7730);
         break;
     }
     case QuestFailed: {
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "%sQuest '%s' failed conditions\r\n", cparentDashes, apForm->GetFormEditorID());
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e7760, cparentDashes, apForm->GetFormEditorID());
         break;
     }
     case UnfilledAliases: {
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "%sQuest '%s' failed to fill aliases\r\n", cparentDashes, apForm->GetFormEditorID());
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e7788, cparentDashes, apForm->GetFormEditorID());
         break;
     }
     case TimedOutAliases: {
-        Unlock118990::Function118990(cbuf, sizeof(cbuf), "%sQuest '%s' timed out filling aliases\r\n", cparentDashes, apForm->GetFormEditorID());
+        Unlock118990::Function118990(cbuf, sizeof(cbuf), kText_18e77b0, cparentDashes, apForm->GetFormEditorID());
         break;
     }
     }
     if (std::strlen(cbuf)) {
         if (!pLog) {
-            pLog = new BSLog_5346c0("StoryManager", "Logs/StoryManager", true, 4, 2048);
+            pLog = new BSLog_5346c0(kText_18e77f8, kText_18e77e0, true, 4, 2048);
         }
         pLog->WriteEntry(cbuf, false);
     }

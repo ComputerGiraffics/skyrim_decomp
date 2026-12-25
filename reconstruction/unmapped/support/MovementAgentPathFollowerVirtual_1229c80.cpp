@@ -12,6 +12,7 @@ MovementAgentPathFollowerVirtual::~MovementAgentPathFollowerVirtual()
     if (registry != nullptr) {
         registry->RemoveInterface(g_plannerInterfaceName);
         registry->RemoveInterface(g_pathManagerInterfaceName);
+        // NOTE: original clears the pointer here although nothing reads it afterwards.
         registry = nullptr;
     }
 }

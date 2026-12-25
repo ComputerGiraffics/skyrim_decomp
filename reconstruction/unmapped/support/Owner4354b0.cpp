@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names through BSFaceGenModel_435600.h).
-// Code origin: original; adapted from this project's reconstruction of 0x435600 (reconstruction/unmapped/support/BSFaceGenModel_435600.cpp)
+// Code origin: adapted from this project's reconstruction of 0x435600 (reconstruction/unmapped/support/BSFaceGenModel_435600.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x4354b0 Owner4354b0::ApplyMorphIfUsable

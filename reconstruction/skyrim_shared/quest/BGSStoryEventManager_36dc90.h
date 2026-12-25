@@ -9,6 +9,8 @@
 
 #include <cstdint>
 
+#include "../../unmapped/leaves/Unk5331e0_5331e0.h"
+
 template <class T>
 struct BSTSingletonImplicit
 {
@@ -18,7 +20,11 @@ struct BSTSingletonImplicit
 struct StoryEventArray
 {
     // 00
-    void* data;
+    union
+    {
+        void*     data;
+        Unk5331e0 lookup;  // the same pointer, with the lookup by index
+    };
     // 08
     std::uint32_t capacity;
     // 0C

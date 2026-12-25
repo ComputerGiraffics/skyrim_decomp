@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the image's run-time type information; the pinned image listing; DialogueMenu_92bbe0.h and BSTArray_73c7e0.h labelled there).
-// Code origin: original; adapted from this project's reconstruction of 0x92bbe0 (reconstruction/unmapped/support/DialogueMenu_92bbe0.cpp)
+// Code origin: adapted from this project's reconstruction of 0x92bbe0 (reconstruction/unmapped/support/DialogueMenu_92bbe0.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x989000 TweenMenu::CreateMenu

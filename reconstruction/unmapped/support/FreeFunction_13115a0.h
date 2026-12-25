@@ -56,6 +56,7 @@ public:
         if (release) {
             release(data);
         }
+        // NOTE: original clears the pointer here although nothing reads it afterwards.
         data = nullptr;
     }
 
@@ -116,6 +117,7 @@ struct NoOption13115a0
     ~NoOption13115a0()
     {
         if (engaged) {
+            // NOTE: original clears the flag here although nothing reads it afterwards.
             engaged = false;
         }
     }
@@ -128,7 +130,7 @@ struct NoOption13115a0
 class Request_139f2e0 : public ServiceRequest<Response13115a0>
 {
 public:
-    Request_139f2e0(std::shared_ptr<Session> a_session, ExternalIdList13115a0 a_currencyExternalIds, NoOption13115a0 a_option, UniquePtr13115a0<Response13115a0>&& a_callback);  // 0x13a2730, declared only
+    Request_139f2e0(std::shared_ptr<Session> a_session, ExternalIdList13115a0 a_currencyExternalIds, NoOption13115a0 a_option, UniquePtr13115a0<Response13115a0>&& a_callback);  // 0x139f2e0, declared only
     ~Request_139f2e0() override;  // 00
     void Unk_03() override;      // 03
     void Unk_04() override;      // 04

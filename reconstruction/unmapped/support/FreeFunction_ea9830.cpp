@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; FreeFunction_ea9830.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionea9830.
+// Functionea9830: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body follows the sibling's
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast.json
 // 0xea9830 Functionea9830
 // CI hash: 0xea9830 ?Functionea9830@@YAXPEAURecordReader_ea9830@@PEBEI_NPEAUDecodedRecord_ea9830@@@Z
@@ -48,6 +49,7 @@ void Functionea9830(RecordReader_ea9830* reader, const std::uint8_t* source, std
     if (fields->flag40) {
         record->flags |= 0x2000;
     }
+    // NOTE: original tests flag80, and option80 below, as the sign of their byte.
     if (static_cast<std::int8_t>(data[4]) < 0) {
         record->flags |= 0x1000;
     }
@@ -98,25 +100,27 @@ void Functionea9830(RecordReader_ea9830* reader, const std::uint8_t* source, std
     record->parameters[5] = fields->trailing[1];
     record->group = fields->group;
     record->index = fields->subIndex;
-    record->firstValue = reinterpret_cast<const Objea3ab0*>(fields->value0)->Functionea3ab0();
-    record->values[0] = reinterpret_cast<const Objea3ab0*>(fields->speeds[0])->Functionea3ab0();
-    record->values[1] = reinterpret_cast<const Objea3ab0*>(fields->speeds[1])->Functionea3ab0();
-    record->values[2] = reinterpret_cast<const Objea3ab0*>(fields->speeds[2])->Functionea3ab0();
-    record->values[3] = reinterpret_cast<const Objea3ab0*>(fields->speeds[3])->Functionea3ab0();
-    record->values[4] = reinterpret_cast<const Objea3ab0*>(fields->speeds[4])->Functionea3ab0();
-    record->values[5] = reinterpret_cast<const Objea3ab0*>(fields->speeds[5])->Functionea3ab0();
+    record->firstValue = fields->value0.Functionea3ab0();
+    record->values[0] = fields->speeds[0].Functionea3ab0();
+    record->values[1] = fields->speeds[1].Functionea3ab0();
+    record->values[2] = fields->speeds[2].Functionea3ab0();
+    record->values[3] = fields->speeds[3].Functionea3ab0();
+    record->values[4] = fields->speeds[4].Functionea3ab0();
+    record->values[5] = fields->speeds[5].Functionea3ab0();
     record->mode = fields->mode;
-    std::uint32_t offset = 33;
+    constexpr std::uint32_t kFixed_ea9830 = sizeof(RecordFields_ea9830);
+    constexpr std::uint32_t kBlock_ea9830 = sizeof(RangeBlock_ea9830);
+    std::uint32_t offset = kFixed_ea9830;
     if (fields->count == 2) {
-        offset = 42;
+        offset = kFixed_ea9830 + kBlock_ea9830;
     } else if (fields->count == 3) {
-        offset = 51;
+        offset = kFixed_ea9830 + 2 * kBlock_ea9830;
     }
     record->unk26 = 0;
-    record->rangeA = data[offset + 1];
-    record->rangeB = data[offset + 5];
-    record->limits[0] = static_cast<std::uint16_t>(Functionea43f0(data + (offset + 2), 0, 12, false));
-    record->limits[1] = static_cast<std::uint16_t>(Functionea43f0(data + (offset + 3), 4, 12, false));
-    record->limits[2] = static_cast<std::uint16_t>(Functionea43f0(data + (offset + 6), 0, 12, false));
-    record->limits[3] = static_cast<std::uint16_t>(Functionea43f0(data + (offset + 7), 4, 12, false));
+    record->rangeA = data[offset + static_cast<std::uint32_t>(offsetof(RangeBlock_ea9830, part[0].range))];
+    record->rangeB = data[offset + static_cast<std::uint32_t>(offsetof(RangeBlock_ea9830, part[1].range))];
+    record->limits[0] = static_cast<std::uint16_t>(Functionea43f0(data + (offset + static_cast<std::uint32_t>(offsetof(RangeBlock_ea9830, part[0].limits[0]))), 0, 12, false));
+    record->limits[1] = static_cast<std::uint16_t>(Functionea43f0(data + (offset + static_cast<std::uint32_t>(offsetof(RangeBlock_ea9830, part[0].limits[1]))), 4, 12, false));
+    record->limits[2] = static_cast<std::uint16_t>(Functionea43f0(data + (offset + static_cast<std::uint32_t>(offsetof(RangeBlock_ea9830, part[1].limits[0]))), 0, 12, false));
+    record->limits[3] = static_cast<std::uint16_t>(Functionea43f0(data + (offset + static_cast<std::uint32_t>(offsetof(RangeBlock_ea9830, part[1].limits[1]))), 4, 12, false));
 }

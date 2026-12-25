@@ -51,9 +51,9 @@ bool TESRegionDataObjects252300::Func8(TESRegionDataObjectsFile* file)
         nodes[i] = new TESRegionNode252300(parent, &records[i]);
         if (nodes[i] && nodes[i]->GetObject()) {
             if (parent) {
-                parent->children->Add(reinterpret_cast<TESRegionDataObjectsNode*>(nodes[i]));
+                parent->children->Add(nodes[i]);
             } else {
-                methods->GetRoots(this)->Add(reinterpret_cast<TESRegionDataObjectsNode*>(nodes[i]));
+                methods->GetRoots(this)->Add(nodes[i]);
             }
         } else {
             delete nodes[i];

@@ -7,7 +7,7 @@
 // CI hash: 0x14e2d20 ??0Owner14e2d20@@QEAA@XZ
 #include "Owner14e2d20.h"
 
-// Initialize the names and tables of a disabled object with no parent.
+// Initialize a disabled object with no parent and clear its flags.
 Owner14e2d20::Owner14e2d20() :
     enabled(false),
     parent{ nullptr },

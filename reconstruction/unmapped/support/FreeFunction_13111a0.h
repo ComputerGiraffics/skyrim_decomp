@@ -56,6 +56,7 @@ public:
         if (release) {
             release(data);
         }
+        // NOTE: original clears the pointer here although nothing reads it afterwards.
         data = nullptr;
     }
 
@@ -109,6 +110,7 @@ struct NoOption13111a0
     ~NoOption13111a0()
     {
         if (engaged) {
+            // NOTE: original clears the flag here although nothing reads it afterwards.
             engaged = false;
         }
     }

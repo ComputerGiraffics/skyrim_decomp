@@ -1,5 +1,5 @@
 // Source exposure: mixed (the image's run-time type information; CrashLogger PDB names through BGSStaticCollection_266b80.h; the pinned image listing).
-// Code origin: original; adapted from this project's reconstruction of 0x266b80 (reconstruction/unmapped/support/BGSStaticCollection_266b80.cpp)
+// Code origin: adapted from this project's reconstruction of 0x266b80 (reconstruction/unmapped/support/BGSStaticCollection_266b80.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // TESObjectANIO: EXE_RTTI
 // TESObjectANIO::Load, TESObjectANIOFile, TESObjectANIOFile::FormType1cd7d0, TESObjectANIOText, TESObjectANIOText::Copy, TESObjectANIOOps, TESObjectANIOOps::slots, TESObjectANIOOps::bounds, TESObjectANIOOps::otherSlots, TESObjectANIOOps::setEditorID, TESObjectANIOForm, TESObjectANIOForm::ops, TESObjectANIOForm::unk08, TESObjectANIOForm::LoadHeader, TESObjectANIOForm::loadScripts, TESObjectANIO::unk58, TESObjectANIO::unloadEvent: GUESS(low)
