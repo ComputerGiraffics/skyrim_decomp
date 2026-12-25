@@ -14,7 +14,7 @@
 
 struct ValueEntry5331e0
 {
-    Owner532f30   named;  // 00, the leading part, which has the editor name
+    Owner532f30   named;  // 00, the leading part (guess: it holds the editor name)
     std::uint64_t unk18;  // 18
     std::uint64_t unk20;  // 20
 };

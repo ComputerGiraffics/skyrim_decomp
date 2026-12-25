@@ -11,17 +11,21 @@
 // Reads the record of an animated object from the file; a record of another type is refused.
 bool TESObjectANIO::Load(BGSStaticCollectionFile* a_file)
 {
+    // the form type of the animated objects
     constexpr char kAnimatedObjectType = 0x53;
     if (a_file->GetFormType() != kAnimatedObjectType) {
         return false;
     }
     LoadHeader(a_file);
     while (const int type = a_file->record()) {
+        // The tags stand in the file the other way round (OBND, EDID, VMAD, MODL and so on); read as one number, the
+        // first letter is the lowest byte.
         switch (type) {
         case 'DNBO':
             ops->bounds(this, a_file);
             break;
         case 'DIDE': {
+            // sets the thread's tag while the name is read and puts the old one back
             BGSStaticCollectionScope nameScope;
             BGSStaticCollectionBuffer name(a_file->size, 8);
             char* text = name.data;

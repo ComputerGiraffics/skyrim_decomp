@@ -7,7 +7,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0.cpp).
 #include "FreeFunction_12e9a40.h"
 
-// Asks the service to take one part of an upload, or ends at once with a code when the service is not ready or the session is unknown.
+// Asks the service to take one part of an upload, or ends at once with a code when the service is not ready or the check of the session fails.
 Obj13109a0 RequestUploadPart12e9a40(std::uint64_t a_sessionId, const UploadId12e9a40& a_uploadId, const UploadPart12e9a40& a_part, SessionResponseFactory<Response13707c0>* a_factory)
 {
     if (!IsServiceReady_12fce70()) {

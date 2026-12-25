@@ -34,6 +34,7 @@ void BGSStoryManager_5346c0::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEv
         cparentDashes[i] = '-';
     }
     cparentDashes[depth] = 0;
+    // The merged declaration of Function533630 takes the event without const.
     switch (aeType) {
     case StartEvent: {
         char peventbuf[1024];

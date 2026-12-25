@@ -6,7 +6,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0.cpp).
 #include "FreeFunction_1323030.h"
 
-// Asks for the accounts that can be linked to a session's user, or ends at once with a code when the service is not ready or the session is unknown.
+// Asks for the accounts that can be linked to a session's user, or ends at once with a code when the service is not ready or the check of the session fails.
 Obj13109a0 GetLinkableAccounts1323030(std::uint64_t a_sessionId, std::uint32_t a_accountType, LinkableAccountsResponseFactory* a_factory)
 {
     if (!IsServiceReady_12fce70()) {

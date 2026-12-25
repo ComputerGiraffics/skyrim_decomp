@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community headers; the pinned image listing; the image's run-time type information; CrashLogger PDB function boundaries; skyrim_shared/actors/BGSBodyPartData_38b5d0.h labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB function boundaries; through the included headers, labelled there, community declarations, of which no text stands in this file; skyrim_shared/actors/BGSBodyPartData_38b5d0.h labelled there).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: written from the pinned image listing; the way links are resolved is adapted from this project's reconstruction of 0x1470b0 (unmapped/support/BGSDualCastData_1470b0).
 // Adapted bodies: adapted from this project's reconstruction of 0x1470b0 (unmapped/support/BGSDualCastData_1470b0).

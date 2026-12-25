@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; unmapped/support/BNETRequester_5f8e60.h labelled there).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; through the included headers, labelled there, CrashLogger PDB names and CommonLibSSE-NG declarations, of which no text stands in this file; unmapped/support/BNETRequester_5f8e60.h labelled there).
 // Code origin: written from the pinned image listing; adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60)
 // BNETRequester::RequestResponse, BNETRequester::Request: declared in the included header, labelled there
 // StringStringRequestResponse: EXE_RTTI

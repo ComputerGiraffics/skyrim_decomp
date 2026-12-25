@@ -7,7 +7,7 @@
 // CI hash: 0x15cc150 ??1UI_detailsPage@@UEAA@XZ
 #include "UI_detailsPage_15cc150.h"
 
-// Releases the details page resource handle and tears down the entry array and the base page state.
+// Releases the page's resource and clears its array.
 UI_detailsPage::~UI_detailsPage()
 {
     field58->ReleaseResource();

@@ -6,7 +6,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0.cpp).
 #include "FreeFunction_12e4d80.h"
 
-// Buys user made content at the price id with a note attached, or ends at once with a code when the service is not ready or the session is unknown.
+// Buys user made content at the price id with a note attached, or ends at once with a code when the service is not ready or the check of the session fails.
 Obj13109a0 PurchaseUgcModWithNote12e4d80(std::uint64_t a_sessionId, std::uint64_t a_priceId, const char* a_annotation, WalletResponseFactory* a_factory)
 {
     if (!IsServiceReady_12fce70()) {

@@ -26,7 +26,7 @@ struct TweenMenuItem
 };
 static_assert(sizeof(TweenMenuItem) == 0x10, "TweenMenuItem size");
 
-// The menu that leads to the other in-game menus.
+// guess: the menu that leads to the other in-game menus.
 class TweenMenu : public DialogueIMenuBase
 {
 public:

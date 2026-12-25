@@ -70,6 +70,10 @@ public:
     struct Request
     {
         Request();  // callee at 0x5fbe40
+        // A request made from a number and a name alone; the name may be missing.
+        Request(std::uint32_t a_unk00, const char* a_name)
+            : unk00(a_unk00), name(a_name ? a_name : BSStringT_5f8e60::EMPTY)
+        {}
 
         std::uint32_t    unk00;    // 00
         BSStringT_5f8e60 name;     // 08

@@ -6,7 +6,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0.cpp).
 #include "FreeFunction_13120f0.h"
 
-// Buys what the price id offers for a session's user, or ends at once with a code when the service is not ready or the session is unknown.
+// Buys what the price id offers for a session's user, or ends at once with a code when the service is not ready or the check of the session fails.
 Obj13109a0 PurchaseByPriceId13120f0(std::uint64_t a_sessionId, std::uint64_t a_priceId, WalletResponseFactory* a_factory)
 {
     if (!IsServiceReady_12fce70()) {

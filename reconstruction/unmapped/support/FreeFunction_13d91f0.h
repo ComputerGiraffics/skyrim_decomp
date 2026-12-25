@@ -29,7 +29,7 @@ public:
     void Unk_03() override;  // 03
     void Unk_04() override;  // 04
 
-    std::int32_t unk23040;  // 23040; a number that the constructor asks of the session
+    std::int32_t unk23040;  // 23040
 };
 static_assert(sizeof(GetCatalogItemRequest_1442f70) == 0x23048, "GetCatalogItemRequest_1442f70 size");
 

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; what BGSProcedureFlightGrabExecState_46e340.h was written from).
 // Code origin: adapted from this project's reconstruction of 0x46e340 (reconstruction/skyrim/ai/BGSProcedureFlightGrabExecState_46e340.cpp)
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x48d9d0 BGSProcedureUseIdleMarkerExecState::SaveGame
 // CI hash: 0x48d9d0 ?SaveGame@BGSProcedureUseIdleMarkerExecState@@UEAAXPEAVBGSSaveGameBuffer@@PEAX@Z

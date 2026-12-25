@@ -4,7 +4,7 @@
 // 0x131ad50 InlineText131ad50::Append
 // CI hash: 0x131ad50 ?Append@InlineText131ad50@@QEAAXPEBD_K@Z
 // Adapted bodies: adapted from this project's reconstruction of 0x1270740 (unmapped/buffers/InlineText1270740).
-// AppendInPlace: GUESS(low)
+// AppendInPlace, INLINETEXT_WARN: GUESS(low)
 // heapSize, oldLength, newLength, room: GUESS(low) STANDIN; placeholder names
 #include "InlineText131ad50.h"
 

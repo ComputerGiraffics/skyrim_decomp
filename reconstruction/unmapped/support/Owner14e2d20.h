@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; bscore/ScrapTable_14dc2e0.h, unmapped/support/Obj3404c0.h, unmapped/support/Objeb1100.h, unmapped/support/Object_14e2f40.h labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; through the included headers, labelled there, community declarations and CrashLogger PDB names, of which no text stands in this file; bscore/ScrapTable_14dc2e0.h, unmapped/support/Obj3404c0.h, unmapped/support/Objeb1100.h, unmapped/support/Object_14e2f40.h labelled there).
 // Code origin: adapted from this project's reconstruction of 0x14e2f40 (reconstruction/unmapped/support/Object_14e2f40.cpp).
 // Owner14e2d20, Owner14e2d20::Owner14e2d20, TagFirst14e2d20, TagSecond14e2d20, TagThird14e2d20, TagFourth14e2d20: GUESS(low) STANDIN
 // Owner14e2d20::enabled, Owner14e2d20::name, Owner14e2d20::parent, Owner14e2d20::flags, Owner14e2d20::group, Owner14e2d20::current, Handle14e2d20, Handle14e2d20::value, Owner14e2d20::first, Owner14e2d20::local, Owner14e2d20::shared, Owner14e2d20::second, Owner14e2d20::primary, Owner14e2d20::secondary, Owner14e2d20::third, Owner14e2d20::alias, Owner14e2d20::fourth: GUESS(low)

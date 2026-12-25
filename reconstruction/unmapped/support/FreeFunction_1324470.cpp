@@ -7,7 +7,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0.cpp).
 #include "FreeFunction_1324470.h"
 
-// Asks for the secondary ids that a service has for a list of external ids, or ends at once with a code when the service is not ready or the session is unknown.
+// Asks for the secondary ids that a service has for a list of external ids, or ends at once with a code when the service is not ready or the check of the session fails.
 Obj13109a0 GetSecondaryIds1324470(std::uint64_t a_sessionId, std::int32_t a_service, const ExternalIdList1324470& a_externalIds, WalletResponseFactory* a_factory)
 {
     if (!IsServiceReady_12fce70()) {

@@ -6,7 +6,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0.cpp).
 #include "FreeFunction_1311810.h"
 
-// Asks for the wallets of the listed currencies, or ends at once with a code when the service is not ready or the session is unknown.
+// Asks for the wallets of the listed currencies, or ends at once with a code when the service is not ready or the check of the session fails.
 Obj13109a0 GetWalletsByExternalIds1311810(std::uint64_t a_sessionId, CurrencyIdList139f2e0 a_externalIds, bool a_globalWallet, WalletResponseFactory* a_factory)
 {
     if (!IsServiceReady_12fce70()) {

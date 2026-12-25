@@ -6,7 +6,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0.cpp).
 #include "FreeFunction_1310fa0.h"
 
-// Asks for the wallet balance in the currency with the external id, or ends at once with a code when the service is not ready or the session is unknown.
+// Asks for the wallet balance in the currency with the external id, or ends at once with a code when the service is not ready or the check of the session fails.
 Obj13109a0 GetBalanceByExternalId1310fa0(std::uint64_t a_sessionId, const char* a_externalId, bool a_globalWallet, WalletResponseFactory* a_factory)
 {
     if (!IsServiceReady_12fce70()) {

@@ -65,6 +65,7 @@ void NiControllerSequence_f573e0::Update(float fTime, bool bUpdateInterpolators)
         fStartFrame /= m_pkPartnerSequence->m_fFrequency;
         m_pkPartnerSequence->m_fOffset = fStartFrame - fTime;
         SetState(TRANSSOURCE);
+        // NOTE: original goes on with the next case, so the transition starts at once.
     }
     case TRANSSOURCE:
         if (fTime < m_fEndTime) {

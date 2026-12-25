@@ -67,7 +67,7 @@ public:
     std::uint16_t growBy;   // 16
 };
 
-// BSParticleShaderCollisionEmitter::unkED0, ::unkD8, ::colliders, ::unkEF8: GUESS(low)
+// BSParticleShaderCollisionEmitter::unkED0, ::unkED8, ::colliders, ::unkEF8: GUESS(low)
 class BSParticleShaderCollisionEmitter : public BSParticleShaderEmitter
 {
 public:
@@ -75,7 +75,7 @@ public:
     BSParticleShaderCollisionEmitter();
 
     NiPointer<NiRefObject> unkED0;                                              // ED0
-    std::uint8_t unkD8[8];                                                      // ED8
+    std::uint8_t unkED8[8];                                                     // ED8
     NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode>>> colliders;  // EE0
     std::uint8_t unkEF8[8];                                                     // EF8
 };

@@ -6,7 +6,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0.cpp).
 #include "FreeFunction_13d8ff0.h"
 
-// Asks for the contents of the catalog that the query names by its id, or ends at once with a code when the service is not ready or the session is unknown.
+// Asks for the contents of the catalog that the query names by its id, or ends at once with a code when the service is not ready or the check of the session fails.
 Obj13109a0 GetCatalogContentsById13d8ff0(std::uint64_t a_sessionId, const CatalogContentsQuery1441770& a_query, WalletResponseFactory* a_factory)
 {
     if (!IsServiceReady_12fce70()) {

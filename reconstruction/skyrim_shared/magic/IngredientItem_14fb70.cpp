@@ -7,7 +7,7 @@
 // CI hash: 0x14fb70 ??_GIngredientItem@@UEAAPEAXI@Z
 #include "IngredientItem_14fb70.h"
 
-// Releases the effects and clears the form before the parts of the ingredient are destroyed.
+// Clears the form before the parts of the ingredient are destroyed (guess: the first call releases the effects).
 IngredientItem::~IngredientItem()  // compared: 0x14fb70
 {
     sub_1401019B0();

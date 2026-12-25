@@ -6,7 +6,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0.cpp).
 #include "FreeFunction_12e2ad0.h"
 
-// Sends a request about curated content, or ends at once with a code when the service is not ready, the session is unknown or the settings' list is refused.
+// Sends a request about curated content, or ends at once with a code when the service is not ready, the check of the session fails or the settings' list is refused.
 Obj13109a0 SendCuratedContent12e2ad0(std::uint64_t a_sessionId, CuratedSettings13599a0& a_settings, WalletResponseFactory* a_factory)
 {
     if (!IsServiceReady_12fce70()) {

@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing and its run-time type information; through BSReadWriteLock.h, CommonLibSSE-NG declarations).
 // Code origin: adapted from this project's reconstruction of 0x1226d10 (reconstruction/unmapped/support/MovementPlannerArbiter_1226d10.cpp).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: adapted from this project's reconstruction of 0x1226d10 (reconstruction/unmapped/support/MovementPlannerArbiter_1226d10.cpp)
 // 0x11d3330 MovementPathManagerArbiter::~MovementPathManagerArbiter
 // Unregister: GUESS(low)

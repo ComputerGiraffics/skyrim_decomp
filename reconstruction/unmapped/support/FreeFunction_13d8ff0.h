@@ -31,8 +31,8 @@ public:
     void Unk_03() override;  // 03
     void Unk_04() override;  // 04
 
-    std::int32_t  unk23040;  // 23040; a number that the constructor asks of the session
-    std::uint64_t unk23048;  // 23048; two words that the constructor copies from the query
+    std::int32_t  unk23040;  // 23040
+    std::uint64_t unk23048;  // 23048
     std::uint64_t unk23050;  // 23050
 };
 static_assert(sizeof(GetCatalogContentsRequest_1441770) == 0x23058, "GetCatalogContentsRequest_1441770 size");

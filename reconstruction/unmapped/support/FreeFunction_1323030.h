@@ -45,7 +45,8 @@ inline LinkableAccountsResponsePtr MakeLinkableAccountsResponse(LinkableAccounts
     return response;
 }
 
-// Makes a T in a block from the global hook and hands it on as a plain request with the function that releases it.
+// Makes a T in a block from the global hook and hands it on as a plain request with the function that releases it;
+// MakeReleasing keeps the type of what it makes.
 template <class T, class... Args>
 inline ReleasingPtr<ServiceRequestBase> MakeReleasingRequest(void (*a_release)(void*), Args&&... a_args)
 {

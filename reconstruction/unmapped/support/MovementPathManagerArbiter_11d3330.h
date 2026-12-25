@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing and its run-time type information; through BSReadWriteLock.h, CommonLibSSE-NG declarations; unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h labelled there).
 // Code origin: adapted from this project's reconstruction of 0x1226d10 (reconstruction/unmapped/support/MovementPlannerArbiter_1226d10).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // MovementPathManagerArbiter, IMovementSetGoal, IMovementQueryPathingState: EXE_RTTI
 // g_queryInterfaceName, g_goalInterfaceName, PathingRecords, PathingBlock, PathingBlock::refCount, unk04, records, unk10, PathingBlockPtr, ptr, entries, registry, unk48, shared, data, block, lock: GUESS(low)
 // PathFollowerDataPtr, SharedRefPtr: from unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h, labelled there
