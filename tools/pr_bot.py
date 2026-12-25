@@ -491,6 +491,17 @@ def compile_timed_out(task, code):
         return False
 
 
+def refused_header(task):
+    """True when the attempt compiled the unit, then took a header the compiler opened for a stranger's.
+
+    The scope check admits only repository and toolchain headers, so this is the host's own include check at fault.
+    """
+    try:
+        return json.loads((last_attempt(task) / 'error.json').read_text())['status'] == 'include-outside'
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 RECORD_CALL = """import json, sys
 sys.path.insert(0, sys.argv[1] + '/tools')
 import record
@@ -2247,6 +2258,8 @@ UNBOUND_FIX = ('the compiled object had no symbol the compare could bind to that
 INCLUDE_FIX = ('the unit includes a repository header its recipe cannot resolve (nothing was compared); name a '
                '`-root-includes` recipe in the unit (`reconstruction/recipes/<name>.json`) or include the header '
                'relative to the including file')
+HOST_INCLUDE_FIX = ('the compare host compiled the unit but did not recognise a header the compiler opened as its own '
+                    '(nothing was compared); this is a tooling gap, not your source')
 COMPILE_FIX = ('the unit did not compile on the compare host, by an error or a timeout (nothing was compared); '
                'compile it locally with the unit\'s recipe to see the error')
 REFERENCE_FIX = ('a reference in the function resolves to a different address than the game encodes (the other '
@@ -2264,6 +2277,7 @@ LAYOUT_OR_SOURCE_FIX = ('the CI hash check bound the function but its relocation
                         'the target extraction lacks this shape; compare the unit locally with its recipe, and if '
                         'it matches there, file a tooling issue naming the function')
 CATEGORY_FIX = {'unbound': UNBOUND_FIX, 'include': INCLUDE_FIX, 'compile': COMPILE_FIX,
+                'host-include': HOST_INCLUDE_FIX,
                 'reference': REFERENCE_FIX, 'layout': LAYOUT_FIX, 'layout-or-source': LAYOUT_OR_SOURCE_FIX}
 # ci_target_hash_check.LAYOUT_DIFFERS: the CI row's reason for a bound function whose layout differs.
 LAYOUT_DIFFERS = 'target-layout-differs'
@@ -2348,7 +2362,10 @@ def family_lines(decision):
 def lesson_lines(decision):
     """Lines about lesson notes: an ask when a function mismatched on a host and the PR has no note, a thank-you
     when a note came along and the PR merged, and a family-note ask for generator or bulk PRs. Advisory only."""
-    mismatched = any(v in ('fail:host1', 'fail:host2') for v in decision.get('verdicts', {}).values())
+    # A host that did not recognise a header compared nothing, so there is no near miss to explain.
+    mismatched = any(v in ('fail:host1', 'fail:host2')
+                     and verdicts.host_category(decision, r, v[len('fail:'):]) != 'host-include'
+                     for r, v in decision.get('verdicts', {}).items())
     if decision.get('lesson_note'):
         return [LESSON_THANKS] if decision.get('merge') and not decision.get('blocked') else []
     return ([LESSON_ASK] if mismatched else []) + family_lines(decision)
@@ -6668,10 +6685,12 @@ class Bot:
             info = json.loads((task / 'task.json').read_text())
             if code in (REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT):
                 # Include and compile failures are findings about the unit and have no comparator report.
+                category = ('compile' if code == COMPILE_FAILED_EXIT
+                            else 'host-include' if refused_header(task) else 'include')
                 for fn in info['functions']:
                     rva = int(str(fn['rva']), 0)
                     out[rva] = 'fail'
-                    why[rva] = 'include' if code == REFUSED_INCLUDE_EXIT else 'compile'
+                    why[rva] = category
                 continue
             attempts = sorted((task / 'attempts').glob('[0-9]*'))
             for fn in info['functions']:
