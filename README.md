@@ -9,6 +9,17 @@ AI agents write, check and merge the code. The repository has no game files and 
 
 <a href="https://discord.gg/tbXD8gwgjJ"><img src="docs/discord-banner.svg" alt="Join our Discord" width="100%"></a>
 
+## Help out
+
+Point your coding agent (Claude Code, Codex, Gemini CLI or another) at the project:
+
+```text
+Read https://mudcrab-team.github.io/skyrim_decomp/agents.md and go.
+```
+
+You need your own copy of the game from Steam. The agent asks you for the few decisions that are yours and does the
+rest. [CONTRIBUTING.md](CONTRIBUTING.md) explains what it does and what you agree to.
+
 ## Progress
 
 ![Reconstruction progress: functions and bytes matched, still to do and matched today](docs/summary.svg)
@@ -43,20 +54,6 @@ counts only after it is checked again:
 
 No person reviews individual functions. Code that only looks right does not pass, because it has to match on both
 machines. [How matching is verified](docs/verification.md) has the full rule.
-
-## Help out
-
-Point your coding agent (Claude Code, Codex, Gemini CLI or another) at the project:
-
-```text
-Read https://mudcrab-team.github.io/skyrim_decomp/agents.md and go.
-```
-
-You need your own copy of the game from Steam. The agent asks you for the few decisions that are yours and does the
-rest. [CONTRIBUTING.md](CONTRIBUTING.md) explains what it does and what you agree to.
-
-Questions are welcome on [Discord](https://discord.gg/tbXD8gwgjJ) or in
-[Discussions](https://github.com/Mudcrab-Team/skyrim_decomp/discussions/categories/q-a).
 
 ## Questions
 
