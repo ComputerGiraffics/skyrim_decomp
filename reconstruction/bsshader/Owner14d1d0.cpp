@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Owner14d1d0::DeleteItems from BSBatchRenderer::ClearRecycledPassNodes and the list clearing loop of Func_14c970, whose unit names the sibling source as RemoveAll.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62
-// DeleteItems: GUESS(low)
+// DeleteItems: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) GUESS(low); the list clearing loop is adapted from the sibling, the name is the guess
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x14d1d0 Owner14d1d0::DeleteItems
 // CI hash: 0x14d1d0 ?DeleteItems@Owner14d1d0@@QEAAXXZ
 #include "Owner14d1d0.h"
 
-// Destroys every listed item, frees the chained entries and clears the first one.
+// Destroys the listed items up to the first empty entry, frees the chained entries and clears the first one.
 void Owner14d1d0::DeleteItems()
 {
     Func_14c970& list = *this;

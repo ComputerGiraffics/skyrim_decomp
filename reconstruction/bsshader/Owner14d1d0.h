@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Owner14d1d0::DeleteItems from BSBatchRenderer::ClearRecycledPassNodes and the list clearing loop of Func_14c970, whose unit names the sibling source as RemoveAll.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62
-// DeleteItems: GUESS(low)
+// DeleteItems: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) GUESS(low); the list clearing loop is adapted from the sibling, the name is the guess
 // Item14d1d0, Prefix14d1d0, Owner14d1d0, unk00: GUESS(low)
 // entry, following, list: GUESS(low) STANDIN; placeholder names
 // Func_14c970, item, next: from unmapped/support/Func_14c970.h, labelled there
