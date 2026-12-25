@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorSavedData.h, CommonLibSSE-NG declarations, GPL-3.0 CommonLibSSE fork declarations and sibling decompilation code).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorSearch.h, CommonLibSSE-NG declarations, GPL-3.0 CommonLibSSE fork declarations and sibling decompilation code).
 // Code origin: written from the pinned image listing; the way a reference is read follows the merged unit skyrim_shared/saveload/TempLoadGameBuffer_17a940
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8c8a30 CombatBehaviorSearchInvestigateDoor::LoadGame
@@ -12,13 +12,12 @@ void CombatBehaviorSearchInvestigateDoor::LoadGame(BGSLoadGameBuffer* a_buffer)
     object00 = a_buffer->LoadObject();
     timer.LoadGame(a_buffer);
     std::uint32_t formId = 0;
-    static_cast<TempLoadGameBuffer*>(a_buffer)->ReadFormIdFromBuffer(&formId);
+    a_buffer->ReadFormID(formId);
     TESObjectREFR* const refr = dynamic_cast<TESObjectREFR*>(TESForm::LookupFormById(formId));
     if (refr && (refr->refCount & kRefCountMask) == 0) {
         door = kNullHandle;
     } else {
-        std::uint32_t handle;
-        CreateRefHandle(handle, refr);
+        const ObjectRefHandle handle(refr);
         door = handle;
     }
 }
