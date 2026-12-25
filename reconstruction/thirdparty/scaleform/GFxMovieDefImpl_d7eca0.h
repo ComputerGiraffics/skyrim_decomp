@@ -14,7 +14,7 @@
 // HeapLimit::context, userLimit, limitMultiplier, settings, GASStringManager::unk00, kFirstHeapLimit, context: GUESS(low)
 // GHeapID, kMovieView: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a type of its own there
 // Stated2e480, Functiond2e480: from unmapped/support/FreeFunction_d2e480.h, labelled there
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:42048 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:42048 resembles operator new (operatornew in the origin check) (the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none; only layouts follow the two merged headers named above.
 #pragma once
 
