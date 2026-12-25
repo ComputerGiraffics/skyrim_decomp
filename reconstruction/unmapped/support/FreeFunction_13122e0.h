@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/ServiceQueue_13485b0.h, unmapped/support/ServiceSession1305590.h labelled there).
+// Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/ServiceQueue_13485b0.h, unmapped/support/ServiceSession_1305590.h labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function13122e0, Operation130f940, unk00008, a_sessionId, a_factory, a_response, a_operation, response, session, g_noSession_3358030: GUESS(low) STANDIN; original names are unknown
@@ -11,7 +11,7 @@
 #include <memory>
 #include <utility>
 
-#include "ServiceSession1305590.h"
+#include "ServiceSession_1305590.h"
 
 // The queued request.
 class Operation130f940 : public ServiceOperation

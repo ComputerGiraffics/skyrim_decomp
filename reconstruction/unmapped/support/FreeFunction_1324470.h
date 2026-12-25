@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/ServiceQueue_13485b0.h, unmapped/support/ServiceSession1305590.h labelled there).
+// Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/ServiceQueue_13485b0.h, unmapped/support/ServiceSession_1305590.h labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function1324470, Operation131d530, unk00008, a_sessionId, a_factory, a_response, a_operation, response, session, Response131f000, unk000, sessionId, token, g_noSession_3358f98: GUESS(low) STANDIN; original names are unknown
@@ -11,7 +11,7 @@
 #include <memory>
 #include <utility>
 
-#include "ServiceSession1305590.h"
+#include "ServiceSession_1305590.h"
 
 // A list of external identifiers: the first entry and the number of entries.
 struct ExternalIdList1324470
