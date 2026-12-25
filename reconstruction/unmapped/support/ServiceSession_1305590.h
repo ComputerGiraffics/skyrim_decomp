@@ -10,7 +10,8 @@
 #include "FreeFunction_1305590.h"
 #include "ServiceQueue_13485b0.h"
 
-// A session of the service. The view that Function1305590 reads the token from is its beginning.
+// A session of the service, which the merged headers of the service declare without a body. The view that Function1305590
+// reads the token from is its beginning.
 class Session : public Owner1305590
 {
 };

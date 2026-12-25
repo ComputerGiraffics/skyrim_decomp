@@ -27,6 +27,6 @@ public:
 };
 
 // guess: what a failed session lookup is compared with.
-extern std::shared_ptr<Session> g_noSession_3358030;  // 0xnoSession
+extern std::shared_ptr<Session> g_noSession_3358030;  // 0x3358030
 
 ServiceResult Function13122e0(std::uint64_t a_sessionId, const char* a_priceId, const char* a_annotation, ResponseFactory<Response12daef0>& a_factory);  // compared: 0x13122e0

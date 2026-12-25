@@ -29,7 +29,8 @@ class BGSImpactDataSet : public TESForm
 {
 };
 
-// One part of a body, seen with the six forms it links to.
+// One part of a body, seen with the six forms it links to. The included header declares BGSBodyPart without members, so the
+// members of this view start at the first byte of the part and the offsets are those of the whole part.
 class Owner38a300 : public BGSBodyPart
 {
 public:
