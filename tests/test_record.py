@@ -203,6 +203,20 @@ class RecordTests(GateFixture, unittest.TestCase):
             record.build_match_records(self.root, [['a', 1], ['bad', 2], ['c', 3]], self.root)
         self.assertEqual(built, [('a', 1), ('c', 3)])
 
+    def test_a_published_function_is_recorded_whatever_this_hosts_function_table_says(self):
+        self.data['functions'].remove(self.fn)
+        self.save()
+        build_index.write_index(self.data, self.root)
+        self.publish(self.fn['rva'])
+        for name, rows in (('no row', []), ('other size', [{'rva': self.fn['rva'], 'kind': 'ordinary', 'size': 999}])):
+            table = self.root / '.local/analysis/functions.jsonl'
+            self.write('.local/analysis/functions.jsonl', ''.join(json.dumps(r) + '\n' for r in rows))
+            with self.subTest(name), mock.patch.dict('os.environ', {'SR_FUNCTION_TABLE': str(table)}), \
+                    mock.patch.object(claimable, 'load_table', wraps=claimable.load_table) as read:
+                self.save()
+                self.assertEqual(self.apply()['recorded'], [self.fn['rva']])
+                read.assert_not_called()
+
     def test_an_unpublished_function_is_still_refused(self):
         self.data['functions'].remove(self.fn)
         self.save()
