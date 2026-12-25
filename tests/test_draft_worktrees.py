@@ -16,11 +16,28 @@ import lint_reconstruction as lint
 import synthetic_pecoff as fx
 from source_digest import include_closure
 from digest_v2 import tu_digest
-from repo_fixture import Repo, BUILD, git, rmtree
+from repo_fixture import CAN_SYMLINK, Repo, BUILD, git, rmtree
+
+# Draft setup links private inputs with symlinks, so only these tests run where symlinks cannot be made.
+WITHOUT_SYMLINKS = {
+    'test_claim_refuses_and_parks_missing_offered_function_before_setup',
+    'test_preparation_checks_the_recipe_and_runs_all_accepted_regressions',
+    'test_emitted_helper_reference_keeps_comparator_unbound_symbol_refusal',
+}
+
+
+def is_attempt(command):
+    """Whether a patched subprocess.run call starts the verifier's attempt script.
+
+    The demangler is run without arguments, and only where llvm-undname is installed.
+    """
+    return len(command) > 1 and Path(command[1]).as_posix().endswith('/tools/verifier/attempt')
 
 
 class DraftWorktrees(unittest.TestCase):
     def setUp(self):
+        if not CAN_SYMLINK and self._testMethodName not in WITHOUT_SYMLINKS:
+            self.skipTest('needs the symlink privilege')
         self.tmp = Path(tempfile.mkdtemp()).resolve()
         self.repo = Repo(self.tmp)
         self.root = self.repo.root
@@ -57,7 +74,7 @@ class DraftWorktrees(unittest.TestCase):
         return wq.claim(self.q, 'worker-' + tier, profile='claude-low', tier=tier)
 
     def clean_attempt(self, command, cwd=None, **kwargs):
-        if Path(command[1]).as_posix().endswith('/tools/verifier/attempt'):
+        if is_attempt(command):
             directory = Path(command[2])
             task = drafts.read(directory / 'task.json')
             dest = directory / 'attempts/001'
@@ -504,7 +521,7 @@ class DraftWorktrees(unittest.TestCase):
         fake = self.clean_attempt
 
         def fail_dependency(command, cwd=None, **kwargs):
-            if Path(command[1]).as_posix().endswith('/tools/verifier/attempt'):
+            if is_attempt(command):
                 task = drafts.read(Path(command[2]) / 'task.json')
                 if any(f['symbol'] == 'AcceptedBase' for f in task['functions']):
                     return subprocess.CompletedProcess(command, 1, '', 'accepted base copy differs')

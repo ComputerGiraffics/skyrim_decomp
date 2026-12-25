@@ -1,14 +1,338 @@
 {
   "schema": 1,
   "contributors": {
+    "aivv73": {
+      "handle": "aivv73",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 4559,
+      "matched_bytes": 432729
+    },
+    "alphatech-development": {
+      "handle": "alphatech-development",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1646,
+      "matched_bytes": 186490
+    },
+    "ariizona": {
+      "handle": "ariizona",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 58,
+      "matched_bytes": 1636
+    },
+    "awarebayes": {
+      "handle": "awarebayes",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 7259,
+      "matched_bytes": 424913
+    },
+    "bastard07": {
+      "handle": "bastard07",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 38,
+      "matched_bytes": 8540
+    },
+    "bencorbin91": {
+      "handle": "bencorbin91",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1040,
+      "matched_bytes": 327524
+    },
+    "brekembe": {
+      "handle": "brekembe",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 364,
+      "matched_bytes": 27558
+    },
+    "buffgwen725-afk": {
+      "handle": "buffgwen725-afk",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 2,
+      "matched_bytes": 110
+    },
+    "camerongbell": {
+      "handle": "camerongbell",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 759,
+      "matched_bytes": 91872
+    },
+    "computergiraffics": {
+      "handle": "computergiraffics",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 957,
+      "matched_bytes": 185187
+    },
+    "david581": {
+      "handle": "david581",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 72,
+      "matched_bytes": 10326
+    },
+    "df4l": {
+      "handle": "df4l",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 85
+    },
+    "dovasins": {
+      "handle": "dovasins",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 1440
+    },
+    "durakstoneeater": {
+      "handle": "durakstoneeater",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 149,
+      "matched_bytes": 18926
+    },
+    "eclepso": {
+      "handle": "eclepso",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 43,
+      "matched_bytes": 2720
+    },
+    "hinkiii": {
+      "handle": "hinkiii",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 90,
+      "matched_bytes": 2032
+    },
+    "ichxorya": {
+      "handle": "ichxorya",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 442,
+      "matched_bytes": 38366
+    },
+    "johnnyboyy": {
+      "handle": "johnnyboyy",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 195,
+      "matched_bytes": 13136
+    },
+    "moreirapenna2": {
+      "handle": "moreirapenna2",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 223,
+      "matched_bytes": 7483
+    },
+    "nathanhikarov": {
+      "handle": "nathanhikarov",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1299,
+      "matched_bytes": 148812
+    },
+    "paultony7": {
+      "handle": "paultony7",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 10,
+      "matched_bytes": 519
+    },
+    "piktrip": {
+      "handle": "piktrip",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 599,
+      "matched_bytes": 108162
+    },
+    "pondturtle": {
+      "handle": "pondturtle",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 171,
+      "matched_bytes": 14373
+    },
+    "profunctorial": {
+      "handle": "profunctorial",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 815,
+      "matched_bytes": 18172
+    },
+    "redwatchwanderer": {
+      "handle": "redwatchwanderer",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 51,
+      "matched_bytes": 1643
+    },
+    "rubengarciavilches": {
+      "handle": "rubengarciavilches",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 21,
+      "matched_bytes": 125
+    },
+    "samintanim": {
+      "handle": "samintanim",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 12,
+      "matched_bytes": 204
+    },
+    "schmuck176": {
+      "handle": "schmuck176",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 2310,
+      "matched_bytes": 128144
+    },
+    "sensei-backseater": {
+      "handle": "sensei-backseater",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 300,
+      "matched_bytes": 4759
+    },
+    "sirenbrink": {
+      "handle": "sirenbrink",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 7,
+      "matched_bytes": 35
+    },
+    "sresende-ux": {
+      "handle": "sresende-ux",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 117,
+      "matched_bytes": 11742
+    },
+    "staff-member": {
+      "handle": "staff-member",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 30614,
+      "matched_bytes": 1491731
+    },
+    "struggle387": {
+      "handle": "struggle387",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 301,
+      "matched_bytes": 7440
+    },
     "taylorturnerit": {
       "handle": "taylorturnerit",
       "false_claims": 0,
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6,
-      "matched_bytes": 37
+      "verified_matches": 3791,
+      "matched_bytes": 572220
+    },
+    "tharshan-jeeva": {
+      "handle": "tharshan-jeeva",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 45,
+      "matched_bytes": 1832
+    },
+    "therealnero": {
+      "handle": "therealnero",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 57,
+      "matched_bytes": 5027
+    },
+    "unwit1": {
+      "handle": "unwit1",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 3264,
+      "matched_bytes": 282675
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -16,8 +340,62 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 11,
-      "matched_bytes": 1082
+      "verified_matches": 130,
+      "matched_bytes": 6450
+    },
+    "v0id-array": {
+      "handle": "v0id-array",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 433,
+      "matched_bytes": 33205
+    },
+    "vibudh007": {
+      "handle": "vibudh007",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 100,
+      "matched_bytes": 13372
+    },
+    "vomidug": {
+      "handle": "vomidug",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 27,
+      "matched_bytes": 3427
+    },
+    "wardboumans": {
+      "handle": "wardboumans",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 17,
+      "matched_bytes": 443
+    },
+    "wewusladdeus": {
+      "handle": "wewusladdeus",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 8,
+      "matched_bytes": 627
+    },
+    "whocares66-dev": {
+      "handle": "whocares66-dev",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 5598,
+      "matched_bytes": 784089
     }
   }
 }
