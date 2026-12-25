@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; one place of the f4_decomp sibling, named by the origin check after drafting and not opened).
 // Code origin: original reconstruction from the pinned image listing; declarations shared by the units that start a request or receive its reply
 // SPDX-License-Identifier: CC0-1.0
 // bnet_std::void_t, bnet_std::detail::attrib::Copyable, FunctionImpl, ICallableBase, ICopyableCallable, CallableBase, CopyableCallable: EXE_RTTI; the template arguments and the base chain are the image's
