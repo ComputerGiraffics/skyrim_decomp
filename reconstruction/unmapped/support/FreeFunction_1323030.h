@@ -7,7 +7,6 @@
 // a_args, a_code, a_factory, a_release, a_request, a_response, a_session, a_sessionId, block, response, session: GUESS(low) STANDIN; placeholder names
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, ReleasingPtr, Session, Submit_13485b0, data, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 // Response13b8c00: from unmapped/support/ServiceRequest_13b8c00.h, labelled there
-// gGlobalAllocFn: declared in unmapped/support/FreeFunction_14261c0.h
 #pragma once
 
 #include <cstddef>

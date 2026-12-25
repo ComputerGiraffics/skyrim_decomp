@@ -15,7 +15,7 @@
 // Frees the raw blocks and releases the property list inside the form allocation context.
 inline void BGSMaterialObject::ClearData()
 {
-    AutoMemContext ctx(0x65);  // GUESS(low): the context of loaded forms, as in this project's BGSKeywordForm_1d8d90.cpp
+    AutoMemContext ctx(0x65);  // the context number that the image passes here
     fileData.Clear(true);
     properties.Clear();
 }
