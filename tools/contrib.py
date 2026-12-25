@@ -1020,13 +1020,10 @@ def add_funclet_references(image_bytes, rva, refs, names, img=None):
     return None
 
 
-def build_pack(image_bytes, rva, size, identity, names):
-    """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
-    calls, jumps and rip-relative references with any public name. Private (game-derived)."""
+def decode_pack(image, rva, size, names, *, facts=None):
+    """The code, instructions, references and decode note shared by local packs and the bot's missing functions."""
     from bind import switch_table_offset
-    from pecoff import PeImage
     import x64
-    image = PeImage(image_bytes)
     _sec, code = image.read(rva, size, 'function')
     rows, refs, note = [], {}, None
     try:
@@ -1055,10 +1052,19 @@ def build_pack(image_bytes, rva, size, identity, names):
             r = refs.setdefault(target, {'target_rva': target, 'kind': kind, 'at': [],
                                          'community_names': [{'name': n, 'kind': 'name'} for n in names.get(target, [])]})
             r['at'].append(off + field[0])
-    note = add_funclet_references(image_bytes, rva, refs, names) or note
+    note = add_funclet_references(image.blob, rva, refs, names, facts) or note
+    return code, rows, list(refs.values()), note
+
+
+def build_pack(image_bytes, rva, size, identity, names):
+    """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
+    calls, jumps and rip-relative references with any public name. Private (game-derived)."""
+    from pecoff import PeImage
+    image = PeImage(image_bytes)
+    code, rows, refs, note = decode_pack(image, rva, size, names)
     pdata = [e for e in image.runtime_functions() if rva <= e[0] < rva + size]
     pack = {'pack_schema': 1, 'source': 'local-exe', 'identity': dict(identity, name_how=None),
-            'bytes_hex': code.hex(), 'instructions': rows, 'references': list(refs.values()),
+            'bytes_hex': code.hex(), 'instructions': rows, 'references': refs,
             'unwind_entries': len(pdata), 'note': note}
     life = object_lifetimes(image_bytes, rva)
     if life:

@@ -765,7 +765,7 @@ def binding_image_bytes(tree):
         return None
 
 
-def add_image_references(tree, task_json, rvas, image_bytes):
+def add_image_references(tree, task_json, rvas, image_bytes, image=None):
     """List each function's references in its pack from the image, for `rvas` whose pack lists none; the RVAs written.
 
     The export has no function at such an RVA, so its pack lists no references, and bind places a relocation
@@ -787,7 +787,10 @@ def add_image_references(tree, task_json, rvas, image_bytes):
         if pack.get('references'):
             continue
         size = int(str(fn['size']), 0)
-        pack['references'] = contrib.build_pack(image_bytes, rva, size, {}, {})['references']
+        if image is None:  # ImageFacts can fail even when the function body is readable.
+            pack['references'] = contrib.build_pack(image_bytes, rva, size, {}, {})['references']
+        else:
+            pack['references'] = contrib.decode_pack(image.pe, rva, size, {}, facts=image)[2]
         pack['size'] = size
         path.write_text(json.dumps(pack, indent=2, default=hex) + '\n')
         written.append(rva)
@@ -5533,14 +5536,13 @@ class Bot:
     def _prepare_tree(self, base):
         self._ensure_clone()
         self.run(['git', 'fetch', '--quiet', str(self.root), base], cwd=self.tree, check=False)
-        if self.run(['git', 'rev-parse', '-q', '--verify', 'HEAD'], cwd=self.tree, check=False).returncode == 0:
-            # Only a tree that was checked out before has anything to undo; a fresh clone would
-            # materialise the whole repository here for nothing.
-            self.run(['git', 'reset', '--quiet', '--hard'], cwd=self.tree, check=False)
-            # data/target-hashes: an untracked shard left by a failed regenerate commit blocks the detach checkout.
-            # findings: a findings file the bot wrote for a PR and later merged arrives tracked in the next base, and
-            # git refuses to overwrite the stray untracked copy.
-            self.run(['git', 'clean', '-fdq', *self.CLEAN_DIRS], cwd=self.tree, check=False)
+        # The checkout below keeps an edited file that both revisions hold alike, so without a finished reset the
+        # last PR's text would be compared as this one's.
+        self.run(['git', 'reset', '--quiet', '--hard'], cwd=self.tree)
+        # data/target-hashes: an untracked shard left by a failed regenerate commit blocks the detach checkout.
+        # findings: a findings file the bot wrote for a PR and later merged arrives tracked in the next base, and
+        # git refuses to overwrite the stray untracked copy.
+        self.run(['git', 'clean', '-fdq', *self.CLEAN_DIRS], cwd=self.tree, check=False)
         self.run(['git', 'checkout', '--quiet', '--detach', base], cwd=self.tree)
         self._link_local()
 
@@ -5868,6 +5870,9 @@ class Bot:
             lines.append(f'  second-host run (CI hash job, which compares the published target hashes): {evidence.get("host1")}')
         return lines
 
+    # Share include resolution across units only within a read-only pass. Each review chunk gets
+    # its own scope, and the next pass must see any checkout or overlay made between the two.
+    @check_source_digest.source_digest_cache()
     def review_context(self, units, functions, evidence=None, changed=None, old_flags=()):
         """What the Reviewer needs beyond the diff: the inputs the old review brief and packet gave it.
 
@@ -6126,6 +6131,7 @@ class Bot:
                 found[path] = source
         return [(fn, found[fn['report']]) for fn in rows if fn['report'] in found]
 
+    @check_source_digest.source_digest_cache()
     def companions(self, units, files, functions):
         """{unit: [rva]} of accepted functions the PR does not name whose acceptance the PR makes stale.
 
@@ -6199,6 +6205,7 @@ class Bot:
                 out[r] = row
         return out
 
+    @check_source_digest.source_digest_cache()
     def unchanged_accepted(self, base, files, units, credit_beyond=None):
         """RVAs of accepted functions whose own definition is the same at base and in the PR's tree.
 
@@ -6282,6 +6289,7 @@ class Bot:
             self.carry_targets[ref] = found  # a revision never changes; the tree's manifest can
         return found
 
+    @check_source_digest.source_digest_cache()
     def carry_host1(self, base, files, functions, units, host1, host2, state):
         """{str(rva): reason} for functions whose host 1 is carried from the Mac compare of the new text.
 
@@ -6530,22 +6538,31 @@ class Bot:
         out, why = {}, {}
         def sizes(rvas):
             return published_sizes(self.tree, rvas)
-        image = []  # read once, when first needed
-        facts = []  # export_pack.ImageFacts of it, for the funclet targets
+        image = facts = None
+        image_loaded = False
         for task, (cpp, rvas) in zip(tasks, sorted(units.items())):
             hints = ci_hash_hints((self.tree / cpp).read_text(), rvas)
             # A task the export did not write has no records to hint from.
             made = task / 'task.json'
             if made.is_file():
+                if not image_loaded:  # share the image tables across missing functions and funclet targets
+                    image_loaded = True
+                    try:
+                        image = binding_image_bytes(self.tree)
+                        if image:
+                            import contrib  # noqa: F401  puts export_pack on the path
+                            import export_pack
+                            facts = export_pack.ImageFacts(blob=image)
+                    except Exception as exc:
+                        print(f'{stamp()} {tid_of(task)}: no funclet targets listed ({type(exc).__name__}: {exc})',
+                              file=sys.stderr, flush=True)
                 filled = fill_missing_sizes(made, sizes)
                 if filled:
                     print(f'{stamp()} {tid_of(task)}: size from the published row for '
                           f'{", ".join(hex(r) for r in filled)} (the analysis has no function there)', flush=True)
-                    if not image:
-                        image.append(binding_image_bytes(self.tree))
                     try:
-                        listed = add_image_references(self.tree, made, set(filled), image[0]) if image[0] else []
-                        why_not = None if image[0] else 'no binding image: neither .local/verifier/config.json nor a local runner names one'
+                        listed = add_image_references(self.tree, made, set(filled), image, facts) if image else []
+                        why_not = None if image else 'no binding image: neither .local/verifier/config.json nor a local runner names one'
                     except Exception as exc:  # the attempt still runs; bind then names what it left unbound
                         listed, why_not = [], f'{type(exc).__name__}: {exc}'
                     if why_not:
@@ -6555,14 +6572,8 @@ class Bot:
                         print(f'{stamp()} {tid_of(task)}: references from the image for '
                               f'{", ".join(hex(r) for r in listed)}', flush=True)
                 try:  # the attempt still runs without them; bind then names what it left unbound
-                    if not image:
-                        image.append(binding_image_bytes(self.tree))
-                    if image[0]:
-                        if not facts:
-                            import contrib  # noqa: F401  puts export_pack on the path
-                            import export_pack
-                            facts.append(export_pack.ImageFacts(blob=image[0]))
-                        listed = add_funclet_targets(self.tree, made, set(rvas), facts[0])
+                    if facts is not None:
+                        listed = add_funclet_targets(self.tree, made, set(rvas), facts)
                         if listed:
                             print(f'{stamp()} {tid_of(task)}: EH funclet targets listed for '
                                   f'{", ".join(hex(r) for r in listed)}', flush=True)
@@ -8107,6 +8118,7 @@ class Bot:
         shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
         return None if shown.returncode else shown.stdout.decode(errors='replace')
 
+    @check_source_digest.source_digest_cache()
     def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
         """{rva: [line]} for functions that passed both hosts but that a program can refuse before a review.
 

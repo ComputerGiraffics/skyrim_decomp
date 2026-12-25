@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2542,
-      "matched_bytes": 613588
+      "verified_matches": 3372,
+      "matched_bytes": 717395
     },
     "brekembe": {
       "handle": "brekembe",
@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 821,
-      "matched_bytes": 102861
+      "verified_matches": 840,
+      "matched_bytes": 108507
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -88,8 +88,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1494,
-      "matched_bytes": 293540
+      "verified_matches": 1599,
+      "matched_bytes": 308399
     },
     "david581": {
       "handle": "david581",
@@ -403,8 +403,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6630,
-      "matched_bytes": 838227
+      "verified_matches": 6757,
+      "matched_bytes": 864488
     }
   }
 }
