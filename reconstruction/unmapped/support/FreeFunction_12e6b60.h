@@ -3,7 +3,7 @@
 // Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
 // CuratedSettings1369db0, unk000, list, CheckedList12e9ed0, heapBegin, heapEnd, heapCapacityEnd, size, inlineValues, CheckList_12e9ed0, FinishWithCode_12db050, ReleaseRequest_12d7840: GUESS(low)
 // SendCuratedContentRequest_1369db0, SendCuratedContent12e6b60, a_settings, code: GUESS(low); after the path that the request's constructor writes
-// a_code, a_factory, a_list, a_other, a_request, a_response, a_session, a_sessionId, a_source, response, session: GUESS(low) STANDIN; placeholder names
+// a_code, a_factory, a_list, a_other, a_request, a_response, a_session, a_sessionId, response, session: GUESS(low) STANDIN; placeholder names
 // Function1305bc0: from unmapped/support/FreeFunction_1305bc0.h, labelled there
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 #pragma once

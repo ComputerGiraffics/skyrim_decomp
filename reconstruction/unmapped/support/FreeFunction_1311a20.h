@@ -51,6 +51,7 @@ public:
         a_other.release = nullptr;
     }
 
+    // Releases the object it still holds.
     ~UniquePtr1311a20()
     {
         Reset();
@@ -118,6 +119,7 @@ struct NoOption1311a20
         }
     }
 
+    // Destroys the value it still holds.
     ~NoOption1311a20()
     {
         Reset();

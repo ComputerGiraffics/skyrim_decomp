@@ -54,6 +54,7 @@ public:
         a_other.release = nullptr;
     }
 
+    // Releases the object it still holds.
     ~UniquePtr14733b0()
     {
         Reset();

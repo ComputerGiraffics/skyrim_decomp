@@ -4,7 +4,7 @@
 // CuratedSettings13599a0, unk000, list, FinishWithCode_12da8c0, ReleaseRequest_12d7280: GUESS(low)
 // SendCuratedContentRequest_13599a0, SendCuratedContent12e2ad0, a_settings, code: GUESS(low); after the path that the request's constructor writes
 // a_code, a_factory, a_request, a_response, a_session, a_sessionId, response, session: GUESS(low) STANDIN; placeholder names
-// CheckList_12e9ed0: from unmapped/support/FreeFunction_12e6b60.h, labelled there
+// CheckList_12e9ed0, CheckedList12e9ed0: from unmapped/support/FreeFunction_12e6b60.h, labelled there
 #pragma once
 
 #include <cstddef>
