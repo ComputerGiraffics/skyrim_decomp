@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionea9830.
 // Functionea9830: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body follows the sibling's
 // RecordReader_ea9830, RecordFields_ea9830, DecodedRecord_ea9830, reader, source, longHeader, record, fields, offset, version, mode, flags, parameters, group, index, firstValue, values, rangeA, rangeB, limits: GUESS(low); the sibling's words or names chosen here for the use
-// type, flag10, flag20, flag40, flag80, option01, option02, option04, option08, option10, option20, option40, option80, swapA, swapB, leading, trailing, value0, speeds, padding, subIndex, spare, count, unk00, unk20, unk0A, unk19, unk26, unk29, RangePart_ea9830, RangeBlock_ea9830, range, limits, part: GUESS(low); names chosen here: unk names say the place, the others the use
+// type, flag10, flag20, flag40, flag80, option01, option02, option04, option08, option10, option20, option40, option80, swapA, swapB, leading, trailing, value0, speeds, padding, subIndex, spare, count, unk00, unk20, unk0A, unk19, unk26, unk29, RangePart_ea9830, RangeBlock_ea9830, range, part: GUESS(low); names chosen here: unk names say the place, the others the use
 // kFixed_ea9830, kBlock_ea9830: GUESS(low); names chosen here for the use
 // data: GUESS(low) STANDIN; placeholder names
 // Functionea43f0: from unmapped/support/FreeFunction_ea43f0.h, labelled there

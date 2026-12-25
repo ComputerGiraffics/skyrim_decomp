@@ -30,7 +30,7 @@ struct Prefix14d1d0
 class Owner14d1d0 : public Prefix14d1d0, public Func_14c970
 {
 public:
-    // Destroys every listed item and empties the list.
+    // Destroys every listed item, frees the chained entries and clears the first one.
     void DeleteItems();
     // compared: 0x14d1d0
 };

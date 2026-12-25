@@ -10,7 +10,7 @@
 // CI hash: 0x14d1d0 ?DeleteItems@Owner14d1d0@@QEAAXXZ
 #include "Owner14d1d0.h"
 
-// Destroys each listed item, frees the chained entries and clears the first one.
+// Destroys every listed item, frees the chained entries and clears the first one.
 void Owner14d1d0::DeleteItems()
 {
     Func_14c970& list = *this;

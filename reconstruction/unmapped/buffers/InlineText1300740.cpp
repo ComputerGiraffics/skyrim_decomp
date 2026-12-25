@@ -5,7 +5,7 @@
 // 0x1300740 InlineText1300740::Append
 // CI hash: 0x1300740 ?Append@InlineText1300740@@QEAAXPEBD@Z
 // Adapted bodies: InlineText1300740::Append and ::AppendText, adapted from 0x1379400 as above
-// heapSize, oldLength, newLength, used, capacity, room: GUESS(low) STANDIN; placeholder names
+// heapSize, oldLength, newLength, used, room: GUESS(low) STANDIN; placeholder names
 #include "InlineText1300740.h"
 
 // INLINETEXT_WARN: GUESS(low)

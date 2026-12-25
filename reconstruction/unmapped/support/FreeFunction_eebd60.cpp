@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:94 (similar body: NiTArray::SetAt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:115 (similar bodies: NiTArray::Add, NiTArray::SetAtGrow)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// SetSize, SetAt, Functioneebd60: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// SetSize, SetAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // 0xeebd60 Functioneebd60
 // CI hash: 0xeebd60 ?Functioneebd60@@YAIPEAUArrayeebd60@@IAEBG@Z
 #include "FreeFunction_eebd60.h"

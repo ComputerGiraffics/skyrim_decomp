@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; skyrim/interface/Console_909ad0.h, unmapped/support/InventoryMenu_942900.h labelled there).
 // Code origin: adapted from this project's reconstruction of 0x942900 (reconstruction/unmapped/support/InventoryMenu_942900.cpp).
-// a_memory, a_size, result: GUESS(low) STANDIN; placeholder names
+// a_size, result: GUESS(low) STANDIN; placeholder names
 // CreateMenu: from skyrim/interface/Console_909ad0.h, labelled there
 // GetMember, GetVariable, Increment, InventoryMenuArray, InventoryMenuBase, InventoryMenuNotify, InventoryMenuRefresh, InventoryMenuValue, Load, Push, g_InventoryMenuBlur, g_InventoryMenuControls, g_InventoryMenuEvent, g_InventoryMenuLoader, g_InventoryMenuName, g_InventoryMenuProperty, g_InventoryMenuRoot, interfacePtr, object, table, type: from unmapped/support/InventoryMenu_942900.h, labelled there
-// root, first, second, selected, items, active, index, available, reserved: GUESS(low) STANDIN; placeholder names
+// root, first, second, selected, active, index, available, reserved: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

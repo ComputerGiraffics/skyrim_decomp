@@ -4,7 +4,7 @@
 // Obj121b60, Obj121b60::EmplaceReallocate, PointerList121b60, first, last, end, g_list369adc8, a_where, a_value, a_size: GUESS(low) STANDIN
 // Function121d30, Function10ec50: GUESS(low) STANDIN
 // Adapted bodies: Obj121b60::EmplaceReallocate, adapted from 0x10e400 as above
-// bytes, myEnd, myFirst, myLast, newCapacity, newSize, newVec, oldCapacity, oldSize, whereOff: GUESS(low) STANDIN; placeholder names
+// myEnd, myFirst, myLast, newCapacity, newSize, newVec, oldCapacity, oldSize, whereOff: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <memory>
