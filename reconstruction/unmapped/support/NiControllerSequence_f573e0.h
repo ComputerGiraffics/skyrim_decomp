@@ -14,7 +14,7 @@ class NiControllerSequence_f573e0;
 
 const float NI_INFINITY_f573e0 = 3.402823466e+38f;
 
-// Partial view of NiRefObject: its table up to the last slot that is called.
+// Partial view of NiRefObject: the first entries of its table.
 class NiRefObject_f573e0
 {
 public:
@@ -25,7 +25,7 @@ public:
 };
 static_assert(sizeof(NiRefObject_f573e0) == 0x10, "NiRefObject_f573e0 size");
 
-// Partial view of NiObject: its table up to the last slot that is called.
+// Partial view of NiObject: the entries of its table that follow, as far as they are declared here.
 class NiObject_f573e0 : public NiRefObject_f573e0
 {
 public:

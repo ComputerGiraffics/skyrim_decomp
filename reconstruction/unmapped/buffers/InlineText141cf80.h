@@ -87,8 +87,9 @@ private:
         GuardedLogEmitters3::Wrap141e010(this, a_newLength <= kInlineCapacity, InlineTextShared::text1acd350);
     }
 
-    // Appends to the text that stands in place. The caller makes sure that it fits; the check reports a
-    // caller that does not.
+    // Appends to the text that stands in place.
+    // NOTE: original quirk: the length is checked, and cut to the room that is left, once more here, although the only
+    // caller has just made sure that the text fits.
     void AppendInPlace(const char* a_text, std::size_t a_count, std::size_t a_newLength)
     {
         CheckFits(a_newLength);

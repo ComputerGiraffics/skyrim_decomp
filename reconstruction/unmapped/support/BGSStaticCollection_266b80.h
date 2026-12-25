@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// BGSStaticCollection, BGSStaticCollection::Load, GetFormType: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSStaticCollection, BGSStaticCollection::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSStaticCollectionScope, g_BGSStaticCollectionTag_tls_0x768, BGSStaticCollectionFile, BGSStaticCollectionBuffer, BGSStaticCollectionModel, BGSStaticCollectionForm, BGSStaticCollectionOps, saved, unknown00, version, unknown29A, size, record, advance, read, data, BGSStaticCollectionLoadModel, BGSStaticCollectionLoadVariants, slots, bounds, otherSlots, setEditorID, ops, unknown08, reset, loadScripts: GUESS(low)
 #pragma once
 
@@ -29,7 +29,6 @@ struct BGSStaticCollectionFile
     char unknown29A[6];
     unsigned size;
 
-    char GetFormType();  // callee at 0x1cd7d0
     int record();
     bool advance();
     void read(char* destination, unsigned length);

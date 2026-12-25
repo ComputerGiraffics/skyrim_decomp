@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: adapted from this project's reconstruction of 0x109e660 (reconstruction/unmapped/support/bhkRagdollTemplate_109e660.cpp)
-// 0x10c2450 bhkExtraData::~bhkExtraData
+// 0x10c2450 bhkExtraData::~bhkExtraData (deleting)
 // CI hash: 0x10c2450 ??_GbhkExtraData@@UEAAPEAXI@Z
 #include "bhkExtraData_10c2450.h"
 

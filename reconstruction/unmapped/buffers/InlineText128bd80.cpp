@@ -41,9 +41,11 @@ void InlineText128bd80::Append(const char* a_text, unsigned __int64 a_count)
     }
 }
 
-// Appends into the buffer in place, and reports text that does not fit there.
+// Appends into the buffer in place; called only for text that fits there.
 inline void InlineText128bd80::AppendInPlace(const char* a_text, unsigned __int64 a_count)
 {
+    // NOTE: original quirk: the length is checked, and cut to the room that is left, once more here, although the only
+    // caller has just made sure that the text fits.
     Check128c100(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
     // NOTE: original asks for the capacity of whichever store is in use, although the text stands in place here.
     unsigned __int64 room = Capacity() - length;

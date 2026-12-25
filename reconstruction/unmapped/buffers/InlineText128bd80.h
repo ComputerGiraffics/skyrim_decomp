@@ -21,7 +21,7 @@ public:
     void Append(const char* a_text, unsigned __int64 a_count);  // compared: 0x128bd80
     // Appends a_count characters of a_text; an empty run changes nothing.
     void AppendText(const char* a_text, unsigned __int64 a_count);
-    // Appends into the buffer in place, and reports text that does not fit there.
+    // Appends into the buffer in place; called only for text that fits there.
     inline void AppendInPlace(const char* a_text, unsigned __int64 a_count);
 
     char* heapBegin;        // 00

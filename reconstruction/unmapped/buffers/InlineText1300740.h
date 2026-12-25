@@ -14,7 +14,7 @@
 #include "InlineTextShared.h"
 
 // Check128bf80: GUESS(low)
-// Logs a_message when a_ok is false.
+// guess: logs a_message when a_ok is false.
 void Check128bf80(void* a_owner, bool a_ok, const char* a_message);
 
 // Text with room for 4095 characters in place; longer text moves to a heap block.
@@ -26,8 +26,9 @@ public:
     void Append(const char* a_text);
     inline void AppendText(const char* a_text, unsigned __int64 a_count);
 
-    // Appends to the text that stands in place. The caller makes sure that it fits; the check reports a
-    // caller that does not.
+    // Appends to the text that stands in place.
+    // NOTE: original quirk: the length is checked, and cut to the room that is left, once more here, although the only
+    // caller has just made sure that the text fits.
     void AppendInPlace(const char* a_text, unsigned __int64 a_count, unsigned __int64 a_newLength)
     {
         CheckFits(a_newLength);

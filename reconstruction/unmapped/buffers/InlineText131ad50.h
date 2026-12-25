@@ -23,7 +23,7 @@ public:
     // Appends a_count characters of a_text, moving the text to the heap once it no longer fits in place.
     void Append(const char* a_text, unsigned __int64 a_count);  // compared: 0x131ad50
     void AppendText(const char* a_text, unsigned __int64 a_count);
-    // Appends into the buffer in place, and reports text that does not fit there.
+    // Appends into the buffer in place; called only for text that fits there.
     inline void AppendInPlace(const char* a_text, unsigned __int64 a_count);
 
     char* heapBegin;        // 00

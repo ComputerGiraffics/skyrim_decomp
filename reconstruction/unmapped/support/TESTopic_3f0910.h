@@ -4,8 +4,8 @@
 // TESTopic: EXE_RTTI
 // TESTopicInfo, TESTopicInfo::Function3f2620, kAllInfoIndices, a_index, info, i, FreeLineArray, a_array: GUESS(low) STANDIN
 // numTopicInfos, topicInfos: from skyrim_shared/forms/ConcreteFormFactory_3ed690.h, labelled there
-// ClearData, Deallocate, TESForm: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
-// Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// ClearData, TESForm: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
+// Deallocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstdint>
