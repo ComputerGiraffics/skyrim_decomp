@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function14733b0, Operation14729e0, unk00008, a_sessionId, a_factory, a_response, a_operation, response, session, token, g_noSession_33d36a8: GUESS(low) STANDIN; original names are unknown
 // a_sessionToken: GUESS(low); after what the constructor at 0x1487b90 does with them
-// ServiceQueue, ServiceOperation, ServiceHolder, ServiceResult, ServiceError, ResponseFactory, Response12da290: declared and labelled in the included headers
+// CreateForSession, ServiceSession, Session: from unmapped/support/ServiceSession_1305590.h, labelled there
+// Create, Fail, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, Response12da290, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, kNoSession, kNotReady, queue: from unmapped/support/ServiceQueue_13485b0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -11,6 +12,7 @@
 #include <memory>
 #include <utility>
 
+#include "ServiceQueue_13485b0.h"
 #include "ServiceSession_1305590.h"
 
 // The queued request.

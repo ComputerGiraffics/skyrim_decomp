@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function13122e0, Operation130f940, unk00008, a_sessionId, a_factory, a_response, a_operation, response, session, g_noSession_3358030: GUESS(low) STANDIN; original names are unknown
 // a_priceId, a_annotation: GUESS(low); after the field names that the constructor at 0x13a0d40 writes them under
-// ServiceQueue, ServiceOperation, ServiceHolder, ServiceResult, ServiceError, ResponseFactory, Response12daef0: declared and labelled in the included headers
+// CreateForSession, ServiceSession, Session: from unmapped/support/ServiceSession_1305590.h, labelled there
+// Create, Fail, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, Response12daef0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, kNoSession, kNotReady, queue: from unmapped/support/ServiceQueue_13485b0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -11,6 +12,7 @@
 #include <memory>
 #include <utility>
 
+#include "ServiceQueue_13485b0.h"
 #include "ServiceSession_1305590.h"
 
 // The queued request.

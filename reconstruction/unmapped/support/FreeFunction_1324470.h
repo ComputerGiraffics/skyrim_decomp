@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/ServiceQueue_13485b0.h, unmapped/support/ServiceSession_1305590.h labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function1324470, Operation131d530, unk00008, a_sessionId, a_factory, a_response, a_operation, response, session, Response131f000, unk000, sessionId, token, g_noSession_3358f98: GUESS(low) STANDIN; original names are unknown
+// Function1324470, Operation131d530, unk00008, a_sessionId, a_factory, a_response, a_operation, a_error, response, session, Response131f000, unk000, sessionId, token, g_noSession_3358f98: GUESS(low) STANDIN; original names are unknown
 // ExternalIdList1324470, items, count, a_sessionToken, a_service, a_externalIds: GUESS(low); after the field names that the constructor at 0x13c1fe0 writes them under
-// ServiceQueue, ServiceOperation, ServiceHolder, ServiceResult, ServiceError, ResponseFactory: declared and labelled in the included headers
+// CreateForSession, ServiceSession, Session: from unmapped/support/ServiceSession_1305590.h, labelled there
+// Create, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, kNoSession, kNotReady, queue: from unmapped/support/ServiceQueue_13485b0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -11,6 +12,7 @@
 #include <memory>
 #include <utility>
 
+#include "ServiceQueue_13485b0.h"
 #include "ServiceSession_1305590.h"
 
 // A list of external identifiers: the first entry and the number of entries.

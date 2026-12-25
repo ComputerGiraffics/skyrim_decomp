@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing, its strings and its RTTI).
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x13122e0 Function13122e0
