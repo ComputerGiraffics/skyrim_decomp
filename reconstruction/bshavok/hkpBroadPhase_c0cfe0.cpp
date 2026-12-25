@@ -53,6 +53,7 @@ bool hkp3AxisSweep::AreAabbsOverlapping(const hkpBroadPhaseHandle* a_bhA, const 
     // A difference below zero has its top bit set.
     BpInt outside = static_cast<BpInt>(second.maxX - first.minX);
     outside |= first.maxX - second.minX;
+    // NOTE: original: the test after this one looks at the y sides again, together with the z sides.
     outside |= first.maxY - second.minY;
     outside |= second.maxY - first.minY;
     if ((outside & 0x8000) == 0) {

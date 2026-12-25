@@ -8,7 +8,7 @@
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TargetEffect::Dispel, MagicTarget::DispelEffectsFromItem_1405527C0: CRASHLOGGER_PDB(59818@2026.10.24); the suffix is part of the recorded name, not an address in this build
 // TargetEffect, TargetEffectNode, EffectVisitor, Sub140552840Visitor, MagicTarget::unk08, MagicTarget::unk10, field58, field7C: GUESS(low); TargetEffect is a partial view of ActiveEffect
-// MagicTarget::Function5d1930, TargetEffect::Function5bb090, TargetEffect::Function5bb0a0, unknown48: GUESS(low)
+// MagicTarget::Function5d1930, TargetEffect::Function5bb090, TargetEffect::Function5bb0a0, unknown48, TargetEffect::unknown00: GUESS(low)
 // MagicTarget::ForEachActiveEffectVisitor: EXE_RTTI
 // MagicTarget::ForEachActiveEffectVisitor::Accept: CRASHLOGGER_PDB(59818@2026.10.24); the return type is a guess
 #pragma once

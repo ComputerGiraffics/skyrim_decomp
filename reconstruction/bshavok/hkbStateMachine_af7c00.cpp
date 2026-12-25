@@ -11,9 +11,9 @@ void hkbStateMachine::ApplyDelayedTransitions(const hkbContext& a_context, bool 
     if (echoNextUpdate) {
         const std::int32_t nextState = FindStartState(a_context);
         if (nextState != currentStateID) {
-            const SelfTransitionMode mode = selfTransitionMode;
-            if (mode != SelfTransitionMode::kNoTransition) {
-                GoToState(nextState, a_context, false, mode == SelfTransitionMode::kForceTransitionToStartState, false);
+            const StateMachineSelfTransitionMode mode = selfTransitionMode;
+            if (mode != StateMachineSelfTransitionMode::kNoTransition) {
+                GoToState(nextState, a_context, false, mode == StateMachineSelfTransitionMode::kForceTransitionToStartState, false);
             }
         }
         echoNextUpdate = false;

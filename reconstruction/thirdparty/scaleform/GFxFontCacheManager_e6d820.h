@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // GFxFontCacheManager, GFxFontCacheManager::CreateCache: CRASHLOGGER_PDB(59818@2026.10.24)
 // GlyphTextureParams, VectorGlyphParams, and their members, GFxFontCache, cache, dynamicCacheEnabled, unk35, unk38, unk3C, unk54, a_params, a_enableDynamicCache, a_debugHeap: GUESS(low); what the values do was read from their use, not from a declaration
-// a_maxShapes, a_unk04, a_unk08, a_unk0C, a_unk10, maxShapes, textureWidth, maxSlotHeight, slotPadding, textureCount, textureHeight, textureParams, unk04, unk08, unk10, updateTextureHeight, updateTextureWidth, vectorParams: GUESS(low)
+// a_maxShapes, a_unk04, a_unk08, a_unk0C, a_unk10, maxShapes, textureWidth, maxSlotHeight, slotPadding, textureCount, textureHeight, textureParams, unk04, unk08, unk0C, unk10, updateTextureHeight, updateTextureWidth, vectorParams: GUESS(low)
 #pragma once
 
 #include <cstddef>

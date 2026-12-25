@@ -14,5 +14,5 @@ class hkpPhysicsSystem_b7aa70 : public hkpPhysicsSystem_b7afa0
 {
 public:
     // Gives up every body, phantom, constraint and action.
-    void removeAll();  // compared: 0xb7aa70
+    void removeAll();  // compared: 0xb7aa70; a placeholder name in hkpPhysicsSystem_b7a420.h
 };

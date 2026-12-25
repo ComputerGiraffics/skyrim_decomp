@@ -27,7 +27,7 @@ public:
     };
 
     // Gives the vertices one by one.
-    void getOriginalVertices(hkArray<hkVector4>& a_corners) const;  // compared: 0xc3abd0
+    void getOriginalVertices(hkArray<hkVector4>& a_corners) const;  // compared: 0xc3abd0; a placeholder name in bhkConvexVerticesShape_10ae460.h
 
     std::uint64_t        unk10[8];         // 10
     hkArray<FourVectors> rotatedVertices;  // 50

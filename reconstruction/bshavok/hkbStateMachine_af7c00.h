@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbStateMachine, StateInfo, TransitionInfoArray: EXE_RTTI
-// payload, a_timestep, a_context, hkbEvent, StartStateMode, a_class, a_collector, activeTransitions, currentStateID, currentStateIndexAndEntered, delayedTransitions, echoNextUpdate, eventToSendWhenStateOrTransitionChanges, hkbStateChooser, isActive, kChooser, kForceTransitionToStartState, kNoTransition, kRandom, kSync, kTransitionToStartState, lastLocalTime, maxSimultaneousTransitions, nextStartStateIndexOverride, previousStateID, randomTransitionEventID, returnToPreviousStateEventID, selfTransitionMode, sender, startStateChooser, startStateID, startStateMode, stateIDToIndexMap, stateOrTransitionChanged, states, syncVariableIndex, timeInState, transitionFlags, transitionToNextHigherStateEventID, transitionToNextLowerStateEventID, wildcardTransitionFlags, wildcardTransitions, wrapAroundStateID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SelfTransitionMode, DelayedTransition, TransitionFlags, kDelayed, transitionIndex, ApplyDelayedTransitions, FindStartState, GoToState, StartTransition, a_applyAll, a_stateID, a_transition, unk04, nextState, count, delayed, flags, i, a_activeChildrenOutput, a_children, a_flags, a_force, a_output, a_unk2, a_unk3, a_unk5, hkbEventPayload, mode, stateIndex, unk14: GUESS(low)
+// StateMachineSelfTransitionMode, hkbEvent::id, kDefault, payload, a_timestep, a_context, hkbEvent, StartStateMode, a_class, a_collector, activeTransitions, currentStateID, currentStateIndexAndEntered, delayedTransitions, echoNextUpdate, eventToSendWhenStateOrTransitionChanges, hkbStateChooser, isActive, kChooser, kForceTransitionToStartState, kNoTransition, kRandom, kSync, kTransitionToStartState, lastLocalTime, maxSimultaneousTransitions, nextStartStateIndexOverride, previousStateID, randomTransitionEventID, returnToPreviousStateEventID, selfTransitionMode, sender, startStateChooser, startStateID, startStateMode, stateIDToIndexMap, stateOrTransitionChanged, states, syncVariableIndex, timeInState, transitionFlags, transitionToNextHigherStateEventID, transitionToNextLowerStateEventID, wildcardTransitionFlags, wildcardTransitions, wrapAroundStateID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DelayedTransition, TransitionFlags, kDelayed, transitionIndex, ApplyDelayedTransitions, FindStartState, GoToState, StartTransition, a_applyAll, a_stateID, a_transition, unk04, nextState, count, delayed, flags, i, a_activeChildrenOutput, a_children, a_flags, a_force, a_output, a_unk2, a_unk3, a_unk5, hkbEventPayload, mode, stateIndex, unk14: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -40,7 +40,7 @@ public:
         kChooser = 3
     };
 
-    enum class SelfTransitionMode : std::uint8_t
+    enum class StateMachineSelfTransitionMode : std::uint8_t
     {
         kNoTransition = 0,
         kTransitionToStartState = 1,
@@ -105,7 +105,7 @@ public:
     bool                       wrapAroundStateID;                        // 84
     std::int8_t                maxSimultaneousTransitions;               // 85
     StartStateMode             startStateMode;                           // 86
-    SelfTransitionMode         selfTransitionMode;                       // 87
+    StateMachineSelfTransitionMode         selfTransitionMode;                       // 87
     bool                       isActive;                                 // 88
     hkArray<StateInfo*>        states;                                   // 90
     TransitionInfoArray*       wildcardTransitions;                      // A0

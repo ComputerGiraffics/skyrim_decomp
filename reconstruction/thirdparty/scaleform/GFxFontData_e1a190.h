@@ -2,7 +2,7 @@
 // Code origin: adapted (FontCodeHash::FindIndexCore, FindIndex and Find, from the community header named below) and otherwise original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxFontData, GFxFontData::GetCharValue, GFxFontData::GetGlyphIndex: CRASHLOGGER_PDB(59818@2026.10.24)
-// FontCodeNode, FontCodeEntry, FontCodeTable, FontCodeHash, FontCodeMap, ConstIterator, codeTable, charCode, glyphIndex, table, HashOf, Find, a_charCode, a_index, EntryAt, a_entry: GUESS(low)
+// FontCodeNode, FontCodeEntry, FontCodeTable, FontCodeHash, FontCodeMap, ConstIterator, codeTable, charCode, glyphIndex, table, HashOf, Find, a_charCode, a_index, EntryAt, a_entry, entries, index: GUESS(low)
 // FindIndexCore, FindIndex, IsEmpty, nextInChain, value, entryCount, sizeMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of GHashSetBase and its entries there
 // Adapted bodies: FontCodeHash::FindIndexCore, FindIndex and Find follow FindIndexCore, FindIndex and Get of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h (MIT), for one element type and checked against the pinned image listing.
 #pragma once
