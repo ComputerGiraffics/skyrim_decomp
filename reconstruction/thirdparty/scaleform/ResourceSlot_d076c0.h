@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: SectionLock follows reconstruction/thirdparty/scaleform/GFxResourceWeakLib.h, GFxResourceKey::~GFxResourceKey follows GFxMovieDataDef_d7d130.h and GString::~GString follows StringHandle::~StringHandle in StringHandle_d07300.h, all in the same folder (MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxResourceKey.cpp:29 resembles GFxResourceKey::~GFxResourceKey (found by the origin check after drafting; nothing was adapted from it; MIT)
-// GMemoryHeap, GRefCountImplCore, GRefCountImpl, GPtr, g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there
+// GMemoryHeap, GRefCountImplCore, GRefCountImpl, GPtr, g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h; CriticalSection, EnterCriticalSection, LeaveCriticalSection: from bscore/BSThread_ce3fe0.h; labelled there
 // Declared again: the ResourceSlot of GFxResourceWeakLib.h and GFxResourceWeakLib_d07ef0.h and the GFxResourceWeakLib of those two and of GFxResourceWeakLib_d07be0.h have no counted base, and the slots have no typed resource member; StringHandle_d07300.h brings another heap class.
 // ResourceSlot, ResourceSlot::~ResourceSlot: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxResource, GFxResource::Release: CRASHLOGGER_PDB(59818@2026.10.24); GFxResource is declared again with the one callee used here
@@ -11,7 +11,6 @@
 // GFxResourceWeakLib, GFxResourceKey, GFxResourceKey::KeyInterface, KeyInterface::~KeyInterface, KeyInterface::AddRef, KeyInterface::Release, a_data, GString, GEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GFxResourceKey and GString are declared again because the merged headers that have them bring another GFxResource or another string
 // GString::DataDesc, DataDesc::capacity, DataDesc::refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ResourceTable, ResourceTable::entries, SectionLock: STANDIN GUESS(low); declared again because the merged GFxResourceWeakLib.h, which has them, also defines the ResourceSlot named above
-// CriticalSection, EnterCriticalSection, LeaveCriticalSection: from bscore/BSThread_ce3fe0.h, labelled there
 // GFxResourceWeakLib::resourceLock, GFxResourceWeakLib::resources: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxResourceKey::~GFxResourceKey, pKeyInterface, hKeyData, GString::~GString, GString::GetData, kFlagMask, textBits, stringData, GEvent::~GEvent, ResourceTable::Remove, SectionLock::SectionLock, SectionLock::~SectionLock, held, section, ResourceSlot::ResourceSlot, unk00, a_slotKey: GUESS(low)
 #pragma once
