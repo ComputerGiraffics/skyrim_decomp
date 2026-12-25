@@ -6,12 +6,15 @@ the squash, the record commit, the merge of main into a branch and the tree clea
 stages that inspect source content (lints, leak scan, origin check) are stubbed. Every fixture is invented: unit names,
 hashes and RVAs are synthetic and no game byte appears anywhere.
 """
+import atexit
 import contextlib
+import functools
 import io
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -21,7 +24,7 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'tools'))
+sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
 import pr_bot  # noqa: E402
 import prereview  # noqa: E402
 
@@ -50,6 +53,34 @@ def unit(rva, extra=''):
 
 def unit_path(rva):
     return f'reconstruction/fx/U{rva:x}.cpp'
+
+
+def git_path(path):
+    return path.as_posix()
+
+
+@functools.cache
+def world_template():
+    """The repositories every World starts from, built once per process: copying them takes far less than git does."""
+    made = tempfile.TemporaryDirectory()
+    atexit.register(made.cleanup)
+    top = Path(made.name)
+    src = top / 'src'
+    git(top, 'init', '-q', '--bare', '-b', 'main', git_path(top / 'origin.git'))
+    git(top, 'clone', '-q', git_path(top / 'origin.git'), 'src')
+    for name, text in {
+            'builds/target.json': json.dumps({'build_id': BUILD}),
+            'data/progress.json': json.dumps({'functions': []}),
+            'docs/reviewer-runbook.md': '## Checklist (per function)\n- check it\nFor a change to the comparator\n',
+            f'reports/{BUILD}/.keep': '', 'reconstruction/fx/.keep': ''}.items():
+        path = src / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+    git(src, 'add', '-A')
+    git(src, 'commit', '-q', '-m', 'base')
+    git(src, 'push', '-q', 'origin', 'HEAD:main')
+    git(top, 'clone', '-q', git_path(top / 'origin.git'), 'root')
+    return top
 
 
 class FakeCI:
@@ -97,7 +128,7 @@ class FakeGitHub:
                     headRefName=pr['branch'], headRepository={'name': 'fork'}, headRepositoryOwner={'login': pr['author']})
 
     def handle(self, argv):
-        a = [str(x) for x in argv[1:]]
+        a = [str(x) for x in argv[1:] if x != '-i']  # answered without headers, so nothing is reused
         with self.lock:
             self.calls.append(a)
             return self.route(a)
@@ -117,12 +148,12 @@ class FakeGitHub:
             return self.ok((head + '\n').encode())
         m = re.search(r'pulls/(\d+)/files', line)
         if m:
-            return self.ok([w.files_of(int(m[1]))])
+            return self.ok(w.files_of(int(m[1])))
         m = re.search(r'issues/(\d+)/comments\?per_page=100$', line)
-        if m and a[:3] == ['api', '--paginate', '--slurp']:
+        if m and a[0] == 'api':
             pr = self.prs[int(m[1])]
-            return self.ok([[dict(user=dict(login=pr['author'], type='User'),
-                                  body=f'<!-- self-review v1 head={pr.get("self_reviewed", pr["head"])} -->\nready\nFindings\n- None.')]])
+            return self.ok([dict(user=dict(login=pr['author'], type='User'),
+                                 body=f'<!-- self-review v1 head={pr.get("self_reviewed", pr["head"])} -->\nready\nFindings\n- None.')])
         if a[:3] == ['api', 'graphql', '--paginate']:
             number = int(a[-1].split('=', 1)[1])
             return self.ok(''.join(json.dumps(c) + '\n' for c in self.comments.get(number, [])).encode())
@@ -196,7 +227,7 @@ class FakeGitHub:
             return self.ok()
         if 'check-runs' in line:
             head = re.search(r'commits/(\w+)/check-runs', line)[1]
-            return self.ok([{'check_runs': ci.runs.get(head, [])}])
+            return self.ok({'check_runs': ci.runs.get(head, [])})
         m = re.search(r'actions/runs/(\d+)/artifacts', line)
         if m:
             found = ci.artifacts.get(int(m[1]))
@@ -255,23 +286,15 @@ class World:
         tmp = tempfile.TemporaryDirectory()
         test.addCleanup(tmp.cleanup)
         self.dir = Path(tmp.name)
-        self.origin = self.dir / 'origin.git'
-        git(self.dir, 'init', '-q', '--bare', '-b', 'main', str(self.origin))
-        self.src = self.dir / 'src'
-        git(self.dir, 'clone', '-q', str(self.origin), str(self.src))
-        for name, text in {
-                'builds/target.json': json.dumps({'build_id': BUILD}),
-                'data/progress.json': json.dumps({'functions': []}),
-                'docs/reviewer-runbook.md': '## Checklist (per function)\n- check it\nFor a change to the comparator\n',
-                f'reports/{BUILD}/.keep': '', 'reconstruction/fx/.keep': ''}.items():
-            path = self.src / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
-        git(self.src, 'add', '-A')
-        git(self.src, 'commit', '-q', '-m', 'base')
-        git(self.src, 'push', '-q', 'origin', 'HEAD:main')
-        self.root = self.dir / 'root'
-        git(self.dir, 'clone', '-q', str(self.origin), str(self.root))
+        self.origin, self.src, self.root = (self.dir / name for name in ('origin.git', 'src', 'root'))
+        template = world_template()
+        shutil.copytree(template, self.dir, dirs_exist_ok=True)
+        for clone in (self.src, self.root):  # the clones name their origin by its full path
+            config = clone / '.git/config'
+            text = config.read_text(encoding='utf-8')
+            line = f'\turl = {git_path(template)}/origin.git\n'
+            assert text.count(line) == 1, text
+            config.write_text(text.replace(line, f'\turl = {git_path(self.dir)}/origin.git\n'), encoding='utf-8')
         (self.root / '.local').mkdir()
         self.github, self.ci, self.reviewers = FakeGitHub(self), FakeCI(), Reviewers()
         self.on_compile = None
@@ -320,7 +343,7 @@ class World:
         for name, text in files.items():
             path = self.src / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
+            path.write_text(text, newline='\n')
 
     def push_to_pr(self, number, files):
         pr = self.github.prs[number]
@@ -516,11 +539,8 @@ class ReplayBot(pr_bot.Bot):
     def header_sizes(self, units):
         return {}
 
-    def companions(self, units, files, functions):
-        return {}
-
-    def stale_accepted(self, units, files):
-        return list(self.world.stale)
+    def affected_accepted(self, units, files, functions):
+        return {}, list(self.world.stale)
 
     def removed_accepted(self, units, files, named):
         return []
@@ -608,6 +628,249 @@ class UpdateSelfTest(Replay):
         self.assertTrue(self.merged(7), log)
         self.assertEqual((len(self.w.compiled), len(self.w.recorded)), (1, 1), log)
         self.assertTrue(self.w.reviewers.calls, log)
+
+
+class PeerHoldReplay(Replay):
+    def held(self, number, status='stale'):
+        head = self.w.make_pr(number, {unit_path(number * 0x1000): unit(number * 0x1000)})
+        self.bot.maintainers |= {'peer'}
+        body = pr_bot.sticky_body(head, pr_bot.self_review_hold_text(number, status),
+                                  meta=dict(head=head, kind='self-review', status=status))
+        self.w.github.comments[number] = [dict(id=number, login='peer', body=body, updated_at=OLD)]
+        return head
+
+    def ticks(self, *times):
+        # End each poll between ticks so only persisted state survives a restart.
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            for now in times:
+                pr_bot.poll(self.bot, 60, workers=1, at_once=1, clock=lambda: now, sleep=lambda _: None, rounds=1)
+
+    def test_an_unchanged_peer_hold_cannot_requeue_a_ready_head_forever(self):
+        self.held(1)
+        # Observed spacing of a stale hold, a ready recheck and the next admission attempt.
+        self.ticks(0, 107)
+        self.assertFalse(self.w.compiled)
+        self.ticks(412)
+        self.assertTrue(self.merged(1))
+        self.assertEqual(len(self.w.compiled), 1)
+
+    def test_a_burst_of_peer_holds_shares_one_slot_with_an_ordinary_pr(self):
+        self.held(1, 'claim-first')
+        self.held(2, 'missing')
+        self.w.make_pr(3, {unit_path(0x3000): unit(0x3000)})
+        self.ticks(0, 90, 180, 270)
+        self.assertEqual([n for n in (1, 2, 3) if self.merged(n)], [1, 2, 3])
+
+    def test_an_edited_peer_hold_is_adopted_and_checked_again(self):
+        self.held(1)
+        self.ticks(0, 60)
+        self.w.github.comments[1][0]['updated_at'] = FUTURE
+        self.ticks(120)
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 1)))
+        self.ticks(180, 240)
+        self.assertTrue(self.merged(1))
+
+    def test_a_push_while_waiting_cannot_use_the_cleared_heads_review(self):
+        head = self.held(1)
+        self.ticks(0, 60)
+        self.w.github.prs[1]['self_reviewed'] = head
+        self.w.push_to_pr(1, {unit_path(0x1000): unit(0x1000, 'int another;')})
+        self.ticks(120)
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 1)))
+        self.assertFalse(self.w.compiled)
+        self.assertFalse(self.merged(1))
+
+    def test_a_review_removed_after_recheck_still_blocks_work(self):
+        self.held(1)
+        self.ticks(0, 60)
+        self.w.github.prs[1]['self_reviewed'] = 'a' * 40
+        self.ticks(120)
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 1)))
+        self.assertFalse(self.w.compiled)
+        self.assertFalse(self.w.reviewers.calls)
+        self.assertFalse(self.merged(1))
+
+
+class RefillReplay(unittest.TestCase):
+    """Real intake and claim calls, with a clock in place of workers and no outside services."""
+
+    observed = [499, 130, 180, 918, 243, 157, 252, 517, 292, 259]
+
+    def replay(self, durations, *, load=0, pause=0, count=80, rounds=60, workers=3, before=None, during=None, **options):
+        from test_pr_bot_claims import FakeGitHub as ClaimGitHub
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        bot = self.bot = pr_bot.Bot(root=ROOT, work=Path(tmp.name), dry_run=True)
+        self.now, self.listed, self.starts, self.finishes, self.calls = 0, [], {}, {}, []
+        api = self.api = ClaimGitHub()
+        bot.login, bot.maintainers = 'local', {'local', 'peer'}
+        self.rows = {n: dict(number=n, headRefOid=f'{n:040x}', author={'login': 'outside'}, baseRefName='main',
+                             isDraft=False, labels=[], mergeable='MERGEABLE') for n in range(1, count + 1)}
+        for n in self.rows:
+            api.assignees[n], api.timeline[n] = set(), []
+
+        def github(*args):
+            self.calls.append(self.now)
+            if args[0] == 'api' and '/pulls/' in args[1]:
+                n = int(args[1].split('/')[-1])
+                return dict(api.issue(n), head=dict(sha=self.rows[n]['headRefOid']), base=dict(ref='main'),
+                            draft=False, labels=[], mergeable=True)
+            return api(*args)
+
+        def advance(seconds):
+            self.now += seconds
+            for n, end in self.finishes.items():
+                if end <= self.now:
+                    api.assignees[n].clear()
+
+        def sleep(seconds):
+            nonlocal during
+            advance(seconds)
+            if during:
+                during()
+                during = None
+
+        def listing(*args):
+            self.assertEqual(args[:2], ('pr', 'list'))
+            self.listed.append(self.now)
+            advance(23)
+            return [dict(row, assignees=api.issue(n)['assignees']) for n, row in self.rows.items()
+                    if self.finishes.get(n, float('inf')) > self.now]
+
+        def submit(fn, slots, gh, pr, *args):
+            n = pr['number']
+            self.starts[n] = self.now
+            end = self.finishes[n] = self.now + durations[(n - 1) % len(durations)]
+            return mock.Mock(done=lambda: self.now >= end)
+
+        bot.gh_json = listing
+        bot.pr_claims = pr_bot.pr_claims.Claims(github, 'test/repo', bot.login, bot.maintainers,
+                                                cap=5, clock=lambda: api.now)
+        self.gh = pr_bot.GhBackoff(clock=lambda: self.now)
+        self.gh.until = pause
+        if before:
+            before()
+        with mock.patch.object(pr_bot, 'ThreadPoolExecutor') as pool, \
+                mock.patch.object(pr_bot.os, 'getloadavg', return_value=(load, 0, 0), create=True), \
+                mock.patch.object(pr_bot.os, 'cpu_count', return_value=12), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            dispatch = mock.Mock(side_effect=submit)
+            pool.side_effect = lambda **kw: mock.Mock(submit=dispatch)
+            pr_bot.poll(bot, 60, workers=workers, at_once=workers, clock=lambda: self.now, sleep=sleep,
+                        gh=self.gh, rounds=rounds, **options)
+            self.assertEqual(len(self.starts), dispatch.call_count)
+        self.assertTrue(all(t >= pause for t in self.listed))
+        self.assertTrue(all(b - a == 83 for a, b in zip(self.listed, self.listed[1:])))
+        for t in self.starts.values():
+            active = sum(start <= t < self.finishes[n] for n, start in self.starts.items())
+            self.assertLessEqual(active, 2 if load > 24 else workers)
+        return sum(t <= 3600 for t in self.finishes.values()), sum(t < 3600 for t in self.listed)
+
+    def test_completions_and_listings_per_hour(self):
+        # Repeated prepare-to-outcome times include holds and one long compare.
+        for durations, options, expected in (
+                (self.observed, {}, (30, 44, 228)),
+                ([180], {}, (57, 44, 360)),
+                ([1200] + [90] * 12, {}, (60, 44, 432)),
+                ([180], dict(load=30), (38, 44, 220)),
+                ([180], dict(load=30, pause=600), (32, 37, 187)),
+                ([4000], {}, (0, 44, 18)),
+                ([180], dict(count=0), (0, 44, 0))):
+            with self.subTest(durations=durations, options=options):
+                completed, listed = self.replay(durations, **options)
+                self.assertEqual((completed, listed, sum(t < 3600 for t in self.calls)), expected)
+                self.assertEqual(list(self.starts), list(range(1, len(self.starts) + 1)))
+
+    def test_claim_and_head_are_live_even_for_a_short_wait(self):
+        def change():
+            self.rows[2]['headRefOid'] = 'a' * 40
+            self.api.assign(3, 'peer')
+        self.replay([6], workers=1, rounds=1, during=change)
+        self.assertEqual(self.starts, {1: 23, 4: 29})
+        self.assertEqual([n for n, _, _ in self.api.writes], [1, 4])
+
+    def test_a_full_claim_book_and_a_quota_pause_stop_refills(self):
+        def full():
+            for n in range(3, 8):
+                self.api.assign(n, 'local')
+        for block in (full, lambda: self.gh.failed(), lambda: self.state(1).set('failure', dict(signature='fault'))):
+            with self.subTest(block=block):
+                self.replay([6], workers=1, rounds=1, during=block)
+                self.assertEqual(self.starts, {1: 23})
+
+    def state(self, n):
+        return pr_bot.State(self.bot.work / 'dry', n, self.rows[n]['headRefOid'])
+
+    def test_a_wait_left_by_the_worker_counts_against_the_limit(self):
+        def begun():
+            self.state(8).set('failure', dict(waiting=True, next=2 ** 40))
+        self.replay([6], workers=1, rounds=1, before=begun,
+                    during=lambda: self.state(8).set('failure', dict(waiting=True, next=0)))
+        self.assertEqual(self.starts, {1: 23, 8: 29})
+
+        def wait():
+            for n in (1, 7, 8):
+                self.state(n).set('failure', dict(waiting=True, next=2 ** 40))
+        self.replay([6], workers=1, rounds=1, during=wait)
+        self.assertEqual(self.starts, {1: 23})
+
+    def test_a_new_pin_and_a_timer_restart_stop_refills(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pin = Path(tmp) / 'pin'
+            pin.write_text('old')
+            self.replay([6], workers=1, rounds=2, restart_on=pin, during=lambda: pin.write_text('new'))
+            self.assertEqual(self.starts, {1: 23})
+        self.replay([6], workers=1, rounds=2, restart_after=25)
+        self.assertEqual(self.starts, {1: 23})
+        board = mock.Mock(restart=False, hurry=False)
+        board.due.return_value = False
+        self.replay([6], workers=1, rounds=2, board=board, during=lambda: setattr(board, 'restart', True))
+        self.assertEqual(self.starts, {1: 23})
+        board.end.assert_called_once()
+
+    def test_instant_workers_cannot_spin_and_an_interrupt_stops_the_loop(self):
+        self.replay([0], workers=1, rounds=1)
+        self.assertEqual(list(self.starts), [1, 2])
+        self.replay([0], workers=1, rounds=1, during=lambda: self.state(1).set('failure', dict(signature='fault')))
+        self.assertEqual(list(self.starts), [1])
+        with self.assertRaises(KeyboardInterrupt):
+            self.replay([6], workers=1, during=mock.Mock(side_effect=KeyboardInterrupt))
+        self.assertEqual(list(self.starts), [1])
+
+
+class QueuedReviewReplay(Replay):
+    def test_review_withdrawn_during_the_rest_never_reaches_compile(self):
+        self.w.make_pr(1, {unit_path(0x1000): unit(0x1000)})
+        self.w.make_pr(2, {unit_path(0x2000): unit(0x2000)})
+        now, started = 0, []
+        github = self.w.github
+        route = github.route
+
+        def withdraw(args):
+            if now and any('issues/2/comments?' in arg for arg in args):
+                return github.ok([])
+            return route(args)
+
+        def sleep(seconds):
+            nonlocal now
+            now += seconds
+
+        def submit(fn, *args):
+            if fn is pr_bot.work_one:
+                started.append(args[2]['number'])
+                if len(started) == 1:
+                    return mock.Mock(done=lambda: now >= 6)
+                fn(*args)
+            return mock.Mock(done=lambda: True)
+
+        github.route = withdraw
+        with mock.patch.object(pr_bot, 'ThreadPoolExecutor') as pool, \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            pool.side_effect = lambda **kw: mock.Mock(submit=submit)
+            pr_bot.poll(self.bot, 60, workers=1, at_once=1, clock=lambda: now, sleep=sleep, rounds=1)
+        self.assertEqual(started, [1, 2])
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 2)))
+        self.assertFalse(self.w.compiled or self.w.reviewers.calls or self.merged(2))
 
 
 class SelfTestCommandTests(unittest.TestCase):
@@ -960,6 +1223,27 @@ class ChunkedReviewTests(Replay):
         self.assertEqual(merged['leak_evidence'], ['steering'])
         self.assertEqual(merged['functions'][f'0x{target:x}']['verdict'], 'reject')
         self.assertEqual(len(merged['functions']), 150)
+
+    def test_opposite_answers_on_the_same_text_are_settled_by_one_more_review(self):
+        self.big_pr()
+        early, late = self.RVAS[0], self.RVAS[-1]
+        prompts = []
+
+        def text(prompt):
+            rvas = self.listed(prompt)
+            again = 'SAME TEXT, OPPOSITE ANSWERS' in prompt
+            prompts.append((again, rvas))
+            refused = [] if again else [late]
+            return json.dumps({'leak': 'no', 'functions': {f'0x{r:x}': {
+                'verdict': 'reject' if r in refused else 'approve',
+                'ground': 'plausibility' if r in refused else 'none', 'why': 'odd cast'} for r in rvas}})
+        self.w.reviewers.text = text
+        with mock.patch.object(pr_bot, 'twin_text', lambda text: 'same'):
+            log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual(len(prompts), 5)
+        self.assertEqual([rvas for again, rvas in prompts if again], [[early, late]])
+        self.assertEqual(set(self.w.state(self.bot, 7).get('decision')['verdicts'].values()), {'matched'})
 
     def test_merge_takes_the_worst_leak_reading_and_an_unreadable_chunk_rejects_its_functions(self):
         good = json.dumps({'leak': 'no', 'functions': {'0x10': {'verdict': 'approve'}}})
@@ -1366,6 +1650,32 @@ class StaleRecordedHintTests(Replay):
         self.assertEqual(json.loads((task / 'bind-hints.json').read_text()), {})
         self.assertEqual([f['rva'] for f in json.loads((task / 'task.json').read_text())['functions']], ['0x1000'])
 
+    def test_a_unit_map_the_clean_removed_is_put_back_without_binding(self):
+        smap = {'schema': 1, 'build_id': 'b', 'symbols': {}, 'folds': [], '_provenance': {'entries': []}}
+        name = f'reports/b/unit-symbols/{pr_bot.symbol_map.sha256(pr_bot.symbol_map.serialize(smap))}.json'
+        task, info = self.task({}, unit(0x1000))
+        info['symbols'] = name
+        (task / 'task.json').write_text(json.dumps(info))
+        pr_bot.symbol_map.create(self.bot.tree, name, smap)
+        history = pr_bot.symbol_map.history_name(name)
+        want = [(self.bot.tree / n).read_bytes() for n in (name, history)]
+
+        def clean():
+            for n in (name, history):
+                (self.bot.tree / n).unlink()
+        clean()
+        (task / 'unit-map.json').write_text(json.dumps(smap))
+        self.assertEqual(self.bot.bind_unit_map(task, info, {0x1000}), info)
+        self.assertEqual(self.w.bound, [])
+        self.assertEqual([(self.bot.tree / n).read_bytes() for n in (name, history)], want)
+        # A copy that is not the named map is never used: the map is bound again.
+        clean()
+        (task / 'unit-map.json').write_text(json.dumps(dict(smap, build_id='other')))
+        self.assertIsNotNone(self.bot.bind_unit_map(task, info, {0x1000}))
+        self.assertEqual(self.w.bound, [self.bot.tree.name])
+        # Binding keeps a copy of what it wrote.
+        self.assertEqual((task / 'unit-map.json').read_bytes(), (self.bot.tree / name).read_bytes())
+
     def test_a_hint_the_unit_itself_states_stays_fatal(self):
         self.w.stale_hints = {self.STATED_NAME}
         task, info = self.task({self.STATED_NAME: '0x1000'},
@@ -1383,7 +1693,7 @@ class StaleRecordedHintTests(Replay):
 class ParallelCompareTests(Replay):
     """A PR near the function cap has hundreds of units; their attempts must overlap, and one failure ends the compare."""
 
-    def compare(self, count, attempt, workers=4):
+    def compare(self, count, attempt, workers=4, reuse=False):
         rvas = [0x1000 + 0x10 * i for i in range(count)]
         units = {unit_path(r): [r] for r in rvas}
         tag = '7-abcdef13'
@@ -1393,6 +1703,9 @@ class ParallelCompareTests(Replay):
             (self.bot.tree / cpp).parent.mkdir(parents=True, exist_ok=True)
             (self.bot.tree / cpp).write_text(unit(rs[0]))
         self.bot.config['compare_workers'] = workers
+        script = self.bot.tree / 'tools/verifier/attempt'
+        script.parent.mkdir(parents=True, exist_ok=True)
+        script.write_text('--reuse-local-object' if reuse else '--no-advisory')
 
         def run(argv, **kw):
             name = str(argv[1])
@@ -1408,6 +1721,7 @@ class ParallelCompareTests(Replay):
             if name.endswith('compare_batch.py'):
                 return subprocess.CompletedProcess(argv, 0, b'compare_batch: nothing prefetched\n', b'')
             if name.endswith('attempt'):
+                self.assertEqual('--reuse-local-object' in argv, reuse)
                 return attempt(Path(str(argv[2])))
             raise AssertionError(argv)
         with mock.patch.object(self.bot, 'run', run):
@@ -1423,7 +1737,7 @@ class ParallelCompareTests(Replay):
             seen.append(task.name)
             (report / 'report.json').write_text(json.dumps(dict(result='pass' if len(seen) % 2 else 'fail')))
             return subprocess.CompletedProcess([], 0, b'', b'')
-        result, rvas = self.compare(3, attempt, workers=3)
+        result, rvas = self.compare(3, attempt, workers=3, reuse=True)
         self.assertEqual(sorted(result), rvas)
         self.assertEqual(sorted(result.values()), ['fail', 'pass', 'pass'])
 
@@ -1432,6 +1746,12 @@ class ParallelCompareTests(Replay):
             return subprocess.CompletedProcess([], 5, b'', b'boom\n')
         with self.assertRaises(pr_bot.HostFailure):
             self.compare(6, attempt)
+
+    def test_a_lost_result_archive_is_not_a_mismatch(self):
+        def attempt(task):
+            return subprocess.CompletedProcess([], 1, b'', b'')
+        with self.assertRaises(pr_bot.HostFailure):
+            self.compare(1, attempt)
 
     def test_a_unit_whose_host_dropped_is_run_again_before_the_compare_gives_up(self):
         runs = {}
@@ -1604,6 +1924,40 @@ class OldBaseTests(Replay):
         self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
         self.assertFalse(self.w.state(self.bot, 7).get('done'))
 
+    def record_refused(self, why, stale=(0x1000,)):
+        self.bot.precheck = lambda *args, **kw: {}
+        self.w.stale = list(stale)
+
+        def refuse(tag, units, rvas, state):
+            state.set('record_why', {'4096': why})
+            return self.bot.work, {0x1000}
+        self.bot.build_records = refuse
+
+    def test_an_accepted_record_that_binds_newer_text_than_ci_gets_main_merged(self):
+        self.record_refused('source or recipe differs')
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
+                         [self.old, git(self.w.origin, 'rev-parse', 'main')])
+        self.assertEqual(len(self.w.state(self.bot, 7, self.branch()).get('old_base_merges')), 1)
+        self.assertFalse(self.merged(7))
+        raw = b'ValueError: CI confirmation: source or recipe differs [entry a-0x1000, record reports/a/0x1000.json]'
+        self.assertEqual(pr_bot.refusal_reason(raw), pr_bot.OLD_CI_TEXT)
+
+    def test_a_record_refused_for_another_reason_stays_a_fault(self):
+        self.record_refused('compiler inputs changed')
+        with self.assertRaisesRegex(pr_bot.Stop, 'record could not be written'):
+            self.run_pr()
+        self.assertEqual(self.branch(), self.old)
+
+    def test_after_enough_merges_the_record_refusal_stays_a_fault(self):
+        self.record_refused('source or recipe differs')
+        self.w.state(self.bot, 7).set('old_base_merges', [time.time()] * pr_bot.OLD_BASE_MERGES)
+        with self.assertRaisesRegex(pr_bot.Stop, 'record could not be written'):
+            self.run_pr()
+        self.assertEqual(self.branch(), self.old)
+        self.assertFalse(self.merged(7))
+
     def ci_leaves_no_result(self):
         """CI refuses the head before it compiles, and again when the bot asks for a fresh run."""
         self.w.ci.runs.clear()
@@ -1617,6 +1971,26 @@ class OldBaseTests(Replay):
         self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
                          [self.old, git(self.w.origin, 'rev-parse', 'main')])
         self.assertEqual(len(self.w.state(self.bot, 7, self.branch()).get('old_base_merges')), 1)
+
+    def test_a_failed_ci_run_under_older_rules_is_not_repeated_first(self):
+        self.w.ci.runs.clear()
+        self.w.ci.add(self.old, None, conclusion='failure')
+        self.bot.probe_hash_run = mock.Mock(return_value=True)
+        self.w.ci.policy[self.old] = lambda: self.w.ci.add(self.old, None, started=FUTURE)
+        self.assertFalse(self.bot.rules_moved(7, self.old))  # main moved, but not its rules
+        self.w.move_main({'tools/check_origin.py': '# Newer rules.\n'})
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.bot.probe_hash_run.assert_not_called()
+
+    def test_a_failed_ci_run_under_current_rules_is_repeated(self):
+        self.w.ci.runs.clear()
+        self.w.ci.add(self.old, None, conclusion='failure')
+        self.bot.probe_hash_run = mock.Mock(return_value=False)
+        with self.assertRaisesRegex(pr_bot.Waiting, 'hash run not requested'):
+            self.run_pr()
+        self.bot.probe_hash_run.assert_called_once()
+        self.assertEqual(self.branch(), self.old)
 
     def test_a_ci_run_without_a_result_after_such_a_merge_is_a_stop(self):
         self.ci_leaves_no_result()
@@ -1685,7 +2059,7 @@ class OldBaseTests(Replay):
 
 
 class SmallFixTests(Replay):
-    """A desktop session fixes what the review rejected, once, and only the changed units are reviewed again."""
+    """A desktop session fixes what the precheck or the review rejected, once, and only the changed units are reviewed again."""
 
     def setUp(self):
         super().setUp()
@@ -1701,6 +2075,9 @@ class SmallFixTests(Replay):
                 f'0x{r:x}': {'verdict': 'reject', 'ground': 'plausibility', 'why': 'The comment names another function.'}
                 if r in self.reject else {'verdict': 'approve', 'ground': 'none'} for r in rvas}}), pr_bot.CLAUDE_REVIEW_MODEL
         self.bot.run_session = answer
+        waits = mock.patch.object(pr_bot, 'FIX_HEAD_WAITS', (0, 0, 0))  # the scripted GitHub learns the head afterwards
+        waits.start()
+        self.addCleanup(waits.stop)
         self.real_compile = self.bot.compile_autofix_edits
         self.bot.compile_autofix_edits = lambda scratch, edits, through=None: [
             (scratch / name).write_bytes(text.encode()) for name, (text, _) in edits.items()] and edits
@@ -1732,9 +2109,9 @@ class SmallFixTests(Replay):
         path = folder / name
         path.write_text(path.read_text().replace('Original fixture code', 'Fixed fixture code'))
 
-    def push(self):
+    def push(self, step=None):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            sha = self.bot.push_small_fix(self.pr())
+            sha = (step or self.bot.push_small_fix)(self.pr())
         git(self.w.src, 'fetch', '-q', 'origin', 'pr7')
         git(self.w.src, 'push', '-q', '-f', 'origin', f'{sha}:refs/pull/7/head')
         self.w.github.prs[7]['head'] = sha
@@ -1760,9 +2137,161 @@ class SmallFixTests(Replay):
         self.assertLess(body.index('alice'), body.index('Co-authored-by: maintainer <2+maintainer@'))
         self.assertIn('Co-authored-by: alice', git(self.w.origin, 'log', '-1', '--format=%B', sha))
 
+    def refuse_until_fixed(self):
+        # The precheck refuses 0x2000 until its file says that it was fixed.
+        self.reject = set()
+
+        def precheck(tag, files, units, everything, *rest, **more):
+            fixed = 'Fixed fixture code' in (self.bot.tree / unit_path(0x2000)).read_text()
+            return {} if fixed else {0x2000: ['the header names no source']}
+        self.bot.precheck = precheck
+
+    def test_what_the_precheck_refused_is_fixed_before_the_one_review(self):
+        self.refuse_until_fixed()
+        result, said = self.run_pr()
+        self.assertIsInstance(result, pr_bot.SmallFixOffered, said)
+        self.assertIn('the header names no source', said)
+        self.assertEqual(self.asked, [])
+        self.fix(self.bot.work / 'fix' / f'pr7-{self.old[:12]}')
+        self.push()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000]])
+        self.assertEqual(result['verdicts'], {'0x1000': 'matched', '0x2000': 'matched'})
+
+    def test_land_after_a_precheck_refusal_reviews_and_lands_the_rest(self):
+        self.refuse_until_fixed()
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertEqual(self.asked, [])
+        self.bot.decline_small_fix(7, self.old)
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000]])
+        verdicts = self.w.state(self.bot, 7).get('decision')['verdicts']
+        self.assertEqual({int(r): v for r, v in verdicts.items()}, {0x1000: 'matched', 0x2000: 'fail:precheck'})
+
+    def test_a_review_rejection_is_offered_after_land_for_a_precheck_refusal(self):
+        self.refuse_until_fixed()
+        self.reject = {0x1000}
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.bot.decline_small_fix(7, self.old)
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertFalse(self.merged(7))
+        self.assertEqual(self.w.state(self.bot, 7).get('fix_offer')['rejected'], [0x1000, 0x2000])
+        self.bot.decline_small_fix(7, self.old)
+        self.assertEqual(self.w.state(self.bot, 7).get('fix_declined'), [0x1000, 0x2000])
+        self.assertNotIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertEqual(len(self.asked), 1)
+
+    def test_the_comment_counts_only_the_functions_the_fix_touched(self):
+        self.refuse_until_fixed()
+        self.reject = {0x1000}
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.bot.decline_small_fix(7, self.old)
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)  # now both are offered
+        self.fix(self.bot.work / 'fix' / f'pr7-{self.old[:12]}', unit_path(0x1000))
+        with mock.patch.object(self.bot, 'say') as say:
+            self.push()
+        self.assertIn('kept 1 function(s) out', say.call_args[0][1])
+
+    def test_land_before_any_offer_declines_every_rejection(self):
+        self.bot.decline_small_fix(7, self.old)
+        self.assertNotIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertTrue(self.merged(7))
+
+    def test_carried_approvals_are_used_before_a_precheck_fix_is_offered(self):
+        self.refuse_until_fixed()
+        pr_bot.State(self.bot.work / 'state', 7, self.old).set('carried_review', {'review': None})
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000]])
+
+    def test_a_fix_on_a_branch_with_older_ci_rules_brings_main_along(self):
+        self.fix(self.offered())
+        fixed = self.push()
+        self.assertEqual(self.push(self.bot.merge_main_after_fix), fixed)  # the rules are current
+        self.w.move_main({'tools/check_origin.py': '# Newer rules.\n'})
+        merged = self.push(self.bot.merge_main_after_fix)
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', merged).split()[1:],
+                         [fixed, git(self.w.origin, 'rev-parse', 'main')])
+        self.reject = set()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
+
+    def test_the_run_waits_until_github_names_the_merge_of_main(self):
+        self.fix(self.offered())
+        fixed = self.push()
+        self.w.move_main({'tools/check_origin.py': '# Newer rules.\n'})
+        real, asked = self.bot.shows_head, []
+        with mock.patch.object(self.bot, 'shows_head', lambda number, head: asked.append(head) or (
+                real(number, head) if head == fixed else False)):
+            merged = self.push(self.bot.merge_main_after_fix)
+        self.assertEqual(asked, [fixed, merged])
+
+    def test_a_fix_goes_on_alone_when_main_cannot_be_merged(self):
+        self.fix(self.offered())
+        fixed = self.push()
+        self.w.move_main({'tools/check_origin.py': '# Newer rules.\n'})
+        stale = mock.patch.object(self.bot, 'gh_json', return_value={'headRefOid': self.old})
+        with mock.patch.object(pr_bot.time, 'sleep') as slept, stale:
+            self.assertEqual(self.push(self.bot.merge_main_after_fix), fixed)
+        self.assertEqual(slept.call_count, len(pr_bot.FIX_HEAD_WAITS))
+        with mock.patch.object(self.bot, 'merge_main_into_branch', side_effect=pr_bot.Stop('refused')):
+            self.assertEqual(self.push(self.bot.merge_main_after_fix), fixed)
+
+    def test_a_merge_of_main_by_the_bot_keeps_the_approvals_of_unchanged_units(self):
+        self.offered()
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        first = self.push(self.bot.merge_main_into_branch)
+        self.w.move_main({'docs/other.md': 'Moved on again.\n'})
+        second = self.push(self.bot.merge_main_into_branch)  # merged again before anything was reviewed
+        self.assertEqual(len({self.old, first, second}), 3)
+        self.assertEqual(self.bot.small_fixes(7), [])
+        self.reject = set()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
+        self.assertEqual(result['verdicts'], {'0x1000': 'matched', '0x2000': 'matched'})
+
+    def test_a_merge_of_main_that_changes_what_a_unit_compiles_brings_it_back_to_the_reviewer(self):
+        self.offered()
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        sha = self.push(self.bot.merge_main_into_branch)
+        state, units = self.w.state(self.bot, 7, sha), {unit_path(0x1000): [0x1000]}
+        with mock.patch.object(self.bot, 'unit_text_digest', return_value='changed'):
+            self.assertEqual(self.bot.kept_approvals(state, [0x1000], units), {})
+        read = state.get('carried_review')['units'][unit_path(0x1000)]
+        with mock.patch.object(self.bot, 'unit_text_digest', return_value=read):
+            self.assertEqual(list(self.bot.kept_approvals(state, [0x1000], units)), [0x1000])
+            # A unit the first review never read has no digest to compare with.
+            self.assertEqual(self.bot.kept_approvals(state, [0x1000], {unit_path(0x3000): [0x1000]}), {})
+            given = state.get('carried_review')
+            leaked = json.dumps(dict(json.loads(given['review']), leak='yes', leak_evidence=['host-path']))
+            for change in (dict(functions=[0x2000]),  # approved in passing, never under review
+                           dict(review=leaked), dict(reviewer='another model')):
+                state.set('carried_review', dict(given, **change))
+                self.assertEqual(self.bot.kept_approvals(state, [0x1000], units), {}, change)
+
+    def test_a_merge_of_main_passes_on_who_reviewed_and_what(self):
+        self.offered()
+        self.w.state(self.bot, 7).set('reviewer', 'the first model')
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        given = self.w.state(self.bot, 7, self.push(self.bot.merge_main_into_branch)).get('carried_review')
+        self.assertEqual((given['reviewer'], given['functions']), ('the first model', [0x1000, 0x2000]))
+
+    def test_a_merge_of_main_over_an_unreviewed_small_fix_passes_its_approvals_on(self):
+        self.fix(self.offered())
+        self.push()
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        self.push(self.bot.merge_main_into_branch)
+        self.reject = set()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
+
     def test_land_leaves_the_rejected_function_out_without_another_review(self):
         self.offered()
-        self.w.state(self.bot, 7).set('fix_declined', True)
+        self.bot.decline_small_fix(7, self.old)
         self.run_pr()
         self.assertTrue(self.merged(7))
         self.assertEqual(len(self.asked), 1)
@@ -2054,8 +2583,10 @@ class HashYieldAndReportsTests(Replay):
 class IncludeRefusalTests(Replay):
     """The verifier refuses a unit whose header its recipe cannot resolve; that is a finding, not a host failure."""
 
-    def compare(self, code):
+    def compare(self, *codes, status=None):
+        """Compare one unit whose attempts end with `codes` in turn; one with `status` leaves it as its error."""
         cpp, tag = unit_path(0x1000), '7-abcdef12'
+        self.runs = runs = []
         (self.bot.tree / cpp).parent.mkdir(parents=True, exist_ok=True)
         (self.bot.tree / cpp).write_text(unit(0x1000))
         (self.bot.tree / 'builds').mkdir(exist_ok=True)
@@ -2071,6 +2602,14 @@ class IncludeRefusalTests(Replay):
             if name.endswith('compare_batch.py'):
                 return subprocess.CompletedProcess(argv, 0, b'', b'')
             if name.endswith('attempt'):  # the refusal is printed on stdout, so stderr is empty
+                code = codes[min(len(runs), len(codes) - 1)]
+                runs.append(code)
+                kept = task / f'attempts/{len(runs):03d}'
+                (kept / '0x1000').mkdir(parents=True)
+                if code == 0:
+                    (kept / '0x1000/report.json').write_text(json.dumps(dict(result='pass')))
+                elif status:
+                    (kept / 'error.json').write_text(json.dumps(dict(status=status, detail='x')))
                 return subprocess.CompletedProcess(argv, code, b'REFUSED include (not counted)\n', b'')
             raise AssertionError(argv)
         with mock.patch.object(self.bot, 'run', run):
@@ -2084,6 +2623,14 @@ class IncludeRefusalTests(Replay):
         decision = dict(verdicts={0x1000: 'fail:host2'}, host_why={0x1000: {'host2': 'include'}})
         self.assertIn('-root-includes', pr_bot.reason_text(decision, 0x1000, 'host2'))
 
+    def test_a_header_the_host_did_not_recognise_is_not_the_units_fault(self):
+        result, why = self.compare(pr_bot.REFUSED_INCLUDE_EXIT, status='include-outside')
+        self.assertEqual((result, why), ({0x1000: 'fail'}, {0x1000: 'host-include'}))
+        decision = dict(verdicts={0x1000: 'fail:host2'}, host_why={0x1000: {'host2': 'host-include'}})
+        text = pr_bot.reason_text(decision, 0x1000, 'host2')
+        self.assertIn('not your source', text)
+        self.assertNotIn('-root-includes', text)
+
     def test_a_failed_compile_is_not_reported_as_a_byte_difference(self):
         result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT)
         self.assertEqual(result, {0x1000: 'fail'})
@@ -2092,6 +2639,19 @@ class IncludeRefusalTests(Replay):
         text = pr_bot.reason_text(decision, 0x1000, 'host2')
         self.assertIn('did not compile', text)
         self.assertNotIn('byte', text)
+
+    def test_a_compile_that_only_ran_out_of_time_is_tried_again(self):
+        result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT, 0, status='compile-timeout')
+        self.assertEqual((result, why, len(self.runs)), ({0x1000: 'pass'}, {}, 2))
+
+    def test_a_compile_that_runs_out_of_time_twice_is_the_hosts_failure_and_not_the_units(self):
+        with self.assertRaisesRegex(pr_bot.HostFailure, 'compile time'):
+            self.compare(pr_bot.COMPILE_FAILED_EXIT, status='compile-timeout')
+        self.assertEqual(len(self.runs), 2)
+
+    def test_a_real_compile_error_is_not_tried_again(self):
+        result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT)
+        self.assertEqual((result, why, len(self.runs)), ({0x1000: 'fail'}, {0x1000: 'compile'}, 1))
 
     def test_any_other_unexpected_exit_is_still_a_host_failure(self):
         with self.assertRaises(pr_bot.HostFailure):
