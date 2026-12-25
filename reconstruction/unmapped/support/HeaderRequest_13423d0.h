@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the included ServiceRequest.h reaches headers that took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
 // Code origin: reconstruction written from the pinned image listing; the stand-ins follow unmapped/support/HeaderOwner_13d3060.h of open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
-// HeaderRequest, unk0000, headers, RequestHeaderList, Add, unk00, RequestHeader, name, value, a_name, a_value, a_header: GUESS(low) STANDIN; the original owner is unknown
+// HeaderRequest, unk0000, headers, RequestHeaderList, Add, first, last, end, count, inlineItems, RequestHeader, name, value, a_name, a_value, a_header: GUESS(low) STANDIN; the original owner is unknown
 // AddHeader: GUESS(low); the merged ServiceRequest.h declares 0x1349860 under this name with constant references, but both texts are moved out of
 // RequestHeaderName, RequestHeaderValue, heap, length, inlineText, a_text, a_other: GUESS(low) STANDIN; the layouts of HeaderName and HeaderValue in ServiceRequest.h
 // HeapBlock: GUESS(low) STANDIN; declared in the included header
@@ -9,6 +9,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <type_traits>
 #include <utility>
 
 #include "ServiceRequest.h"
@@ -72,15 +73,20 @@ struct RequestHeader
 static_assert(offsetof(RequestHeader, value) == 0x80, "RequestHeader::value");
 static_assert(sizeof(RequestHeader) == 0x2040, "RequestHeader size");
 
-// A growing list of headers.
+// A growing list of headers: the first 16 are kept in place, more go to a heap block.
 class RequestHeaderList
 {
 public:
     // Presumably appends a_header.
     void Add(RequestHeader&& a_header);  // callee at 0x12ea460
 
-    std::uint8_t unk00[0x20];  // 00
+    RequestHeader* first;  // 00
+    RequestHeader* last;   // 08
+    RequestHeader* end;    // 10
+    std::size_t    count;  // 18
+    std::aligned_storage_t<sizeof(RequestHeader), alignof(RequestHeader)> inlineItems[0x10];  // 20
 };
+static_assert(offsetof(RequestHeaderList, inlineItems) == 0x20, "the append function counts the items kept in place from here");
 
 // guess: a web request. Only its list of headers is known here.
 class HeaderRequest

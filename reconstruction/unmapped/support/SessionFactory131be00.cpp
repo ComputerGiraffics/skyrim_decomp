@@ -22,8 +22,7 @@ OwnedJob SessionFactory131be00::Function131be00(
     std::uint64_t a_p5,
     std::uint64_t a_p6)
 {
-    Job13c8ea0* const job = static_cast<Job13c8ea0*>(Global3356368::unk(sizeof(Job13c8ea0)));
-    return OwnedJob(job->Init_13c8ea0(a_first, a_second, a_third, a_object, a_p5, a_p6), &ConditionalCallAt131d570);
+    return OwnedJob(new (Global3356368::unk(sizeof(Job13c8ea0))) Job13c8ea0(a_first, a_second, a_third, a_object, a_p5, a_p6), &ConditionalCallAt131d570);
 }
 
 // Allocates the object that 0x13c78a0 initialises, passes the arguments on, and returns it with the function that destroys it.
@@ -35,8 +34,7 @@ OwnedJob SessionFactory131be00::Function131bef0(
     std::uint64_t a_p5,
     std::uint64_t a_p6)
 {
-    Job13c78a0* const job = static_cast<Job13c78a0*>(Global3356368::unk(sizeof(Job13c78a0)));
-    return OwnedJob(job->Init_13c78a0(a_first, a_second, a_third, a_object, a_p5, a_p6), &ConditionalCallAt131d5b0);
+    return OwnedJob(new (Global3356368::unk(sizeof(Job13c78a0))) Job13c78a0(a_first, a_second, a_third, a_object, a_p5, a_p6), &ConditionalCallAt131d5b0);
 }
 
 // Allocates the object that 0x13c99e0 initialises, passes the arguments on, and returns it with the function that destroys it.
@@ -48,8 +46,7 @@ OwnedJob SessionFactory131be00::Function131c020(
     std::uint64_t a_p5,
     std::uint64_t a_p6)
 {
-    Job13c99e0* const job = static_cast<Job13c99e0*>(Global3356368::unk(sizeof(Job13c99e0)));
-    return OwnedJob(job->Init_13c99e0(a_first, a_second, a_third, a_object, a_p5, a_p6), &ConditionalCallAt131d5f0);
+    return OwnedJob(new (Global3356368::unk(sizeof(Job13c99e0))) Job13c99e0(a_first, a_second, a_third, a_object, a_p5, a_p6), &ConditionalCallAt131d5f0);
 }
 
 // Allocates the object that 0x13c6ca0 initialises, passes the arguments on, and returns it with the function that destroys it.
@@ -61,8 +58,7 @@ OwnedJob SessionFactory131be00::Function131c210(
     std::uint64_t a_p5,
     std::uint64_t a_p6)
 {
-    Job13c6ca0* const job = static_cast<Job13c6ca0*>(Global3356368::unk(sizeof(Job13c6ca0)));
-    return OwnedJob(job->Init_13c6ca0(a_first, a_second, a_third, a_object, a_p5, a_p6), &ConditionalCallAt131d670);
+    return OwnedJob(new (Global3356368::unk(sizeof(Job13c6ca0))) Job13c6ca0(a_first, a_second, a_third, a_object, a_p5, a_p6), &ConditionalCallAt131d670);
 }
 
 // Allocates the object that 0x13c6110 initialises, passes the arguments on, and returns it with the function that destroys it.
@@ -74,8 +70,7 @@ OwnedJob SessionFactory131be00::Function131c340(
     std::uint64_t a_p5,
     std::uint64_t a_p6)
 {
-    Job13c6110* const job = static_cast<Job13c6110*>(Global3356368::unk(sizeof(Job13c6110)));
-    return OwnedJob(job->Init_13c6110(a_first, a_second, a_third, a_object, a_p5, a_p6), &ConditionalCallAt131d6b0);
+    return OwnedJob(new (Global3356368::unk(sizeof(Job13c6110))) Job13c6110(a_first, a_second, a_third, a_object, a_p5, a_p6), &ConditionalCallAt131d6b0);
 }
 
 // Allocates the object that 0x13c8410 initialises, passes the arguments on, and returns it with the function that destroys it.
@@ -115,8 +110,7 @@ Job13c99e0* SessionFactory131be00::Function131e2c0(
     std::uint64_t a_p5,
     std::uint64_t a_p6)
 {
-    Job13c99e0* const job = static_cast<Job13c99e0*>(Global3356368::unk(sizeof(Job13c99e0)));
-    return job->Init_13c99e0(a_first, a_second, a_third, a_object, a_p5, a_p6);
+    return new (Global3356368::unk(sizeof(Job13c99e0))) Job13c99e0(a_first, a_second, a_third, a_object, a_p5, a_p6);
 }
 
 // Allocates the object that 0x13c6110 initialises, passes the arguments on, and returns what that function returns.
@@ -128,6 +122,5 @@ Job13c6110* SessionFactory131be00::Function131e540(
     std::uint64_t a_p5,
     std::uint64_t a_p6)
 {
-    Job13c6110* const job = static_cast<Job13c6110*>(Global3356368::unk(sizeof(Job13c6110)));
-    return job->Init_13c6110(a_first, a_second, a_third, a_object, a_p5, a_p6);
+    return new (Global3356368::unk(sizeof(Job13c6110))) Job13c6110(a_first, a_second, a_third, a_object, a_p5, a_p6);
 }

@@ -34,7 +34,7 @@ struct Item87a130
 };
 static_assert(sizeof(Item87a130) == 0x38, "Item87a130 size");
 
-// The image keeps this instantiation out of line; callee at 0x878ec0, declared only.
+// noinline: the image calls this instantiation out of line, at 0x878ec0; declared only.
 extern template void BSTArray<Item87a130, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // The included header declares the array without its number of items.

@@ -8,7 +8,7 @@
 // Adapted bodies: the container in the included unmapped/support/FixedVector1281c90.h, used unchanged; VectorText12745d0, from VectorText134fc90 of pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0); the destructor of ItemList12745d0, from the one of FixedVector1281c90
 #include "TextRecord12745d0.h"
 
-// The image keeps this step of the vector's destructor as a function of its own, at 0x1273ee0.
+// noinline: the image calls this step of the vector's destructor out of line, at 0x1273ee0.
 extern template void std::vector<Item12747a0, HookAllocator1281c90<Item12747a0>>::_Tidy();
 
 // Each destroys all elements, in place or on the heap, and keeps the heap block.

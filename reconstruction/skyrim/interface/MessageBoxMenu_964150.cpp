@@ -11,14 +11,10 @@
 MessageBoxMenu::~MessageBoxMenu()
 {
     if (g_queuedMessages3258408._size != 0) {
-        QueuedMessageData** current = g_queuedMessages3258408._data;
-        QueuedMessageData** end = current + g_queuedMessages3258408._size;
-        while (current != end) {
-            QueuedMessageData** slot = current;
-            if (*slot) {
-                delete *slot;
+        for (QueuedMessageData*& message : g_queuedMessages3258408) {
+            if (message) {
+                delete message;
             }
-            ++current;
         }
     }
     g_queuedMessages3258408.Clear();

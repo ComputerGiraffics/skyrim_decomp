@@ -6,6 +6,9 @@
 // TESAmmo, TESBoundObject, TESForm, BGSProjectile, AMMO_DATA, TESFullName, TESModelTextureSwap, TESIcon, BGSMessageIcon, TESValueForm, TESWeightForm, BGSDestructibleObjectForm, BGSPickupPutdownSounds, TESDescription, BGSKeywordForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases in the order of the image RTTI, other members and slots left unknown
 // TESAmmo::InitItemImpl: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::InitItemImpl, TESForm::GetFile, TESForm::AddCompileIndex, TESForm::LookupByID, TESForm::formFlags, TESFile, TESWeightForm::weight, AMMO_DATA::projectile, a_idx, a_id, a_file, a_formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons, TESModelTextureSwap::AlternateTexture, TESModelTextureSwap::alternateTextures, TESModelTextureSwap::numAlternateTextures, BGSDestructibleObjectForm::data, BGSPickupPutdownSounds::pickupSound, BGSPickupPutdownSounds::putdownSound, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DestructibleObjectData, BGSSoundDescriptorForm, BGSKeyword, BSResource::ID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // TESAmmo::data: GUESS(low); CommonLibSSE-NG has the same member, declared through a macro
 // TESForm::SetInitialized, TESModelTextureSwap::Function1ed110, BGSDestructibleObjectForm::Function1d2dc0, BGSPickupPutdownSounds::Function1db770, BGSKeywordForm::Function1d89d0: GUESS(low); callees named by address, SetInitialized as the merged unit unmapped/support/TESObjectLIGH_273fb0.h names it
 // Slot01 to Slot12, unk08, unk14, unk20, TestBit, g_ammoWeightFloor207a980, kInitializedBit, a_owner, a_done, a_word, a_bit, projectileID: GUESS(low)
@@ -15,7 +18,21 @@
 #include <cstddef>
 #include <cstdint>
 
+class BGSKeyword;
+class BGSSoundDescriptorForm;
 class TESFile;
+struct DestructibleObjectData;
+
+namespace BSResource
+{
+    struct ID;
+}
+
+// A shared string of the game; only its pointer is declared.
+struct BSFixedString
+{
+    const char* _data;  // 00
+};
 
 // The lowest weight an ammunition form may have.
 extern float g_ammoWeightFloor207a980;
@@ -86,14 +103,31 @@ public:
     std::uint8_t unk08[0x8];  // 08
 };
 
-class TESModelTextureSwap
+class TESModel
 {
 public:
-    virtual ~TESModelTextureSwap();  // 00
+    virtual ~TESModel();  // 00
+
+    BSFixedString   model;        // 08
+    BSResource::ID* textures;     // 10
+    std::uint32_t*  addons;       // 18
+    std::uint16_t   numTextures;  // 20
+    std::uint16_t   numAddons;    // 22
+};
+static_assert(sizeof(TESModel) == 0x28, "TESModel size");
+
+class TESModelTextureSwap : public TESModel
+{
+public:
+    // One texture set that replaces another on a part of the model. Declared only.
+    struct AlternateTexture;
+
+    ~TESModelTextureSwap() override;  // 00
 
     void Function1ed110(TESForm* a_owner);  // callee at 0x1ed110
 
-    std::uint8_t unk08[0x30];  // 08
+    AlternateTexture* alternateTextures;     // 28
+    std::uint32_t     numAlternateTextures;  // 30
 };
 
 class TESIcon
@@ -135,7 +169,7 @@ public:
 
     void Function1d2dc0(TESForm* a_owner);  // callee at 0x1d2dc0
 
-    std::uint8_t unk08[0x8];  // 08
+    DestructibleObjectData* data;  // 08
 };
 
 class BGSPickupPutdownSounds
@@ -145,7 +179,8 @@ public:
 
     void Function1db770(TESForm* a_owner);  // callee at 0x1db770
 
-    std::uint8_t unk08[0x10];  // 08
+    BGSSoundDescriptorForm* pickupSound;   // 08
+    BGSSoundDescriptorForm* putdownSound;  // 10
 };
 
 class TESDescription
@@ -163,7 +198,8 @@ public:
 
     void Function1d89d0(TESForm* a_owner);  // callee at 0x1d89d0
 
-    std::uint8_t unk08[0x10];  // 08
+    BGSKeyword**  keywords;     // 08
+    std::uint32_t numKeywords;  // 10
 };
 
 struct AMMO_DATA

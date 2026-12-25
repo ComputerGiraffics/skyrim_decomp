@@ -11,6 +11,8 @@
 // It is the table that FreeFunction_565570.h declares as g_dispatch3204990. It is static here because this function reads
 // it only once although it stores through it, so the original presumably kept it private to one source file.
 // The function at 0x566ec0, not reconstructed here, allocates the table.
+// RULE-EXCEPTION: R2, the image reads the table's address once for six stores, which it cannot do for a variable that other files see;
+// the merged FreeFunction_56e880.cpp declares the same table in the same way.
 static Handler565570** s_dispatch3204990;
 
 // Sets the handlers for the pairs whose first object is of kind g_kind32049a0.

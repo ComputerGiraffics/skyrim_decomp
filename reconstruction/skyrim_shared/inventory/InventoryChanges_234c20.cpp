@@ -9,24 +9,14 @@
 bool InventoryChanges::HasQuestItem()
 {
     bool found = false;
-    auto* node = entryList;
-    if (node) {
-        do {
-            auto** next = &node->next;
-            if (!node->next && !node->item) {
-                break;
-            }
-            if (found) {
-                break;
-            }
-            InventoryEntryData* entry = node->item;
-            if (entry && entry->object && entry->IsQuestObject()) {
-                if (entry->countDelta > 0) {
-                    found = true;
-                }
-            }
-            node = *next;
-        } while (node);
+    for (auto* node = entryList; node; node = node->next) {
+        if ((!node->next && !node->item) || found) {
+            break;
+        }
+        const InventoryEntryData* const entry = node->item;
+        if (entry && entry->object && entry->IsQuestObject() && entry->countDelta > 0) {
+            found = true;
+        }
     }
     return found;
 }

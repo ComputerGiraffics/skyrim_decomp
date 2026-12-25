@@ -14,7 +14,9 @@ bool Resize_87a130(Array87a130* a_array, std::uint32_t a_newSize)
     bool ok = true;
     if (a_newSize != 0) {
         if (a_newSize == a_array->size) {
-            ok = true;  // nothing to construct
+            // NOTE: original sets the flag again here, as the merged FreeFunction_772ef0.cpp and ScriptValueArray::Resize
+            // (bsscript/SkyrimVM_9d5630.cpp) do; without it the comparison below is compiled with another register.
+            ok = true;
         } else if (a_newSize > a_array->iAllocSize) {
             if (a_array->iAllocSize == 0) {
                 ok = ArrayAlloc_ce0cd0(heap, a_newSize, sizeof(Item87a130));

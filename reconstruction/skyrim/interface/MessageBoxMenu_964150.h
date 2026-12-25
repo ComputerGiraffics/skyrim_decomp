@@ -36,6 +36,9 @@ void FreeFactions(QueuedMessageArray* a_array);  // callee at 0xce0ed0; frees th
 
 struct QueuedMessageArray
 {
+    QueuedMessageData** begin() { return _data; }
+    QueuedMessageData** end() { return _data + _size; }
+
     // Releases the queued storage when there is any and empties the queue.
     void Clear()
     {

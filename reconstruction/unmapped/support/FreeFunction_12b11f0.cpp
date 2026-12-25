@@ -21,7 +21,9 @@ bool Function12b11f0(Array12b11f0* a_array, std::uint32_t a_newSize)
             }
         }
     } else if (a_newSize == a_array->size) {
-        ok = true;  // nothing to construct or destroy
+        // NOTE: original sets the flag again here, as the merged ScriptValueArray::Resize (bsscript/SkyrimVM_9d5630.cpp) and
+        // FreeFunction_29e060.cpp do; the compiled code has both assignments.
+        ok = true;
     } else if (a_newSize > a_array->capacity) {
         if (a_array->capacity == 0) {
             ok = a_array->Allocate(a_newSize);

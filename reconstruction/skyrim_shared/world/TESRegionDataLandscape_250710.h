@@ -4,8 +4,9 @@
 // Adapted bodies: the constructor of TESRegionDataLandscape (unmapped/support/TESRegionDataLandscape_250a90.h of this repository)
 // TESRegionDataLandscape, TESRegionData: EXE_RTTI
 // TESRegionDataLandscape, TESRegionData, TESTexture, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
+// TESRegionData::DataHeader, TESRegionData::dataHeader, flags, unk09, priority, unk0B, unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionDataLandscape::icon, TESTexture::textureName, TESTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegionDataLandscape::TESRegionDataLandscape, TESRegionData::TESRegionData, TESTexture::TESTexture, BSFixedString::operator=, a_size, a_other, a_text, text, entry, unk08, newIcon, fileName, kFormContext: GUESS(low)
+// TESRegionDataLandscape::TESRegionDataLandscape, TESRegionData::TESRegionData, TESTexture::TESTexture, BSFixedString::operator=, a_size, a_other, a_text, text, entry, newIcon, fileName, kFormContext: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
@@ -43,10 +44,20 @@ static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");
 class TESRegionData
 {
 public:
+    // The header that every kind of region data starts with.
+    struct DataHeader
+    {
+        std::uint8_t  flags;     // 0
+        std::uint8_t  unk09;     // 1
+        std::uint8_t  priority;  // 2
+        std::uint8_t  unk0B;     // 3
+        std::uint32_t unk0C;     // 4
+    };
+
     TESRegionData(const TESRegionData& a_other);  // compared callee: 0x24fe90
     virtual ~TESRegionData();                     // 00
 
-    std::uint8_t unk08[0x8];  // 08
+    DataHeader dataHeader;  // 08
 };
 static_assert(sizeof(TESRegionData) == 0x10, "TESRegionData size");
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Bind and the two callable constructors, from MovedPayloadBinders1418cc0, MovedCallableBase1418cc0 and MovedCallable1418cc0 of pull request 4108 at 37670cbba4 (same contributor, CC0-1.0)
 // MovedPayloadBinders12f4f00, Bind, MovedCallableBase12f4f00, MovedCallable12f4f00, MovedCallableBase12f4f00::MovedCallableBase12f4f00, MovedCallable12f4f00::MovedCallable12f4f00, Capture138c180: GUESS(low) STANDIN; the image has no type information for these callables
-// Slot0, Slot1, Slot2, Slot3, Capture, InlineCleanup, HeapCleanup, capture, unk00: GUESS(low); virtual slots whose names are unknown
+// Slot0, Slot1, Slot2, Slot3, Capture, InlineCleanup, HeapCleanup, capture, unk00 to unk88: GUESS(low); virtual slots whose names are unknown
 // Cleanup_12f75c0, Cleanup_12f4ec0, Cleanup_1398710, Cleanup_138bb90, a_source, a_storage, a_capacity, a_other, result, heap: GUESS(low)
 // SboPayloadBinders3SboBinding, SboPayloadBinders3CleanupFunction, gAllocFn_3356368, gLogChannel_20d5024, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, LogConsole_12586a0, LogSink_12586e0, Text_1acd8d0: declared and labelled in SboPayloadBinders3.h
 // MovedCallback12f51b0: STANDIN EXE_RTTI; declared in MovedCallback12f51b0.h
@@ -15,13 +15,33 @@
 #include "../support/MovedCallback12f51b0.h"
 #include "SboPayloadBinders3.h"
 
-// What the second callable keeps. Only its size is known.
+// What the second callable keeps. The members are those that the merged Obj13904d0 moves one by one; their meaning is unknown.
 struct Capture138c180
 {
     // Takes over the contents of a_other. The merged Obj13904d0.h has it as Obj13904d0::Function13904d0, which returns the object like a constructor.
     Capture138c180(Capture138c180&& a_other);  // callee at 0x13904d0
 
-    std::uint64_t unk00[0x12];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint8_t  unk20;  // 20
+    std::uint8_t  unk21;  // 21
+    std::uint16_t unk22;  // 22
+    std::uint32_t unk24;  // 24
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
+    std::uint64_t unk50;  // 50
+    std::uint64_t unk58;  // 58
+    std::uint64_t unk60;  // 60
+    std::uint64_t unk68;  // 68
+    std::uint64_t unk70;  // 70
+    std::uint64_t unk78;  // 78
+    std::uint64_t unk80;  // 80
+    std::uint64_t unk88;  // 88
 };
 static_assert(sizeof(Capture138c180) == 0x90, "Capture138c180 size");
 
