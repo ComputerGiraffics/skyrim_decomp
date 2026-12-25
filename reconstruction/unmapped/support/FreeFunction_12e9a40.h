@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/FreeFunction_1305bc0.h, unmapped/support/ServiceQueue_13485b0.h labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function12e9a40, Operation12d7bc0, unk00008, a_sessionId, a_factory, a_response, a_operation, response, session, Response12da340, unk000, sessionId, createResponse, result: GUESS(low) STANDIN; original names are unknown
+// Function12e9a40, Operation12d7bc0, unk00008, a_sessionId, a_factory, a_response, a_operation, a_error, a_session, response, session, Response12da340, unk000, sessionId, createResponse, result: GUESS(low) STANDIN; original names are unknown
 // UploadId12e9a40, UploadPart12e9a40, a_uploadId, a_part: GUESS(low); after the field names that the constructor at 0x136fff0 writes them under
 // Function1305bc0: from unmapped/support/FreeFunction_1305bc0.h, labelled there
 // Create, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, ServiceSession, data, kNoSession, kNotReady, queue: from unmapped/support/ServiceQueue_13485b0.h, labelled there

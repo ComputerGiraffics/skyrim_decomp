@@ -7,6 +7,7 @@
 // CI hash: 0x141cf80 ??0InlineText141cf80@@QEAA@PEBD_K@Z
 #include "InlineText141cf80.h"
 
+// Starts as a copy of the first a_count characters of a text.
 InlineText141cf80::InlineText141cf80(const char* a_text, std::size_t a_count)
 {
     Clear();
