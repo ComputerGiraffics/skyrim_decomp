@@ -45,6 +45,7 @@ bool TESObjectREFR::sub_1401893D0(TESObjectREFR* a_ref, const BSAnimationGraphEv
     bool doorEvent = false;
     if (a_ref && a_event) {
         const char* payload = a_event->payload.value;
+        // literal: OBSERVED; compared inline
         doorEvent = std::strcmp(payload, "Open") == 0 || std::strcmp(payload, "Close") == 0;
         if (!g_disableDoorCollisionUpdate1d9d90 && doorEvent) {
             NiAVObject* root = a_ref->Get3D2();
