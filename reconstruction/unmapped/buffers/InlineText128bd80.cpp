@@ -6,10 +6,7 @@
 // 0x128bd80 InlineText128bd80::Append
 // CI hash: 0x128bd80 ?Append@InlineText128bd80@@QEAAXPEBD_K@Z
 // AppendInPlace: GUESS(low)
-// LogFilter_1258690, LogSinkEn_12584b0, kWarningLevel, gLogLevels_20d4ff0: from unmapped/support/FreeFunction_128bf80.h, labelled there
-// gLogChannel_20d5024, Text_1acd380, Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
-// gUnk3351380: from unmapped/support/FreeFunction_128c380.h, labelled there
-// Obj12586a0, Function12586a0: from unmapped/support/Obj12586a0.h; Obj12586e0, Function12586e0: from unmapped/support/Obj12586e0.h, labelled there
+// LogFilter_1258690, LogSinkEn_12584b0, kWarningLevel, gLogLevels_20d4ff0, gLogChannel_20d5024, Text_1acd380, Text_1acd328, gUnk3351380, Obj12586a0, Function12586a0, Obj12586e0, Function12586e0: from unmapped/support/FreeFunction_128bf80.h and the headers it includes, labelled there
 // INLINETEXT_WARN: GUESS(low)
 // heapSize, oldLength, newLength, room: GUESS(low) STANDIN; placeholder names
 #include "InlineText128bd80.h"
