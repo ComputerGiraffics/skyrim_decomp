@@ -3455,7 +3455,7 @@ def start(ctx, args, quiet=False):
             owner = owner if PLAIN_NAME.fullmatch(f'{owner}::Function') else '<ClassName>'
             raise Stop(USAGE, f'{nested[0]["name"]} has a namespace or outer class in front of Class::Method; '
                        'start needs --class with the plain class name',
-                       f'{ctx.cli} start {" ".join(f"{fn["rva"]:#x}" for fn in fns)} --class {owner}')
+                       f'{ctx.cli} start {" ".join(format(fn["rva"], "#x") for fn in fns)} --class {owner}')
         if not free and not all(member_names):
             raise Stop(USAGE, 'start takes one plain free-function name or plain Class::Method names from one class',
                        f'{ctx.cli} next')
