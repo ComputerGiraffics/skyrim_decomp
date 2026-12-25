@@ -8,7 +8,7 @@
 #include "hkbBehaviorGraph_acead0.h"
 
 // Takes the last id out of uniqueIDPool and returns it. When the pool is empty, returns nextUniqueID and counts it up.
-// CrashLogger's prototype returns void; the compiled code returns the id.
+// CrashLogger's prototype returns void; this function returns the id.
 std::int16_t hkbBehaviorGraph::Functionacead0()
 {
     if (uniqueIDPool._size == 0) {
