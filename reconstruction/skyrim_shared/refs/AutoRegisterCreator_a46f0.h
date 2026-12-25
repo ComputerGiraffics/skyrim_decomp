@@ -65,7 +65,7 @@ class CreatorMap_a46f0
 public:
     typedef CreatorTable_a46f0<Key, Factory, Entries> TableType;
 
-    // Starts with an empty table.
+    // Starts with an empty table. NOTE: original clears the table and then sets its members once more.
     CreatorMap_a46f0() :
         table()
     {

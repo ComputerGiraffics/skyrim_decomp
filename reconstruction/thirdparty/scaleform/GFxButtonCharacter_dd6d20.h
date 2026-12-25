@@ -162,7 +162,7 @@ public:
     virtual GASEnvironment* Slot1B();  // 1B
 
     // Combines a virtual check, two flag bits and a script value into one yes or no.
-    bool Functiondd8b90();  // 35, compared: 0xdd8b90
+    bool Functiondd8b90();  // compared: 0xdd8b90; slot 0x35 of the table, not declared virtual here because the slots between are not known
 
     // Characters live on the Scaleform heap.
     static void operator delete(void* a_block) { g_globalHeap->Free(a_block); }

@@ -2,7 +2,7 @@
 // Code origin: the release steps follow the merged unit unmapped/support/Archive_eba4d0, whose destructor has them inlined; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FreeDirectorieseb9500, a_archive: GUESS(low); a free function that takes the archive first, because the merged class does not declare this member
-// Archive, BSDirectoryEntry, TestBit: from bssystem/Archive_eb4ba0.h, labelled there
+// Archive, BSDirectoryEntry: from bssystem/Archive_eb4ba0.h, labelled there
 #pragma once
 
 #include "bssystem/Archive_eb4ba0.h"

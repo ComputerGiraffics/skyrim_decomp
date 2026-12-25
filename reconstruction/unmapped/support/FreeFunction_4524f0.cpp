@@ -10,7 +10,7 @@
 // Neither answer is used, and the list is not released.
 void Function4524f0(TESObjectREFR* a_reference)
 {
-    Scope_4547c0  scope;  // the constructor is that of BGSPackageDataList in the CrashLogger names
+    BGSPackageDataList listed;
     TargetContext context = { a_reference, nullptr };
     IPackageData* created = nullptr;
 
@@ -23,5 +23,5 @@ void Function4524f0(TESObjectREFR* a_reference)
     // NOTE: original uses the list without a null check, and keeps the handle without reading it
     const ObjectRefHandle handle = list->GetHandle(&context);
     list->GetObject(&context);
-    scope.Execute();
+    listed.Function44c300();
 }

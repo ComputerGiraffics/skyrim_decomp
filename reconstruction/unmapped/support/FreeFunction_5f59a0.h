@@ -6,8 +6,8 @@
 // Platform31e0138, g_platform31e0138: GUESS(low) STANDIN; declared again because the merged unmapped/support/FreeFunction_6003c0.h lacks this request function
 // Platform31e0138::Function1257860, ContentListCallback: GUESS(low); the merged unmapped/support/Obj1257860.h has the function on a class of its own, with a callback whose parameters were not known
 // kNotAvailable, kNotStarted, kNoRequest, unk00, a_requester, a_kind, a_name, a_code, a_requests, a_key, a_callback, a_result, a_requestId, a_content, requestId: GUESS(low)
-// BSPlatform::BNetResult, BSPlatform::BSUserContent: from unmapped/support/BSUserContent.h; BSTArray: from bscore/BSTArray.h; both labelled there
-// ContentKey5f59a0, a_text, a_other: GUESS(low) STANDIN; declared again because the merged unmapped/support/TextTarget_125ac30.h lacks the copy constructor and the assignment, and the merged unmapped/support/Owner125ad10.h the one from a text
+// BSPlatform::BNetResult, BSPlatform::BSUserContent, BSStringT_5f8e60: from unmapped/support/BSUserContent.h; BSTArray: from bscore/BSTArray.h; both labelled there
+// ContentKey5f59a0, unk18, a_text, a_other: GUESS(low) STANDIN; declared again because the merged unmapped/support/TextTarget_125ac30.h lacks the copy constructor and the assignment, and the merged unmapped/support/Owner125ad10.h the one from a text
 // Adapted bodies: Function5f59a0 from Function5f49c0 of the merged unmapped/support/FreeFunction_5f49c0.cpp
 #pragma once
 
@@ -18,7 +18,8 @@
 #include "BSUserContent.h"
 #include "FreeFunction_5f49c0.h"
 
-// A value that is made from a text and names some content. Its members are only touched by the functions declared here.
+// A value that is made from a text and names some content. The two strings are where the merged Owner125ad10.h has members
+// with the destructor of BSStringT.
 class ContentKey5f59a0
 {
 public:
@@ -29,8 +30,11 @@ public:
 
     ContentKey5f59a0& operator=(const ContentKey5f59a0& a_other);  // callee at 0x58ef50
 
-    std::uint64_t unk00[5];  // 00
+    std::uint64_t    unk00;  // 00
+    BSStringT_5f8e60 unk08;  // 08
+    BSStringT_5f8e60 unk18;  // 18
 };
+static_assert(offsetof(ContentKey5f59a0, unk18) == 0x18, "ContentKey5f59a0::unk18 offset");
 static_assert(sizeof(ContentKey5f59a0) == 0x28, "ContentKey5f59a0 size");
 
 // Receives the answer to a request for user content.

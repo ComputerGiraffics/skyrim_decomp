@@ -7,9 +7,9 @@
 // Names as labelled in the header.
 #include "ConnectJob1463680.h"
 
-// Makes the compiler emit the class's table and with it the deleting destructor, which is what is compared: it releases the members in
-// the reverse of their order and then frees the job when asked to.
-ConnectJob1463680::ConnectJob1463680(const wchar_t* a_host) :
-    host(a_host)
+// Emission helper, not compared (docs/declaration-kit.md): constructing the class makes the compiler emit its table and the
+// deleting destructor, which releases the members in the reverse of their order. The real construction is part of 0x145f2b0,
+// which is in the open pull request 4713.
+ConnectJob1463680::ConnectJob1463680()
 {
 }

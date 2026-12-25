@@ -15,7 +15,8 @@ void ProcessLists::Function77eeb0(const BSSoundHandle& a_handle)
         const ActorRefPtr actor(highActorHandles[i]);
         if (actor) {
             // NOTE: original reads the package through currentProcess before it tests currentProcess for null
-            if (actor->currentProcess->HasInGameDialoguePackage() ||
+            if ((actor->currentProcess->GetCurrentPackageType() == PACKAGE_PROCEDURE_TYPE::kInGameDialogue &&
+                 actor->currentProcess->GetCurrentPackage()) ||
                 (actor->currentProcess && actor->currentProcess->Function6f6ba0(0)->IsValid())) {
                 const BSSoundHandle* const playing = actor->currentProcess->Function6f6ba0(0);
                 const std::uint32_t        wantedID = a_handle.soundID;

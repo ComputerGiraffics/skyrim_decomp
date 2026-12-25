@@ -14,8 +14,9 @@
 #include <utility>
 
 // Compiled in bssystem/WebRequest_1353b50.cpp.
-extern template WebRequest<Reply1356040>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply1356040>&&, bool, bool);  // callee at 0x1356040
-extern template WebRequest<Reply135b200>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply135b200>&&, bool, bool);  // callee at 0x135b200
+// noinline: the image calls these two instantiations out of line, at 0x1356040 and 0x135b200.
+extern template WebRequest<Reply1356040>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply1356040>&&, bool, bool);
+extern template WebRequest<Reply135b200>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply135b200>&&, bool, bool);
 
 // Returns the path of the first request. A text that Function128eed0 reports is left out.
 inline UrlText_13e5980 MakeQueryPath13560f0(const Input13560f0& a_input)

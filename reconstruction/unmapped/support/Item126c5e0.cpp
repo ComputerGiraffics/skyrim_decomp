@@ -8,9 +8,5 @@
 // Names as labelled in the header.
 #include "Item126c5e0.h"
 
-// The program has these two steps of the inner vectors as functions of their own.
-extern template Items126c2a0::vector(const Items126c2a0&);  // callee at 0x126c2a0
-extern template void Items126c2a0::_Tidy();                 // callee at 0x1273c80
-
 // Makes a copy of another vector, with room for exactly its items.
 template Items126c5e0::vector(const Items126c5e0&);

@@ -4,7 +4,7 @@
 // Adapted bodies: MakeHandshakeJob145f040 and the constructors of JobBase145f040, HandshakeJob145f040 and HandshakeCallback145f040, from ConnectJob145f2b0 and SocketPart145fec0 of that pull request 4713 at 492003c5b8 (same contributor, CC0-1.0)
 // HandshakeJob145f040, JobBase145f040, RequestText145f040, KeyText145f040, TextView145f040, PlainView145f040, SocketInterface145f040, HandshakeReply145f040, HandshakeCallback145f040, MakeHandshakeJob145f040: GUESS(low) STANDIN; the classes are not identified
 // TextCallback145f040, TextFunction145f040: GUESS(low); short names for types of Callback.h
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07: GUESS(low); virtual slots whose names are unknown
+// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06: GUESS(low); virtual slots whose names are unknown
 // unk08, flag10, flag11, request, socket, queue, callback, operation, isSent, heap, length, characters, text, job, Reply, Destroy: GUESS(low)
 // a_unk, a_socket, a_key, a_first, a_second, a_third, a_queue, a_callback, a_reply, a_params, a_callable, a_other: GUESS(low)
 // VirtualTail146b6e0, PrimaryBase130a390, WebSocketJob1463b30: GUESS(low); merged views, named in comments only

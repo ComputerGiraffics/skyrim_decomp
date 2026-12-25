@@ -11,7 +11,7 @@ void Arraye680f0::Resize(UPInt a_newSize)
     const UPInt oldSize = size;
     ResizeNoConstruct(this, a_newSize);
     if (a_newSize > oldSize) {
-        Elemente67d70* next = data + oldSize;
+        Elemente680f0* next = data + oldSize;
         for (UPInt left = a_newSize - oldSize; left; --left) {
             new (next) Elemente680f0;
             ++next;

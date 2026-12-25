@@ -6,8 +6,8 @@
 // BSInputEventQueue: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again for the reason above
 // BSInputEventQueue::queueHead, BSInputEventQueue::queueTail: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedEventcfb6f0: STANDIN GUESS(low)
-// BSInputEventQueue::Functioncfb6f0, BSInputEventQueue::Append, QueuedEventcfb6f0::Fill, eventCount1C, events388, kMaxEvents388, vtable, device, unk0C, next, unk18, unk28, unk30, points, color, unk00, unk20, unk4A8: GUESS(low)
-// a_kind, a_object, a_point0, a_point1, a_point2, a_point3, a_point4, a_point5, a_color, a_queued, queued, slot: GUESS(low)
+// BSInputEventQueue::Functioncfb6f0, QueuedEventcfb6f0::Fill, eventCount1C, events388, kMaxEvents388, vtable, device, unk0C, next, unk18, unk28, unk30, points, color, unk00, unk20, unk4A8: GUESS(low)
+// a_kind, a_object, a_point0, a_point1, a_point2, a_point3, a_point4, a_point5, a_color, queued: GUESS(low)
 #pragma once
 
 #include <cstddef>

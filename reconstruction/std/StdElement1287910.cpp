@@ -12,7 +12,8 @@
 // Names as labelled in the header.
 #include "StdElement1287910.h"
 
-// The library's request for a block of memory; the program has it as a function of its own at 0x10ec50, which other vectors use as well.
+// The library's request for a block of memory, which other vectors use as well.
+// noinline: the image calls this instantiation out of line, at 0x10ec50.
 extern template void* std::_Allocate<16, std::_Default_allocate_traits, 0>(std::size_t);
 
 // Moves the elements to a larger array and adds a copy of one more at the given position; returns the new element.

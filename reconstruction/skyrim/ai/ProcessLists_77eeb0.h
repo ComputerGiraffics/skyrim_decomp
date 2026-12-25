@@ -10,11 +10,11 @@
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (found by the origin check after drafting; the accessor shape follows CommonLibSSE-NG as labelled above, the body was not copied; MIT)
 // TESForm, TESObjectREFR, Actor, ActorHandle, Actor::currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the loop needs is declared; the three classes are declared again because the merged headers with currentProcess type it as another class or bring functions of their own units
 // TESForm::unk08, Actor::unk030, ActorRefPtr: GUESS(low)
-// TESPackage, PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, TESPackage::packData, PACKAGE_PROCEDURE_TYPE, kInGameDialogue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESPackage.h; TESPackage and PACKAGE_DATA are declared again with the package type only; TESPackage_497580.h has the location too
+// TESPackage, PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, TESPackage::packData, PACKAGE_PROCEDURE_TYPE, kInGameDialogue, kNone: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESPackage.h; TESPackage and PACKAGE_DATA are declared again with the package type only; TESPackage_497580.h has the location too
 // ActorPackage, ActorPackage::package, AIProcess::currentPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/A/ActorPackage.h and RE/A/AIProcess.h; ActorPackage is declared again with the package pointer only
 // TESPackage::unk00, ActorPackage::unk00, ActorProcess::unk00: GUESS(low)
 // ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the class CommonLibSSE-NG calls AIProcess; declared again because no merged header has both callees
-// ActorProcess::HasInGameDialoguePackage: GUESS(low)
+// ActorProcess::GetCurrentPackage, ActorProcess::GetCurrentPackageType, running: GUESS(low)
 // ActorProcess::Function6f6ba0, ActorProcess::Function6f6bd0, a_index, a_value: GUESS(low); the merged units unmapped/support/FreeFunction_6f6ba0.h and FreeFunction_6f6bd0.h have both as free functions on placeholder records, the compared code passes an actor process and sound handles
 // gDefaultSoundHandle: GUESS(low); the name in the merged unit skyrim_shared/extradata/ExtraSayToTopicInfo_186e70.h
 // actor, playing, wantedID: GUESS(low)
@@ -55,7 +55,8 @@ using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<
 
 enum class PACKAGE_PROCEDURE_TYPE : std::uint8_t
 {
-    kInGameDialogue = 28
+    kInGameDialogue = 28,
+    kNone = 0xFF
 };
 
 struct PACKAGE_DATA
@@ -86,14 +87,14 @@ public:
     const BSSoundHandle* Function6f6ba0(std::int32_t a_index) const;           // callee at 0x6f6ba0
     void Function6f6bd0(std::int32_t a_index, const BSSoundHandle* a_value);  // callee at 0x6f6bd0
 
-    // Tells whether the current package is one for a dialogue in the game.
-    bool HasInGameDialoguePackage() const
+    // The package that runs now, or null.
+    const TESPackage* GetCurrentPackage() const { return currentPackage.package; }
+
+    // The type of that package, or none without one.
+    PACKAGE_PROCEDURE_TYPE GetCurrentPackageType() const
     {
-        const TESPackage* const package = currentPackage.package;
-        if (package && package->packData.packType != PACKAGE_PROCEDURE_TYPE::kInGameDialogue) {
-            return false;
-        }
-        return package != nullptr;
+        const TESPackage* const running = GetCurrentPackage();
+        return running ? running->packData.packType : PACKAGE_PROCEDURE_TYPE::kNone;
     }
 
     std::uint8_t unk00[0x18];     // 00

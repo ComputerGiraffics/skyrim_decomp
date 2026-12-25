@@ -9,12 +9,7 @@
 // Writes the items, then the slot, the three ranges and the score.
 void CombatEquipment::SaveGame(BGSSaveGameBuffer* a_buffer)
 {
-    // NOTE: original tests the pointer to the array, although the array is a member
-    const std::uint32_t count = GetItems() ? items._size : 0;
-    SaveVariable639cd0(a_buffer, count);
-    for (std::uint32_t i = 0; i < count; ++i) {
-        SaveObject854fa0(a_buffer, static_cast<CombatInventoryItem* const*>(items._data)[i]);
-    }
+    SaveItems(a_buffer, &items);
     a_buffer->SaveValue(slot);
     a_buffer->SaveValue(maxRange);
     a_buffer->SaveValue(optimalRange);

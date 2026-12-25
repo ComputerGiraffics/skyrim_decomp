@@ -94,6 +94,7 @@ public:
 template <class>
 class BSTEventSink;
 
+// Its second virtual function, which gets the events, is left out: nothing here calls it.
 template <>
 class BSTEventSink<CellAttachDetachEvent>
 {

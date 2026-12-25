@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing).
-// Code origin: written from the pinned image listing; the destructor follows the merged SideBar::~SideBar in unmapped/support/SideBar_134c00.cpp, the class the header Options_1606c50.h of pull request 4082 at 94f73a4b0a, same contributor, CC0-1.0
+// Code origin: written from the pinned image listing; the destructor follows the merged SideBar::~SideBar in unmapped/support/SideBar_134c00.cpp, and the class follows skyrim/interface/Options_1606c50.h of pull request 4082 at 94f73a4b0a, same contributor, CC0-1.0
 // SPDX-License-Identifier: CC0-1.0
 // Options: EXE_RTTI STANDIN; the type descriptor behind the table that the destructor stores; declared again because the Options of the merged leaves/TableQueries.h has no base and no destructor
 // Options::~Options: CRASHLOGGER_PDB(59818@2026.10.24); listed there for the deleting destructor at 0x1378c0

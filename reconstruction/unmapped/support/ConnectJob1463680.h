@@ -4,7 +4,7 @@
 // Adapted bodies: none; the compared destructor is the compiler's
 // ConnectJob1463680, SocketInterface1463680: GUESS(low) STANDIN; the classes are not identified
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, a_unk: GUESS(low); virtual slots whose names are unknown
-// socket, host, port, queue, callback, connection, a_host: GUESS(low)
+// socket, host, port, queue, callback, connection: GUESS(low)
 // bnet::BaseCallback, bnet::UniquePtr: EXE_RTTI; declared in the included headers; that the members are of these types is a guess
 // DeletingLeaf13826f0, PrimaryBase130a390, InlineText_12dc0e0, Operation1463900: GUESS(low) STANDIN; declared in the included headers
 #pragma once
@@ -26,8 +26,7 @@ class SocketInterface1463680;
 class ConnectJob1463680 : public DeletingLeaf13826f0
 {
 public:
-    // guess: copies the host. Defined in the unit so that the compiler emits the table, and with it the destructor.
-    explicit ConnectJob1463680(const wchar_t* a_host);
+    ConnectJob1463680();
     ~ConnectJob1463680() override = default;   // 00, compared with its deallocation: 0x1463680
     virtual std::int32_t Slot01();             // 01, 0x12fc950
     virtual void Slot02();                     // 02, 0x1466c40
@@ -37,7 +36,7 @@ public:
     virtual bool Slot06();                     // 06, 0x1465ef0
 
     std::shared_ptr<SocketInterface1463680> socket;      // 018
-    InlineText_12dc0e0<0x80>                host;        // 028
+    InlineText_12dc0e0<0x80>                host{ L"" };  // 028; guess: empty until it is set
     std::uint16_t                           port;        // 148
     void*                                   queue;       // 150, guess: the queue the callback goes to
     bnet::UniquePtr<bnet::BaseCallback>     callback;    // 158

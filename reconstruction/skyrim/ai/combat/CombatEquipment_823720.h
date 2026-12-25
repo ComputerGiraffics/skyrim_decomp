@@ -7,7 +7,7 @@
 // SaveObject854fa0, a_object: GUESS(low); the name the merged unit CombatBehaviorSearchInvestigateDoor_8c8990.h gives the callee
 // SaveVariable639cd0, a_value: GUESS(low); BGSSaveGameBuffer::SaveVariable in the merged header BGSSaveGameBuffer.h
 // CombatObject, BGSSaveGameBuffer, SaveValue, BSTArray: from skyrim/ai/combat/CombatAreaReference_80ef80.h and bscore/BSTArray_73c7e0.h, labelled there
-// Adapted bodies: the array loop and the array getter, from CombatInventory::SaveGame and GetItems in skyrim/ai/combat/CombatInventory_825510 of open pull request 4687 (commit bab1302e4c, same contributor, MIT)
+// Adapted bodies: the array loop, from CombatInventory::SaveGame in skyrim/ai/combat/CombatInventory_825510 of open pull request 4687 (commit bab1302e4c, same contributor, MIT)
 #pragma once
 
 #include <cstddef>
@@ -35,9 +35,6 @@ class CombatEquipment
 public:
     void SaveGame(BGSSaveGameBuffer* a_buffer);  // compared: 0x823720
 
-    // The array that is saved.
-    const BSTArray<CombatInventoryItem*>* GetItems() const { return &items; }
-
     BSTArray<CombatInventoryItem*> items;         // 00
     std::uint32_t                  slot;          // 18
     float                          maxRange;      // 1C
@@ -48,3 +45,13 @@ public:
 static_assert(offsetof(CombatEquipment, slot) == 0x18, "CombatEquipment::slot offset");
 static_assert(offsetof(CombatEquipment, score) == 0x28, "CombatEquipment::score offset");
 static_assert(sizeof(CombatEquipment) == 0x30, "CombatEquipment size");
+
+// Writes the number of items and each of them; without an array it writes that there are none.
+inline void SaveItems(BGSSaveGameBuffer* a_buffer, const BSTArray<CombatInventoryItem*>* a_items)
+{
+    const std::uint32_t count = a_items ? a_items->_size : 0;
+    SaveVariable639cd0(a_buffer, count);
+    for (std::uint32_t i = 0; i < count; ++i) {
+        SaveObject854fa0(a_buffer, static_cast<CombatInventoryItem* const*>(a_items->_data)[i]);
+    }
+}

@@ -23,6 +23,8 @@ enum class StdElement12fcf0 : int
 };
 
 // Steps of the library that are functions of their own in the image.
-extern template void* std::_Allocate<16, std::_Default_allocate_traits, 0>(std::size_t);  // callee at 0x10ec50
-extern template void std::vector<StdElement12fbb0>::_Change_array(StdElement12fbb0*, std::size_t, std::size_t);  // callee at 0x130240
-extern template void std::vector<StdElement12fcf0>::_Change_array(StdElement12fcf0*, std::size_t, std::size_t);  // callee at 0x130240
+// noinline: the image calls this instantiation out of line, at 0x10ec50.
+extern template void* std::_Allocate<16, std::_Default_allocate_traits, 0>(std::size_t);
+// noinline: the image calls these two instantiations out of line, both at 0x130240.
+extern template void std::vector<StdElement12fbb0>::_Change_array(StdElement12fbb0*, std::size_t, std::size_t);
+extern template void std::vector<StdElement12fcf0>::_Change_array(StdElement12fcf0*, std::size_t, std::size_t);

@@ -13,8 +13,9 @@
 #include <utility>
 
 // Compiled in bssystem/WebRequest_1353b50.cpp.
-extern template WebRequest<Reply13598f0>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply13598f0>&&, bool, bool);  // callee at 0x13598f0
-extern template WebRequest<Reply137f7f0>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply137f7f0>&&, bool, bool);  // callee at 0x137f7f0
+// noinline: the image calls these two instantiations out of line, at 0x13598f0 and 0x137f7f0.
+extern template WebRequest<Reply13598f0>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply13598f0>&&, bool, bool);
+extern template WebRequest<Reply137f7f0>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply137f7f0>&&, bool, bool);
 
 // Starts the request with the path made from a_input, sets the usual headers and passes a_number on.
 Request1359b30::Request1359b30(std::uint32_t a_number, const Input13599a0& a_input, RequestCallback<Reply13598f0>&& a_callback) :
