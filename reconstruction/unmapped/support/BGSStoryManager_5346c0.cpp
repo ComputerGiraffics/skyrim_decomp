@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; BGSStoryManager_5346c0.h and the main headers it names).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; what is labelled there in the included BGSStoryManager_5346c0.h and the main headers it names, among it community declarations and Fallout 4 (FO4) PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BGSStoryManager_5346c0::AddLogEntry.
 // Recipe: reconstruction/recipes/o2-fpfast.json

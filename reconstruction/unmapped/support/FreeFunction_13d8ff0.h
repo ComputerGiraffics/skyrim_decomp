@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
 // CatalogContentsQuery1441770, g_noSession_3359f80, FinishWithCode_13d8600, ReleaseRequest_13d7eb0: GUESS(low)
-// GetCatalogContentsRequest_1441770, GetCatalogContentsById13d8ff0, a_query, a_byExternalId: GUESS(low); unk23040 too; after the path and field names that the request's constructor writes
-// a_code, a_factory, a_request, a_response, a_session, a_sessionId, response, session: GUESS(low) STANDIN; placeholder names
+// GetCatalogContentsRequest_1441770, GetCatalogContentsById13d8ff0, a_query, a_byExternalId: GUESS(low); after the path and field names that the request's constructor writes
+// a_code, a_factory, a_request, a_response, a_session, a_sessionId, response, session, unk23040, unk23048, unk23050: GUESS(low) STANDIN; placeholder names
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
-// unk23040: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
@@ -32,7 +31,9 @@ public:
     void Unk_03() override;  // 03
     void Unk_04() override;  // 04
 
-    std::uint8_t unk23040[0x18];  // 23040
+    std::int32_t  unk23040;  // 23040; a number that the constructor asks of the session
+    std::uint64_t unk23048;  // 23048; two words that the constructor copies from the query
+    std::uint64_t unk23050;  // 23050
 };
 static_assert(sizeof(GetCatalogContentsRequest_1441770) == 0x23058, "GetCatalogContentsRequest_1441770 size");
 

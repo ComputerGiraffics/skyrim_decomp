@@ -1,11 +1,11 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; main's skyrim_shared/quest/BGSStoryEventManager_36dc90.h, skyrim_shared/audio/Owner532f30.h, bscore/Unlock118990.h, unmapped/support/FreeFunction_533630.h, unmapped/leaves/Unk5331e0_5331e0.h).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; what is labelled there in the included bscore/MemoryManager.h, among it community declarations and Fallout 4 (FO4) PDB names; main's skyrim_shared/quest/BGSStoryEventManager_36dc90.h, skyrim_shared/audio/Owner532f30.h, bscore/Unlock118990.h, unmapped/support/FreeFunction_533630.h, unmapped/leaves/Unk5331e0_5331e0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BGSStoryManager_5346c0::AddLogEntry.
 // NodePassed, UnfilledAliases, TimedOutEvent, MaxQuests, QuestPassed, FinishedEvent, NodeFailed, QuestFailed, RunOnce, StartEvent, WaitingForReset, TimedOutAliases, cbuf, cparentDashes, depth, parent, i, peventbuf, eventData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp
 // BGSStoryManager_5346c0::AddLogEntry, BSLog_5346c0, LOG_ENTRY_TYPE, GetFormEditorID, WriteEntry, pLog, eventID, eventIndex, pParent, aeType, apEvent, apForm, apParentForm, abConsumedEvent, afTimePassed, afTimeUntilReset: GUESS(low); the sibling's words, in a class named here
 // BGSStoryManager_5346c0, BGSStoryEvent_5346c0, BGSStoryManagerTreeForm_5346c0, BGSStoryManagerNodeBase_5346c0: STANDIN GUESS(low); partial views of the classes of those names: what the code uses
-// MemoryManager, EnsureInit, Alloc, instance, initState, a_state, a_size, a_alignment, a_aligned, a_memory, unk00, unk08, unk10, unk14, unk18, unk20, unk28, unk30, unk38, unk40, unk42, g_flag2_5346c0, g_value_20b3b28, Unk_00 to Unk_31: GUESS(low); names chosen here
-// Function118990, Unlock118990: from bscore/Unlock118990.h; Function532f30, Owner532f30: from skyrim_shared/audio/Owner532f30.h; BGSStoryEventManager, registeredEvents: from skyrim_shared/quest/BGSStoryEventManager_36dc90.h; Function5331e0, Unk5331e0, ValueEntry5331e0, named: from unmapped/leaves/Unk5331e0_5331e0.h; Function533630: from unmapped/support/FreeFunction_533630.h, labelled there
+// a_size, a_memory, unk00, unk08, unk10, unk14, unk18, unk20, unk28, unk30, unk38, unk40, unk42, g_flag2_5346c0, g_value_20b3b28, Unk_00 to Unk_31: GUESS(low); names chosen here
+// Function118990, Unlock118990: from bscore/Unlock118990.h; Function532f30, Owner532f30: from skyrim_shared/audio/Owner532f30.h; BGSStoryEventManager, registeredEvents: from skyrim_shared/quest/BGSStoryEventManager_36dc90.h; Function5331e0, Unk5331e0, ValueEntry5331e0, named: from unmapped/leaves/Unk5331e0_5331e0.h; Function533630: from unmapped/support/FreeFunction_533630.h; Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // kText_18e7590, kText_18e75c0, kText_18e75e0, kText_18e7600, kText_18e7618, kText_18e7640, kText_18e7690, kText_18e76e0, kText_18e7720, kText_18e7730, kText_18e7740, kText_18e7760, kText_18e7788, kText_18e77b0, kText_18e77e0, kText_18e77f8: GUESS(low)
 #pragma once
 
@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <cstring>
 
+#include "../../bscore/MemoryManager.h"
 #include "../../bscore/Unlock118990.h"
 #include "../../skyrim_shared/audio/Owner532f30.h"
 #include "../../skyrim_shared/quest/BGSStoryEventManager_36dc90.h"
@@ -36,26 +37,6 @@ extern const char kText_18e7788[];  // data: 0x18e7788
 extern const char kText_18e77b0[];  // data: 0x18e77b0
 extern const char kText_18e77e0[];  // data: 0x18e77e0
 extern const char kText_18e77f8[];  // data: 0x18e77f8
-
-// The game heap; only what creating the log needs.
-class MemoryManager
-{
-public:
-    // The heap is set up on first use.
-    static MemoryManager& GetSingleton()
-    {
-        if (initState != 2) {
-            instance.EnsureInit(&initState);
-        }
-        return instance;
-    }
-
-    void  EnsureInit(std::uint32_t* a_state);  // external: 0xcde810
-    void* Alloc(std::size_t a_size, std::uint32_t a_alignment, bool a_aligned);  // external: 0xcde250
-
-    static MemoryManager instance;  // external
-    static std::uint32_t initState;  // external
-};
 
 // Partial view of BGSStoryEvent: eventID and eventIndex.
 struct BGSStoryEvent_5346c0
@@ -134,7 +115,7 @@ public:
 struct BSLog_5346c0
 {
     // Takes the object's memory from the game heap.
-    static void* operator new(std::size_t a_size) { return MemoryManager::GetSingleton().Alloc(a_size, 0, false); }
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
     static void operator delete(void* a_memory, std::size_t a_size);  // external: 0x15a743c
 
     // Opens the log file of that name.

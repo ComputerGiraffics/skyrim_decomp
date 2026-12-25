@@ -1,32 +1,38 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/ServiceQueue_13485b0.h, unmapped/support/ServiceSession_1305590.h labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its strings; the included SessionResponseFactory.h, ServiceRequest_134aa20.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; unmapped/support/FreeFunction_1305590.h labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Function14733b0, Operation14729e0, unk00008, a_sessionId, a_factory, a_response, a_operation, response, session, token, g_noSession_33d36a8: GUESS(low) STANDIN; original names are unknown
-// a_sessionToken: GUESS(low); after what the constructor at 0x1487b90 does with them
-// CreateForSession, ServiceSession, Session: from unmapped/support/ServiceSession_1305590.h, labelled there
-// Create, Fail, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, Response12da290, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, kNoSession, kNotReady, queue: from unmapped/support/ServiceQueue_13485b0.h, labelled there
+// Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
+// UpdateEntitlementsRequest_1487b90, UpdateEntitlements14733b0, a_token: GUESS(low); after the path and field names that the request's constructor writes
+// FinishWithCode_12da290, ReleaseRequest_14729e0, g_noSession_33d36a8, a_code, a_factory, a_request, a_response, a_sessionId, response, session, token: GUESS(low) STANDIN; placeholder names
+// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
+// MakeResponse, MakeSessionResponse, Session, SessionResponseFactory: from unmapped/support/SessionResponseFactory.h, labelled there
+// Response134aa20: from unmapped/support/ServiceRequest_134aa20.h, labelled there
+// Function1305590: from unmapped/support/FreeFunction_1305590.h, labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 #include <memory>
-#include <utility>
 
-#include "ServiceQueue_13485b0.h"
-#include "ServiceSession_1305590.h"
+#include "FreeFunction_1305590.h"
+#include "ServiceRequest_134aa20.h"
+#include "SessionResponseFactory.h"
 
-// The queued request.
-class Operation14729e0 : public ServiceOperation
-{
-public:
-    Operation14729e0(const char* a_sessionToken, ServiceHolder<Response12da290>&& a_response);  // 0x1487b90
-
-    static void Destroy(void* a_operation);  // 0x14729e0
-
-    std::uint8_t unk00008[0x23038];  // 00008
-};
-
-// guess: what a failed session lookup is compared with.
 extern std::shared_ptr<Session> g_noSession_33d36a8;  // 0x33d36a8
 
-ServiceResult Function14733b0(std::uint64_t a_sessionId, ResponseFactory<Response12da290>& a_factory);  // compared: 0x14733b0
+void ReleaseRequest_14729e0(void* a_request);  // 0x14729e0, declared only
+
+// Ends a request with a result code before it is sent.
+// ServiceQueue_13485b0.h declares the same function as Response12da290::Fail, for its own holder of a response.
+Obj13109a0 FinishWithCode_12da290(std::uint64_t a_code, ReleasingPtr<Response134aa20>&& a_response);  // 0x12da290, declared only
+
+// The request that brings the entitlements of a user up to date.
+class UpdateEntitlementsRequest_1487b90 : public ServiceRequest<Response134aa20>
+{
+public:
+    UpdateEntitlementsRequest_1487b90(const char* a_token, ReleasingPtr<Response134aa20>&& a_response);  // 0x1487b90, declared only
+
+    void Unk_03() override;  // 03
+    void Unk_04() override;  // 04
+};
+static_assert(sizeof(UpdateEntitlementsRequest_1487b90) == 0x23040, "UpdateEntitlementsRequest_1487b90 size");
+
+Obj13109a0 UpdateEntitlements14733b0(std::uint64_t a_sessionId, SessionResponseFactory<Response134aa20>* a_factory);  // compared: 0x14733b0

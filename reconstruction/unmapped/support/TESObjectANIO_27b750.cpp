@@ -12,7 +12,7 @@
 bool TESObjectANIO::Load(BGSStaticCollectionFile* a_file)
 {
     constexpr char kAnimatedObjectType = 0x53;
-    if (static_cast<TESObjectANIOFile*>(a_file)->FormType1cd7d0() != kAnimatedObjectType) {
+    if (a_file->GetFormType() != kAnimatedObjectType) {
         return false;
     }
     LoadHeader(a_file);

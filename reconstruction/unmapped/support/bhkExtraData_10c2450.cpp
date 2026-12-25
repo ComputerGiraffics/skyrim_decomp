@@ -26,7 +26,7 @@ inline void ReleaseAll(Obj10c23b0& a_array)
     }
 }
 
-// Releases the extra data under the allocation context of the physics system.
+// Releases the extra data under an allocation context of its own.
 bhkExtraData::~bhkExtraData()
 {
     const AutoMemContext context(62);

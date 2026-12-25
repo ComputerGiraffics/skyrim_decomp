@@ -1,35 +1,25 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI).
-// Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: none.
+// Source exposure: mixed (the pinned image listing and its strings; the included SessionResponseFactory.h, ServiceRequest_13707c0.h, FreeFunction_1305bc0.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// 0x12e9a40 Function12e9a40
-// CI hash: 0x12e9a40 ?Function12e9a40@@YA?AVServiceResult@@_KAEBVUploadId12e9a40@@AEBVUploadPart12e9a40@@AEAV?$ResponseFactory@UResponse12da340@@@@@Z
+// 0x12e9a40 RequestUploadPart12e9a40
+// CI hash: 0x12e9a40 ?RequestUploadPart12e9a40@@YA?AVObj13109a0@@_KAEBVUploadId12e9a40@@AEBVUploadPart12e9a40@@PEAV?$SessionResponseFactory@UResponse13707c0@@@@@Z
+// Adapted bodies: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0.cpp).
 #include "FreeFunction_12e9a40.h"
 
-// Submits a new request for a session. The caller gets an error response instead when the service is
-// not ready or the session is not known.
-ServiceResult Function12e9a40(std::uint64_t a_sessionId, const UploadId12e9a40& a_uploadId, const UploadPart12e9a40& a_part, ResponseFactory<Response12da340>& a_factory)
+// Asks the service to take one part of an upload, or ends at once with a code when the service is not ready or the session is unknown.
+Obj13109a0 RequestUploadPart12e9a40(std::uint64_t a_sessionId, const UploadId12e9a40& a_uploadId, const UploadPart12e9a40& a_part, SessionResponseFactory<Response13707c0>* a_factory)
 {
-    if (!IsServiceReady12fce70())
-    {
-        return Response12da340::Fail(ServiceError::kNotReady, a_factory.Create());
+    if (!IsServiceReady_12fce70()) {
+        return FinishWithCode_12da340(0x1000000000006, a_factory->MakeResponse());
     }
 
-    // Asks the caller for a response and ties it to the session. guess: written as a lambda, the original helper is unknown.
-    const auto createResponse = [&]
-    {
-        ServiceHolder<Response12da340> result = a_factory.Create();
-        result.data->sessionId = a_sessionId;
-        return result;
-    };
-    ServiceHolder<Response12da340> response = createResponse();
-
-    const std::shared_ptr<ServiceSession> session = FindSession13050d0(a_sessionId);
-    if (!Function1305bc0(session))
-    {
-        return Response12da340::Fail(ServiceError::kNoSession, std::move(response));
+    ReleasingPtr<Response13707c0> response = MakeSessionResponse(a_factory, a_sessionId);
+    std::shared_ptr<Session> session = FindSession_13050d0(a_sessionId);
+    if (!Function1305bc0(session)) {
+        return FinishWithCode_12da340(0x3000000000000, std::move(response));
     }
 
-    return GetServiceState12fc5f0()->queue->Post13485b0(MakeOperation<Operation12d7bc0>(session, a_uploadId, a_part, std::move(response)));
+    return GetWalletServiceRoot_12fc5f0()->queue->Submit_13485b0(
+        MakeReleasing<UploadPartRequest_136fff0>(&ReleaseRequest_12d7bc0, session, a_uploadId, a_part, std::move(response)));
 }

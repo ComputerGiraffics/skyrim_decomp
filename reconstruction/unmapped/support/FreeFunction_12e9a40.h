@@ -1,19 +1,20 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/FreeFunction_1305bc0.h, unmapped/support/ServiceQueue_13485b0.h labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its strings; the included SessionResponseFactory.h, ServiceRequest_13707c0.h, FreeFunction_1305bc0.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
 // SPDX-License-Identifier: CC0-1.0
-// Function12e9a40, Operation12d7bc0, unk00008, a_sessionId, a_factory, a_response, a_operation, a_error, a_session, response, session, Response12da340, unk000, sessionId, createResponse, result: GUESS(low) STANDIN; original names are unknown
-// UploadId12e9a40, UploadPart12e9a40, a_uploadId, a_part: GUESS(low); after the field names that the constructor at 0x136fff0 writes them under
+// Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
+// UploadPartRequest_136fff0, RequestUploadPart12e9a40, UploadId12e9a40, UploadPart12e9a40, a_uploadId, a_part: GUESS(low); after the path and field names that the request's constructor writes
+// FinishWithCode_12da340, ReleaseRequest_12d7bc0, a_code, a_factory, a_request, a_response, a_session, a_sessionId, response, session: GUESS(low) STANDIN; placeholder names
+// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
+// MakeResponse, MakeSessionResponse, Session, SessionResponseFactory: from unmapped/support/SessionResponseFactory.h, labelled there
+// Response13707c0: from unmapped/support/ServiceRequest_13707c0.h, labelled there
 // Function1305bc0: from unmapped/support/FreeFunction_1305bc0.h, labelled there
-// Create, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, ServiceSession, data, kNoSession, kNotReady, queue: from unmapped/support/ServiceQueue_13485b0.h, labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 #include <memory>
-#include <utility>
 
 #include "FreeFunction_1305bc0.h"
-#include "ServiceQueue_13485b0.h"
+#include "ServiceRequest_13707c0.h"
+#include "SessionResponseFactory.h"
 
 // The identifier of an upload that the server has started.
 class UploadId12e9a40;
@@ -21,24 +22,20 @@ class UploadId12e9a40;
 // One part of an upload: its number and its digest.
 class UploadPart12e9a40;
 
-// A response whose failure is reported by 0x12da340.
-struct Response12da340
-{
-    static ServiceResult Fail(ServiceError a_error, ServiceHolder<Response12da340>&& a_response);  // 0x12da340
+void ReleaseRequest_12d7bc0(void* a_request);  // 0x12d7bc0, declared only
 
-    std::uint8_t  unk000[0xCD0];  // 000
-    std::uint64_t sessionId;      // CD0
-};
+// Ends a request with a result code before it is sent.
+Obj13109a0 FinishWithCode_12da340(std::uint64_t a_code, ReleasingPtr<Response13707c0>&& a_response);  // 0x12da340, declared only
 
-// The queued request.
-class Operation12d7bc0 : public ServiceOperation
+// The request for sending one part of an upload.
+class UploadPartRequest_136fff0 : public ServiceRequest<Response13707c0>
 {
 public:
-    Operation12d7bc0(std::shared_ptr<ServiceSession> a_session, const UploadId12e9a40& a_uploadId, const UploadPart12e9a40& a_part, ServiceHolder<Response12da340>&& a_response);  // 0x136fff0
+    UploadPartRequest_136fff0(std::shared_ptr<Session> a_session, const UploadId12e9a40& a_uploadId, const UploadPart12e9a40& a_part, ReleasingPtr<Response13707c0>&& a_response);  // 0x136fff0, declared only
 
-    static void Destroy(void* a_operation);  // 0x12d7bc0
-
-    std::uint8_t unk00008[0x23038];  // 00008
+    void Unk_03() override;  // 03
+    void Unk_04() override;  // 04
 };
+static_assert(sizeof(UploadPartRequest_136fff0) == 0x23040, "UploadPartRequest_136fff0 size");
 
-ServiceResult Function12e9a40(std::uint64_t a_sessionId, const UploadId12e9a40& a_uploadId, const UploadPart12e9a40& a_part, ResponseFactory<Response12da340>& a_factory);  // compared: 0x12e9a40
+Obj13109a0 RequestUploadPart12e9a40(std::uint64_t a_sessionId, const UploadId12e9a40& a_uploadId, const UploadPart12e9a40& a_part, SessionResponseFactory<Response13707c0>* a_factory);  // compared: 0x12e9a40

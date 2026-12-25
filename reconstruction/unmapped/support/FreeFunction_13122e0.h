@@ -1,32 +1,26 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/ServiceQueue_13485b0.h, unmapped/support/ServiceSession_1305590.h labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its strings; the included FreeFunction_13120f0.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
 // SPDX-License-Identifier: CC0-1.0
-// Function13122e0, Operation130f940, unk00008, a_sessionId, a_factory, a_response, a_operation, a_session, response, session, g_noSession_3358030: GUESS(low) STANDIN; original names are unknown
-// a_priceId, a_annotation: GUESS(low); after the field names that the constructor at 0x13a0d40 writes them under
-// CreateForSession, ServiceSession, Session: from unmapped/support/ServiceSession_1305590.h, labelled there
-// Create, Fail, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, Response12daef0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, kNoSession, kNotReady, queue: from unmapped/support/ServiceQueue_13485b0.h, labelled there
+// Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
+// PurchaseWithAnnotationRequest_13a0d40, PurchaseWithAnnotation13122e0, a_priceId, a_annotation: GUESS(low); after the path and field names that the request's constructor writes
+// a_factory, a_response, a_session, a_sessionId, response, session: GUESS(low) STANDIN; placeholder names
+// FinishWithCode_12daef0, ReleaseRequest_130f940: from unmapped/support/FreeFunction_13120f0.h, labelled there
+// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, MakeResponse, MakeWalletResponse, Session, WalletResponse, WalletResponseFactory, WalletResponsePtr, g_noSession_3358030, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 #include <memory>
-#include <utility>
 
-#include "ServiceQueue_13485b0.h"
-#include "ServiceSession_1305590.h"
+#include "FreeFunction_13120f0.h"
 
-// The queued request.
-class Operation130f940 : public ServiceOperation
+// The request for a purchase at a price, with a note that the caller gives.
+class PurchaseWithAnnotationRequest_13a0d40 : public ServiceRequest<WalletResponse>
 {
 public:
-    Operation130f940(std::shared_ptr<ServiceSession> a_session, const char* a_priceId, const char* a_annotation, ServiceHolder<Response12daef0>&& a_response);  // 0x13a0d40
+    PurchaseWithAnnotationRequest_13a0d40(std::shared_ptr<Session> a_session, const char* a_priceId, const char* a_annotation, WalletResponsePtr&& a_response);  // 0x13a0d40, declared only
 
-    static void Destroy(void* a_operation);  // 0x130f940
-
-    std::uint8_t unk00008[0x23038];  // 00008
+    void Unk_03() override;  // 03
+    void Unk_04() override;  // 04
 };
+static_assert(sizeof(PurchaseWithAnnotationRequest_13a0d40) == 0x23040, "PurchaseWithAnnotationRequest_13a0d40 size");
 
-// guess: what a failed session lookup is compared with.
-extern std::shared_ptr<Session> g_noSession_3358030;  // 0x3358030
-
-ServiceResult Function13122e0(std::uint64_t a_sessionId, const char* a_priceId, const char* a_annotation, ResponseFactory<Response12daef0>& a_factory);  // compared: 0x13122e0
+Obj13109a0 PurchaseWithAnnotation13122e0(std::uint64_t a_sessionId, const char* a_priceId, const char* a_annotation, WalletResponseFactory* a_factory);  // compared: 0x13122e0

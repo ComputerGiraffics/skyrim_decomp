@@ -2,12 +2,12 @@
 // Code origin: adapted from this project's reconstruction of 0x266b80 (reconstruction/unmapped/support/BGSStaticCollection_266b80.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // TESObjectANIO: EXE_RTTI
-// TESObjectANIO::Load, TESObjectANIOFile, TESObjectANIOFile::FormType1cd7d0, TESObjectANIOText, TESObjectANIOText::Copy, TESObjectANIOOps, TESObjectANIOOps::slots, TESObjectANIOOps::bounds, TESObjectANIOOps::otherSlots, TESObjectANIOOps::setEditorID, TESObjectANIOForm, TESObjectANIOForm::ops, TESObjectANIOForm::unk08, TESObjectANIOForm::LoadHeader, TESObjectANIOForm::loadScripts, TESObjectANIO::unk58, TESObjectANIO::unloadEvent: GUESS(low)
+// TESObjectANIO::Load, TESObjectANIOText, TESObjectANIOText::Copy, TESObjectANIOOps, TESObjectANIOOps::slots, TESObjectANIOOps::bounds, TESObjectANIOOps::otherSlots, TESObjectANIOOps::setEditorID, TESObjectANIOForm, TESObjectANIOForm::ops, TESObjectANIOForm::unk08, TESObjectANIOForm::LoadHeader, TESObjectANIOForm::loadScripts, TESObjectANIO::unk58, TESObjectANIO::unloadEvent: GUESS(low)
 // The other types and members are labelled in BGSStaticCollection_266b80.h
 // Adapted bodies: TESObjectANIO::Load, adapted from 0x266b80 as above
 // compared: 0x27b750
 // a_file, a_other, a_text, data, eventName, kAnimatedObjectType, nameScope, size, type, version: GUESS(low) STANDIN; placeholder names
-// BGSStaticCollectionBuffer, BGSStaticCollectionFile, BGSStaticCollectionLoadModel, BGSStaticCollectionLoadVariants, BGSStaticCollectionModel, BGSStaticCollectionScope, advance, read, record: from unmapped/support/BGSStaticCollection_266b80.h, labelled there
+// BGSStaticCollectionBuffer, BGSStaticCollectionFile, BGSStaticCollectionLoadModel, BGSStaticCollectionLoadVariants, BGSStaticCollectionModel, BGSStaticCollectionScope, GetFormType, advance, read, record: from unmapped/support/BGSStaticCollection_266b80.h, labelled there
 // GetDefaultText17eed0, TESObjectANIOPoolText, entry: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -15,13 +15,6 @@
 
 #include <cstddef>
 #include <cstdint>
-
-// The record file, seen with its form type query.
-struct TESObjectANIOFile : BGSStaticCollectionFile
-{
-    // Gives the form type of the current record.
-    char FormType1cd7d0();
-};
 
 // A pooled text that releases itself.
 class TESObjectANIOPoolText

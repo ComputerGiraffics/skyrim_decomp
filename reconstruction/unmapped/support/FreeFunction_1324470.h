@@ -1,19 +1,19 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/ServiceQueue_13485b0.h, unmapped/support/ServiceSession_1305590.h labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its strings; the included SessionResponseFactory.h, FreeFunction_13128e0.h and the NullCheckedLogForwarders.h behind it took function boundaries from CrashLogger's PDB, no name or layout here comes from it; unmapped/support/FreeFunction_1305590.h labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Function1324470, Operation131d530, unk00008, a_sessionId, a_factory, a_response, a_operation, a_error, response, session, Response131f000, unk000, sessionId, token, g_noSession_3358f98: GUESS(low) STANDIN; original names are unknown
-// ExternalIdList1324470, items, count, a_sessionToken, a_service, a_externalIds: GUESS(low); after the field names that the constructor at 0x13c1fe0 writes them under
-// CreateForSession, ServiceSession, Session: from unmapped/support/ServiceSession_1305590.h, labelled there
-// Create, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, kNoSession, kNotReady, queue: from unmapped/support/ServiceQueue_13485b0.h, labelled there
+// Code origin: adapted from this project's reconstruction of 0x13128e0 (reconstruction/unmapped/support/FreeFunction_13128e0).
+// GetSecondaryIdsRequest_13c1fe0, GetSecondaryIds1324470, ExternalIdList1324470, items, count, a_token, a_service, a_externalIds: GUESS(low); after the path and field names that the request's constructor writes
+// FinishWithCode_131f000, ReleaseRequest_131d530, g_noSession_3358f98, a_code, a_factory, a_request, a_response, a_sessionId, response, session, token: GUESS(low) STANDIN; placeholder names
+// FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, MakeResponse, MakeWalletResponse, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
+// Session: from unmapped/support/SessionResponseFactory.h, labelled there
+// Function1305590: from unmapped/support/FreeFunction_1305590.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <memory>
-#include <utility>
 
-#include "ServiceQueue_13485b0.h"
-#include "ServiceSession_1305590.h"
+#include "FreeFunction_1305590.h"
+#include "SessionResponseFactory.h"
 
 // A list of external identifiers: the first entry and the number of entries.
 struct ExternalIdList1324470
@@ -22,27 +22,22 @@ struct ExternalIdList1324470
     std::size_t        count;  // 08
 };
 
-// A response whose failure is reported by 0x131f000.
-struct Response131f000
-{
-    static ServiceResult Fail(ServiceError a_error, ServiceHolder<Response131f000>&& a_response);  // 0x131f000
-
-    std::uint8_t  unk000[0x4C0];  // 000
-    std::uint64_t sessionId;      // 4C0
-};
-
-// The queued request.
-class Operation131d530 : public ServiceOperation
-{
-public:
-    Operation131d530(const char* a_sessionToken, std::int32_t a_service, ExternalIdList1324470 a_externalIds, ServiceHolder<Response131f000>&& a_response);  // 0x13c1fe0
-
-    static void Destroy(void* a_operation);  // 0x131d530
-
-    std::uint8_t unk00008[0x23038];  // 00008
-};
-
-// guess: what a failed session lookup is compared with.
 extern std::shared_ptr<Session> g_noSession_3358f98;  // 0x3358f98
 
-ServiceResult Function1324470(std::uint64_t a_sessionId, std::int32_t a_service, const ExternalIdList1324470& a_externalIds, ResponseFactory<Response131f000>& a_factory);  // compared: 0x1324470
+void ReleaseRequest_131d530(void* a_request);  // 0x131d530, declared only
+
+// Ends a request with a result code before it is sent.
+Obj13109a0 FinishWithCode_131f000(std::uint64_t a_code, WalletResponsePtr&& a_response);  // 0x131f000, declared only
+
+// The request for the secondary ids that a service has for a list of external ids.
+class GetSecondaryIdsRequest_13c1fe0 : public ServiceRequest<WalletResponse>
+{
+public:
+    GetSecondaryIdsRequest_13c1fe0(const char* a_token, std::int32_t a_service, ExternalIdList1324470 a_externalIds, WalletResponsePtr&& a_response);  // 0x13c1fe0, declared only
+
+    void Unk_03() override;  // 03
+    void Unk_04() override;  // 04
+};
+static_assert(sizeof(GetSecondaryIdsRequest_13c1fe0) == 0x23040, "GetSecondaryIdsRequest_13c1fe0 size");
+
+Obj13109a0 GetSecondaryIds1324470(std::uint64_t a_sessionId, std::int32_t a_service, const ExternalIdList1324470& a_externalIds, WalletResponseFactory* a_factory);  // compared: 0x1324470
