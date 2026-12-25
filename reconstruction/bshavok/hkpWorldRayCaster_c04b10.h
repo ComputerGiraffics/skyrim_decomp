@@ -4,7 +4,8 @@
 // hkpWorldRayCaster, hkpBroadPhaseCastCollector, hkpRayHitCollector: EXE_RTTI
 // AddBroadPhaseHandle, hkpWorldRayCastInput, from, to, enableShapeCollectionFilter, filterInfo, a_castIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // castRay: SYMBOLS(fnv-x360-pdb)
-// input, rayFilter, collector, numHits, shapeFilter, unk24, unk28, ray, a_broadPhase, a_ray, a_collisionFilter, a_nearObjects, a_hitCollector, a_handle: GUESS(low)
+// hkpShapeRayCastInput, ::from, ::to, ::collisionFilterInfo, ::rayShapeCollectionFilter: CRASHLOGGER_PDB(59818@2026.10.24)
+// input, rayFilter, collector, numHits, shapeInput, unk24, unk28, ray, a_broadPhase, a_ray, a_collisionFilter, a_nearObjects, a_hitCollector, a_handle: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,7 +34,19 @@ public:
     virtual float AddBroadPhaseHandle(const hkpBroadPhaseHandle* a_handle, std::int32_t a_castIndex) = 0;  // 01
 };
 
-// Casts one ray at every object the broad phase finds.
+// A ray as a shape sees it; the caster fills it for each shape.
+struct hkpShapeRayCastInput
+{
+    hkVector4                          from;                      // 00
+    hkVector4                          to;                        // 10
+    std::uint32_t                      collisionFilterInfo;       // 20
+    const hkpRayShapeCollectionFilter* rayShapeCollectionFilter;  // 28
+};
+static_assert(sizeof(hkpShapeRayCastInput) == 0x30, "hkpShapeRayCastInput size");
+
+// Casts one ray at every object the broad phase finds. The accepted hkpWorld_b598c0.h, whose functions call castRay, declares
+// this class with the members before 30 unnamed, castRay as sub_140B28060 and the broad phase as a pointer. The two headers do
+// not go together, because the broad phase here is declared in full.
 class hkpWorldRayCaster : public hkpBroadPhaseCastCollector
 {
 public:
@@ -48,7 +61,7 @@ public:
     hkpRayHitCollector*                collector;    // 18
     std::int32_t                       numHits;      // 20
     std::uint32_t                      unk24;        // 24
-    std::uint64_t                      unk28[6];     // 28
-    const hkpRayShapeCollectionFilter* shapeFilter;  // 58
+    std::uint64_t                      unk28;        // 28
+    hkpShapeRayCastInput               shapeInput;   // 30
 };
-static_assert(offsetof(hkpWorldRayCaster, shapeFilter) == 0x58, "shapeFilter offset");
+static_assert(offsetof(hkpWorldRayCaster, shapeInput) == 0x30, "shapeInput offset");

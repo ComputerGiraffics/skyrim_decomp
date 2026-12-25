@@ -62,7 +62,7 @@ public:
 };
 static_assert(sizeof(CompactedGlyphProvider) == 0x40, "CompactedGlyphProvider size");
 
-// A font whose glyphs stay packed in one block of memory.
+// A font whose glyphs stay packed in one block of memory. Partial: other units of the font classes keep their own declarations.
 class GFxFontDataCompactedGfx : public GFxFontBase
 {
 public:

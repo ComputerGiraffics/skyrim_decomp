@@ -57,7 +57,7 @@ struct VectorGlyphParams
 };
 static_assert(sizeof(VectorGlyphParams) == 0x14, "VectorGlyphParams size");
 
-// Owns the cache of rasterized glyphs that the movies of one loader share.
+// Owns the cache of rasterized glyphs that the movies of one loader share. Partial: other units of this class keep their own declaration.
 class GFxFontCacheManager : public GFxState
 {
 public:

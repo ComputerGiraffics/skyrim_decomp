@@ -1,6 +1,7 @@
 // Source exposure: mixed (run-time type information; community headers; sibling decompilation code; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkgpMesh: STANDIN; hkgpMesh_113ffc0.h declares the mesh itself, with its vertices and triangles in hkgpMeshBase
 // hkgpMesh, IConvexOverlap, IConvexShape, TriangleShape: EXE_RTTI
 // getMaxIndex, GetSupportPoint, GetAxisAlignedBounds: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Vertex, Triangle, position, vertices, triangle, unk00, kIndexTag, Dot3, ToFloat, first, second, third, index, a_vector, a_left, a_right, a_direction, a_support, corners, product, value, xy: GUESS(low)

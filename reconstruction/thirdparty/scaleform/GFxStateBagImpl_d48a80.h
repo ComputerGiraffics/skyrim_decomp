@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxStateBagImpl, GFxStateBagImpl::GetStateAddRef, GFxStateBagImpl::GetStatesAddRef: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_lock, GLock, Locker, lock, cs, GFxLogBase, GFxLogConstants, GHashSetBase, TableType, nextInChain, hashValue, value, entryCount, sizeMask, FindIndex, FindIndexCore, Get, IsEmpty, a_count, a_state, a_stateList, a_stateType, a_stateTypes, Entry, entry, index, owningThread, table: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CriticalSection, StateTable, delegate, states, stateLock, anyMissing, a_key, a_index, a_section, EnterCriticalSection, LeaveCriticalSection, debugInfo, i, lockCount, lockSemaphore, recursionCount, spinCount, state: GUESS(low)
+// CriticalSection, StateTable, delegate, states, stateLock, anyMissing, a_key, a_index, E, a_section, EnterCriticalSection, LeaveCriticalSection, debugInfo, i, lockCount, lockSemaphore, recursionCount, spinCount, state: GUESS(low)
 // Adapted body: StateTable::FindIndexCore, FindIndex and Get follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h (MIT), for one element type and checked against the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_b_f4.cpp:338 resembles Locker::Locker (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_b_f4.cpp:339 resembles Locker::~Locker (not opened while drafting; nothing was adapted from it; CC0-1.0)
