@@ -2,7 +2,9 @@
 from collections import Counter
 import json
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -74,6 +76,10 @@ class Attribution(unittest.TestCase):
         self.assertEqual(trend.attribution({'id': fn['id'], 'drafter_model': 'unknown'}, {}, {fn['id']}, source)[0], 'Not reported')
 
 
+# No promisor setting found, also when the checkout running these tests is a filtered clone.
+UNFILTERED = patch.object(trend.subprocess, 'run', return_value=subprocess.CompletedProcess([], 1))
+
+
 class History(unittest.TestCase):
     def test_utc_days_and_adjustments(self):
         def fn(rva, size):
@@ -83,7 +89,7 @@ class History(unittest.TestCase):
             def read(self, rev, path):
                 return json.dumps({'functions': data[rev]}).encode() if path == 'data/progress.json' else None
         log = 'one 2026-01-01T01:00:00+04:00\ntwo 2026-01-01T05:00:00+04:00\nthree 2026-01-02T01:00:00+00:00\n'
-        with patch.object(trend.subprocess, 'check_output', side_effect=['false\n', log]), patch.object(trend, 'generated_members', return_value=set()):
+        with patch.object(trend.subprocess, 'check_output', side_effect=['false\n', log]), UNFILTERED, patch.object(trend, 'generated_members', return_value=set()):
             rows, current = trend.history('HEAD', Blobs())
         self.assertEqual(rows['2025-12-31']['families']['Not reported'], 10)
         self.assertEqual(rows['2026-01-01']['correction_bytes'], 2)
@@ -91,12 +97,58 @@ class History(unittest.TestCase):
         self.assertEqual(rows['2026-01-02']['total_bytes'], 3)
         self.assertEqual(len(current), 1)
 
+    def test_a_resumed_walk_reads_only_new_versions_and_gives_the_same_rows(self):
+        import tempfile
+        def fn(rva, size):
+            return {'id': f'b-0x{rva:x}', 'build_id': 'b', 'rva': rva, 'size': size, 'status': 'matched'}
+        data = {'one': [fn(1, 10)], 'two': [fn(1, 12), fn(2, 3)], 'three': [fn(2, 3)], 'four': [fn(2, 3), fn(4, 7)]}
+        days = {'one': '2026-01-01T01:00:00+00:00', 'two': '2026-01-01T05:00:00+00:00',
+                'three': '2026-01-01T06:00:00+00:00', 'four': '2026-01-02T01:00:00+00:00'}
+        read = []
+        class Blobs:
+            def read(self, rev, path):
+                if path != 'data/progress.json':
+                    return None
+                read.append(rev)
+                return json.dumps({'functions': data[rev]}).encode()
+
+        def walk(revs, checkpoint, generated=(), **kw):
+            read.clear()
+            log = ''.join(f'{r} {days[r]}\n' for r in revs)
+            with patch.object(trend.subprocess, 'check_output', side_effect=['false\n', log]), UNFILTERED, \
+                    patch.object(trend, 'generated_members', return_value=set(generated)), patch('builtins.print'):
+                rows, current = trend.history('HEAD', Blobs(), checkpoint=checkpoint, **kw)
+            return json.dumps(rows, sort_keys=True), current, list(read)
+        every = list(data)
+        data['other'], days['other'] = [fn(9, 1)], days['two']
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'new' / 'history.json'
+            full = walk(every, None)[:2]
+            self.assertEqual(walk(every[:2], path)[2], ['one', 'two'])
+            self.assertEqual(walk(every, path), (*full, ['three', 'four']))
+            self.assertEqual(walk(every, path), (*full, []))
+            # Another history, another attribution list, or a damaged file: count everything again.
+            self.assertEqual(walk(['one', 'other'], path)[2], ['one', 'other'])
+            self.assertEqual(walk(every, path), (*full, every))
+            self.assertEqual(walk(every, path, generated=['b-0x4'])[2], every)
+            path.write_text('{"key": 1')
+            self.assertEqual(walk(every, path), (*full, every))
+            # A walk that must hear every acceptance never starts part-way.
+            self.assertEqual(walk(every, path, on_gap=lambda *a: None)[2], every)
+
     def test_one_tall_day_does_not_set_the_scale(self):
         self.assertLess(trend.chart_limit([100, 120, 5000]), 5000)
 
     def test_shallow_refused(self):
         with patch.object(trend.subprocess, 'check_output', return_value='true\n'):
             with self.assertRaisesRegex(ValueError, 'shallow'):
+                trend.history('HEAD', None)
+
+    def test_a_filtered_clone_is_refused_instead_of_fetching_each_old_file(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(trend, 'ROOT', Path(tmp)):
+            subprocess.run(['git', 'init', '-q', tmp], check=True)
+            subprocess.run(['git', 'config', 'remote.origin.promisor', 'true'], cwd=tmp, check=True)
+            with self.assertRaisesRegex(ValueError, '--filter'):
                 trend.history('HEAD', None)
 
     def test_git_blobs_evicts_previous_revisions_and_skips_caching_large_blobs(self):
