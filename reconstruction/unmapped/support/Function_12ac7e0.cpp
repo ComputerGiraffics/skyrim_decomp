@@ -11,6 +11,7 @@
 namespace
 {
 // Gives a block back to the memory manager.
+// noexcept: it runs from a destructor, where giving memory back must not throw.
 inline void FreeBlock(void* a_block) noexcept
 {
     MemoryManager::Instance().Deallocate(a_block, false);

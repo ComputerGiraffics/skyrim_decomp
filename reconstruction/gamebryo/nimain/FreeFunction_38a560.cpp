@@ -29,6 +29,7 @@ void Function38a560(std::uint32_t a_slot, NiAVObject* object)
                 if (skin) {
                     std::uint16_t slot = static_cast<std::uint16_t>(a_slot);
                     // the callee's own view of the same skin instance
+                    // NOTE: the accepted declaration of 0x21fe10 takes the skin under the stand-in name FlagOwner21fe10
                     FlagOwner21fe10* parts = reinterpret_cast<FlagOwner21fe10*>(skin);
                     Function21fe10(parts, slot, false);
                     Function21fe10(parts, kReplacementOffset + slot, true);

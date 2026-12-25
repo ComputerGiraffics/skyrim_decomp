@@ -26,6 +26,7 @@ public:
     struct Object
     {
         // Destroys the object and frees its memory when asked to; runs from Ref's destructor, so it must not throw.
+        // noexcept: it is called from the destructor of Ref.
         virtual void Destroy(std::uint32_t a_free) noexcept;
 
         // Drops one reference and deletes the object with the last one.
@@ -38,6 +39,7 @@ public:
         }
 
         unsigned char unknown08[0x20];  // 08
+        // volatile: the count is shared between threads and changed only through the interlocked intrinsics
         volatile long refs;             // 28
         unsigned char unknown2C[0x5C];  // 2C
         std::uint8_t  flag88;           // 88

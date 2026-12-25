@@ -17,7 +17,7 @@ void Owner7d8c40::Function7d8c40(BGSSaveGameBuffer* a_buffer)
             RefrPointer17ebe0     refr(handle);
             a_buffer->SaveForm(refr.get(), 0);
         }
-        static_cast<FormIDBuffer7d8c40*>(a_buffer)->SaveFormID(entries[i].form->formID, 0);
+        a_buffer->SaveFormID(entries[i].form->formID, 0);
         std::uint8_t state = entries[i].state;
         if (entries[i].forcer) {
             state = (entries[i].forcer->flags & 1) ? state : 1;

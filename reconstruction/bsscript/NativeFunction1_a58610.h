@@ -13,6 +13,6 @@ class TESObjectREFR;
 
 namespace BSScript
 {
-    // Instantiated in the matching .cpp.
+    // Instantiated once, in the matching .cpp, so that no other file makes its own copy.
     extern template class NativeFunction1<TESObjectREFR, std::uint32_t, TESForm*>;
 }
