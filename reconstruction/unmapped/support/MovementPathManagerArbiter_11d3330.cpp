@@ -3,17 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: adapted from this project's reconstruction of 0x1226d10 (reconstruction/unmapped/support/MovementPlannerArbiter_1226d10.cpp)
 // 0x11d3330 MovementPathManagerArbiter::~MovementPathManagerArbiter
+// Unregister: GUESS(low)
 // CI hash: 0x11d3330 ??1MovementPathManagerArbiter@@UEAA@XZ
 #include "MovementPathManagerArbiter_11d3330.h"
 
-// Removes both of the arbiter's interfaces from the registry under the write lock.
+// Takes the arbiter out of the registry under the write lock.
 MovementPathManagerArbiter::~MovementPathManagerArbiter()
 {
     const BSWriteLockGuard guard(lock);
-    if (registry != nullptr) {
-        registry->RemoveInterface(g_queryInterfaceName);
-        registry->RemoveInterface(g_goalInterfaceName);
-        // NOTE: original clears the pointer here although nothing reads it afterwards.
-        registry = nullptr;
-    }
+    Unregister();
 }

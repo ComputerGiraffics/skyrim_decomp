@@ -3,15 +3,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: adapted from this project's reconstruction of 0x1226d10 (reconstruction/unmapped/support/MovementPlannerArbiter_1226d10.cpp)
 // 0x122ac30 MovementAgentPathFollowerVirtual::~MovementAgentPathFollowerVirtual
+// Unregister: GUESS(low)
 // CI hash: 0x122ac30 ??_GMovementAgentPathFollowerVirtual@@UEAAPEAXI@Z
 #include "MovementAgentPathFollowerVirtual_122ac30.h"
 
-// Removes both of the agent's interfaces from the registry before the members and bases are torn down.
+// Takes the agent out of the registry before the members and bases are torn down.
 MovementAgentPathFollowerVirtual::~MovementAgentPathFollowerVirtual()
 {
-    if (registry != nullptr) {
-        registry->RemoveInterface(g_plannerInterfaceName);
-        registry->RemoveInterface(g_pathManagerInterfaceName);
-        registry = nullptr;
-    }
+    Unregister();
 }

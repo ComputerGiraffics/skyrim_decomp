@@ -2,6 +2,7 @@
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
+// Reset: GUESS(low)
 // Function12e9170, UniquePtr12e9170, Response12e9170, Callback12e9170, Session: GUESS(low) STANDIN
 // TokenText12e9170, a_sessionToken, a_token: GUESS(low); after what the constructor at 0x1373ff0 does with them
 // Request_1373ff0, Client12e9170, Context12e9170, New12e9170, CloneForSession12e9170: GUESS(low) STANDIN
@@ -53,13 +54,17 @@ public:
         a_other.release = nullptr;
     }
 
-    // Frees the owned object, when there is one.
     ~UniquePtr12e9170()
+    {
+        Reset();
+    }
+
+    // Runs the release function, when there is one, and forgets the object.
+    void Reset()
     {
         if (release) {
             release(data);
         }
-        // NOTE: original clears the pointer here although nothing reads it afterwards.
         data = nullptr;
     }
 

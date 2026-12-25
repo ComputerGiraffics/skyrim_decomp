@@ -5,7 +5,7 @@
 // NiControllerSequence_f573e0::Update, AnimState, MORPHSOURCE, SetInterpsWeightAndTime, SetState, Deactivate, GetLastTime, ComputeScaledTime, FindCorrespondingMorphFrame, NI_INFINITY_f573e0, m_uiArraySize, m_pkInterpArray, m_fSeqWeight, m_fFrequency, m_fLastTime, m_fLastScaledTime, m_pkOwner, m_eState, m_fOffset, m_fStartTime, m_fEndTime, m_fDestFrame, m_pkPartnerSequence, ssCurAnimNIdx, spAnimNotesA, usNumNotes, pListener, m_pObject, fTime, fWeight, fEaseSpinner, eState, fEaseOutTime, bTransition, bUpdateInterpolators, bUpdateLastTime, pkSourceSequence, fSourceSequenceTime, apNote: GUESS(low); the sibling's words, in a class named here or with an address added here
 // NiControllerSequence_f573e0, NiObject_f573e0, NiRefObject_f573e0, NiControllerManager_f573e0, NiPointer_f573e0, BSAnimNote_f573e0, BSAnimNoteListener_f573e0, NiBlendInterpolator_f573e0, InterpArrayItem_f573e0, BlendItem_f573e0: STANDIN GUESS(low); partial views of the classes of those names: what the code uses
 // SetItem, ucIndex, ui, kItem, pkBlendInterp, kComputeWeights, m_uFlags, m_ucInterpCount, m_ucSingleIdx, m_fSingleTime, m_fHighSumOfWeights, m_fNextHighSumOfWeights, m_fHighEaseSpinner, m_fWeight, m_fEaseSpinner, m_fUpdateTime, m_pkBlendInterp, m_ucBlendIdx: GUESS(low); names chosen here for the use
-// unk00, unk08, unk0C, unk10, unk19, unk1C, unk28, unk30, unk34, unk38, unk40, unk48, unk54, unk5C, unk7C, unk88, unkA2, unkA4, Unk_00, Unk_02 to Unk_25: GUESS(low); names chosen here: unk and Unk_ names say the place
+// unk00, unk08, unk0C, unk10, unk19, unk1C, unk28, unk30, unk34, unk38, unk40, unk48, unk54, unk5C, unk7C, unk88, unkA2, unkA4, Unk_00 to Unk_24: GUESS(low); names chosen here: unk and Unk_ names say the place
 #pragma once
 
 #include <cstdint>
@@ -19,6 +19,7 @@ class NiRefObject_f573e0
 {
 public:
     virtual void Unk_00();  // 00
+    virtual void Unk_01();  // 01
 
     std::uint64_t unk08;  // 08
 };
@@ -63,7 +64,6 @@ public:
     virtual void Unk_22();  // 22
     virtual void Unk_23();  // 23
     virtual void Unk_24();  // 24
-    virtual void Unk_25();  // 25
 };
 static_assert(sizeof(NiObject_f573e0) == 0x10, "NiObject_f573e0 size");
 
@@ -180,7 +180,7 @@ public:
         MORPHSOURCE
     };
 
-    virtual bool Deactivate(float fEaseOutTime, bool bTransition);  // 26
+    virtual bool Deactivate(float fEaseOutTime, bool bTransition);  // 25
     void Update(float fTime, bool bUpdateInterpolators);
     float FindCorrespondingMorphFrame(NiControllerSequence_f573e0* pkSourceSequence, float fSourceSequenceTime);  // external: 0xf587f0
     float ComputeScaledTime(float fTime, bool bUpdateLastTime);  // external: 0xf58a80

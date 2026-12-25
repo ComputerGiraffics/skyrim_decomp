@@ -2,6 +2,7 @@
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
+// Reset: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x12e3900 Function12e3900
 // CI hash: 0x12e3900 ?Function12e3900@@YA?AVObj12dab80@@_KPEBDAEBVDownloadOptions12e3900@@AEBVCallback12e3900@@@Z

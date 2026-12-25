@@ -7,6 +7,7 @@
 // Adapted bodies: the constructor, from HookedText (unmapped/buffers/HookedText_1268750.h); Append and AppendText, from InlineText13fc280 (reconstruction/unmapped/buffers/InlineText13fc280.cpp).
 // blockSize, copied, heapSize, left, newLength, oldLength: GUESS(low) STANDIN; placeholder names
 // CheckedCopy1421070, Copy: from unmapped/buffers/CheckedCopy1421070.h; InlineTextShared, Reserve1268070, text1acd350: from unmapped/buffers/InlineTextShared.h; GuardedLogEmitters3, Text_1acd380, Wrap141e010, gLogChannel_20d5024: from unmapped/wrappers/GuardedLogEmitters3.h; Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h; Function128c340, Owner128c340: from bssystem/Owner128c340.h; Function128c1a0: from unmapped/support/FreeFunction_128c1a0.h; Function128c360: from unmapped/support/FreeFunction_128c360.h; Function128c380: from unmapped/support/FreeFunction_128c380.h; Function12586a0, Obj12586a0: from unmapped/support/Obj12586a0.h; Function12586e0, Obj12586e0: from unmapped/support/Obj12586e0.h, labelled there
+// CheckFits, a_newLength: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -72,6 +73,12 @@ private:
         }
     }
 
+    // Reports a length that does not fit into the buffer in place.
+    void CheckFits(std::size_t a_newLength)
+    {
+        GuardedLogEmitters3::Wrap141e010(this, a_newLength <= kInlineCapacity, InlineTextShared::text1acd350);
+    }
+
     // Appends a_count characters of a_text, moving the text to the heap once it no longer fits in place.
     void AppendText(const char* a_text, std::size_t a_count)
     {
@@ -82,7 +89,7 @@ private:
         const std::size_t heapSize = heap.capacity();
         const std::size_t oldLength = length;
         if (heapSize == 0 && newLength <= kInlineCapacity) {
-            GuardedLogEmitters3::Wrap141e010(this, newLength <= kInlineCapacity, InlineTextShared::text1acd350);
+            CheckFits(newLength);
             const std::size_t left = Free();
             const std::size_t copied = a_count < left ? a_count : left;
             CheckedCopy1421070::Copy(inlineText + length, copied, a_text, copied);

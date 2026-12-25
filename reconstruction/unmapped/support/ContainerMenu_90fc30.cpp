@@ -7,7 +7,8 @@
 // CI hash: 0x90fc30 ??0ContainerMenu@@QEAA@XZ
 #include "ContainerMenu_90fc30.h"
 
-// Loads the container movie, checks its root property and enables inventory controls.
+// Loads the container movie and, when that works, asks its root for the gift property; then fills the
+// container and starts the gift hook and blur.
 ContainerMenu::ContainerMenu()
     : ptr48(nullptr)
     , ptr50(nullptr)

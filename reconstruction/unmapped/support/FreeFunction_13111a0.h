@@ -2,6 +2,7 @@
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
+// Reset: GUESS(low)
 // Function13111a0, UniquePtr13111a0, Response13111a0, Callback13111a0, Session: GUESS(low) STANDIN
 // a_currencyId: GUESS(low); after the field name that the constructor at 0x139d300 writes it under
 // NoOption13111a0, Request_139d300, Client13111a0, Context13111a0, New13111a0, CloneForSession13111a0: GUESS(low) STANDIN
@@ -50,13 +51,17 @@ public:
         a_other.release = nullptr;
     }
 
-    // Frees the owned object, when there is one.
     ~UniquePtr13111a0()
+    {
+        Reset();
+    }
+
+    // Runs the release function, when there is one, and forgets the object.
+    void Reset()
     {
         if (release) {
             release(data);
         }
-        // NOTE: original clears the pointer here although nothing reads it afterwards.
         data = nullptr;
     }
 
@@ -106,11 +111,15 @@ struct NoOption13111a0
         }
     }
 
-    // Destroys the value, when one is set.
     ~NoOption13111a0()
     {
+        Reset();
+    }
+
+    // Destroys the value, when one is set.
+    void Reset()
+    {
         if (engaged) {
-            // NOTE: original clears the flag here although nothing reads it afterwards.
             engaged = false;
         }
     }

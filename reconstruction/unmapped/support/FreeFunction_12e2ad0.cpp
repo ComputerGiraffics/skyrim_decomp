@@ -19,7 +19,7 @@ Obj13109a0 SendCuratedContent12e2ad0(std::uint64_t a_sessionId, CuratedSettings1
         return FinishWithCode_12da8c0(0x3000000000000, std::move(response));
     }
 
-    const std::uint64_t code = CheckList_12e9ed0(&a_settings.unk008);
+    const std::uint64_t code = CheckList_12e9ed0(a_settings.list);
     if (code != 0) {
         return FinishWithCode_12da8c0(code, std::move(response));
     }

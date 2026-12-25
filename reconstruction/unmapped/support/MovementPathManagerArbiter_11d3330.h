@@ -6,6 +6,7 @@
 // PathFollowerDataPtr, SharedRefPtr: from unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h, labelled there
 // BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 // unk00: GUESS(low) STANDIN; placeholder names
+// Unregister: GUESS(low)
 #pragma once
 #include <cstddef>
 #include "MovementAgentPathFollowerVirtual_122ac30.h"
@@ -70,6 +71,16 @@ class MovementPathManagerArbiter :
 public:
     ~MovementPathManagerArbiter() override;
     // compared: 0x11d3330
+
+    // Takes the arbiter's interfaces out of the registry, when there is one, and forgets the registry.
+    void Unregister()
+    {
+        if (registry != nullptr) {
+            registry->RemoveInterface(g_queryInterfaceName);
+            registry->RemoveInterface(g_goalInterfaceName);
+            registry = nullptr;
+        }
+    }
 
     ArbiterArray        entries;  // 0x28
     InterfaceRegistry*  registry;  // 0x40

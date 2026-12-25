@@ -25,6 +25,7 @@ bool TESObjectANIO::Load(BGSStaticCollectionFile* a_file)
             BGSStaticCollectionScope nameScope;
             BGSStaticCollectionBuffer name(a_file->size, 8);
             char* text = name.data;
+            // BUG: original reads up to 512 bytes whatever the size of the buffer
             a_file->read(text, 512);
             ops->setEditorID(this, text);
         } break;

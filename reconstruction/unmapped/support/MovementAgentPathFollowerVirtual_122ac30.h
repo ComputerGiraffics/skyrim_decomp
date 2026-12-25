@@ -5,6 +5,7 @@
 // g_pathManagerInterfaceName, PathFollowerData, PathFollowerData::refCount, unk04, PathFollowerDataPtr, ptr, unk08, unk38, shared, data, registry, SharedRefPtr: GUESS(low)
 // block, obj: GUESS(low) STANDIN; placeholder names
 // IMovementInterface, InterfaceName, InterfaceRegistry, RefCountedObj, RemoveInterface, g_plannerInterfaceName: from unmapped/support/MovementPlannerArbiter_1226d10.h, labelled there
+// Unregister: GUESS(low)
 #pragma once
 #include <cstddef>
 #include "MovementPlannerArbiter_1226d10.h"
@@ -100,6 +101,16 @@ class MovementAgentPathFollowerVirtual :
 public:
     ~MovementAgentPathFollowerVirtual() override;
     // compared: 0x122ac30 (deleting dtor)
+
+    // Takes the agent's interfaces out of the registry, when there is one, and forgets the registry.
+    void Unregister()
+    {
+        if (registry != nullptr) {
+            registry->RemoveInterface(g_plannerInterfaceName);
+            registry->RemoveInterface(g_pathManagerInterfaceName);
+            registry = nullptr;
+        }
+    }
 
     std::uint8_t        unk38[0x10];  // 0x38
     SharedRefPtr        shared;  // 0x48
