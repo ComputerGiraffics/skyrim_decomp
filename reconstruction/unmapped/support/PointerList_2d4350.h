@@ -18,7 +18,7 @@
 #include "bscore/MemoryManager.h"
 
 // The scratch heap of one thread. Declared again: the merged bscore/BSScrapMap_1edcb0.h has this member too, but
-// together with the hash map templates of its own unit; bscore/ScrapHeapAllocator1d04c0.h and bshavok/bhkRigidBody_10568d0.h
+// together with the hash map templates of its own unit; bscore/ScrapHeap_ce01d0.h, bscore/ScrapHeapAllocator1d04c0.h and bshavok/bhkRigidBody_10568d0.h
 // have it as well, each with the other classes of its unit.
 class ScrapHeap
 {

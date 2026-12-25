@@ -14,7 +14,8 @@ void ProcessLists::Function77eeb0(const BSSoundHandle& a_handle)
     for (std::uint32_t i = 0; i < highActorHandles.size(); ++i) {
         const ActorRefPtr actor(highActorHandles[i]);
         if (actor) {
-            // NOTE: original reads the package through currentProcess before it tests currentProcess for null
+            // NOTE: original reads the package through currentProcess before it tests currentProcess for null, and it tests the package
+            // for null once more after its type, although only a package that is there can have that type
             if ((actor->currentProcess->GetCurrentPackageType() == PACKAGE_PROCEDURE_TYPE::kInGameDialogue &&
                  actor->currentProcess->GetCurrentPackage()) ||
                 (actor->currentProcess && actor->currentProcess->Function6f6ba0(0)->IsValid())) {

@@ -5,7 +5,7 @@
 // pDestination: SYMBOLS(fo4-pdb); as in the merged unit skyrim/ai/BGSProcedureTravelExecState_4884f0.h
 // BGSProcedureTravel::Slot01 to BGSProcedureTravel::Slot0C: GUESS(low); virtual slots whose names are unknown
 // Character, Character::Function6af250, ProcessData: from skyrim_shared/actors/Character_6af250.h, labelled there
-// Unk45c380, Unk45c380::Function45c380, a_index, a_context: STANDIN GUESS(low); the names of the merged unit unmapped/leaves/Unk45c380_45c380.h, which gives the result as a number; declared again for that reason
+// Unk45c380, Unk45c380::Function45c380, a_index, a_context: STANDIN GUESS(low); the names of the merged unit unmapped/leaves/Unk45c380_45c380.h, which gives the result as a number; declared again for that reason, and because the merged BGSProcedureTravel_4880c0.h, whose class gives a pointer to its own record, defines BGSProcedureTravel too
 // TravelParameter, unk00, flags, IsSet, TravelOwner, character, unk08, unk10, TravelContext, owner, execState, parameters, parameter, key, kParameterIndex: STANDIN GUESS(low)
 // BGSProcedureTravelExecState::Function488980, BGSProcedureTravelExecState::Function4893d0, BGSProcedureTravelExecState::Function4899c0, a_flag, flag: GUESS(low)
 // IAIWorldLocation, IProcedureTreeExecState: from skyrim/ai/BGSProcedureWanderExecState_495060.h and the headers it includes, labelled there

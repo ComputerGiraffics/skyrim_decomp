@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: adapted from the merged unit unmapped/support/FreeFunction_eb0570 (the step that puts a block back into its chunk); the search and the locking are written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SmallBlockPool_eb0970, SmallBlockPool_eb0970::ReturnBlock, FindChunk, PushFree, PutBack, Contains, unk40, lock: GUESS(low) STANDIN; the pool of the included FreeFunction_eb0570.h with the lock that the merged 0xeb06b0 sets up
+// SmallBlockPool_eb0970, SmallBlockPool_eb0970::ReturnBlock, FindChunk, PushFree, PutBack, Contains, unk40, lock, unkA8: GUESS(low) STANDIN; the pool of the included FreeFunction_eb0570.h with the lock that the merged 0xeb06b0 sets up
 // SmallBlockPool3281568, SmallBlockPool3281568::ReturnBlock, pools, kPoolCount: GUESS(low) STANDIN; the first two named as in bscore/NiStandardAllocator_eaf820.h, which declares the class without its pools; declared again for that reason
 // EnterCriticalSection, LeaveCriticalSection: OBSERVED; kernel32 imports
 // a_block, a_size, a_section, a_chunk, a_bytes, a_stride, bytes, end, below, above, emptyChunk, last, saved: GUESS(low)

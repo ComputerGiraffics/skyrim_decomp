@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the prefix test, the plugin table test and the list iterator follow the merged FreeFunction_159a550.cpp, FreeFunction_159a3c0.cpp and TESObjectCELL_2be800.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function159a0a0, Function159a260, a_name: GUESS(low)
-// PooledNameList159a0a0, Iterator, at, a_entry, a_other, entries, unk0C, entryCount, unk14, g_listedNames3699bd0: STANDIN GUESS(low); the growable array of pooled strings at 0x3699bd0. The merged unit for 0x159a1b0 declares its first and third member as two separate globals
+// PooledNameList159a0a0, Iterator, at, a_entry, a_other, entries, unk0C, entryCount, unk14, g_listedNames3699bd0: STANDIN GUESS(low); the growable array of pooled strings at 0x3699bd0. The merged Element10a6c0.h and .cpp define it as the BSTArray of bscore/BSTArray_ce0cb0.h, which has no begin, end or empty. The merged unit for 0x159a1b0 declares its first and third member as two separate globals
 // empty, begin, end, capacity: GUESS(low); called as the members of BSTArray in CommonLibSSE-NG, on a stand-in class of our own
 // StartsWithListedPrefix, IsSameName, a_first, a_second, IsOfficialPluginName, isListed, pooledName, listedName, found, i: GUESS(low)
 // BSFixedString, NamePrefixList, gNamePrefixes, gOfficialPluginNames, kOfficialPluginCount, kNotFound: from bscore/BSFixedString.h, FreeFunction_159a550.h and FreeFunction_159a3c0.h, labelled there
