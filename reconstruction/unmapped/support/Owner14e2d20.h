@@ -22,12 +22,12 @@ struct TagSecond14e2d20;
 struct TagThird14e2d20;
 struct TagFourth14e2d20;
 
-// The constructors of these tables are defined with the table template.
-// noinline: the target calls this instance out of line
+// The merged bscore/ScrapTable_14dc2e0.cpp instantiates the constructors of these three tables; this file only uses them.
+// noinline: the merged ScrapTable_14dc2e0.cpp holds this instantiation, the body at 0x14e2a80
 extern template ScrapTableOwner<Tag14e2a80>::ScrapTableOwner();
-// noinline: the target calls this instance out of line
+// noinline: the merged ScrapTable_14dc2e0.cpp holds this instantiation, the body at 0x14e2b00
 extern template ScrapTableOwner<Tag14e2b00>::ScrapTableOwner();
-// noinline: the target calls this instance out of line
+// noinline: the merged ScrapTable_14dc2e0.cpp holds this instantiation, the body at 0x14e2c00
 extern template ScrapTableOwner<Tag14e2c00>::ScrapTableOwner();
 
 // A pointer that starts empty.

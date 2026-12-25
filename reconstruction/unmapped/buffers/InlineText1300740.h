@@ -5,7 +5,7 @@
 // RecordUpdates, CountCharacters_128eb90: from leaves/RecordUpdates.h; LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, Text_1acd328, Text_1acd380, gLogChannel_20d5024: from unmapped/wrappers/NullCheckedLogForwarders.h; CheckedCopy1301770, Copy: from unmapped/buffers/CheckedCopy1301770.h; InlineTextShared, Reserve1268070, text1acd350: from unmapped/buffers/InlineTextShared.h, labelled there
 // Adapted bodies: InlineText1300740::Append and ::AppendText, adapted from 0x1379400 as above
 // a_message, a_ok, a_owner: GUESS(low) STANDIN; placeholder names
-// CheckFits, a_newLength: GUESS(low)
+// CheckFits, AppendInPlace, a_newLength: GUESS(low)
 #pragma once
 
 #include "../wrappers/NullCheckedLogForwarders.h"
@@ -25,6 +25,20 @@ public:
 
     void Append(const char* a_text);
     inline void AppendText(const char* a_text, unsigned __int64 a_count);
+
+    // Appends to the text that stands in place. The caller makes sure that it fits; the check reports a
+    // caller that does not.
+    void AppendInPlace(const char* a_text, unsigned __int64 a_count, unsigned __int64 a_newLength)
+    {
+        CheckFits(a_newLength);
+        unsigned __int64 room = Capacity() - length;
+        if (a_count < room) {
+            room = a_count;
+        }
+        CheckedCopy1301770::Copy(inlineText + length, room, a_text, room);
+        length += room;
+        inlineText[length] = 0;
+    }
 
     char* heapBegin;                       // 00
     char* heapEnd;                         // 08

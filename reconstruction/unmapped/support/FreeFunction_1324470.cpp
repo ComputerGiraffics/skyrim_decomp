@@ -1,31 +1,28 @@
 // Source exposure: mixed (the pinned image listing, its strings and its RTTI).
-// Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
-// Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Reset: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x1324470 Function1324470
-// CI hash: 0x1324470 ?Function1324470@@YA?AVObj131f000@@_KHAEBUExternalIdList1324470@@AEBVCallback1324470@@@Z
+// CI hash: 0x1324470 ?Function1324470@@YA?AVServiceResult@@_KHAEBUExternalIdList1324470@@AEAV?$ResponseFactory@UResponse131f000@@@@@Z
 #include "FreeFunction_1324470.h"
 
-// Submits a new request for a session. The callback gets an error instead when the client is not
-// ready or the session is not known.
-Obj131f000 Function1324470(std::uint64_t a_session, std::int32_t a_service, const ExternalIdList1324470& a_externalIds, const Callback1324470& a_callback)
+// Submits a new request for a session. The caller gets an error response instead when the service is
+// not ready or the session is not known.
+ServiceResult Function1324470(std::uint64_t a_sessionId, std::int32_t a_service, const ExternalIdList1324470& a_externalIds, ResponseFactory<Response131f000>& a_factory)
 {
-    if (!IsReady_12fce70()) {
-        return Fail_131f000(0x1000000000006, a_callback.Clone());
+    if (!IsServiceReady12fce70())
+    {
+        return Response131f000::Fail(ServiceError::kNotReady, a_factory.Create());
     }
 
-    UniquePtr1324470<Response1324470> callback = CloneForSession1324470(a_callback, a_session);
+    ServiceHolder<Response131f000> response = CreateForSession(a_factory, a_sessionId);
 
-    const std::shared_ptr<Session> session = FindSession_13050d0(a_session);
-    if (g_noSession_3358f98 == session) {
-        return Fail_131f000(0x3000000000000, std::move(callback));
+    const std::shared_ptr<ServiceSession> session = FindSession13050d0(a_sessionId);
+    if (g_noSession_3358f98 == session)
+    {
+        return Response131f000::Fail(ServiceError::kNoSession, std::move(response));
     }
 
     const char* const token = Function1305590(session.get());
-    return GetContext_12fc5f0()->client->Submit_13485b0(
-        UniquePtr1324470<Request_13c1fe0>(
-            New1324470<Request_13c1fe0>(token, a_service, a_externalIds, std::move(callback)),
-            &DeleteRequest_131d530));
+    return GetServiceState12fc5f0()->queue->Post13485b0(MakeOperation<Operation131d530>(token, a_service, a_externalIds, std::move(response)));
 }

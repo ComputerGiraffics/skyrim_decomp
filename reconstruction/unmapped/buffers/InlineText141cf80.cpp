@@ -7,12 +7,8 @@
 // CI hash: 0x141cf80 ??0InlineText141cf80@@QEAA@PEBD_K@Z
 #include "InlineText141cf80.h"
 
-// Starts empty, then appends the first characters of the given text.
-InlineText141cf80::InlineText141cf80(const char* a_text, std::size_t a_count) :
-    length(0)
+InlineText141cf80::InlineText141cf80(const char* a_text, std::size_t a_count)
 {
-    inlineText[0] = 0;
-    // NOTE: original clears the heap vector here, although it has only just been constructed empty.
-    heap.clear();
+    Clear();
     Append(a_text, a_count);
 }
