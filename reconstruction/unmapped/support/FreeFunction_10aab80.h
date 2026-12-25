@@ -8,4 +8,7 @@
 
 #include "FreeFunction_10aa910.h"
 
-// The unit adds the instantiation of LoadArray_10aa910 for four-byte elements at 0x10aab80.
+// Replaces a Havok array with the one stored in the stream and returns how many bytes that took. This repeats the
+// declaration of FreeFunction_10aa910.h; the unit adds the instantiation for four-byte elements at 0x10aab80.
+template <class T>
+std::int32_t LoadArray_10aa910(BSStream& a_stream, hkArray<T>& a_array);
