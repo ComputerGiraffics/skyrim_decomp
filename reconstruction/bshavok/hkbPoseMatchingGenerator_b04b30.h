@@ -6,6 +6,9 @@
 // worldFromModelRotation, blendSpeed, minSpeedToSwitch, minSwitchTimeNoError, minSwitchTimeFullError: OBSERVED; member names and types in the image's reflection data of the class
 // startPlayingEventId, startMatchingEventId, rootBoneIndex, otherBoneIndex, anotherBoneIndex, pelvisIndex, mode: OBSERVED; member names and types in the image's reflection data of the class
 // currentMatch, bestMatch, timeSinceBetterMatch, error, resetCurrentMatchLocalTime, poseMatchingUtility: OBSERVED; member names and types in the image's reflection data of the class
+// a_rhs: GUESS(low)
+// hkbBlenderGenerator: from bshavok/hkbBlenderGenerator.h, labelled there
+// hkVector4: from bshavok/hkVector4.h, labelled there
 // hkbPoseMatchingUtility: GUESS(low); only pointed to here, named after the member that holds it
 // hkbPoseMatchingGenerator::hkbPoseMatchingGenerator (copy constructor): GUESS(low); reconstructed in hkbPoseMatchingGenerator_b04210.cpp
 #pragma once
@@ -19,7 +22,9 @@ class hkbPoseMatchingUtility;
 class hkbPoseMatchingGenerator : public hkbBlenderGenerator
 {
 public:
-    // Havok is built without exceptions, so nothing is undone when the constructor runs.
+    // noexcept: Havok is built without exceptions, so nothing is undone when the constructor runs.
+    // Copies the generator: the settings, from worldFromModelRotation through mode, are taken over as one block and
+    // the state of the matching starts afresh.
     hkbPoseMatchingGenerator(const hkbPoseMatchingGenerator& a_rhs) noexcept;
 
     hkbPoseMatchingGenerator* Clone() const;
