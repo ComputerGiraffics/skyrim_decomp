@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names through the included header; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling source f4_decomp, through GFxLoaderImpl_df69b0; the pinned image listing).
 // Code origin: adapted from the merged unit thirdparty/scaleform/GFxLoaderImpl_df69b0 (the removal from the task list); the rest is from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxTask, GFxLoaderTask, GFxLoadStates: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -6,7 +6,8 @@
 // GFxTask::~GFxTask, GFxLoaderTask::~GFxLoaderTask, GRefCountImplCore::~GRefCountImplCore, GRefCountImpl, GRefCountImpl::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GRefCountImpl is declared in the included header
 // GRefCountImplCore: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxLoaderImpl, GLock: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included header
-// loader, refCount, unk0C, unk10, guard: GUESS(low)
+// LoadProcessNode, LoadProcesses, LoadProcessesLock, g_globalHeap3275ae0: from GFxLoaderImpl_df69b0.h, labelled there
+// loader, refCount, unk0C, unk10, guard, node: GUESS(low)
 #pragma once
 
 #include <cstddef>
