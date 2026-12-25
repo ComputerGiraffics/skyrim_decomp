@@ -4,7 +4,7 @@
 // TweenMenu: EXE_RTTI
 // BSTArray: from bscore/BSTArray_73c7e0.h, labelled there
 // TweenMenu::CreateMenu, TweenMenu::items, TweenMenu::pointer48, TweenMenuItem: GUESS(low)
-// TweenMenuItem::fileHash, TweenMenuItem::fileName: COMMUNITY(CommonLibSSE-NG)
+// TweenMenuItem::fileHash, TweenMenuItem::fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: TweenMenu::CreateMenu and TweenMenu::TweenMenu, adapted from 0x92bbe0 as above
 // compared: 0x989000
 // a_ptr, a_size: GUESS(low) STANDIN; placeholder names

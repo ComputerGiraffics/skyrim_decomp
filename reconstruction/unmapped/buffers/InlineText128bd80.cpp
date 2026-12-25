@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h and the included headers; declarations of unmapped/support/FreeFunction_128bf80.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h and the included headers; declarations of unmapped/support/FreeFunction_128bf80.h, unmapped/support/FreeFunction_128c380.h, unmapped/support/Obj12586a0.h and unmapped/support/Obj12586e0.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x13e00b0 (unmapped/buffers/InlineText13e00b0.cpp) and 0x1270e50 (unmapped/buffers/InlineText1270e50.cpp).
 // Adapted bodies: InlineText128bd80::Append and AppendText, from unmapped/buffers/InlineText13e00b0.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
@@ -6,7 +6,7 @@
 // 0x128bd80 InlineText128bd80::Append
 // CI hash: 0x128bd80 ?Append@InlineText128bd80@@QEAAXPEBD_K@Z
 // AppendInPlace: GUESS(low)
-// LogFilter_1258690, LogSinkEn_12584b0, kWarningLevel, gLogLevels_20d4ff0, gLogChannel_20d5024, Text_1acd380, Text_1acd328, gUnk3351380, Obj12586a0, Function12586a0, Obj12586e0, Function12586e0: from unmapped/support/FreeFunction_128bf80.h and the headers it includes, labelled there
+// LogFilter_1258690, LogSinkEn_12584b0, kWarningLevel, gLogLevels_20d4ff0: from unmapped/support/FreeFunction_128bf80.h; gLogChannel_20d5024, Text_1acd380, Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h; gUnk3351380: from unmapped/support/FreeFunction_128c380.h; Obj12586a0, Function12586a0: from unmapped/support/Obj12586a0.h; Obj12586e0, Function12586e0: from unmapped/support/Obj12586e0.h, labelled there
 // INLINETEXT_WARN: GUESS(low)
 // heapSize, oldLength, newLength, room: GUESS(low) STANDIN; placeholder names
 #include "InlineText128bd80.h"

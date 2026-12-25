@@ -14,6 +14,6 @@
 class Owner5f7d50 : public BNETRequester::ResponseQueue
 {
 public:
-    // Queues the response to a finished request.
+    // Builds a response that only reports the result of a request and puts it in the queue of waiting responses.
     void Function5f7d50(const BNETRequester::Request& a_request, std::uint32_t a_result);  // compared: 0x5f7d50
 };

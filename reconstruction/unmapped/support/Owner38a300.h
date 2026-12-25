@@ -41,7 +41,7 @@ public:
         FormID id;    // 00
     };
 
-    // Resolves the six stored form IDs.
+    // Resolves the stored form IDs of the part unless its data is already initialized.
     void Function38a300(BGSBodyPartData* a_data);  // compared: 0x38a300
 
     std::uint8_t           unknown00[0x88];
