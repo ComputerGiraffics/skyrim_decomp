@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; sibling game-code declarations; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's RTTI; sibling game-code declarations; sibling source f3_decomp, cited for a resemblance only; sibling source f4_decomp, only named by the origin check; the pinned image listing).
 // Code origin: written from the pinned image listing; the list type extends the merged header bscore/BSSimpleList_2409f0.h, itself adapted from the sibling cited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSimpleList::AddHead, BSSimpleList::~BSSimpleList (fo4-private@1b765c70 src/BSCore/BSSimpleList.h:112, :66), through bscore/BSSimpleList_2409f0.h and bscore/BSSimpleList_14c550.h

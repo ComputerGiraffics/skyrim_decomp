@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; CrashLogger PDB names; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's RTTI; CrashLogger PDB names; sibling source f3_decomp, cited for a resemblance only; sibling source f4_decomp, only named by the origin check; the pinned image listing).
 // Code origin: written from the pinned image listing; the form-id steps follow the merged unit unmapped/support/TESObjectLIGH_273fb0, the component bases the merged unit skyrim_shared/magic/IngredientItem_14ee00.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the shape of TESObjectLIGH::InitItemImpl (unmapped/support/TESObjectLIGH_273fb0.cpp of this repository); TestBit as in skyrim_shared/magic/ScrollItem_154940.h of this repository

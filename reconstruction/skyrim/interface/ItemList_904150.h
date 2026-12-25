@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f4_decomp, only named by the origin check; the pinned image listing).
 // Code origin: written from the pinned image listing; the GFxValue members follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: GFxValue::GetType, IsNumber, IsDisplayObject, GetNumber, GetMember and the destructor, after the members of the same names (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:550-821, MIT); ItemList::GetSelectedItem, after ItemList::GetSelectedItem (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/I/ItemList.cpp:7, MIT); BSTArray::operator[], after BSTArray::operator[] (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469, MIT)
