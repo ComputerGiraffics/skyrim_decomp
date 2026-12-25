@@ -75,8 +75,7 @@ struct TextView145f040
 };
 static_assert(sizeof(TextView145f040) == 0x10, "TextView145f040 size");
 
-// The same without a copy constructor of its own. guess: that the third text of a request is of another class than the first two; the
-// image copies it as a whole and the others member by member.
+// The same without a copy constructor of its own. guess: that the third text of a request is of another class than the first two.
 struct PlainView145f040
 {
     const char* text;    // 00

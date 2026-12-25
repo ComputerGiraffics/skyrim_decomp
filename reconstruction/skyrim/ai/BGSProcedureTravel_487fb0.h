@@ -18,8 +18,7 @@
 
 #include "BGSProcedureWanderExecState_495060.h"
 
-// Declared again: the merged Character_6af250.h fills its unknown ranges with padding members, which the code rules refuse in a unit that
-// includes it.
+// Declared again: the merged Character_6af250.h fills its unknown ranges with padding members, of which none is needed here.
 class Character
 {
 public:

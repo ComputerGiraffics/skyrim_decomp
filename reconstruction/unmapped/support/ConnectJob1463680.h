@@ -36,7 +36,7 @@ public:
     virtual bool Slot06();                     // 06, 0x1465ef0
 
     std::shared_ptr<SocketInterface1463680> socket;      // 018
-    InlineText_12dc0e0<0x80>                host{ L"" };  // 028; guess: empty until it is set
+    InlineText_12dc0e0<0x80>                host{ L"" };  // 028; a default for the empty constructor only
     std::uint16_t                           port;        // 148
     void*                                   queue;       // 150, guess: the queue the callback goes to
     bnet::UniquePtr<bnet::BaseCallback>     callback;    // 158

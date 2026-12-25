@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: the two steps follow the merged units FreeFunction_cfb190 (filling the event) and BSInputEventQueue_cfb510 (appending it); written against the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Declared again: the queues in BSInputEventQueue_cfb3f0.h, BSInputEventQueue_cfb510.h and BSInputEventQueue_cfb5d0.h have no typed member for these events, and the record in FreeFunction_cfb190.h has no link member.
 // Vector_cfb190, Color_cfb190: from FreeFunction_cfb190.h, labelled there
 // BSInputEventQueue: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again for the reason above

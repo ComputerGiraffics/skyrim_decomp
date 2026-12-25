@@ -41,7 +41,7 @@ struct ReplyHandler1387b30
     {
         if (!a_reply.source) {
             if (!Function128c360(gLogChannel_20d5044, kPlainLevel)) {
-                // The merged declaration returns an unsigned number, but the image compares the level as a signed one.
+                // The merged declaration returns an unsigned number; the level is compared as a signed one.
                 if (Function128c380() && static_cast<std::int32_t>(Owner128c340::Function128c340(gLogChannel_20d5044)) <= kPlainLevel) {
                     Obj131a540::Function131a540(kPlainLevel, g_text1afe1d0);
                 }

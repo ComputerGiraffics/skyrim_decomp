@@ -4,7 +4,7 @@
 // Adapted bodies: the copy constructor, a member-wise copy as in the merged Function1378800 (CC0-1.0)
 // Settings1378360, a_other, unk00, unk08, unk10, url, headers, first, second, third, fourth: GUESS(low) STANDIN; what a request is sent with. The merged Record_1378800 is the kind that has a pointer in place of the address
 // Url13e5900, begin, end, capacityEnd, length, text, unkFC0, unkFC1: GUESS(low) STANDIN; presumably the class of the merged Url in Url_13e5b80.h, which declares neither a copy constructor nor a destructor
-// HeaderList13772d0, Header13762f0, HeaderText13762f0, TextList1377230, TextList1377230::Entry, name, value, count, inPlace, entries: GUESS(low) STANDIN; the layouts come from the copy constructors at 0x13772d0, 0x13762f0 and 0x1377230. The merged FreeFunction_1378800.h has the two lists as Block_1378800 and Part_1378800, with bytes only
+// HeaderList13772d0, Header13762f0, HeaderText13762f0, TextList1377230, TextList1377230::Entry, name, value, count, inPlace, entries: GUESS(low) STANDIN; the layouts come from the copy constructors at 0x13772d0, 0x13762f0 and 0x1377230. The merged FreeFunction_1378800.h has the two lists as Block_1378800 and Part_1378800, with bytes only, and the merged FreeFunction_1377230.h has a view of the text list without a copy constructor
 #pragma once
 
 #include <cstddef>

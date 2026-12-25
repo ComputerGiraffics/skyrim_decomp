@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: the two steps follow the merged units FreeFunction_cfb190 (filling the event) and BSInputEventQueue_cfb510 (appending it); written against the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xcfb6f0 BSInputEventQueue::Functioncfb6f0
-// Adapted bodies: QueuedEventcfb6f0::Fill follows Functioncfb190 in reconstruction/unmapped/support/FreeFunction_cfb190.cpp, the append step BSInputEventQueue::EnqueueThumbstickEvent in reconstruction/unmapped/support/BSInputEventQueue_cfb510.cpp (both CC0-1.0)
+// Adapted bodies: QueuedEventcfb6f0::Fill follows Functioncfb190 in reconstruction/unmapped/support/FreeFunction_cfb190.cpp (CC0-1.0), the append step BSInputEventQueue::EnqueueThumbstickEvent in reconstruction/unmapped/support/BSInputEventQueue_cfb510.cpp (MIT)
 #include "BSInputEventQueue_cfb6f0.h"
 
 // Fills the next free event of this kind and appends it to the queue; does nothing when both are in use.

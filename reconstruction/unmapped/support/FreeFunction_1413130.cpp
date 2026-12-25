@@ -7,7 +7,7 @@
 #include "FreeFunction_1413130.h"
 
 // Returns the text for a value from 1 to 19 and a common text for any other.
-// Case 11 is listed after case 13, which is the order that the image shows.
+// NOTE: original lists case 11 after case 13.
 const char* Function1413130(std::int32_t a_value)
 {
     switch (a_value) {

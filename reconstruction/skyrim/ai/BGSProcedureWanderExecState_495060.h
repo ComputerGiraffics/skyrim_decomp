@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the body follows the merged unit skyrim/ai/BGSProcedureFlightGrabExecState_46e340 and, for the location, skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0 of open pull request 4603 (commit b1d25081d4, same contributor, MIT), whose IAIWorldLocation and Function639b90 are used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureWanderExecState: EXE_RTTI STANDIN; the compared function is slot 6 of the vftable
-// BGSProcedureWanderExecState::SaveGame, location, unk10, unk14, pathRequest, unk20, hasLocation, stream, request, out, a_buffer, a_context: GUESS(low)
+// BGSProcedureWanderExecState::SaveGame, location, unk10, unk14, pathRequest, unk20, hasLocation, stream, request, SaveRequest, a_stream, a_request, a_buffer, a_context: GUESS(low)
 // IAIWorldLocation: EXE_RTTI STANDIN; that this member is one is a guess from the slots it calls
 // IAIWorldLocation::GetTypeName, IAIWorldLocation::SaveGame: GUESS(low); slots 0x13 and 0x14, the second as in the merged unit skyrim/ai/BGSAIWorldLocationRefRadius_448760.h
 // IAIWorldLocation::Slot01 to IAIWorldLocation::Slot12: GUESS(low); virtual slots whose names are unknown
