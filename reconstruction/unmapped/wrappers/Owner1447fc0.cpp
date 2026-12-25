@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; community function boundaries).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries).
 // Code origin: adapted from this project's reconstruction of 0x13ed8a0 (reconstruction/unmapped/wrappers/JsonFieldExtractors1.cpp).
+// Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: Owner1447fc0::Function1447fc0, adapted from this project's reconstruction of 0x13ed8a0 (reconstruction/unmapped/wrappers/JsonFieldExtractors1.cpp).
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x1447fc0 Owner1447fc0::Function1447fc0

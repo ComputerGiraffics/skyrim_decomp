@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; community function boundaries; unmapped/wrappers/JsonFieldExtractors1.h labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries; unmapped/wrappers/JsonFieldExtractors1.h labelled there).
 // Code origin: adapted from this project's reconstruction of 0x13ed8a0 (reconstruction/unmapped/wrappers/JsonFieldExtractors1.cpp).
+// Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Owner1447fc0, Owner1447fc0::Function1447fc0, JsonLookup_13e6ad0: GUESS(low)
 // kTicksPerSecond, kLookupMissingField, kLookupTypeMismatch, kFieldTypeError, kFieldLookupError: GUESS(low)
 // doc, key, out, quietErr, quietMissing, rc, reader, seconds: GUESS(low) STANDIN; placeholder names
