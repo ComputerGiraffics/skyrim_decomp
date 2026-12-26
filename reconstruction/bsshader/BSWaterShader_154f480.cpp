@@ -38,7 +38,7 @@ void BSWaterShader::RestoreGeometry(BSRenderPass*, std::uint32_t)
     if ((current & kDepthMask) == kDepthRead && g_shadowState.psResourceViews[kDepthTextureSlot] == g_renderer.data.depthStencils[kPOST_ZPREPASS_COPY].depthSRV) {
         g_shadowState.psResourceViews[kDepthTextureSlot] = nullptr;
         g_shadowState.psResourceModifiedBits |= 1u << kDepthTextureSlot;
-        g_shadowState.stateUpdateFlags |= RendererShadowState::DIRTY_RENDERTARGET;
+        g_shadowState.unknown00 |= RendererShadowState::DIRTY_RENDERTARGET;
         g_renderer.data.readOnlyDepth = false;
     }
     g_shadowState.SetDepthMode(kDefaultDepthMode);

@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSGraphics, Renderer, KillWindow, UpdateRenderTargetsAndStates: CRASHLOGGER_PDB(59818@2026.10.24)
 // RendererWindow, RenderTargetData, DepthStencilData, RendererData, hWnd, swapChain, renderView, resourceView, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, renderWindows, renderTargets, depthStencils, data, readOnlyDepth: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RendererShadowState, stateUpdateFlags, depthStencilDepthMode, depthStencilDepthModePrevious, depthStencilStencilMode, stencilRef, rasterStateDepthBiasMode, DIRTY_RENDERTARGET, DIRTY_DEPTH_MODE, DIRTY_DEPTH_STENCILREF_MODE, DIRTY_RASTER_DEPTH_BIAS: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// RendererShadowState, depthStencilDepthMode, depthStencilDepthModePrevious, depthStencilStencilMode, stencilRef, rasterStateDepthBiasMode, DIRTY_RENDERTARGET, DIRTY_DEPTH_MODE, DIRTY_DEPTH_STENCILREF_MODE, DIRTY_RASTER_DEPTH_BIAS: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // SetDepthMode, SetStencilMode, SetDepthBiasMode, SetTexture, unknown98, unknownA4, unknown23, g_renderer, a_mode, a_slot, a_stencilRef, a_texture: GUESS(low)
 // IUnknown, IDXGISwapChain, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, ID3D11DeviceContext, g_rendererContext, g_shadowState, psResourceModifiedBits, psSamplerModifiedBits, textureAddressMode, textureFilterMode, psResourceViews, unknown00, unknown08, unknown0C, unknown20, unknown40, unknown13C: GUESS(low) STANDIN
 #pragma once
@@ -141,9 +141,9 @@ namespace BSGraphics
             if (depthStencilDepthMode != a_mode) {
                 depthStencilDepthMode = a_mode;
                 if (depthStencilDepthModePrevious != a_mode) {
-                    stateUpdateFlags |= DIRTY_DEPTH_MODE;
+                    unknown00 |= DIRTY_DEPTH_MODE;
                 } else {
-                    stateUpdateFlags &= ~DIRTY_DEPTH_MODE;
+                    unknown00 &= ~DIRTY_DEPTH_MODE;
                 }
             }
         }
@@ -152,7 +152,7 @@ namespace BSGraphics
         void SetStencilMode(std::uint32_t a_mode, std::uint32_t a_stencilRef)
         {
             if (depthStencilStencilMode != a_mode || stencilRef != a_stencilRef) {
-                stateUpdateFlags |= DIRTY_DEPTH_STENCILREF_MODE;
+                unknown00 |= DIRTY_DEPTH_STENCILREF_MODE;
                 depthStencilStencilMode = a_mode;
                 stencilRef = a_stencilRef;
             }
@@ -163,7 +163,7 @@ namespace BSGraphics
         {
             if (rasterStateDepthBiasMode != a_mode) {
                 rasterStateDepthBiasMode = a_mode;
-                stateUpdateFlags |= DIRTY_RASTER_DEPTH_BIAS;
+                unknown00 |= DIRTY_RASTER_DEPTH_BIAS;
             }
         }
 
@@ -176,7 +176,7 @@ namespace BSGraphics
             }
         }
 
-        std::uint32_t             stateUpdateFlags;        // 000
+        std::uint32_t             unknown00;               // 000; the flags of the states that changed
         std::uint32_t             psResourceModifiedBits;  // 004
         std::uint32_t             psSamplerModifiedBits;   // 008
         std::uint8_t              unknown0C[0x7C];         // 00C
