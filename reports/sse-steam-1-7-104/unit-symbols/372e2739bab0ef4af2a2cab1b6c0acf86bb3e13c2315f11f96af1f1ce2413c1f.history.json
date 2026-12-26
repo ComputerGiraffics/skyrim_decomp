@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/372e2739bab0ef4af2a2cab1b6c0acf86bb3e13c2315f11f96af1f1ce2413c1f.json",
+  "versions": [
+    {
+      "sha256": "372e2739bab0ef4af2a2cab1b6c0acf86bb3e13c2315f11f96af1f1ce2413c1f",
+      "base": null,
+      "added": [
+        "__xmm@000000000000000f0000000000000000",
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "?fanWriteFgFile@@YA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IIPEAY01$$CBV?$FR2MatrixVTC@M@@@Z",
+        "?kCoordinateMark@@3QBDB",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "??0FutBinaryFileC@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "?Create@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "?Function15a4a70@@YA_NAEAVFutBinaryFileC@@IIIIAEBV?$FR2MatrixVTC@M@@111@Z",
+        "??1FutBinaryFileC@@UEAA@XZ",
+        "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}
