@@ -2,14 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkBlendCollisionObject: EXE_RTTI
-// AddBodyToWorld, bhkBlendCollisionObject::unk28, bhkBlendCollisionObject::world, NiRTTI_bhkRigidBody, IsBipedLayer, CastToRigidBody: GUESS(low)
+// AddBodyToWorld, bhkBlendCollisionObject::unk28, bhkBlendCollisionObject::world, IsBipedLayer: GUESS(low)
 // kBiped, kDeadBip, kBipedNoCC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none
 #pragma once
 
 #include "NiAVObject_1054aa0.h"
-
-extern const NiRTTILink NiRTTI_bhkRigidBody;  // rva: 0x3337678
 
 // A partial view; only the members used here are named.
 class bhkBlendCollisionObject : public bhkCollisionObject

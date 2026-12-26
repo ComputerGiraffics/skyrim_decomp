@@ -43,6 +43,7 @@
 // hkpRigidBody::removeReference: SYMBOLS(tesv-2013-map)
 // CFilter, CFilter::GetLayer: SYMBOLS(tesv-2013-map)
 // GetCollisionFilter, GetFilterLayer, IsKeptOutOfWorld, IsInWorld, IsMoving, IsMovingMotionType, GetCollidableRW, AddConstraintsToWorld: GUESS(low)
+// bhkWorld::Slot32, bhkWorld::Slot33, bhkWorld::Slot34, bhkWorld::AddSceneObject, a_object, a_arg2, a_arg3, a_filter, a_arg5: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -62,6 +63,8 @@
 #include "hkpWorldObject_b5dc00.h"
 
 class bhkWorld;
+class NiAVObject;
+class ahkpWorld;
 class hkMatrix3;
 struct bhkWorldObjectCinfo;
 class hkpShape;
@@ -481,78 +484,6 @@ public:
 
 extern hkError* g_hkError;  // rva: 0x325a898
 
-// A partial view of bhkWorld, the engine's world reached through ahkpWorld::userData; only its lock is used here.
-class bhkWorld
-{
-public:
-    void LockForRead();     // callee at 0x104fca0
-    void UnlockForRead();   // callee at 0x104fcc0
-    void LockForWrite();    // callee at 0x104fce0
-    void UnlockForWrite();  // callee at 0x104fd00
-};
-
-// A partial view of ahkpWorld: only the pointer back to the engine's world is named.
-class ahkpWorld
-{
-public:
-    std::uint8_t unk000[0x430];  // 000
-    bhkWorld*    userData;       // 430
-    std::uint64_t unk438;        // 438
-};
-static_assert(offsetof(ahkpWorld, userData) == 0x430, "ahkpWorld userData offset");
-
-enum class WorldLockMode : std::uint32_t
-{
-    kRead = 0,
-    kWrite = 1,
-    kReleased = 2
-};
-
-// Holds a Havok world's lock for the length of a scope; a null world is not locked.
-class WorldLock
-{
-public:
-    WorldLock(ahkpWorld* a_world, WorldLockMode a_mode) : world(a_world), mode(a_mode)
-    {
-        if (world) {
-            bhkWorld* owner = world->userData;
-            if (mode == WorldLockMode::kRead) {
-                if (owner) {
-                    owner->LockForRead();
-                }
-            } else {
-                if (owner) {
-                    owner->LockForWrite();
-                }
-            }
-        }
-    }
-
-    // The out-of-line copy is the matched function at 0x1b3060 (unmapped/support/Obj1b3060.cpp).
-    ~WorldLock()
-    {
-        if (world) {
-            bhkWorld* owner = world->userData;
-            if (mode == WorldLockMode::kRead) {
-                if (owner) {
-                    owner->UnlockForRead();
-                }
-            } else {
-                if (owner) {
-                    owner->UnlockForWrite();
-                }
-            }
-            world = nullptr;
-            mode = WorldLockMode::kReleased;
-        }
-    }
-
-private:
-    ahkpWorld*    world;  // 00
-    WorldLockMode mode;   // 08
-};
-static_assert(sizeof(WorldLock) == 0x10, "WorldLock size");
-
 class NiBinaryStream
 {
 public:
@@ -632,6 +563,21 @@ public:
     virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
     virtual void AdjustRefCount(bool a_increment);                   // 26
 
+    void IncRefCount()
+    {
+        // Reference counts are shared between engine threads.
+        _InterlockedIncrement(reinterpret_cast<long*>(&_refCount));
+    }
+
+    void DecRefCount()
+    {
+        // Reference counts are shared between engine threads.
+        const long count = _InterlockedDecrement(reinterpret_cast<long*>(&_refCount));
+        if (count == 0) {
+            DeleteThis();
+        }
+    }
+
     hkReferencedObject* referencedObject;  // 10
 };
 static_assert(offsetof(bhkRefObject, referencedObject) == 0x10, "bhkRefObject referencedObject offset");
@@ -663,6 +609,84 @@ public:
     bhkCinfo* cinfo;  // 18
 };
 static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
+
+// A partial view of bhkWorld, the engine's world reached through ahkpWorld::userData.
+class bhkWorld : public bhkSerializable
+{
+public:
+    void LockForRead();     // callee at 0x104fca0
+    void UnlockForRead();   // callee at 0x104fcc0
+    void LockForWrite();    // callee at 0x104fce0
+    void UnlockForWrite();  // callee at 0x104fd00
+
+    virtual void Slot32();  // 32
+    virtual void Slot33();  // 33
+    virtual void Slot34();  // 34
+    // Takes a scene object's collision into this world; the flags and the filter are passed on unread here.
+    virtual void AddSceneObject(NiAVObject* a_object, bool a_arg2, bool a_arg3, std::uint32_t a_filter, bool a_arg5);  // 35, callee at 0x104c2f0
+};
+
+// A partial view of ahkpWorld: only the pointer back to the engine's world is named.
+class ahkpWorld
+{
+public:
+    std::uint8_t unk000[0x430];  // 000
+    bhkWorld*    userData;       // 430
+    std::uint64_t unk438;        // 438
+};
+static_assert(offsetof(ahkpWorld, userData) == 0x430, "ahkpWorld userData offset");
+
+enum class WorldLockMode : std::uint32_t
+{
+    kRead = 0,
+    kWrite = 1,
+    kReleased = 2
+};
+
+// Holds a Havok world's lock for the length of a scope; a null world is not locked.
+class WorldLock
+{
+public:
+    WorldLock(ahkpWorld* a_world, WorldLockMode a_mode) : world(a_world), mode(a_mode)
+    {
+        if (world) {
+            bhkWorld* owner = world->userData;
+            if (mode == WorldLockMode::kRead) {
+                if (owner) {
+                    owner->LockForRead();
+                }
+            } else {
+                if (owner) {
+                    owner->LockForWrite();
+                }
+            }
+        }
+    }
+
+    // The out-of-line copy is the matched function at 0x1b3060 (unmapped/support/Obj1b3060.cpp).
+    ~WorldLock()
+    {
+        if (world) {
+            bhkWorld* owner = world->userData;
+            if (mode == WorldLockMode::kRead) {
+                if (owner) {
+                    owner->UnlockForRead();
+                }
+            } else {
+                if (owner) {
+                    owner->UnlockForWrite();
+                }
+            }
+            world = nullptr;
+            mode = WorldLockMode::kReleased;
+        }
+    }
+
+private:
+    ahkpWorld*    world;  // 00
+    WorldLockMode mode;   // 08
+};
+static_assert(sizeof(WorldLock) == 0x10, "WorldLock size");
 
 class bhkWorldObject : public bhkSerializable
 {
@@ -713,21 +737,6 @@ public:
     void CopyConstraintCinfo(hkConstraintCinfo* a_info);                    // callee at 0x1092320
 
     static std::uint32_t objectCount;
-
-    void IncRefCount()
-    {
-        // Reference counts are shared between engine threads.
-        _InterlockedIncrement(reinterpret_cast<long*>(&_refCount));
-    }
-
-    void DecRefCount()
-    {
-        // Reference counts are shared between engine threads.
-        const long count = _InterlockedDecrement(reinterpret_cast<long*>(&_refCount));
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
 };
 
 // The counted constraints attached to a body.
