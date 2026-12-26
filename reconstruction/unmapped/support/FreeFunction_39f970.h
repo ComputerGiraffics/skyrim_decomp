@@ -20,6 +20,14 @@
 #include "bsscript/BSTScatterTableBase_1f440.h"
 #include "bsscript/BSTScatterTableBase_1f450.h"
 #include "bsscript/BSTScatterTableBase_1f460.h"
+#include "bsscript/Key3a2860.h"
+#include "bsscript/Key3a2920.h"
+#include "bsscript/Key3a29e0.h"
+#include "bsscript/Key3a2aa0.h"
+#include "bsscript/Key3a2b60.h"
+#include "bsscript/Key3a2c20.h"
+#include "bsscript/Key3a2ce0.h"
+#include "bsscript/Key3a2da0.h"
 
 // Gives a block of table entries back to the heap that it came from.
 inline void FreeTableEntries_39f970(void* a_entries)

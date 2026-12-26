@@ -5,12 +5,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_e_f2.cpp:333
 // 0xf46170 NiCapsuleSphereIntersector::ComputeContactInformation
 // CI hash: 0xf46170 ?ComputeContactInformation@NiCapsuleSphereIntersector@@UEAAXAEBVNiPoint3@@0@Z
-// closestPoint, sphereCenter, a_velocity0, a_velocity1, g_unitZ20ced68: GUESS(low)
-// NiCapsuleSphereIntersector, ComputeContactInformation, m_pkCapsule, m_pkSphere, m_fParameter, NiPoint3, Unitize, m_eIntersectionType, IT_CONTACT, m_fContactTime, m_kContactNormal, m_kContactPoint, GetCenter, m_fRadius, GetCapsule, m_kSegment, GetPoint: from gamebryo/nimain/NiCapsuleSphereIntersector_f463e0.h, gamebryo/nimain/NiIntersector_f43710.h, gamebryo/nimain/NiSphereBV_f3c440.h, gamebryo/nimain/NiPoint3_f23b90.h, gamebryo/nimain/NiBoundingVolume_f3a140.h, labelled there
+// Labels: NiCapsuleSphereIntersector_f46170.h.
 // Adapted bodies: the function follows the cited one of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
-#include "NiCapsuleSphereIntersector_f463e0.h"
-
-extern const NiPoint3 g_unitZ20ced68;  // data at 0x20ced68
+#include "NiCapsuleSphereIntersector_f46170.h"
 
 // Volumes that touch in flight are first moved on to the contact time: the normal points from the capsule's segment to
 // the sphere, and the contact lies on the capsule's surface. For volumes that overlap from the start the contact is
