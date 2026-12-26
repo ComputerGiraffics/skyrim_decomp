@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the copy steps of the list adapted from repository unit 0x5fa200 (unmapped/support/FreeFunction_5fa200); the rest original, from the pinned image listing.
 // TailAnimationGraphManagerHolder_556e70, WeaponAnimationGraphManagerHolder_556e70: GUESS(low) STANDIN; partial views of TailAnimationGraphManagerHolder and WeaponAnimationGraphManagerHolder (gamebryo/nianimation/TailAnimationGraphManagerHolder_556fa0.h), classes the image's type information names, which lack their constructors and the list
-// GraphList556e70, Element, Append, Elements, ConstructItems, graphs, unk08, unk0C, unk10, a_source, a_graphs, a_value, a_start, a_count, functor, value, index, item, i: GUESS(low)
+// GraphList556e70, Element, Append, Elements, GraphList556e70::ConstructItems, graphs, unk08, unk0C, unk10, a_source, a_graphs, a_value, a_start, a_count, functor, value, index, item, i: GUESS(low)
 // IAnimationGraphManagerHolder: from gamebryo/nianimation/IAnimationGraphManagerHolder.h, labelled there
 // ListStorage_5fa200, ListSize_5fa200, Allocate_ce09f0, AppendIndex, data, capacity: GUESS(low); from unmapped/support/FreeFunction_5fa200.h, labelled there
 // array_reserve, BSTArrayAllocatorFunctor, size: EXE_RTTI; from unmapped/represented/BSTArrayReserve.h, labelled there

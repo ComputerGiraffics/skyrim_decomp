@@ -4,7 +4,7 @@
 // BSParticleSystemManager_fef9d0: GUESS(low) STANDIN; partial view of BSParticleSystemManager (gamebryo/niparticle/BSParticleSystemManager_ff02a0.h), a class the image's type information names, which lacks this function and these members; that the function belongs to it is a guess, made because it takes the same lock
 // g_sceneGraphLock332e310: GUESS(low); as repository unit 0xff02a0 names it, not yet defined in this repository
 // Sleep: OBSERVED
-// SpinLockfef9d0, SpinGuardfef9d0, Childfef9d0, Entryfef9d0, EntryArrayfef9d0, g_entryLock332e318, Add, AddToEntry, ChildAt, Attach, Lock, Unlock, Size, At, kListContextfef9d0, held, lock, objects, index, children, childCount, entries, unk000, unk122, unk18, a_lock, a_index, a_object, guard, spin, context, child, i: GUESS(low)
+// SpinLockfef9d0, SpinGuardfef9d0, Childfef9d0, Entryfef9d0, EntryArrayfef9d0, g_entryLock332e318, BSParticleSystemManager_fef9d0::Add, AddToEntry, ChildAt, Attach, Lock, Unlock, Size, At, kListContextfef9d0, held, lock, objects, index, children, childCount, entries, unk000, unk122, unk18, a_lock, a_index, a_object, guard, spin, context, child, i: GUESS(low)
 // List6b7650, Append: GUESS(low); from unmapped/support/List6b7650.h, labelled there
 // BSTArray, BSTArrayHeapAllocator, iSize, QBuffer: EXE_RTTI; from bscore/BSTArray_3aa130.h, labelled there
 // BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard: GUESS(low); from bscore/BSReadWriteLock.h, labelled there
