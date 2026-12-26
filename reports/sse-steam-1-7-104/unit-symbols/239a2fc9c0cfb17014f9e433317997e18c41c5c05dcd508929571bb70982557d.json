@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0GFxFontDataCompactedGfx@@QEAA@XZ": {
+      "rva": 14777808,
+      "size": 99
+    },
+    "??_7GRefCountImplCore@@6B@": {
+      "rva": 26145680,
+      "size": null
+    },
+    "??_7GFxFontDataCompactedGfx@@6B@": {
+      "rva": 27517056,
+      "size": null
+    },
+    "??_7CompactedGlyphProvider@@6B@": {
+      "rva": 27517048,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0GFxFontDataCompactedGfx@@QEAA@XZ",
+        "rva": "0xe17dd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GRefCountImplCore@@6B@",
+        "rva": "0x18ef390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GFxFontDataCompactedGfx@@6B@",
+        "rva": "0x1a3e080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7CompactedGlyphProvider@@6B@",
+        "rva": "0x1a3e078",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

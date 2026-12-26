@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/36ef6da9a67e2ea3d73fc7cf3af5944581bb73e1c3192e4029a2419a0f4509ab.json",
+  "versions": [
+    {
+      "sha256": "36ef6da9a67e2ea3d73fc7cf3af5944581bb73e1c3192e4029a2419a0f4509ab",
+      "base": null,
+      "added": [
+        "?GetTriangleCount@StripPart_10e68b0@@QEBAHXZ"
+      ]
+    }
+  ]
+}

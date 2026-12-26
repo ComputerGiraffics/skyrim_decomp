@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9432a0986df003085646890710d793a9915f18ee73a2c64fdb2a98c8693bea27.json",
+  "versions": [
+    {
+      "sha256": "9432a0986df003085646890710d793a9915f18ee73a2c64fdb2a98c8693bea27",
+      "base": null,
+      "added": [
+        "?CollectConnected_bac450@@YAXPEBUConstraintArray_bac450@@PEAXPEAUPtrArray_bac450@@PEAU1@@Z",
+        "?g_heapAlloc_bac450@@3UAllocator_bac450@@A",
+        "?GrowArray_bac450@@YAXPEAUAllocator_bac450@@PEAXH@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/22f67355b3d26ebb3f35ac80ba20f72aae7e2e361d9b9ec54dd272e656b088c4.json",
+  "versions": [
+    {
+      "sha256": "22f67355b3d26ebb3f35ac80ba20f72aae7e2e361d9b9ec54dd272e656b088c4",
+      "base": null,
+      "added": [
+        "?IsSlower@@YA_NAEBUVelocityRecord_10a2880@@0@Z"
+      ]
+    }
+  ]
+}

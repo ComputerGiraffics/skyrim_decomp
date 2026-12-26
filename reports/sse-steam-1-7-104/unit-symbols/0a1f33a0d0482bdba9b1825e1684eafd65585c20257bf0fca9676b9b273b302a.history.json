@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0a1f33a0d0482bdba9b1825e1684eafd65585c20257bf0fca9676b9b273b302a.json",
+  "versions": [
+    {
+      "sha256": "0a1f33a0d0482bdba9b1825e1684eafd65585c20257bf0fca9676b9b273b302a",
+      "base": null,
+      "added": [
+        "?getModelSpaceScale@hkaSkeletonUtils@@SAXAEBVhkaSkeleton_bf2d40@@PEBUhkQsTransform@@HAEAUhkVector4@@@Z",
+        "?g_vector19ba680@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

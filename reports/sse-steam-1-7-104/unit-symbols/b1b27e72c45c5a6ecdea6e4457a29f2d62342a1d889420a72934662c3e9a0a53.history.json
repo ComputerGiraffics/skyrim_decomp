@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b1b27e72c45c5a6ecdea6e4457a29f2d62342a1d889420a72934662c3e9a0a53.json",
+  "versions": [
+    {
+      "sha256": "b1b27e72c45c5a6ecdea6e4457a29f2d62342a1d889420a72934662c3e9a0a53",
+      "base": null,
+      "added": [
+        "?CastRay@HkpObj_11272a0@@QEAAXPEBURayInput_11272a0@@PEAUCollector_11272a0@@PEAUSubCollector_11272a0@@@Z",
+        "??_7SubCollector_11272a0@@6B@",
+        "?Callback_11272a0@@YAXXZ",
+        "?g_callback_11272a0@@3P6AXXZEA"
+      ]
+    }
+  ]
+}

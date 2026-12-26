@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ResetNodes@BehaviorReset_b2bdf0@@QEAAXXZ": {
+      "rva": 11714032,
+      "size": 234
+    },
+    "?CollectNodes_b2bdf0@@YAXPEAXPEAVBehaviorReset_b2bdf0@@HPEAUNodeInfoArray_b2bdf0@@0@Z": {
+      "rva": 11466528,
+      "size": null
+    },
+    "?g_registry_b2bdf0@@3PEAVRegistryHost_b2bdf0@@EA": {
+      "rva": 52825968,
+      "size": null
+    },
+    "?g_targetClass_b2bdf0@@3UClassDesc_b2bdf0@@B": {
+      "rva": 52809520,
+      "size": null
+    },
+    "?IsSuperClass@ClassDesc_b2bdf0@@QEBA?AUBool_b2bdf0@@PEBU1@@Z": {
+      "rva": 11212576,
+      "size": null
+    },
+    "?Reset@Node_b2bdf0@@QEAAXXZ": {
+      "rva": 11442352,
+      "size": null
+    },
+    "?g_heapAlloc_b2bdf0@@3UAllocStorage_b2bdf0@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ResetNodes@BehaviorReset_b2bdf0@@QEAAXXZ",
+        "rva": "0xb2bdf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectNodes_b2bdf0@@YAXPEAXPEAVBehaviorReset_b2bdf0@@HPEAUNodeInfoArray_b2bdf0@@0@Z",
+        "rva": "0xaef720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_registry_b2bdf0@@3PEAVRegistryHost_b2bdf0@@EA",
+        "rva": "0x3260f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_targetClass_b2bdf0@@3UClassDesc_b2bdf0@@B",
+        "rva": "0x325cf30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsSuperClass@ClassDesc_b2bdf0@@QEBA?AUBool_b2bdf0@@PEBU1@@Z",
+        "rva": "0xab1720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reset@Node_b2bdf0@@QEAAXXZ",
+        "rva": "0xae98b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heapAlloc_b2bdf0@@3UAllocStorage_b2bdf0@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

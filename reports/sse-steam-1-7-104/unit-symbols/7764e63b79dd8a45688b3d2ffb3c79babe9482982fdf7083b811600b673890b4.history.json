@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7764e63b79dd8a45688b3d2ffb3c79babe9482982fdf7083b811600b673890b4.json",
+  "versions": [
+    {
+      "sha256": "7764e63b79dd8a45688b3d2ffb3c79babe9482982fdf7083b811600b673890b4",
+      "base": null,
+      "added": [
+        "?GetMemoryStats@bhkThreadMemorySource_10e24d0@@UEAAXPEAUMemoryStats@@@Z",
+        "?g_name20d2f00@@3PEBDEB"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7decab821b2a5821074e86c05c904a60bb710f10f7254c636e549020d277194.json",
+  "versions": [
+    {
+      "sha256": "f7decab821b2a5821074e86c05c904a60bb710f10f7254c636e549020d277194",
+      "base": null,
+      "added": [
+        "?TransferConstraints@HkpObj_b61910@@QEAAXPEAUEntity_b61910@@PEAUConstraintList_b61910@@H@Z",
+        "?GetConstraints_b61910@@YAPEAUConstraintArray_b61910@@PEAUCollidableOwner_b61910@@@Z",
+        "?GetOwnerIsland_b61910@@YAPEAUIsland_b61910@@PEAUConstraint_b61910@@PEAU1@1@Z",
+        "?RemoveConstraint_b61910@@YAXPEAUConstraintList_b61910@@PEAUConstraint_b61910@@@Z",
+        "?AddConstraint_b61910@@YAXPEAUHkpObj_b61910@@PEAUConstraint_b61910@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/321e0458225b838d16fb7330f23dc06614943de15f41e6f9cb24a88603160c4c.json",
+  "versions": [
+    {
+      "sha256": "321e0458225b838d16fb7330f23dc06614943de15f41e6f9cb24a88603160c4c",
+      "base": null,
+      "added": [
+        "?ClampWholeValue445450@@YAHHH@Z",
+        "?g_list219dec8@@3PEAVActorValueList@@EA",
+        "__real@42c80000",
+        "__real@3f800000",
+        "__real@41200000"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1feea25f16cf2aa3bd3a177afb864f4e38f07e016aba4e22738fa6d164869173.json",
+  "versions": [
+    {
+      "sha256": "1feea25f16cf2aa3bd3a177afb864f4e38f07e016aba4e22738fa6d164869173",
+      "base": null,
+      "added": [
+        "??$NewOperation@VOperationByExternalId_130fb00@@UExternalIdList13115a0@@AEB_N@@YAPEAVOperationByExternalId_130fb00@@AEBV?$shared_ptr@VServiceSession@@@std@@AEBUExternalIdList13115a0@@AEB_N$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z",
+        "??$NewOperation@VOperationByExternalId_130fb00@@UExternalIdList13115a0@@UOptionalFlag_130fb00@@@@YAPEAVOperationByExternalId_130fb00@@AEBV?$shared_ptr@VServiceSession@@@std@@AEBUExternalIdList13115a0@@$$QEAUOptionalFlag_130fb00@@$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z",
+        "??$NewOperation@VOperationById_130fb00@@UCurrencyIdList1311a20@@AEB_N@@YAPEAVOperationById_130fb00@@AEBV?$shared_ptr@VServiceSession@@@std@@AEBUCurrencyIdList1311a20@@AEB_N$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??0OperationByExternalId_130fb00@@QEAA@V?$shared_ptr@VServiceSession@@@std@@UExternalIdList13115a0@@UOptionalFlag_130fb00@@$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z",
+        "??0OperationById_130fb00@@QEAA@V?$shared_ptr@VServiceSession@@@std@@UCurrencyIdList1311a20@@UOptionalFlag_130fb00@@$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z"
+      ]
+    }
+  ]
+}

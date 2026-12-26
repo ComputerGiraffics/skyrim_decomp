@@ -1825,6 +1825,61 @@ class FollowUpTests(Base):
             self.assertEqual(contrib.fold_case_includes([exact], root, ['reconstruction/forms/X.h'], []), [exact])
         self.assertFalse(contrib.same_file(exact, other / 'X.h'))
 
+    def test_case_folded_include_on_linux_accepts_nonexistent_lower_case_closure_path(self):
+        root = self.tmp / 'Projects' / 'repo'
+        (root / 'reconstruction/forms').mkdir(parents=True)
+        (root / 'reconstruction/forms/X.h').write_text('// closure file\n')
+        lowered = str(self.tmp / 'projects' / 'repo' / 'reconstruction/forms/X.h')
+        if os.path.lexists(lowered):
+            self.skipTest('case-insensitive file system: lowered path exists')
+        repo_files = []
+        with unittest.mock.patch.object(contrib.sys, 'platform', 'linux'):
+            rest = contrib.fold_case_includes([lowered], root, ['reconstruction/forms/X.h'], repo_files)
+        self.assertEqual(rest, [])
+        self.assertEqual(repo_files, ['reconstruction/forms/X.h'])
+        # Still rejected on darwin when samefile fails, and when the closure file itself is missing.
+        with unittest.mock.patch.object(contrib.sys, 'platform', 'darwin'):
+            self.assertEqual(contrib.fold_case_includes([lowered], root, ['reconstruction/forms/X.h'], []), [lowered])
+        missing_lowered = str(self.tmp / 'projects' / 'repo' / 'reconstruction/forms/Missing.h')
+        with unittest.mock.patch.object(contrib.sys, 'platform', 'linux'):
+            self.assertEqual(
+                contrib.fold_case_includes([missing_lowered], root, ['reconstruction/forms/Missing.h'], []),
+                [missing_lowered],
+            )
+
+    def test_compile_unit_folds_a_lower_cased_closure_include_on_linux(self):
+        root = (self.tmp / 'Unit-Repo').resolve()
+        (root / 'reconstruction/forms').mkdir(parents=True)
+        (root / 'reconstruction/forms/Unit.cpp').write_text('#include "Head.h"\n')
+        (root / 'reconstruction/forms/Head.h').write_text('#pragma once\n')
+        (root / 'recipe.json').write_text(json.dumps({'flags': ['/O2']}))
+        ctx = contrib.Ctx(repo=root, platform='linux', env={}, interactive=False)
+
+        def compile_with(name):
+            printed = (root / 'reconstruction/forms').as_posix().lower() + '/' + name
+
+            def run(command, **_options):
+                Path(next(word[3:] for word in command if word.startswith('/Fo'))).write_bytes(b'object')
+                return subprocess.CompletedProcess(command, 0, f'Note: including file: {printed}\n', '')
+            with unittest.mock.patch.object(ctx, 'run', run):
+                return contrib.compile_unit(ctx, root, 'reconstruction/forms/Unit.cpp', 'recipe.json', root / 'out',
+                                            dict(status='override', command=['cl']))
+        self.assertIn('reconstruction/forms/Head.h', compile_with('head.h')['closure'])
+        with self.assertRaisesRegex(contrib.Stop, 'outside the repository'):
+            compile_with('other.h')
+
+    def test_redaction_ignores_case_and_wine_backslashes_on_linux(self):
+        repo = self.tmp / 'Some-Repo'
+        lowered = repo.as_posix().lower() + '/reconstruction/x.h'
+        for text in (lowered, 'z:' + lowered.replace('/', '\\')):
+            ctx = contrib.Ctx(repo=repo, platform='linux', env={}, interactive=False)
+            ctx.redact = True
+            scrubbed = ctx.scrub(f'opened {text}')
+            self.assertIn('<repo>', scrubbed)
+            self.assertNotIn('some-repo', scrubbed.lower())
+        # A path outside every private one is left alone.
+        self.assertEqual(ctx.scrub('opened /opt/msvc/include/x.h'), 'opened /opt/msvc/include/x.h')
+
     def test_manifest_hash_mismatch_stops_before_any_licence_or_download(self):
         pins = contrib.recipe_constants(ROOT)
         work = self.private / 'toolchain-work' / 'msvc-wine' / '.git'
