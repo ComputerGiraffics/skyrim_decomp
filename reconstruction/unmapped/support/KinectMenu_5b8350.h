@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB class name; compared function from the pinned image).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// KinectMenu, IMenu, uiMovie, depthPriority, menuFlags, inputContext, KinectMenu::sub_14053BBA0: CRASHLOGGER_PDB(59818@2026.10.24)
-// AddEventSink, CreateMenu, a_size, a_ptr: GUESS(low)
+// KinectMenu, IMenu, uiMovie, depthPriority, menuFlags, inputContext: CRASHLOGGER_PDB(59818@2026.10.24)
+// AddEventSink, CreateMenu, KinectMenu::Function5b8620, a_size, a_ptr: GUESS(low)
 // MenuMovieView, KinectEventSink, KinectEventSource, KinectEventManager, KinectObjectInterface, KinectGFxValue, g_kinectEventManager, unk00, unk08, unk0C, unk19, unk24, eventSource, objectInterface, type, value, root, RemoveEventSink, ObjectRelease, IsManagedValue: GUESS(low)
 #pragma once
 
@@ -61,7 +61,7 @@ public:
 
 struct KinectGFxValue
 {
-    // Starts out as the undefined value, with every member cleared.
+    // Starts out as the undefined value: no object interface and type 0. The value itself is left as it is.
     KinectGFxValue() : objectInterface(nullptr), type(0) {}
 
     inline bool IsManagedValue() const
@@ -90,15 +90,15 @@ class KinectMenu : public IMenu, public KinectEventSink
 {
 public:
     // Loads the movie, sets the menu up and starts listening; the body stands in KinectMenu_5b8b10.h.
-    KinectMenu();
+    inline KinectMenu();
     ~KinectMenu() override;  // compared: 0x5b8350
 
     // Menus live on the Scaleform heap.
-    static void* operator new(std::size_t a_size);
-    static void  operator delete(void* a_ptr);  // declared only
+    static inline void* operator new(std::size_t a_size);
+    static void         operator delete(void* a_ptr);  // declared only; no compared function calls it
 
-    void               sub_14053BBA0();  // callee at 0x5b8620, declared only
-    static KinectMenu* CreateMenu();     // compared: 0x5b8b10
+    void               Function5b8620();  // callee at 0x5b8620, named as in unmapped/support/KinectMenu_5b8620.h; declared only
+    static KinectMenu* CreateMenu();      // compared: 0x5b8b10
 
 
     KinectGFxValue root;  // 38

@@ -17,6 +17,7 @@
 
 #include "../../bscore/BSTArray_ce0a20.h"
 
+#include <cstddef>
 #include <cstdint>
 
 extern "C" __declspec(dllimport) std::int32_t __stdcall ResetEvent(void* a_event);
@@ -58,3 +59,5 @@ class JobListLocal_ebe4f0
     std::uint8_t unkCC[0xd0 - 0xcc];
     std::uint32_t uiFlags;
 };
+static_assert(offsetof(JobListLocal_ebe4f0, hDoneEvent) == 0x68, "JobListLocal_ebe4f0::hDoneEvent offset");
+static_assert(offsetof(JobListLocal_ebe4f0, uiFlags) == 0xD0, "JobListLocal_ebe4f0::uiFlags offset");

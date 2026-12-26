@@ -12,6 +12,7 @@
 void Functionbedf10(Object_bedf10* apArg1, void* apArg2, void* apArg3, int apArg4)
 {
     if (apArg1->value84 == 0) {
+        // NOTE: original passes apArg2 twice.
         Object2_bedf10* result = Functiona9f100(apArg2, apArg2, apArg3, apArg4);
         void* first = result->pointer00;
         Object2_bedf10* second = Functiona9f0e0(apArg3);

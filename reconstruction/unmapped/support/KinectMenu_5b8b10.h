@@ -5,7 +5,7 @@
 // ScaleModeType::kNoBorder, GetVariable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_scaleformManager369b060, g_kinectMovieName, g_kinectRootPath, kMenuFlags, kDepthPriority, kMenuMemoryContext, a_value, a_path: GUESS(low)
 // MenuMovieView, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10: GUESS(low); the Unk_ names say the slot
-// KinectMenu, IMenu, KinectGFxValue, KinectEventSource, g_kinectEventManager, uiMovie, root, menuFlags, depthPriority, sub_14053BBA0, eventSource, AddEventSink, a_size: from KinectMenu_5b8350.h, labelled there
+// KinectMenu, IMenu, KinectGFxValue, KinectEventSource, g_kinectEventManager, uiMovie, root, menuFlags, depthPriority, Function5b8620, eventSource, AddEventSink, a_size: from KinectMenu_5b8350.h, labelled there
 // GMemory, pGlobalHeap, Alloc: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #pragma once
@@ -71,7 +71,7 @@ inline KinectMenu::KinectMenu()
     }
     menuFlags = kMenuFlags;
     depthPriority = kDepthPriority;
-    sub_14053BBA0();
+    Function5b8620();
     g_kinectEventManager->eventSource.AddEventSink(this);
 }
 
