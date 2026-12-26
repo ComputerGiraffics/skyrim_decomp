@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddConstraint@AhkpWorld_b55940@@QEAAPEAVConstraintInstance_b55940@@PEAV2@@Z": {
+      "rva": 11884864,
+      "size": 275
+    },
+    "?QueueOperation@AhkpWorld_b55940@@QEAAXPEBUWorldOp_b55940@@@Z": {
+      "rva": 11911808,
+      "size": null
+    },
+    "?Validate@ConstraintInstance_b55940@@QEAAXXZ": {
+      "rva": 11944768,
+      "size": null
+    },
+    "?AddConstraintInternal@AhkpWorld_b55940@@QEAAPEAVConstraintInstance_b55940@@PEAV2@H@Z": {
+      "rva": 11921792,
+      "size": null
+    },
+    "?AddAction@AhkpWorld_b55940@@QEAAXPEAUConstraintOwner_b55940@@@Z": {
+      "rva": 11885568,
+      "size": null
+    },
+    "?ExecutePendingOperations@AhkpWorld_b55940@@QEAAXXZ": {
+      "rva": 11912160,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddConstraint@AhkpWorld_b55940@@QEAAPEAVConstraintInstance_b55940@@PEAV2@@Z",
+        "rva": "0xb55940",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueOperation@AhkpWorld_b55940@@QEAAXPEBUWorldOp_b55940@@@Z",
+        "rva": "0xb5c280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Validate@ConstraintInstance_b55940@@QEAAXXZ",
+        "rva": "0xb64340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddConstraintInternal@AhkpWorld_b55940@@QEAAPEAVConstraintInstance_b55940@@PEAV2@H@Z",
+        "rva": "0xb5e980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddAction@AhkpWorld_b55940@@QEAAXPEAUConstraintOwner_b55940@@@Z",
+        "rva": "0xb55c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingOperations@AhkpWorld_b55940@@QEAAXXZ",
+        "rva": "0xb5c3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4a6ce2461ebc21b4848b0d918f61a5bbad19e4fd267187a348335705ae52e078.json",
+  "versions": [
+    {
+      "sha256": "4a6ce2461ebc21b4848b0d918f61a5bbad19e4fd267187a348335705ae52e078",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Clone@MouseSpringAction_b9a110@@QEBAPEAV1@AEBUPtrArray_b9a110@@0@Z",
+        "?gMemoryRouterSlot_b9a110@@3IA",
+        "??0MouseSpringAction_b9a110@@QEAA@PEAX@Z",
+        "?gAllocator_b9a110@@3VAllocator_b9a110@@A"
+      ]
+    }
+  ]
+}

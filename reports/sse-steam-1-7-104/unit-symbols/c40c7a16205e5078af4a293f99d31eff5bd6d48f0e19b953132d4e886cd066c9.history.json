@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c40c7a16205e5078af4a293f99d31eff5bd6d48f0e19b953132d4e886cd066c9.json",
+  "versions": [
+    {
+      "sha256": "c40c7a16205e5078af4a293f99d31eff5bd6d48f0e19b953132d4e886cd066c9",
+      "base": null,
+      "added": [
+        "?VisitMembers@MemberVisitor_aa91c0@@QEBAXPEAXHPEAUVisitor_aa91c0@@@Z",
+        "?VisitField33_aa91c0@@YAXPEAUVisitor_aa91c0@@PEBDPEAX@Z",
+        "?VisitString_aa91c0@@YAXPEBUMemberVisitor_aa91c0@@PEBDPEAUVisitor_aa91c0@@@Z",
+        "?GetClass@MemberVisitor_aa91c0@@QEBAPEBUClassInfo_aa91c0@@XZ",
+        "?VisitStructArray_aa91c0@@YAXPEBDPEBUClassInfo_aa91c0@@PEAXHPEAUVisitor_aa91c0@@@Z",
+        "?LookupTypeName_aa91c0@@YAPEBDPEAXPEBUClassInfo_aa91c0@@@Z",
+        "?VisitPointer_aa91c0@@YAXPEBDPEAXPEBUClassInfo_aa91c0@@PEAUVisitor_aa91c0@@@Z"
+      ]
+    }
+  ]
+}

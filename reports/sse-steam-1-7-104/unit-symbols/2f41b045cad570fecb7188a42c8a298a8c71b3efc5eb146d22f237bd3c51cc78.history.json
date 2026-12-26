@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2f41b045cad570fecb7188a42c8a298a8c71b3efc5eb146d22f237bd3c51cc78.json",
+  "versions": [
+    {
+      "sha256": "2f41b045cad570fecb7188a42c8a298a8c71b3efc5eb146d22f237bd3c51cc78",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?ProcessJob@KdTreeBuildJob_1127720@@SAHPEAXPEAUKdTreeJob_1127720@@@Z",
+        "?gMonitorTlsIndex_1127720@@3IA",
+        "?gTimerBegin_1127720@@3QBDB",
+        "??0CollidableMediator_1127720@@QEAA@PEAUPtrArray_1127720@@H@Z",
+        "?BuildTree@CollidableMediator_1127720@@QEAAXHHPEAX@Z",
+        "?PopNextJob_1127720@@YAHPEAXPEAUKdTreeJob_1127720@@1H@Z",
+        "??_7MediatorBase_1127720@@6B@",
+        "?gAllocator_1127720@@3VAllocator_1127720@@A",
+        "?gTimerEnd_1127720@@3QBDB"
+      ]
+    }
+  ]
+}

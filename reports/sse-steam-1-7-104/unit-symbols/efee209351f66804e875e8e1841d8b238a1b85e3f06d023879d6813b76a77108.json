@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ScaleAndTranslatePoints_11196a0@@YAXAEAUVecArray_11196a0@@AEBUFloat3_11196a0@@AEBT__m128@@@Z": {
+      "rva": 17929888,
+      "size": 305
+    },
+    "?g_zeroTriplet_11196a0@@3PAMA": {
+      "rva": 26977904,
+      "size": null
+    },
+    "?Matrix3Mul_11196a0@@YAXPEAUMatrix3_11196a0@@PEBU1@@Z": {
+      "rva": 11186592,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ScaleAndTranslatePoints_11196a0@@YAXAEAUVecArray_11196a0@@AEBUFloat3_11196a0@@AEBT__m128@@@Z",
+        "rva": "0x11196a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroTriplet_11196a0@@3PAMA",
+        "rva": "0x19ba670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Matrix3Mul_11196a0@@YAXPEAUMatrix3_11196a0@@PEBU1@@Z",
+        "rva": "0xaab1a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

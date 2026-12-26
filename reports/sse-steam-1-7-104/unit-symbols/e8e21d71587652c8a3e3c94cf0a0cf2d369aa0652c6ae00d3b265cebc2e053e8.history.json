@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e8e21d71587652c8a3e3c94cf0a0cf2d369aa0652c6ae00d3b265cebc2e053e8.json",
+  "versions": [
+    {
+      "sha256": "e8e21d71587652c8a3e3c94cf0a0cf2d369aa0652c6ae00d3b265cebc2e053e8",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "??0HkPlatformObjectWriter_cb9ff0@@QEAA@AEBULayout_cb9ff0@@PEAVCache_cb9ff0@@UWriterFlags_cb9ff0@@@Z",
+        "??_7HkPlatformObjectWriter_cb9ff0@@6B@",
+        "?gMemoryRouterTlsSlot_cb9ff0@@3KA",
+        "?gHostLayout_cb9ff0@@3ULayout_cb9ff0@@A",
+        "?CopyLayout_cb9ff0@@YAXPEAULayout_cb9ff0@@AEBU1@@Z",
+        "?Construct@ObjectCopier_cb9ff0@@SAPEAV1@PEAV1@AEBULayout_cb9ff0@@1UWriterFlags_cb9ff0@@@Z",
+        "?GetLayout@HkPlatformObjectWriter_cb9ff0@@QEBAAEBULayout_cb9ff0@@XZ",
+        "?AddReference@RefObj_cb9ff0@@QEBAXXZ",
+        "??0Cache_cb9ff0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

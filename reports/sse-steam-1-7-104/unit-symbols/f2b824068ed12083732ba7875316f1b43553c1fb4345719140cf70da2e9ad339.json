@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetAnimationBinding@DefaultAnimationControl_bfd590@@QEAAXPEAUAnimationBinding_bfd590@@@Z": {
+      "rva": 12572048,
+      "size": 308
+    },
+    "?gAllocator_bfd590@@3UAllocator_bfd590@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?Reserve_bfd590@@YAXAEAUAllocator_bfd590@@PEAUByteArray_bfd590@@HH@Z": {
+      "rva": 11155184,
+      "size": null
+    },
+    "?MemSet_bfd590@@YAXPEAXHH@Z": {
+      "rva": 11165584,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetAnimationBinding@DefaultAnimationControl_bfd590@@QEAAXPEAUAnimationBinding_bfd590@@@Z",
+        "rva": "0xbfd590",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gAllocator_bfd590@@3UAllocator_bfd590@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve_bfd590@@YAXAEAUAllocator_bfd590@@PEAUByteArray_bfd590@@HH@Z",
+        "rva": "0xaa36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MemSet_bfd590@@YAXPEAXHH@Z",
+        "rva": "0xaa5f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

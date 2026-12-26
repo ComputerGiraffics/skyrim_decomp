@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc68a3f2ca69ec78d532c1a7684262a484223a3e14471d56f9d9d94536d1ebac.json",
+  "versions": [
+    {
+      "sha256": "dc68a3f2ca69ec78d532c1a7684262a484223a3e14471d56f9d9d94536d1ebac",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "??_GGFxMovieDefImpl_d7d300@@UEAAPEAXI@Z",
+        "??_7GFxMovieDefImpl_d7d300@@6BMovieDefBase_d7d300@@@",
+        "??_7GFxMovieDefImpl_d7d300@@6BStateBagBase_d7d300@@@",
+        "?Lock_d7d300@@YAXPEAX@Z",
+        "?Cleanup_d7d300@@YAXPEAX@Z",
+        "?Unlock_d7d300@@YAXPEAX@Z",
+        "?ReleaseRef_d7d300@@YAXPEAX@Z",
+        "??_7StateBagBase_d7d300@@6B@",
+        "??_7MovieDefBase_d7d300@@6B@",
+        "?g_globalHeap_d7d300@@3PEAVMemoryHeap_d7d300@@EA",
+        "?__global_delete@@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}
