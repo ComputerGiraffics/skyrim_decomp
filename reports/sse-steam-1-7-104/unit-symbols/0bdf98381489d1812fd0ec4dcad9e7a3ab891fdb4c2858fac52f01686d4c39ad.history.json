@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0bdf98381489d1812fd0ec4dcad9e7a3ab891fdb4c2858fac52f01686d4c39ad.json",
+  "versions": [
+    {
+      "sha256": "0bdf98381489d1812fd0ec4dcad9e7a3ab891fdb4c2858fac52f01686d4c39ad",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?castRay@hkpWorldRayCaster@@QEAAXAEBVhkpBroadPhase@@AEBUhkpWorldRayCastInput@@PEBVhkpCollisionFilter@@PEBDAEAVhkpRayHitCollector@@@Z",
+        "?g_hkMonitorStreamTlsIndex@@3IA",
+        "?g_timerRayCastCached@@3QBDB",
+        "?g_timerEnd@@3QBDB"
+      ]
+    }
+  ]
+}

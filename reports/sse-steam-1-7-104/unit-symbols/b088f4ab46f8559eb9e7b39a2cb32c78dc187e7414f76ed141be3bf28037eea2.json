@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddCollisionPair@HkpObj_10dcb20@@QEAAXPEBUHandlePair_10dcb20@@@Z": {
+      "rva": 17681184,
+      "size": 257
+    },
+    "?g_Allocator_10dcb20@@3PEAXEA": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?ReserveMore_10dcb20@@YAXPEAXPEAUHandlePairArray_10dcb20@@H@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?CreateCollisionAgent_10dcb20@@YAXPEAUCollidable_10dcb20@@0PEAUCollisionInput_10dcb20@@@Z": {
+      "rva": 12053824,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddCollisionPair@HkpObj_10dcb20@@QEAAXPEBUHandlePair_10dcb20@@@Z",
+        "rva": "0x10dcb20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_Allocator_10dcb20@@3PEAXEA",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveMore_10dcb20@@YAXPEAXPEAUHandlePairArray_10dcb20@@H@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateCollisionAgent_10dcb20@@YAXPEAUCollidable_10dcb20@@0PEAUCollisionInput_10dcb20@@@Z",
+        "rva": "0xb7ed40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

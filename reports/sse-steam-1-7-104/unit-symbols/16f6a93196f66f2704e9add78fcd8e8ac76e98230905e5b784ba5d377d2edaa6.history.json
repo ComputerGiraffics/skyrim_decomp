@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/16f6a93196f66f2704e9add78fcd8e8ac76e98230905e5b784ba5d377d2edaa6.json",
+  "versions": [
+    {
+      "sha256": "16f6a93196f66f2704e9add78fcd8e8ac76e98230905e5b784ba5d377d2edaa6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SetLOSMapFromSeenTriangles@BSPathingLOSGridCell@@QEBA_NAEAV?$BSTSmartPointer@VBSPathingLOSMap@@@@@Z",
+        "?GetArrayForNavMesh@BSPathingLOSMap@@QEAAPEAEI@Z",
+        "?GetNavMesh@BSNavmeshInfo1201e10@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh1201e10@@@@@Z",
+        "?GetTrianglesForGridCell@BSNavmesh1201e10@@QEBAPEBVTriangleList1201e10@@I@Z",
+        "??1?$BSTSmartPointer@VBSNavmesh1201e10@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

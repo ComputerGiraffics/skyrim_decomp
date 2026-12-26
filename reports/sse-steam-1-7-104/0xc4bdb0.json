@@ -1,0 +1,197 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "81c24e769a40b6ede7744e5bbe7a3d834f4b4fdc07dc51bbacbbd2a388b7d17d",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/QuantizedHeader_c4bdb0.cpp",
+          "reconstruction/bshavok/QuantizedHeader_c4bdb0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "10dd7a434272be45945c2ed8a9de911a507ff800",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "b3a573991a15a2f209728b8c3c2acd0ad268d4fe",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "3b0169b1e652ed79fb43f96536b3a5153c9909a0248ff336deecfbbbf9ee911e",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "fcb8b94ba1d13c45e126dba13e38da84c8eb740bb438d1eec35bfe0e146b5eea",
+    "os": "windows",
+    "recipe_sha256": "96b6b0da5a04c591a6865a7b216326411d0f2cc49b9842020fe65becc965aa07",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51964291397,
+    "rva": "0xc4bdb0",
+    "schema": 2,
+    "source_sha256": "44db73e0af0914c6448ef22f2fba3899ff601071c142b5b1b959f5b92a65535e",
+    "status": "pass",
+    "symbols": [
+      "?SampleAt@QuantizedHeader_c4bdb0@@SAXPEBU1@PEAX111111111M_NM@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "3b0169b1e652ed79fb43f96536b3a5153c9909a0248ff336deecfbbbf9ee911e",
+      "normalized_sha256": "fcb8b94ba1d13c45e126dba13e38da84c8eb740bb438d1eec35bfe0e146b5eea",
+      "rva": 12893616,
+      "size": 314
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/QuantizedHeader_c4bdb0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0xc4bdb0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json",
+    "sha256": "96b6b0da5a04c591a6865a7b216326411d0f2cc49b9842020fe65becc965aa07"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "d69cb17f3d3224a5e0ef4f4eb604af6ef7f8b9ac10370c54916c2597f18f9404",
+          "code_sections": 1,
+          "object_sha256": "81c24e769a40b6ede7744e5bbe7a3d834f4b4fdc07dc51bbacbbd2a388b7d17d"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 12,
+          "code_bytes_exact": 302,
+          "code_bytes_total": 314,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 3
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 12893616,
+          "size": 314,
+          "symbol": "?SampleAt@QuantizedHeader_c4bdb0@@SAXPEBU1@PEAX111111111M_NM@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "96b6b0da5a04c591a6865a7b216326411d0f2cc49b9842020fe65becc965aa07"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/QuantizedHeader_c4bdb0.cpp",
+          "source_revision": "44db73e0af0914c6448ef22f2fba3899ff601071c142b5b1b959f5b92a65535e"
+        },
+        "symbol_map_sha256": "7d50b0726e1d3cab2ebc4328b0f75bf309878533c367d595d7b3b40bb5046ca1",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xc4bdb0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/QuantizedHeader_c4bdb0.cpp",
+    "digest": "44db73e0af0914c6448ef22f2fba3899ff601071c142b5b1b959f5b92a65535e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/QuantizedHeader_c4bdb0.cpp",
+      "reconstruction/bshavok/QuantizedHeader_c4bdb0.h"
+    ]
+  },
+  "submitter": "staff-member",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/7d50b0726e1d3cab2ebc4328b0f75bf309878533c367d595d7b3b40bb5046ca1.json",
+    "sha256": "7d50b0726e1d3cab2ebc4328b0f75bf309878533c367d595d7b3b40bb5046ca1"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

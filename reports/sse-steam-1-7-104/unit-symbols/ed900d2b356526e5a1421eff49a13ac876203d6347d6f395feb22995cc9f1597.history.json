@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ed900d2b356526e5a1421eff49a13ac876203d6347d6f395feb22995cc9f1597.json",
+  "versions": [
+    {
+      "sha256": "ed900d2b356526e5a1421eff49a13ac876203d6347d6f395feb22995cc9f1597",
+      "base": null,
+      "added": [
+        "?CheckTriangleEdges@HkpObj_b38d60@@SA?AUBool_b38d60@@IPEBUShape_b38d60@@@Z",
+        "?g_errorHandler_b38d60@@3PEAUErrorHandler_b38d60@@EA",
+        "?CheckEdgeWelding_b38d60@@YAHPEBUShape_b38d60@@PEBUChildShape_b38d60@@IHHPEAG@Z"
+      ]
+    }
+  ]
+}

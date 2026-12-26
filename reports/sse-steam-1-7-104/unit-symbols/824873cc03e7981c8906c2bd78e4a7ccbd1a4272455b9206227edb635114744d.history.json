@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/824873cc03e7981c8906c2bd78e4a7ccbd1a4272455b9206227edb635114744d.json",
+  "versions": [
+    {
+      "sha256": "824873cc03e7981c8906c2bd78e4a7ccbd1a4272455b9206227edb635114744d",
+      "base": null,
+      "added": [
+        "?ClearEightTables_39f970@@YAXXZ",
+        "?g_table209a3b0@@3V?$BSTScatterTableBase@UKey3a2da0@@UValue3a2da0@@@@A",
+        "?DestroyEntry3a2da0@@YAXAEBUKey3a2da0@@AEBUValue3a2da0@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?EnsureInit@MemoryManager@@QEAAXAEAI@Z",
+        "?Free@MemoryManager@@QEAAXPEAX_N@Z",
+        "?g_table209a3e0@@3V?$BSTScatterTableBase@UKey3a2920@@UValue3a2920@@@@A",
+        "?DestroyEntry3a2920@@YAXAEBUKey3a2920@@AEBUValue3a2920@@@Z",
+        "?g_table209a410@@3V?$BSTScatterTableBase@UKey3a29e0@@UValue3a29e0@@@@A",
+        "?DestroyEntry3a29e0@@YAXAEBUKey3a29e0@@AEBUValue3a29e0@@@Z",
+        "?g_table209a440@@3V?$BSTScatterTableBase@UKey3a2aa0@@UValue3a2aa0@@@@A",
+        "?DestroyEntry3a2aa0@@YAXAEBUKey3a2aa0@@AEBUValue3a2aa0@@@Z",
+        "?g_table209a470@@3V?$BSTScatterTableBase@UKey3a2b60@@UValue3a2b60@@@@A",
+        "?DestroyEntry3a2b60@@YAXAEBUKey3a2b60@@AEBUValue3a2b60@@@Z",
+        "?g_table209a4a0@@3V?$BSTScatterTableBase@UKey3a2c20@@UValue3a2c20@@@@A",
+        "?DestroyEntry3a2c20@@YAXAEBUKey3a2c20@@AEBUValue3a2c20@@@Z",
+        "?g_table209a4d0@@3V?$BSTScatterTableBase@UKey3a2ce0@@UValue3a2ce0@@@@A",
+        "?DestroyEntry3a2ce0@@YAXAEBUKey3a2ce0@@AEBUValue3a2ce0@@@Z",
+        "?g_table209a380@@3V?$BSTScatterTableBase@UKey3a2860@@UValue3a2860@@@@A",
+        "?DestroyEntry3a2860@@YAXAEBUKey3a2860@@AEBUValue3a2860@@@Z"
+      ]
+    }
+  ]
+}

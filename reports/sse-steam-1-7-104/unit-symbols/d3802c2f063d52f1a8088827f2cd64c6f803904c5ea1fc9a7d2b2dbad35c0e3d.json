@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Load@Loader_c72af0@@QEAAHPEAUStream_c72af0@@PEAURegistry_c72af0@@@Z": {
+      "rva": 13052656,
+      "size": 239
+    },
+    "?g_registryHost_c72af0@@3PEAVRegistryHost_c72af0@@EA": {
+      "rva": 52825968,
+      "size": null
+    },
+    "?AddReference@Registry_c72af0@@QEAAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "?Prepare@Loader_c72af0@@QEAAHXZ": {
+      "rva": 13053040,
+      "size": null
+    },
+    "?ReadItems@Loader_c72af0@@QEAAHPEAUStream_c72af0@@PEAURegistry_c72af0@@PEAUPtrArray_c72af0@@@Z": {
+      "rva": 13056224,
+      "size": null
+    },
+    "?FinalizeItems@Stream_c72af0@@QEAAHPEAUPtrArray_c72af0@@@Z": {
+      "rva": 13060032,
+      "size": null
+    },
+    "?RemoveReference@Registry_c72af0@@QEAAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?g_heapAlloc_c72af0@@3UAllocStorage_c72af0@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Load@Loader_c72af0@@QEAAHPEAUStream_c72af0@@PEAURegistry_c72af0@@@Z",
+        "rva": "0xc72af0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_registryHost_c72af0@@3PEAVRegistryHost_c72af0@@EA",
+        "rva": "0x3260f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference@Registry_c72af0@@QEAAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Prepare@Loader_c72af0@@QEAAHXZ",
+        "rva": "0xc72c70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadItems@Loader_c72af0@@QEAAHPEAUStream_c72af0@@PEAURegistry_c72af0@@PEAUPtrArray_c72af0@@@Z",
+        "rva": "0xc738e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FinalizeItems@Stream_c72af0@@QEAAHPEAUPtrArray_c72af0@@@Z",
+        "rva": "0xc747c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@Registry_c72af0@@QEAAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heapAlloc_c72af0@@3UAllocStorage_c72af0@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

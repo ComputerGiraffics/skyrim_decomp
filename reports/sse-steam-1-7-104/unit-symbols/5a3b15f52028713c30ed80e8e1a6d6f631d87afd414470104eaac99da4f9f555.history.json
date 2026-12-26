@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5a3b15f52028713c30ed80e8e1a6d6f631d87afd414470104eaac99da4f9f555.json",
+  "versions": [
+    {
+      "sha256": "5a3b15f52028713c30ed80e8e1a6d6f631d87afd414470104eaac99da4f9f555",
+      "base": null,
+      "added": [
+        "?ResetNodes@BehaviorReset_b2bdf0@@QEAAXXZ",
+        "?CollectNodes_b2bdf0@@YAXPEAXPEAVBehaviorReset_b2bdf0@@HPEAUNodeInfoArray_b2bdf0@@0@Z",
+        "?g_registry_b2bdf0@@3PEAVRegistryHost_b2bdf0@@EA",
+        "?g_targetClass_b2bdf0@@3UClassDesc_b2bdf0@@B",
+        "?IsSuperClass@ClassDesc_b2bdf0@@QEBA?AUBool_b2bdf0@@PEBU1@@Z",
+        "?Reset@Node_b2bdf0@@QEAAXXZ",
+        "?g_heapAlloc_b2bdf0@@3UAllocStorage_b2bdf0@@A"
+      ]
+    }
+  ]
+}

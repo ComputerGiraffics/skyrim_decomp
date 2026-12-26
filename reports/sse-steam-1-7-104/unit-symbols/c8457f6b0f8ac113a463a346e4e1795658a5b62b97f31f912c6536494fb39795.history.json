@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8457f6b0f8ac113a463a346e4e1795658a5b62b97f31f912c6536494fb39795.json",
+  "versions": [
+    {
+      "sha256": "c8457f6b0f8ac113a463a346e4e1795658a5b62b97f31f912c6536494fb39795",
+      "base": null,
+      "added": [
+        "?StoreVelocities@VelocityExport_10d9270@@QEBAXAEBU?$hkArray@PEAURigidBody_10d9270@@@@@Z"
+      ]
+    }
+  ]
+}

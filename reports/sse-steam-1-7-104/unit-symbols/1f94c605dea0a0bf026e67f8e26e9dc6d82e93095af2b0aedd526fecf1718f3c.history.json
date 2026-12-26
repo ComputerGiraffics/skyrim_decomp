@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1f94c605dea0a0bf026e67f8e26e9dc6d82e93095af2b0aedd526fecf1718f3c.json",
+  "versions": [
+    {
+      "sha256": "1f94c605dea0a0bf026e67f8e26e9dc6d82e93095af2b0aedd526fecf1718f3c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0TailAnimationGraphManagerHolder_556e70@@QEAA@AEBV?$CopyList205860@V?$Reference6b7650@VCountedObject@@@@VEmptyBlock205860@@@@@Z",
+        "??0IAnimationGraphManagerHolder@@QEAA@XZ",
+        "??_7TailAnimationGraphManagerHolder_556e70@@6B@",
+        "??0ListStorage_5fa200@@QEAA@XZ",
+        "??0ListSize_5fa200@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VListStorage_5fa200@@@array_reserve@@6B@",
+        "?Allocate_ce09f0@ListSize_5fa200@@QEAA_NAEAUIAllocatorFunctor@array_reserve@@II@Z",
+        "??_7IAllocatorFunctor@array_reserve@@6B@",
+        "?AppendIndex@BSTArrayAppendBase@ResearchLayouts@@QEAAIAEAVIAllocatorFunctor@2@II@Z",
+        "??1WeaponAnimationGraphManagerHolder_556e70@@UEAA@XZ",
+        "??1ListStorage_5fa200@@QEAA@XZ",
+        "??1ListSize_5fa200@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VListStorage_5fa200@@@array_reserve@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a2e8b1419da106c9b1995184ad191bc78e52c303de45e5b6a0fa05f502c9e828.json",
+  "versions": [
+    {
+      "sha256": "a2e8b1419da106c9b1995184ad191bc78e52c303de45e5b6a0fa05f502c9e828",
+      "base": null,
+      "added": [
+        "?HasVertexAt@MeshTriangle_1147cc0@@QEBA_NAEBUPoint_1147cc0@@@Z"
+      ]
+    }
+  ]
+}

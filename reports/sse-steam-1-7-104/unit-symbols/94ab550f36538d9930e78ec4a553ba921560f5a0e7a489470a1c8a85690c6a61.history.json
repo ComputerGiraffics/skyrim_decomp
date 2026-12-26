@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/94ab550f36538d9930e78ec4a553ba921560f5a0e7a489470a1c8a85690c6a61.json",
+  "versions": [
+    {
+      "sha256": "94ab550f36538d9930e78ec4a553ba921560f5a0e7a489470a1c8a85690c6a61",
+      "base": null,
+      "added": [
+        "__imp_CreateFileW",
+        "__imp_GetFileInformationByHandleEx",
+        "__imp_ReadFile",
+        "__imp_SetFilePointerEx",
+        "__imp_GetLastError",
+        "__imp_CloseHandle",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadFromDDSFile@DirectX@@YAHPEB_WIPEAUTexMetadata@1@AEAVScratchImage@1@@Z",
+        "?Release@ScratchImage@DirectX@@QEAAXXZ",
+        "?_DecodeDDSHeader@DirectX@@YAHPEBX_KIAEAUTexMetadata@1@PEAI@Z",
+        "??_U@YAPEAX_K@Z",
+        "?Initialize@ScratchImage@DirectX@@QEAAHAEBUTexMetadata@2@@Z",
+        "?_SwizzleScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z",
+        "?_CopyScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z",
+        "?_CopyImage@DirectX@@YAHPEBX_KAEBUTexMetadata@1@IIPEBIAEBVScratchImage@1@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1?$unique_ptr@XUhandle_closer@DirectX@@@std@@QEAA@XZ",
+        "??1?$unique_ptr@$$BY0A@IU?$default_delete@$$BY0A@I@std@@@std@@QEAA@XZ",
+        "??1?$unique_ptr@$$BY0A@EU?$default_delete@$$BY0A@E@std@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

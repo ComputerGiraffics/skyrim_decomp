@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2897fed6be25b768fed3c551237a80353af4e972a810763805fc7fcf31b53107.json",
+  "versions": [
+    {
+      "sha256": "2897fed6be25b768fed3c551237a80353af4e972a810763805fc7fcf31b53107",
+      "base": null,
+      "added": [
+        "?RemoveEntity@HkpObj_b54d10@@QEAA?AUBool_b54d10@@PEAUEntity_b54d10@@@Z",
+        "?QueuePendingOp@HkpObj_b54d10@@QEAAXPEBUPendingOp_b54d10@@@Z",
+        "?RemoveEntityInternal@HkpObj_b54d10@@QEAAXPEAUEntity_b54d10@@@Z",
+        "?FireEntityRemovedCallback@HkpObj_b54d10@@QEAAXPEAUEntity_b54d10@@@Z",
+        "?RemoveFromSimulation@Entity_b54d10@@QEAAXXZ",
+        "?UpdateAfterEntityRemoval@HkpObj_b54d10@@QEAAXPEAUEntity_b54d10@@@Z",
+        "?ClearLinks@LinkList_b54d10@@QEAAXXZ",
+        "?RemoveReference@Entity_b54d10@@QEAAXXZ",
+        "?ExecutePendingOperations@HkpObj_b54d10@@QEAAXXZ",
+        "?ExecutePendingBodyOperations@HkpObj_b54d10@@QEAAXXZ"
+      ]
+    }
+  ]
+}

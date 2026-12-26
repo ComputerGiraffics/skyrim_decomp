@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4201fdcd183684ce44e33db1fdd5c60554c86cd8cafb5f6dc3d17b590ab101a7.json",
+  "versions": [
+    {
+      "sha256": "4201fdcd183684ce44e33db1fdd5c60554c86cd8cafb5f6dc3d17b590ab101a7",
+      "base": null,
+      "added": [
+        "?Activate@CharacterActivator_ada3a0@@QEAAXPEAUCharacter_ada3a0@@@Z",
+        "?PrepareCharacter_ada3a0@@YAXPEAUCharacter_ada3a0@@@Z",
+        "?BindCharacter_ada3a0@@YAXPEAUCharacter_ada3a0@@PEAX111@Z",
+        "?InitPass1@BehaviorGraph_ada3a0@@QEAAX_N@Z",
+        "?InitPass2@BehaviorGraph_ada3a0@@QEAAXXZ",
+        "?InitPass3@BehaviorGraph_ada3a0@@QEAAXXZ",
+        "?GetAnimationBindingSet@Character_ada3a0@@QEAAPEAUBindingSet_ada3a0@@XZ",
+        "?ApplyContext@BindingSet_ada3a0@@QEAAXPEAX@Z",
+        "?ApplyContext@BehaviorGraph_ada3a0@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

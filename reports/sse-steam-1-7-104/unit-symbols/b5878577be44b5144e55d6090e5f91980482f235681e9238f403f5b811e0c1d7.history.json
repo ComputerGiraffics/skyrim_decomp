@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b5878577be44b5144e55d6090e5f91980482f235681e9238f403f5b811e0c1d7.json",
+  "versions": [
+    {
+      "sha256": "b5878577be44b5144e55d6090e5f91980482f235681e9238f403f5b811e0c1d7",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?MakeTextHolder144fb20@@YAPEAUTextHolder144fb20@@PEAX@Z"
+      ]
+    }
+  ]
+}

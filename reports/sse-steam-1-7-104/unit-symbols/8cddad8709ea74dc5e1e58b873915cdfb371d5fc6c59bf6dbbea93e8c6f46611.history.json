@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8cddad8709ea74dc5e1e58b873915cdfb371d5fc6c59bf6dbbea93e8c6f46611.json",
+  "versions": [
+    {
+      "sha256": "8cddad8709ea74dc5e1e58b873915cdfb371d5fc6c59bf6dbbea93e8c6f46611",
+      "base": null,
+      "added": [
+        "?rgbFromHSV@hkColor_aa54e0@@SAIMMMM@Z",
+        "?_HSVtoRGB_aa54e0@@YAXAEAM00MMM@Z",
+        "?rgbFromFloats@hkColor_aa54e0@@SAIMMMM@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b68b3008ad3f1d88aab2df38118a07f3679960123a21ee2c3d7ad8098b6a65c2.json",
+  "versions": [
+    {
+      "sha256": "b68b3008ad3f1d88aab2df38118a07f3679960123a21ee2c3d7ad8098b6a65c2",
+      "base": null,
+      "added": [
+        "?AddAliveActor@ProcessLists@@QEAAXAEBV?$BSPointerHandle@VActor@@@@@Z",
+        "MemMgrGuard_369ac98",
+        "MemMgrInst_369a810",
+        "MemMgrEnsure_cde810",
+        "MemMgrAlloc_cde250"
+      ]
+    }
+  ]
+}

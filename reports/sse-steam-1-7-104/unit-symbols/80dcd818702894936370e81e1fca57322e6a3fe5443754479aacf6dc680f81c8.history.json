@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/80dcd818702894936370e81e1fca57322e6a3fe5443754479aacf6dc680f81c8.json",
+  "versions": [
+    {
+      "sha256": "80dcd818702894936370e81e1fca57322e6a3fe5443754479aacf6dc680f81c8",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?_DetermineFormat@DirectX@@YA?AW4DXGI_FORMAT@@AEBUGUID@1@IPEAU31@@Z",
+        "?Function1020870@@YAIPEBUKey1020870@@@Z",
+        "?g_WICConvert@DirectX@@3PAUWICConvert@1@A",
+        "?GUID_WICPixelFormat32bppRGBA@DirectX@@3UGUID@1@B",
+        "?GUID_WICPixelFormat32bppRGBA1010102@DirectX@@3UGUID@1@B",
+        "?GUID_WICPixelFormat8bppGray@DirectX@@3UGUID@1@B"
+      ]
+    }
+  ]
+}

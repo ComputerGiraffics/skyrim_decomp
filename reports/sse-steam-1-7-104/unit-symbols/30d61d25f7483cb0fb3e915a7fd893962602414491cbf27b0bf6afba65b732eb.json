@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@bf800000": {
+      "rva": 25045024,
+      "size": null
+    },
+    "__real@437f0000": {
+      "rva": 28688236,
+      "size": null
+    },
+    "?PackVertexData@Utility@BSGraphics@@YA_KIPEAUNiPoint3@@PEAUNiPoint2@@PEAUNiColorA@@00022PEAE22PEAMPEADAEAIPEAGI4I@Z": {
+      "rva": 16866464,
+      "size": 3817
+    },
+    "?ForwardTarget10193C0@@YA_KPEAXI0II0@Z": {
+      "rva": 16880576,
+      "size": null
+    },
+    "?ConvertFloatToHalfStream@Utility@BSGraphics@@YAXPEAGIPEAMII0@Z": {
+      "rva": 16878880,
+      "size": null
+    },
+    "?ConvertFloatToUByteStream@Utility@BSGraphics@@YAXPEAEIPEAMIIMMPEAG@Z": {
+      "rva": 16879760,
+      "size": null
+    },
+    "?XMConvertFloatToHalfStream@PackedVector@DirectX@@YAPEAGPEAG_KPEBM11@Z": {
+      "rva": 16891168,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@bf800000",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@437f0000",
+        "rva": "0x1b5bf6c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PackVertexData@Utility@BSGraphics@@YA_KIPEAUNiPoint3@@PEAUNiPoint2@@PEAUNiColorA@@00022PEAE22PEAMPEADAEAIPEAGI4I@Z",
+        "rva": "0x1015ca0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ForwardTarget10193C0@@YA_KPEAXI0II0@Z",
+        "rva": "0x10193c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertFloatToHalfStream@Utility@BSGraphics@@YAXPEAGIPEAMII0@Z",
+        "rva": "0x1018d20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertFloatToUByteStream@Utility@BSGraphics@@YAXPEAEIPEAMIIMMPEAG@Z",
+        "rva": "0x1019090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?XMConvertFloatToHalfStream@PackedVector@DirectX@@YAPEAGPEAG_KPEBM11@Z",
+        "rva": "0x101bd20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

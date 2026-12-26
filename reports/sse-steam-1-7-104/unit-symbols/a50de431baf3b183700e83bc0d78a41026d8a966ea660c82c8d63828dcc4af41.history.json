@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a50de431baf3b183700e83bc0d78a41026d8a966ea660c82c8d63828dcc4af41.json",
+  "versions": [
+    {
+      "sha256": "a50de431baf3b183700e83bc0d78a41026d8a966ea660c82c8d63828dcc4af41",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__real@3b808081",
+        "__xmm@3f800000000000000000000000000000",
+        "__real@3f800000",
+        "__real@437f0000",
+        "__real@3c23d70a",
+        "__real@7f7fffff",
+        "__real@00800000",
+        "__real@3f000000",
+        "__real@39800000",
+        "__real@5f800000",
+        "__real@5f000000",
+        "__real@3e000000",
+        "__real@bf800000",
+        "__real@37800000",
+        "__xmm@3f8000003f8000003f8000003f800000",
+        "?Decode@D3DX_BC7@DirectX@@QEBAXPEAVHDRColorA@2@@Z",
+        "?AssignIndices@D3DX_BC7@DirectX@@AEBAXPEBUEncodeParams@12@_K1QEAULDREndPntPair@2@QEA_K3QEAM@Z",
+        "?Refine@D3DX_BC7@DirectX@@AEAAMPEBUEncodeParams@12@_K11@Z",
+        "?RoughMSE@D3DX_BC7@DirectX@@CAMPEAUEncodeParams@12@_K1@Z",
+        "?ComputeError@DirectX@@YAMAEBVLDRColorA@1@QEBV21@EEPEA_K2@Z",
+        "?OptimizeRGB@DirectX@@YAMQEBVHDRColorA@1@PEAV21@1_K2PEB_K@Z",
+        "?OptimizeRGBA@DirectX@@YAMQEBVHDRColorA@1@PEAV21@1_K2PEB_K@Z",
+        "?ms_aInfo@D3DX_BC7@DirectX@@0QBUModeInfo@12@B",
+        "?GetBits@?$CBits@$0BA@@DirectX@@QEBAEAEA_K_K@Z",
+        "?g_aFixUp@DirectX@@3QAY1EA@2$$CBEA",
+        "?g_aPartitionTable@DirectX@@3QAY1EA@BA@$$CBEA",
+        "?InterpolateRGB@LDRColorA@DirectX@@SAXAEBV12@0_K1AEAV12@@Z",
+        "?g_aWeights4@DirectX@@3QBHB",
+        "?g_aWeights3@DirectX@@3QBHB",
+        "?g_aWeights2@DirectX@@3QBHB",
+        "?GeneratePaletteQuantized@D3DX_BC7@DirectX@@AEBAXPEBUEncodeParams@12@_KAEBULDREndPntPair@2@QEAVLDRColorA@2@@Z",
+        "__isa_available",
+        "__xmm@00000001000000010000000100000001",
+        "?OptimizeEndPoints@D3DX_BC7@DirectX@@AEBAXPEBUEncodeParams@12@_K1QEBMQEBULDREndPntPair@2@QEAU42@@Z",
+        "?EmitBlock@D3DX_BC7@DirectX@@AEAAXPEBUEncodeParams@12@_K11QEBULDREndPntPair@2@QEB_K3@Z",
+        "?pC4@DirectX@@3QBMB",
+        "?pD4@DirectX@@3QBMB",
+        "?pC3@DirectX@@3QBMB",
+        "?pD3@DirectX@@3QBMB"
+      ]
+    }
+  ]
+}

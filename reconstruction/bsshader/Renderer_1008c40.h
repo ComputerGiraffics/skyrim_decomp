@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSGraphics, Renderer, KillWindow, UpdateRenderTargetsAndStates: CRASHLOGGER_PDB(59818@2026.10.24)
 // RendererWindow, RenderTargetData, DepthStencilData, RendererData, CubemapRenderTargetData, hWnd, windowX, windowY, windowWidth, windowHeight, swapChain, renderView, resourceView, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, cubeSideRTV, adapter, desiredRefreshRate, actualRefreshRate, scaleMode, scanlineOrdering, isNotWindowed, fullScreen, borderlessDisplay, readOnlyDepth, instantiated, requestedWindowSizeChange, newWidth, newHeight, presentInterval, forwarder, context, renderWindows, renderTargets, depthStencils, cubemapRenderTargets, texture3DRenderTargets, clearColor, clearStencil, lock, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RendererShadowState: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// RendererShadowState, depthStencilDepthMode, depthStencilDepthModePrevious, depthStencilStencilMode, stencilRef, rasterStateDepthBiasMode, DIRTY_RENDERTARGET, DIRTY_DEPTH_MODE, DIRTY_DEPTH_STENCILREF_MODE, DIRTY_RASTER_DEPTH_BIAS: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// SetDepthMode, SetStencilMode, SetDepthBiasMode, SetTexture, unknown98, unknownA4, g_renderer, a_mode, a_slot, a_stencilRef, a_texture: GUESS(low)
 // IUnknown, IDXGISwapChain, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, ID3D11DeviceContext, g_rendererContext, g_shadowState, psResourceModifiedBits, psSamplerModifiedBits, textureAddressMode, textureFilterMode, psResourceViews, RefreshRate, numerator, denominator, resourceViewCopy, unorderedAccessView, unk25, unknown00, unknown0C, unknown13C, ClearTables: GUESS(low) STANDIN
 #pragma once
 
@@ -212,10 +213,66 @@ namespace BSGraphics
 
     struct RendererShadowState
     {
-        std::uint32_t             unknown00;               // 000
+        enum : std::uint32_t
+        {
+            DIRTY_RENDERTARGET = 0x1,
+            DIRTY_DEPTH_MODE = 0x4,
+            DIRTY_DEPTH_STENCILREF_MODE = 0x8,
+            DIRTY_RASTER_DEPTH_BIAS = 0x40
+        };
+
+        // Chooses how pixels are tested against the depth buffer.
+        void SetDepthMode(std::uint32_t a_mode)
+        {
+            if (depthStencilDepthMode != a_mode) {
+                depthStencilDepthMode = a_mode;
+                if (depthStencilDepthModePrevious != a_mode) {
+                    unknown00 |= DIRTY_DEPTH_MODE;
+                } else {
+                    unknown00 &= ~DIRTY_DEPTH_MODE;
+                }
+            }
+        }
+
+        // Chooses the stencil test and the value it compares with.
+        void SetStencilMode(std::uint32_t a_mode, std::uint32_t a_stencilRef)
+        {
+            if (depthStencilStencilMode != a_mode || stencilRef != a_stencilRef) {
+                unknown00 |= DIRTY_DEPTH_STENCILREF_MODE;
+                depthStencilStencilMode = a_mode;
+                stencilRef = a_stencilRef;
+            }
+        }
+
+        // Chooses the depth bias of the rasterizer.
+        void SetDepthBiasMode(std::uint32_t a_mode)
+        {
+            if (rasterStateDepthBiasMode != a_mode) {
+                rasterStateDepthBiasMode = a_mode;
+                unknown00 |= DIRTY_RASTER_DEPTH_BIAS;
+            }
+        }
+
+        // Binds a texture to a pixel shader slot.
+        void SetTexture(std::uint32_t a_slot, ID3D11ShaderResourceView* a_texture)
+        {
+            if (psResourceViews[a_slot] != a_texture) {
+                psResourceViews[a_slot] = a_texture;
+                psResourceModifiedBits |= 1u << a_slot;
+            }
+        }
+
+        std::uint32_t             unknown00;               // 000; the flags of the states that changed
         std::uint32_t             psResourceModifiedBits;  // 004
         std::uint32_t             psSamplerModifiedBits;   // 008
-        std::uint8_t              unknown0C[0xB0];         // 00C
+        std::uint8_t              unknown0C[0x7C];         // 00C
+        std::uint32_t             depthStencilDepthMode;          // 088
+        std::uint32_t             depthStencilDepthModePrevious;  // 08C
+        std::uint32_t             depthStencilStencilMode;        // 090
+        std::uint32_t             stencilRef;                     // 094
+        std::uint8_t              unknown98[0x08];                // 098
+        std::uint32_t             rasterStateDepthBiasMode;       // 0A0
+        std::uint8_t              unknownA4[0x18];                // 0A4
         std::uint32_t             textureAddressMode[16];  // 0BC
         std::uint32_t             textureFilterMode[16];   // 0FC
         std::uint32_t             unknown13C;              // 13C
@@ -223,6 +280,8 @@ namespace BSGraphics
     };
     static_assert(offsetof(RendererShadowState, psResourceModifiedBits) == 0x004, "psResourceModifiedBits offset");
     static_assert(offsetof(RendererShadowState, psSamplerModifiedBits) == 0x008, "psSamplerModifiedBits offset");
+    static_assert(offsetof(RendererShadowState, depthStencilDepthMode) == 0x088, "depthStencilDepthMode offset");
+    static_assert(offsetof(RendererShadowState, rasterStateDepthBiasMode) == 0x0A0, "rasterStateDepthBiasMode offset");
     static_assert(offsetof(RendererShadowState, textureAddressMode) == 0x0BC, "textureAddressMode offset");
     static_assert(offsetof(RendererShadowState, textureFilterMode) == 0x0FC, "textureFilterMode offset");
     static_assert(offsetof(RendererShadowState, psResourceViews) == 0x140, "psResourceViews offset");
@@ -240,4 +299,6 @@ namespace BSGraphics
         RendererData data;             // 10
     };
     static_assert(offsetof(Renderer, data) == 0x10, "Renderer::data offset");
+
+    extern Renderer g_renderer;  // 0x3331f40
 }
