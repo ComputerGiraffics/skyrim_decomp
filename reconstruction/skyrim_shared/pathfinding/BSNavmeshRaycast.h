@@ -20,10 +20,11 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16 resembles NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:112 resembles NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141110000_2_f2_mnipoint3ops-nipoint3.cpp:96 resembles BSNavmesh::GetCenter (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_c_o2.cpp:81 resembles BSNavmesh::GetTriangle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The origin check also reports NiPoint3::operator+= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:58 (MIT); that file was not opened while drafting.
 // BSNavmeshRaycast, Cast, matchEdge, canTraverse, result, BSFastNavmeshTriHandle, BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, navmesh, triangle, edge, FindMatchingEdgeFunctorUseHandles, NullEdgeTraversalFunctor, CombatNavmeshUtilities, CheckNavmeshLineOfSightFilter, CheckPathingLineOfSightFilter, GetCenter, FindExitEdge, ComputeTriangleZForLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, x, y, z, BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, EDGE_EXTRA_INFO_TYPE, kLedgeUp, kLedgeDown, location, vertices, triangles, extraEdgeInfo, type, portal, otherMeshID, edgeIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetEdgeExtraInfo, fEpsilonSC, MoveToward, Set, a_navmesh, a_triangle, a_edge, data, capacity, unk0C, count, unk14, unk07, size, flags, unk00, unk08, start, end, SearchNodeFunctor8e3530, EdgeFilter, point, goal, fraction, other, scale, index, from, to, exitPoint, fromOnEdge, toOnEdge, a_triIndex, a_edgeIndex, a_outV0, a_outV1, a_otherEdge, a_fraction, matchingEdge, info, success, position, target, current, steps, targetOnEdge, positionOnEdge, next, edgeStart, edgeEnd, centre, edgeDirection, toTarget, corners, sum, difference, product, t: GUESS(low)
+// GetEdgeExtraInfo, GetTriangle, fEpsilonSC, MoveToward, Set, a_navmesh, a_triangle, a_edge, data, capacity, unk0C, count, unk14, unk07, size, flags, unk00, unk08, start, end, SearchNodeFunctor8e3530, EdgeFilter, point, goal, fraction, other, scale, index, from, to, exitPoint, fromOnEdge, toOnEdge, a_triIndex, a_edgeIndex, a_outV0, a_outV1, a_otherEdge, a_fraction, matchingEdge, info, success, position, target, current, steps, targetOnEdge, positionOnEdge, next, edgeStart, edgeEnd, centre, edgeDirection, toTarget, corners, sum, difference, product, t: GUESS(low)
 // NavmeshArray: GUESS(low) STANDIN
 // Function11df7f0, Function11e0100, Function11fb290: GUESS(low) STANDIN; the names of the units that define them
 #pragma once
@@ -176,6 +177,10 @@ public:
         }
         return info;
     }
+
+    // A triangle. A navmesh without triangles has no storage for them, so its triangle 0 is null; the merged function at 0x11df6e0 asks
+    // for that and answers false.
+    const BSNavmeshTriangle* GetTriangle(std::uint16_t index) const { return triangles.data + index; }
 
     // The centre of a triangle.
     NiPoint3 GetCenter(std::uint16_t triangle) const

@@ -23,7 +23,20 @@ root of the unpacked pinned toolchain and SDK if you installed them elsewhere. T
 runner's image defaults to the configured target image. Both files stay private.
 
 Some units name a second compiler on their `Recipe:` line: VS 2015 Update 2 (`19.00.23918`, `havok`) or Update 1
-(`19.00.23506`, `vs2015u1`), or VS 2005 (`14.00.50727`, `vs2005`). `init` lists none. For each one, after a person has read and accepted Microsoft's
+(`19.00.23506`, `vs2015u1`), or VS 2005 (`14.00.50727`, `vs2005`). `init` lists none.
+
+A polling bot installs one it lacks by itself, when a PR needs it. **Running the bot is your acceptance of Microsoft's
+licence terms for that compiler** (the ones linked below): the bot passes `--accept-license` for you. To turn this off,
+set `SR_BOT_NO_COMPILER_INSTALL = "1"` in the service's `[extra_env]`. The install runs in the background with the
+pinned installer of `tools/verifier/`, which reads Microsoft's own image and checks every package and binary by
+SHA-256. It needs no administrator rights, changes nothing outside `bot-toolchains/` beside the runners config (about
+1.5 GB a compiler), and has 30 minutes. It needs the default compiler at the local host's `msvc`, and outside Windows
+`msiextract` (VS 2015) or `cabextract` (VS 2005) on the service's PATH; the bot installs no packages. Each compiler is
+tried once: after a failure, delete `bot-toolchains/msvc-<id>.failed` and restart the bot to try again; restart it too
+after installing a missing tool or the default compiler. An install stopped with the service is done again at the next start. The log lines start with
+`compiler install:`. Only these three have an installer.
+
+To install one by hand instead, after a person has read and accepted Microsoft's
 [licence](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/) (VS 2005: `License/License.htm`
 on the Windows SDK image that `setup --toolchain vs2005` names):
 
@@ -33,6 +46,10 @@ on the Windows SDK image that `setup --toolchain vs2005` names):
    names your local executable.
 2. Name that folder by its full path in the local host's entry of `service-runners.json`, beside `msvc`:
    `"toolchains": {"19.00.23506": "<checkout>/.local/toolchains/msvc-19.00.23506"}`, with one key per compiler.
+
+A bot without the compiler a PR's units name leaves that PR to the other bots: it comments nothing, releases its
+claim, goes on with other PRs and logs `left to other bots` with the setup command. It takes the PR once its own
+install has finished or the folder is named under `toolchains`, with no restart.
 
 `max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
 `init` writes half the machine's logical cores, from 2 to 16; one written while the most was 8 can be raised by
