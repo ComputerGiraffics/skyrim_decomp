@@ -8,17 +8,21 @@
 
 namespace
 {
-// Moves, scales and clamps a corner, and stores its four lanes as integers. The fourth goes over the bytes after the coordinates.
-inline void StoreInteger(const hkVector4& a_corner, const hkVector4& a_offset, const hkVector4& a_scale, const hkVector4& a_largest, std::uint32_t* a_out)
+// Maps a point of the world to the integer grid.
+// NOTE: original converts all four components, so the bytes that share the last word of a corner are overwritten too.
+// setBoundingVolumeData sets the expansion bytes afterwards.
+inline void ConvertToGrid(const hkVector4& a_corner, const hkVector4& a_offset, const hkVector4& a_scale, const hkVector4& a_largest, std::uint32_t* a_out)
 {
-    __m128 value = _mm_mul_ps(_mm_add_ps(a_offset.quad, a_corner.quad), a_scale.quad);  // from world units to steps
-    value = _mm_min_ps(value, a_largest.quad);  // not past the upper end
-    value = _mm_max_ps(value, g_vector19ba670.quad);  // and not below zero
+    hkVector4 value;
+    value.quad = _mm_add_ps(a_corner.quad, a_offset.quad);  // the offset is a whole vector
+    value.quad = _mm_mul_ps(value.quad, a_scale.quad);      // from world units to steps of the grid
+    value.quad = _mm_min_ps(value.quad, a_largest.quad);    // keeps the conversion in range
+    value.quad = _mm_max_ps(value.quad, g_vector19ba670.quad);  // the grid has no negative coordinates
     // The lanes one after the other, each cut down to a whole number.
-    a_out[0] = _mm_cvttss_si32(value);
-    a_out[1] = _mm_cvttss_si32(_mm_shuffle_ps(value, value, _MM_SHUFFLE(1, 1, 1, 1)));  // y, the second lane
-    a_out[2] = _mm_cvttss_si32(_mm_shuffle_ps(value, value, _MM_SHUFFLE(2, 2, 2, 2)));  // z, the third lane
-    a_out[3] = _mm_cvttss_si32(_mm_shuffle_ps(value, value, _MM_SHUFFLE(3, 3, 3, 3)));  // the lane without a coordinate
+    a_out[0] = _mm_cvttss_si32(value.quad);
+    a_out[1] = _mm_cvttss_si32(_mm_shuffle_ps(value.quad, value.quad, _MM_SHUFFLE(1, 1, 1, 1)));  // y, the second lane
+    a_out[2] = _mm_cvttss_si32(_mm_shuffle_ps(value.quad, value.quad, _MM_SHUFFLE(2, 2, 2, 2)));  // z, the third lane
+    a_out[3] = _mm_cvttss_si32(_mm_shuffle_ps(value.quad, value.quad, _MM_SHUFFLE(3, 3, 3, 3)));  // the lane without a coordinate
 }
 }
 
@@ -27,8 +31,8 @@ void hkpPhantom_b6fdb0::setBoundingVolumeData(const hkAabb& a_aabb)
 {
     const hkpCollisionInput_b6fdb0* input = world->collisionInput;
     const hkVector4 largest = g_largestInteger20c65f0;
-    StoreInteger(a_aabb.min, input->offsetLow, input->scale, largest, boundingVolume.minimum);
-    StoreInteger(a_aabb.max, input->offsetHigh, input->scale, largest, boundingVolume.maximum);
+    ConvertToGrid(a_aabb.min, input->offsetLow, input->scale, largest, boundingVolume.minimumWords);
+    ConvertToGrid(a_aabb.max, input->offsetHigh, input->scale, largest, boundingVolume.maximumWords);
 
     boundingVolume.expansionMin[0] = 0;
     boundingVolume.expansionMin[1] = 0;
