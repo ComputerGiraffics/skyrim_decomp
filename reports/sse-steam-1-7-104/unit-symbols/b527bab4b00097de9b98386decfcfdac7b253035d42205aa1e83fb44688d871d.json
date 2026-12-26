@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0BSGamerProfile@@QEAA@XZ": {
+      "rva": 13643200,
+      "size": 239
+    },
+    "??_7?$BSTEventSink@VBSSaveDataEvent@@@@6B@": {
+      "rva": 26258472,
+      "size": null
+    },
+    "??0Storage_d02dc0@@QEAA@XZ": {
+      "rva": 13503664,
+      "size": null
+    },
+    "??0Count_d02dc0@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??_7BSGamerProfile@@6B@": {
+      "rva": 27424056,
+      "size": null
+    },
+    "?GetSaveDataSystemUtility@@YAPEAVBSWin32SaveDataSystemUtility@@XZ": {
+      "rva": 22653136,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@VBSSaveDataEvent@@@@QEAAXPEAV?$BSTEventSink@VBSSaveDataEvent@@@@@Z": {
+      "rva": 6486272,
+      "size": null
+    },
+    "??1?$BSTEventSink@VBSSaveDataEvent@@@@UEAA@XZ": {
+      "rva": 6471168,
+      "size": null
+    },
+    "??1?$BSTEventSource@UBSGamerProfileEvent@@@@QEAA@XZ": {
+      "rva": 13643664,
+      "size": null
+    },
+    "??1SinkArray_d02dc0@@QEAA@XZ": {
+      "rva": 13643536,
+      "size": null
+    },
+    "??1Storage_d02dc0@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSGamerProfile@@QEAA@XZ",
+        "rva": "0xd02dc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTEventSink@VBSSaveDataEvent@@@@6B@",
+        "rva": "0x190ac28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Storage_d02dc0@@QEAA@XZ",
+        "rva": "0xce0cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Count_d02dc0@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSGamerProfile@@6B@",
+        "rva": "0x1a27538",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSaveDataSystemUtility@@YAPEAVBSWin32SaveDataSystemUtility@@XZ",
+        "rva": "0x159a8d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@VBSSaveDataEvent@@@@QEAAXPEAV?$BSTEventSink@VBSSaveDataEvent@@@@@Z",
+        "rva": "0x62f900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTEventSink@VBSSaveDataEvent@@@@UEAA@XZ",
+        "rva": "0x62be00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTEventSource@UBSGamerProfileEvent@@@@QEAA@XZ",
+        "rva": "0xd02f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SinkArray_d02dc0@@QEAA@XZ",
+        "rva": "0xd02f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Storage_d02dc0@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
