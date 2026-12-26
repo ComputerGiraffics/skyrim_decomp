@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the names of the options in the game's settings movie, interface/quest_journal.swf; community declarations and names, CrashLogger PDB names, FO4 PDB names and sibling sources through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the names of the options in the game's settings movie, interface/quest_journal.swf; community declarations and names, CrashLogger PDB names, FO4 PDB names and sibling sources through the included headers; through the included headers bsmain/SettingT_c3a80.h (bsmain/SettingT.h), skyrim/interface/FxDelegateArgs_94bb30.h, skyrim/interface/GFxValue_9a8880.h and skyrim/interface/SendUIMessage_98df90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, written from the pinned image listing.
 // Adapted bodies: none

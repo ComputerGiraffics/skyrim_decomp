@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and symbol names through the included headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and symbol names through the included headers; through skyrim/ai/Sphere_56ba40.h and skyrim/ai/SweptShape_56b580.h, labelled there).
 // Code origin: explicit instantiation of the two-shape support template of the merged header Sphere_56ba40.h.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140930000_8_f2.cpp:7
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // Recipe reason: the direction test has no unordered-result check, as in the merged units of the same template.

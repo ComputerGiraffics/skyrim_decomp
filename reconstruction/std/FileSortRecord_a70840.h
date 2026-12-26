@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // FileSortRecord, SortByFile_a73e60: GUESS(low) STANDIN; from std/FileSortRecord_a73e60.h, labelled there
 // GetFile, head, number, name, files, unk68, unk70, a_other: from std/FileSortRecord_a73e60.h, labelled there
+// QString, SortNumber_a73e60, SortText_a73e60, text: from std/FileSortRecord_a73e60.h, labelled there
 // QSize, entry: from bscore/BSTArray_a73e60.h and bscore/BSFixedString_eb1040.h, labelled there
 // Accepts_a6e040: from unmapped/support/FreeFunction_a6e040.h, labelled there
 // file, i: GUESS(low)
