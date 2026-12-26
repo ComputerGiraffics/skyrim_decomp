@@ -95,14 +95,16 @@ class RecipeToolset(unittest.TestCase):
             self.assertEqual(toolsets.toolset_of_recipe(ROOT, f'reconstruction/recipes/{name}', strict=True),
                              toolsets.VS2015_U1)
 
-    def test_the_vs2005_recipes_optimize_for_size_and_name_that_compiler(self):
+    def test_the_vs2005_recipes_optimize_for_size_or_speed_and_name_that_compiler(self):
         names = sorted(p.name for p in (ROOT / 'reconstruction/recipes').glob('msvc-14.00.50727-*.json'))
-        self.assertEqual(names, sorted(f'msvc-14.00.50727-o1-gs{suffix}.json'
+        self.assertEqual(names, sorted(f'msvc-14.00.50727-{level}-gs{suffix}.json' for level in ('o1', 'o2')
                                        for suffix in ('', '-reconstruction', '-root-includes')))
         for name in names:
             new = json.loads((ROOT / 'reconstruction/recipes' / name).read_text())
-            old = json.loads((ROOT / 'reconstruction/recipes' / name.replace('14.00.50727-o1', '19.16.27054-o2')).read_text())
-            self.assertEqual(new['flags'], ['/O1' if flag == '/O2' else flag for flag in old['flags']])
+            level = name.split('-')[2]
+            twin = name.replace(f'14.00.50727-{level}', '19.16.27054-o2')
+            old = json.loads((ROOT / 'reconstruction/recipes' / twin).read_text())
+            self.assertEqual(new['flags'], [f'/{level.upper()}' if flag == '/O2' else flag for flag in old['flags']])
             self.assertEqual(toolsets.toolset_of_recipe(ROOT, f'reconstruction/recipes/{name}', strict=True),
                              toolsets.VS2005)
 
