@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/98086c8f6868fde8eb84ab1797f66d0c6db10e9b422c6ef438c99e38225c27f9.json",
+  "versions": [
+    {
+      "sha256": "98086c8f6868fde8eb84ab1797f66d0c6db10e9b422c6ef438c99e38225c27f9",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__real@ff7fffff",
+        "?GetActiveTimeRange@NiQuaternionInterpolator@@QEBAXAEAM0@Z"
+      ]
+    }
+  ]
+}

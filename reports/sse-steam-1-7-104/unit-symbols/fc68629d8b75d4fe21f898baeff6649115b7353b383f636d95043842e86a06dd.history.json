@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fc68629d8b75d4fe21f898baeff6649115b7353b383f636d95043842e86a06dd.json",
+  "versions": [
+    {
+      "sha256": "fc68629d8b75d4fe21f898baeff6649115b7353b383f636d95043842e86a06dd",
+      "base": null,
+      "added": [
+        "?ComputeAndStore@HkpObj_1101bc0@@QEAAHPEAX0PEAPEAX@Z",
+        "?BuildPairs_1101bc0@@YAXPEAUPairArray_1101bc0@@PEAUHkpObj_1101bc0@@@Z",
+        "?ProcessPairs_1101bc0@@YAXPEAUPairArray_1101bc0@@@Z",
+        "?Evaluate@HkpObj_1101bc0@@QEAAPEAXPEAXPEAUPairArray_1101bc0@@0@Z",
+        "?RemoveReference@RefObj_1101bc0@@QEAAXXZ",
+        "?g_alloc_1101bc0@@3UAlloc_1101bc0@@A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d25411c6f93b0170b7dcbb3555eada5ad168aec45075054e7d03fbc943d12b19.json",
+  "versions": [
+    {
+      "sha256": "d25411c6f93b0170b7dcbb3555eada5ad168aec45075054e7d03fbc943d12b19",
+      "base": null,
+      "added": [
+        "?GetChildren@BSSynchronizedClipGenerator@@UEAAXIAEAUChildrenInfo@@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z"
+      ]
+    }
+  ]
+}

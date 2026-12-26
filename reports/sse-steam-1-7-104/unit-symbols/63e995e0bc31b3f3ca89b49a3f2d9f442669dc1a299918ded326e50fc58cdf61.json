@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FindAllOf_aa5b00@@YA?AUBool_aa5b00@@PEBD0PEAUIntArray_aa5b00@@H@Z": {
+      "rva": 11164416,
+      "size": 230
+    },
+    "?StrStr_aa5b00@@YAPEBDPEBD0@Z": {
+      "rva": 11164400,
+      "size": null
+    },
+    "?g_heapAlloc_aa5b00@@3UAllocator_aa5b00@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?GrowArray_aa5b00@@YAXPEAUAllocator_aa5b00@@PEAUIntArray_aa5b00@@H@Z": {
+      "rva": 11155328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FindAllOf_aa5b00@@YA?AUBool_aa5b00@@PEBD0PEAUIntArray_aa5b00@@H@Z",
+        "rva": "0xaa5b00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StrStr_aa5b00@@YAPEBDPEBD0@Z",
+        "rva": "0xaa5af0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heapAlloc_aa5b00@@3UAllocator_aa5b00@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GrowArray_aa5b00@@YAXPEAUAllocator_aa5b00@@PEAUIntArray_aa5b00@@H@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

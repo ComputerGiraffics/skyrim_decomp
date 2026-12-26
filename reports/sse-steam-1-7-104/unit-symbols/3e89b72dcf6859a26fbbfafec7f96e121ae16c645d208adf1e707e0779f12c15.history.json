@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3e89b72dcf6859a26fbbfafec7f96e121ae16c645d208adf1e707e0779f12c15.json",
+  "versions": [
+    {
+      "sha256": "3e89b72dcf6859a26fbbfafec7f96e121ae16c645d208adf1e707e0779f12c15",
+      "base": null,
+      "added": [
+        "?FireToiCallbacks@HkpObj_b7dbe0@@QEAA?AUBool_b7dbe0@@PEAUToiEvent_b7dbe0@@PEAX@Z",
+        "?FireContactPointEvent@World_b7dbe0@@QEAAXPEBUContactPointEvent_b7dbe0@@@Z",
+        "?FireContactPointEvent@RigidBody_b7dbe0@@QEAAXPEBUContactPointEvent_b7dbe0@@@Z"
+      ]
+    }
+  ]
+}

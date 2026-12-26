@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/804a3f2de4113c4fcb4c17a60dc7d7b82692ca705061e2636b45e6670b811084.json",
+  "versions": [
+    {
+      "sha256": "804a3f2de4113c4fcb4c17a60dc7d7b82692ca705061e2636b45e6670b811084",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?DispatchByAddress@HkpObj_117c260@@QEAAPEAXPEAX_K1@Z",
+        "?g_pageTable_117c260@@3PEAUPageTable_117c260@@EA",
+        "?AllocInternal@HeapImpl_117c260@@QEAAPEAX_K0@Z"
+      ]
+    }
+  ]
+}

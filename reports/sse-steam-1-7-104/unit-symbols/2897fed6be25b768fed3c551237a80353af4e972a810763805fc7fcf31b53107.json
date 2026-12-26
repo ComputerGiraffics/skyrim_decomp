@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RemoveEntity@HkpObj_b54d10@@QEAA?AUBool_b54d10@@PEAUEntity_b54d10@@@Z": {
+      "rva": 11881744,
+      "size": 260
+    },
+    "?QueuePendingOp@HkpObj_b54d10@@QEAAXPEBUPendingOp_b54d10@@@Z": {
+      "rva": 11911808,
+      "size": null
+    },
+    "?RemoveEntityInternal@HkpObj_b54d10@@QEAAXPEAUEntity_b54d10@@@Z": {
+      "rva": 11919056,
+      "size": null
+    },
+    "?FireEntityRemovedCallback@HkpObj_b54d10@@QEAAXPEAUEntity_b54d10@@@Z": {
+      "rva": 11968864,
+      "size": null
+    },
+    "?RemoveFromSimulation@Entity_b54d10@@QEAAXXZ": {
+      "rva": 11960496,
+      "size": null
+    },
+    "?UpdateAfterEntityRemoval@HkpObj_b54d10@@QEAAXPEAUEntity_b54d10@@@Z": {
+      "rva": 11921552,
+      "size": null
+    },
+    "?ClearLinks@LinkList_b54d10@@QEAAXXZ": {
+      "rva": 11777344,
+      "size": null
+    },
+    "?RemoveReference@Entity_b54d10@@QEAAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?ExecutePendingOperations@HkpObj_b54d10@@QEAAXXZ": {
+      "rva": 11912160,
+      "size": null
+    },
+    "?ExecutePendingBodyOperations@HkpObj_b54d10@@QEAAXXZ": {
+      "rva": 11912192,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RemoveEntity@HkpObj_b54d10@@QEAA?AUBool_b54d10@@PEAUEntity_b54d10@@@Z",
+        "rva": "0xb54d10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueuePendingOp@HkpObj_b54d10@@QEAAXPEBUPendingOp_b54d10@@@Z",
+        "rva": "0xb5c280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveEntityInternal@HkpObj_b54d10@@QEAAXPEAUEntity_b54d10@@@Z",
+        "rva": "0xb5ded0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FireEntityRemovedCallback@HkpObj_b54d10@@QEAAXPEAUEntity_b54d10@@@Z",
+        "rva": "0xb6a160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveFromSimulation@Entity_b54d10@@QEAAXXZ",
+        "rva": "0xb680b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateAfterEntityRemoval@HkpObj_b54d10@@QEAAXPEAUEntity_b54d10@@@Z",
+        "rva": "0xb5e890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearLinks@LinkList_b54d10@@QEAAXXZ",
+        "rva": "0xb3b540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@Entity_b54d10@@QEAAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingOperations@HkpObj_b54d10@@QEAAXXZ",
+        "rva": "0xb5c3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingBodyOperations@HkpObj_b54d10@@QEAAXXZ",
+        "rva": "0xb5c400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

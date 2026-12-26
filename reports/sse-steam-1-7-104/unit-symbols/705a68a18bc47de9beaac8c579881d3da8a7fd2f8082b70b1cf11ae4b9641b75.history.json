@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/705a68a18bc47de9beaac8c579881d3da8a7fd2f8082b70b1cf11ae4b9641b75.json",
+  "versions": [
+    {
+      "sha256": "705a68a18bc47de9beaac8c579881d3da8a7fd2f8082b70b1cf11ae4b9641b75",
+      "base": null,
+      "added": [
+        "?GetSupportPoint@TriangleShape@hkgpMesh@@UEBAXAEBUhkVector4@@AEAU3@@Z"
+      ]
+    }
+  ]
+}

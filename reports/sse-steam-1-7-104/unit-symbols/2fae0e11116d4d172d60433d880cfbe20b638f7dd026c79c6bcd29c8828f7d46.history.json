@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2fae0e11116d4d172d60433d880cfbe20b638f7dd026c79c6bcd29c8828f7d46.json",
+  "versions": [
+    {
+      "sha256": "2fae0e11116d4d172d60433d880cfbe20b638f7dd026c79c6bcd29c8828f7d46",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Reserve@HkpObj_c01fc0@@QEAAXHH@Z",
+        "?g_routerTlsSlot_c01fc0@@3IA",
+        "memcpy"
+      ]
+    }
+  ]
+}

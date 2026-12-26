@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c9e0d8db844282dfddaa733ad0f70f02714b71321540e5b32761f0c224f4d03.json",
+  "versions": [
+    {
+      "sha256": "1c9e0d8db844282dfddaa733ad0f70f02714b71321540e5b32761f0c224f4d03",
+      "base": null,
+      "added": [
+        "?GetGlyphIndex@GFxFontData@@QEBAHG@Z"
+      ]
+    }
+  ]
+}

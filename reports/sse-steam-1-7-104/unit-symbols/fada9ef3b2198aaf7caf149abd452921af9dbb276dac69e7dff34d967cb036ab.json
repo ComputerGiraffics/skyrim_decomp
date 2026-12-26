@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?SampleRotationTrack@@YAXAEAPEBEEMMEHPEAUhkVector4@@@Z": {
+      "rva": 12902000,
+      "size": 278
+    },
+    "?ReadKnots@@YAHAEAPEBEAEAH1EMPEAM@Z": {
+      "rva": 12902288,
+      "size": null
+    },
+    "?ReadPackedPointsc4e150@@YAXAEAPEBEHHHHPEAUhkVector4@@@Z": {
+      "rva": 12902736,
+      "size": null
+    },
+    "?g_splineEvaluators@@3QBQ6AXMHPEBMPEBUhkVector4@@PEAU1@@ZB": {
+      "rva": 34375056,
+      "size": null
+    },
+    "?g_alignments1a15d80@@3QBHB": {
+      "rva": 27352448,
+      "size": null
+    },
+    "?g_unpackers20c8560@@3PAP6AXPEBEPEAUhkVector4@@@ZA": {
+      "rva": 34375008,
+      "size": null
+    },
+    "?g_sizes1a15d98@@3QBHB": {
+      "rva": 27352472,
+      "size": null
+    },
+    "?g_identityRotation@@3UhkVector4@@B": {
+      "rva": 26977552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SampleRotationTrack@@YAXAEAPEBEEMMEHPEAUhkVector4@@@Z",
+        "rva": "0xc4de70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadKnots@@YAHAEAPEBEAEAH1EMPEAM@Z",
+        "rva": "0xc4df90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadPackedPointsc4e150@@YAXAEAPEBEHHHHPEAUhkVector4@@@Z",
+        "rva": "0xc4e150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_splineEvaluators@@3QBQ6AXMHPEBMPEBUhkVector4@@PEAU1@@ZB",
+        "rva": "0x20c8590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_alignments1a15d80@@3QBHB",
+        "rva": "0x1a15d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unpackers20c8560@@3PAP6AXPEBEPEAUhkVector4@@@ZA",
+        "rva": "0x20c8560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sizes1a15d98@@3QBHB",
+        "rva": "0x1a15d98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_identityRotation@@3UhkVector4@@B",
+        "rva": "0x19ba510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
