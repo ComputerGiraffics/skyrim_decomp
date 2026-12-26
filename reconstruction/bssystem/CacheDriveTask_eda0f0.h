@@ -10,6 +10,7 @@
 // kText_1a45a68, kText_1a45ab8, kFileError_eda0f0, kUnsupported_eda0f0: GUESS(low); named by the address
 // kForever_eda0f0, kWriteMode_eda0f0, kOpenBits_eda0f0, kOpenBuffered_eda0f0, kOpenUnbuffered_eda0f0, kFullReadHint_eda0f0, kPauseRequested_eda0f0, kPaused_eda0f0: GUESS(low); values from the image, names chosen here
 // WaitForSingleObject, ReleaseMutex: OBSERVED; Windows functions the program imports by these names
+// SyncFunctor_eda370: GUESS(low)
 // DoOpen, DoClose, BSResource, StreamBase, flags, BSTSmartPointer, BSIntrusiveRefCounted, ptr: from bssystem/AsyncArchiveStream_eca6c0.h and bscore/BSTSmartPointer.h
 // CacheDriveTask_ed84b0, unk38, unk39, ErrorCode, kNone: from bssystem/CacheDriveTask_ed84b0.h and bssystem/LocationTree_ed13b0.h
 // Leafedbc10, Invoke, Objed7e40, Functioned7e40: from unmapped/leaves/Leafedbc10.h and unmapped/support/Objed7e40.h
@@ -90,6 +91,26 @@ public:
             return kUnsupported_eda0f0;
         }
         return DoWrite(a_buffer, a_bytes, a_written);
+    }
+
+    // Sets the open bits, then opens.
+    BSResource::ErrorCode Open(bool a_buffered, bool a_fullReadHint)
+    {
+        long openFlags = a_buffered ? kOpenBuffered_eda0f0 : kOpenUnbuffered_eda0f0;
+        if (a_fullReadHint) {
+            openFlags |= kFullReadHint_eda0f0;
+        }
+        SetBits_eda0f0(&flags, openFlags);
+        return DoOpen();
+    }
+
+    // Reads; a stream opened for writing refuses.
+    BSResource::ErrorCode Read(void* a_buffer, std::uint64_t a_bytes, std::uint64_t& a_read)
+    {
+        if (flags & kWriteMode_eda0f0) {
+            return kUnsupported_eda0f0;
+        }
+        return DoRead(a_buffer, a_bytes, a_read);
     }
 
     // Clears the open bits, then closes.
@@ -213,6 +234,14 @@ struct CacheContext_eda0f0
 };
 static_assert(offsetof(CacheContext_eda0f0, pauseFlags) == 0x48, "pause flags offset");
 
+// A source read synchronously and its size.
+class SyncFunctor_eda370
+{
+public:
+    BSTSmartPointer<StreamView_eda0f0> source;  // 00
+    std::uint64_t                      size;    // 08
+};
+
 class CacheDriveTask_eda0f0 : public CacheDriveTask_ed84b0
 {
 public:
@@ -225,4 +254,7 @@ public:
     BSResource::ErrorCode CopyStream(CacheContext_eda0f0& a_context,
         const BSTSmartPointer<StreamView_eda0f0>& a_destination, const AsyncFunctor_eda0f0& a_source,
         const BSTSmartPointer<CacheDriveOp_eda0f0>& a_operation);
+    BSResource::ErrorCode CopyStream(CacheContext_eda0f0& a_context,
+        const BSTSmartPointer<StreamView_eda0f0>& a_destination, const SyncFunctor_eda370& a_source,
+        const BSTSmartPointer<CacheDriveOp_eda0f0>& a_operation);  // compared: 0xeda370
 };
