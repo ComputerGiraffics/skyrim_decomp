@@ -2,7 +2,8 @@
 // Code origin: written from the pinned image listing; the timed call follows the merged 0xb071b0 (bshavok/hkbDampingModifier_b071b0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbKeyframeBonesModifier: EXE_RTTI STANDIN; Modify is in slot 0x17 of its vftable. Declared without bases or virtual functions, because hkbNode.h and hkpWorld_b5a190.h each declare their own hkReferencedObject
-// hkbContext, hkbGeneratorOutput: EXE_RTTI; named by functions of the same slot in the merged hkbExtractRagdollPoseModifier_b15e50.h
+// hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkbGeneratorOutput: GUESS(low); as in the merged hkbExtractRagdollPoseModifier_b15e50.h, for functions of the same slot
 // Modify, Functionb28c00, a_context, a_output: GUESS(low); the first is named as in the merged hkbExtractRagdollPoseModifier_b15e50.h
 // g_timerName19e4b38: GUESS(low); a string in the image, named by address
 // BeginTimer, EndTimer: from FreeFunction_c41680.h, labelled there
@@ -11,7 +12,7 @@
 #include "FreeFunction_c41680.h"
 
 class hkbContext;
-class hkbGeneratorOutput;
+struct hkbGeneratorOutput;
 
 extern const char g_timerName19e4b38[];
 

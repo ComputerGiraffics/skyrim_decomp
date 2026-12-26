@@ -11,7 +11,8 @@
 // Update: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/world/BGSWaterCollisionManager_526290.h
 // ShouldUpdate, OnUpdateCamera, a_deltaTime: GUESS(low); the first two are named as in the merged skyrim_shared/forms/BGSWaterUpdateI_525200.h
 // bhkAabbPhantom, hkpAabbPhantom, hkReferencedObject: EXE_RTTI; hkpAabbPhantom and hkReferencedObject are partial views
-// bhkAabbPhantomCinfo, aabb, hkAabb, unk10, instanceCount, a_filter, bhkAutoWater::Build: GUESS(low); as in the merged bhkAabbPhantom_1083610.h, which stands on the merged bhkRigidBody.h, where the wrappers have no constructors
+// bhkAabbPhantomCinfo, aabb, hkAabb, unk10, instanceCount, a_filter: GUESS(low); as in the merged bhkAabbPhantom_1083610.h, which stands on the merged bhkRigidBody.h, where the wrappers have no constructors
+// bhkAutoWater::Build: GUESS(low); the steps of Unk_2E, which the merged bhkAutoWater_526540.cpp compares, expanded in the constructor
 // hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkReferencedObject::removeReference: SYMBOLS(tesv-2013-map)
 // hkMemoryRouter, g_hkMemoryRouterTlsSlot, kPhantomMemoryContext, kWaterFilter: GUESS(low); as in the merged CinfoTransform.h and bhkAutoWater_526540.cpp

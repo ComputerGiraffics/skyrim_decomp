@@ -4,7 +4,8 @@
 // Agent3FuncsIntern_c31020, createFunc, destroyFunc, cleanupFunc, removePointFunc, commitPotentialFunc, createZombieFunc, updateFilterFunc, calcStatisticsFunc, invalidateTimFunc, warpTimeFunc, sepNormalFunc, processFunc, processMidphaseFunc, processPostMidphaseFunc, isPredictive, ignoreSymmetricVersion, reusePreviousEntry: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkpCollisionDispatcher::Agent3FuncsIntern in the PDB
 // hkpCollisionDispatcher_b34f20: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkpCollisionDispatcher in the PDB, that the functions take one is a guess
 // AgentFunc_c31020, Functionb34f20, a_funcs, a_typeA, a_typeB, kAnyShape, kShape7, kShape8, kShape9, kShape19, Functionc31020, Functionc34810, Functionc34ec0, a_dispatcher: GUESS(low)
-// InitCallbacksc31090, InitCallbacksc34880, InitCallbacksc34f30: GUESS(low); named as in unmapped/support/FreeFunction_c31090.h and unmapped/support/FreeFunction_c34f30.h, whose own views of the table lack the last two flags and the constructor
+// InitCallbacksc34880: GUESS(low); named like the two beside it
+// InitCallbacksc31090, InitCallbacksc34f30: GUESS(low); named as in unmapped/support/FreeFunction_c31090.h and unmapped/support/FreeFunction_c34f30.h, whose own views of the table lack the last two flags and the constructor
 #pragma once
 
 #include <cstddef>

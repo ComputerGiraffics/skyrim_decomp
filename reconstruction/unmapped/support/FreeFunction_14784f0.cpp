@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x14784f0 ConvertEntitlement_14784f0
-// Adapted bodies: the readers and the checked calls, from ConvertPurchasePreviewResult_1407490 (reconstruction/unmapped/support/FreeFunction_1407490.cpp).
+// Adapted bodies: the readers and the checked calls, from ConvertPurchasePreviewResult_1407490 (reconstruction/unmapped/support/FreeFunction_1407490.cpp); ReadId_14784f0 follows ReadID in the included JsonText.h, with the reader for signed numbers.
 #include "FreeFunction_14784f0.h"
 
 // Reads an id with a reader of its own.
@@ -29,5 +29,5 @@ void ConvertEntitlement_14784f0(void* a_json, Entitlement_14784f0* a_value, Json
         return;
     }
     ReadOptional(a_json, Text_1b196a8, &JsonDecode_1406b80, &a_value->businessID);
-    ReadInGameID_1438650(&texts, Text_1b1a158, &a_value->inGameID, true, true);
+    JsonText13ede40::ReadField(&texts, Text_1b1a158, &a_value->inGameID, true, true);
 }

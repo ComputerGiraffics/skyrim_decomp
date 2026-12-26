@@ -14,6 +14,8 @@ namespace
     constexpr std::uint32_t kWaterFilter = 0x2000B;
 }
 
+// The same steps as Unk_2E (0x526540). guess: the original calls that function here and has it expanded in place; its body
+// stands in the merged bhkAutoWater_526540.cpp, whose header cannot be included here.
 inline void BGSWaterCollisionManager::bhkAutoWater::Build(bhkCinfo* a_cinfo)
 {
     AutoMemContext context(kPhantomMemoryContext);
