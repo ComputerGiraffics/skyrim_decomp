@@ -11,7 +11,7 @@
 // PooledName_1054aa0: GUESS(low) STANDIN; a view of the engine's pooled strings
 // GetLength, StartsWith, own, start, CollectEmitterMeshes: GUESS(low)
 // NiRTTILink, NiAVObject::unk3C, NiAVObject::unk48, NiNode::unk110, NiNode::unk120, NiNode::childrenSize, NiRTTILink::parent, bhkNiCollisionObject::unk1A, bhkNiCollisionObject::unk1C: GUESS(low) STANDIN
-// NiRTTI_bhkCollisionObject, IsKindOf, CastToCollisionObject, WithLayer, SetCollisionLayerVisitor, SetCollisionLayerVisitor::layer: GUESS(low)
+// NiRTTI_bhkCollisionObject, NiRTTI_bhkRigidBody, IsKindOf, CastToCollisionObject, CastToRigidBody, WithLayer, SetCollisionLayerVisitor, SetCollisionLayerVisitor::layer: GUESS(low)
 // SlotNN: GUESS(low) STANDIN; the unnamed slots of the tables
 // NiAVObject::collisionObject, NiNode::children, NiCollisionObject::sceneObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: TraverseScenegraphObjects, IsKindOf and CastToCollisionObject, after the merged gamebryo/nimain/NiAVObject_766a90.h and NiAVObject_24c340.h
@@ -37,6 +37,7 @@ struct NiRTTILink
 };
 
 extern const NiRTTILink NiRTTI_bhkCollisionObject;  // rva: 0x3337690
+extern const NiRTTILink NiRTTI_bhkRigidBody;  // rva: 0x3337678
 
 class NiCollisionObject : public NiObject
 {
@@ -150,6 +151,15 @@ inline bhkCollisionObject* CastToCollisionObject(NiCollisionObject* a_collision)
         return nullptr;
     }
     return IsKindOf(a_collision, &NiRTTI_bhkCollisionObject) ? static_cast<bhkCollisionObject*>(a_collision) : nullptr;
+}
+
+// The world object as a rigid body, or null when it is of another kind.
+inline bhkRigidBody* CastToRigidBody(bhkWorldObject* a_object)
+{
+    if (!a_object) {
+        return nullptr;
+    }
+    return IsKindOf(a_object, &NiRTTI_bhkRigidBody) ? static_cast<bhkRigidBody*>(a_object) : nullptr;
 }
 
 // Hands every object of a subtree to a visitor, parents first, until the visitor stops the walk.
