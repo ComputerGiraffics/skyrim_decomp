@@ -33,7 +33,7 @@ public:
     void QueueUpdateDestructibleObject(TESObjectREFR* a_refr, float a_damage, bool a_arg3, TESObjectREFR* a_cause);
     void Function668230(TaskReference* a_target, std::uint8_t a_value, std::uint8_t a_argument);
     void Function6683f0(TaskObject* a_target, TaskObject* a_object, std::uint32_t a_argument);
-    // Function6683f0: OBSERVED; the call in 0x1d9d90 goes to the address of the overload above, whose accepted unit declares only the counted part of a scene object, as TaskObject
+    // Function6683f0: OBSERVED; the call in 0x1d9d90 goes to the address of the overload above, whose accepted unit types the parameters as TaskObject, which has the counted part of a scene object and none of the members of NiAVObject
     void Function6683f0(NiAVObject* a_target, NiAVObject* a_object, std::uint32_t a_argument);  // callee at 0x6683f0, declared only
     void Function6684c0(TaskObject* a_target, std::uint32_t a_value, std::uint8_t a_argument);
     void Function6685c0(TaskObject* a_target, std::uint32_t a_value, std::uint32_t a_argument);

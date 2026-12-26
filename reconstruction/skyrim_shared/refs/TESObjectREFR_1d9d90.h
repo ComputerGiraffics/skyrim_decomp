@@ -4,8 +4,8 @@
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:49044 (CanBeMagicTarget, through pull request 3076)
 // Adapted bodies: TESObjectREFR::{sub_1401893D0, Function285360, RefreshLight2e7860, GetMagicTarget, Function2f65b0, Function2f6800, GetOwner, GetLockData, Function301b00, Function302a40, Function303590, Function6ac8e0}, taken over from pull request 3076 and finished; the order of the owner fallbacks in GetOwner (through pull request 3076) is adapted from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115, and CanBeMagicTarget (through pull request 3076) from the same file, line 49044 (both CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operatornew, the class operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_a_f5.cpp:308 resembles TESObjectREFR::As (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operatornew, the class operator new (a resemblance the origin check reports; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_a_f5.cpp:308 resembles TESObjectREFR::As (a resemblance the origin check reports; not opened; nothing was adapted from it; CC0-1.0)
 // BSHandleRefObject, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSTSmallArray, NiPoint3, Function6683f0, BaseFormComponent, BSFixedString, NiPointer::get, TESForm, TESObjectCELL, TaskQueueInterface, AutoMemContext, value, BSReadWriteLock, BSWriteLockGuard, Instance, MemoryManager, TESObjectCELL::GetbhkWorld, TESForm::AddChange, MemoryManager::Allocate, AsNode, NiNode, NiAVObject, NiObject, z: from the headers that the exposure line names, labelled there
 // TESForm::formFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, OBJ_REFR, TESBoundObject, TESObjectLIGH, Actor, PlayerCharacter, BGSEncounterZone, ENCOUNTER_ZONE_DATA, BGSLocation, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -232,6 +232,7 @@ public:
 };
 static_assert(sizeof(NonActorMagicTarget) == 0x40, "NonActorMagicTarget size");
 
+// Declared empty: only its run-time type is used, as the target of the cast below.
 class TESMagicTargetForm : public BaseFormComponent
 {
 };

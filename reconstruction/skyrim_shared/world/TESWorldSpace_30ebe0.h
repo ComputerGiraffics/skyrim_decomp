@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from pull request 1844 of this repository by TaylorTurnerIT (commit 03081aba3e, closed unmerged; submitted under CC0-1.0) and finished here.
 // Adapted bodies: TESWorldSpace::ReleaseCell, BSTHashMap::GetAt, BSTHashMap::Remove, taken over from pull request 1844 and finished; no body is from a sibling or community source. The sibling resemblances the origin check reports are listed below.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:402 resembles BSTHashMap::Remove (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:402 resembles BSTHashMap::Remove (a resemblance the origin check reports; not opened; nothing was adapted from it; CC0-1.0)
 // TESWorldSpace, BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::cellMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::ReleaseCell: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)

@@ -1,5 +1,5 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; names from NiColorA.h, NiPoint2.h, NiPoint3.h and BSShaderResourceManager_1582470.h, labelled there).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from the sibling decompilation; community library source: Microsoft DirectXMath, MIT, for names only; the pinned image listing; names from NiColorA.h, NiPoint2.h, NiPoint3.h and BSShaderResourceManager_1582470.h, labelled there).
+// SPDX-License-Identifier: MIT (DirectXMath, Copyright (c) Microsoft Corporation; full text: licenses/DirectXMath.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: BSGraphics::Utility::PackVertexData, BSGraphics::Utility::PackVertexData_ProcessAttribute, GetRGBA.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1015ca0 BSGraphics::Utility::PackVertexData
@@ -18,6 +18,7 @@
 // Packs the vertex data of a mesh into one buffer, when it is given and large enough, and returns the vertex description.
 // An attribute named in auiDynamicFlags belongs to a second stream: it gets its place in the description there, and its own block below is skipped.
 // The tangent has no flag of its own: its y is written with the normal, its x and z follow the flag of the binormal.
+// With the flag of the positions (bit 0) set, the x goes to apTangentXBuffer instead of behind the position in apBuffer.
 std::uint64_t BSGraphics::Utility::PackVertexData(std::uint32_t auiNumVertices, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1,
                                                   NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors,
                                                   NiColorA* apSkinBoneWeights, std::uint8_t* apSkinBoneIndices, NiColorA* apLandscapeData1,
