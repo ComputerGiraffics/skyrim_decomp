@@ -7,7 +7,7 @@
 // CI hash: 0x1408db0 ?Function1408db0@@YAHPEBUConfigNode@@PEBDAEAV?$FixedVector@PEBUConfigNode@@$0BAA@@@@Z
 #include "FreeFunction_1408db0.h"
 
-// Collects the children of the list node at a path.
+// Collects the addresses of the children of the list node at a path. Returns the result of the search for that node; the children are collected only when it is 0.
 int Function1408db0(const ConfigNode* a_root, const char* a_path, FixedVector<const ConfigNode*, 256>& a_out)
 {
     a_out.clear();
@@ -20,8 +20,7 @@ int Function1408db0(const ConfigNode* a_root, const char* a_path, FixedVector<co
         a_out.reserve(node->childCount);
         for (; child != node->children + node->childCount; ++child)
         {
-            const ConfigNode& item = *child;
-            a_out.push_back(&item);
+            a_out.push_back(&*child);
         }
     }
     return result;

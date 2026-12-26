@@ -124,7 +124,7 @@ struct BSLog_5346c0
     // Adds one line to the log.
     bool WriteEntry(const char *, bool);
 
-    // What the constructor sets up.
+    // guess: what the constructor sets up.
     void*         unk00;        // 00
     void*         unk08;        // 08
     bool          unk10;        // 10
