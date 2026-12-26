@@ -43,8 +43,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 356,
-      "matched_bytes": 126027
+      "verified_matches": 410,
+      "matched_bytes": 153325
     },
     "bencorbin91": {
       "handle": "bencorbin91",
@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5582,
-      "matched_bytes": 1287758
+      "verified_matches": 5651,
+      "matched_bytes": 1311325
     },
     "brekembe": {
       "handle": "brekembe",
@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1223,
-      "matched_bytes": 173420
+      "verified_matches": 1239,
+      "matched_bytes": 175542
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -88,8 +88,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2729,
-      "matched_bytes": 621825
+      "verified_matches": 2755,
+      "matched_bytes": 630182
     },
     "david581": {
       "handle": "david581",
@@ -97,8 +97,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 184,
-      "matched_bytes": 14046
+      "verified_matches": 188,
+      "matched_bytes": 14312
     },
     "df4l": {
       "handle": "df4l",
@@ -142,8 +142,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 465,
-      "matched_bytes": 34613
+      "verified_matches": 584,
+      "matched_bytes": 56769
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -196,8 +196,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 304,
-      "matched_bytes": 28053
+      "verified_matches": 323,
+      "matched_bytes": 31826
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -295,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3307,
-      "matched_bytes": 639103
+      "verified_matches": 3341,
+      "matched_bytes": 656650
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -322,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 141,
-      "matched_bytes": 15821
+      "verified_matches": 144,
+      "matched_bytes": 16341
     },
     "staff-member": {
       "handle": "staff-member",
@@ -441,6 +441,15 @@
       "label": null,
       "verified_matches": 7330,
       "matched_bytes": 979990
+    },
+    "yn1046": {
+      "handle": "yn1046",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 53
     }
   }
 }
