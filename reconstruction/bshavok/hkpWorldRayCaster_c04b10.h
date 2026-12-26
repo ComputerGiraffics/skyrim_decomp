@@ -5,7 +5,7 @@
 // AddBroadPhaseHandle, hkpWorldRayCastInput, from, to, enableShapeCollectionFilter, filterInfo, a_castIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // castRay: SYMBOLS(fnv-x360-pdb)
 // hkpShapeRayCastInput, ::from, ::to, ::collisionFilterInfo, ::rayShapeCollectionFilter: CRASHLOGGER_PDB(59818@2026.10.24)
-// input, rayFilter, collector, numHits, shapeInput, unk24, unk28, ray, a_broadPhase, a_ray, a_collisionFilter, a_nearObjects, a_hitCollector, a_handle: GUESS(low)
+// input, rayFilter, collector, collectorStriding, shapeInput, unk24, unk28, ray, a_broadPhase, a_ray, a_collisionFilter, a_nearObjects, a_hitCollector, a_handle: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -45,8 +45,9 @@ struct hkpShapeRayCastInput
 static_assert(sizeof(hkpShapeRayCastInput) == 0x30, "hkpShapeRayCastInput size");
 
 // Casts one ray at every object the broad phase finds. The accepted hkpWorld_b598c0.h, whose functions call castRay, declares
-// this class with the members before 30 unnamed, castRay as sub_140B28060 and the broad phase as a pointer. The two headers do
-// not go together, because the broad phase here is declared in full.
+// this class with the members before 30 unnamed, castRay as sub_140B28060 and the broad phase as a pointer. The accepted
+// hkpSimpleWorldRayCaster_c043b0.h declares it with castRaysFromSinglePoint (0xc04e70), which gives every ray a collector of its
+// own. Neither header goes together with this one, because the broad phase here is declared in full.
 class hkpWorldRayCaster : public hkpBroadPhaseCastCollector
 {
 public:
@@ -59,7 +60,7 @@ public:
     const hkpWorldRayCastInput*        input;        // 08
     const hkpRayCollidableFilter*      rayFilter;    // 10
     hkpRayHitCollector*                collector;    // 18
-    std::int32_t                       numHits;      // 20
+    std::int32_t                       collectorStriding;  // 20; the step from one collector to the next
     std::uint32_t                      unk24;        // 24
     std::uint64_t                      unk28;        // 28
     hkpShapeRayCastInput               shapeInput;   // 30

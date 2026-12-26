@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSCyclicBlendTransitionGenerator: EXE_RTTI
 // hkbBlendingTransitionEffect_bb3c80: EXE_RTTI STANDIN; hkbBlendingTransitionEffect in the image, whose merged headers are partial and do not have these two functions
-// ChildBlendInfo, weight, UpdateBlend, IsDone, FindChildInfo, Mode, kPlaying, kIdle, kBlending, kStartBlending, generator, blendParameter, blendGenerator, transitionEffect, mode, a_owner, a_child, unk00, unk48, unk58, unk7C, unk80, unk98, a_activeChildrenOutput, a_children, a_context, a_flags, a_output, a_timestep, info, onlyActive, count: GUESS(low)
+// ChildBlendInfo, weight, UpdateBlend, IsDone, FindChildInfo, Mode, kPlaying, kIdle, kBlending, kStartBlending, generator, blendParameter, blendGenerator, transitionEffect, mode, a_owner, a_child, unk00, unk48, unk58, unk7C, unk80, unk98, a_activeChildrenOutput, a_children, a_context, a_flags, a_output, a_timestep, info, onlyActive, count, a_infoOut: GUESS(low)
 // GetChildren: GUESS(low); declared in the included header
 #pragma once
 
@@ -55,7 +55,7 @@ public:
     void Unk_0C() override;                                                                                                                                       // 0C
     void Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timestep) override;  // 17
     bool Unk_18() override;                                                                                                                                       // 18
-    void UpdateSync(const hkbContext& a_context) override;                                                                                                        // 19
+    void UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_infoOut) const override;                                                                          // 19
 
     // Looks up the generator in what the graph knows about its nodes; callee at 0xbb44d0, declared only.
     ChildBlendInfo* FindChildInfo(const hkbContext& a_context, hkbGenerator* a_child);

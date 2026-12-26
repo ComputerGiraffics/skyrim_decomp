@@ -31,7 +31,8 @@ void hkbStateMachine::ApplyDelayedTransitions(const hkbContext& a_context, bool 
 
         // Starting one transition makes the others void.
         if (a_applyAll || (*flags & kDelayed)) {
-            StartTransition(a_context, &delayedTransitions._data[i], delayedTransitions._data[i].unk14);
+            // NOTE: original indexes the array again here instead of using the element it has.
+            StartTransition(a_context, &delayedTransitions._data[i], delayedTransitions._data[i].isDelayedTransitionReturnToPreviousState);
             delayedTransitions._size = 0;
             break;
         }

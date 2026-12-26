@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // BSSynchronizedClipGenerator: EXE_RTTI
-// clipGenerator, unk48, GenerateOrRest, a_activeChildrenOutput, a_children, a_context, a_flags, a_output, a_timestep: GUESS(low)
+// clipGenerator, unk48, GenerateOrRest, a_activeChildrenOutput, a_children, a_context, a_flags, a_output, a_timestep, a_infoOut: GUESS(low)
 // GetChildren: GUESS(low); declared in the included header
 #pragma once
 
@@ -27,7 +27,7 @@ public:
     void Unk_0C() override;                                                                                                                                       // 0C
     void Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timestep) override;  // 17
     bool Unk_18() override;                                                                                                                                       // 18
-    void UpdateSync(const hkbContext& a_context) override;                                                                                                        // 19
+    void UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_infoOut) const override;                                                                          // 19
 
     // callee of the behavior graph's own code; compared: 0xbbccc0
     void GenerateOrRest(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timestep);

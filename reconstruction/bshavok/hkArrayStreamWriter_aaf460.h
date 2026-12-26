@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkArrayStreamWriter, hkStreamWriter: EXE_RTTI
-// ArrayOwnership, kUnk01, array, offset, ownership, reserve, a_array, a_ownership, a_numElements, capacity: GUESS(low)
+// ArrayOwnership, kReference, array, offset, ownership, reserve, a_array, a_ownership, a_numElements, capacity: GUESS(low)
 // memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of hkReferencedObject there
 // hkReferencedObjectaaf460, hkBaseObjectaaf460: GUESS(low) STANDIN; hkReferencedObject and hkBaseObject with the inline constructor of a new object
 #pragma once
@@ -43,7 +43,7 @@ public:
     // Says who frees the array.
     enum ArrayOwnership : std::int32_t
     {
-        kUnk01 = 1
+        kReference = 1
     };
 
     hkArrayStreamWriter(hkArray<char>* a_array, ArrayOwnership a_ownership);  // compared: 0xaaf460

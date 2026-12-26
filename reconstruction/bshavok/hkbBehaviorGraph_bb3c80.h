@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbBehaviorGraph: EXE_RTTI
 // a_timestep, VariableMode, a_class, a_collector, a_context, kDiscardWhenActive, kMaintainValuesWhenInactive, GetClassType, CalcContentStatistics, Activate, Update, Unk_06, Deactivate, Unk_0C, Unk_16, Generate, Unk_18, UpdateSync, variableMode, uniqueIDPool, idToStateMachineTemplateMap, mirroredExternalIDMap, pseudoRandomGenerator, rootGenerator, data, rootGeneratorClone, activeNodes, activeNodeTemplateToIndexMap, activeNodesChildrenIndices, globalTransitionData, eventIDMap, attributeIDMap, variableIDMap, characterPropertyIDMap, variableValueSet, nodeTemplateToCloneMap, nodeCloneToTemplateMap, stateListenerTemplateToCloneMap, nodePartitionInfo, numIntermediateOutputs, jobs, allPartitionMemory, numStaticNodes, nextUniqueID, isActive, isLinked, updateActiveNodes, stateOrTransitionChanged: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_activeChildrenOutput, a_children, a_flags, a_output, GetChildren: GUESS(low)
+// a_activeChildrenOutput, a_children, a_flags, a_output, GetChildren, a_infoOut: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,7 +34,7 @@ public:
     void Unk_16() override;                                                                                                                                       // 16
     void Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timestep) override;  // 17
     bool Unk_18() override;                                                                                                                                       // 18
-    void UpdateSync(const hkbContext& a_context) override;                                                                                                        // 19
+    void UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_infoOut) const override;                                                                          // 19
 
     VariableMode          variableMode;                     // 48
     hkArray<void*>        uniqueIDPool;                     // 50

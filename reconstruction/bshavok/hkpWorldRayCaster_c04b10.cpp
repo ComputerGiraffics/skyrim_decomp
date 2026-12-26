@@ -14,7 +14,7 @@ void hkpWorldRayCaster::castRay(const hkpBroadPhase& a_broadPhase, const hkpWorl
     AddTimerCommand(g_timerRayCastCached);
     collector = &a_hitCollector;
     input = &a_ray;
-    numHits = 0;
+    collectorStriding = 0;
     rayFilter = a_collisionFilter;
     shapeInput.rayShapeCollectionFilter = a_ray.enableShapeCollectionFilter ? static_cast<const hkpRayShapeCollectionFilter*>(a_collisionFilter) : nullptr;
 

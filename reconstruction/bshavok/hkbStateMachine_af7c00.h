@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbStateMachine, StateInfo, TransitionInfoArray: EXE_RTTI
 // StateMachineSelfTransitionMode, hkbEvent::id, kDefault, payload, a_timestep, a_context, hkbEvent, StartStateMode, a_class, a_collector, activeTransitions, currentStateID, currentStateIndexAndEntered, delayedTransitions, echoNextUpdate, eventToSendWhenStateOrTransitionChanges, hkbStateChooser, isActive, kChooser, kForceTransitionToStartState, kNoTransition, kRandom, kSync, kTransitionToStartState, lastLocalTime, maxSimultaneousTransitions, nextStartStateIndexOverride, previousStateID, randomTransitionEventID, returnToPreviousStateEventID, selfTransitionMode, sender, startStateChooser, startStateID, startStateMode, stateIDToIndexMap, stateOrTransitionChanged, states, syncVariableIndex, timeInState, transitionFlags, transitionToNextHigherStateEventID, transitionToNextLowerStateEventID, wildcardTransitionFlags, wildcardTransitions, wrapAroundStateID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DelayedTransition, TransitionFlags, kDelayed, transitionIndex, ApplyDelayedTransitions, FindStartState, GoToState, StartTransition, a_applyAll, a_stateID, a_transition, unk04, nextState, count, delayed, flags, i, a_activeChildrenOutput, a_children, a_flags, a_force, a_output, a_unk2, a_unk3, a_unk5, hkbEventPayload, mode, stateIndex, unk14: GUESS(low)
+// DelayedTransition, TransitionFlags, kDelayed, transitionIndex, ApplyDelayedTransitions, FindStartState, GoToState, StartTransition, a_applyAll, a_stateID, a_transition, unk04, nextState, count, delayed, flags, i, a_activeChildrenOutput, a_children, a_flags, a_force, a_output, a_unk2, a_unk3, a_unk5, hkbEventPayload, mode, stateIndex, a_infoOut: GUESS(low)
+// isDelayedTransitionReturnToPreviousState: OBSERVED; from the image's reflection data, as in the merged hkbStateMachine_af1980.h
 #pragma once
 
 #include <cstddef>
@@ -58,7 +59,7 @@ public:
         std::int16_t  stateIndex;       // 00
         std::int16_t  transitionIndex;  // 02
         std::uint32_t unk04[4];         // 04
-        hkBool        unk14;            // 14; handed on when the transition starts
+        hkBool        isDelayedTransitionReturnToPreviousState;  // 14
     };
 
     ~hkbStateMachine() override;  // 00
@@ -83,7 +84,7 @@ public:
     void Unk_14() override;                                                                                                                                       // 14
     void Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timestep) override;  // 17
     bool Unk_18() override;                                                                                                                                       // 18
-    void UpdateSync(const hkbContext& a_context) override;                                                                                                        // 19
+    void UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_infoOut) const override;                                                                          // 19
     void Unk_1B() override;                                                                                                                                       // 1B
 
     // Changes to the start state again if that was asked for, then starts the first delayed transition that is due, or the first of all.

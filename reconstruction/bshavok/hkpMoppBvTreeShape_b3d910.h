@@ -107,6 +107,8 @@ static_assert(sizeof(hkpSingleShapeContainer) == 0x10, "hkpSingleShapeContainer 
 class hkpShape : public hkReferencedObject
 {
 public:
+    // As in CommonLibSSE-NG and the CrashLogger layout. The accepted hkpListShape_b40960.h leaves the first flag out, so the
+    // other two stand one byte earlier there; no function here reads them.
     struct CalcSizeForSpuInput
     {
         bool midphaseAgent3Registered;  // 00
