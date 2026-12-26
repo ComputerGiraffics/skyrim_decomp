@@ -18,8 +18,8 @@ class NiCapsuleSphereIntersector : public NiIntersector
 public:
     NiCapsuleSphereIntersector();
     ~NiCapsuleSphereIntersector() override;  // 00
-    float Pseudodistance(const NiPoint3& a_velocity0, const NiPoint3& a_velocity1, float a_time) const override;
-    void  ComputeContactInformation(const NiPoint3& a_velocity0, const NiPoint3& a_velocity1) override;  // compared: 0xf46170
+    float Pseudodistance(const NiPoint3& a_velocity0, const NiPoint3& a_velocity1, float a_time) const override;  // 03
+    void  ComputeContactInformation(const NiPoint3& a_velocity0, const NiPoint3& a_velocity1) override;  // 04; compared: 0xf46170
 
 private:
     const NiCapsuleBV* m_pkCapsule;       // 40
