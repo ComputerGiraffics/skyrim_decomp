@@ -22,7 +22,7 @@ public:
     virtual void Visit(Ownercf9030* a_parent, Ownercf9030* a_child);  // 01, not reconstructed here
 };
 
-// guess: a memory heap with a list of child heaps; unk18 only keeps the offsets.
+// guess: a memory heap with a list of child heaps; what unk18 holds is not known.
 class Ownercf9030 : public GListNode<Ownercf9030>
 {
 public:

@@ -29,6 +29,7 @@ bool Owner369c70::Function369c70(const SCRIPT_PARAMETER* apParameters, ScriptDat
                                 pstring, pnodeString, &pickDir.x, &pickDir.y, &pickDir.z, &fpickLength,
                                 &uiapplyNodeRotation, &uiuseNodeLocalRotation)) {
         if (apRefObject && apRefObject->unk60 && apRefObject->unk60->GetbhkWorld()) {
+            // The method takes its own copy of the direction, as in the sibling's source.
             NiPoint3_369c70 dir = { pickDir.x, pickDir.y, pickDir.z };
             const bool applyRotation = uiapplyNodeRotation != 0;
             const bool localRotation = uiuseNodeLocalRotation != 0;

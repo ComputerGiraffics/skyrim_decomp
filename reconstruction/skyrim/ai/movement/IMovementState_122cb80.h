@@ -6,6 +6,7 @@
 // IMovementState::Unk_01 to IMovementState::Unk_13, IMovementState::DoGetMovementSpeed, IMovementState::DoGetRotationSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/I/IMovementState.h, which has slot 08 without a name
 // IMovementState::DoGetCurrentMaxSpeeds, arSpeeds: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); slot 08 from the pinned image listing
 // Movement::MaxSpeeds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
+// Return types of Unk_0B (float) and Unk_13 (bool): GUESS(low); from how unmapped/support/MovementAgentActorAvoider_121df60.cpp uses the results, and bool rests on a test of the value alone
 #pragma once
 
 #include <cstdint>

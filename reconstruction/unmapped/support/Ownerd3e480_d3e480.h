@@ -29,7 +29,7 @@ class RefStartd3e480
 public:
     // Starts with one reference.
     RefStartd3e480() : refCount(1) {}
-    virtual ~RefStartd3e480();
+    virtual ~RefStartd3e480();  // 00, declared only
 
     // volatile: the sibling declares the reference count volatile; guess: more than one thread takes and drops references
     volatile std::int32_t refCount;  // 08

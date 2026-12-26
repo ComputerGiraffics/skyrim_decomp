@@ -6,7 +6,7 @@
 // SameBound_1570400: GUESS(low)
 // a_left, a_right: GUESS(low)
 // BSOrderedNode, BSOrderedNode::IsEqual, orderedBound, useStaticBound, NiBound, center, radius, x, y, z: from gamebryo/nimain/BSOrderedNode.h, labelled there
-// NiObject, a_object: from declarations/NiNode.h, labelled there
+// NiNode, NiNode::IsEqual, NiObject, a_object: from declarations/NiNode.h, labelled there
 #pragma once
 
 #include "gamebryo/nimain/BSOrderedNode.h"

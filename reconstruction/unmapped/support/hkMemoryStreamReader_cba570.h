@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141930000_5_o2.cpp:672
 // Adapted bodies: ~hkMemoryStreamReader, from src/f4staging/f4blk_141930000_5_o2.cpp (0x141935880) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// hkMemoryStreamReader, hkMemoryStreamReader::~hkMemoryStreamReader: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI STANDIN; declared again here, as bshavok/Globals_cba5e0.h gives the class neither its base classes nor its destructor
+// hkMemoryStreamReader, hkMemoryStreamReader::~hkMemoryStreamReader: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI STANDIN; declared again here, as the struct of that name in bshavok/Globals_cba5e0.h is a stand-in of four table slots with neither base classes nor destructor, so it cannot serve as this class
 // buffer, unk18, unk20: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ownership: GUESS(low)
 // hkMemUtil, bufFree, a_allocator, a_block: GUESS(low); as in bshavok/hkpMoppCodeBuffer_112b0e0.h, which cannot be included beside hkStreamReader_bc69c0.h, since each brings a class hkMemoryAllocator

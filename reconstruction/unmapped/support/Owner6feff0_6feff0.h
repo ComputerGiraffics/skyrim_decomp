@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e40000_5_o2.cpp:1084
 // Adapted bodies: CanSetActionHeadTrackTarget, from src/f4staging/f4blk_140e40000_5_o2.cpp (0x140e45d00) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Owner6feff0, Owner6feff0::Function6feff0, high, unk00, kFirstType, kTypeCount: GUESS(low)
-// HighData_6feff0, activeTargets: GUESS(low) STANDIN; partial view, only what the code uses is declared
+// HighData_6feff0, activeTargets: GUESS(low) STANDIN; guess: partial view of HighProcessData (skyrim/ai/AIProcess.h), whose field at 158 is unnamed; only what the code uses is declared
 // type, active, canSet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

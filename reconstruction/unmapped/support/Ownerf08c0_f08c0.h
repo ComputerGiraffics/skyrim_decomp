@@ -25,7 +25,7 @@ extern const char* g_text20d3370;  // 0x20d3370
 extern const char* g_text20d3378;  // 0x20d3378
 extern const char* g_text20d3380;  // 0x20d3380
 
-// The table of the texts, by kind.
+// The table that the compared function fills with the addresses of the texts.
 extern const char* g_texts3340820[18];  // 0x3340820
 
 class Ownerf08c0

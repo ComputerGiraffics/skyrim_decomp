@@ -31,7 +31,7 @@ struct NiPoint3_369c70
 
 extern BGSImpactManager* g_impactManager31dfd70;
 
-// A method of the manager, which main's class does not declare; here a function that takes the manager first.
+// guess: a method of BGSImpactManager. Main's class declares no such method, so it is a function here that takes the manager first.
 bool PlayImpactEffect(BGSImpactManager* apManager, TESObjectREFR* apRefObject, const char* apString, const char* apNodeString,
                       const NiPoint3_369c70& aPickDir, float afPickLength, bool abApplyNodeRotation,
                       bool abUseNodeLocalRotation);  // callee at 0x642820, declared only
