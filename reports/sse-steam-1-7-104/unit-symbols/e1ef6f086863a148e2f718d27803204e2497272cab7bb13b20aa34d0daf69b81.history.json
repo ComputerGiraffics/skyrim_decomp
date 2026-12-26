@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e1ef6f086863a148e2f718d27803204e2497272cab7bb13b20aa34d0daf69b81.json",
+  "versions": [
+    {
+      "sha256": "e1ef6f086863a148e2f718d27803204e2497272cab7bb13b20aa34d0daf69b81",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function125d8d0@@YAXPEAUOwner_125d8d0@@PEAU?$Array_125d8d0@UTextPair_125d8d0@@@@@Z",
+        "?Function12766f0@@YAXPEAUOwner_12766f0@@PEAU?$Array_125d8d0@UTextPair_12766f0@@@@@Z",
+        "??_7?$AllocatorFunctor_125d8d0@UTextPair_125d8d0@@@@6B@",
+        "??_7IAllocatorFunctor_12761d0@@6B@",
+        "??_C@_00CNPNBAHC@@",
+        "?Localize12ecfe0@@YAPEBDPEBD@Z",
+        "?Set@Text_125d8d0@@QEAA_NPEBDI@Z",
+        "?AppendIndex@ArrayBase_12761d0@@QEAAIAEBUIAllocatorFunctor_12761d0@@II@Z",
+        "??1Text_125d8d0@@QEAA@XZ",
+        "??1TextPair_125d8d0@@QEAA@XZ",
+        "??1?$AllocatorFunctor_125d8d0@UTextPair_125d8d0@@@@UEAA@XZ",
+        "??_7?$AllocatorFunctor_125d8d0@UTextPair_12766f0@@@@6B@",
+        "??1TextPair_12766f0@@QEAA@XZ",
+        "??1?$AllocatorFunctor_125d8d0@UTextPair_12766f0@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

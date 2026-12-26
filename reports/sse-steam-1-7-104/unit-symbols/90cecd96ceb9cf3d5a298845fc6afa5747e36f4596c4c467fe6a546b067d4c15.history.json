@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90cecd96ceb9cf3d5a298845fc6afa5747e36f4596c4c467fe6a546b067d4c15.json",
+  "versions": [
+    {
+      "sha256": "90cecd96ceb9cf3d5a298845fc6afa5747e36f4596c4c467fe6a546b067d4c15",
+      "base": null,
+      "added": [
+        "?MeasureTriangle1168bd0@@YAXPEBUhkVector4@@PEAUTriangleLengthsc93f60@@@Z",
+        "?g_three19ba4a0@@3UhkVector4@@B",
+        "?g_half19ba490@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

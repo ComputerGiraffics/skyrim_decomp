@@ -27,12 +27,13 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "91603337341c8bbc4a840a1a2e908f27f3719a0123a5c88d5aa2fc3184a8a6f7",
+        "object_sha256": "478a09ae1bfd9a13504e490c1849593de0bc0e369687dbcdcddc58ef5fb32eaa",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSTSmartPointer.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsscript/IFunction.h",
           "reconstruction/bsscript/NativeFunctionBase.h",
           "reconstruction/bsscript/NativeFunctionBase_14aa340.h",
           "reconstruction/bsscript/SkyrimVM_9d8e40.h",
@@ -51,7 +52,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
+    "base_sha": "8c62d9b8af8b921979c5aaca5b3b6532cec645c6",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +63,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6701c4cd0337f018cfd88690f7ad832ab19fc0d8",
+    "head_sha": "3f6437d8abdf9f011a583f935f3c9de018a0aa63",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +76,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51941327158,
+    "run_id": 51986801493,
     "rva": "0xa3ba00",
     "schema": 2,
-    "source_sha256": "92a2a68a3b7ffa1ff304c5566b66f827340df07fcd618c803e5cf43f151f3528",
+    "source_sha256": "637dab5cd853b3cbf6bbb8979d2d28f9767dc2019d40d6349ff00e5cb4129725",
     "status": "pass",
     "symbols": [
       "?RegisterLeveledItemNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z"
@@ -114,7 +115,7 @@
         "candidate": {
           "code_section_sha256": "2a381515052a149b82d7eabaef48db80ec2965ab45765a0d6e9f86a62c324a25",
           "code_sections": 7,
-          "object_sha256": "91603337341c8bbc4a840a1a2e908f27f3719a0123a5c88d5aa2fc3184a8a6f7"
+          "object_sha256": "478a09ae1bfd9a13504e490c1849593de0bc0e369687dbcdcddc58ef5fb32eaa"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -215,7 +216,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/FreeFunction_a3ba00.cpp",
-          "source_revision": "92a2a68a3b7ffa1ff304c5566b66f827340df07fcd618c803e5cf43f151f3528"
+          "source_revision": "637dab5cd853b3cbf6bbb8979d2d28f9767dc2019d40d6349ff00e5cb4129725"
         },
         "symbol_map_sha256": "dbc2333761e9924889e9e60219853b68b3e75ef8a1d3445278ae91e53f42f4c9",
         "target": {
@@ -228,12 +229,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/FreeFunction_a3ba00.cpp",
-    "digest": "92a2a68a3b7ffa1ff304c5566b66f827340df07fcd618c803e5cf43f151f3528",
+    "digest": "637dab5cd853b3cbf6bbb8979d2d28f9767dc2019d40d6349ff00e5cb4129725",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSTSmartPointer.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsscript/IFunction.h",
       "reconstruction/bsscript/NativeFunctionBase.h",
       "reconstruction/bsscript/NativeFunctionBase_14aa340.h",
       "reconstruction/bsscript/SkyrimVM_9d8e40.h",

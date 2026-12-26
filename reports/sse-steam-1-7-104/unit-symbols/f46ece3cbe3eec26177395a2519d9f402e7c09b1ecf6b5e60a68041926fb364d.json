@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?isValid@hkbExtractRagdollPoseModifier@@QEBA_NAEAVhkStringPtr@@@Z": {
+      "rva": 11623536,
+      "size": 357
+    },
+    "?g_enableComputeWorldFromModelPath19d8a08@@3QBDB": {
+      "rva": 27101704,
+      "size": null
+    },
+    "?findBindingByMemberPath@hkbVariableBindingSet@@QEAAPEAUBinding@@PEBD@Z": {
+      "rva": 11532912,
+      "size": null
+    },
+    "?g_poseMatchingBone0Path19d88a8@@3QBDB": {
+      "rva": 27101352,
+      "size": null
+    },
+    "?g_poseMatchingBone1Path19d89b0@@3QBDB": {
+      "rva": 27101616,
+      "size": null
+    },
+    "?g_poseMatchingBone2Path19d89e0@@3QBDB": {
+      "rva": 27101664,
+      "size": null
+    },
+    "?g_missingPoseMatchingBonesError19e4ab0@@3QBDB": {
+      "rva": 27151024,
+      "size": null
+    },
+    "??4hkStringPtr@@QEAAAEAV0@PEBD@Z": {
+      "rva": 11171824,
+      "size": null
+    },
+    "?g_repeatedPoseMatchingBoneError19e4ae0@@3QBDB": {
+      "rva": 27151072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?isValid@hkbExtractRagdollPoseModifier@@QEBA_NAEAVhkStringPtr@@@Z",
+        "rva": "0xb15c70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_enableComputeWorldFromModelPath19d8a08@@3QBDB",
+        "rva": "0x19d8a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?findBindingByMemberPath@hkbVariableBindingSet@@QEAAPEAUBinding@@PEBD@Z",
+        "rva": "0xaffa70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_poseMatchingBone0Path19d88a8@@3QBDB",
+        "rva": "0x19d88a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_poseMatchingBone1Path19d89b0@@3QBDB",
+        "rva": "0x19d89b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_poseMatchingBone2Path19d89e0@@3QBDB",
+        "rva": "0x19d89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_missingPoseMatchingBonesError19e4ab0@@3QBDB",
+        "rva": "0x19e4ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "rva": "0xaa77f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_repeatedPoseMatchingBoneError19e4ae0@@3QBDB",
+        "rva": "0x19e4ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
