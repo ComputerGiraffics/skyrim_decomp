@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ccd31423dd9f8c2336c8965e042a9295d83cfc8be556bd1fa1f45d6c78b400e1.json",
+  "versions": [
+    {
+      "sha256": "ccd31423dd9f8c2336c8965e042a9295d83cfc8be556bd1fa1f45d6c78b400e1",
+      "base": null,
+      "added": [
+        "?Functiond19180@@YAXPEAUParams_d19180@@@Z",
+        "?DropValue_d19180@@YAXPEAUValue_d19180@@@Z",
+        "?GetArg_d19180@@YAPEAUValue_d19180@@PEAUParams_d19180@@H@Z",
+        "?ToInt32_d19180@@YAHPEAUValue_d19180@@PEAUEnv_d19180@@@Z",
+        "?Callback_d19180@@YAXPEAUParams_d19180@@@Z",
+        "?ConstructFuncObj_d19180@@YAPEAUFuncObj_d19180@@PEAXPEAPEAUMovie_d19180@@P6AXPEAUParams_d19180@@@Z@Z",
+        "?SetFuncRef_d19180@@YAXPEAUValue_d19180@@PEBUFuncRef_d19180@@@Z",
+        "?ReleaseNotify_d19180@@YAXPEAUFuncObj_d19180@@@Z"
+      ]
+    }
+  ]
+}

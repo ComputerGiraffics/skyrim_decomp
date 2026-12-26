@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0290a825d6320ed9a5b085ff3dbea1326f0145443b24f0c48f7cb7485ab3ee28.json",
+  "versions": [
+    {
+      "sha256": "0290a825d6320ed9a5b085ff3dbea1326f0145443b24f0c48f7cb7485ab3ee28",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function6dce50@@YAXPEAUManager_6dce50@@PEAUActor_6dce50@@PEAUSlot_6dce50@@_N@Z",
+        "??0ArrayBase_6dce50@@QEAA@XZ",
+        "?CollectItems_6dce50@@YAXPEAUInventory_6dce50@@PEAUSlot_6dce50@@PEAUScrapArray_6dce50@@@Z",
+        "?UnequipSpecial_6dce50@@YAXPEAUManager_6dce50@@PEAUActor_6dce50@@PEAUForm_6dce50@@PEAUExtra_6dce50@@@Z",
+        "?UnequipItem_6dce50@@YAXPEAUManager_6dce50@@PEAUActor_6dce50@@PEAUForm_6dce50@@PEAXIPEAUExtra_6dce50@@_N5553@Z",
+        "?Deallocate@ScrapAlloc_6dce50@@QEAAXXZ",
+        "??1ArrayBase_6dce50@@QEAA@XZ",
+        "??1ScrapArray_6dce50@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione3dac0@@YAPEAUTextDoc_e3dac0@@PEAULoader_e3dac0@@PEAX1@Z": {
+      "rva": 14932672,
+      "size": 344
+    },
+    "?GetAllocator_e3e8f0@@YAPEAUAllocator_e3dac0@@PEAULoader_e3dac0@@@Z": {
+      "rva": 14936304,
+      "size": null
+    },
+    "??_7RefCountBase_e3dac0@@6B@": {
+      "rva": 26145680,
+      "size": null
+    },
+    "??_7TextDoc_e3dac0@@6B@": {
+      "rva": 27520288,
+      "size": null
+    },
+    "?RegisterParagraphFormat_dfe0d0@Allocator_e3dac0@@QEAAPEAUParagraphFormat_e3dac0@@PEBU2@@Z": {
+      "rva": 14672080,
+      "size": null
+    },
+    "??1ParagraphFormat_e3dac0@@QEAA@XZ": {
+      "rva": 14674672,
+      "size": null
+    },
+    "?g_heap_e3dac0@@3PEAUHeap_e3dac0@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?RegisterTextFormat_dfe290@Allocator_e3dac0@@QEAAPEAUTextFormat_e3dac0@@PEBU2@@Z": {
+      "rva": 14672528,
+      "size": null
+    },
+    "??1TextFormat_e3dac0@@QEAA@XZ": {
+      "rva": 13894576,
+      "size": null
+    },
+    "?AttachDoc_e3dc20@@YAXPEAULoader_e3dac0@@PEAUTextDoc_e3dac0@@PEAX2@Z": {
+      "rva": 14933024,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione3dac0@@YAPEAUTextDoc_e3dac0@@PEAULoader_e3dac0@@PEAX1@Z",
+        "rva": "0xe3dac0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAllocator_e3e8f0@@YAPEAUAllocator_e3dac0@@PEAULoader_e3dac0@@@Z",
+        "rva": "0xe3e8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7RefCountBase_e3dac0@@6B@",
+        "rva": "0x18ef390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7TextDoc_e3dac0@@6B@",
+        "rva": "0x1a3ed20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterParagraphFormat_dfe0d0@Allocator_e3dac0@@QEAAPEAUParagraphFormat_e3dac0@@PEBU2@@Z",
+        "rva": "0xdfe0d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ParagraphFormat_e3dac0@@QEAA@XZ",
+        "rva": "0xdfeaf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heap_e3dac0@@3PEAUHeap_e3dac0@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterTextFormat_dfe290@Allocator_e3dac0@@QEAAPEAUTextFormat_e3dac0@@PEBU2@@Z",
+        "rva": "0xdfe290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TextFormat_e3dac0@@QEAA@XZ",
+        "rva": "0xd403b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AttachDoc_e3dc20@@YAXPEAULoader_e3dac0@@PEAUTextDoc_e3dac0@@PEAX2@Z",
+        "rva": "0xe3dc20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

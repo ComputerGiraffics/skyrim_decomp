@@ -13,6 +13,8 @@
 // MagicItem::Unk030 to MagicItem::Unk052, MagicItem::Unk054, MagicItem::Unk056: GUESS(low); virtual functions of the table that nothing here calls by name
 // EffectSetting::unk20, EffectSetting::unk78, Effect::unk0C, MagicItem::Function5d53a0, MagicItem::VisitEffects, CombatInventoryItem::CATEGORY::kOffensive, CombatInventoryItem::GetItem, CombatInventoryItem::GetEquipSlot, CombatInventoryItemMagic::CalculateCategoryMultiplier, CombatInventoryItemMagic::SetRange, Function41edd0, g_clock324430c, AITimer::IsElapsed, CombatInventory::EquippedItem, CombatInventory::EquippedItem::item, CombatInventory::EquippedItem::time, CombatInventory::Function824a00, CombatInventory::GetEquippedItemScore, CombatInventory::Function825150, CombatInventory::unk0B0, CombatInventory::currentEquipment, CombatInventory::unk148, CombatInventory::unk190, CombatBlackboard::Function84a5b0, CombatMagicCaster::GetDeliveryTarget: GUESS(low); the offsets, sizes, order and constants are from the listing
 // AITimer::Start, CombatInventory::CheckSlot, CombatInventory::AddItem, CombatInventory::CreateMagicInventoryItem, CombatInventory::AddStaff, CombatInventory::AddTorch, CombatInventory::AddRangedWeapon, CombatInventory::VerifyEquippedItems, CombatInventory::Equip, CombatInventory::CalculateItemScore, CombatInventory::maxRange, CombatInventory::optimalMinRange, CombatInventory::optimalMaxRange, CombatMagicCaster::CheckCost, CombatMagicCaster::CheckAlreadyCast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members are spelled there with a type prefix (spPath, fReach)
+// CombatInventory::CombatEquipment::GetItem, CombatInventory::CanEquip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatInventory::IsEquipped, a_slotMask, a_slot, a_item: GUESS(low)
 // CombatMagicItemData, CombatProjectileAimController: declared here only; labelled in CombatMagicItemData.h, ActorMagicCaster.h
 #pragma once
 
@@ -240,6 +242,8 @@ public:
         float         optimalRange;  // 20
         float         minRange;      // 24
         float         score;         // 28
+
+        CombatInventoryItem* GetItem(std::uint32_t a_slotMask) const;  // callee at 0x823510
     };
     static_assert(sizeof(CombatEquipment) == 0x30, "CombatEquipment size");
 
@@ -260,6 +264,8 @@ public:
     void VerifyEquippedItems();                    // compared: 0x8299d0
 
     void     Equip(std::uint32_t a_slot, CombatInventoryItem* a_item);  // callee at 0x824610
+    bool     CanEquip(std::uint32_t a_slot, CombatInventoryItem* a_item);  // callee at 0x824480
+    bool     IsEquipped(CombatInventoryItem* a_item) const;              // callee at 0x824770
     float    Function824a00();                                           // compared: 0x824a00
     float    GetEquippedItemScore(std::uint32_t a_slot);                 // callee at 0x824f60
     float    CalculateItemScore(TESForm* a_item, TESForm* a_ammo);       // callee at 0x824f90

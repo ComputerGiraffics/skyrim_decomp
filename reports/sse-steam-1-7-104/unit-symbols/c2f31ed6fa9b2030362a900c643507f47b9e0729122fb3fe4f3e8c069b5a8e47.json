@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione1d800@@YAXPEAUFontData_e1d800@@PEAUStream_e1d800@@@Z": {
+      "rva": 14800896,
+      "size": 356
+    },
+    "?g_logFormat_e1d800@@3QBDB": {
+      "rva": 27517968,
+      "size": null
+    },
+    "?LogParse_d634c0@Stream_e1d800@@QEAAXPEBDH@Z": {
+      "rva": 14038208,
+      "size": null
+    },
+    "?PopulateBuffer_d78540@Stream_e1d800@@QEAAXH@Z": {
+      "rva": 14124352,
+      "size": null
+    },
+    "??$Add@UNodeRef@?$GHashNode@GGU?$IdentityHash@G@@@@@?$GHashSetBase@U?$GHashNode@GGU?$IdentityHash@G@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetEntry@U?$GHashNode@GGU?$IdentityHash@G@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBUNodeRef@?$GHashNode@GGU?$IdentityHash@G@@@@_K@Z": {
+      "rva": 14776176,
+      "size": null
+    },
+    "?PopulateBuffer1_d78530@Stream_e1d800@@QEAAXXZ": {
+      "rva": 14124336,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione1d800@@YAXPEAUFontData_e1d800@@PEAUStream_e1d800@@@Z",
+        "rva": "0xe1d800",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_logFormat_e1d800@@3QBDB",
+        "rva": "0x1a3e410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogParse_d634c0@Stream_e1d800@@QEAAXPEBDH@Z",
+        "rva": "0xd634c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopulateBuffer_d78540@Stream_e1d800@@QEAAXH@Z",
+        "rva": "0xd78540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$Add@UNodeRef@?$GHashNode@GGU?$IdentityHash@G@@@@@?$GHashSetBase@U?$GHashNode@GGU?$IdentityHash@G@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetEntry@U?$GHashNode@GGU?$IdentityHash@G@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBUNodeRef@?$GHashNode@GGU?$IdentityHash@G@@@@_K@Z",
+        "rva": "0xe17770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopulateBuffer1_d78530@Stream_e1d800@@QEAAXXZ",
+        "rva": "0xd78530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

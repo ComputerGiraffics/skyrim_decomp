@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Functiona1f690@@YAXPEAUVirtualMachine_a1f690@@IPEAXPEBD@Z": {
+      "rva": 10614416,
+      "size": 346
+    },
+    "?g_vmManager_a1f690@@3PEAUVMManager_a1f690@@EA": {
+      "rva": 35272416,
+      "size": null
+    },
+    "?GetVM@VMManager_a1f690@@QEAAPEAUSkyrimVM_a1f690@@XZ": {
+      "rva": 10363328,
+      "size": null
+    },
+    "??0BSFixedString_a1f690@@QEAA@PEBD@Z": {
+      "rva": 15405120,
+      "size": null
+    },
+    "?RegisterType@SkyrimVM_a1f690@@QEAAXPEBUBSFixedString_a1f690@@@Z": {
+      "rva": 10237888,
+      "size": null
+    },
+    "?g_fmtNotReady_a1f690@@3QBDB": {
+      "rva": 26859824,
+      "size": null
+    },
+    "?FormatStr_a1f690@@YAHPEAD_KPEBDZZ": {
+      "rva": 1149328,
+      "size": null
+    },
+    "?g_fmtNotFound_a1f690@@3QBDB": {
+      "rva": 26859880,
+      "size": null
+    },
+    "??1ObjectTypeInfo_a1f690@@QEAA@XZ": {
+      "rva": 21569024,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1BSFixedStringBase_a1f690@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?g_errNoVM_a1f690@@3QBDB": {
+      "rva": 26816048,
+      "size": null
+    },
+    "??1BSFixedString_a1f690@@QEAA@XZ": {
+      "rva": 1862128,
+      "size": null
+    },
+    "??1ObjectTypeInfoPtr_a1f690@@QEAA@XZ": {
+      "rva": 3409088,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona1f690@@YAXPEAUVirtualMachine_a1f690@@IPEAXPEBD@Z",
+        "rva": "0xa1f690",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vmManager_a1f690@@3PEAUVMManager_a1f690@@EA",
+        "rva": "0x21a36e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetVM@VMManager_a1f690@@QEAAPEAUSkyrimVM_a1f690@@XZ",
+        "rva": "0x9e21c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString_a1f690@@QEAA@PEBD@Z",
+        "rva": "0xeb1040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterType@SkyrimVM_a1f690@@QEAAXPEBUBSFixedString_a1f690@@@Z",
+        "rva": "0x9c37c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fmtNotReady_a1f690@@3QBDB",
+        "rva": "0x199d930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FormatStr_a1f690@@YAHPEAD_KPEBDZZ",
+        "rva": "0x118990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fmtNotFound_a1f690@@3QBDB",
+        "rva": "0x199d968",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ObjectTypeInfo_a1f690@@QEAA@XZ",
+        "rva": "0x1491e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedStringBase_a1f690@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_errNoVM_a1f690@@3QBDB",
+        "rva": "0x1992e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString_a1f690@@QEAA@XZ",
+        "rva": "0x1c69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ObjectTypeInfoPtr_a1f690@@QEAA@XZ",
+        "rva": "0x3404c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

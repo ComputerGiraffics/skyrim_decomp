@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function1bdb30@@YAXPEAUDataHandler_1bdb30@@PEAUFile_1bdb30@@@Z": {
+      "rva": 1825584,
+      "size": 348
+    },
+    "?IsLight_1ce420@File_1bdb30@@QEBA_NXZ": {
+      "rva": 1893408,
+      "size": null
+    },
+    "??_7?$AllocatorFunctor_1bdb30@UHeapAllocator_1bdb30@@@@6B@": {
+      "rva": 25040616,
+      "size": null
+    },
+    "?AddUninitialized_ce0a20@ArrayBase_1bdb30@@QEAAIAEBUAllocatorFunctorBase_1bdb30@@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "?SetCompileIndex_1cc6c0@File_1bdb30@@QEAAXE@Z": {
+      "rva": 1885888,
+      "size": null
+    },
+    "??1?$AllocatorFunctor_1bdb30@UHeapAllocator_1bdb30@@@@UEAA@XZ": {
+      "rva": 1113344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1bdb30@@YAXPEAUDataHandler_1bdb30@@PEAUFile_1bdb30@@@Z",
+        "rva": "0x1bdb30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsLight_1ce420@File_1bdb30@@QEBA_NXZ",
+        "rva": "0x1ce420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AllocatorFunctor_1bdb30@UHeapAllocator_1bdb30@@@@6B@",
+        "rva": "0x17e16e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized_ce0a20@ArrayBase_1bdb30@@QEAAIAEBUAllocatorFunctorBase_1bdb30@@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCompileIndex_1cc6c0@File_1bdb30@@QEAAXE@Z",
+        "rva": "0x1cc6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$AllocatorFunctor_1bdb30@UHeapAllocator_1bdb30@@@@UEAA@XZ",
+        "rva": "0x10fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

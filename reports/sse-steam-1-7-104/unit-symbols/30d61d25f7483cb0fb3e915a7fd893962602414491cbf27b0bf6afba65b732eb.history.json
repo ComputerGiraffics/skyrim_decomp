@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/30d61d25f7483cb0fb3e915a7fd893962602414491cbf27b0bf6afba65b732eb.json",
+  "versions": [
+    {
+      "sha256": "30d61d25f7483cb0fb3e915a7fd893962602414491cbf27b0bf6afba65b732eb",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@bf800000",
+        "__real@437f0000",
+        "?PackVertexData@Utility@BSGraphics@@YA_KIPEAUNiPoint3@@PEAUNiPoint2@@PEAUNiColorA@@00022PEAE22PEAMPEADAEAIPEAGI4I@Z",
+        "?ForwardTarget10193C0@@YA_KPEAXI0II0@Z",
+        "?ConvertFloatToHalfStream@Utility@BSGraphics@@YAXPEAGIPEAMII0@Z",
+        "?ConvertFloatToUByteStream@Utility@BSGraphics@@YAXPEAEIPEAMIIMMPEAG@Z",
+        "?XMConvertFloatToHalfStream@PackedVector@DirectX@@YAPEAGPEAG_KPEBM11@Z"
+      ]
+    }
+  ]
+}

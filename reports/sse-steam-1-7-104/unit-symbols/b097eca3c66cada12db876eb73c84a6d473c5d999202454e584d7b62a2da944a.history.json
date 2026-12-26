@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b097eca3c66cada12db876eb73c84a6d473c5d999202454e584d7b62a2da944a.json",
+  "versions": [
+    {
+      "sha256": "b097eca3c66cada12db876eb73c84a6d473c5d999202454e584d7b62a2da944a",
+      "base": null,
+      "added": [
+        "?releaseSegment@SysAllocMapper_1185e20@@QEAAX_K@Z",
+        "memmove"
+      ]
+    }
+  ]
+}

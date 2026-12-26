@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2e47eebbb9c824eec978ca56c8de4574e3382704d581ca4eccf3b69a0349e9e.json",
+  "versions": [
+    {
+      "sha256": "e2e47eebbb9c824eec978ca56c8de4574e3382704d581ca4eccf3b69a0349e9e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1383130@ChannelPair_1383130@@QEAA?AUAcquiredHandle_1383130@@E@Z",
+        "?TryAcquire@ChannelSlot_1383130@@QEAA?AUAcquiredHandle_1383130@@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b4ae27d35e5e079cfa49c9c1353fd468f9d269ed8875e63640db99072de5ee23.json",
+  "versions": [
+    {
+      "sha256": "b4ae27d35e5e079cfa49c9c1353fd468f9d269ed8875e63640db99072de5ee23",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1AnimationFileManagerSingleton@@UEAA@XZ",
+        "??_7AnimationFileManagerSingleton@@6B@",
+        "??1?$BSTArray_be7170@PEAX@@QEAA@XZ",
+        "?Functionbebc80@@YAXPEAURecordbebc80@@@Z",
+        "??1?$ArrayHolder_be7170@UEntry_be7170@AnimationFileManagerSingleton@@@@QEAA@XZ",
+        "??1?$BSTArray_be7170@ULoadedAnimation@AnimationFileManagerSingleton@@@@QEAA@XZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?g_queuedEntryManager32045f0@@3PEAUQueuedEntryManager32045f0@@EA",
+        "?Pushbc8620@QueuedEntryQueue32045f0@@QEAAXPEAUQueuedEntry@@H@Z",
+        "?liveInstance@?$BSTSingletonSDM@VAnimationFileManagerSingleton@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVAnimationFileManagerSingleton@@EA",
+        "??_7IAnimationClipLoaderSingleton@@6B@"
+      ]
+    }
+  ]
+}

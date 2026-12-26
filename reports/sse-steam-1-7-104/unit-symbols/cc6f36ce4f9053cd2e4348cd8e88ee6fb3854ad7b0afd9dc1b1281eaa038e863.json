@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function21df20@@YAXPEAXPEAUObject_21df20@@I@Z": {
+      "rva": 2219808,
+      "size": 340
+    },
+    "?g_skinManager_21df20@@3USkinManager_21df20@@A": {
+      "rva": 53598048,
+      "size": null
+    },
+    "?Lookup@SkinManager_21df20@@QEAAPEAUSkinData_21df20@@PEAUSkinInstance_21df20@@@Z": {
+      "rva": 2188272,
+      "size": null
+    },
+    "?SetPartState@SkinData_21df20@@QEAAXG_N@Z": {
+      "rva": 2227728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function21df20@@YAXPEAXPEAUObject_21df20@@I@Z",
+        "rva": "0x21df20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_skinManager_21df20@@3USkinManager_21df20@@A",
+        "rva": "0x331d760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Lookup@SkinManager_21df20@@QEAAPEAUSkinData_21df20@@PEAUSkinInstance_21df20@@@Z",
+        "rva": "0x2163f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPartState@SkinData_21df20@@QEAAXG_N@Z",
+        "rva": "0x21fe10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

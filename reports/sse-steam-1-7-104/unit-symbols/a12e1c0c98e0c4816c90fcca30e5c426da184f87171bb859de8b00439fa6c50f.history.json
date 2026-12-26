@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a12e1c0c98e0c4816c90fcca30e5c426da184f87171bb859de8b00439fa6c50f.json",
+  "versions": [
+    {
+      "sha256": "a12e1c0c98e0c4816c90fcca30e5c426da184f87171bb859de8b00439fa6c50f",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAUReply1387c30@@@Z@detail@bnet_std@@UReplyHandler1387c30@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAUReply1387c30@@@Z@detail@bnet_std@@UEAAX$$QEAUReply1387c30@@@Z",
+        "__security_cookie",
+        "?Function1308e90@@YA_NPEAULockOwner1308e90@@@Z",
+        "gLogChannel_20d5044",
+        "?Function128c360@@YA_NHH@Z",
+        "?Function128c380@@YA_NXZ",
+        "?Function128c340@Owner128c340@@SAIH@Z",
+        "?g_text1afe098@@3QBDB",
+        "?Function131a540@Obj131a540@@SAXIPEBDZZ",
+        "?Function128c1a0@@YA_NHH@Z",
+        "?Function131a580@Obj131a580@@SAXIPEBDZZ",
+        "?Store13090b0@@YAXPEAULockOwner1308e90@@PEBX@Z",
+        "describe_13041c0",
+        "?g_format1afe0c8@@3QBDB",
+        "format_13041c0",
+        "emit_13041c0",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

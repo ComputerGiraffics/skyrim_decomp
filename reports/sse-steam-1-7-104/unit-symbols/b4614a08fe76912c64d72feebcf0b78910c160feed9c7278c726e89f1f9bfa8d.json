@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@447a0000": {
+      "rva": 28688380,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function7bd8d0@@YAXPEAUSelf_7bd8d0@@PEAUActor_7bd8d0@@PEAUTarget_7bd8d0@@@Z": {
+      "rva": 8116432,
+      "size": 341
+    },
+    "?GetTargetType_7bd8d0_4a3480@@YAHPEAUTarget_7bd8d0@@@Z": {
+      "rva": 4863104,
+      "size": null
+    },
+    "?GetActorRef_7bd8d0_302050@@YAPEAURef_7bd8d0@@PEAUActor_7bd8d0@@_N@Z": {
+      "rva": 3154000,
+      "size": null
+    },
+    "?g_invalidHandle_7bd8d0_219e55c@@3V?$BSPointerHandle@URef_7bd8d0@@@@A": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?CreateHandle_7bd8d0_17e640@@YAPEAV?$BSPointerHandle@URef_7bd8d0@@@@PEAV1@PEAURef_7bd8d0@@@Z": {
+      "rva": 1566272,
+      "size": null
+    },
+    "?GetProcessHandle_7bd8d0_6ea950@@YAPEAV?$BSPointerHandle@URef_7bd8d0@@@@PEAUProcess_7bd8d0@@PEAV1@@Z": {
+      "rva": 7252304,
+      "size": null
+    },
+    "?GetTargetRef_7bd8d0_4a3550@@YAPEAURef_7bd8d0@@PEAUTarget_7bd8d0@@@Z": {
+      "rva": 4863312,
+      "size": null
+    },
+    "?GetSmartPointer@?$HandleManager17ebe0@URef_7bd8d0@@@@SA_NAEBV?$BSPointerHandle@URef_7bd8d0@@@@AEAV?$NiPointer@URef_7bd8d0@@@@@Z": {
+      "rva": 1567712,
+      "size": null
+    },
+    "?GetExtraA_7bd8d0_167450@@YAPEAXPEAUExtraList_7bd8d0@@_N@Z": {
+      "rva": 1471568,
+      "size": null
+    },
+    "?GetExtraTime_7bd8d0_16d980@@YAPEAMPEAUExtraList_7bd8d0@@@Z": {
+      "rva": 1497472,
+      "size": null
+    },
+    "?g_currentTimeMs_7bd8d0_3275610@@3IA": {
+      "rva": 52909584,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@URef_7bd8d0@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$NiPointer@URef_7bd8d0@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@447a0000",
+        "rva": "0x1b5bffc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function7bd8d0@@YAXPEAUSelf_7bd8d0@@PEAUActor_7bd8d0@@PEAUTarget_7bd8d0@@@Z",
+        "rva": "0x7bd8d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTargetType_7bd8d0_4a3480@@YAHPEAUTarget_7bd8d0@@@Z",
+        "rva": "0x4a3480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActorRef_7bd8d0_302050@@YAPEAURef_7bd8d0@@PEAUActor_7bd8d0@@_N@Z",
+        "rva": "0x302050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invalidHandle_7bd8d0_219e55c@@3V?$BSPointerHandle@URef_7bd8d0@@@@A",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateHandle_7bd8d0_17e640@@YAPEAV?$BSPointerHandle@URef_7bd8d0@@@@PEAV1@PEAURef_7bd8d0@@@Z",
+        "rva": "0x17e640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetProcessHandle_7bd8d0_6ea950@@YAPEAV?$BSPointerHandle@URef_7bd8d0@@@@PEAUProcess_7bd8d0@@PEAV1@@Z",
+        "rva": "0x6ea950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTargetRef_7bd8d0_4a3550@@YAPEAURef_7bd8d0@@PEAUTarget_7bd8d0@@@Z",
+        "rva": "0x4a3550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager17ebe0@URef_7bd8d0@@@@SA_NAEBV?$BSPointerHandle@URef_7bd8d0@@@@AEAV?$NiPointer@URef_7bd8d0@@@@@Z",
+        "rva": "0x17ebe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetExtraA_7bd8d0_167450@@YAPEAXPEAUExtraList_7bd8d0@@_N@Z",
+        "rva": "0x167450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetExtraTime_7bd8d0_16d980@@YAPEAMPEAUExtraList_7bd8d0@@@Z",
+        "rva": "0x16d980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_currentTimeMs_7bd8d0_3275610@@3IA",
+        "rva": "0x3275610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@URef_7bd8d0@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@URef_7bd8d0@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

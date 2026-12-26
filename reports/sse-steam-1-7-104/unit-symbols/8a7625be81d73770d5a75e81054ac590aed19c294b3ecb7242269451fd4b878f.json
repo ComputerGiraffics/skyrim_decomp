@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?CalculateNormals@NiTriShapeData_f1f0a0@@UEAAXXZ": {
+      "rva": 15855776,
+      "size": 689
+    },
+    "?CreateNormals@NiGeometryData@@QEAAX_N@Z": {
+      "rva": 15706656,
+      "size": null
+    },
+    "?g_sqrtMantissaTable331d980@@3PEBIEB": {
+      "rva": 53598592,
+      "size": null
+    },
+    "?Functionf059e0@NiTriShapeData_f1f0a0@@SAXPEAVNiPoint3@@II@Z": {
+      "rva": 15751648,
+      "size": null
+    },
+    "?MarkAsChanged@NiGeometryData@@QEAAXG@Z": {
+      "rva": 15708384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateNormals@NiTriShapeData_f1f0a0@@UEAAXXZ",
+        "rva": "0xf1f0a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNormals@NiGeometryData@@QEAAX_N@Z",
+        "rva": "0xefaa20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sqrtMantissaTable331d980@@3PEBIEB",
+        "rva": "0x331d980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf059e0@NiTriShapeData_f1f0a0@@SAXPEAVNiPoint3@@II@Z",
+        "rva": "0xf059e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarkAsChanged@NiGeometryData@@QEAAXG@Z",
+        "rva": "0xefb0e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

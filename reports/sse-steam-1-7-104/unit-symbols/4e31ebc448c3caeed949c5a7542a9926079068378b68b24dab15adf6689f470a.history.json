@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4e31ebc448c3caeed949c5a7542a9926079068378b68b24dab15adf6689f470a.json",
+  "versions": [
+    {
+      "sha256": "4e31ebc448c3caeed949c5a7542a9926079068378b68b24dab15adf6689f470a",
+      "base": null,
+      "added": [
+        "?Function548d60@@YAXPEAUBlender_548d60@@MAEAUVec3_548d60@@@Z",
+        "?g_zeroVec_548d60@@3UVec3_548d60@@A",
+        "__xmm@80000000800000008000000080000000",
+        "?Sample53ff70@SampleSource_548d60@@QEAAXMAEAUVec3_548d60@@@Z"
+      ]
+    }
+  ]
+}
