@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the table is the one of the merged BSTScatterTable_7c8140.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// 0x9b7200 BSTScatterTable_7c8140<std::uint64_t, BoxPointer9b7200>::KillTable
+// 0x9b7200 BSTScatterTable_7c8140<std::uint64_t, BoxPointer<Box9b7200>>::KillTable
 // CI hash: 0x9b7200 ?KillTable@?$BSTScatterTable_7c8140@_KV?$BoxPointer@UBox9b7200@@@@@@QEAAXXZ
 // Adapted bodies: none
 #include "Box9b7200.h"
