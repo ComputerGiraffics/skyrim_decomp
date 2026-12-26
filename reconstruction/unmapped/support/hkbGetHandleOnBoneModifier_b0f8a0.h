@@ -1,10 +1,10 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nianimation/BSIsActiveModifier_bb8630.h and unmapped/support/hkbCharacter_ad7c90.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nianimation/BSIsActiveModifier_bb8630.h and bshavok/hkbNode.h (through unmapped/support/hkbCharacter_ad7c90.h), labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // hkbGetHandleOnBoneModifier_b0f8a0::hkbGetHandleOnBoneModifier_b0f8a0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // unk50, unk58, unk60, unk62, a_rhs: GUESS(low)
 // hkbModifier, hkbNode, unk48: from gamebryo/nianimation/BSIsActiveModifier_bb8630.h, labelled there
-// hkStringPtr: from unmapped/support/hkbCharacter_ad7c90.h, labelled there
+// hkStringPtr: from bshavok/hkbNode.h, labelled there
 #pragma once
 
 #include <cstddef>

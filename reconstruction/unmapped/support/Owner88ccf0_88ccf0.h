@@ -7,8 +7,7 @@
 // Owner88ccf0, Owner88ccf0::Function88ccf0, slot, item, changed, found: GUESS(low)
 // CombatBehaviorThread, CombatBehaviorController, CombatController, controller, combatController, combatInventory, g_currentThread_tls_0x6a0: from skyrim/ai/combat/CombatBehaviorController_86eb80.h, labelled there
 // CombatInventory, CombatEquipment, unk148: from skyrim/ai/combat/CombatInventory_825180.h, labelled there
-// NiPointer, NiRefObject, _ptr: from bsmain/Main_65c560.h, labelled there
-// Function824770, Owner_824770: from unmapped/support/FreeFunction_824770.h, labelled there
+// NiPointer, NiRefObject, _ptr, Function824770, Owner_824770: from bsmain/Main_65c560.h and unmapped/support/FreeFunction_824770.h, labelled there
 #pragma once
 
 #include <cstddef>
