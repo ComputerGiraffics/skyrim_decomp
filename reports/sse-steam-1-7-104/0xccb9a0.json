@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a277492e7be5b53761279abe6b2e05563d9fb1f5f755a411ab6a5e047d9fd2bf",
+        "object_sha256": "22ecec2a3f7b6e35cfe4e0205962ceb97710c92d8bcb73e1ee2bc42b6f72aba1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSAudioManager_ccb540.h",
@@ -45,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "91c75dd7821a81a40b3315f065b8722c1514a4e7",
+    "base_sha": "5f2f3c50df2b70df14fcb2d2261f2dfa470a715f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "5c33d14cb9a925ac24031eed27a15f4444ff09e2",
+    "head_sha": "dab6c06f1fd0fc589fa5344a4140727514e37ef7",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +69,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51921405731,
+    "run_id": 51956122727,
     "rva": "0xccb9a0",
     "schema": 2,
-    "source_sha256": "b19cc1d3da79985ecfb7b24368f3d9b71985a7c386080085e4aeed5699b251de",
+    "source_sha256": "9817641f397477d198b6df3435a0442b950b1fdf9301bd54546dee758bb01d50",
     "status": "pass",
     "symbols": [
       "?FadeSoundccb9a0@BSAudioManager@@QEAAXIGGI@Z"
@@ -108,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "d1bdbdd8232be246ab29dfbc38846d1f0577d9fab041931c136dc1c2900d8ae1",
           "code_sections": 3,
-          "object_sha256": "a277492e7be5b53761279abe6b2e05563d9fb1f5f755a411ab6a5e047d9fd2bf"
+          "object_sha256": "22ecec2a3f7b6e35cfe4e0205962ceb97710c92d8bcb73e1ee2bc42b6f72aba1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -202,7 +202,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsaudio/SoundFade_ccb9a0.cpp",
-          "source_revision": "b19cc1d3da79985ecfb7b24368f3d9b71985a7c386080085e4aeed5699b251de"
+          "source_revision": "9817641f397477d198b6df3435a0442b950b1fdf9301bd54546dee758bb01d50"
         },
         "symbol_map_sha256": "b222c038e92719fd3c77d697110f80052f48a1e4b13c15209833302c2c5a9282",
         "target": {
@@ -215,7 +215,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsaudio/SoundFade_ccb9a0.cpp",
-    "digest": "b19cc1d3da79985ecfb7b24368f3d9b71985a7c386080085e4aeed5699b251de",
+    "digest": "9817641f397477d198b6df3435a0442b950b1fdf9301bd54546dee758bb01d50",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSAudioManager_ccb540.h",
