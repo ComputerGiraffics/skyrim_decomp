@@ -20,8 +20,7 @@ int Function140e940(const ConfigNode* a_root, const char* a_path, FixedVector<co
         a_out.reserve(node->childCount);
         for (; child != node->children + node->childCount; ++child)
         {
-            const ConfigNode& item = *child;
-            a_out.push_back(&item);
+            a_out.push_back(&*child);
         }
     }
     return result;

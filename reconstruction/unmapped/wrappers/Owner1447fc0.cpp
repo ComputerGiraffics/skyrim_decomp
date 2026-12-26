@@ -6,6 +6,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x1447fc0 Owner1447fc0::Function1447fc0
 // CI hash: 0x1447fc0 ?Function1447fc0@Owner1447fc0@@SA_NPEAUJsonFieldExtractors1JsonReader@@PEBDPEAX_N3@Z
+// 10000000, 34, 33, 0x1000000010001, 0x1000000010002: OBSERVED; the factor, the two lookup results and the two error codes the image uses; the names given to them are guesses
 #include "Owner1447fc0.h"
 
 namespace
