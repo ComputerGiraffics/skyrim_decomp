@@ -13,8 +13,8 @@
 void Functionb59700(hkpWorld* a_world, hkpWorldExtension* a_extension)
 {
     const std::int32_t index = hkArraySearch::IndexOf(a_world->worldExtensions, a_extension);
-    a_extension->PerformDetachment(a_world);
+    a_extension->Unk_04(a_world);
     a_extension->world = nullptr;
-    RemoveReferenceaa2770(a_extension);
+    a_extension->RemoveReference();
     RemoveAt(a_world->worldExtensions, index);
 }

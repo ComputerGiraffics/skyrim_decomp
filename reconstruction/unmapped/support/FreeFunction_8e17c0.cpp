@@ -27,10 +27,10 @@ void Function8e17c0(Owner_8e17c0* self)
 void Function8e16b0(Owner_8e17c0* self)
 {
     switch (self->kind4C) {
-    case 0:
+    case kPathOf8e17c0:
         Function8e17c0(self);
         break;
-    case 1:
+    case kPathOf8e18b0:
         Function8e18b0(self);
         break;
     }

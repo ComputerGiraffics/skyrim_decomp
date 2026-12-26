@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing; the public Fallout 4 sibling, named by the origin check of the included header only).
-// Code origin: original reconstruction from the pinned image listing; the members are the merged types of SearchParams.h.
+// Code origin: original reconstruction from the pinned image listing; the members use the merged bnet::Optional, InlineString and Buffer126dff0; Text126dff0 is new.
 // SPDX-License-Identifier: CC0-1.0
 // TextQuery1299ec0, Text126dff0, buffer, text, unk000, unk128, unk198, unk1E0: GUESS(low) STANDIN
 // bnet::Optional, InlineString, Buffer126dff0: from the included headers, labelled there

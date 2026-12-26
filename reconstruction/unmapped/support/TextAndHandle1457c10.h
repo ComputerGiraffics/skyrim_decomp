@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; run-time type names through the included headers).
 // Code origin: written from the pinned image listing; the shape follows Url13e5900 in unmapped/support/Url13e5900.h.
 // SPDX-License-Identifier: CC0-1.0
-// TextAndHandle1457c10, Construct1457c10, a_to, a_from, Source1457c10, Slot00, Slot01, Clone, text, source, a_other: GUESS(low) STANDIN; the original class is unknown
+// TextAndHandle1457c10, Construct1457c10, a_to, a_from, Source1457c10, Slot01, Clone, text, source, a_other: GUESS(low) STANDIN; the original class is unknown
 // CopiedText, bnet::UniquePtr: declared and labelled in the included headers; that the members are of these types is a guess
 #pragma once
 

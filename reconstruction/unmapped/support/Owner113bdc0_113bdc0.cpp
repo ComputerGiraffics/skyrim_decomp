@@ -15,7 +15,6 @@
 // Adapted bodies: the compared bodies, from the twins 0x113bd10 and 0x113be40 (unmapped/support/Owner113bd10_113bd10.cpp, unmapped/support/Owner113be40_113be40.cpp); the copy of the box is added.
 #include "Owner113bdc0_113bdc0.h"
 
-
 // Calls the function with its first two arguments and the fourth, on a copy of the box; returns 0 for a null object.
 std::int32_t Owner113bdc0::Function113bd70(void* a_object, const Box113bdc0& a_box, std::int64_t a_fourth)
 {

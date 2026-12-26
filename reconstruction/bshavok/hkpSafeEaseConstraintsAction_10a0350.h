@@ -8,7 +8,8 @@
 // hkpConstraintListener::ConstraintAddedCallback, hkpConstraintListener::ConstraintRemovedCallback, hkpConstraintInstance::listeners: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpEntity, hkpSimulationIsland, hkpWorld, world, island, userData, name: CRASHLOGGER_PDB(59818@2026.10.24)
 // FindListener: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// AddConstraintListener, a_entities, a_duration: GUESS(low)
+// AddConstraintListener, a_entities, a_duration, a_ptr, a_size, tag, size, router: GUESS(low)
+// hkMemoryRouter, allocator58, g_hkMemoryRouterTlsSlot, TlsGetValue, BlockFree: from hkbNode.h and hkMemoryAllocator_aaa830.h, labelled there
 // Adapted bodies: FindListener, after the merged bshavok/hkpConstraintInstance_b63bc0.cpp; operator delete, after DeallocateTagged of bshavok/hkReferencedObjectInlineView.h
 #pragma once
 

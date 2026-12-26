@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xab73d0 hkMatrix4_ab73d0::IsFinite
-// Adapted bodies: IsFinite_ab73d0, from IsFiniteaa8420 (unmapped/support/QsTransformaa8420.h).
+// Adapted bodies: IsFinite and IsFinite_ab73d0, from QsTransformaa8420::IsFinite and IsFiniteaa8420 (unmapped/support/QsTransformaa8420).
 #include "hkMatrix4_ab73d0.h"
 
 // Checks every number, also the fourth lanes.
+// The four columns follow each other without a gap, so they are read as one row of floats.
 hkBool hkMatrix4_ab73d0::IsFinite() const
 {
-    const float* values = elements;
+    const float* values = reinterpret_cast<const float*>(this);
     for (std::int32_t i = 0; i < kFloatCount; i++) {
         if (!IsFinite_ab73d0(values[i])) {
             return false;

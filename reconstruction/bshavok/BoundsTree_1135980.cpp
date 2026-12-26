@@ -6,11 +6,13 @@
 // Adapted bodies: UpdateNode, from BoundsTree16::UpdateNode (bshavok/BoundsTree16_1135bb0.cpp).
 #include "BoundsTree_1135980.h"
 
+// Returns the smaller of two limits.
 inline std::uint16_t Smaller_1135980(std::uint16_t a_left, std::uint16_t a_right)
 {
     return a_left < a_right ? a_left : a_right;
 }
 
+// Returns the larger of two limits.
 inline std::uint16_t Larger_1135980(std::uint16_t a_left, std::uint16_t a_right)
 {
     return a_left > a_right ? a_left : a_right;
