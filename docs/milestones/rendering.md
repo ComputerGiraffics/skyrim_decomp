@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 324 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 320 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 500 | 477 | 95.4% | 4 | 0 | 19 | 0 | 8688 |
-| B: Shaders and materials | 538 | 471 | 87.5% | 27 | 1 | 39 | 0 | 49085 |
+| B: Shaders and materials | 538 | 471 | 87.5% | 28 | 1 | 38 | 0 | 49076 |
 | C: Batching, passes, camera, culling | 374 | 336 | 89.8% | 17 | 1 | 20 | 0 | 19138 |
 | D: Image space, sky, water system | 856 | 812 | 94.9% | 21 | 1 | 22 | 0 | 32267 |
 | E: Shadows | 134 | 112 | 83.6% | 15 | 0 | 7 | 0 | 14878 |
-| **Total A-E** | 2402 | 2208 | 91.9% | 84 | 3 | 107 | 0 | 124056 |
+| **Total A-E** | 2402 | 2208 | 91.9% | 85 | 3 | 106 | 0 | 124047 |
 | Adjacent, not assigned | 1342 | 1250 | 93.1% | 48 | 1 | 43 | 0 | 68225 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -196,7 +196,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 67 | 52 | 6 | 0 | 9 | 0 | absent from the ready queue (8) | bsshader |
 | B2 Shader properties and their controllers | 230 | 202 | 10 | 0 | 18 | 0 | absent from the ready queue (16) | bsshader |
-| B3 Shader materials and texture sets | 181 | 166 | 8 | 0 | 7 | 0 | absent from the ready queue (5) | bsshader |
+| B3 Shader materials and texture sets | 181 | 166 | 9 | 0 | 6 | 0 | absent from the ready queue (5) | bsshader |
 | B4 Sky and water shaders, properties and materials | 60 | 51 | 3 | 1 | 5 | 0 | absent from the ready queue (4) | bsshader |
 
 <details><summary>Classes of workstream B with unmatched functions</summary>
@@ -228,7 +228,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 | BSEffectShaderMaterial | B3 | 9 | 8 | 0 | 0 | 1 | 0 | 13 |
 | BSLightingShaderMaterialFacegenTint | B3 | 9 | 7 | 2 | 0 | 0 | 0 | 3 |
 | BSLightingShaderMaterialHairTint | B3 | 8 | 6 | 1 | 0 | 1 | 0 | 5 |
-| BSTextureSet | B3 | 5 | 4 | 0 | 0 | 1 | 0 | 0 |
+| BSTextureSet | B3 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
 | BSWaterShaderProperty | B4 | 22 | 20 | 0 | 0 | 2 | 0 | 24 |
 | BSSkyShaderProperty | B4 | 14 | 13 | 1 | 0 | 0 | 0 | 24 |
 | BSWaterShaderMaterial | B4 | 14 | 13 | 0 | 1 | 0 | 0 | 9 |
