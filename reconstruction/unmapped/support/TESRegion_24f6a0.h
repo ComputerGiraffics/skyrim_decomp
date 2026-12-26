@@ -11,7 +11,7 @@
 // TESRegion_24f6a0: GUESS(low) STANDIN; partial view of TESRegion (unmapped/support/TESRegion_24f5f0.h), which lacks this function
 // unk28, Function24f6a0, kInitializedBit, kNotifyBit, a_flags, a_bit: GUESS(low)
 // ListenerNode, item, next, formID, node: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// listeners, worldSpace, worldSpaceID: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// listeners, worldSpace, worldSpaceID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // form: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // TestFlagBit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has this name, as the origin check reports; its file was not opened
 // Unk_00, Unk_01, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12: GUESS(low)

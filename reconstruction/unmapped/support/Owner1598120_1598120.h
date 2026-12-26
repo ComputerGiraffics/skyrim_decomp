@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142920000_a_o2.cpp:261
 // Adapted bodies: Owner1598120::SwapRecordEndianness, from src/f4staging/f4blk_142920000_a_o2.cpp (0x14292aa00) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // ReverseBytes_1598120, Owner1598120: GUESS(low)
-// SwapRecordEndianness, prefix, payload, trailingWord, trailingValues: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// SwapRecordEndianness, prefix, payload, trailingWord, trailingValues: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // T, i: GUESS(low)
 // field, bytes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once

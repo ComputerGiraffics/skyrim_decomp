@@ -10,7 +10,7 @@
 // PlayerCharacter, Script: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; partial views; only the base of the player and the parameter reader are declared
 // unk60: GUESS(low); guess: the parent cell of the reference
 // apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
-// afReturnValue: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// afReturnValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // Owner359d10, Function359d10, ScriptData, Unk_01 to Unk_04, kFormType3E, kLastHand, AsType3E, g_player3230778, g_31dfb70, g_emptyText17f95a0, g_text1b54478, g_text1b54480, g_format183e398, Script_tls_0x600: GUESS(low)
 // ScriptLocals: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetReferenceName: GUESS(low); as repository unit 0x2f0b30 names it

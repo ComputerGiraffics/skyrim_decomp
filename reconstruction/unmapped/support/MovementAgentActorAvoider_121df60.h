@@ -5,7 +5,7 @@
 // Adapted bodies: PathManagerUpdate, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060), CC0-1.0.
 // MovementAgentActorAvoider_121df60::PathManagerUpdate, GetDistanceToStoppingPoint, GetSpeed, QueryInterface, UpdateAvoidActors, data, size, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementAgentActorAvoider_121df60: GUESS(low) STANDIN; partial view of MovementAgentActorAvoider (skyrim/ai/movement/MovementAgentActorAvoider_121db60.h), a class the image's type information names, which lacks this slot and these members
-// PlannerAgent_121df60: GUESS(low) STANDIN; a base of 8 bytes here, where PlannerAgent of skyrim/ai/movement/MovementPlannerArbiter_12247c0.h has a count at 08
+// PlannerAgent_121df60: GUESS(low) STANDIN; partial view of PlannerAgent (skyrim/ai/movement/MovementPlannerArbiter_12247c0.h), which has a count at 08; only the virtual table here
 // PathManagerAgent_121df60, Unk_00, Unk_01, Unk_02, AvoidanceParameters_121df60, flags, AvoidActorInfo_121df60, priority, actorID, triggerRepath, Priority_121df60, PathManager_121df60, SpeedQuery_121df60, Registry_121df60, Callee1244e70, UpdateData_121df60, timeDelta, ReturnData_121df60, result, g_enabled20d44d8, g_minSpeed20d4598: GUESS(low)
 // MovementAgent, movementState, IMovementState, IMovementState::Unk_0B, IMovementState::Unk_13: from skyrim/ai/movement/MovementAgent.h and IMovementState_122cb80.h, labelled there; guess: the actor's length and whether it moves
 // PathingRequest, PathRequestIndexList, GetIndexList: from skyrim_shared/pathfinding/PathingRequest_11cbea0.h, labelled there
