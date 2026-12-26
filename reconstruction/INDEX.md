@@ -33250,6 +33250,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj4ba6b0` | `Function4ba6b0` (GUESS) | `sse-steam-1-7-104` / `0x4ba6b0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4ba6b0.json` | matched | full | - |
 | `skyrim_shared/pathfinding/NavMesh_4bb8f0` | `Function4bb8f0` (GUESS) | `sse-steam-1-7-104` / `0x4bb8f0` / 28 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4bb8f0.json` | matched | full | - |
 | `unmapped/support/Forwarder10c070` | `Function4bc1b0` (GUESS) | `sse-steam-1-7-104` / `0x4bc1b0` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4bc1b0.json` | matched | full | - |
+| `skyrim_shared/pathfinding/NavMesh_4bc1c0` | `NavMesh::Function4bc1c0` (GUESS) | `sse-steam-1-7-104` / `0x4bc1c0` / 230 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x4bc1c0.json` | matched | full | - |
 | `skyrim_shared/pathfinding/NavMesh_4bc2b0` | `NavMesh::Function4bc2b0` (GUESS) | `sse-steam-1-7-104` / `0x4bc2b0` / 506 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x4bc2b0.json` | matched | full | - |
 | `skyrim_shared/pathfinding/NavMesh_4bc4b0` | `Function4bc4b0` (GUESS) | `sse-steam-1-7-104` / `0x4bc4b0` / 178 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4bc4b0.json` | matched | full | - |
 | `skyrim_shared/pathfinding/NavMesh_4bdd00` | `Function4bdd00` (GUESS) | `sse-steam-1-7-104` / `0x4bdd00` / 140 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x4bdd00.json` | matched | full | - |
@@ -67854,6 +67855,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `thirdparty/scaleform/GFxSprite` | `GFxSprite::Functiond66700` (GUESS) | `sse-steam-1-7-104` / `0xd66700` / 195 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xd66700.json` | matched | full | - |
 | `thirdparty/scaleform/GFxSprite_d667d0` | `GFxSprite::Functiond667d0` (GUESS) | `sse-steam-1-7-104` / `0xd667d0` / 31 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd667d0.json` | matched | full | - |
 | `thirdparty/scaleform/GFxSprite_d667f0` | `GFxSprite::Functiond667f0` (GUESS) | `sse-steam-1-7-104` / `0xd667f0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd667f0.json` | matched | full | - |
+| `thirdparty/scaleform/GFxSprite_d66820` | `GFxSprite::Functiond66820` (GUESS) | `sse-steam-1-7-104` / `0xd66820` / 255 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd66820.json` | matched | full | - |
 | `unmapped/support/Objd66920` | `Functiond66920` (GUESS) | `sse-steam-1-7-104` / `0xd66920` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd66920.json` | matched | full | - |
 | `thirdparty/scaleform/GFxSprite_d66930` | `Functiond66930` (GUESS) | `sse-steam-1-7-104` / `0xd66930` / 49 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xd66930.json` | matched | full | - |
 | `thirdparty/scaleform/GFxSprite` | `GFxSprite::Functiond66970` (GUESS) | `sse-steam-1-7-104` / `0xd66970` / 173 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xd66970.json` | matched | full | - |
