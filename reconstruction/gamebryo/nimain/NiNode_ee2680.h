@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; the pinned image listing; gamebryo/nimain/NiNode_ee1330.h, labelled there).
-// Code origin: this header declares nothing of its own; the node classes are those of the merged header gamebryo/nimain/NiNode_ee1330.h, labelled there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: this header declares nothing of its own; the node classes are those of the merged header gamebryo/nimain/NiNode_ee1330.h, labelled there.
 // NiNode: from gamebryo/nimain/NiNode_ee1330.h, labelled there
 // NiNode::UpdateSelectedDownwardPass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name and the declaration only, its body is from pull request 1841
 // a_arg2, a_data, GetFlag, GetSize, Merge, SetFlag, child, count, doTransforms, i, oldUpdateValue: GUESS(low) STANDIN; placeholder names

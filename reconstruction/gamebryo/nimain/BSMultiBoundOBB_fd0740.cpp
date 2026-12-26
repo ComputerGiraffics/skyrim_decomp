@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; FO4 symbol files; the image's run-time type information; the pinned image listing; gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there).
-// Code origin: adapted from pull request 1841 of this repository by TaylorTurnerIT (commit 18b6a0c5b5, closed unmerged; submitted under CC0-1.0) and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from pull request 1841 of this repository by TaylorTurnerIT (commit 18b6a0c5b5, closed unmerged; submitted under CC0-1.0) and finished here.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xfd0740 BSMultiBoundOBB::MoveToWorld
 // CI hash: 0xfd0740 ?MoveToWorld@BSMultiBoundOBB@@UEAA_NAEBUNiTransform@@@Z

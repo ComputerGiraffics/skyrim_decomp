@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; symbol files; CrashLogger PDB names; the pinned image listing; the image's run-time type information; names from the 2013 linker map and the FO4 symbol files; and through bscore/MemoryManager.h, gamebryo/nimain/NiNode_ee1330.h, labelled there).
-// Code origin: adapted from pull request 1865 of this repository by TaylorTurnerIT (commit 5af8de9cec, closed unmerged; submitted under CC0-1.0) and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from pull request 1865 of this repository by TaylorTurnerIT (commit 5af8de9cec, closed unmerged; submitted under CC0-1.0) and finished here.
 // Adapted bodies: NiControllerManager::{CreateClone, AddSequencesFromFile, Functionf50b90, Functionf50db0, Functionf50fd0, Functionf511b0, Functionf51390, Functionf51900, Functionf51a60, Functionf52020, Functionf52200}, taken over from pull request 1865 and finished; none of them is from a sibling or community source.
-// NiControllerManager, NiControllerSequence: EXE_RTTI
-// NiTSet, NiTPrimitiveSet, NiTObjectSet, NiTMallocInterface, NiAVObjectPalette, NiTSet::_data, NiTSet::_capacity, NiTSet::_size, GetRTTI, CreateClone, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, NiControllerSequence::ProcessClone, NiControllerManager::ProcessClone, PostLinkObject, AsNiControllerManager, Start, Stop, Update, SetTarget, TargetIsRequiredType, NiControllerSequence::name, AnimState, Deactivate, state, owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiControllerManager, NiControllerSequence, NiAVObjectPalette: EXE_RTTI
+// NiTSet, NiTPrimitiveSet, NiTObjectSet, NiTMallocInterface, NiTSet::_data, NiTSet::_capacity, NiTSet::_size, GetRTTI, CreateClone, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, NiControllerSequence::ProcessClone, NiControllerManager::ProcessClone, PostLinkObject, AsNiControllerManager, Start, Stop, Update, SetTarget, TargetIsRequiredType, NiControllerSequence::name, AnimState, Deactivate, state, owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sequenceArray, activeSequences, stringMap, listener, cumulative, tempBlendSeqs, objectPalette, kInactive, accumRootName: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiControllerManager::CopyMembers, AddSequence: SYMBOLS(tesv-2013-map); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // Key, Value, pNext, pSentinel, pTable, uiSize, uiFree, uiLastFree, SequenceMap::GetAt, SequenceStringMap::GetAt: SYMBOLS(fo4-pdb) STANDIN; names only, permitted by the 2026-11-22 decision in docs/authorizations.md
@@ -116,7 +116,7 @@ public:
 };
 static_assert(sizeof(SequenceStringMap) == 0x30, "SequenceStringMap size");
 
-// guess: the object palette that the manager and its sequences share. The slots it adds to its base are not needed here and not declared.
+// The type of the manager's objectPalette member. Its base is read from the image's run-time type information; the slots it adds to that base are not needed here and not declared.
 class NiAVObjectPalette : public NiObject
 {
 public:
@@ -144,12 +144,12 @@ public:
     void PostLinkObject(NiStream& a_stream) override;                 // 1E
     virtual bool Deactivate(float a_easeOutTime, bool a_transition);  // 25
 
-    static bool CreateObjects(const char* a_fileName, NiTObjectArray<NiPointer<NiControllerSequence>>& a_sequences);
+    static bool CreateObjects(const char* a_fileName, NiTObjectArray<NiPointer<NiControllerSequence>>& a_sequences);  // callee at 0xf55880
     bool Functionf57fc0(NiControllerSequence* a_dest, float a_duration, const char* a_destTextKey, std::int32_t a_priority,
-        float a_weight1, float a_weight2, NiControllerSequence* a_timeSyncSeq);
+        float a_weight1, float a_weight2, NiControllerSequence* a_timeSyncSeq);  // callee at 0xf57fc0
     bool Functionf581b0(NiControllerSequence* a_dest, float a_duration, float a_destFrame, std::int32_t a_priority,
-        float a_weight1, float a_weight2, NiControllerSequence* a_timeSyncSeq);
-    bool Functionf58370(NiControllerSequence* a_dest, float a_duration, std::int32_t a_priority, float a_weight1, float a_weight2);
+        float a_weight1, float a_weight2, NiControllerSequence* a_timeSyncSeq);  // callee at 0xf581b0
+    bool Functionf58370(NiControllerSequence* a_dest, float a_duration, std::int32_t a_priority, float a_weight1, float a_weight2);  // callee at 0xf58370
 
     BSFixedString        name;           // 10
     std::uint8_t         unk18[0x18];    // 18
@@ -208,7 +208,7 @@ public:
             a_dest->objectPalette = static_cast<NiAVObjectPalette*>(objectPalette->CreateClone(a_cloning));
         }
     }
-    bool AddSequence(NiControllerSequence* a_sequence, const BSFixedString& a_name, bool a_storeTargets);
+    bool AddSequence(NiControllerSequence* a_sequence, const BSFixedString& a_name, bool a_storeTargets);  // callee at 0xf501f0
     bool AddSequencesFromFile(const char* a_fileName);
     bool Functionf50b90(const BSFixedString& a_sourceName, const BSFixedString& a_destName, float a_duration,
         const BSFixedString& a_destTextKey, std::int32_t a_priority, float a_weight1, float a_weight2,
@@ -225,7 +225,7 @@ public:
         const BSFixedString& a_timeSyncSeqName);
     bool Functionf52020(const BSFixedString& a_firstName, const BSFixedString& a_secondName, float a_weight);
     bool Functionf52200(const BSFixedString& a_sourceName, const BSFixedString& a_destName, float a_duration);
-    NiControllerSequence* Functionf52bc0(NiControllerSequence* a_sequence, NiControllerSequence* a_timeSyncSeq);
+    NiControllerSequence* Functionf52bc0(NiControllerSequence* a_sequence, NiControllerSequence* a_timeSyncSeq);  // callee at 0xf52bc0
 
     NiTObjectArray<NiPointer<NiControllerSequence>> sequenceArray;    // 48
     NiTPrimitiveSet<NiControllerSequence*>          activeSequences;  // 60

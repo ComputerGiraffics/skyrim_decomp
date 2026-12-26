@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; sibling source; the pinned image listing; bssystem/NiStream_ee3980.h, labelled there).
-// Code origin: adapted from pull request 1814 of this repository by TaylorTurnerIT (commit 858b283ff6, closed unmerged; submitted under CC0-1.0), whose text follows the sibling source named below, and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from pull request 1814 of this repository by TaylorTurnerIT (commit 858b283ff6, closed unmerged; submitted under CC0-1.0), whose text follows the sibling source named below, and finished here.
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4294 (NiStream::SaveStream)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4180 (declared there as RtStream::NiStream_SaveRTTI; NiStream::SaveRTTI is adapted from it)

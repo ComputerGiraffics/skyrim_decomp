@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSReadWriteLock.h, bscore/BSTSmallArray_19aa30.h, bscore/MemoryManager.h, bscore/TaskQueueInterface_667b50.h, declarations/NiNode.h, gamebryo/nimain/NiPoint3_edbd10.h, skyrim_shared/forms/TESForm_333dd0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there).
-// Code origin: adapted from pull request 3076 of this repository by dragonhunter056 (commit c1e74067c4, closed unmerged; submitted under CC0-1.0), whose text follows the sibling source named below in the order of the owner fallbacks in GetOwner and in CanBeMagicTarget, and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from pull request 3076 of this repository by dragonhunter056 (commit c1e74067c4, closed unmerged; submitted under CC0-1.0), whose text follows the sibling source named below in the order of the owner fallbacks in GetOwner and in CanBeMagicTarget, and finished here.
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115 (the order of the owner fallbacks in GetOwner, through pull request 3076)
-// Adapted bodies: TESObjectREFR::{sub_1401893D0, Function285360, RefreshLight2e7860, GetMagicTarget, Function2f65b0, Function2f6800, GetOwner, Function300640, GetLockData, Function301b00, Function302a40, Function303590, Function6ac8e0}, taken over from pull request 3076 and finished; the order of the owner fallbacks in GetOwner (through pull request 3076) is adapted from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115, and CanBeMagicTarget (through pull request 3076) from the same file, line 49044 (both CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
+// Adapted bodies: TESObjectREFR::{sub_1401893D0, Function285360, RefreshLight2e7860, GetMagicTarget, Function2f65b0, Function2f6800, GetOwner, GetLockData, Function301b00, Function302a40, Function303590, Function6ac8e0}, taken over from pull request 3076 and finished; the order of the owner fallbacks in GetOwner (through pull request 3076) is adapted from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115, and CanBeMagicTarget (through pull request 3076) from the same file, line 49044 (both CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1d9d90 TESObjectREFR::sub_1401893D0
 // CI hash: 0x1d9d90 ?sub_1401893D0@TESObjectREFR@@SA_NPEAV1@PEBUBSAnimationGraphEvent@@@Z
@@ -19,8 +19,6 @@
 // CI hash: 0x2f6800 ?Function2f6800@TESObjectREFR@@QEAAXPEAVAttachedObject@@PEAX@Z
 // 0x300440 TESObjectREFR::GetOwner
 // CI hash: 0x300440 ?GetOwner@TESObjectREFR@@QEAAPEAVTESForm@@XZ
-// 0x300640 TESObjectREFR::Function300640
-// CI hash: 0x300640 ?Function300640@TESObjectREFR@@QEBAHXZ
 // 0x301580 TESObjectREFR::GetLockData
 // CI hash: 0x301580 ?GetLockData@TESObjectREFR@@QEAAPEAVBSExtraData@@XZ
 // 0x301b00 TESObjectREFR::Function301b00
@@ -172,35 +170,6 @@ TESForm* TESObjectREFR::GetOwner()
         }
     }
     return owner;
-}
-
-// The rank that ownership of this reference asks for: the reference's own, else that of the door it leads to, that of its
-// encounter zone or that of its cell. Zero when none of them names one.
-std::int32_t TESObjectREFR::Function300640() const
-{
-    std::int32_t rank = extraList.GetRank();
-    if (rank == -1) {
-        DoorTeleportData* teleport = extraList.GetTeleportData();
-        // NOTE: original does not test the teleport record for null before the call
-        {
-            const ObjectRefHandle noHandle{g_nullRefHandle219e55c};
-            RefPtr17ed00          door(noHandle);
-            teleport->Function304ae0(door);
-            if (door) {
-                rank = door->extraList.GetRank();
-            }
-        }
-        if (rank == -1) {
-            BGSEncounterZone* zone = GetEncounterZone();
-            if (zone && zone != gDefaultEncounterZone) {
-                rank = zone->data.ownerRank;
-            }
-            if (rank == -1 && parentCell) {
-                rank = parentCell->CellRank();
-            }
-        }
-    }
-    return rank != -1 ? rank : 0;
 }
 
 // The lock record of this reference, else that of the door it leads to.

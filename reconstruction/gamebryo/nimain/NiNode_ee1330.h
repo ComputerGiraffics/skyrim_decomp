@@ -198,7 +198,7 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const BSFixedString& a_rhs);
     BSFixedString& operator=(const char* a_rhs);
-    bool empty() const;
+    bool empty() const;  // callee at 0xeb1270
 
     const char* _data;  // 00
 };
@@ -466,7 +466,7 @@ public:
     virtual bool IsStreamable() const;                        // 2D
     virtual bool TargetIsRequiredType() const;                // 2E
 
-    void CopyMembers(NiTimeController* a_dest, NiCloningProcess& a_cloning);  // 0xef7cf0
+    void CopyMembers(NiTimeController* a_dest, NiCloningProcess& a_cloning);  // callee at 0xef7cf0
 
     std::uint16_t     flags;             // 10
     float             frequency;         // 14
