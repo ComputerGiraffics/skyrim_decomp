@@ -5,9 +5,10 @@
 // hkpBallAndSocketConstraintData_bad1e0: STANDIN EXE_RTTI; the name of the class behind the first kind of constraint
 // hkpHingeConstraintData_bad1e0: STANDIN EXE_RTTI; as above
 // hkpBallAndSocketConstraintData_bad1e0::kBallAndSocket, hkpHingeConstraintData_bad1e0::kHinge, pivotA, pivotB, atomType: GUESS(low); the first two have the names and values of ConstraintType in the CommonLibSSE headers
-// hkpConstraintInstance, hkpConstraintData, hkpSetLocalTransformsConstraintAtom, hkTransform, hkErrStream, g_hkError, hkError::Message, kMessageWarning, g_sourceFile19fb650: from the included headers, labelled there
+// hkpConstraintInstance, hkpConstraintData, hkpConstraintData_bac890, GetType, kLimitedHinge, kRagdoll, hkpLimitedHingeConstraintData, hkpRagdollConstraintData, TransformData::Vector, hkpSetLocalTransformsConstraintAtom, hkTransform, hkErrStream, g_hkError, hkError::Message, kMessageWarning, g_sourceFile19fb650: from the included headers, labelled there
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 #include "bshavok/hkpConstraintInstance_bac890.h"
@@ -20,10 +21,12 @@ class hkpBallAndSocketConstraintData_bad1e0 : public hkpConstraintData
 public:
     static constexpr std::int32_t kBallAndSocket = 0;
 
-    std::uint64_t         atomType[2];  // 20
+    std::uint64_t         atomType[2];  // 18
     TransformData::Vector pivotA;       // 30
     TransformData::Vector pivotB;       // 40
 };
+static_assert(offsetof(hkpBallAndSocketConstraintData_bad1e0, pivotA) == 0x30, "hkpBallAndSocketConstraintData::pivotA offset");
+static_assert(offsetof(hkpBallAndSocketConstraintData_bad1e0, pivotB) == 0x40, "hkpBallAndSocketConstraintData::pivotB offset");
 
 // A joint about one axis.
 class hkpHingeConstraintData_bad1e0 : public hkpConstraintData
@@ -33,6 +36,7 @@ public:
 
     alignas(16) hkpSetLocalTransformsConstraintAtom transforms;  // 20
 };
+static_assert(offsetof(hkpHingeConstraintData_bad1e0, transforms) == 0x20, "hkpHingeConstraintData::transforms offset");
 
 // Reads where a constraint is fixed to each of its two bodies. Returns 0, or 1 for a kind of constraint it does not know.
 std::int32_t Functionbad1e0(const hkpConstraintInstance* a_constraint, TransformData::Vector& a_pivotA, TransformData::Vector& a_pivotB);  // compared: 0xbad1e0

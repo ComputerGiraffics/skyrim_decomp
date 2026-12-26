@@ -18,7 +18,7 @@ std::int32_t Functionc2ca20(hkStreamReader* a_stream, hkDataWorld* a_world, Load
     XmlTagfileReader_c2ca20 reader;
     reader.Load(a_stream, a_world);
     if (a_error) {
-        if (CheckVersions_c2c010(a_world, a_error, g_registry32731d0, a_registry) == kSuccess) {
+        if (!CheckVersions_c2c010(a_world, a_error, g_registry32731d0, a_registry)) {
             return kFailure;
         }
     }

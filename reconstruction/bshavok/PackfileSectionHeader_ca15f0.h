@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PackfileSectionHeader_ca15f0, GetExports, GetImports, NamedAddress_ca15f0, name, address, a_data, a_result, kEndOfTable, table, position, offset, entry: GUESS(low); the caller at 0xc3cd10 is named getImportsExports in the CrashLogger PDB
-// ExpandOne, a_array, added: GUESS(low)
+// ConstructElements, ExpandOne, a_array, a_elements, a_count: GUESS(low)
 // hkArray, hkArrayUtil, hkContainerHeapAllocator: from bshavok/hkReferencedObject_af3a50.h, labelled there
 // PackfileSectionHeader_c3d680: from bshavok/PackfileSectionHeader_c3d680.h, labelled there
 #pragma once
@@ -13,6 +13,16 @@
 #include "PackfileSectionHeader_c3d680.h"
 #include "bshavok/hkReferencedObject_af3a50.h"
 
+// Runs the constructor of a number of new elements.
+// forced inline: guess: Havok declares the construction helpers of its arrays so, as HavokArrayCopy.h says of the copy helper
+template <class T>
+__forceinline void ConstructElements(T* a_elements, std::int32_t a_count)  // forced inline: the guess above
+{
+    for (std::int32_t i = 0; i < a_count; ++i) {
+        ::new (a_elements + i) T;
+    }
+}
+
 // Adds one new element to an array and returns it.
 template <class T>
 inline T& ExpandOne(hkArray<T>& a_array)
@@ -20,11 +30,7 @@ inline T& ExpandOne(hkArray<T>& a_array)
     if (a_array._size == (a_array._capacityAndFlags & hkArray<T>::kCapacityMask)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator::getAllocator(), &a_array, sizeof(T));
     }
-    T* added = a_array._data + a_array._size;
-    // The array builds any number of new elements this way; here it is one.
-    for (std::int32_t i = 0; i < 1; ++i) {
-        ::new (added + i) T;
-    }
+    ConstructElements(a_array._data + a_array._size, 1);
     return a_array._data[a_array._size++];
 }
 

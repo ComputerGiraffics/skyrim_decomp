@@ -54,7 +54,7 @@ static_assert(offsetof(LoadError_c2ca20, text) == 0x08, "LoadError_c2ca20::text 
 extern Loader_c72af0* g_registry32731d0;  // 0x32731d0, the patches from one version of a class to the next
 extern const char g_text1a10660[];        // 0x1a10660
 
-// guess: tells whether the loaded classes need patches, or cannot be used at all. Zero means that there is nothing left to do.
+// guess: checks the versions of the loaded classes. Returns 0, with a_error filled in, if one of them cannot be brought up to date.
 std::int32_t CheckVersions_c2c010(hkDataWorld* a_world, LoadError_c2ca20* a_error, Loader_c72af0* a_patches, Registry_c72af0* a_registry);  // callee at 0xc2c010
 
 // Loads an XML tagfile into a_world and brings its objects to the newest version.

@@ -8,7 +8,7 @@
 #include "FreeFunction_1438460.h"
 #include "Owner1326480_1326480.h"
 
-// Reads the three fields one after another and stops at the first that cannot be read. Each reader is made where it is used.
+// Reads the three fields one after another and stops at the first that cannot be read.
 void ConvertData_143a690(void* a_json, NamedPart_143a690* a_value, const char* a_idKey, JsonErrorState* a_state, JsonErrorText* a_message)
 {
     JsonReader texts = { Text_1b17290, a_json, a_state, a_message };

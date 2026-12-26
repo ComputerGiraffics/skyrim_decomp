@@ -67,7 +67,7 @@ struct ClosestOutput_1153430
 };
 
 extern const Transform_1153430 g_identity325a850;  // 0x325a850
-extern const __m128            g_vector1867480;    // 0x1867480, four times the largest number the library uses
+extern const __m128            g_vector1867480;    // 0x1867480, the largest number the library uses, in each of the four lanes
 extern const float             g_float186746c;     // 0x186746c, the same with the other sign
 
 // Finds the points of two shapes that are closest to each other. Returns 0 if it can.
