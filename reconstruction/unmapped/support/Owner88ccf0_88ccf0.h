@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/ai/combat/CombatPath.h, skyrim/ai/combat/CombatBehaviorThread.h and skyrim/ai/combat/CombatInventory.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/ai/combat/CombatPath.h, skyrim/ai/combat/CombatInventory.h and gamebryo/nimain/NiPointer.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141100000_5_o2.cpp:1565
@@ -6,8 +6,9 @@
 // GetItem, CanEquip, inventory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner88ccf0, Owner88ccf0::Function88ccf0, changed, found: GUESS(low)
 // slot, item: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
-// CombatBehaviorThread, CombatBehaviorController, CombatController, controller, combatController, g_currentThread_tls_0x6a0, CurrentInventory: from skyrim/ai/combat/CombatPath.h and skyrim/ai/combat/CombatBehaviorThread.h, labelled there
-// CombatInventory, CombatInventoryItem, CombatEquipment, unk148, IsEquipped, NiPointer: from skyrim/ai/combat/CombatInventory.h, labelled there
+// CurrentInventory: from skyrim/ai/combat/CombatPath.h, labelled there
+// CombatInventory, CombatInventoryItem, CombatEquipment, unk148, IsEquipped: from skyrim/ai/combat/CombatInventory.h, labelled there
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
 #include <cstddef>
