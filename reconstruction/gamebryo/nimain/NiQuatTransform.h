@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling bodies named by the origin check only).
 // Code origin: original declarations from the accesses of the CreateClone units that include this header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, NiColor, NiColorA, NiQuaternion, x, y, z, w, r, g, b, a: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -9,6 +9,8 @@
 // NiPoint3::operator==: GUESS(low)
 // Adapted bodies: none known. The origin check reports the short bodies below as similar to sibling lines.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14038ed20.cpp:24 resembles NiColorA::NiColorA (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:25 resembles NiColorA::NiColorA (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:23768 resembles NiColorA::NiColorA (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
