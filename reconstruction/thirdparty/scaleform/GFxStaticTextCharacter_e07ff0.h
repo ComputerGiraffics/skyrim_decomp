@@ -152,4 +152,4 @@ struct GFxStaticTextCharacter_e07ff0 : TextCharacterBase_e07ff0
 static_assert(offsetof(GFxStaticTextCharacter_e07ff0, unkA0) == 0xA0, "unkA0 offset");
 static_assert(offsetof(GFxStaticTextCharacter_e07ff0, unk1b0) == 0x1B0, "unk1b0 offset");
 static_assert(offsetof(GFxStaticTextCharacter_e07ff0, unk1e0) == 0x1E0, "unk1e0 offset");
-static_assert(sizeof(GFxStaticTextCharacter_e07ff0) == 0x1F0, "the size its deleting destructor frees");
+static_assert(sizeof(GFxStaticTextCharacter_e07ff0) == 0x1F0, "GFxStaticTextCharacter_e07ff0 size");

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbd6920 BShkbAnimationGraphbd6920::SetQuadVariablebd6920
-// Adapted bodies: none.
+// Adapted bodies: FindEntry, in BShkbAnimationGraph_bd6920.h, from VariableIndexTable::Find of the merged gamebryo/nianimation/BShkbAnimationGraph_bd5830.h; the setter follows SetGraphVariableInt of the merged BShkbAnimationGraph_bd6aa0.cpp beside it
 #include "BShkbAnimationGraph_bd6920.h"
 
 // Stores four floats in the named graph variable; returns false when the variable is not found.

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
 // 0xe18ac0 GFxImageHolder::`scalar deleting destructor'
 // CI hash: 0xe18ac0 ??_GGFxImageHolder@@UEAAPEAXI@Z
-// Adapted bodies: none.
+// Adapted bodies: the destructor from the function at 0xe18360 in the merged unmapped/support/FreeFunction_e18360.cpp
 #include "GFxImageHolder_e18ac0.h"
 
 // Tells the listeners; the members then give up what they hold.

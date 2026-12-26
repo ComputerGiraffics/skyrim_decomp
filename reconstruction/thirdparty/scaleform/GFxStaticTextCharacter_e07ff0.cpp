@@ -11,7 +11,7 @@
 // Frees the owned text data; the members and the base are torn down after it.
 GFxStaticTextCharacter_e07ff0::~GFxStaticTextCharacter_e07ff0()
 {
-    // Not every character has this object.
+    // Not every character has this object. The test repeats what delete does itself, as elsewhere in the merged units.
     if (unk1e0) {
         delete unk1e0;
     }

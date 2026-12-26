@@ -48,12 +48,9 @@ struct Array134fe40
     std::uint64_t unk00[3];  // 00
 };
 
-// Twelve buffers in one place. A type of its own, because the exception data of the compared functions gives their
-// destruction a scope of its own.
+// A fixed number of buffers. guess: the original has an array class of fixed size here.
 struct Buffers134f2d0
 {
-    ~Buffers134f2d0() {}
-
     Function_126e7a0 items[12];  // 00
 };
 

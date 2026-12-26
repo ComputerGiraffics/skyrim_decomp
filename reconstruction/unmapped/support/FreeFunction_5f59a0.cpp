@@ -4,7 +4,7 @@
 // 0x5f59a0 Function5f59a0
 // 0x5f5c40 Function5f5c40
 // CI hash: 0x5f59a0 ?Function5f59a0@@YA_KPEAUSelf5f49c0@@IPEBD@Z
-// Adapted bodies: Function5f59a0 from Function5f49c0 of the merged unmapped/support/FreeFunction_5f49c0.cpp
+// Adapted bodies: Function5f59a0 from Function5f49c0 of the merged unmapped/support/FreeFunction_5f49c0.cpp; Function5f5c40 follows Function5f59a0
 #include "FreeFunction_5f59a0.h"
 
 // Asks the online services for the content named a_name. A request that was made goes to the waiting requests;

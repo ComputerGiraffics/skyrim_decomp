@@ -5,7 +5,7 @@
 // 0x5263a0 BGSWaterCollisionManager::bhkAutoWater::bhkAutoWater
 // CI hash: 0x5263a0 ??0bhkAutoWater@BGSWaterCollisionManager@@QEAA@PEAUbhkCinfo@@@Z
 // kWaterFilter, context, info, box: GUESS(low)
-// Adapted bodies: none
+// Adapted bodies: bhkAutoWater::Build from bhkAutoWater::Unk_2E of the merged bshavok/bhkAutoWater_526540.cpp
 #include "bhkAutoWater_5263a0.h"
 
 namespace
