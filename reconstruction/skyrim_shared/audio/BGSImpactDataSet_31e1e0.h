@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_c_f4.cpp:193
 // BGSImpactDataSet, CreateDefaultImpactDataSet, AddFormToDataHandler: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LookupFormByID: GUESS(low); the name of the accepted unit skyrim/ai/BGSProcedureShoutExecState_484a40.h for the function at 0x1e5860
-// g_defaultImpactDataSet31df608, g_text1831b40, kDefaultImpactDataSetID, kFormMemoryContext, a_dataHandler, a_form, a_formID, a_size, a_block: GUESS(low) STANDIN
+// g_defaultImpactDataSet31df608, g_text1831b40, kDefaultImpactDataSetID, kFormMemoryContext, a_dataHandler, a_form, a_formID, a_size: GUESS(low) STANDIN
 // preloadable, impactMapCapacity, impactMapFreeCount, impactMapLastFree, impactMapSentinel, impactMapEntries, impactMapUnk28, impactMapUnk30, impactMapUnk48: GUESS(low)
 // TESForm, TESDataHandler, MemoryManager, ScopedCtx_147420: declared in skyrim_shared/forms/TESForm.h, bscore/MemoryManager.h and leaves/ScopedCtx_147420.h
 #pragma once

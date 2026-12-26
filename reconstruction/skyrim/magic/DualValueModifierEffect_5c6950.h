@@ -12,7 +12,7 @@
 #include <cstddef>
 
 class BGSSaveFormBuffer;
-// Function5bbc00, ReadBytes_637e70, g_tlsPtr326750, TlsGuard326750: GUESS(low); placeholder names for two callees and for the thread-local tag that a scope sets
+// ReadBytes_637e70, g_tlsPtr326750, TlsGuard326750: GUESS(low); placeholder names for a callee and for the thread-local tag that a scope sets
 class BGSLoadFormBuffer
 {
 public:
@@ -44,7 +44,7 @@ public:
     virtual bool IsCausingHealthDamage();  // 06
     virtual void SetLocation(const NiPoint3& a_location);  // 07
     virtual void SaveGame(BGSSaveFormBuffer* a_buf);  // 08
-    virtual void LoadGame(BGSLoadFormBuffer* a_buf);  // 09
+    virtual void LoadGame(BGSLoadFormBuffer* a_buf);  // 09, callee at 0x5bbc00
     virtual void FinishLoadGame(BGSLoadFormBuffer* a_buf);  // 0A
     virtual void Revert(BGSLoadFormBuffer* a_buf);  // 0B
     virtual std::int32_t Compare(ActiveEffect* a_otherEffect);  // 0C
@@ -100,7 +100,6 @@ public:
     virtual ActorValue GetAdditionalActorValue() const;  // 21
     virtual float GetSecondaryAVWeight() const;  // 22
     void ReadFromStream_140548AC0(BGSLoadFormBuffer* a_buf);  // compared: 0x5c6950
-    void Function5bbc00();
 
     float secondaryAVWeight;      // 98
     std::uint32_t unknown9C;      // 9C

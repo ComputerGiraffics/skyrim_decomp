@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis
 // Code origin: original; pinned-image observations, inferred ownership
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // ExtraDataList: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
 // Function1718e0: GUESS(low); provisional member name

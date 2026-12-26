@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through the included header)
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x31fd40 BGSListForm::ClearData

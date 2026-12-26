@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // Character, Actor, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorProcess, Function701380, Function6aded0, unk00..unkF0: GUESS(low)
 #pragma once

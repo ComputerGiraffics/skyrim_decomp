@@ -4,11 +4,12 @@
 // SkyrimVM::impl, SkyrimVM::registeredSleepEventsLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, TESSleepStopEvent, BSTEventSink, BSTEventSource, ProcessEvent, BSFixedString, IFunctionArguments, IVirtualMachine, VMHandle, SendEvent, BSSpinLock, BSSpinLockGuard, Lock, Unlock, registeredSleepEvents, interrupted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SleepStopEventFunctor: EXE_RTTI
-// owningThread, lockCount, entries, capacity, Entry, Iterator, FirstOccupied: GUESS(low); also the argument members and the remaining declaration names
+// owner, count, entries, capacity, Entry, Iterator, FirstOccupied: GUESS(low); also the argument members and the remaining declaration names
 // ScriptEventName, ReportMissingEventName: GUESS(low)
 // begin, end, Iterator::operator++: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shape of the table iterator
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_e_f4.cpp:128 resembles ScriptMemoryScope::~ScriptMemoryScope (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 resembles Iterator::operator++ (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); same branches as the community body, as in bscore/BSSpinLock.h
 #pragma once
 
 #include <cstdint>
@@ -137,7 +138,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BSSpinLock
 {
 public:
-    // noexcept: without it the compiler writes an exception table that the target does not have.
+    // noexcept: the unwind tables of the target have no entry for this call; without it the compiler writes one.
     void Lock(std::uint32_t a_pauseAttempts = 0) noexcept;
 
     void Unlock()
@@ -197,19 +198,15 @@ public:
 
         static const Entry* FirstOccupied(const Entry* a_start, const Entry* a_end)
         {
-            // NOTE: a plain while loop with both tests in its head does not compile to the original.
             bool occupied = false;
             const auto* current = a_start;
-            do {
-                if (current >= a_end) {
-                    break;
-                }
+            while (!occupied && current < a_end) {
                 if (current->next) {
                     occupied = true;
                 } else {
                     ++current;
                 }
-            } while (!occupied);
+            }
             return current;
         }
 

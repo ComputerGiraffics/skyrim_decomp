@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // SetFlagRecursive: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); sibling name, identity with this function unproven
 // vslot_0_, vslot_1_, vslot_2_, unk08, unk48, unk120, unk00: GUESS(low); placeholder name
-// Globals: GUESS(low); placeholder name
+// FlaggedObj_cls, WalkNode_cls, m_0c, m_1c, m_a0, m_a6, v03: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN; the member numbers are the offsets of that 32-bit build
+// Globals: GUESS(low); placeholder that only gives this file its name
 #pragma once
 
 struct FlaggedObj_cls;

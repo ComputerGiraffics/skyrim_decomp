@@ -34,6 +34,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_a_o2.cpp:987 resembles Find (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:191 resembles Find (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_d_o2.cpp:592 resembles BSTBinaryHeap::PushImpl (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); same branches as the community body, as in bscore/BSSpinLock.h
 #pragma once
 
 #include <cstddef>
@@ -68,7 +69,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId() no
 class BSSpinLock
 {
 public:
-    // noexcept: without it the compiler writes an exception table that the target does not have.
+    // noexcept: the unwind tables of the target have no entry for this call; without it the compiler writes one.
     void Lock(std::uint32_t pauseCount) noexcept;
 
     void Unlock() noexcept

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryChanges::IItemChangeVisitor: EXE_RTTI
-// InventoryEntryData, GetInventoryChanges, VisitWornItems, Visit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData, GetInventoryChanges, VisitWornItems, Visit, ShouldVisit, Unk_03, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VisitWorn5d5b30: GUESS(low)
 #pragma once
 

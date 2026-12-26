@@ -24,10 +24,10 @@ namespace
     };
 }
 
-// Reads the weight of the second actor value from the save buffer.
+// Loads the base effect, then reads the weight of the second actor value from the save buffer.
 void DualValueModifierEffect::ReadFromStream_140548AC0(BGSLoadFormBuffer* a_buf)
 {
     TlsGuard326750 guard(0x5F);
-    Function5bbc00();
+    ActiveEffect::LoadGame(a_buf);
     a_buf->ReadBytes_637e70(&secondaryAVWeight, 4, 4);
 }

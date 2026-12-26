@@ -1,11 +1,10 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB layouts).
 // Code origin: original reconstruction from the pinned image listing; the shadow state follows the merged BSBatchRenderer units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x154a900 BSLightingShader::Function154a900
 // CI hash: 0x154a900 ?Function154a900@BSLightingShader@@QEAAXPEBUShaderArgument154a900@@@Z
 // Adapted bodies: none
-// BSLightingShader: GUESS(low)
 #include "BSLightingShader_154a900.h"
 
 // Sets a pair of shadow states for one kind of argument, then puts two saved states back; marks what changed as dirty.

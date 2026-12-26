@@ -359,7 +359,8 @@ namespace BSScript
 
 namespace BSScript
 {
-    // novtable: the target's constructor stores no table of this class, only the one of the class made from it.
+    // An abstract interface in the community headers; only what is used here is declared.
+    // novtable: the target's constructor of the class made from it stores no table of this one.
     class __declspec(novtable) IStore
     {
     public:

@@ -1,9 +1,11 @@
 // Source exposure: binary-analysis
 // Code origin: original; pinned-image observations, inferred ownership
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // ExtraDataList: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
 // Function1718e0: GUESS(low); provisional member name
 // Extra1718e0, Scope1718e0, allocationTag1718e0: GUESS(low) STANDIN; tagged extra-data removal
+// Enter, Leave, Remove, Empty, GetByType, RemoveExtra, saved, lock: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>

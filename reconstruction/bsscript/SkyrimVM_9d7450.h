@@ -1,5 +1,5 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
-// Code origin: original reconstruction using the pinned image and labelled declarations.
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp: one adapted constructor, otherwise only named by the origin check).
+// Code origin: original reconstruction using the pinned image and labelled declarations, but for the constructor of TypeInfo.
 // Adapted bodies: TypeInfo::TypeInfo from momusdigital/f4_decomp@ac7151ed f4blk_142790000_4_f4.cpp:215, by way of bsscript/IFuncCallQuery_14dd760.h; no other is known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0)
 //   and Variable::~Variable (one call to its clean-up member) as similar to powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp (GPL-3.0); the unit was drafted from the pinned image listing, and no reuse of either body is known.
 // TypeInfo, TypeInfo::RawType, kNone, varType, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -42,6 +42,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f90000_2_f4_mbsscraparray-bstarray.cpp:68 resembles BSTArray::DestructItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c93000.cpp:190 resembles BSTArray::MoveItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_d_o2.cpp:592 resembles BSTBinaryHeap::PushImpl (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); same branches as the community body, as in bscore/BSSpinLock.h
+// PlayerCharacter, PlayerCharacter::IsInTransition, gPlayerCharacter, ReadPerformanceCounter, HandlePolicy::ProcessDeferredReleases, ZeroFunctionArguments, IVirtualMachine::FormatAndPostMessage, IVirtualMachine::Update: GUESS(low)
 #pragma once
 
 #include <cstddef>

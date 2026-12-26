@@ -5,7 +5,7 @@
 // TESObjectLAND: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
 // Function2ac140: GUESS(low); provisional member name
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReadWeight, Refresh, unknown00: GUESS(low)
 #pragma once
 #include <cstdint>
@@ -18,7 +18,7 @@ class TESObjectLAND
 {
 public:
     std::uint8_t unknown00[0x40];
-    void* data;
+    void* loadedData;  // 40
     float ReadWeight(unsigned char, unsigned short);  // callee at 0x2ac1d0
     void Refresh();  // callee at 0x2aafe0
 

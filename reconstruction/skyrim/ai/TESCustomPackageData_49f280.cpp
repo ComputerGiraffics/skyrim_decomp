@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB layout and names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original, from the pinned image listing; names and layout from the CrashLogger PDB.
+// SPDX-License-Identifier: CC0-1.0
 // 0x49f280 TESCustomPackageData::GetProcedureTree
 // CI hash: 0x49f280 ?GetProcedureTree@TESCustomPackageData@@QEAAPEAUIProcedureTreeItem@@XZ
 // Adapted bodies: none

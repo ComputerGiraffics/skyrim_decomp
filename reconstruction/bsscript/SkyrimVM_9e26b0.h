@@ -1,12 +1,13 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction; names and declarations as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: BSSpinLock::Unlock has the branches of the community body; no other is known
 // SkyrimVM: EXE_RTTI
 // BSSpinLock, owningThread, lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM::ProcessScriptReloadQueue, SkyrimVM::ReloadScripts, ReloadEntries, ScriptReloadBatch, ScriptReloadQueue, ReloadEntry, scriptName, next, ScriptReloadQueue::TakePending, g_reloadListEnd, g_memoryContext_tls_0x768, kScriptMemoryContext, MemoryContext, UpdateLockGuard, ReloadEntries::SwapField, ReloadEntries::size, capacity, freeCount, lastFree, sentinel, entries: GUESS(low); table fields
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140021ea0.cpp:62 resembles MemoryContext::MemoryContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140021ea0.cpp:63 resembles MemoryContext::~MemoryContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); same branches as the community body, as in bscore/BSSpinLock.h
 #pragma once
 
 #include <cstdint>
@@ -18,7 +19,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BSSpinLock
 {
 public:
-    // noexcept: without it the compiler writes an exception table that the target does not have.
+    // noexcept: the unwind tables of the target have no entry for this call; without it the compiler writes one.
     void Lock(std::uint32_t pauseAttempts = 0) noexcept;
 
     void Unlock()
@@ -118,7 +119,7 @@ static_assert(sizeof(ScriptReloadBatch) == 0x30, "ScriptReloadBatch size");
 class ScriptReloadQueue
 {
 public:
-    // noexcept: without it the compiler writes an exception table that the target does not have.
+    // noexcept: the unwind tables of the target have no entry for this call; without it the compiler writes one.
     static ScriptReloadQueue* GetSingleton() noexcept;
 
     static void TakePending(ScriptReloadBatch& pending)

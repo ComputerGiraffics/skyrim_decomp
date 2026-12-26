@@ -7,7 +7,7 @@
 // CI hash: 0x724430 ?Function724430@ActorProcess_724430@@QEAAX_N@Z
 #include "ActorProcess_724430.h"
 
-// Sets or clears the automatic weapon timer of the middle-high process data. Does nothing without that data.
+// Guess: sets or clears the automatic weapon timer of the middle-high process data. Does nothing without that data.
 void ActorProcess_724430::Function724430(bool a_value)
 {
     if (middleHigh) {

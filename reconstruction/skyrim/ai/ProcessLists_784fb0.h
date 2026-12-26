@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations and the pinned image listing; sibling source f4_decomp, only named by the origin check).
+// Source exposure: mixed (community declarations and the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ProcessLists, Function784fb0: GUESS(low); placeholder names from the queue row
+// ProcessLists, Function784fb0: GUESS(low)
 // BSSpinLock, BSSpinLockGuard: from the included header, labelled there
 // interfaceEffects, interfaceEffectsLock: CRASHLOGGER_PDB(59818@2026.10.24)
-// TempEffectArray784fb0, Function78a070, a_arg: GUESS(low) STANDIN; an array of BSTempEffect pointers in the PDB
+// BSTempEffectArray, RemoveIf, UpdateEffectPredicate, delta, a_delta, a_function: GUESS(low); reduced views of the types in skyrim/ai/ProcessLists_219e570.h
+// BSTempEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // data, capacity, size, unk0C, unk14, unk00, unk148: GUESS(low)
 #pragma once
 
@@ -15,10 +16,21 @@
 
 class BSTempEffect;
 
-class TempEffectArray784fb0
+// Updates an effect by the time that has passed; its call operator, which says whether the effect ended, is not needed here.
+class UpdateEffectPredicate
 {
 public:
-    void Function78a070(float* a_arg);  // callee at 0x78a070
+    explicit UpdateEffectPredicate(float a_delta) : delta(a_delta) {}
+
+private:
+    float delta;  // 00
+};
+
+class BSTempEffectArray
+{
+public:
+    // Removes the effects for which the function says yes.
+    void RemoveIf(const UpdateEffectPredicate& a_function);  // callee at 0x78a070
 
     BSTempEffect** data;     // 00
     std::uint32_t capacity;  // 08
@@ -26,15 +38,15 @@ public:
     std::uint32_t size;      // 10
     std::uint32_t unk14;     // 14
 };
-static_assert(sizeof(TempEffectArray784fb0) == 0x18, "effect array size");
+static_assert(sizeof(BSTempEffectArray) == 0x18, "effect array size");
 
 class ProcessLists
 {
 public:
-    void Function784fb0(float a_arg);  // compared: 0x784fb0
+    void Function784fb0(float a_delta);  // compared: 0x784fb0
 
     std::uint8_t unk00[0x128];               // 00
-    TempEffectArray784fb0 interfaceEffects;  // 128
+    BSTempEffectArray interfaceEffects;      // 128
     BSSpinLock interfaceEffectsLock;         // 140
     std::uint8_t unk148[0xA8];               // 148
 };
