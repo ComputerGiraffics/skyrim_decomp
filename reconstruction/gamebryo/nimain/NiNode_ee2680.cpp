@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through NiNode_ee1330.h, community headers, symbol tables, sibling source and CrashLogger PDB names; the image's run-time type information).
 // Code origin: adapted from pull request 1841 of this repository by TaylorTurnerIT (commit 18b6a0c5b5, closed unmerged; submitted under CC0-1.0) and finished here.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xee2680 NiNode::UpdateSelectedDownwardPass
 // CI hash: 0xee2680 ?UpdateSelectedDownwardPass@NiNode@@UEAAXAEAVNiUpdateData@@I@Z

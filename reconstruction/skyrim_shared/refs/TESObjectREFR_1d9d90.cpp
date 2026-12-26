@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSReadWriteLock.h, bscore/BSTSmallArray_19aa30.h, bscore/MemoryManager.h, bscore/TaskQueueInterface_667b50.h, declarations/NiNode.h, gamebryo/nimain/NiPoint3_edbd10.h, skyrim_shared/forms/TESForm_333dd0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there).
 // Code origin: adapted from pull request 3076 of this repository by dragonhunter056 (commit c1e74067c4, closed unmerged; submitted under CC0-1.0) and finished here, except the order of the owner fallbacks in GetOwner and the body of CanBeMagicTarget, adapted from the FNV sibling as the Adapted bodies line says.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Repository drafts: 0x285360, 0x300440 and 0x301580 revise the drafts this repository had for them.
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115 (the order of the owner fallbacks, by way of the repository draft for 0x300440)
