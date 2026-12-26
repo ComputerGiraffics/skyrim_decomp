@@ -11,13 +11,15 @@
 
 #include "BSNavmeshRaycast.h"
 
-// Marks of a triangle. guess: bit 9 is taken for water; the names canSwim and canWalk follow from that guess.
+// Marks of a triangle that have a known name.
 enum TriangleFlag : std::uint32_t
 {
     kNoLargeCreatures = 1 << 4,
-    kPreferred = 1 << 6,
-    kWater = 1 << 9
+    kPreferred = 1 << 6
 };
+
+// Bit 9 of the marks. guess: it stands for water; the names canSwim and canWalk follow from that guess.
+constexpr std::uint32_t kWater = 1 << 9;
 
 // Whether a triangle is closed to large creatures.
 inline bool IsClosedToLargeCreatures(const BSNavmeshTriangle& a_triangle)
