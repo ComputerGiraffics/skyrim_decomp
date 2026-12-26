@@ -39,7 +39,8 @@ void Function853180(FlagOwner_8534d0* a_owner, HandleSource_8534d0* a_source)
     WriteLockGuard_8534d0 guard(a_owner->lock18);
     Handle_8534d0 handle;
     GetHandle_8534d0(handle, a_source);
-    if (!a_owner->state20->map08.Find(handle)) {
+    std::uint64_t flags;
+    if (!a_owner->state20->map08.Find(handle, flags)) {
         const std::uint64_t noFlags = 0;
         PreviousValue_8534d0 previous;
         a_owner->state20->map08.SetAt(handle, noFlags, previous);
