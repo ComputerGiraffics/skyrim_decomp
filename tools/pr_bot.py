@@ -1073,6 +1073,10 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 # Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
 # merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
+# What one comparison of a head saved: dropped when main gained accepted functions it did not cover.
+COMPARE_KEYS = ('compared_main', 'companions', 'stale', 'host1', 'host2', 'host2_why', 'carried', 'unchanged',
+                'credit-unchanged', 'precheck', 'review_text', 'review_digests', 'review_functions', 'records', 'decision',
+                'host2_base', 'removed')
 CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
 FIX_HEAD_WAITS = (2, 4, 8)
 CLEAR_WAITS = (0.5, 2)  # seconds; Windows refuses to delete a file that a scanner or a dying compiler still holds
@@ -1080,6 +1084,10 @@ OLD_CI_TEXT = 'source or recipe differs'  # tools/ci_confirmation.py: CI compile
 OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
                     'head. You only need to act if a later status here asks you to.')
+
+STALE_AGAIN_COMMENT = ('Main gained accepted functions in units that include a file this PR changes, after the bot '
+                       'compared it. Merging now would leave their records stale, so it was not merged. Please merge '
+                       'main into your branch and push; the bot then compares them too.')
 
 
 def branch_url(owner, name):
@@ -8086,6 +8094,9 @@ class Bot:
         # Accepted functions of the changed units are confirmed and reviewed with the PR's own. Results cached
         # before the companions were known are for a smaller set, so these stages use their own cache keys.
         progress.begin('accepted', 1)
+        # The main the scan below reads; landing looks again when main has moved past it.
+        if state.get('stale') is None:
+            state.set('compared_main', tip)
         # Keep both checkpoints for retries, but read the records only once when both answers are missing.
         affected = functools.cache(lambda: self.affected_accepted(units, files, functions))
         extra_units = state.once('companions', lambda: affected()[0])
@@ -10460,6 +10471,7 @@ class Bot:
         """
         # A PR can name an accepted function itself, so companions alone miss some stale records.
         refresh = state.get('stale') or state.get('companions')
+        read = state.get('compared_main')  # the newest main that was read for records this PR makes stale
 
         def fallback():
             if refresh:
@@ -10471,14 +10483,13 @@ class Bot:
         records, review = state.get('records'), self.work / 'reviews' / f'pr{number}-{head[:12]}.txt'
         base = state.get('base_sha')
         if not records or not Path(records).is_dir() or not review.is_file() or not base:
+            self.refuse_unread_main(number, head, state, read)
             return fallback()
         live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
         if live.get('headRefOid') != head or live.get('state') != 'OPEN':
             return fallback()
         # The contributor's commits enter main's history with the merge, so they are vetted like a landed PR's.
         squash_only = self.history_problem(base, head)
-        if squash_only and not refresh:
-            return False
         tree = self.tree
 
         def git(*args, check=True, pr_number=None):
@@ -10505,6 +10516,12 @@ class Bot:
             names = git('diff', '--cached', '--name-only', '-z').stdout.decode(errors='replace').split('\0')
             if any(n and not in_scope(n) for n in names):
                 return abandon()
+            if main != state.get('compared_main') and self.stale_since_compare(state):
+                abandon(prepared=True)
+                self.compare_again(pr, state)
+            read = main
+            if squash_only and not refresh:
+                return abandon(prepared=True)
             build = json.loads((tree / 'builds/target.json').read_text())['build_id']
             inventory = self.progress_inventory(tree)
             matched = {fn['rva'] for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'}
@@ -10565,7 +10582,58 @@ class Bot:
                     git('cherry-pick', '--abort', check=False)
                     break
                 main = checked_main = newer
-        return abandon()
+        abandon(prepared=True)
+        self.refuse_unread_main(number, head, state, read)
+        return fallback()
+
+    def refuse_unread_main(self, number, head, state, read):
+        """Before GitHub's own squash: raise when main moved past `read` and this PR can make records stale.
+
+        That squash lands on whatever main is by then, with no scan. Only a change to a file under reconstruction/
+        that main already has can make a record stale.
+        """
+        self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
+        if self.run(['git', 'rev-parse', 'origin/main'], cwd=self.tree).stdout.decode().strip() == read:
+            return
+        done = self.run(['git', 'diff', '--name-only', '--no-renames', '--diff-filter=a', f'origin/main...{head}', '--',
+                         'reconstruction'], cwd=self.tree, check=False, pr_number=number)
+        if done.returncode or done.stdout.strip():
+            self.forget_compare(state)
+            raise Stop('main moved and was not read for records this PR makes stale; not landed, to be compared again')
+
+    @staticmethod
+    def forget_compare(state):
+        for key in COMPARE_KEYS:
+            state.drop(key)
+            state.drop(key + '-c')
+        state.drop('done')
+
+    def stale_since_compare(self, state):
+        """RVAs that the squash on the checked-out main would leave stale and this head never compared.
+
+        Another PR can record a function, in a unit that includes a file this PR changes, after this head was
+        compared (#4275, #4693). Only a change to a file main already has can do that, so a PR that only adds
+        files is not read again.
+        """
+        changed = self.run(['git', 'diff', '--cached', '--name-only', '--no-renames', '--diff-filter=a', '--',
+                            'reconstruction'], cwd=self.tree).stdout.strip()
+        if not changed:
+            return []
+        compared = {int(r) for r in (state.get('decision') or {}).get('verdicts') or ()}
+        stale = self.affected_accepted(state.get('units') or {}, state.get('delta') or [], compared)[1]
+        return sorted(set(stale) - compared)
+
+    def compare_again(self, pr, state):
+        """Main gained functions this PR makes stale: never land them, compare a head that covers them. Raises.
+
+        With main merged into the branch the new head starts from the top, with a CI run that knows the new
+        functions; `merge_newer_main` allows that OLD_BASE_MERGES times. Where it cannot, the comparison of this
+        head is dropped and the error breaker bounds the tries.
+        """
+        if self.merge_newer_main(pr, state) is None:
+            self.say(pr['number'], sticky_body(pr['headRefOid'], STALE_AGAIN_COMMENT), create=False)
+        self.forget_compare(state)
+        raise Stop('main gained accepted functions this PR makes stale; not landed, to be compared again')
 
     COOKBOOK_FILES = ('docs/cookbook-hits.json', 'docs/matching-cookbook.md')
 
