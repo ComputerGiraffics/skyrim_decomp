@@ -1,9 +1,9 @@
 // Source exposure: mixed (sibling source: names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Owner1179a10, Color1179a10, Color1179a10::r, Color1179a10::g, Color1179a10::b, Color1179a10::a, Packed1179a10, Bytes1179a10, TextColor1179a10, DrawText1179a10, TextData1179a10, TextData1179a10::unk00, TextData1179a10::color, TextData1179a10::unk3C, TextData1179a10::drawText, g_defaultColor20d30b8, kByteToUnit, kUnitToByte, kWholeText: GUESS(low)
-// Owner1179a10::Function1179a10: GUESS(low); name chosen here, body adapted from the file named in the .cpp
-// Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, SetColor, channels, halves, value, alpha, blue, green, red, raw, a_red, a_green, a_blue, a_alpha, a_other, a_color, a_begin, a_end, a_text, packed: GUESS(low)
+// Owner1179a10::Function1179a10, Color1179a10::r, Color1179a10::g, Color1179a10::b, Color1179a10::a, TextData1179a10::color, TextData1179a10::drawText, SetColor, channels, halves, value, alpha, blue, green, red, packed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Owner1179a10, Color1179a10, Packed1179a10, Bytes1179a10, TextColor1179a10, DrawText1179a10, TextData1179a10, TextData1179a10::unk00, TextData1179a10::unk3C, g_defaultColor20d30b8, kByteToUnit, kUnitToByte, kWholeText: GUESS(low)
+// Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, raw, a_red, a_green, a_blue, a_alpha, a_other, a_color, a_begin, a_end, a_text: GUESS(low)
 #pragma once
 
 #include <cstddef>

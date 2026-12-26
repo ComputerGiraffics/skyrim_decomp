@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_9_o2.cpp:7
 // Adapted bodies: Functione80ed0, from src/f4staging/f4blk_142420000_9_o2.cpp (0x142429050) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Ownere80ed0::Functione80ed0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// Ownere80ed0::Functione80ed0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Ownere80ed0, Write, data, a_value, array, page: GUESS(low)
 // PagedArray_e81170, unk00, pageCount, pages, Functione81170: from unmapped/support/FreeFunction_e81170.h, labelled there
 #pragma once

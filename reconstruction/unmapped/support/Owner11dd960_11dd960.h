@@ -1,8 +1,8 @@
 // Source exposure: mixed (sibling source: names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Owner11dd960::Function11dd960: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner11dd960, Owner11dd960::unk00, Owner11dd960::unk04, Owner11dd960::unk08, Owner11dd960::unk0C, Owner11dd960::unk10, Owner11dd960::unk14, Owner11dd960::unk18, Owner11dd960::unk1C, Owner11dd960::unk20, Owner11dd960::unk28, Stream11dd960, Entry11dd960, Entry11dd960::data, Entry11dd960::unk08, Entry11dd960::count, a_stream, a_value: GUESS(low)
-// Owner11dd960::Function11dd960: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, total, entry, i, j: GUESS(low)
 #pragma once
 

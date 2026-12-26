@@ -3,7 +3,8 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141160000_d_o2.cpp:522
 // Adapted bodies: Function8bba90, from src/f4staging/f4blk_141160000_d_o2.cpp (0x14116d750) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Owner8bba90, Owner8bba90::Function8bba90, a_flag, a_set: GUESS(low)
+// Owner8bba90::Function8bba90: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Owner8bba90, a_flag, a_set: GUESS(low)
 // CombatBehaviorThread, CombatBehaviorThread::controller, g_currentThread_tls_0x6a0, CombatBehaviorController, combatController, CombatController, blackboard, CombatBlackboard, flags, CombatBlackboardFlag, mask: from skyrim/ai/combat/CombatBehaviorAccessors.h, CombatBehaviorController.h and CombatBehaviorEnableBlackboardFlag.h, labelled there
 // Thread and controller declarations included from powerof3/CommonLibSSE are GPL-3.0.
 #pragma once
