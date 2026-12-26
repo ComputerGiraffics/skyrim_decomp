@@ -246,7 +246,7 @@ static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 class NiSwitchNode : public NiNode
 {
 public:
-    std::uint8_t unk128[0x4];  // 128
-    std::int32_t activeIndex;  // 12C, the place of the child that is switched on (guess)
+    std::uint16_t unk128;       // 128
+    std::int32_t  activeIndex;  // 12C, the place of the child that is switched on (guess)
 };
 static_assert(offsetof(NiSwitchNode, activeIndex) == 0x12C, "NiSwitchNode::activeIndex offset");
