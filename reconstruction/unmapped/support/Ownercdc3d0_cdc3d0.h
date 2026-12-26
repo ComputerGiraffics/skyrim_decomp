@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; names come from the header named below, labelled there); declarations of bscore/AutoMemContext.h, labelled there.
+// Source exposure: mixed (the pinned image listing; declarations of bscore/AutoMemContext.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there (included by the .cpp)
-// Ownercdc3d0, Sourcecdc3d0, Ownercdc3d0::Functioncdc3d0, Sourcecdc3d0::Unk_00, Sourcecdc3d0::Unk_01, Sourcecdc3d0::Unk_02, Sourcecdc3d0::Unk_03, Sourcecdc3d0::Unk_04, Sourcecdc3d0::Unk_05, Sourcecdc3d0::Unk_06, Sourcecdc3d0::Unk_07, Sourcecdc3d0::Unk_08, Sourcecdc3d0::Unk_09, Sourcecdc3d0::Query0A, unk00, source, a_result, a_mode: GUESS(low) STANDIN; placeholders named by address, slot or offset; only what the function touches is declared
-// kAllocationContext, result: GUESS(low); names chosen here
+// Ownercdc3d0, Sourcecdc3d0, Ownercdc3d0::Functioncdc3d0, Sourcecdc3d0::Unk_00, Sourcecdc3d0::Unk_01, Sourcecdc3d0::Unk_02, Sourcecdc3d0::Unk_03, Sourcecdc3d0::Unk_04, Sourcecdc3d0::Unk_05, Sourcecdc3d0::Unk_06, Sourcecdc3d0::Unk_07, Sourcecdc3d0::Unk_08, Sourcecdc3d0::Unk_09, Sourcecdc3d0::Query0A, unk00, source, a_result, a_mode: GUESS(low) STANDIN; placeholders named by address, slot or offset; the slots up to the called one are declared as placeholders, and unk00 only keeps the place of source
+// kAllocationContext, context, result: GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>

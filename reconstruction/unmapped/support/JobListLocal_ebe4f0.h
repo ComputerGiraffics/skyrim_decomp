@@ -3,10 +3,10 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: JobListLocal_ebe4f0::Reset, BSTAtomicValue::operator=.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_3_o2.cpp:621
 // Adapted bodies: BSTAtomicValue::operator=, from src/f4staging/f4blk_141b50000_3_o2.cpp:621 of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// JobListLocal_ebe4f0::Reset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; the address at the end of the class name is added here
+// Reset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the method name is the sibling's, the body is adapted from the cited function
 // BSTAtomicValue, Value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view, as the sibling has it
 // aValue, IsSet, a_bit: GUESS(low); names chosen here
-// JobListLocal_ebe4f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// JobListLocal_ebe4f0: GUESS(low); name chosen here, not known as a class of the engine
 // it, itEnd, PendingA, Remaining, Initial, hDoneEvent, unkA8, unkB8, unkC4, unkC8, uiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the sibling has them
 // Counters, unk60, unk70, unkB0, unkBC, unkCC: GUESS(low); names chosen here
 // ResetEvent: OBSERVED; imported from kernel32, declared as the Windows interface has it

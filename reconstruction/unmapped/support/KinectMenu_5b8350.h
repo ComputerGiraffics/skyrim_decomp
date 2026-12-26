@@ -61,7 +61,7 @@ public:
 
 struct KinectGFxValue
 {
-    // Starts out as the undefined value: no object interface and type 0. The value itself is left as it is.
+    // guess: starts out as the undefined value: no object interface and type 0. The value itself is left as it is.
     KinectGFxValue() : objectInterface(nullptr), type(0) {}
 
     inline bool IsManagedValue() const

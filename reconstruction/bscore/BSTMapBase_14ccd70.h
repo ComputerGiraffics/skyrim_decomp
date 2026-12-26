@@ -1,10 +1,11 @@
-// Source exposure: mixed (pinned image listing; declarations of bscore/BSTSetBase_641700.h, bscore/BSTScatterTableKernel_12b7770.h and bsscript/SetPapyrusVarFunctor_384cd0.h, labelled there).
+// Source exposure: mixed (community declarations; pinned image listing; declarations of bscore/BSTSetBase_641700.h, bscore/BSTScatterTableKernel_12b7770.h and bsscript/SetPapyrusVarFunctor_384cd0.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x641700 (reconstruction/bscore/BSTSetBase_641700.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTMapBase_14ccd70, BSTMapTable_14ccd70, BSTMapEntry_14ccd70, BSTMapTraits_14ccd70, MapValue_14ccd70: GUESS(low) STANDIN; the suffix is the address
 // RemoveElement, RemoveAt, link, type, reference, Destroy, key, value, pNext, pSentinel, pTable, table, unk00, unk18, kReferenceType_14ccd70, kOwnedBit_14ccd70, a_key, a_table, a_hash: GUESS(low)
 // Adapted bodies: the removal loop, from 0x641700 (bscore/BSTSetBase_641700)
-// CRC32Calculator, SizeOf64, BSTScatterTableKernel, uiSize, uiFree: from bscore/BSTSetBase_641700.h, labelled there
+// CRC32Calculator, SizeOf64: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTSetBase_641700.h, labelled there
+// BSTScatterTableKernel, uiSize, uiFree: from bscore/BSTSetBase_641700.h, labelled there
 // Part383b70: from bsscript/SetPapyrusVarFunctor_384cd0.h, labelled there
 // removed, entry, previous, found, hash, next: GUESS(low); names chosen here
 // EntryType: from bscore/BSTScatterTableKernel_12b7770.h, labelled there

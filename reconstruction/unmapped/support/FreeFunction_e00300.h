@@ -1,9 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; declarations of thirdparty/scaleform/GFxNamedFont_d5a280.h and GString_cff530.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functione00300.
-// Functione00300: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// Functione00300: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is chosen here, the body is adapted from the cited function
 // string, flags: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// Object_e00300: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Object_e00300: GUESS(low); name chosen here
 // GString, GStringLH, GString::GetLength, GString::operator=, GString::c_str: from thirdparty/scaleform/GString_cff530.h, labelled there
 // GFxNamedFont, GFxNamedFont::Release, CompareNoCase: from thirdparty/scaleform/GFxNamedFont_d5a280.h, labelled there
 // font, HasFont, kStringSet, kFontSet, kNoComma, a_object, a_other, unk00, unk10, unk38, unk40: GUESS(low); names chosen here: unk names say the place, the others the use

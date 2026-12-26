@@ -4,6 +4,7 @@
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveForm, BGSSaveGameBuffer::SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger's prototypes list only the buffer, the image passes the form and a flag, or the data, its size, the swap size and a flag
 // BGSSaveGameBuffer::SaveReference, BGSSaveGameBuffer::SaveActorReference, BGSSaveGameBuffer::SaveValue, BGSSaveGameBuffer::SaveVariable, a_handle, a_form, a_flags, a_data, a_size, a_swapSize, a_value: GUESS(low)
 // BGSSaveGameBuffer::SaveFormID: from skyrim_shared/saveload/BGSSaveGameBuffer_639a80.h, labelled there
+// a_formID: GUESS(low)
 // ObjectRefHandle, ActorHandle, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefrPointer17ebe0: GUESS(low); a smart pointer filled through the 0x17ebe0 lookup
 // TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared

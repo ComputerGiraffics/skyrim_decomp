@@ -5,7 +5,7 @@
 // DetectionUpdated: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, which the accepted view of the class has too
 // DetectionCollector::~DetectionCollector: EXE_RTTI
 // Check7c4e70: GUESS(low) STANDIN; partial view of ActorKnowledge (skyrim_shared/actors/ActorKnowledge_7c3a80.h), which that declaration takes
-// Values7c4e70, Flags7c4e70: GUESS(low) STANDIN; what the collector is given and its own word of flags, of which only what the code uses is declared
+// Values7c4e70, Flags7c4e70: GUESS(low) STANDIN; what the collector is given and its own word of flags, of which only what the code uses is named; the other members keep the places
 // Unk_03, Unk_04, Finish, IsSet, HasAll, Set, checks, expectedCount, flags, values, count, bits, unk00, unk10, a_check, a_bit, a_mask, kAllAskedBit, kFinishedBit, kFinished, kFound, kUnkBit3: GUESS(low)
 // List6b7650, Append: GUESS(low); from unmapped/support/List6b7650.h, labelled there
 // BSTArrayHeapAllocator, iSize: EXE_RTTI; from bscore/BSTArray_3aa130.h, labelled there

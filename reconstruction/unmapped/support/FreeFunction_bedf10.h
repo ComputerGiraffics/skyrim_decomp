@@ -1,10 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionbedf10.
-// Functionbedf10: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// Functionbedf10: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is chosen here, the body is adapted from the cited function
 // apArg1, apArg2, apArg3, apArg4, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Object2_bedf10: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here or with an address added here
-// Object_bedf10: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Object2_bedf10, Object_bedf10: GUESS(low); names chosen here, not known as classes of the engine
 // Functiona9f100, Functiona9f0e0, Functionaa00a0, Functionbecaa0, Functionaa0070, Functionbed670, value84, pointer00, first, second, third, fourth, fifth, sixth, seventh, unk00, unk80: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

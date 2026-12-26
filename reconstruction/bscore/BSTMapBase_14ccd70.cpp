@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; declarations of bscore/BSTSetBase_641700.h, bscore/BSTScatterTableKernel_12b7770.h and bsscript/SetPapyrusVarFunctor_384cd0.h, labelled there).
+// Source exposure: mixed (community declarations; pinned image listing; declarations of bscore/BSTSetBase_641700.h, bscore/BSTScatterTableKernel_12b7770.h and bsscript/SetPapyrusVarFunctor_384cd0.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x641700 (reconstruction/bscore/BSTSetBase_641700.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the removal loop, from 0x641700 (bscore/BSTSetBase_641700)

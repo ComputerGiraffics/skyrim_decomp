@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of gamebryo/nimain/FreeFunction_38a660.h, gamebryo/nimain/NiAVObject.h, gamebryo/nimain/NiObject.h, gamebryo/nimain/BSGeometry.h, labelled there).
+// Source exposure: mixed (community declarations; the pinned image listing; declarations of gamebryo/nimain/FreeFunction_38a660.h, gamebryo/nimain/NiAVObject.h, gamebryo/nimain/NiObject.h, gamebryo/nimain/BSGeometry.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0x38a660 (reconstruction/gamebryo/nimain/FreeFunction_38a660.cpp).
 // Adapted bodies: Function38a560, from the body of Function38a660 in that reconstruction.

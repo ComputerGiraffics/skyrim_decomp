@@ -22,13 +22,13 @@ void JobListLocal_ebe4f0::Reset()
         PendingA.Clear();
         Remaining.Clear();
         Counters.Clear();
-        uiFlags &= ~8u;
+        uiFlags &= ~0x8u;
         unkA8 = 0;
         unkB8 = 0;
         unkC4 = 0;
     }
     ResetEvent(hDoneEvent);
-    uiFlags &= ~4u;
-    uiFlags |= 3;
+    uiFlags &= ~0x4u;
+    uiFlags |= 0x3;
     unkC8 = 0;
 }

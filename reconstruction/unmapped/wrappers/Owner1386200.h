@@ -6,7 +6,7 @@
 // gAllocFn_3356368: from unmapped/wrappers/SboPayloadBinders1.h, labelled there
 // Cleanup_13884f0, Cleanup_1386040: GUESS(low) STANDIN; named and typed like the cleanup routines of unmapped/wrappers/SboPayloadBinders1.h
 // LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, SboPayloadBinders1CleanupFunction, SboPayloadBinders1SboBinding, Text_1acd8d0, cleanup, gLogChannel_20d5024, instance: from unmapped/wrappers/SboPayloadBinders1.h, labelled there
-// a_source, result, heap: GUESS(low); names chosen here
+// a_source, result, heap, Callable: GUESS(low); names chosen here
 #pragma once
 #include "SboPayloadBinders1.h"
 

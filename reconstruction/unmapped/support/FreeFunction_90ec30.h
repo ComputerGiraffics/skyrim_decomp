@@ -1,7 +1,7 @@
 // Source exposure: mixed (the sibling decompilation; the pinned image listing; declarations of bscore/PairArray_17916d0.h and leaves/RecordUpdates.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation (see the .cpp), written again with the array type of bscore/PairArray_17916d0.h.
-// Function90ec30: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// Function90ec30: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is chosen here, the body is adapted from the cited function
 // Array17a4d30: from bscore/PairArray_17916d0.h, labelled there
 // RecordUpdates, IsWhitespace_ce7660: from leaves/RecordUpdates.h, labelled there
 // Target90eb50, Function90eb50, g_target20ba928, g_target20ba940, a_text, a_target, a_first: GUESS(low); names chosen here

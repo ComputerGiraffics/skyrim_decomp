@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names come from the header named below, labelled there); declarations of bscore/AutoMemContext.h, labelled there.
+// Source exposure: mixed (the pinned image listing; declarations of bscore/AutoMemContext.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

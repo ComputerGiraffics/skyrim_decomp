@@ -12,8 +12,8 @@ bool Ownerbc1ef0::AppendTo(ScratchListbc1ef0& a_list) const
 {
     bool reserved = true;
     if (a_list.ReserveMore(iSize)) {
-        const Reference6b7650<CountedObject>*       item = First();
-        const Reference6b7650<CountedObject>* const last = Last();
+        const Reference6b7650<CountedObject>*       item = FirstItem();
+        const Reference6b7650<CountedObject>* const last = LastItem();
         while (item != last) {
             a_list.Add(*item++);
         }

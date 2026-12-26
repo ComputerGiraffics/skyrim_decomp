@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // Ownerbc1ef0, ScratchListbc1ef0: GUESS(low) STANDIN; two lists of counted pointers to objects whose class is not known
-// AppendTo, First, Last, Reserve, ReserveMore, a_list, a_size, a_count, item, last, reserved: GUESS(low)
+// AppendTo, Reserve, ReserveMore, a_list, a_size, a_count, item, last, reserved: GUESS(low)
 // List6b7650, Add: GUESS(low); from unmapped/support/List6b7650.h, labelled there
-// BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, iSize, pBuffer, QAllocSize: EXE_RTTI; from bscore/BSTArray_3aa130.h, labelled there
+// BSTArrayAllocatorFunctor, iSize, QAllocSize: EXE_RTTI; from bscore/BSTArray_3aa130.h, labelled there
 // BSScrapArrayAllocator: EXE_RTTI; from bscore/BSTArray_4e9760.h, labelled there
 // Reference6b7650: GUESS(low); from unmapped/support/Reference6b7650.h, labelled there
 // CountedObject: GUESS(low); from bscore/BSTSmartPointer.h, labelled there
 // SetAllocSize_ce0c10: SYMBOLS(tesv-2013-map); from unmapped/support/FreeFunction_125c000.h, labelled there
+// BSTArray125c000, FirstItem, LastItem: GUESS(low); from unmapped/support/FreeFunction_125c000.h, labelled there
 #pragma once
 
 #include <cstdint>
@@ -39,24 +40,11 @@ public:
 static_assert(sizeof(ScratchListbc1ef0) == 0x20, "ScratchListbc1ef0 size");
 
 // A list of counted pointers in heap storage.
-class Ownerbc1ef0 : public List6b7650<Reference6b7650<CountedObject>, BSTArrayHeapAllocator>
+class Ownerbc1ef0 : public BSTArray125c000<Reference6b7650<CountedObject>>
 {
 public:
     // Appends a copy of each pointer to a_list. Returns false, and appends nothing, when a_list has no room for all of
     // them.
     bool AppendTo(ScratchListbc1ef0& a_list) const;  // compared: 0xbc1ef0
-
-private:
-    // The first element, or null when the list is empty.
-    const Reference6b7650<CountedObject>* First() const
-    {
-        return iSize == 0 ? nullptr : static_cast<const Reference6b7650<CountedObject>*>(pBuffer);
-    }
-
-    // The end of the elements, or null when the list is empty.
-    const Reference6b7650<CountedObject>* Last() const
-    {
-        return iSize == 0 ? nullptr : static_cast<const Reference6b7650<CountedObject>*>(pBuffer) + iSize;
-    }
 };
 static_assert(sizeof(Ownerbc1ef0) == 0x18, "Ownerbc1ef0 size");
