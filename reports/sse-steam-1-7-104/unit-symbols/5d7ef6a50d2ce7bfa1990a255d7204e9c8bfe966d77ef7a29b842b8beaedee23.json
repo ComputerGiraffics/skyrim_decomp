@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SpliceInto@EntryArray_cc7210@@QEAAXAEAVAllocator_cc7210@@HHPEBUEntry_cc7210@@H@Z": {
+      "rva": 13398544,
+      "size": 325
+    },
+    "?Reserve_cc7210@@YAXAEAVAllocator_cc7210@@PEAUEntryArray_cc7210@@HH@Z": {
+      "rva": 11155184,
+      "size": null
+    },
+    "?RemoveReference_cc7210@@YAXPEAX@Z": {
+      "rva": 11151216,
+      "size": null
+    },
+    "??1StringPtr_cc7210@@QEAA@XZ": {
+      "rva": 11171792,
+      "size": null
+    },
+    "?MemMove_cc7210@@YAXPEAXPEBXH@Z": {
+      "rva": 11184656,
+      "size": null
+    },
+    "??0StringPtr_cc7210@@QEAA@AEBU0@@Z": {
+      "rva": 11171648,
+      "size": null
+    },
+    "?AddReference_cc7210@@YAXPEAX@Z": {
+      "rva": 11151024,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SpliceInto@EntryArray_cc7210@@QEAAXAEAVAllocator_cc7210@@HHPEBUEntry_cc7210@@H@Z",
+        "rva": "0xcc7210",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve_cc7210@@YAXAEAVAllocator_cc7210@@PEAUEntryArray_cc7210@@HH@Z",
+        "rva": "0xaa36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference_cc7210@@YAXPEAX@Z",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1StringPtr_cc7210@@QEAA@XZ",
+        "rva": "0xaa77d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MemMove_cc7210@@YAXPEAXPEBXH@Z",
+        "rva": "0xaaaa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0StringPtr_cc7210@@QEAA@AEBU0@@Z",
+        "rva": "0xaa7740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference_cc7210@@YAXPEAX@Z",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

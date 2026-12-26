@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiondf1b40@PoolOwner_df1b40@@QEAAXXZ": {
+      "rva": 14621504,
+      "size": 203
+    },
+    "?ResetPhase_df1c30@@YAXPEAVPoolOwner_df1b40@@@Z": {
+      "rva": 14621744,
+      "size": null
+    },
+    "?RemoveNode_df22c0@@YAXPEAVPoolOwner_df1b40@@PEAUActiveEntry_df1b40@@@Z": {
+      "rva": 14623424,
+      "size": null
+    },
+    "?g_heap_df1b40_3275ae0@@3PEAUHeapFree_df1b40@@EA": {
+      "rva": 52910816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiondf1b40@PoolOwner_df1b40@@QEAAXXZ",
+        "rva": "0xdf1b40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResetPhase_df1c30@@YAXPEAVPoolOwner_df1b40@@@Z",
+        "rva": "0xdf1c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveNode_df22c0@@YAXPEAVPoolOwner_df1b40@@PEAUActiveEntry_df1b40@@@Z",
+        "rva": "0xdf22c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heap_df1b40_3275ae0@@3PEAUHeapFree_df1b40@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

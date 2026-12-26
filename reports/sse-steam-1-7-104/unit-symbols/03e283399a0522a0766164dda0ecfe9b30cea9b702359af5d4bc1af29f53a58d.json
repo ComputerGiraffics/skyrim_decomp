@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione3ca90@@YAXPEAUParagraph_e3ca90@@PEAUAllocator_e3ca90@@PEBUFormat_e3ca90@@@Z": {
+      "rva": 14928528,
+      "size": 350
+    },
+    "?InsertSpace_e3ca90_e3df90@@YAPEAGPEAUParagraph_e3ca90@@PEAUAllocator_e3ca90@@_K2@Z": {
+      "rva": 14933904,
+      "size": null
+    },
+    "?ExpandRange_e3ca90_e3e690@@YAXPEAURangeArray_e3ca90@@_K1@Z": {
+      "rva": 14935696,
+      "size": null
+    },
+    "?AllocFormat_e3ca90_dfe290@@YAPEAUFormat_e3ca90@@PEAUAllocator_e3ca90@@PEBU1@@Z": {
+      "rva": 14672528,
+      "size": null
+    },
+    "?SetRange_e3ca90_e45670@@YAXPEAURangeArray_e3ca90@@PEBURangeData_e3ca90@@@Z": {
+      "rva": 14964336,
+      "size": null
+    },
+    "?DestroyFormat_e3ca90_d403b0@@YAXPEAUFormat_e3ca90@@@Z": {
+      "rva": 13894576,
+      "size": null
+    },
+    "?g_heap_e3ca90_3275ae0@@3PEAUHeap_e3ca90@@EA": {
+      "rva": 52910816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione3ca90@@YAXPEAUParagraph_e3ca90@@PEAUAllocator_e3ca90@@PEBUFormat_e3ca90@@@Z",
+        "rva": "0xe3ca90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InsertSpace_e3ca90_e3df90@@YAPEAGPEAUParagraph_e3ca90@@PEAUAllocator_e3ca90@@_K2@Z",
+        "rva": "0xe3df90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExpandRange_e3ca90_e3e690@@YAXPEAURangeArray_e3ca90@@_K1@Z",
+        "rva": "0xe3e690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocFormat_e3ca90_dfe290@@YAPEAUFormat_e3ca90@@PEAUAllocator_e3ca90@@PEBU1@@Z",
+        "rva": "0xdfe290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRange_e3ca90_e45670@@YAXPEAURangeArray_e3ca90@@PEBURangeData_e3ca90@@@Z",
+        "rva": "0xe45670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyFormat_e3ca90_d403b0@@YAXPEAUFormat_e3ca90@@@Z",
+        "rva": "0xd403b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heap_e3ca90_3275ae0@@3PEAUHeap_e3ca90@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

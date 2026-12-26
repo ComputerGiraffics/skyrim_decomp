@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ce105ec13df374981b05982fbb40fb01d122262310f0f00d17fc2f88686fa841.json",
+  "versions": [
+    {
+      "sha256": "ce105ec13df374981b05982fbb40fb01d122262310f0f00d17fc2f88686fa841",
+      "base": null,
+      "added": [
+        "?DetachAction@ActionManager_b5c130@@QEAAXPEAVAction_b5c130@@PEAUEntity_b5c130@@@Z",
+        "?RemoveAction_b5c130@@YAXPEAUIsland_b5c130@@PEAVAction_b5c130@@@Z",
+        "?AddAction_b5c130@@YAXPEAUIsland_b5c130@@PEAVAction_b5c130@@@Z",
+        "?g_allocator_b5c130@@3VAllocator_b5c130@@A"
+      ]
+    }
+  ]
+}

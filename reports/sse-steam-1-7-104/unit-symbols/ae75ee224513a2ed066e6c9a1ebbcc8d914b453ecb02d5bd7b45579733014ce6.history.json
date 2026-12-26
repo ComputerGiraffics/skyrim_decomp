@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ae75ee224513a2ed066e6c9a1ebbcc8d914b453ecb02d5bd7b45579733014ce6.json",
+  "versions": [
+    {
+      "sha256": "ae75ee224513a2ed066e6c9a1ebbcc8d914b453ecb02d5bd7b45579733014ce6",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Function7f5c70@@YAXPEAUOwner_7f5c70@@MPEAX@Z",
+        "?UpdateBase_7f5c70@@YAXPEAUOwner_7f5c70@@PEAX@Z",
+        "?EnableNode_7f5c70@@YAXPEAX@Z",
+        "?DisableNode_7f5c70@@YAXPEAX@Z",
+        "?g_shadowScene_7f5c70@@3PEAUShadowScene_7f5c70@@EA",
+        "?FindLight@ShadowScene_7f5c70@@QEAAPEAXPEAULight_7f5c70@@@Z",
+        "?AddLight@ShadowScene_7f5c70@@QEAAXPEAULight_7f5c70@@_N@Z",
+        "?g_modeHolder_7f5c70@@3PEAUModeHolder_7f5c70@@EA",
+        "?g_timeMult_7f5c70@@3MA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0ShapeCollector_b40c40@@QEAA@PEAXPEBVShapeContainer_b40c40@@AEBUKeyArray_b40c40@@@Z": {
+      "rva": 11799616,
+      "size": 333
+    },
+    "??_7ShapeCollector_b40c40@@6BRefBase_b40c40@@@": {
+      "rva": 27171928,
+      "size": null
+    },
+    "??_7ShapeCollector_b40c40@@6BCollectorBase_b40c40@@@": {
+      "rva": 27171960,
+      "size": null
+    },
+    "?gIdentityTransform_b40c40@@3UTransform_b40c40@@B": {
+      "rva": 52799568,
+      "size": null
+    },
+    "?QueryTree_b40c40@@YAXPEAXAEBUAabb_b40c40@@PEAVCollectorBase_b40c40@@@Z": {
+      "rva": 12116912,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0ShapeCollector_b40c40@@QEAA@PEAXPEBVShapeContainer_b40c40@@AEBUKeyArray_b40c40@@@Z",
+        "rva": "0xb40c40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ShapeCollector_b40c40@@6BRefBase_b40c40@@@",
+        "rva": "0x19e9c58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ShapeCollector_b40c40@@6BCollectorBase_b40c40@@@",
+        "rva": "0x19e9c78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gIdentityTransform_b40c40@@3UTransform_b40c40@@B",
+        "rva": "0x325a850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryTree_b40c40@@YAXPEAXAEBUAabb_b40c40@@PEAVCollectorBase_b40c40@@@Z",
+        "rva": "0xb8e3b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

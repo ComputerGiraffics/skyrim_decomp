@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?ActivateBodiesInAabb@AhkpWorld_b56b50@@QEAAXPEBUAabb_b56b50@@@Z": {
+      "rva": 11889488,
+      "size": 276
+    },
+    "?gMemoryRouterTlsSlot_b56b50@@3KA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?CopyMemory_b56b50@@YAXPEAXPEBXH@Z": {
+      "rva": 11165552,
+      "size": null
+    },
+    "?QueueOperation@AhkpWorld_b56b50@@QEAAXPEBUWorldOp_b56b50@@@Z": {
+      "rva": 11911808,
+      "size": null
+    },
+    "?Activate@RigidBody_b56b50@@QEAAXXZ": {
+      "rva": 11841520,
+      "size": null
+    },
+    "?gHeapAllocator_b56b50@@3VHeapAllocator_b56b50@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ActivateBodiesInAabb@AhkpWorld_b56b50@@QEAAXPEBUAabb_b56b50@@@Z",
+        "rva": "0xb56b50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMemoryRouterTlsSlot_b56b50@@3KA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyMemory_b56b50@@YAXPEAXPEBXH@Z",
+        "rva": "0xaa5f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueOperation@AhkpWorld_b56b50@@QEAAXPEBUWorldOp_b56b50@@@Z",
+        "rva": "0xb5c280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Activate@RigidBody_b56b50@@QEAAXXZ",
+        "rva": "0xb4aff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gHeapAllocator_b56b50@@3VHeapAllocator_b56b50@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

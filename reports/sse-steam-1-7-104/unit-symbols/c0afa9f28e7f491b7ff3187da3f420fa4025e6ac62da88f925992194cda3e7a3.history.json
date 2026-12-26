@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c0afa9f28e7f491b7ff3187da3f420fa4025e6ac62da88f925992194cda3e7a3.json",
+  "versions": [
+    {
+      "sha256": "c0afa9f28e7f491b7ff3187da3f420fa4025e6ac62da88f925992194cda3e7a3",
+      "base": null,
+      "added": [
+        "?UpdateClips@ClipSelector_b2b8c0@@QEAAXPEAX@Z",
+        "?CollectActiveNodes_b2b8c0@@YAXPEAXPEAUClipSelector_b2b8c0@@HPEAUActiveNodeArray_b2b8c0@@0@Z",
+        "?gRegistryHolder_b2b8c0@@3PEAVRegistryHolder_b2b8c0@@EA",
+        "?gClipGeneratorClass_b2b8c0@@3UTypeClass_b2b8c0@@A",
+        "?IsSuperClass@TypeClass_b2b8c0@@QEBA?AUBool_b2b8c0@@PEBX@Z",
+        "?Process@ClipNode_b2b8c0@@QEAAXPEAX0@Z",
+        "?gAllocator_b2b8c0@@3VAllocator_b2b8c0@@A"
+      ]
+    }
+  ]
+}

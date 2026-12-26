@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/14f15185a8997c738bc1ffcedfb9dfc1f0778a480b25c02ad119a236ff006cb1.json",
+  "versions": [
+    {
+      "sha256": "14f15185a8997c738bc1ffcedfb9dfc1f0778a480b25c02ad119a236ff006cb1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5b2f20@@YAXPEAUGFxValue_5b2f20@@I@Z",
+        "?g_member1_18eee40@@3QBDB",
+        "?GetMember_cf5a40@ObjectInterface_5b2f20@@QEAA_NPEAXPEBDPEAUGFxValue_5b2f20@@_N@Z",
+        "?g_member2_18f4868@@3QBDB",
+        "?SetMember_cf8350@ObjectInterface_5b2f20@@QEAA_NPEAXPEBDPEBUGFxValue_5b2f20@@_N@Z",
+        "?ObjectRelease_cf6890@ObjectInterface_5b2f20@@QEAAXPEAUGFxValue_5b2f20@@PEAX@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?g_mgr_32049c0@@3PEAUManager_5b2f20@@EA",
+        "?Notify_5f5350@Manager_5b2f20@@QEAAXIPEBDI0@Z",
+        "?g_root_32111b0@@3UGFxValue_5b2f20@@A",
+        "?g_method_18eef00@@3QBDB",
+        "?Invoke_cf6160@ObjectInterface_5b2f20@@QEAA_NPEAXPEAUGFxValue_5b2f20@@PEBDPEBU2@_K_N@Z",
+        "??1GFxValue_5b2f20@@QEAA@XZ"
+      ]
+    }
+  ]
+}

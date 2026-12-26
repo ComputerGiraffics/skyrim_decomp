@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac9422c6fdba8283f667c311b3139ece09a91084869bbfb6f197c2157add70db.json",
+  "versions": [
+    {
+      "sha256": "ac9422c6fdba8283f667c311b3139ece09a91084869bbfb6f197c2157add70db",
+      "base": null,
+      "added": [
+        "?Function7c06d0@Owner7c06d0@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "__imp_GetTickCount64",
+        "?Function442b40@@YA_NPEAVBGSLoadGameBuffer@@PEAI@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/015d5eb039ac4dc30a8faff4004e2b31fc74a10a36e03c852455c33cd0c46b3e.json",
+  "versions": [
+    {
+      "sha256": "015d5eb039ac4dc30a8faff4004e2b31fc74a10a36e03c852455c33cd0c46b3e",
+      "base": null,
+      "added": [
+        "?Functiondb5010@@YAXPEAUCallCtx_db5010@@@Z",
+        "?GetArg_d0c7f0@CallCtx_db5010@@QEBAAEBUVal_db5010@@I@Z",
+        "??0Val_db5010@@QEAA@AEBU0@@Z",
+        "??1Val_db5010@@QEAA@XZ",
+        "?Assign_d0be80@Val_db5010@@QEAAAEAU1@AEBU1@@Z",
+        "?ToNumber_d0e090@Val_db5010@@QEBANPEAUEnv_db5010@@@Z",
+        "?DropValue_d0cd70@Val_db5010@@QEAAXXZ"
+      ]
+    }
+  ]
+}

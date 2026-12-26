@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/82159beb65124d474ed8e2e0673ca2f28679cf4f0b96742bd60cc2eba114d0a8.json",
+  "versions": [
+    {
+      "sha256": "82159beb65124d474ed8e2e0673ca2f28679cf4f0b96742bd60cc2eba114d0a8",
+      "base": null,
+      "added": [
+        "?Functione25f90@@YAXPEAUShapePath_e25f90@@PEAUTessellator_e25f90@@@Z",
+        "?Advance_e2a5f0@ShapePath_e25f90@@QEAAXXZ",
+        "?AddPath_e629a0@Tessellator_e25f90@@QEAAXHHHMM@Z",
+        "?GetEdge_e27e20@PathIter_e25f90@@QEAAXPEAUEdge_e25f90@@_N@Z",
+        "?AddQuad_e62780@Tessellator_e25f90@@QEAAXMMMM@Z",
+        "?AllocatePage_e2bf20@PagedVertexArray_e25f90@@QEAAX_K@Z"
+      ]
+    }
+  ]
+}

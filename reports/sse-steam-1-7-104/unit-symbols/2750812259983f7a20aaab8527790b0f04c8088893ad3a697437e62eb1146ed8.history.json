@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2750812259983f7a20aaab8527790b0f04c8088893ad3a697437e62eb1146ed8.json",
+  "versions": [
+    {
+      "sha256": "2750812259983f7a20aaab8527790b0f04c8088893ad3a697437e62eb1146ed8",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__real@3f800000",
+        "?StepDeltaTime@Simulation_b6cdb0@@QEAAHM@Z",
+        "?gMonitorStreamSlot_b6cdb0@@3IA",
+        "?gTimerBegin_b6cdb0@@3QBDB",
+        "?StepContinuous_b6cdb0@Simulation_b6cdb0@@QEAAHAEBUStepInfo_b6cdb0@@@Z",
+        "?gTimerEnd_b6cdb0@@3QBDB"
+      ]
+    }
+  ]
+}

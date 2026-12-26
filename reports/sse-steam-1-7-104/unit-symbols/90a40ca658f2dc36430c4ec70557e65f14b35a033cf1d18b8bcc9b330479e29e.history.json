@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90a40ca658f2dc36430c4ec70557e65f14b35a033cf1d18b8bcc9b330479e29e.json",
+  "versions": [
+    {
+      "sha256": "90a40ca658f2dc36430c4ec70557e65f14b35a033cf1d18b8bcc9b330479e29e",
+      "base": null,
+      "added": [
+        "?Function6df960@@YAIPEBUVisitor_6df960@@PEAUInventoryEntry_6df960@@@Z",
+        "?g_equipManager_6df960@@3PEAUEquipManager_6df960@@EA",
+        "?GetWornExtraList_228e10@InventoryEntry_6df960@@QEAAPEAUExtraList_6df960@@_N@Z",
+        "?GetCount_228e80@InventoryEntry_6df960@@QEAAIXZ",
+        "?GetLeftHandSlot_38fa30@@YAPEAUEquipSlot_6df960@@XZ",
+        "?EquipObject_6dcb00@EquipManager_6df960@@QEAAXPEAUActor_6df960@@PEAUForm_6df960@@PEAUExtraList_6df960@@IPEAUEquipSlot_6df960@@_N444PEAX@Z",
+        "?GetRightHandSlot_38fa40@@YAPEAUEquipSlot_6df960@@XZ"
+      ]
+    }
+  ]
+}
