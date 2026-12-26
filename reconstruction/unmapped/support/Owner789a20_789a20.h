@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Character_6a00c0.h and unmapped/leaves/Unk7253c0_7253c0.h, labelled there; bsscript/Actor_6abc00.h names g_player3230778).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Character_6a00c0.h and unmapped/leaves/Unk7253c0_7253c0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_9_o2.cpp:392
@@ -7,9 +7,8 @@
 // AsCharacterType: GUESS(low)
 // a_ref, flags, formType, currentProcess, actorFlags, IsDeleted, IsDisabled, IsRefreshPending, a_other, a_actor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner789a20, Owner789a20::Function789a20, kCharacterType, kNoValue, kDeletedBit, kDisabledBit, kRefreshBit, unk08, unk14, unk1B, unk100, Unk_01, Unk_02, Check99, CheckE3, Function69ff80, Function6e7fc0, a_flag: GUESS(low)
-// Character, Character::Function6a00c0, PlayerCharacter, AIProcess: from skyrim_shared/actors/Character_6a00c0.h, labelled there
+// Character, Character::Function6a00c0, PlayerCharacter, PlayerCharacter::singleton: from skyrim_shared/actors/Character_6a00c0.h, labelled there
 // Unk7253c0, Unk7253c0::Function7253c0: from unmapped/leaves/Unk7253c0_7253c0.h, labelled there
-// g_player3230778: from bsscript/Actor_6abc00.h, labelled there
 // Actor_789a20, Process_789a20: GUESS(low) STANDIN; partial views of an actor and its process, with only what the code uses
 #pragma once
 
@@ -20,8 +19,6 @@
 #include "../leaves/Unk7253c0_7253c0.h"
 
 class Actor_789a20;
-
-extern PlayerCharacter* g_player3230778;  // not yet defined in this repository
 
 struct Process_789a20
 {

@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141100000_5_o2.cpp:1565
 // Adapted bodies: CheckEquipmentChanged, from src/f4staging/f4blk_141100000_5_o2.cpp (0x141105ff0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // GetItem, CanEquip, inventory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Owner88ccf0, Owner88ccf0::Function88ccf0, slot, item, changed, a_slot, a_item, a_slotMask, found: GUESS(low)
+// Owner88ccf0, Owner88ccf0::Function88ccf0, slot, item, changed, found: GUESS(low)
 // CombatBehaviorThread, CombatBehaviorController, CombatController, controller, combatController, combatInventory, g_currentThread_tls_0x6a0: from skyrim/ai/combat/CombatBehaviorController_86eb80.h, labelled there
 // CombatInventory, CombatEquipment, unk148: from skyrim/ai/combat/CombatInventory_825180.h, labelled there
 // NiPointer, NiRefObject, _ptr: from bsmain/Main_65c560.h, labelled there
