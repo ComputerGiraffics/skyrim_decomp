@@ -15,6 +15,12 @@
 // CI hash: 0xee7560 ?SaveRTTI@NiStream@@QEAAXXZ
 #include "NiStream_ee6670.h"
 
+// Writes one count into the file.
+inline void WriteCount(NiBinaryStream* a_stream, std::uint32_t a_count)
+{
+    a_stream->WriteValue(a_count);
+}
+
 // Writes a text as its length, without the closing zero, and then its characters.
 inline void NiStream::SaveCString(const char* a_string)
 {
@@ -35,7 +41,7 @@ bool NiStream::SaveStream()
     SaveRTTI();
     const std::uint32_t startingOffset = static_cast<std::uint32_t>(PreSaveObjectSizeTable());
 
-    oStr->WriteValue(fixedStrings._freeIdx);
+    WriteCount(oStr, fixedStrings._freeIdx);
     std::size_t maxLen = 0;
     for (std::uint16_t i = 0; i < fixedStrings._freeIdx; ++i) {
         const BSFixedString* entries = fixedStrings._data;
@@ -56,9 +62,9 @@ bool NiStream::SaveStream()
 
     UpdateObjectGroups();
 
-    oStr->WriteValue(groups._size - 1);
+    WriteCount(oStr, groups._size - 1);
     for (std::uint32_t i = 1; i < groups._size; ++i) {
-        oStr->WriteValue(groups[i]->_size);
+        WriteCount(oStr, groups[i]->_size);
     }
 
     for (std::uint32_t i = 0; i < objects._freeIdx; ++i) {
