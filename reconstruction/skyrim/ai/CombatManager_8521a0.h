@@ -6,7 +6,7 @@
 // CombatManager, CombatGroup, CombatController, Function8198e0, Function819730, Function818f00, combatGroup: from skyrim/ai/CombatManager.h and skyrim/ai/Actor.h, labelled there
 // Actor, combatController: from skyrim/ai/Actor.h, labelled there
 // AutoMemContext, MemoryManager, Instance, Allocate: from bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there
-// CombatController::operator new: GUESS(low); the heap calls stand in the listing of 0x8521a0
+// CombatController::operator new: GUESS(low); the image shows the heap calls in 0x8521a0
 // kCombatMemContext, a_attacker, a_group, controller, current, a_size: GUESS(low)
 #pragma once
 
