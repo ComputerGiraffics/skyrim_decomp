@@ -1,4 +1,4 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations and CrashLogger PDB names through the included header).
+// Source exposure: mixed (through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names, sibling decompilation declarations and sibling-build symbol names; the pinned image listing).
 // Code origin: declares nothing of its own.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpRagdollConstraintData: EXE_RTTI
