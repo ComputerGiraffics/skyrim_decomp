@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReadToken@StreamTokenizer_c5a290@@QEAAPEAU1@PEAUStringBuf_c5a290@@@Z": {
+      "rva": 12952208,
+      "size": 266
+    },
+    "?ClearStringBuf_c5a290@@YAXPEAUStringBuf_c5a290@@@Z": {
+      "rva": 11197664,
+      "size": null
+    },
+    "?GetStringArray_c5a290@@YAPEAUCharArray_c5a290@@PEAUStringBuf_c5a290@@@Z": {
+      "rva": 11201456,
+      "size": null
+    },
+    "?SkipWhitespace_c5a290@@YAXPEAVStreamReader_c5a290@@@Z": {
+      "rva": 12952928,
+      "size": null
+    },
+    "?ReadByte_c5a290@@YAHPEAVStreamReader_c5a290@@@Z": {
+      "rva": 11165824,
+      "size": null
+    },
+    "?gAllocator_c5a290@@3UAllocator_c5a290@@A": {
+      "rva": 34328064,
+      "size": null
+    },
+    "?ReserveChar_c5a290@@YAXAEAUAllocator_c5a290@@PEAUCharArray_c5a290@@H@Z": {
+      "rva": 11155328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReadToken@StreamTokenizer_c5a290@@QEAAPEAU1@PEAUStringBuf_c5a290@@@Z",
+        "rva": "0xc5a290",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearStringBuf_c5a290@@YAXPEAUStringBuf_c5a290@@@Z",
+        "rva": "0xaadce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetStringArray_c5a290@@YAPEAUCharArray_c5a290@@PEAUStringBuf_c5a290@@@Z",
+        "rva": "0xaaebb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SkipWhitespace_c5a290@@YAXPEAVStreamReader_c5a290@@@Z",
+        "rva": "0xc5a560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadByte_c5a290@@YAHPEAVStreamReader_c5a290@@@Z",
+        "rva": "0xaa6080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gAllocator_c5a290@@3UAllocator_c5a290@@A",
+        "rva": "0x20bce00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveChar_c5a290@@YAXAEAUAllocator_c5a290@@PEAUCharArray_c5a290@@H@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

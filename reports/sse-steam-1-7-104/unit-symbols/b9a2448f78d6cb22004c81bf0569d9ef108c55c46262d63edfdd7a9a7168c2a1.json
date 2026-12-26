@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_CreateFileW": {
+      "rva": 24937600,
+      "size": null
+    },
+    "__imp_GetFileInformationByHandleEx": {
+      "rva": 24937272,
+      "size": null
+    },
+    "__imp_ReadFile": {
+      "rva": 24937592,
+      "size": null
+    },
+    "__imp_GetLastError": {
+      "rva": 24937104,
+      "size": null
+    },
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__imp_SetFilePointerEx": {
+      "rva": 24937384,
+      "size": null
+    },
+    "__imp_CloseHandle": {
+      "rva": 24937072,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?LoadFromTGAFile@DirectX@@YAHPEB_WPEAUTexMetadata@1@AEAVScratchImage@1@@Z": {
+      "rva": 16927376,
+      "size": 1604
+    },
+    "?Release@ScratchImage@DirectX@@QEAAXXZ": {
+      "rva": 16914528,
+      "size": null
+    },
+    "?Initialize2D@ScratchImage@DirectX@@QEAAHW4DXGI_FORMAT@@_K111@Z": {
+      "rva": 16911904,
+      "size": null
+    },
+    "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z": {
+      "rva": 16914736,
+      "size": null
+    },
+    "?Function1025b60@@YAIPEAUBuffer1025b60@@@Z": {
+      "rva": 16931680,
+      "size": null
+    },
+    "?_SwizzleScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z": {
+      "rva": 16958816,
+      "size": null
+    },
+    "??_U@YAPEAX_K@Z": {
+      "rva": 1096240,
+      "size": null
+    },
+    "?_UncompressPixels@DirectX@@YAHPEBX_KPEBUImage@1@I@Z": {
+      "rva": 16931808,
+      "size": null
+    },
+    "?_CopyPixels@DirectX@@YAHPEBX_KPEBUImage@1@I@Z": {
+      "rva": 16930480,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": {
+      "rva": 13493920,
+      "size": null
+    },
+    "??1?$unique_ptr@XUhandle_closer@DirectX@@@std@@QEAA@XZ": {
+      "rva": 16921552,
+      "size": null
+    },
+    "??1?$unique_ptr@$$BY0A@EU?$default_delete@$$BY0A@E@std@@@std@@QEAA@XZ": {
+      "rva": 15476752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_CreateFileW",
+        "rva": "0x17c8480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetFileInformationByHandleEx",
+        "rva": "0x17c8338",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_ReadFile",
+        "rva": "0x17c8478",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetLastError",
+        "rva": "0x17c8290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_SetFilePointerEx",
+        "rva": "0x17c83a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_CloseHandle",
+        "rva": "0x17c8270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadFromTGAFile@DirectX@@YAHPEB_WPEAUTexMetadata@1@AEAVScratchImage@1@@Z",
+        "rva": "0x1024a90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@ScratchImage@DirectX@@QEAAXXZ",
+        "rva": "0x1021860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Initialize2D@ScratchImage@DirectX@@QEAAHW4DXGI_FORMAT@@_K111@Z",
+        "rva": "0x1020e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+        "rva": "0x1021930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1025b60@@YAIPEAUBuffer1025b60@@@Z",
+        "rva": "0x1025b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_SwizzleScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z",
+        "rva": "0x102c560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_U@YAPEAX_K@Z",
+        "rva": "0x10ba30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_UncompressPixels@DirectX@@YAHPEBX_KPEBUImage@1@I@Z",
+        "rva": "0x1025be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_CopyPixels@DirectX@@YAHPEBX_KPEBUImage@1@I@Z",
+        "rva": "0x10256b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "rva": "0xcde6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$unique_ptr@XUhandle_closer@DirectX@@@std@@QEAA@XZ",
+        "rva": "0x10233d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$unique_ptr@$$BY0A@EU?$default_delete@$$BY0A@E@std@@@std@@QEAA@XZ",
+        "rva": "0xec2810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

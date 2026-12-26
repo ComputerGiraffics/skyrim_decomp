@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?ProcessMidphase_c34b80@@YAPEAXPEAUBody_c34b80@@PEAUInput_c34b80@@PEAX2@Z": {
+      "rva": 12798848,
+      "size": 300
+    },
+    "?gMonitorStreamTlsSlot_c34b80@@3IA": {
+      "rva": 52799712,
+      "size": null
+    },
+    "?gTimerStart_c34b80@@3QBDB": {
+      "rva": 27336176,
+      "size": null
+    },
+    "?AllocTemp_c34b80@@YAPEAXPEAXH@Z": {
+      "rva": 13241152,
+      "size": null
+    },
+    "?ProcessTree_c34b80@@YAXPEAXPEAUBody_c34b80@@000@Z": {
+      "rva": 13229952,
+      "size": null
+    },
+    "?gMemoryRouterTlsSlot_c34b80@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?SlowBlockFree@LifoAllocator_c34b80@@QEAAXPEAXH@Z": {
+      "rva": 11154480,
+      "size": null
+    },
+    "?gTimerEnd_c34b80@@3QBDB": {
+      "rva": 27003328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessMidphase_c34b80@@YAPEAXPEAUBody_c34b80@@PEAUInput_c34b80@@PEAX2@Z",
+        "rva": "0xc34b80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMonitorStreamTlsSlot_c34b80@@3IA",
+        "rva": "0x325a8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTimerStart_c34b80@@3QBDB",
+        "rva": "0x1a11df0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocTemp_c34b80@@YAPEAXPEAXH@Z",
+        "rva": "0xca0b40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessTree_c34b80@@YAXPEAXPEAUBody_c34b80@@000@Z",
+        "rva": "0xc9df80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMemoryRouterTlsSlot_c34b80@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SlowBlockFree@LifoAllocator_c34b80@@QEAAXPEAXH@Z",
+        "rva": "0xaa3430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTimerEnd_c34b80@@3QBDB",
+        "rva": "0x19c09c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

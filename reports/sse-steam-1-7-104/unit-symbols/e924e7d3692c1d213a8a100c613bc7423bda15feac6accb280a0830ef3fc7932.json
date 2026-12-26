@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Clone@ClonedObject_b63840@@QEAAPEAU1@PEAX0H@Z": {
+      "rva": 11941952,
+      "size": 305
+    },
+    "?CheckMode0@ClonedObject_b63840@@QEAA?AUBoolResult_b63840@@XZ": {
+      "rva": 11942480,
+      "size": null
+    },
+    "?CloneMode0@RefObject_b63840@@QEAAPEAU1@XZ": {
+      "rva": 12089328,
+      "size": null
+    },
+    "?gTlsIndex_b63840@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?CloneMode1@RefObject_b63840@@QEAAPEAU1@XZ": {
+      "rva": 12088912,
+      "size": null
+    },
+    "?AddReference@RefObject_b63840@@QEAAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "??0ClonedObject_b63840@@QEAA@PEAX0PEAURefObject_b63840@@H@Z": {
+      "rva": 11941504,
+      "size": null
+    },
+    "?RemoveReference@RefObject_b63840@@QEAAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?SetString@StringPtr_b63840@@QEAAXPEBD@Z": {
+      "rva": 11171824,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clone@ClonedObject_b63840@@QEAAPEAU1@PEAX0H@Z",
+        "rva": "0xb63840",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckMode0@ClonedObject_b63840@@QEAA?AUBoolResult_b63840@@XZ",
+        "rva": "0xb63a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneMode0@RefObject_b63840@@QEAAPEAU1@XZ",
+        "rva": "0xb877f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTlsIndex_b63840@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneMode1@RefObject_b63840@@QEAAPEAU1@XZ",
+        "rva": "0xb87650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference@RefObject_b63840@@QEAAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ClonedObject_b63840@@QEAA@PEAX0PEAURefObject_b63840@@H@Z",
+        "rva": "0xb63680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@RefObject_b63840@@QEAAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetString@StringPtr_b63840@@QEAAXPEBD@Z",
+        "rva": "0xaa77f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

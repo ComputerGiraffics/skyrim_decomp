@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?OpenReader@HkNativeFileSystem_aa6210@@QEAAPEAVRefObject_aa6210@@PEBD@Z": {
+      "rva": 11166224,
+      "size": 278
+    },
+    "?gMemoryRouterTlsSlot_aa6210@@3KA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?gPathConverter_aa6210@@3P6APEBDPEBDAEAUStringBuf_aa6210@@@ZEA": {
+      "rva": 34328296,
+      "size": null
+    },
+    "??0StdioStreamReader_aa6210@@QEAA@PEBD@Z": {
+      "rva": 11193840,
+      "size": null
+    },
+    "??0BufferedStreamReader_aa6210@@QEAA@PEAVRefObject_aa6210@@H@Z": {
+      "rva": 11191088,
+      "size": null
+    },
+    "?RemoveReference@RefObject_aa6210@@QEBAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?gTempAllocator_aa6210@@3VTempAllocator_aa6210@@A": {
+      "rva": 34328064,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OpenReader@HkNativeFileSystem_aa6210@@QEAAPEAVRefObject_aa6210@@PEBD@Z",
+        "rva": "0xaa6210",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMemoryRouterTlsSlot_aa6210@@3KA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gPathConverter_aa6210@@3P6APEBDPEBDAEAUStringBuf_aa6210@@@ZEA",
+        "rva": "0x20bcee8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0StdioStreamReader_aa6210@@QEAA@PEBD@Z",
+        "rva": "0xaacdf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BufferedStreamReader_aa6210@@QEAA@PEAVRefObject_aa6210@@H@Z",
+        "rva": "0xaac330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@RefObject_aa6210@@QEBAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTempAllocator_aa6210@@3VTempAllocator_aa6210@@A",
+        "rva": "0x20bce00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
