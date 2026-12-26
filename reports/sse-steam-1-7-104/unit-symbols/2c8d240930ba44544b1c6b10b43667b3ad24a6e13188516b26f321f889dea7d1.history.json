@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2c8d240930ba44544b1c6b10b43667b3ad24a6e13188516b26f321f889dea7d1.json",
+  "versions": [
+    {
+      "sha256": "2c8d240930ba44544b1c6b10b43667b3ad24a6e13188516b26f321f889dea7d1",
+      "base": null,
+      "added": [
+        "?GrowPool@HkpObj_11380b0@@QEAAXHPEAPEAUHkpNode_11380b0@@PEBH@Z",
+        "?g_alloc_11380b0@@3UHkpAlloc_11380b0@@A",
+        "?HkpReserveArray_11380b0@@YAXPEAUHkpAlloc_11380b0@@PEAXHH@Z"
+      ]
+    }
+  ]
+}

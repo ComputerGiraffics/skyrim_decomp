@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "5b458f435c7010b6616854fcd34ef3899b72804b425c1794e3048bab8aabef8c",
+        "object_sha256": "c68445bf6f75326b764c7c0c925c0cdebb31012c71fbc8668c4045d2a0d1850e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -41,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "169f06c3d1b099243eb88f1ccc5e79a97c8da3e2",
+    "base_sha": "2e720b779d23f03a8f7e5dcc54db448b27e47006",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "030df1ecee54a9f4da9cb7174a782a75557b2d7f",
+    "head_sha": "764603b4cf76f3d012fd29d7b49adb4ab6eda6ef",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51883669077,
+    "run_id": 51966902974,
     "rva": "0x3b9ce0",
     "schema": 2,
-    "source_sha256": "53049cbf101facb60ba866bc3d25afeacdfa1fc428257ac6e99bf599566d12d3",
+    "source_sha256": "ec189d5872453b3890ae65e866b37f3833463608aef84af539f6757f0331be0a",
     "status": "pass",
     "symbols": [
       "?AddEntry@TESIdleManager@@QEAAPEAVIdleFileEntry@@AEBVBSFixedString@@@Z"
@@ -97,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a7c435620c5d2bee1ae1c1865882fabe393c365b244392a2741a86fe039a6ccb",
           "code_sections": 5,
-          "object_sha256": "5b458f435c7010b6616854fcd34ef3899b72804b425c1794e3048bab8aabef8c"
+          "object_sha256": "c68445bf6f75326b764c7c0c925c0cdebb31012c71fbc8668c4045d2a0d1850e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,9 +196,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/TESIdleManager_3b9ce0.cpp",
-          "source_revision": "53049cbf101facb60ba866bc3d25afeacdfa1fc428257ac6e99bf599566d12d3"
+          "source_revision": "ec189d5872453b3890ae65e866b37f3833463608aef84af539f6757f0331be0a"
         },
-        "symbol_map_sha256": "4f31b6186efc84df1da07b604c58fe88b05adb3f1b028b901f539b0c111cee57",
+        "symbol_map_sha256": "095fda2cfa1926cdb1a099915db22ef5d5f03e37aa47cbb11fe293738fa65c74",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -209,7 +209,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/TESIdleManager_3b9ce0.cpp",
-    "digest": "53049cbf101facb60ba866bc3d25afeacdfa1fc428257ac6e99bf599566d12d3",
+    "digest": "ec189d5872453b3890ae65e866b37f3833463608aef84af539f6757f0331be0a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -222,8 +222,8 @@
   },
   "submitter": "camerongbell",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/4f31b6186efc84df1da07b604c58fe88b05adb3f1b028b901f539b0c111cee57.json",
-    "sha256": "4f31b6186efc84df1da07b604c58fe88b05adb3f1b028b901f539b0c111cee57"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/095fda2cfa1926cdb1a099915db22ef5d5f03e37aa47cbb11fe293738fa65c74.json",
+    "sha256": "095fda2cfa1926cdb1a099915db22ef5d5f03e37aa47cbb11fe293738fa65c74"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

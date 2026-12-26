@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e8fbe7f2aef26bf5faba7ce74e1273130815ba45cf18e2b750da1073f7b37125",
+        "object_sha256": "0a5a68366b1bf294a0c15a21a31602bce07cabbf6a4e77c0273e3eef47909928",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6f12746f211c60968b144252b94520afd3e63054",
+    "base_sha": "8c62d9b8af8b921979c5aaca5b3b6532cec645c6",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "830b242b093a0b95e2c7aaef6fdb951ebd99a0fd",
+    "head_sha": "3f6437d8abdf9f011a583f935f3c9de018a0aa63",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51860685980,
+    "run_id": 51986801493,
     "rva": "0xa1e1f0",
     "schema": 2,
-    "source_sha256": "173d6c4afee2058d4f631927856f3dbb393ba9d0a9564fb2106abb7da8a559e7",
+    "source_sha256": "59fa7433331afc60271796c8ae46c404f045b466ae1d4073f5a06b1d19d9f87f",
     "status": "pass",
     "symbols": [
       "?DispatchNativeFunction1@Detail@BSScript@@YA_NAEAVVariable@2@P6AXPEAVIVirtualMachine@2@IPEAVBGSShaderParticleGeometryData@@M@ZMAEAV42@I0@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "6e7292628695fdd2d8a809026de51702a3943ca882d927a1b4a1a2643bb16218",
           "code_sections": 2,
-          "object_sha256": "e8fbe7f2aef26bf5faba7ce74e1273130815ba45cf18e2b750da1073f7b37125"
+          "object_sha256": "0a5a68366b1bf294a0c15a21a31602bce07cabbf6a4e77c0273e3eef47909928"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/NativeFunction1_a1e1f0.cpp",
-          "source_revision": "173d6c4afee2058d4f631927856f3dbb393ba9d0a9564fb2106abb7da8a559e7"
+          "source_revision": "59fa7433331afc60271796c8ae46c404f045b466ae1d4073f5a06b1d19d9f87f"
         },
         "symbol_map_sha256": "5900ca42bcc4dc99c3db0f27ed335530dc5a68ecd447b02783ef877934d3500e",
         "target": {
@@ -206,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/NativeFunction1_a1e1f0.cpp",
-    "digest": "173d6c4afee2058d4f631927856f3dbb393ba9d0a9564fb2106abb7da8a559e7",
+    "digest": "59fa7433331afc60271796c8ae46c404f045b466ae1d4073f5a06b1d19d9f87f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",

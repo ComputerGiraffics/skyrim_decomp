@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b6caa3b9a6b06b05abbf11070822e057c951f781de8d5e536be654563e259164",
+        "object_sha256": "0d1b709140d636b1a5de69c268c47c1428865e46ca9df61ddab585a2f66ed4d1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASRefCountCollector.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "a5c6c3abb6b9d8521c66cc844cbe93720517e680",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "8708564288e8c26d0f354837a585e850acd3a18e",
+    "head_sha": "e8731f7c2d821942816cddf8dea79e7f959da945",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51859116156,
+    "run_id": 51970617961,
     "rva": "0xd5aad0",
     "schema": 2,
-    "source_sha256": "c1fd76f0a1e4385e607bdaa88764e48f873c05349701090e9f296f89b0cff84d",
+    "source_sha256": "aae6707d239c7b3d58875d29d130af7b04cc2a854f90ec14946d6b2ca9591c1e",
     "status": "pass",
     "symbols": [
       "??1ScriptCalld5aad0@@QEAA@XZ"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "be15082090449aa179762ea0e617202abb027516be98fdc200c97145f87a3878",
           "code_sections": 1,
-          "object_sha256": "b6caa3b9a6b06b05abbf11070822e057c951f781de8d5e536be654563e259164"
+          "object_sha256": "0d1b709140d636b1a5de69c268c47c1428865e46ca9df61ddab585a2f66ed4d1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/ScriptCalld5aad0_d5aad0.cpp",
-          "source_revision": "c1fd76f0a1e4385e607bdaa88764e48f873c05349701090e9f296f89b0cff84d"
+          "source_revision": "aae6707d239c7b3d58875d29d130af7b04cc2a854f90ec14946d6b2ca9591c1e"
         },
         "symbol_map_sha256": "c69e41d7d4d3781ab8b814feafd7afc3ed8fa2211716bb2a34269d493a92f701",
         "target": {
@@ -178,7 +178,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/ScriptCalld5aad0_d5aad0.cpp",
-    "digest": "c1fd76f0a1e4385e607bdaa88764e48f873c05349701090e9f296f89b0cff84d",
+    "digest": "aae6707d239c7b3d58875d29d130af7b04cc2a854f90ec14946d6b2ca9591c1e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASRefCountCollector.h",

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "?PathManagerUpdate@MovementAgentActorAvoider_121df60@@UEAAXAEBUUpdateData_121df60@@AEAUReturnData_121df60@@@Z": {
+      "rva": 18997088,
+      "size": 399
+    },
+    "?g_enabled20d44d8@@3_NA": {
+      "rva": 34424024,
+      "size": null
+    },
+    "?GetIndexList@PathingRequest_121df60@@QEAAAEAUAvoidanceParameters_121df60@@XZ": {
+      "rva": 18661024,
+      "size": null
+    },
+    "?UpdateAvoidActors@MovementAgentActorAvoider_121df60@@QEAAXM@Z": {
+      "rva": 18999808,
+      "size": null
+    },
+    "?g_unk3350950@Obj17b5d50@@2VBSFixedString@@A": {
+      "rva": 53807440,
+      "size": null
+    },
+    "?Callee1244e70@MovementAgentActorAvoider_121df60@@SA_NAEAUPathRequestIndexList@@IAEBUPriority_121df60@@I1@Z": {
+      "rva": 19156592,
+      "size": null
+    },
+    "?g_unk3351000@Obj17b7320@@2VBSFixedString@@A": {
+      "rva": 53809152,
+      "size": null
+    },
+    "?g_minSpeed20d4598@@3MA": {
+      "rva": 34424216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PathManagerUpdate@MovementAgentActorAvoider_121df60@@UEAAXAEBUUpdateData_121df60@@AEAUReturnData_121df60@@@Z",
+        "rva": "0x121df60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_enabled20d44d8@@3_NA",
+        "rva": "0x20d44d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetIndexList@PathingRequest_121df60@@QEAAAEAUAvoidanceParameters_121df60@@XZ",
+        "rva": "0x11cbea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateAvoidActors@MovementAgentActorAvoider_121df60@@QEAAXM@Z",
+        "rva": "0x121ea00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk3350950@Obj17b5d50@@2VBSFixedString@@A",
+        "rva": "0x3350950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee1244e70@MovementAgentActorAvoider_121df60@@SA_NAEAUPathRequestIndexList@@IAEBUPriority_121df60@@I1@Z",
+        "rva": "0x1244e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk3351000@Obj17b7320@@2VBSFixedString@@A",
+        "rva": "0x3351000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_minSpeed20d4598@@3MA",
+        "rva": "0x20d4598",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

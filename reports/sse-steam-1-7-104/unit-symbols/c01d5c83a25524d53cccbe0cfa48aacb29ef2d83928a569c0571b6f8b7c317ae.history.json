@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c01d5c83a25524d53cccbe0cfa48aacb29ef2d83928a569c0571b6f8b7c317ae.json",
+  "versions": [
+    {
+      "sha256": "c01d5c83a25524d53cccbe0cfa48aacb29ef2d83928a569c0571b6f8b7c317ae",
+      "base": null,
+      "added": [
+        "??1MeshDataBase_10d1230@@UEAA@XZ",
+        "?gHeapAllocator_10d1230@@3VHeapAllocator_10d1230@@A",
+        "?RemoveReference@RefObj_10d1230@@QEBAXXZ",
+        "??_7Base_10d1230@@6B@"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function6df960@@YAIPEBUVisitor_6df960@@PEAUInventoryEntry_6df960@@@Z": {
+      "rva": 7207264,
+      "size": 353
+    },
+    "?g_equipManager_6df960@@3PEAUEquipManager_6df960@@EA": {
+      "rva": 52052728,
+      "size": null
+    },
+    "?GetWornExtraList_228e10@InventoryEntry_6df960@@QEAAPEAUExtraList_6df960@@_N@Z": {
+      "rva": 2264592,
+      "size": null
+    },
+    "?GetCount_228e80@InventoryEntry_6df960@@QEAAIXZ": {
+      "rva": 2264704,
+      "size": null
+    },
+    "?GetLeftHandSlot_38fa30@@YAPEAUEquipSlot_6df960@@XZ": {
+      "rva": 3734064,
+      "size": null
+    },
+    "?EquipObject_6dcb00@EquipManager_6df960@@QEAAXPEAUActor_6df960@@PEAUForm_6df960@@PEAUExtraList_6df960@@IPEAUEquipSlot_6df960@@_N444PEAX@Z": {
+      "rva": 7195392,
+      "size": null
+    },
+    "?GetRightHandSlot_38fa40@@YAPEAUEquipSlot_6df960@@XZ": {
+      "rva": 3734080,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function6df960@@YAIPEBUVisitor_6df960@@PEAUInventoryEntry_6df960@@@Z",
+        "rva": "0x6df960",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_equipManager_6df960@@3PEAUEquipManager_6df960@@EA",
+        "rva": "0x31a42f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWornExtraList_228e10@InventoryEntry_6df960@@QEAAPEAUExtraList_6df960@@_N@Z",
+        "rva": "0x228e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCount_228e80@InventoryEntry_6df960@@QEAAIXZ",
+        "rva": "0x228e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLeftHandSlot_38fa30@@YAPEAUEquipSlot_6df960@@XZ",
+        "rva": "0x38fa30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EquipObject_6dcb00@EquipManager_6df960@@QEAAXPEAUActor_6df960@@PEAUForm_6df960@@PEAUExtraList_6df960@@IPEAUEquipSlot_6df960@@_N444PEAX@Z",
+        "rva": "0x6dcb00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRightHandSlot_38fa40@@YAPEAUEquipSlot_6df960@@XZ",
+        "rva": "0x38fa40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

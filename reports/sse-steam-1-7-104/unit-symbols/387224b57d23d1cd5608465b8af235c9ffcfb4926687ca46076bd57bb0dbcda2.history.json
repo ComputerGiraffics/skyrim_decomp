@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/387224b57d23d1cd5608465b8af235c9ffcfb4926687ca46076bd57bb0dbcda2.json",
+  "versions": [
+    {
+      "sha256": "387224b57d23d1cd5608465b8af235c9ffcfb4926687ca46076bd57bb0dbcda2",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "??1RecursiveNode_ba6760@@QEAA@XZ",
+        "?g_memoryRouterSlot_ba6760@@3IA",
+        "?g_arrayAllocator_ba6760@@3VMemoryAllocator_ba6760@@A"
+      ]
+    }
+  ]
+}

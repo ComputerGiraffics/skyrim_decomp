@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5494499e201c8e993398380ffc174a981da5d57409bf2f2efd836c5d1f357eec.json",
+  "versions": [
+    {
+      "sha256": "5494499e201c8e993398380ffc174a981da5d57409bf2f2efd836c5d1f357eec",
+      "base": null,
+      "added": [
+        "?Function13838e0@Owner_13838e0@@QEAAXXZ",
+        "?NameAt1413090@@YAPEBDH@Z",
+        "gLogChannel_20d5024",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "Text_1acd328",
+        "Text_1acd380",
+        "LogConsole_12586a0",
+        "LogSinkEn_128c1a0",
+        "LogSink_12586e0",
+        "?CountCharacters_128eb90@RecordUpdates@@SA_KPEBD@Z",
+        "?text1acd350@InlineTextShared@@2QBDB",
+        "?Wrap125a220@GuardedLogEmitters1@@SAXPEAX_NPEBD@Z",
+        "?Copy@CheckedCopy1383bf0@@SAHPEAX_KPEBX1@Z"
+      ]
+    }
+  ]
+}

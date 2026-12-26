@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3926832f428dd7677a3bcdc2b494617f246df0a9be79fe2d2c5e6601a1d4d6d8.json",
+  "versions": [
+    {
+      "sha256": "3926832f428dd7677a3bcdc2b494617f246df0a9be79fe2d2c5e6601a1d4d6d8",
+      "base": null,
+      "added": [
+        "?Update@GFxMouseState_d549e0@@QEAAXAEBUMouseEntry_d549e0@@@Z"
+      ]
+    }
+  ]
+}

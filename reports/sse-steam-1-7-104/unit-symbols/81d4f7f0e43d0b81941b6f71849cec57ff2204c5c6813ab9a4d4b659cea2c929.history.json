@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/81d4f7f0e43d0b81941b6f71849cec57ff2204c5c6813ab9a4d4b659cea2c929.json",
+  "versions": [
+    {
+      "sha256": "81d4f7f0e43d0b81941b6f71849cec57ff2204c5c6813ab9a4d4b659cea2c929",
+      "base": null,
+      "added": [
+        "?KeepTransition@Sky_4118f0@@QEAAX_N@Z"
+      ]
+    }
+  ]
+}

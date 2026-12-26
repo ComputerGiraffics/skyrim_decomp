@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "eccd83a17df59b8db5db3c4231ca19fc8ee99b4acaa5eededdfa11f609cdd942",
+        "object_sha256": "490ffd06298fe2b03a67077e2da8871cdd4312550d98f7b2cde84c24b9723c6e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkBool.h",
+          "reconstruction/bshavok/hkString.h",
           "reconstruction/bshavok/hkSubString.h",
           "reconstruction/bshavok/hkTrackerTypeTreeCache_abe170.cpp",
           "reconstruction/bshavok/hkTrackerTypeTreeCache_abe170.h",
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fea93f25f70228d4c9c00aedac38f5ef2d88a29f",
+    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "dba0f252f8ff323775dc8b0b2b05df58c265ab29",
+    "head_sha": "4a20adc31268102dab6bef7f2aec0eb7fedfb977",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51900982217,
+    "run_id": 51969253625,
     "rva": "0xabe170",
     "schema": 2,
-    "source_sha256": "b29eacacc8dce93d5dd4b5fa2d03588d1d9cec412c648ed40632e539aac735ec",
+    "source_sha256": "f6ba661b3c8a92603862083ceddaa016ba9cb559548f0c89e16bfbcfc97b0883",
     "status": "pass",
     "symbols": [
       "?NewNode@hkTrackerTypeTreeCache_abe170@@QEAAPEAVhkTrackerTypeTreeNode@@H@Z"
@@ -95,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "031bcd258104a8f80d92221a2328a094ef463a9fe0da12f83429ba7935ad13d3",
           "code_sections": 1,
-          "object_sha256": "eccd83a17df59b8db5db3c4231ca19fc8ee99b4acaa5eededdfa11f609cdd942"
+          "object_sha256": "490ffd06298fe2b03a67077e2da8871cdd4312550d98f7b2cde84c24b9723c6e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkTrackerTypeTreeCache_abe170.cpp",
-          "source_revision": "b29eacacc8dce93d5dd4b5fa2d03588d1d9cec412c648ed40632e539aac735ec"
+          "source_revision": "f6ba661b3c8a92603862083ceddaa016ba9cb559548f0c89e16bfbcfc97b0883"
         },
         "symbol_map_sha256": "455ac0e6f51736033eacd7131cf1edea07c9402e8e500c81f721b4773f22cee3",
         "target": {
@@ -179,10 +180,11 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkTrackerTypeTreeCache_abe170.cpp",
-    "digest": "b29eacacc8dce93d5dd4b5fa2d03588d1d9cec412c648ed40632e539aac735ec",
+    "digest": "f6ba661b3c8a92603862083ceddaa016ba9cb559548f0c89e16bfbcfc97b0883",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkBool.h",
+      "reconstruction/bshavok/hkString.h",
       "reconstruction/bshavok/hkSubString.h",
       "reconstruction/bshavok/hkTrackerTypeTreeCache_abe170.cpp",
       "reconstruction/bshavok/hkTrackerTypeTreeCache_abe170.h",

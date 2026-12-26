@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5314161960b524df86fec7f2085bf514022bb3fd6914517c5f68df3814be7b81",
+        "object_sha256": "3278e487dba7da9a63d8f2b7a92e4493f2651226179870a266ecbbf9450510a7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiPointer.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "622b9dc2aaf111b39851b00be45324edd400ab83",
+    "base_sha": "4b283e024cd8be9bf5f925db83a47de6812c9d9f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "10d2840d701b293b5087a2ed6b1c3e7b418b79c7",
+    "head_sha": "7de2762f3386b189dae7dabc9fc022745868bcd2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51818412238,
+    "run_id": 51978398071,
     "rva": "0x836c00",
     "schema": 2,
-    "source_sha256": "929f416bce34ba15eaa0e597b0850f6db8f091fd306074b099e3fa6ff251f23c",
+    "source_sha256": "067867d7a3e45b27462b6b34870c345e9e3cf21b778c7c7a16cea066287ba53a",
     "status": "pass",
     "symbols": [
       "?CheckShouldEquip@CombatMagicCasterBoundItem@@SA_NPEAVCombatController@@PEAVCombatInventoryItemMagic@@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "f3e359d221afb23ac68cc20ada210a276a02168beca465e454dbdd6c16b8feed",
           "code_sections": 3,
-          "object_sha256": "5314161960b524df86fec7f2085bf514022bb3fd6914517c5f68df3814be7b81"
+          "object_sha256": "3278e487dba7da9a63d8f2b7a92e4493f2651226179870a266ecbbf9450510a7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,7 +194,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatMagicCasterBoundItem_836c00.cpp",
-          "source_revision": "929f416bce34ba15eaa0e597b0850f6db8f091fd306074b099e3fa6ff251f23c"
+          "source_revision": "067867d7a3e45b27462b6b34870c345e9e3cf21b778c7c7a16cea066287ba53a"
         },
         "symbol_map_sha256": "5012498c66926f37ff204af89993b7a7cd52409481396c1baffd97ef1fd607b7",
         "target": {
@@ -207,7 +207,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatMagicCasterBoundItem_836c00.cpp",
-    "digest": "929f416bce34ba15eaa0e597b0850f6db8f091fd306074b099e3fa6ff251f23c",
+    "digest": "067867d7a3e45b27462b6b34870c345e9e3cf21b778c7c7a16cea066287ba53a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiPointer.h",

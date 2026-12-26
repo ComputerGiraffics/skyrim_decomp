@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Walk@HkpObj_ac2810@@QEAAXPEBUHkType_ac2810@@PEAX_K1@Z": {
+      "rva": 11282448,
+      "size": 261
+    },
+    "?FindHandler@HkpObj_ac2810@@QEAAPEAUHkHandler_ac2810@@PEB_K@Z": {
+      "rva": 11281824,
+      "size": null
+    },
+    "?GetInfo@HkpObj_ac2810@@QEAAPEBUHkTypeInfo_ac2810@@PEBUHkType_ac2810@@@Z": {
+      "rva": 11282208,
+      "size": null
+    },
+    "?Describe@HkpObj_ac2810@@QEAAHPEBUHkType_ac2810@@PEAUHkDesc_ac2810@@@Z": {
+      "rva": 11285296,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Walk@HkpObj_ac2810@@QEAAXPEBUHkType_ac2810@@PEAX_K1@Z",
+        "rva": "0xac2810",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindHandler@HkpObj_ac2810@@QEAAPEAUHkHandler_ac2810@@PEB_K@Z",
+        "rva": "0xac25a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInfo@HkpObj_ac2810@@QEAAPEBUHkTypeInfo_ac2810@@PEBUHkType_ac2810@@@Z",
+        "rva": "0xac2720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Describe@HkpObj_ac2810@@QEAAHPEBUHkType_ac2810@@PEAUHkDesc_ac2810@@@Z",
+        "rva": "0xac3330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

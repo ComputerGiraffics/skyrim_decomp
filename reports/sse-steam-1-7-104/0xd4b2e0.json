@@ -26,7 +26,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6f4dfd844080df27d9536f6fbdc110f5ba0edf02ccbaaea3179b21466360c0e8",
+        "object_sha256": "3c3c44b4c234a6eff4e0d8181114acae0013d90495814fd0af520596e6e45a05",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscaleform/GMemoryHeap.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b7a8ef9e471950e6b4fcbc7327f812f656bb6edf",
+    "base_sha": "16045657a2a00740a6fa551d19a783410bd50e0a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "ccba43a4498b95a3ee9195aeda37cd9ee1d2d75b",
+    "head_sha": "f61b7a16681f69bf53cbc123eb95ab239ee76b1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "929086d8f29db0b424a0df7b40092b0ffcf094dfb2f78936f3f3c6a0a4d75f6b",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51900627156,
+    "run_id": 51960277491,
     "rva": "0xd4b2e0",
     "schema": 2,
-    "source_sha256": "7920f88f7632d79b7bbdea8853347049ea9cc9eafb49f55062df7e808beb22fd",
+    "source_sha256": "109b55f891632b9547c80de195f68ae76229e3d95a49dae95b5b1b231987d0f7",
     "status": "pass",
     "symbols": [
       "?CallMethodFormatted@GFxMovieRoot_d51eb0@@QEAA_NPEBDPEAUGFxMovieRoot_d4b2e0Target@@PEAUGFxMovieRoot_d4b2e0Value@@0PEAD@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "032ec6cc62b738f66bb71ce24db344aa24d1f59fcd5392cc7fd59d16b0386c8d",
           "code_sections": 1,
-          "object_sha256": "6f4dfd844080df27d9536f6fbdc110f5ba0edf02ccbaaea3179b21466360c0e8"
+          "object_sha256": "3c3c44b4c234a6eff4e0d8181114acae0013d90495814fd0af520596e6e45a05"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GFxMovieRoot_d51eb0.cpp",
-          "source_revision": "7920f88f7632d79b7bbdea8853347049ea9cc9eafb49f55062df7e808beb22fd"
+          "source_revision": "109b55f891632b9547c80de195f68ae76229e3d95a49dae95b5b1b231987d0f7"
         },
         "symbol_map_sha256": "ac7ab20a398d1e2ff7a772f6f8821577642d8f0c307c85a23d4e41d487c7e370",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GFxMovieRoot_d51eb0.cpp",
-    "digest": "7920f88f7632d79b7bbdea8853347049ea9cc9eafb49f55062df7e808beb22fd",
+    "digest": "109b55f891632b9547c80de195f68ae76229e3d95a49dae95b5b1b231987d0f7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscaleform/GMemoryHeap.h",

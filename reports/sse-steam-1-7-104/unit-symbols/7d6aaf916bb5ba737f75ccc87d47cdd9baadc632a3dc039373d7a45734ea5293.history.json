@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7d6aaf916bb5ba737f75ccc87d47cdd9baadc632a3dc039373d7a45734ea5293.json",
+  "versions": [
+    {
+      "sha256": "7d6aaf916bb5ba737f75ccc87d47cdd9baadc632a3dc039373d7a45734ea5293",
+      "base": null,
+      "added": [
+        "?RegisterAgent@CollisionDispatcher_b34770@@QEAAXAEBUAgentEntry_b34770@@HH@Z",
+        "?UpdateTable@CollisionDispatcher_b34770@@QEAAXPEAXHHHHH0H@Z"
+      ]
+    }
+  ]
+}

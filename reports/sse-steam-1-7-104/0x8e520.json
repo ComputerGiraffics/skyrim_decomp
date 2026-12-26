@@ -26,23 +26,26 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "7a0864bc707083ef0eb00e919bb64e7e34f28f9a61487f0efb0029f52f96d878",
+        "object_sha256": "4a86adbb83deffcb7f1cccf2d9a7aa303062e6776508cdf5141b6b1dd180d564",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/skyrim_shared/audio/BGSVoiceType_3aee10.h",
+          "reconstruction/skyrim_shared/audio/Owner532f30.h",
           "reconstruction/skyrim_shared/forms/TESGlobal_340b80.h",
           "reconstruction/skyrim_shared/quest/BGSStoryEventAutoRegister.h",
           "reconstruction/skyrim_shared/quest/BGSStoryEventManager_36dc90.h",
           "reconstruction/skyrim_shared/quest/PlayerActivateActorEvent_8e520.cpp",
           "reconstruction/skyrim_shared/quest/PlayerActivateActorEvent_8e520.h",
           "reconstruction/skyrim_shared/quest/TESQuest_3d0220.h",
+          "reconstruction/unmapped/leaves/Unk5331e0_5331e0.h",
           "reconstruction/unmapped/support/BGSKillActorEvent_530140.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "d85af000575ebe5e3dfde8ae42a9fb78abb72426",
+    "base_sha": "082fff50441aa584f014ddb92767d27df310a125",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +56,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "953404769f931eb01b8b74da1720ee76fcba93f6",
+    "head_sha": "bd7948047128d77e5f168a2a51eabb1ce52cb3ca",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +69,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51760347059,
+    "run_id": 51981467875,
     "rva": "0x8e520",
     "schema": 2,
-    "source_sha256": "ad33f5adb2148b15a765120207d896aca5a1752b1c92d9f83d652f22b5e7a6c3",
+    "source_sha256": "be751034b665f4484047bd336b16a80723a29f39e47d788e8feb6673f40ec4e9",
     "status": "pass",
     "symbols": [
       "??__ERegisterPlayerActivateActorEvent_8e520@@YAXXZ"
@@ -105,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "a1a2f0cc00790461fe3bea7bc22b8cefa4ab7ecabd32278cee304e9b42b310db",
           "code_sections": 4,
-          "object_sha256": "7a0864bc707083ef0eb00e919bb64e7e34f28f9a61487f0efb0029f52f96d878"
+          "object_sha256": "4a86adbb83deffcb7f1cccf2d9a7aa303062e6776508cdf5141b6b1dd180d564"
         },
         "comparator": {
           "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
@@ -168,13 +171,13 @@
           "internal_identity": {
             "entry_offset": 0,
             "identity_schema": 1,
-            "map_key": "local-orhe6hy5-gvqgndlt-dyzyzlaw-mduxkyfo-p4ltfgxg-s5yl2znm-72la",
-            "object_sha256": "7a0864bc707083ef0eb00e919bb64e7e34f28f9a61487f0efb0029f52f96d878",
+            "map_key": "local-qdgpdypn-gw4kp4f6-ttjqgcby-evadjmn6-miktjt6j-i6spbupf-5kmq",
+            "object_sha256": "4a86adbb83deffcb7f1cccf2d9a7aa303062e6776508cdf5141b6b1dd180d564",
             "section_name": ".text$di",
             "section_number": 16,
             "source_digest_method": "tu-sha256-v1",
             "source_path": "reconstruction/skyrim_shared/quest/PlayerActivateActorEvent_8e520.cpp",
-            "source_revision": "ad33f5adb2148b15a765120207d896aca5a1752b1c92d9f83d652f22b5e7a6c3",
+            "source_revision": "be751034b665f4484047bd336b16a80723a29f39e47d788e8feb6673f40ec4e9",
             "storage_class": 3,
             "symbol_type": 32
           },
@@ -203,9 +206,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/PlayerActivateActorEvent_8e520.cpp",
-          "source_revision": "ad33f5adb2148b15a765120207d896aca5a1752b1c92d9f83d652f22b5e7a6c3"
+          "source_revision": "be751034b665f4484047bd336b16a80723a29f39e47d788e8feb6673f40ec4e9"
         },
-        "symbol_map_sha256": "d567c3475b710370fdc13a274a05062b3605718ab502dbc0d4ac60686ae3bb1b",
+        "symbol_map_sha256": "3491ed2617abf82772aeb30b62942a0eb4d966da1a997d0f3bd6a345ad745e18",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -216,23 +219,26 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/PlayerActivateActorEvent_8e520.cpp",
-    "digest": "ad33f5adb2148b15a765120207d896aca5a1752b1c92d9f83d652f22b5e7a6c3",
+    "digest": "be751034b665f4484047bd336b16a80723a29f39e47d788e8feb6673f40ec4e9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/skyrim_shared/audio/BGSVoiceType_3aee10.h",
+      "reconstruction/skyrim_shared/audio/Owner532f30.h",
       "reconstruction/skyrim_shared/forms/TESGlobal_340b80.h",
       "reconstruction/skyrim_shared/quest/BGSStoryEventAutoRegister.h",
       "reconstruction/skyrim_shared/quest/BGSStoryEventManager_36dc90.h",
       "reconstruction/skyrim_shared/quest/PlayerActivateActorEvent_8e520.cpp",
       "reconstruction/skyrim_shared/quest/PlayerActivateActorEvent_8e520.h",
       "reconstruction/skyrim_shared/quest/TESQuest_3d0220.h",
+      "reconstruction/unmapped/leaves/Unk5331e0_5331e0.h",
       "reconstruction/unmapped/support/BGSKillActorEvent_530140.h"
     ]
   },
   "submitter": "schmuck176",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/d567c3475b710370fdc13a274a05062b3605718ab502dbc0d4ac60686ae3bb1b.json",
-    "sha256": "d567c3475b710370fdc13a274a05062b3605718ab502dbc0d4ac60686ae3bb1b"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/3491ed2617abf82772aeb30b62942a0eb4d966da1a997d0f3bd6a345ad745e18.json",
+    "sha256": "3491ed2617abf82772aeb30b62942a0eb4d966da1a997d0f3bd6a345ad745e18"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

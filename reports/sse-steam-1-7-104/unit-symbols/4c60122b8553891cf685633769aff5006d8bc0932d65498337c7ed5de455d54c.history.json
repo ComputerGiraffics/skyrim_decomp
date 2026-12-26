@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c60122b8553891cf685633769aff5006d8bc0932d65498337c7ed5de455d54c.json",
+  "versions": [
+    {
+      "sha256": "4c60122b8553891cf685633769aff5006d8bc0932d65498337c7ed5de455d54c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function9cb6b0@@YAXPEAULatentWait_9cb6b0@@I@Z",
+        "?GenerateCRC_ce2570@@YAXAEAII@Z",
+        "?SetAt_1c5ad0@WaitMap_9cb6b0@@QEAA_NAEBIAEB_NAEAUNoOpFunctor_9cb6b0@@@Z",
+        "?Clear_1491a00@ScriptVar_9cb6b0@@QEAAXXZ",
+        "?Deallocate_ce0ed0@WaiterArray_9cb6b0@@QEAAXXZ",
+        "??1ScriptVar_9cb6b0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

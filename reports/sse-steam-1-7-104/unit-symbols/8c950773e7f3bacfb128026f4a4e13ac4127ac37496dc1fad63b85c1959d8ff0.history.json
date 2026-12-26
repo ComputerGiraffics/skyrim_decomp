@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c950773e7f3bacfb128026f4a4e13ac4127ac37496dc1fad63b85c1959d8ff0.json",
+  "versions": [
+    {
+      "sha256": "8c950773e7f3bacfb128026f4a4e13ac4127ac37496dc1fad63b85c1959d8ff0",
+      "base": null,
+      "added": [
+        "__xmm@477ffc00477ffc00477ffc00477ffc00",
+        "?AreAabbsOverlapping@hkp3AxisSweep@@UEBA_NPEBVhkpBroadPhaseHandle@@0@Z",
+        "?GetExtents@hkp3AxisSweep@@UEBAXAEAUhkVector4@@0@Z",
+        "?g_signBits1864da0@@3UhkVector4@@B",
+        "?g_vector19ba680@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetColumnMajor@HkpObj_aa82f0@@QEBAXPEAM@Z": {
+      "rva": 11174640,
+      "size": 193
+    },
+    "?SetFromQuaternion@Mat3_aa82f0@@QEAAXAEBUVec4_aa82f0@@@Z": {
+      "rva": 11157312,
+      "size": null
+    },
+    "?SetMul@Mat3_aa82f0@@QEAAXAEBU1@0@Z": {
+      "rva": 11185744,
+      "size": null
+    },
+    "?WriteColumnMajor@Transform_aa82f0@@QEBAXPEAM@Z": {
+      "rva": 11158912,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetColumnMajor@HkpObj_aa82f0@@QEBAXPEAM@Z",
+        "rva": "0xaa82f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFromQuaternion@Mat3_aa82f0@@QEAAXAEBUVec4_aa82f0@@@Z",
+        "rva": "0xaa3f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMul@Mat3_aa82f0@@QEAAXAEBU1@0@Z",
+        "rva": "0xaaae50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteColumnMajor@Transform_aa82f0@@QEBAXPEAM@Z",
+        "rva": "0xaa4580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

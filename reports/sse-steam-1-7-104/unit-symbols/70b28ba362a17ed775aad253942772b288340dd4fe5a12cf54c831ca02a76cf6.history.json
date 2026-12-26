@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/70b28ba362a17ed775aad253942772b288340dd4fe5a12cf54c831ca02a76cf6.json",
+  "versions": [
+    {
+      "sha256": "70b28ba362a17ed775aad253942772b288340dd4fe5a12cf54c831ca02a76cf6",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?Function1189850@@YA_NPEAUDynamicBuffers_1189850@@@Z",
+        "__security_cookie",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

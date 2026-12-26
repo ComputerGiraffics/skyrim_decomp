@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f2d6c91e9c797e52f10b10a8e119ecdf894fa5eb6c2a7fc8e3b470199c01b85.json",
+  "versions": [
+    {
+      "sha256": "9f2d6c91e9c797e52f10b10a8e119ecdf894fa5eb6c2a7fc8e3b470199c01b85",
+      "base": null,
+      "added": [
+        "?GetColumnMajor@HkpObj_aa82f0@@QEBAXPEAM@Z",
+        "?SetFromQuaternion@Mat3_aa82f0@@QEAAXAEBUVec4_aa82f0@@@Z",
+        "?SetMul@Mat3_aa82f0@@QEAAXAEBU1@0@Z",
+        "?WriteColumnMajor@Transform_aa82f0@@QEBAXPEAM@Z"
+      ]
+    }
+  ]
+}

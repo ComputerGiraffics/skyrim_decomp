@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function6f45c0@@YA_NPEAUOwner_6f45c0@@PEAUActor_6f45c0@@IIPEAURef_6f45c0@@PEAX_N444@Z": {
+      "rva": 7292352,
+      "size": 344
+    },
+    "?g_factory_6f45c0@@3PEAUFactory_6f45c0@@EA": {
+      "rva": 35272424,
+      "size": null
+    },
+    "?Create@Factory_6f45c0@@QEAAPEAUPackage_6f45c0@@IIPEAUActor_6f45c0@@PEAURef_6f45c0@@PEAX2@Z": {
+      "rva": 5488080,
+      "size": null
+    },
+    "?g_nullHandle_6f45c0@@3IA": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?GetHandle_6f45c0@@YAPEAIPEAIPEAURef_6f45c0@@@Z": {
+      "rva": 1565872,
+      "size": null
+    },
+    "?Apply@Owner_6f45c0@@QEAA_NPEAUActor_6f45c0@@PEAXPEAUPackage_6f45c0@@_N333@Z": {
+      "rva": 7382912,
+      "size": null
+    },
+    "??1ContextScope_6f45c0@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "?g_allocContext_6f45c0@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6f45c0@@YA_NPEAUOwner_6f45c0@@PEAUActor_6f45c0@@IIPEAURef_6f45c0@@PEAX_N444@Z",
+        "rva": "0x6f45c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_factory_6f45c0@@3PEAUFactory_6f45c0@@EA",
+        "rva": "0x21a36e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Create@Factory_6f45c0@@QEAAPEAUPackage_6f45c0@@IIPEAUActor_6f45c0@@PEAURef_6f45c0@@PEAX2@Z",
+        "rva": "0x53bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nullHandle_6f45c0@@3IA",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHandle_6f45c0@@YAPEAIPEAIPEAURef_6f45c0@@@Z",
+        "rva": "0x17e4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Apply@Owner_6f45c0@@QEAA_NPEAUActor_6f45c0@@PEAXPEAUPackage_6f45c0@@_N333@Z",
+        "rva": "0x70a780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ContextScope_6f45c0@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocContext_6f45c0@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

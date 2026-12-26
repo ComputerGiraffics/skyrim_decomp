@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiondb5010@@YAXPEAUCallCtx_db5010@@@Z": {
+      "rva": 14372880,
+      "size": 354
+    },
+    "?GetArg_d0c7f0@CallCtx_db5010@@QEBAAEBUVal_db5010@@I@Z": {
+      "rva": 13682672,
+      "size": null
+    },
+    "??0Val_db5010@@QEAA@AEBU0@@Z": {
+      "rva": 13678336,
+      "size": null
+    },
+    "??1Val_db5010@@QEAA@XZ": {
+      "rva": 13680176,
+      "size": null
+    },
+    "?Assign_d0be80@Val_db5010@@QEAAAEAU1@AEBU1@@Z": {
+      "rva": 13680256,
+      "size": null
+    },
+    "?ToNumber_d0e090@Val_db5010@@QEBANPEAUEnv_db5010@@@Z": {
+      "rva": 13688976,
+      "size": null
+    },
+    "?DropValue_d0cd70@Val_db5010@@QEAAXXZ": {
+      "rva": 13684080,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiondb5010@@YAXPEAUCallCtx_db5010@@@Z",
+        "rva": "0xdb5010",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetArg_d0c7f0@CallCtx_db5010@@QEBAAEBUVal_db5010@@I@Z",
+        "rva": "0xd0c7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Val_db5010@@QEAA@AEBU0@@Z",
+        "rva": "0xd0b700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Val_db5010@@QEAA@XZ",
+        "rva": "0xd0be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Assign_d0be80@Val_db5010@@QEAAAEAU1@AEBU1@@Z",
+        "rva": "0xd0be80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToNumber_d0e090@Val_db5010@@QEBANPEAUEnv_db5010@@@Z",
+        "rva": "0xd0e090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DropValue_d0cd70@Val_db5010@@QEAAXXZ",
+        "rva": "0xd0cd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

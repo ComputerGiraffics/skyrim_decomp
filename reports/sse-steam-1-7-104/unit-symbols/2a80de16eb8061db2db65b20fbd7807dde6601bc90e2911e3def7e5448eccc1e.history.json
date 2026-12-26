@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2a80de16eb8061db2db65b20fbd7807dde6601bc90e2911e3def7e5448eccc1e.json",
+  "versions": [
+    {
+      "sha256": "2a80de16eb8061db2db65b20fbd7807dde6601bc90e2911e3def7e5448eccc1e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function236ef0@@YAPEAUInventoryEntryData_236ef0@@PEAUInventoryChanges_236ef0@@I_N@Z",
+        "?HasTemporaryFlag@ExtraDataList_236ef0@@QEAA_NXZ",
+        "?NormalizeExtraLists@InventoryEntryData_236ef0@@QEAAXPEAX_N1@Z",
+        "?IsWorn@ExtraDataList_236ef0@@QEAA_N_N0@Z",
+        "?GetBipedObjectForm@BoundObject_236ef0@@QEAAPEAUBipedForm_236ef0@@XZ",
+        "?FillsBipedSlot@BipedForm_236ef0@@QEBA_NI@Z",
+        "??1ScopedTlsContext_236ef0@@QEAA@XZ",
+        "?g_tlsContext_236ef0@@3IA"
+      ]
+    }
+  ]
+}

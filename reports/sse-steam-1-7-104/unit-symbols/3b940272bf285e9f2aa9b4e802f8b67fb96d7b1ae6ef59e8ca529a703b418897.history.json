@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b940272bf285e9f2aa9b4e802f8b67fb96d7b1ae6ef59e8ca529a703b418897.json",
+  "versions": [
+    {
+      "sha256": "3b940272bf285e9f2aa9b4e802f8b67fb96d7b1ae6ef59e8ca529a703b418897",
+      "base": null,
+      "added": [
+        "__imp___stdio_common_vsprintf",
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?Functionec2e10@@YAHPEAUStaticString_ec2e10@@PEBDPEAD@Z",
+        "__local_stdio_printf_options",
+        "memmove",
+        "?CopyMemory_10c240@@YAHPEAX_KPEBX1@Z"
+      ]
+    }
+  ]
+}

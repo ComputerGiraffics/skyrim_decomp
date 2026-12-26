@@ -288,12 +288,12 @@ class Ctx:
         for path, mark in sorted(paths, key=lambda item: len(item[0]), reverse=True):
             if path and len(path) > 1:
                 variants = {path}
-                if self.windows:
+                if self.windows or self.platform in ('darwin', 'linux'):  # Wine prints backslashes
                     variants.update((path.replace('/', '\\'), path.replace('\\', '/')))
                 variants.update(json.dumps(p)[1:-1] for p in tuple(variants))
                 for variant in sorted(variants, key=len, reverse=True):
                     text = re.sub(re.escape(variant), lambda _m: mark, text,
-                                  flags=re.I if self.windows or self.platform == 'darwin' else 0)
+                                  flags=re.I if self.windows or self.platform in ('darwin', 'linux') else 0)
         return text
 
     def say(self, line):
@@ -930,8 +930,8 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     else:
         repo_files, tool_count, outside = unit_build.classify_includes(opened, root, Path(roots[0]) if roots
                                                                        else Path('/nonexistent-toolchain'))
-    if outside and ctx.platform == 'darwin':
-        outside = fold_case_includes(outside, root, closure, repo_files)
+    if outside and ctx.platform in ('darwin', 'linux'):
+        outside = fold_case_includes(outside, root, closure, repo_files, ctx.platform)
         if roots:
             folded, outside = unit_build.fold_case_toolchain(outside, root, Path(roots[0]))
             tool_count += folded
@@ -953,13 +953,14 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
             'build_record': out_dir / 'build-record.json', 'compiler': flavour}
 
 
-def fold_case_includes(outside, root, closure, repo_files):
+def fold_case_includes(outside, root, closure, repo_files, platform=None):
     """Entries of `outside` that are closure files spelled in another case, moved into repo_files.
 
-    macOS volumes are usually case-insensitive and Wine there may report an opened header in lower
-    case. Only an exact case-insensitive match to a file of the derived closure is accepted, and
-    only when the reported path opens that very file (same device and inode), so a file outside the
-    repository, or a different file whose name merely folds to a closure name, still fails."""
+    macOS volumes are usually case-insensitive and Wine (on macOS or Linux) may report an opened
+    header in lower case. Only an exact case-insensitive match to a file of the derived closure is
+    accepted, and only when the reported path opens that very file (same device and inode) — or,
+    on Linux where the lower-cased path does not exist on a case-sensitive volume, when the exact
+    closure file exists inside the repository."""
     base = str(root).replace('\\', '/')
     if len(base) > 2 and base[1] == ':':
         base = base[2:]
@@ -974,7 +975,9 @@ def fold_case_includes(outside, root, closure, repo_files):
         # let the file system confirm that the original spelling opens that very file.
         folded = posixpath.normpath(path)
         hit = by_lower.get(folded.lower()[len(prefix):]) if folded.lower().startswith(prefix) else None
-        if hit and same_file(path, os.path.join(str(root), hit)):
+        target = os.path.join(str(root), hit) if hit else None
+        if hit and (same_file(path, target)
+                    or ((platform or sys.platform) == 'linux' and not os.path.lexists(path) and os.path.isfile(target))):
             if hit not in repo_files:
                 repo_files.append(hit)
         else:
@@ -2196,7 +2199,7 @@ def install_toolchain(ctx, accept):
 # what it builds, the licence of the packages and the setup flag that accepts it, and the installer under
 # tools/verifier/ (each reads Microsoft's own image) with what it reads and what unpacks it outside Windows.
 VS2015_LICENCE = 'https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'
-# Microsoft gives no web page for these terms: they are on the image the compiler comes from.
+# No web page with these terms was found: they are on the image the compiler comes from.
 VISTA_SDK_LICENCE = ('License/License.htm on https://download.microsoft.com/download/4/2/6/'
                      '42684501-9ec5-43dd-9dfe-c8c9dfa6a66f/6.1.6000.16384.10.WindowsSDK_Vista_Feb2007Update_rtm.DVD.Rel.iso')
 SECOND_TOOLCHAINS = {
@@ -2204,7 +2207,7 @@ SECOND_TOOLCHAINS = {
                         what='the Visual Studio 2015 Update 2 compiler (Havok code)',
                         licence=VS2015_LICENCE, flag='--accept-vs2015-license', installer='vs2015_u2.py'),
     '19.00.23506': dict(alias='vs2015u1', recipe='reconstruction/recipes/msvc-19.00.23506-o2-gs.json',
-                        what='the Visual Studio 2015 Update 1 compiler (code of recorded libraries)',
+                        what='the Visual Studio 2015 Update 1 compiler (code of recorded libraries, some Havok code)',
                         licence=VS2015_LICENCE, flag='--accept-vs2015-license', installer='vs2015_u2.py'),
     '14.00.50727': dict(alias='vs2005', recipe='reconstruction/recipes/msvc-14.00.50727-o1-gs.json',
                         what='the Visual Studio 2005 compiler of the Windows SDK Update for Windows Vista (XAPOBase range)',

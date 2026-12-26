@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/11a1029b52e0f3b6220bb621c4ec8abc48ac23ee060fecd2f4e6e0a2400c28ad.json",
+  "versions": [
+    {
+      "sha256": "11a1029b52e0f3b6220bb621c4ec8abc48ac23ee060fecd2f4e6e0a2400c28ad",
+      "base": null,
+      "added": [
+        "?CurvePoint@Nurbs_cb7b90@@SA?AVPoint@1@HHAEBU?$ArrayView_cb7b90@M@@AEBU?$ArrayView_cb7b90@VPoint@Nurbs_cb7b90@@@@M@Z",
+        "?FindSpan@Nurbs_cb7b90@@CAHHHMAEBU?$ArrayView_cb7b90@M@@@Z",
+        "?BasisFuns@Nurbs_cb7b90@@CAXHMHAEBU?$ArrayView_cb7b90@M@@QEAM@Z",
+        "?Scaled_cb83b0@@YA?AVPoint@Nurbs_cb7b90@@MAEBV12@@Z",
+        "??YPoint@Nurbs_cb7b90@@QEAAAEAV01@AEBV01@@Z"
+      ]
+    }
+  ]
+}

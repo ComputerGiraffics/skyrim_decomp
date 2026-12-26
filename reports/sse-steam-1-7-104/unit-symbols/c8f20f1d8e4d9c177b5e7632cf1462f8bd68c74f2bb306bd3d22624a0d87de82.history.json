@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8f20f1d8e4d9c177b5e7632cf1462f8bd68c74f2bb306bd3d22624a0d87de82.json",
+  "versions": [
+    {
+      "sha256": "c8f20f1d8e4d9c177b5e7632cf1462f8bd68c74f2bb306bd3d22624a0d87de82",
+      "base": null,
+      "added": [
+        "?Functiondf1b40@PoolOwner_df1b40@@QEAAXXZ",
+        "?ResetPhase_df1c30@@YAXPEAVPoolOwner_df1b40@@@Z",
+        "?RemoveNode_df22c0@@YAXPEAVPoolOwner_df1b40@@PEAUActiveEntry_df1b40@@@Z",
+        "?g_heap_df1b40_3275ae0@@3PEAUHeapFree_df1b40@@EA"
+      ]
+    }
+  ]
+}

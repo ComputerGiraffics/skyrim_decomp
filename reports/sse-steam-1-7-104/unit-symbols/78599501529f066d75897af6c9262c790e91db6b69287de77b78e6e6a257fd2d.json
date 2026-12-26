@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__xmm@3f800000000000000000000000000000": {
+      "rva": 25078656,
+      "size": null
+    },
+    "__real@7f7fffff": {
+      "rva": 25089704,
+      "size": null
+    },
+    "?Decode@D3DX_BC6H@DirectX@@QEBAX_NPEAVHDRColorA@2@@Z": {
+      "rva": 17017312,
+      "size": 2212
+    },
+    "?Encode@D3DX_BC6H@DirectX@@QEAAX_NQEBVHDRColorA@2@@Z": {
+      "rva": 17019536,
+      "size": 653
+    },
+    "?MapColorsQuantized@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@QEBVINTColor@2@_KAEBUINTEndPntPair@2@@Z": {
+      "rva": 17021856,
+      "size": 897
+    },
+    "?OptimizeOne@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBVINTColor@2@_KMAEBUINTEndPntPair@2@AEAU52@@Z": {
+      "rva": 17023424,
+      "size": 1375
+    },
+    "?AssignIndices@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBUINTEndPntPair@2@QEA_KQEAM@Z": {
+      "rva": 17026624,
+      "size": 1418
+    },
+    "?QuantizeEndPts@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@PEAUINTEndPntPair@2@@Z": {
+      "rva": 17028048,
+      "size": 791
+    },
+    "?EmitBlock@D3DX_BC6H@DirectX@@AEAAXPEBUEncodeParams@12@QEBUINTEndPntPair@2@QEB_K@Z": {
+      "rva": 17028848,
+      "size": 1068
+    },
+    "?Refine@D3DX_BC6H@DirectX@@AEAAXPEAUEncodeParams@12@@Z": {
+      "rva": 17029936,
+      "size": 797
+    },
+    "?MapColors@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@_K1PEB_K@Z": {
+      "rva": 17031024,
+      "size": 880
+    },
+    "?RoughMSE@D3DX_BC6H@DirectX@@AEBAMPEAUEncodeParams@12@@Z": {
+      "rva": 17031920,
+      "size": 1746
+    },
+    "??0EncodeParams@D3DX_BC6H@DirectX@@QEAA@QEBVHDRColorA@2@_N@Z": {
+      "rva": 17055328,
+      "size": 651
+    },
+    "?ms_aModeToInfo@D3DX_BC6H@DirectX@@0QBHB": {
+      "rva": 27764496,
+      "size": null
+    },
+    "?ms_aDesc@D3DX_BC6H@DirectX@@0QAY0FC@$$CBUModeDescriptor@12@A": {
+      "rva": 27762192,
+      "size": null
+    },
+    "?ms_aInfo@D3DX_BC6H@DirectX@@0QBUModeInfo@12@B": {
+      "rva": 34411792,
+      "size": null
+    },
+    "?SignExtend@INTColor@DirectX@@QEAAAEAV12@AEBVLDRColorA@2@@Z": {
+      "rva": 17069200,
+      "size": null
+    },
+    "?TransformInverse@DirectX@@YAXQEAUINTEndPntPair@1@AEBVLDRColorA@1@_N@Z": {
+      "rva": 17069344,
+      "size": null
+    },
+    "?g_aFixUp@DirectX@@3QAY1EA@2$$CBEA": {
+      "rva": 27767760,
+      "size": null
+    },
+    "?g_aPartitionTable@DirectX@@3QAY1EA@BA@$$CBEA": {
+      "rva": 27764688,
+      "size": null
+    },
+    "?Unquantize@D3DX_BC6H@DirectX@@CAHHE_N@Z": {
+      "rva": 17020336,
+      "size": null
+    },
+    "?g_aWeights4@DirectX@@3QBHB": {
+      "rva": 27762128,
+      "size": null
+    },
+    "?g_aWeights3@DirectX@@3QBHB": {
+      "rva": 27762096,
+      "size": null
+    },
+    "?XMConvertHalfToFloat@PackedVector@DirectX@@YAMG@Z": {
+      "rva": 9474304,
+      "size": null
+    },
+    "?GeneratePaletteQuantized@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@AEBUINTEndPntPair@2@QEAVINTColor@2@@Z": {
+      "rva": 17021328,
+      "size": null
+    },
+    "?PerturbOne@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@QEBVINTColor@2@_KEAEBUINTEndPntPair@2@AEAU52@MH@Z": {
+      "rva": 17022768,
+      "size": null
+    },
+    "?SwapIndices@D3DX_BC6H@DirectX@@CAXPEBUEncodeParams@12@QEAUINTEndPntPair@2@QEA_K@Z": {
+      "rva": 17025744,
+      "size": null
+    },
+    "?EndPointsFit@D3DX_BC6H@DirectX@@CA_NPEBUEncodeParams@12@QEBUINTEndPntPair@2@@Z": {
+      "rva": 17020528,
+      "size": null
+    },
+    "?OptimizeEndPoints@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBMQEBUINTEndPntPair@2@QEAU42@@Z": {
+      "rva": 17024816,
+      "size": null
+    },
+    "?OptimizeRGB@DirectX@@YAMQEBVHDRColorA@1@PEAV21@1_K2PEB_K@Z": {
+      "rva": 17058800,
+      "size": null
+    },
+    "?XMConvertFloatToHalf@PackedVector@DirectX@@YAGM@Z": {
+      "rva": 16864032,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3f800000000000000000000000000000",
+        "rva": "0x17eab80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@7f7fffff",
+        "rva": "0x17ed6a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Decode@D3DX_BC6H@DirectX@@QEBAX_NPEAVHDRColorA@2@@Z",
+        "rva": "0x103a9e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Encode@D3DX_BC6H@DirectX@@QEAAX_NQEBVHDRColorA@2@@Z",
+        "rva": "0x103b290",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MapColorsQuantized@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@QEBVINTColor@2@_KAEBUINTEndPntPair@2@@Z",
+        "rva": "0x103bba0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OptimizeOne@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBVINTColor@2@_KMAEBUINTEndPntPair@2@AEAU52@@Z",
+        "rva": "0x103c1c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AssignIndices@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBUINTEndPntPair@2@QEA_KQEAM@Z",
+        "rva": "0x103ce40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuantizeEndPts@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@PEAUINTEndPntPair@2@@Z",
+        "rva": "0x103d3d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EmitBlock@D3DX_BC6H@DirectX@@AEAAXPEBUEncodeParams@12@QEBUINTEndPntPair@2@QEB_K@Z",
+        "rva": "0x103d6f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Refine@D3DX_BC6H@DirectX@@AEAAXPEAUEncodeParams@12@@Z",
+        "rva": "0x103db30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MapColors@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@_K1PEB_K@Z",
+        "rva": "0x103df70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RoughMSE@D3DX_BC6H@DirectX@@AEBAMPEAUEncodeParams@12@@Z",
+        "rva": "0x103e2f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0EncodeParams@D3DX_BC6H@DirectX@@QEAA@QEBVHDRColorA@2@_N@Z",
+        "rva": "0x1043e60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_aModeToInfo@D3DX_BC6H@DirectX@@0QBHB",
+        "rva": "0x1a7a710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_aDesc@D3DX_BC6H@DirectX@@0QAY0FC@$$CBUModeDescriptor@12@A",
+        "rva": "0x1a79e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_aInfo@D3DX_BC6H@DirectX@@0QBUModeInfo@12@B",
+        "rva": "0x20d1510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SignExtend@INTColor@DirectX@@QEAAAEAV12@AEBVLDRColorA@2@@Z",
+        "rva": "0x1047490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TransformInverse@DirectX@@YAXQEAUINTEndPntPair@1@AEBVLDRColorA@1@_N@Z",
+        "rva": "0x1047520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_aFixUp@DirectX@@3QAY1EA@2$$CBEA",
+        "rva": "0x1a7b3d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_aPartitionTable@DirectX@@3QAY1EA@BA@$$CBEA",
+        "rva": "0x1a7a7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unquantize@D3DX_BC6H@DirectX@@CAHHE_N@Z",
+        "rva": "0x103b5b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_aWeights4@DirectX@@3QBHB",
+        "rva": "0x1a79dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_aWeights3@DirectX@@3QBHB",
+        "rva": "0x1a79db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?XMConvertHalfToFloat@PackedVector@DirectX@@YAMG@Z",
+        "rva": "0x909100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GeneratePaletteQuantized@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@AEBUINTEndPntPair@2@QEAVINTColor@2@@Z",
+        "rva": "0x103b990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PerturbOne@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@QEBVINTColor@2@_KEAEBUINTEndPntPair@2@AEAU52@MH@Z",
+        "rva": "0x103bf30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwapIndices@D3DX_BC6H@DirectX@@CAXPEBUEncodeParams@12@QEAUINTEndPntPair@2@QEA_K@Z",
+        "rva": "0x103cad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EndPointsFit@D3DX_BC6H@DirectX@@CA_NPEBUEncodeParams@12@QEBUINTEndPntPair@2@@Z",
+        "rva": "0x103b670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OptimizeEndPoints@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBMQEBUINTEndPntPair@2@QEAU42@@Z",
+        "rva": "0x103c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OptimizeRGB@DirectX@@YAMQEBVHDRColorA@1@PEAV21@1_K2PEB_K@Z",
+        "rva": "0x1044bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?XMConvertFloatToHalf@PackedVector@DirectX@@YAGM@Z",
+        "rva": "0x1015320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "878fbecfd4282a2c3315f5264fb5247ab896585fc8ad7d0a1af31f0da9f7665b",
+        "object_sha256": "7d47299ca318afaf098fe5a76c3e7e5cceac13e306afedfa9a4e1382ab102267",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -39,6 +39,7 @@
           "reconstruction/bshavok/hkArray.h",
           "reconstruction/bshavok/hkConstraintCinfo.h",
           "reconstruction/bshavok/hkContainerHeapAllocator.h",
+          "reconstruction/bshavok/hkHalf.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkPrismaticConstraintCinfo_1092860.cpp",
           "reconstruction/bshavok/hkPrismaticConstraintCinfo_1092860.h",
@@ -54,18 +55,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
+    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
+    "head_sha": "4a20adc31268102dab6bef7f2aec0eb7fedfb977",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -78,10 +79,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51887779028,
+    "run_id": 51969253625,
     "rva": "0x1092a00",
     "schema": 2,
-    "source_sha256": "2fe0ea9164a282d0f8c6fd0ed80a379b98df8fdfcb9e1776a0a9f4e4dbc03334",
+    "source_sha256": "4827b55142ad2bd527ea866314241a1d04e8eea8285e828e0f66ccf3839ea489",
     "status": "pass",
     "symbols": [
       "?SaveBinary@hkPrismaticConstraintCinfo@@UEAAXAEAVNiStream@@@Z"
@@ -110,14 +111,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "f650948f8849d1af68e4e47e800d1c4073dc8d66363e76e1c5a6ea108d782307",
           "code_sections": 1,
-          "object_sha256": "878fbecfd4282a2c3315f5264fb5247ab896585fc8ad7d0a1af31f0da9f7665b"
+          "object_sha256": "7d47299ca318afaf098fe5a76c3e7e5cceac13e306afedfa9a4e1382ab102267"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +181,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkPrismaticConstraintCinfo_1092860.cpp",
-          "source_revision": "2fe0ea9164a282d0f8c6fd0ed80a379b98df8fdfcb9e1776a0a9f4e4dbc03334"
+          "source_revision": "4827b55142ad2bd527ea866314241a1d04e8eea8285e828e0f66ccf3839ea489"
         },
         "symbol_map_sha256": "7ad9cf266ed6451cc0c3a4b211e7f5be0335070fb73e54470c5d9839cd0aab6a",
         "target": {
@@ -193,7 +194,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkPrismaticConstraintCinfo_1092860.cpp",
-    "digest": "2fe0ea9164a282d0f8c6fd0ed80a379b98df8fdfcb9e1776a0a9f4e4dbc03334",
+    "digest": "4827b55142ad2bd527ea866314241a1d04e8eea8285e828e0f66ccf3839ea489",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -206,6 +207,7 @@
       "reconstruction/bshavok/hkArray.h",
       "reconstruction/bshavok/hkConstraintCinfo.h",
       "reconstruction/bshavok/hkContainerHeapAllocator.h",
+      "reconstruction/bshavok/hkHalf.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkPrismaticConstraintCinfo_1092860.cpp",
       "reconstruction/bshavok/hkPrismaticConstraintCinfo_1092860.h",

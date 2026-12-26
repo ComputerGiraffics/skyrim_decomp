@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/431f2f25d031630b1c3346fbdbfd29b29ea817fa826c3afa0f43d524e63ae0d8.json",
+  "versions": [
+    {
+      "sha256": "431f2f25d031630b1c3346fbdbfd29b29ea817fa826c3afa0f43d524e63ae0d8",
+      "base": null,
+      "added": [
+        "local-gvou67oy-f743hpjd-cgnbwt7m-oahvphn6-lugaadfw-o6ememqu-tvra",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?CreateMembers@BGSCrimeGoldEvent@@KAXXZ",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "?MemberArray_3204348@BGSCrimeGoldEvent@@1V?$BSTArray@VBGSStoryEventMember@@@@A",
+        "?kCrimeGoldEventId_18e6650@@3QBDB",
+        "?kCrimeGoldEventName_18e6658@@3QBDB",
+        "?RegisterEvent_5330a0@@YAIPEAVBGSStoryEventManager@@PEBD1PEAV?$BSTArray@VBGSStoryEventMember@@@@_N@Z",
+        "?uiIndex@BGSCrimeGoldEvent_8df00@@1IA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

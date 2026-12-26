@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fa554f2aec80511e2cc7efb87a0b75e5344ee6f2275d57c2679bce8a01d42693.json",
+  "versions": [
+    {
+      "sha256": "fa554f2aec80511e2cc7efb87a0b75e5344ee6f2275d57c2679bce8a01d42693",
+      "base": null,
+      "added": [
+        "?ApplyAngularImpulse@hkpBoxMotion_b69640@@UEAAXAEBUhkVector4@@@Z"
+      ]
+    }
+  ]
+}

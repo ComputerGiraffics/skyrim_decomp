@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ProcessPairs@BroadphaseHandler_b7f0d0@@QEAAXPEAUEnv_b7f0d0@@@Z": {
+      "rva": 12054736,
+      "size": 289
+    },
+    "?CollectPairs_b7f0d0@@YAXPEAXPEAUPairArray_b7f0d0@@@Z": {
+      "rva": 12597360,
+      "size": null
+    },
+    "?gAllocator_b7f0d0@@3VAllocator_b7f0d0@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ProcessPairs@BroadphaseHandler_b7f0d0@@QEAAXPEAUEnv_b7f0d0@@@Z",
+        "rva": "0xb7f0d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectPairs_b7f0d0@@YAXPEAXPEAUPairArray_b7f0d0@@@Z",
+        "rva": "0xc03870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gAllocator_b7f0d0@@3VAllocator_b7f0d0@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

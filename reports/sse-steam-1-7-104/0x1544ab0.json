@@ -27,21 +27,23 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "857cb923d6747d73d6f201c703835209643dd55dffa59ecfbfef4ba87f3140d5",
+        "object_sha256": "9e1d663e3823dfd3e6bc1623a1e76a6d9bff850db045dc81c20dfa48212ce826",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/AbstractHeap_cebe70.h",
           "reconstruction/bsshader/BSImagespaceShader_1544ab0.cpp",
           "reconstruction/bsshader/BSImagespaceShader_1544ab0.h",
           "reconstruction/bsshader/BSImagespaceShader_1565090.h",
           "reconstruction/bsshader/Renderer_1008c40.h",
           "reconstruction/bsshader/ShaderTargetPass_1540fc0.h",
-          "reconstruction/gamebryo/nimain/NiPoint3.h"
+          "reconstruction/gamebryo/nimain/NiPoint3.h",
+          "reconstruction/unmapped/support/FreeFunction_10149a0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "e4437446b07a9473449051872a231756cfbfbc8d",
+    "base_sha": "a5c6c3abb6b9d8521c66cc844cbe93720517e680",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "8781939d64879837f718342f8aef331fcccf48c4",
+    "head_sha": "e8731f7c2d821942816cddf8dea79e7f959da945",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51895630393,
+    "run_id": 51970617961,
     "rva": "0x1544ab0",
     "schema": 2,
-    "source_sha256": "3a3c66ad2b8e4d3609b84c4e029b51034e9283cd1690da1a0e982de404d14363",
+    "source_sha256": "90690c4dcd35dea3d864ac4144dc5f65efe3e13dcb7150b83545ed9c5f8b7bb5",
     "status": "pass",
     "symbols": [
       "?Function1544ab0@SnowPass_1544ab0@@QEAAHHH@Z"
@@ -104,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "f24faf3ea6e8d947187ba5ff353034bcb49bf5f710d4cf5c99d7c3261ef6669a",
           "code_sections": 1,
-          "object_sha256": "857cb923d6747d73d6f201c703835209643dd55dffa59ecfbfef4ba87f3140d5"
+          "object_sha256": "9e1d663e3823dfd3e6bc1623a1e76a6d9bff850db045dc81c20dfa48212ce826"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSImagespaceShader_1544ab0.cpp",
-          "source_revision": "3a3c66ad2b8e4d3609b84c4e029b51034e9283cd1690da1a0e982de404d14363"
+          "source_revision": "90690c4dcd35dea3d864ac4144dc5f65efe3e13dcb7150b83545ed9c5f8b7bb5"
         },
         "symbol_map_sha256": "8a305ea97b15f992433b5cb431bbe832a04fd37140e67b3c44951a30b174a9ae",
         "target": {
@@ -183,15 +185,17 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSImagespaceShader_1544ab0.cpp",
-    "digest": "3a3c66ad2b8e4d3609b84c4e029b51034e9283cd1690da1a0e982de404d14363",
+    "digest": "90690c4dcd35dea3d864ac4144dc5f65efe3e13dcb7150b83545ed9c5f8b7bb5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/AbstractHeap_cebe70.h",
       "reconstruction/bsshader/BSImagespaceShader_1544ab0.cpp",
       "reconstruction/bsshader/BSImagespaceShader_1544ab0.h",
       "reconstruction/bsshader/BSImagespaceShader_1565090.h",
       "reconstruction/bsshader/Renderer_1008c40.h",
       "reconstruction/bsshader/ShaderTargetPass_1540fc0.h",
-      "reconstruction/gamebryo/nimain/NiPoint3.h"
+      "reconstruction/gamebryo/nimain/NiPoint3.h",
+      "reconstruction/unmapped/support/FreeFunction_10149a0.h"
     ]
   },
   "submitter": "bencorbin91",

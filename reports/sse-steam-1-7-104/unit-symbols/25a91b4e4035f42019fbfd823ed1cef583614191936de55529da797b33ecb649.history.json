@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/25a91b4e4035f42019fbfd823ed1cef583614191936de55529da797b33ecb649.json",
+  "versions": [
+    {
+      "sha256": "25a91b4e4035f42019fbfd823ed1cef583614191936de55529da797b33ecb649",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?SwapRotationTrack@@YAXEHHAEAPEAE@Z",
+        "?g_alignments1a15d80@@3QBHB",
+        "?Functionc50260@@YAXHPEAX@Z",
+        "?g_sizes1a15d98@@3QBHB"
+      ]
+    }
+  ]
+}

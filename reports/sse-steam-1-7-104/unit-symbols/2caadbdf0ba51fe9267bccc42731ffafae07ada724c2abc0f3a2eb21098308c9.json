@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?sub_1409B8EA0@SkyrimSpeechRecognition@@QEAAXXZ": {
+      "rva": 10907632,
+      "size": 172
+    },
+    "?g_player3230778@@3PEAVActor@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?g_actorEquipManager31a42f8@@3PEAVActorEquipManager@@EA": {
+      "rva": 52052728,
+      "size": null
+    },
+    "?EquipShout@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESShout@@@Z": {
+      "rva": 7194064,
+      "size": null
+    },
+    "?GetVoiceEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ": {
+      "rva": 3734112,
+      "size": null
+    },
+    "?EquipSpell@ActorEquipManager@@QEAAXPEAVActor@@PEAVSpellItem@@PEAVBGSEquipSlot@@@Z": {
+      "rva": 7193840,
+      "size": null
+    },
+    "?EquipShout@ActorEquipManager@@QEAAXPEAX0@Z": {
+      "rva": 7196176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?sub_1409B8EA0@SkyrimSpeechRecognition@@QEAAXXZ",
+        "rva": "0xa66ff0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVActor@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_actorEquipManager31a42f8@@3PEAVActorEquipManager@@EA",
+        "rva": "0x31a42f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EquipShout@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESShout@@@Z",
+        "rva": "0x6dc5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetVoiceEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "rva": "0x38fa60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EquipSpell@ActorEquipManager@@QEAAXPEAVActor@@PEAVSpellItem@@PEAVBGSEquipSlot@@@Z",
+        "rva": "0x6dc4f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EquipShout@ActorEquipManager@@QEAAXPEAX0@Z",
+        "rva": "0x6dce10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

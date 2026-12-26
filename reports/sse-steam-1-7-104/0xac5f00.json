@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "35f378d913c793df9f4abd2c5209a90fd65037523c26a3e39652ca09c031c4f0",
+        "object_sha256": "c77092f228865c89956b1d3888ae2a3f94619d860539b60cc21dc0929ad402b7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkArray.h",
@@ -33,6 +33,7 @@
           "reconstruction/bshavok/hkBool.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkReferencedObject.h",
+          "reconstruction/bshavok/hkString.h",
           "reconstruction/bshavok/hkSubString.h",
           "reconstruction/bshavok/hkTrackerArrayLayoutHandler_ac5f00.cpp",
           "reconstruction/bshavok/hkTrackerArrayLayoutHandler_ac5f00.h",
@@ -44,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
+    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
+    "head_sha": "4a20adc31268102dab6bef7f2aec0eb7fedfb977",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +69,10 @@
     "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51889973957,
+    "run_id": 51969253625,
     "rva": "0xac5f00",
     "schema": 2,
-    "source_sha256": "35598a6c6fe6714aa02abc70e55ab49814c913d350b167049ed00f8f06eae579",
+    "source_sha256": "e5c7e8c906deedcff1ba034c08c847d64e3aa9eb76ffabead952642f0d8d53e2",
     "status": "pass",
     "symbols": [
       "?AppendBlocks@hkTrackerArrayLayoutHandler@@UEAAXAEBVhkTrackerTypeLayout@@AEAVhkTrackerLayoutCalculator@@PEAXPEBXAEAU?$hkTrackerArray@UhkTrackerBlock@@@@@Z"
@@ -100,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "516c4750059092c6bde208f033ceab63a37925f6d516e1e18a7e58a356bf5e6a",
           "code_sections": 1,
-          "object_sha256": "35f378d913c793df9f4abd2c5209a90fd65037523c26a3e39652ca09c031c4f0"
+          "object_sha256": "c77092f228865c89956b1d3888ae2a3f94619d860539b60cc21dc0929ad402b7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkTrackerArrayLayoutHandler_ac5f00.cpp",
-          "source_revision": "35598a6c6fe6714aa02abc70e55ab49814c913d350b167049ed00f8f06eae579"
+          "source_revision": "e5c7e8c906deedcff1ba034c08c847d64e3aa9eb76ffabead952642f0d8d53e2"
         },
         "symbol_map_sha256": "fc18d8144a44cb7de6df874d3d140427665f5b506edac70a6758383be1ded2a3",
         "target": {
@@ -182,7 +183,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkTrackerArrayLayoutHandler_ac5f00.cpp",
-    "digest": "35598a6c6fe6714aa02abc70e55ab49814c913d350b167049ed00f8f06eae579",
+    "digest": "e5c7e8c906deedcff1ba034c08c847d64e3aa9eb76ffabead952642f0d8d53e2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkArray.h",
@@ -190,6 +191,7 @@
       "reconstruction/bshavok/hkBool.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkReferencedObject.h",
+      "reconstruction/bshavok/hkString.h",
       "reconstruction/bshavok/hkSubString.h",
       "reconstruction/bshavok/hkTrackerArrayLayoutHandler_ac5f00.cpp",
       "reconstruction/bshavok/hkTrackerArrayLayoutHandler_ac5f00.h",

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/82f55e37dcd2035f4c2120ad189f982d3393fee23ebe250e41d001c471f83aff.json",
+  "versions": [
+    {
+      "sha256": "82f55e37dcd2035f4c2120ad189f982d3393fee23ebe250e41d001c471f83aff",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function2dbbe0@@YAIPEBURefSet_2dbbe0@@AEBUVisitor_2dbbe0@@@Z",
+        "?g_registry_2dbbe0@@3PEAURegistry_2dbbe0@@EA",
+        "?Notify_296720@Registry_2dbbe0@@QEAAXPEAUObjectRef_2dbbe0@@@Z",
+        "?g_worldState_2dbbe0@@3PEAUWorldState_2dbbe0@@EA",
+        "?GetActiveCell_1a2610@WorldState_2dbbe0@@QEAAPEAXXZ",
+        "?GetWorldSpace_2f3e00@ObjectRef_2dbbe0@@QEAAPEAUWorldSpace_2dbbe0@@XZ",
+        "?GetTerrainManager_30db20@WorldSpace_2dbbe0@@QEAAPEAUTerrainManager_2dbbe0@@XZ",
+        "?AddRef_516740@TerrainManager_2dbbe0@@QEAAXPEAUObjectRef_2dbbe0@@@Z",
+        "??1RefPtr_2dbbe0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

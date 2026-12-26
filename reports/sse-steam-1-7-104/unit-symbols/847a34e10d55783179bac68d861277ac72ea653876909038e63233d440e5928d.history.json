@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/847a34e10d55783179bac68d861277ac72ea653876909038e63233d440e5928d.json",
+  "versions": [
+    {
+      "sha256": "847a34e10d55783179bac68d861277ac72ea653876909038e63233d440e5928d",
+      "base": null,
+      "added": [
+        "?Functionddb830@Ownerddb830@@SAXPEAV1@@Z",
+        "FixedArgumentTargetd78540",
+        "?ReadUInt@Streamddb830@@QEAAII@Z",
+        "?Invoked78530@FixedArgumentContinuation@@SAXPEAX@Z"
+      ]
+    }
+  ]
+}

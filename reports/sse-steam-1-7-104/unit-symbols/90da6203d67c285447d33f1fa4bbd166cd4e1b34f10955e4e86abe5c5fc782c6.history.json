@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90da6203d67c285447d33f1fa4bbd166cd4e1b34f10955e4e86abe5c5fc782c6.json",
+  "versions": [
+    {
+      "sha256": "90da6203d67c285447d33f1fa4bbd166cd4e1b34f10955e4e86abe5c5fc782c6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?_Generate3DMipsBoxFilter@DirectX@@YAH_K0AEBVScratchImage@1@@Z",
+        "?_Setup3DMips@DirectX@@YAHPEBUImage@1@_K1AEAVScratchImage@1@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+        "?_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z",
+        "?g_boxScale3D@DirectX@@3UXMVECTORF32@1@B",
+        "?_StoreScanline@DirectX@@YA_NPEAX_KW4DXGI_FORMAT@@PEBT__m128@@1@Z",
+        "?g_boxScale@DirectX@@3UXMVECTORF32@1@B",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1?$unique_ptr@$$BY0A@T__m128@@Ualigned_deleter@DirectX@@@std@@QEAA@XZ",
+        "?Initialize3D@ScratchImage@DirectX@@QEAAHW4DXGI_FORMAT@@_K111@Z",
+        "?Copy@CheckedCopy1033d30@@SAHPEAX_KPEBX1@Z",
+        "?Release@ScratchImage@DirectX@@QEAAXXZ"
+      ]
+    }
+  ]
+}

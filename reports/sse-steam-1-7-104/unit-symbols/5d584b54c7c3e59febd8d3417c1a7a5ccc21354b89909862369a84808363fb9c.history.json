@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5d584b54c7c3e59febd8d3417c1a7a5ccc21354b89909862369a84808363fb9c.json",
+  "versions": [
+    {
+      "sha256": "5d584b54c7c3e59febd8d3417c1a7a5ccc21354b89909862369a84808363fb9c",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?Functioncf9030@Ownercf9030@@QEAAXPEAVHeapCallbackcf9030@@@Z"
+      ]
+    }
+  ]
+}

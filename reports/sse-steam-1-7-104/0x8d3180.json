@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b3021aa72912bb66b526e495196688aacdd37a83569429bc17df80f54aa8b561",
+        "object_sha256": "53b297b629ce492e4bcc5f02abf6f7f4d196a015aa08c6c8b0e45f7c8372c5c8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "622b9dc2aaf111b39851b00be45324edd400ab83",
+    "base_sha": "4b283e024cd8be9bf5f925db83a47de6812c9d9f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "10d2840d701b293b5087a2ed6b1c3e7b418b79c7",
+    "head_sha": "7de2762f3386b189dae7dabc9fc022745868bcd2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51818412238,
+    "run_id": 51978398071,
     "rva": "0x8d3180",
     "schema": 2,
-    "source_sha256": "07ddeef9535281f6e2102ea22a4783f717adda3aa8737a122bfd05208f371add",
+    "source_sha256": "e3e9ca3f0cd23b97d33f711ddbb1ead28f8087aa31d0d50a35f8cb769ee9e527",
     "status": "pass",
     "symbols": [
       "?Function8d3180@CombatBehaviorContextCover@@QEBA_NXZ"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "f21c68070f54977917dea7ab55b5d904480a5518addda919b5a82ab4662039c0",
           "code_sections": 5,
-          "object_sha256": "b3021aa72912bb66b526e495196688aacdd37a83569429bc17df80f54aa8b561"
+          "object_sha256": "53b297b629ce492e4bcc5f02abf6f7f4d196a015aa08c6c8b0e45f7c8372c5c8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -205,7 +205,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatBehaviorContextCover_8d3180.cpp",
-          "source_revision": "07ddeef9535281f6e2102ea22a4783f717adda3aa8737a122bfd05208f371add"
+          "source_revision": "e3e9ca3f0cd23b97d33f711ddbb1ead28f8087aa31d0d50a35f8cb769ee9e527"
         },
         "symbol_map_sha256": "0c353b5c276d0fd43d98caa9410a89d467e2177f69db2c1e5ed481ed6a0c6099",
         "target": {
@@ -218,7 +218,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorContextCover_8d3180.cpp",
-    "digest": "07ddeef9535281f6e2102ea22a4783f717adda3aa8737a122bfd05208f371add",
+    "digest": "e3e9ca3f0cd23b97d33f711ddbb1ead28f8087aa31d0d50a35f8cb769ee9e527",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",

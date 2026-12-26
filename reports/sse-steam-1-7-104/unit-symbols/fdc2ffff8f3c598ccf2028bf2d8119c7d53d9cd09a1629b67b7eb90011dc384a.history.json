@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fdc2ffff8f3c598ccf2028bf2d8119c7d53d9cd09a1629b67b7eb90011dc384a.json",
+  "versions": [
+    {
+      "sha256": "fdc2ffff8f3c598ccf2028bf2d8119c7d53d9cd09a1629b67b7eb90011dc384a",
+      "base": null,
+      "added": [
+        "?AddKey@GFxInputQueue_d41d10@@QEAAXGEI_NEE@Z"
+      ]
+    }
+  ]
+}

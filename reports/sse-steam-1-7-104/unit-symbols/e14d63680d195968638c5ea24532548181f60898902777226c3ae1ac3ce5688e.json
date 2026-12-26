@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione6b270@@YAPEAUImage_e6b270@@PEBDPEAUDecoderFactory_e6b270@@PEAUMemoryHeap_e6b270@@@Z": {
+      "rva": 15118960,
+      "size": 340
+    },
+    "??0GString_e6b270@@QEAA@PEBD@Z": {
+      "rva": 13617248,
+      "size": null
+    },
+    "??0SysFile_e6b270@@QEAA@AEBUGString_e6b270@@HH@Z": {
+      "rva": 15318336,
+      "size": null
+    },
+    "?g_globalHeap_e6b270@@3PEAUMemoryHeap_e6b270@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?IsValid@SysFile_e6b270@@QEAA_NXZ": {
+      "rva": 15319328,
+      "size": null
+    },
+    "?CreateImage_e6b270@@YAPEAUImage_e6b270@@IIIPEAUMemoryHeap_e6b270@@@Z": {
+      "rva": 15114960,
+      "size": null
+    },
+    "?Release@Image_e6b270@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    },
+    "?Release@FileInner_e6b270@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    },
+    "??1GRefCountImplCore_e6b270@@QEAA@XZ": {
+      "rva": 13578496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione6b270@@YAPEAUImage_e6b270@@PEBDPEAUDecoderFactory_e6b270@@PEAUMemoryHeap_e6b270@@@Z",
+        "rva": "0xe6b270",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GString_e6b270@@QEAA@PEBD@Z",
+        "rva": "0xcfc860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SysFile_e6b270@@QEAA@AEBUGString_e6b270@@HH@Z",
+        "rva": "0xe9bd40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_e6b270@@3PEAUMemoryHeap_e6b270@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValid@SysFile_e6b270@@QEAA_NXZ",
+        "rva": "0xe9c120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateImage_e6b270@@YAPEAUImage_e6b270@@IIIPEAUMemoryHeap_e6b270@@@Z",
+        "rva": "0xe6a2d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@Image_e6b270@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@FileInner_e6b270@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GRefCountImplCore_e6b270@@QEAA@XZ",
+        "rva": "0xcf3100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

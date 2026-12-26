@@ -26,23 +26,26 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "054eab96efa4dde793c64590b9b92f1de8a8d43ef353aafd9d7023655c66b477",
+        "object_sha256": "41360a1ded6cb6e5de0cb524411c577f7bd3c0c50c839a90bd653077f16d587d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/skyrim_shared/audio/BGSVoiceType_3aee10.h",
+          "reconstruction/skyrim_shared/audio/Owner532f30.h",
           "reconstruction/skyrim_shared/forms/TESGlobal_340b80.h",
           "reconstruction/skyrim_shared/quest/BGSActorHelloEvent_8e760.cpp",
           "reconstruction/skyrim_shared/quest/BGSActorHelloEvent_8e760.h",
           "reconstruction/skyrim_shared/quest/BGSStoryEventAutoRegister.h",
           "reconstruction/skyrim_shared/quest/BGSStoryEventManager_36dc90.h",
           "reconstruction/skyrim_shared/quest/TESQuest_3d0220.h",
+          "reconstruction/unmapped/leaves/Unk5331e0_5331e0.h",
           "reconstruction/unmapped/support/BGSKillActorEvent_530140.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "45d579de02509ce5852243f13672af39d505093d",
+    "base_sha": "082fff50441aa584f014ddb92767d27df310a125",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +56,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6773a81fb2b2c33fc0c1f1369dfa2f90bbaa634f",
+    "head_sha": "bd7948047128d77e5f168a2a51eabb1ce52cb3ca",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +69,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51900218635,
+    "run_id": 51981467875,
     "rva": "0x8e760",
     "schema": 2,
-    "source_sha256": "7b46cba1264b32da53bbf63dfa2f7ab53cd72c40971bfaa6df6985c46806243a",
+    "source_sha256": "f33ce9bf37d710aa4acd845f1fa48d38816d4647c5b2e590d8f8c3fba475c607",
     "status": "pass",
     "symbols": [
       "??__ERegisterBGSActorHelloEvent@@YAXXZ"
@@ -85,7 +88,7 @@
     "unit": "reconstruction/skyrim_shared/quest/BGSActorHelloEvent_8e760.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-sonnet-5-6",
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
   "function_id": "sse-steam-1-7-104-0x8e760",
   "match_record_schema": 3,
   "notes": [
@@ -105,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "cc7ef627ac61e7ffc7c7332acba8ca66d4344922404518c26d1d39e89f78058b",
           "code_sections": 5,
-          "object_sha256": "054eab96efa4dde793c64590b9b92f1de8a8d43ef353aafd9d7023655c66b477"
+          "object_sha256": "41360a1ded6cb6e5de0cb524411c577f7bd3c0c50c839a90bd653077f16d587d"
         },
         "comparator": {
           "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
@@ -172,13 +175,13 @@
           "internal_identity": {
             "entry_offset": 0,
             "identity_schema": 1,
-            "map_key": "local-pq75upm3-jqyx4oa5-5mnrvjgs-n7657wgg-2tzosyzw-4e7jbxms-n3ta",
-            "object_sha256": "054eab96efa4dde793c64590b9b92f1de8a8d43ef353aafd9d7023655c66b477",
+            "map_key": "local-k7hrehhk-4wy7av2t-euhbt74p-2kgryxxp-r4j6e6p7-ofdqmm7x-yqkq",
+            "object_sha256": "41360a1ded6cb6e5de0cb524411c577f7bd3c0c50c839a90bd653077f16d587d",
             "section_name": ".text$di",
             "section_number": 17,
             "source_digest_method": "tu-sha256-v1",
             "source_path": "reconstruction/skyrim_shared/quest/BGSActorHelloEvent_8e760.cpp",
-            "source_revision": "7b46cba1264b32da53bbf63dfa2f7ab53cd72c40971bfaa6df6985c46806243a",
+            "source_revision": "f33ce9bf37d710aa4acd845f1fa48d38816d4647c5b2e590d8f8c3fba475c607",
             "storage_class": 3,
             "symbol_type": 32
           },
@@ -207,9 +210,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/BGSActorHelloEvent_8e760.cpp",
-          "source_revision": "7b46cba1264b32da53bbf63dfa2f7ab53cd72c40971bfaa6df6985c46806243a"
+          "source_revision": "f33ce9bf37d710aa4acd845f1fa48d38816d4647c5b2e590d8f8c3fba475c607"
         },
-        "symbol_map_sha256": "832328d8bcae0ee3c10ebda1b1c5ab854369c8031cceeea374f00cdda3ec2d1e",
+        "symbol_map_sha256": "c2fae237d22b33e6834ef0a5dbc3d2c7d47b5be2813c1587a87530539a59cd39",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -220,23 +223,26 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/BGSActorHelloEvent_8e760.cpp",
-    "digest": "7b46cba1264b32da53bbf63dfa2f7ab53cd72c40971bfaa6df6985c46806243a",
+    "digest": "f33ce9bf37d710aa4acd845f1fa48d38816d4647c5b2e590d8f8c3fba475c607",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/skyrim_shared/audio/BGSVoiceType_3aee10.h",
+      "reconstruction/skyrim_shared/audio/Owner532f30.h",
       "reconstruction/skyrim_shared/forms/TESGlobal_340b80.h",
       "reconstruction/skyrim_shared/quest/BGSActorHelloEvent_8e760.cpp",
       "reconstruction/skyrim_shared/quest/BGSActorHelloEvent_8e760.h",
       "reconstruction/skyrim_shared/quest/BGSStoryEventAutoRegister.h",
       "reconstruction/skyrim_shared/quest/BGSStoryEventManager_36dc90.h",
       "reconstruction/skyrim_shared/quest/TESQuest_3d0220.h",
+      "reconstruction/unmapped/leaves/Unk5331e0_5331e0.h",
       "reconstruction/unmapped/support/BGSKillActorEvent_530140.h"
     ]
   },
   "submitter": "schmuck176",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/832328d8bcae0ee3c10ebda1b1c5ab854369c8031cceeea374f00cdda3ec2d1e.json",
-    "sha256": "832328d8bcae0ee3c10ebda1b1c5ab854369c8031cceeea374f00cdda3ec2d1e"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c2fae237d22b33e6834ef0a5dbc3d2c7d47b5be2813c1587a87530539a59cd39.json",
+    "sha256": "c2fae237d22b33e6834ef0a5dbc3d2c7d47b5be2813c1587a87530539a59cd39"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

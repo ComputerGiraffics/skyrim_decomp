@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_toupper": {
+      "rva": 24941056,
+      "size": null
+    },
+    "__imp_tolower": {
+      "rva": 24941048,
+      "size": null
+    },
+    "?Functionce2240@@YAIAEAIPEBDH@Z": {
+      "rva": 13509184,
+      "size": 251
+    },
+    "g_table1a21be0": {
+      "rva": 27401184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_toupper",
+        "rva": "0x17c9200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_tolower",
+        "rva": "0x17c91f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionce2240@@YAIAEAIPEBDH@Z",
+        "rva": "0xce2240",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "g_table1a21be0",
+        "rva": "0x1a21be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

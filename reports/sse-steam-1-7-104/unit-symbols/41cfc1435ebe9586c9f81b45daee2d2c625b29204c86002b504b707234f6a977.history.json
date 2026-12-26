@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/41cfc1435ebe9586c9f81b45daee2d2c625b29204c86002b504b707234f6a977.json",
+  "versions": [
+    {
+      "sha256": "41cfc1435ebe9586c9f81b45daee2d2c625b29204c86002b504b707234f6a977",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSIOStreamTraits@@QEAA@AEBV?$BSTSmartPointer@VStream@BSResource@@@@_N@Z",
+        "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

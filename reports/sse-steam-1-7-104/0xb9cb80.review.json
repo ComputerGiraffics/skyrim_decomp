@@ -10,12 +10,12 @@
   "review_date": "2026-12-26",
   "review_kind": "full",
   "review_record_schema": 3,
-  "review_sha256": "1cf00d6d779fa7d4908910847a63a422d66e1275f4c53f1a9e96808ae94a25aa",
-  "review_task_id": "pr-bot-5152-50fde3b2",
-  "reviewer_model": "claude-sonnet-5-6",
+  "review_sha256": "aceb0af6a030fefdb1a83b0c8e741ff3a63688212c272205a2515b8312037b9a",
+  "review_task_id": "pr-bot-5402-dab6c06f",
+  "reviewer_model": "gemini-4-neon-high",
   "rva": 12176256,
   "size": 587,
-  "source_digest": "bfc5515adc31faf880af52a3d566140f430866eea49cebcd406b4c073a73609c",
+  "source_digest": "695f6e51bc4b825d4090407f733bcf4984418e46d0c66ec444a9cda13ae7ad92",
   "source_digest_method": "tu-sha256-v2",
   "verdict": "approve"
 }

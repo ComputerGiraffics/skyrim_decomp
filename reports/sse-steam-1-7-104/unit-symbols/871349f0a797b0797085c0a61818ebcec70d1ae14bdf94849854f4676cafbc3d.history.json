@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/871349f0a797b0797085c0a61818ebcec70d1ae14bdf94849854f4676cafbc3d.json",
+  "versions": [
+    {
+      "sha256": "871349f0a797b0797085c0a61818ebcec70d1ae14bdf94849854f4676cafbc3d",
+      "base": null,
+      "added": [
+        "__real@3ff0000000000000",
+        "?Function3312e0@@YA_NPEAUForm_3312e0@@PEAX1AEAN@Z",
+        "?g_player_3312e0@@3PEAUActor_3312e0@@EA",
+        "?GetFactionRank_1dd650@ActorBaseData_3312e0@@QEBACPEAUFaction_3312e0@@_N@Z",
+        "?g_consoleLog_3312e0@@3PEAUConsoleLog_3312e0@@EA",
+        "?g_fmt_3312e0@@3QBDB",
+        "?Print@ConsoleLog_3312e0@@QEAAXPEBDZZ",
+        "?g_consoleMode_3312e0@@3_NA"
+      ]
+    }
+  ]
+}

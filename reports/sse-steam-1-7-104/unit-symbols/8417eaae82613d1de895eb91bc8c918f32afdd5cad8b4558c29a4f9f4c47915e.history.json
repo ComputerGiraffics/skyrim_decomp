@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8417eaae82613d1de895eb91bc8c918f32afdd5cad8b4558c29a4f9f4c47915e.json",
+  "versions": [
+    {
+      "sha256": "8417eaae82613d1de895eb91bc8c918f32afdd5cad8b4558c29a4f9f4c47915e",
+      "base": null,
+      "added": [
+        "?Function494fc0@BGSProcedureWanderExecState_494fc0@@UEAAXXZ",
+        "?Get449860@StatePools@@SAPEAV1@XZ",
+        "?Find461a70@StatePools@@QEAAPEAVStatePool@@AEBQEBX@Z"
+      ]
+    }
+  ]
+}

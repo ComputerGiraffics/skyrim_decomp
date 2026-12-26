@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d37a0fc50667ece215993fd4779629a27ce74fb7464afc7b2f07894ec387d4df.json",
+  "versions": [
+    {
+      "sha256": "d37a0fc50667ece215993fd4779629a27ce74fb7464afc7b2f07894ec387d4df",
+      "base": null,
+      "added": [
+        "?LockTranslations@@YAXAEAUhkaSkeleton@@UhkBool@@@Z",
+        "?HasValidBones@@YA?AUhkBool@@AEBUhkaSkeleton@@AEBUBoneList_bf2cf0@@@Z"
+      ]
+    }
+  ]
+}

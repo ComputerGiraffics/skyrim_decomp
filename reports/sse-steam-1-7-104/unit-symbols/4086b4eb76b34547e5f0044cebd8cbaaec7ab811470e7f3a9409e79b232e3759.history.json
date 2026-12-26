@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4086b4eb76b34547e5f0044cebd8cbaaec7ab811470e7f3a9409e79b232e3759.json",
+  "versions": [
+    {
+      "sha256": "4086b4eb76b34547e5f0044cebd8cbaaec7ab811470e7f3a9409e79b232e3759",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ReleaseEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BGSBttDB@@V?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVBGSDistantTreeBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBttDB@@V?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@@BSResource@@@2@I@Z",
+        "?Function50a8a0@@YA_NPEAX0@Z",
+        "?g_tombstone20b3350@@3IA",
+        "??1TableB50f770@@QEAA@XZ",
+        "??1TableA50f770@@QEAA@XZ",
+        "?Free@ArrayMemory50f770@@QEAAXXZ",
+        "??1ArraySize50f770@@QEAA@XZ",
+        "??1ArrayMemory50f770@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Function50f110@@YAXPEAX0I@Z"
+      ]
+    }
+  ]
+}

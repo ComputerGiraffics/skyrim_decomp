@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b90776510185496a6b570031bee87e751e492ab8f3e3b4bed6e82ce242a49e22.json",
+  "versions": [
+    {
+      "sha256": "b90776510185496a6b570031bee87e751e492ab8f3e3b4bed6e82ce242a49e22",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?SetSurfaceVelocity_b87160@@YAXPEAVContactMgr_b87160@@PEAXAEAVConstraintOwner_b87160@@AEBUVec4_b87160@@@Z",
+        "?gMonitorStreamSlot_b87160@@3IA",
+        "?gTimerBegin_b87160@@3QBDB",
+        "?gSignMask_b87160@@3T__m128@@B",
+        "?FindModifier@ConstraintInstance_b87160@@QEAAPEAUModifierAtom_b87160@@I@Z",
+        "?gMemoryRouterSlot_b87160@@3IA",
+        "?AddModifier@ConstraintInstance_b87160@@QEAAXAEAVConstraintOwner_b87160@@PEAUModifierAtom_b87160@@@Z",
+        "?gTimerEnd_b87160@@3QBDB"
+      ]
+    }
+  ]
+}

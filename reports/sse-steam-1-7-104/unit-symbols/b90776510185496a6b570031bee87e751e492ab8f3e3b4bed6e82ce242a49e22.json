@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?SetSurfaceVelocity_b87160@@YAXPEAVContactMgr_b87160@@PEAXAEAVConstraintOwner_b87160@@AEBUVec4_b87160@@@Z": {
+      "rva": 12087648,
+      "size": 302
+    },
+    "?gMonitorStreamSlot_b87160@@3IA": {
+      "rva": 52799712,
+      "size": null
+    },
+    "?gTimerBegin_b87160@@3QBDB": {
+      "rva": 27223208,
+      "size": null
+    },
+    "?gSignMask_b87160@@3T__m128@@B": {
+      "rva": 25578912,
+      "size": null
+    },
+    "?FindModifier@ConstraintInstance_b87160@@QEAAPEAUModifierAtom_b87160@@I@Z": {
+      "rva": 12071536,
+      "size": null
+    },
+    "?gMemoryRouterSlot_b87160@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?AddModifier@ConstraintInstance_b87160@@QEAAXAEAVConstraintOwner_b87160@@PEAUModifierAtom_b87160@@@Z": {
+      "rva": 12070672,
+      "size": null
+    },
+    "?gTimerEnd_b87160@@3QBDB": {
+      "rva": 27003328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSurfaceVelocity_b87160@@YAXPEAVContactMgr_b87160@@PEAXAEAVConstraintOwner_b87160@@AEBUVec4_b87160@@@Z",
+        "rva": "0xb87160",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMonitorStreamSlot_b87160@@3IA",
+        "rva": "0x325a8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTimerBegin_b87160@@3QBDB",
+        "rva": "0x19f64a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gSignMask_b87160@@3T__m128@@B",
+        "rva": "0x1864da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindModifier@ConstraintInstance_b87160@@QEAAPEAUModifierAtom_b87160@@I@Z",
+        "rva": "0xb83270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMemoryRouterSlot_b87160@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddModifier@ConstraintInstance_b87160@@QEAAXAEAVConstraintOwner_b87160@@PEAUModifierAtom_b87160@@@Z",
+        "rva": "0xb82f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTimerEnd_b87160@@3QBDB",
+        "rva": "0x19c09c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

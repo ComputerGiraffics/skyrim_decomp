@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@ff7fffff": {
+      "rva": 25117256,
+      "size": null
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Update@NiControllerSequence_f573e0@@QEAAXM_N@Z": {
+      "rva": 16085984,
+      "size": 972
+    },
+    "?SetState@NiControllerSequence_f573e0@@QEAAXW4AnimState@1@@Z": {
+      "rva": 16103136,
+      "size": null
+    },
+    "?FindCorrespondingMorphFrame@NiControllerSequence_f573e0@@QEAAMPEAV1@M@Z": {
+      "rva": 16091120,
+      "size": null
+    },
+    "?ComputeScaledTime@NiControllerSequence_f573e0@@QEAAMM_N@Z": {
+      "rva": 16091776,
+      "size": null
+    },
+    "?Update@BSAnimNoteListener_f573e0@@QEAAXPEAVBSAnimNote_f573e0@@@Z": {
+      "rva": 16164384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@ff7fffff",
+        "rva": "0x17f4248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@NiControllerSequence_f573e0@@QEAAXM_N@Z",
+        "rva": "0xf573e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetState@NiControllerSequence_f573e0@@QEAAXW4AnimState@1@@Z",
+        "rva": "0xf5b6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindCorrespondingMorphFrame@NiControllerSequence_f573e0@@QEAAMPEAV1@M@Z",
+        "rva": "0xf587f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeScaledTime@NiControllerSequence_f573e0@@QEAAMM_N@Z",
+        "rva": "0xf58a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@BSAnimNoteListener_f573e0@@QEAAXPEAVBSAnimNote_f573e0@@@Z",
+        "rva": "0xf6a620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

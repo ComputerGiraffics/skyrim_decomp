@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5dbf5a4cb6725ffed71f252657e983e6f1aa37e4850ef90d917d2a58029f69a2.json",
+  "versions": [
+    {
+      "sha256": "5dbf5a4cb6725ffed71f252657e983e6f1aa37e4850ef90d917d2a58029f69a2",
+      "base": null,
+      "added": [
+        "local-ceb6hqp5-sfjcw3hu-qcyasi7g-e3bmup25-mfs4duct-xrcu4ja5-ozla",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?CreateMembers@BGSAddToPlayerInventoryEvent@@KAXXZ",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "?MemberArray_3204150@BGSAddToPlayerInventoryEvent@@1V?$BSTArray@VBGSStoryEventMember@@@@A",
+        "?kPlayerAddItemEventId_18e6490@@3QBDB",
+        "?kPlayerAddItemEventName_18e6498@@3QBDB",
+        "?RegisterEvent_5330a0@@YAIPEAVBGSStoryEventManager@@PEBD1PEAV?$BSTArray@VBGSStoryEventMember@@@@_N@Z",
+        "?uiIndex@BGSAddToPlayerInventoryEvent_8d990@@1IA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8aff4dcd41c1212f4bca8fcce368d587d5b18c7ec0281636eb1e5743e844fc01",
+        "object_sha256": "f4f7670c2be0a64134f74d233e48c6a91864b7ccf4b37650c107390459c93575",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSmallBlockAllocator_cea540.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6f12746f211c60968b144252b94520afd3e63054",
+    "base_sha": "082fff50441aa584f014ddb92767d27df310a125",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "830b242b093a0b95e2c7aaef6fdb951ebd99a0fd",
+    "head_sha": "bd7948047128d77e5f168a2a51eabb1ce52cb3ca",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51860685980,
+    "run_id": 51981467875,
     "rva": "0x594070",
     "schema": 2,
-    "source_sha256": "784e7a3f2060490265e01995062b8b80cf65ef52c73c9f508d18d732326b46e8",
+    "source_sha256": "f35340050da0a98ae9f5076524b96c993129d44b06ae8b717c6d42d750a01c5d",
     "status": "pass",
     "symbols": [
       "?Function594070@Owner593320@@QEAA_NV?$shared_ptr@UModListRequestResponse@BNETRequester@@@std@@@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "7759a5f60592de465a5f450faab99d6f6b007b756a04005c9d0f693a224aa210",
           "code_sections": 5,
-          "object_sha256": "8aff4dcd41c1212f4bca8fcce368d587d5b18c7ec0281636eb1e5743e844fc01"
+          "object_sha256": "f4f7670c2be0a64134f74d233e48c6a91864b7ccf4b37650c107390459c93575"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -205,7 +205,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Owner593320_593320.cpp",
-          "source_revision": "784e7a3f2060490265e01995062b8b80cf65ef52c73c9f508d18d732326b46e8"
+          "source_revision": "f35340050da0a98ae9f5076524b96c993129d44b06ae8b717c6d42d750a01c5d"
         },
         "symbol_map_sha256": "14eb03f6eab860505ed83f8b7e04d7696c18cc7a18b079401f95971a8bb5c639",
         "target": {
@@ -218,7 +218,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Owner593320_593320.cpp",
-    "digest": "784e7a3f2060490265e01995062b8b80cf65ef52c73c9f508d18d732326b46e8",
+    "digest": "f35340050da0a98ae9f5076524b96c993129d44b06ae8b717c6d42d750a01c5d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSmallBlockAllocator_cea540.h",

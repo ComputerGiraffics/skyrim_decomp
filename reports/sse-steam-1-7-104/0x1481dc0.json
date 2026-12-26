@@ -26,23 +26,24 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "87ae6f6ba80ac711dbb4cab2d2d6a558a60a3cd15dec6d9b4e7a829bb71b46d2",
+        "object_sha256": "c64eebdd41b9481b7a79e8f6444f9a63aa2f11f2812b9aec5fbf238fe0a32450",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSThread_ce3fe0.h",
           "reconstruction/bsmain/AsyncOperationProxy_1290ca0.h",
           "reconstruction/unmapped/support/Buffer1461830.h",
+          "reconstruction/unmapped/support/Counted3351408.h",
           "reconstruction/unmapped/support/FreeFunction_13052c0.h",
           "reconstruction/unmapped/support/FreeFunction_130a840.h",
           "reconstruction/unmapped/support/FreeFunction_14261c0.h",
-          "reconstruction/unmapped/support/Obj1303dd0.h",
+          "reconstruction/unmapped/support/InstanceCounted.h",
+          "reconstruction/unmapped/support/InstanceCounted_1386850.h",
           "reconstruction/unmapped/support/Obj1479b50.h",
           "reconstruction/unmapped/support/Object130a390.h",
           "reconstruction/unmapped/support/Object1479b90.h",
           "reconstruction/unmapped/support/Object1481dc0.cpp",
           "reconstruction/unmapped/support/Object1481dc0.h",
           "reconstruction/unmapped/support/Owner1386b48.h",
-          "reconstruction/unmapped/support/Owner1386cc0.h",
           "reconstruction/unmapped/support/StdAllocator.h",
           "reconstruction/unmapped/support/UniquePtr.h"
         ]
@@ -50,7 +51,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a5b8667da7ea81b319dca843c2c5a7d0d7f476fb",
+    "base_sha": "4aead29e5afb4bb36a4d0b2ff1da04e1a0cbf60e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -61,7 +62,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "2e2aed98af670d7ddceec9ef04674ec8d22b2a35",
+    "head_sha": "4cace8d326480823212dcaad5c308c317cd94dec",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +75,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51865812828,
+    "run_id": 51951851396,
     "rva": "0x1481dc0",
     "schema": 2,
-    "source_sha256": "7063a6e38b42b88dbdabb2c0b14b6cf613eac14fdb35c1371537aa0563e0b3d6",
+    "source_sha256": "a4fa5fdc1e313f5fdfe44f9904e1af918f0550ca566e46466e2c43d44d6a8316",
     "status": "pass",
     "symbols": [
       "??1Object1481dc0@@UEAA@XZ"
@@ -113,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "f415e44ed306b819b228537cfcf076e8d6ea038ede2c19a877deb44481b07903",
           "code_sections": 1,
-          "object_sha256": "87ae6f6ba80ac711dbb4cab2d2d6a558a60a3cd15dec6d9b4e7a829bb71b46d2"
+          "object_sha256": "c64eebdd41b9481b7a79e8f6444f9a63aa2f11f2812b9aec5fbf238fe0a32450"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Object1481dc0.cpp",
-          "source_revision": "7063a6e38b42b88dbdabb2c0b14b6cf613eac14fdb35c1371537aa0563e0b3d6"
+          "source_revision": "a4fa5fdc1e313f5fdfe44f9904e1af918f0550ca566e46466e2c43d44d6a8316"
         },
         "symbol_map_sha256": "64b71bbbb969fd653eb406a70a7d1dcadb29b513724474b2096cf01429279e85",
         "target": {
@@ -205,23 +206,24 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Object1481dc0.cpp",
-    "digest": "7063a6e38b42b88dbdabb2c0b14b6cf613eac14fdb35c1371537aa0563e0b3d6",
+    "digest": "a4fa5fdc1e313f5fdfe44f9904e1af918f0550ca566e46466e2c43d44d6a8316",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSThread_ce3fe0.h",
       "reconstruction/bsmain/AsyncOperationProxy_1290ca0.h",
       "reconstruction/unmapped/support/Buffer1461830.h",
+      "reconstruction/unmapped/support/Counted3351408.h",
       "reconstruction/unmapped/support/FreeFunction_13052c0.h",
       "reconstruction/unmapped/support/FreeFunction_130a840.h",
       "reconstruction/unmapped/support/FreeFunction_14261c0.h",
-      "reconstruction/unmapped/support/Obj1303dd0.h",
+      "reconstruction/unmapped/support/InstanceCounted.h",
+      "reconstruction/unmapped/support/InstanceCounted_1386850.h",
       "reconstruction/unmapped/support/Obj1479b50.h",
       "reconstruction/unmapped/support/Object130a390.h",
       "reconstruction/unmapped/support/Object1479b90.h",
       "reconstruction/unmapped/support/Object1481dc0.cpp",
       "reconstruction/unmapped/support/Object1481dc0.h",
       "reconstruction/unmapped/support/Owner1386b48.h",
-      "reconstruction/unmapped/support/Owner1386cc0.h",
       "reconstruction/unmapped/support/StdAllocator.h",
       "reconstruction/unmapped/support/UniquePtr.h"
     ]
