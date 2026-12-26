@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e3b89aad3cdac6928a96f73a83fa6c1b9ad87d768e35b5d6a7b4ad7911d78e1f.json",
+  "versions": [
+    {
+      "sha256": "e3b89aad3cdac6928a96f73a83fa6c1b9ad87d768e35b5d6a7b4ad7911d78e1f",
+      "base": null,
+      "added": [
+        "__real@c1b80000",
+        "__real@c3fa8000",
+        "__real@42700000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?OpenBookMenu@BookMenu_907290@@SAXAEBVBSString@@PEBVExtraDataList_907290@@PEAVTESObjectREFR_907290@@PEAVTESObjectBOOK_907290@@AEBVNiPoint3@@AEBUNiMatrix3@@M_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetLanguageState_159dfc0@@YAPEAVLanguageState_159e110@@XZ",
+        "?ResolveLanguage@LanguageState_159e110@@QEAAIXZ",
+        "?g_isSpecialNote3255c48@@3_NA",
+        "??_C@_00CNPNBAHC@@",
+        "?g_bookText3255c58@@3VBSString@@A",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "?GetExtraTextDisplayData@ExtraDataList_907290@@QEBAPEBVExtraTextDisplayData@@XZ",
+        "?g_bookExtraData3255c30@@3PEBVExtraTextDisplayData@@EB",
+        "?g_bookExtraList3255c38@@3PEBVExtraDataList_907290@@EB",
+        "?g_book3255c40@@3PEAVTESObjectBOOK_907290@@EA",
+        "?CreateRefHandle@TESObjectREFR_907290@@QEAA?AV?$BSPointerHandle@VTESObjectREFR_907290@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR_907290@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR_907290@@@@AEAV?$NiPointer@VTESObjectREFR_907290@@@@@Z",
+        "?g_bookRef3255c68@@3V?$NiPointer@VTESObjectREFR_907290@@@@A",
+        "?g_bookPosition3255c70@@3VNiPoint3@@A",
+        "?g_bookRotation3255c80@@3UNiMatrix3@@A",
+        "?g_bookScale20ba7a0@@3MA",
+        "?liveInstance@?$BSTSingletonSDM@VInterfaceStrings@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVInterfaceStrings@@EA",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue_907290@@EA",
+        "?AddMessage@UIMessageQueue_907290@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "?g_playerRef3230778@@3PEAVTESObjectREFR_907290@@EA",
+        "?Read@TESObjectBOOK_907290@@QEAA_NPEAVTESObjectREFR_907290@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR_907290@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR_907290@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
