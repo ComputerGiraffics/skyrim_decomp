@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7093021e77eb96b2b081d2781fca96012e07f66a06e0391bed83cf7f2b549616.json",
+  "versions": [
+    {
+      "sha256": "7093021e77eb96b2b081d2781fca96012e07f66a06e0391bed83cf7f2b549616",
+      "base": null,
+      "added": [
+        "?Assign@BGSPackageDataBool@@UEAAXPEAVIPackageData@@@Z",
+        "??_R0?AVBGSPackageDataBool@@@8",
+        "??_R0?AVIPackageData@@@8",
+        "__RTDynamicCast"
+      ]
+    }
+  ]
+}
