@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and community declarations; sibling source f4_decomp, only named by the origin check).
+// Source exposure: mixed (pinned image listing and community declarations; CrashLogger PDB names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // 0x9e27f0 RE::SkyrimVM::RegisterEventSinks
 // CI hash: 0x9e27f0 ?RegisterEventSinks@SkyrimVM@RE@@QEAAXXZ

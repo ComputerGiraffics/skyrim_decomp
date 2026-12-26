@@ -40,7 +40,9 @@ private:
 
 void ReportMissingEventName();
 
-// A script event name. A null name is reported; the compiler drops that check here, because each name is a fixed array.
+// A script event name. The target closes an unwind region between making the string and registering its destructor, so the
+// constructor did something after the base was made; an empty body leaves no such region. That it was a report of a null name,
+// which the compiler drops for these fixed arrays, is a guess shared with the merged script event units (SkyrimVM_9db370.h).
 class ScriptEventName :
     public BSFixedString
 {

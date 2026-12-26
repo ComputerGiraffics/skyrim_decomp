@@ -1,6 +1,6 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp: one adapted constructor, otherwise only named by the origin check).
 // Code origin: original reconstruction using the pinned image and labelled declarations, but for the constructor of TypeInfo.
-// Adapted bodies: TypeInfo::TypeInfo from momusdigital/f4_decomp@ac7151ed f4blk_142790000_4_f4.cpp:215, by way of bsscript/IFuncCallQuery_14dd760.h; no other is known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0)
+// Adapted bodies: TypeInfo::TypeInfo from momusdigital/f4_decomp@ac7151ed f4blk_142790000_4_f4.cpp:215, by way of bsscript/IFuncCallQuery_14dd760.h; BSSpinLock::Unlock has the branches of the community body; no other is known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0)
 //   and Variable::~Variable (one call to its clean-up member) as similar to powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp (GPL-3.0); the unit was drafted from the pinned image listing, and no reuse of either body is known.
 // TypeInfo, TypeInfo::RawType, kNone, varType, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // rawType, data and the constructor of TypeInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bsscript/IFuncCallQuery_14dd760.h
@@ -42,6 +42,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f90000_2_f4_mbsscraparray-bstarray.cpp:68 resembles BSTArray::DestructItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c93000.cpp:190 resembles BSTArray::MoveItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_d_o2.cpp:592 resembles BSTBinaryHeap::PushImpl (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSSpinLock::Lock, kFastSpinThreshold: from bscore/BSSpinLock.h, labelled there
 // BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); same branches as the community body, as in bscore/BSSpinLock.h
 // PlayerCharacter, PlayerCharacter::IsInTransition, gPlayerCharacter, ReadPerformanceCounter, HandlePolicy::ProcessDeferredReleases, ZeroFunctionArguments, IVirtualMachine::FormatAndPostMessage, IVirtualMachine::Update: GUESS(low)
 #pragma once
@@ -185,7 +186,9 @@ private:
 
 void ReportMissingEventName();
 
-// A script event name. A null name is reported; the compiler drops that check here, because each name is a fixed array.
+// A script event name. The target closes an unwind region between making the string and registering its destructor, so the
+// constructor did something after the base was made; an empty body leaves no such region. That it was a report of a null name,
+// which the compiler drops for these fixed arrays, is a guess shared with the merged script event units (SkyrimVM_9db370.h).
 class ScriptEventName :
     public BSFixedString
 {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and community declarations; sibling source f4_decomp, only named by the origin check).
+// Source exposure: mixed (pinned image listing and community declarations; CrashLogger PDB names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, ScriptEventSourceHolder, GetSingleton, BSTEventSink, BSTEventSource, AddEventSink, IFreezeQuery, IStackCallbackSaveInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); known TES event names

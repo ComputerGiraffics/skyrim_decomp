@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; sibling source f4_decomp, only named by the origin check).
+// Source exposure: mixed (community headers; the pinned image listing; the permitted sibling source fo4-private; sibling source f4_decomp, only named by the origin check).
 // Sibling source: fo4-private@1b765c70 src/Shared/AI/BGSAIGuardUtils.cpp:44
 // CheckSuspicionsVsFormList, CheckSuspicionsVsForm: SIBLING(fo4-private@1b765c70, author-permission)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

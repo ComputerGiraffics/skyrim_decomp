@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_158e3b0.h"
 
-// Return the static shader name string corresponding to the technique kind index.
+// Guess: return the static shader name string corresponding to the technique kind index.
 const char* Function158e3b0(std::uint32_t kind)
 {
     switch (kind)

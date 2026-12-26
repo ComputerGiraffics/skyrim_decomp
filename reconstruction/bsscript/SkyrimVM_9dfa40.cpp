@@ -2,7 +2,7 @@
 // Code origin: original reconstruction; names as labelled in the header.
 // 0x9dfa40 SkyrimVM::ProcessEvent
 // CI hash: 0x9dfa40 ?ProcessEvent@SkyrimVM@@UEAAIPEBUTESTrackedStatsEvent@@PEAV?$BSTEventSource@UTESTrackedStatsEvent@@@@@Z
-// Adapted bodies: none
+// Adapted bodies: none in this file; those of the header are named there
 #include "SkyrimVM_9dfa40.h"
 
 // Tells every script registered for tracked statistics that one has changed.

@@ -13,6 +13,7 @@ bool TESObjectREFR::Function30fe40(TESObjectREFR* a_ref)
 {
     bool isKind = false;
     if (a_ref && a_ref->data.objectReference) {
+        // The form type is compared as an unsigned number.
         switch (static_cast<std::uint32_t>(a_ref->data.objectReference->formType)) {
         case static_cast<std::uint32_t>(FormType::Sound):
         case static_cast<std::uint32_t>(FormType::Activator):

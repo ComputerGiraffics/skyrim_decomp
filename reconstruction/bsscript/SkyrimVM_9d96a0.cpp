@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9d96a0 SkyrimVM::RegisterForUpdateGameTime
 // CI hash: 0x9d96a0 ?RegisterForUpdateGameTime@SkyrimVM@@QEAAXM_KW4UpdateType@@@Z
-// Adapted bodies: none
+// Adapted bodies: none in this file; those of the header are named there
 #include "SkyrimVM_9d96a0.h"
 
 // Queues or reschedules a game-time OnUpdate event for a script handle.

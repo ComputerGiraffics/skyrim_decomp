@@ -4,7 +4,7 @@
 // Base form: local stand-ins (no ancestor has a shared header).
 // DualValueModifierEffect, DualValueModifierEffect::IsCausingHealthDamage, DualValueModifierEffect::SaveGame, DualValueModifierEffect::LoadGame, DualValueModifierEffect::~DualValueModifierEffect, DualValueModifierEffect::ModifyActorValue, DualValueModifierEffect::GetAdditionalActorValue, DualValueModifierEffect::GetSecondaryAVWeight, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, ActiveEffect::EvaluateConditions, ActiveEffect::IsCausingHealthDamage, ActiveEffect::SetLocation, ActiveEffect::SaveGame, ActiveEffect::LoadGame, ActiveEffect::FinishLoadGame, ActiveEffect::Revert, ActiveEffect::Compare, ActiveEffect::HandleEvent, ActiveEffect::SwitchAttachedRoot, ActiveEffect::HandleQueuedStart, ActiveEffect::ShouldDispelOnDeath, ActiveEffect::GetAllowMultipleCastingSourceStacking, ActiveEffect::ClearTargetImpl, ActiveEffect::~ActiveEffect, ActiveEffect::Start, ActiveEffect::Finish, ActiveEffect::CanFinish, ActiveEffect::CheckCustomSkillUseConditions, ActiveEffect::GetCustomSkillUseMagnitudeMultiplier, ValueModifierEffect::OnAdd, ValueModifierEffect::Update, ValueModifierEffect::IsCausingHealthDamage, ValueModifierEffect::GetAllowMultipleCastingSourceStacking, ValueModifierEffect::ClearTargetImpl, ValueModifierEffect::~ValueModifierEffect, ValueModifierEffect::Start, ValueModifierEffect::Finish, ValueModifierEffect::CheckCustomSkillUseConditions, ValueModifierEffect::GetCustomSkillUseMagnitudeMultiplier, ValueModifierEffect::SetActorValue, ValueModifierEffect::ShouldModifyOnStart, ValueModifierEffect::ModifyOnStart, ValueModifierEffect::ShouldModifyOnUpdate, ValueModifierEffect::ModifyOnUpdate, ValueModifierEffect::ShouldModifyOnFinish, ValueModifierEffect::ModifyOnFinish, ValueModifierEffect::ModifyActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect, ValueModifierEffect, BGSSaveFormBuffer, BGSLoadFormBuffer, Actor, MagicTarget, TESObjectREFR, NiPoint3, BSFixedString, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DualValueModifierEffect::ReadFromStream_140548AC0: CRASHLOGGER_PDB(59818@2026.10.24)
+// DualValueModifierEffect::LoadGame is the slot that holds 0x5c6950; the CrashLogger PDB calls that function ReadFromStream: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown08, unknown90, unknown9C: GUESS(low)
 #pragma once
 
@@ -94,12 +94,11 @@ class DualValueModifierEffect : public ValueModifierEffect
 public:
     virtual bool IsCausingHealthDamage() ;  // 06
     virtual void SaveGame(BGSSaveFormBuffer* a_buf) ;  // 08
-    virtual void LoadGame(BGSLoadFormBuffer* a_buf) ;  // 09
+    virtual void LoadGame(BGSLoadFormBuffer* a_buf) ;  // 09, compared: 0x5c6950
     virtual ~DualValueModifierEffect();  // 13
     virtual void ModifyActorValue(Actor* a_actor, float a_value, ActorValue a_actorValue) ;  // 20
     virtual ActorValue GetAdditionalActorValue() const;  // 21
     virtual float GetSecondaryAVWeight() const;  // 22
-    void ReadFromStream_140548AC0(BGSLoadFormBuffer* a_buf);  // compared: 0x5c6950
 
     float secondaryAVWeight;      // 98
     std::uint32_t unknown9C;      // 9C

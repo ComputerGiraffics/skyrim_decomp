@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis
+// Source exposure: mixed (binary-analysis; a CrashLogger PDB name; a sibling-derived type through the included header)
 // Code origin: original; pinned-image observations, inferred ownership
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/o2-fpfast.json

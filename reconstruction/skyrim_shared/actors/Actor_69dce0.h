@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling source f4_decomp, only named by the origin check).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::DeselectSpell, Actor::GetBoundMin_1405CE8A0, Actor::GetBoundMax_1405CE980, Actor::InitItemImpl, Actor::OwnerIsNPC, TESObjectREFR::GetBoundMin_1402947D0, TESObjectREFR::GetBoundMax_1402948D0, TESObjectREFR::InitItemImpl, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
