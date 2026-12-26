@@ -1,13 +1,13 @@
-// Source exposure: mixed (the pinned image listing; what is labelled there in the included reconstruction/std/FileSortRecord_a73e60.h and, by way of it, bscore/BSTArray_a73e60.h and bscore/BSFixedString_eb1040.h, among it CrashLogger PDB names, community declarations of CommonLibSSE-NG and the sibling body of BSTArray::Add, fo4-private@1b765c70; declarations of unmapped/support/FreeFunction_a6e040.h, labelled there; of which no text stands in this file).
+// Source exposure: mixed (the pinned image listing; what is labelled there in the included reconstruction/std/FileSortRecord_a73e60.h and, by way of it, bscore/BSTArray_a73e60.h and bscore/BSFixedString_eb1040.h, among it CrashLogger PDB names, community declarations of CommonLibSSE-NG and the sibling body of BSTArray::Add, fo4-private@1b765c70; declarations of unmapped/support/FreeFunction_a6e040.h, labelled there; the merged bodies of unmapped/support/FreeFunction_a6de20.cpp and FreeFunction_a6e040.cpp).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: mixed: the two record members named on the Adapted bodies line are adapted from merged units; the rest follows the pinned image listing.
+// Code origin: mixed: the two record members defined in the unit are adapted from merged units; the rest follows the pinned image listing.
 // 0xa70840 std::_Insertion_sort_unchecked<>
 // CI hash: 0xa70840 ??$_Insertion_sort_unchecked@PEAUFileSortRecord@@USortByFile_a73e60@@@std@@YAPEAUFileSortRecord@@PEAU1@QEAU1@USortByFile_a73e60@@@Z
 // 0xa73490 std::_Pop_heap_hole_by_index<>
 // CI hash: 0xa73490 ??$_Pop_heap_hole_by_index@PEAUFileSortRecord@@U1@USortByFile_a73e60@@@std@@YAXPEAUFileSortRecord@@_J1$$QEAU1@USortByFile_a73e60@@@Z
 // 0xa739a0 std::_Push_heap_by_index<>
 // CI hash: 0xa739a0 ??$_Push_heap_by_index@PEAUFileSortRecord@@U1@USortByFile_a73e60@@@std@@YAXPEAUFileSortRecord@@_J1$$QEAU1@USortByFile_a73e60@@@Z
-// Labels: FileSortRecord_a70840.h.
+// Labels: in the header of this unit.
 // Adapted bodies: FileSortRecord::operator= from unmapped/support/FreeFunction_a6de20.cpp and FileSortRecord::GetFile from unmapped/support/FreeFunction_a6e040.cpp (both CC0-1.0); the included bscore/BSTArray_a73e60.h has one more and names it.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 #include "FileSortRecord_a70840.h"
@@ -32,8 +32,8 @@ inline SortNumber_a73e60& SortNumber_a73e60::operator=(const SortNumber_a73e60& 
 }
 
 // Copies a record except for its last flag.
-// The accepted body stands in unmapped/support/FreeFunction_a6de20.cpp (0xa6de20) and is compared there, not here.
 // NOTE: original leaves unk78 as it was.
+// Not compared here: the accepted body stands in unmapped/support/FreeFunction_a6de20.cpp (0xa6de20) and is compared there.
 FileSortRecord& FileSortRecord::operator=(const FileSortRecord& a_other)
 {
     head = a_other.head;
@@ -46,7 +46,7 @@ FileSortRecord& FileSortRecord::operator=(const FileSortRecord& a_other)
 }
 
 // The first file name that the check accepts, or an empty text.
-// The accepted body stands in unmapped/support/FreeFunction_a6e040.cpp (0xa6e040) and is compared there, not here.
+// Not compared here: the accepted body stands in unmapped/support/FreeFunction_a6e040.cpp (0xa6e040) and is compared there.
 const char* FileSortRecord::GetFile() const
 {
     for (std::uint32_t i = 0; i < files.QSize(); ++i) {
