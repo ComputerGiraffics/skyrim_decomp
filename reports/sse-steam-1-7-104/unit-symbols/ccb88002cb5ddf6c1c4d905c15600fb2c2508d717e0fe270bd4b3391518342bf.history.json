@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ccb88002cb5ddf6c1c4d905c15600fb2c2508d717e0fe270bd4b3391518342bf.json",
+  "versions": [
+    {
+      "sha256": "ccb88002cb5ddf6c1c4d905c15600fb2c2508d717e0fe270bd4b3391518342bf",
+      "base": null,
+      "added": [
+        "?ProcessPairs@BroadphaseHandler_b7f0d0@@QEAAXPEAUEnv_b7f0d0@@@Z",
+        "?CollectPairs_b7f0d0@@YAXPEAXPEAUPairArray_b7f0d0@@@Z",
+        "?gAllocator_b7f0d0@@3VAllocator_b7f0d0@@A"
+      ]
+    }
+  ]
+}

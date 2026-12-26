@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b371f7a4c99f618284d4dee9aadacf47adf02eea54bdeb103f8d4a7613fad3e6.json",
+  "versions": [
+    {
+      "sha256": "b371f7a4c99f618284d4dee9aadacf47adf02eea54bdeb103f8d4a7613fad3e6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0Owner14e2d20@@QEAA@XZ",
+        "?ObjectDefaultName@@YAAEBUObjectString@@XZ",
+        "??0ObjectString@@QEAA@AEBU0@@Z",
+        "??0?$ScrapTableOwner@UTag14e2a80@@@@QEAA@XZ",
+        "?Sentinel@?$ScrapTable@UTagFirst14e2d20@@@@0QBEB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@I@Z",
+        "??0?$ScrapTableOwner@UTag14e2b00@@@@QEAA@XZ",
+        "?Sentinel@?$ScrapTable@UTagSecond14e2d20@@@@0QBEB",
+        "??0?$ScrapTableOwner@UTag14e2c00@@@@QEAA@XZ",
+        "?Sentinel@?$ScrapTable@UTagThird14e2d20@@@@0QBEB",
+        "?Sentinel@?$ScrapTable@UTagFourth14e2d20@@@@0QBEB",
+        "??1ObjectName@@QEAA@XZ",
+        "??1Obj3404c0@@QEAA@XZ",
+        "??1?$ScrapTableOwner@UTag14e2a80@@@@QEAA@XZ",
+        "??1Handle14e2d20@@QEAA@XZ",
+        "??1?$ScrapTableOwner@UTagFirst14e2d20@@@@QEAA@XZ",
+        "??1?$ScrapTableOwner@UTag14e2b00@@@@QEAA@XZ",
+        "??1?$ScrapTableOwner@UTagSecond14e2d20@@@@QEAA@XZ",
+        "??1?$ScrapTableOwner@UTag14e2c00@@@@QEAA@XZ",
+        "??1?$ScrapTableOwner@UTagThird14e2d20@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

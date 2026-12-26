@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?findOrInsertKey@?$ScatteredMapac4e90@UAddressHash@@@@QEAA_J_K0@Z": {
+      "rva": 11292304,
+      "size": 177
+    },
+    "?findOrInsertKey@?$ScatteredMapac4e90@UNumberHash@@@@QEAA_J_K0@Z": {
+      "rva": 11292496,
+      "size": 164
+    },
+    "?Resize@?$ScatteredMapac5af0@UAddressHash@@@@QEAAXH@Z": {
+      "rva": 11295472,
+      "size": null
+    },
+    "?Resize@?$ScatteredMapac5af0@UNumberHash@@@@QEAAXH@Z": {
+      "rva": 11295712,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?findOrInsertKey@?$ScatteredMapac4e90@UAddressHash@@@@QEAA_J_K0@Z",
+        "rva": "0xac4e90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?findOrInsertKey@?$ScatteredMapac4e90@UNumberHash@@@@QEAA_J_K0@Z",
+        "rva": "0xac4f50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Resize@?$ScatteredMapac5af0@UAddressHash@@@@QEAAXH@Z",
+        "rva": "0xac5af0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Resize@?$ScatteredMapac5af0@UNumberHash@@@@QEAAXH@Z",
+        "rva": "0xac5be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

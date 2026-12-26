@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3ed73cb81fe91915d0cd9fc74b42553c75f3d1686da31e3596c22c167ef36fde.json",
+  "versions": [
+    {
+      "sha256": "3ed73cb81fe91915d0cd9fc74b42553c75f3d1686da31e3596c22c167ef36fde",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??GetSingleton@BGSStoryEventManager@@SAPEAV2@XZ@4HA",
+        "?singleton@?1??GetSingleton@BGSStoryEventManager@@SAPEAV2@XZ@4V2@A",
+        "_Init_thread_header",
+        "??0BGSStoryEventManager@@QEAA@XZ",
+        "??__Fsingleton@?1??GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "??1BGSStoryEventManager@@QEAA@XZ"
+      ]
+    }
+  ]
+}

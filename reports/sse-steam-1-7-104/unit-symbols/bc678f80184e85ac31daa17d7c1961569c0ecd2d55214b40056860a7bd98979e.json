@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?_CompressBC@DirectX@@YAHAEBUImage@1@0IM_N@Z": {
+      "rva": 16942336,
+      "size": 1129
+    },
+    "?BitsPerPixel@DirectX@@YA_KW4DXGI_FORMAT@@@Z": {
+      "rva": 16908976,
+      "size": null
+    },
+    "?D3DXEncodeBC2@DirectX@@YAXPEAEPEBT__m128@@I@Z": {
+      "rva": 16993696,
+      "size": null
+    },
+    "?D3DXEncodeBC3@DirectX@@YAXPEAEPEBT__m128@@I@Z": {
+      "rva": 16994752,
+      "size": null
+    },
+    "?D3DXEncodeBC4U@DirectX@@YAXPEAEPEBT__m128@@I@Z": {
+      "rva": 17010128,
+      "size": null
+    },
+    "?D3DXEncodeBC4S@DirectX@@YAXPEAEPEBT__m128@@I@Z": {
+      "rva": 17010368,
+      "size": null
+    },
+    "?D3DXEncodeBC5U@DirectX@@YAXPEAEPEBT__m128@@I@Z": {
+      "rva": 17010608,
+      "size": null
+    },
+    "?D3DXEncodeBC5S@DirectX@@YAXPEAEPEBT__m128@@I@Z": {
+      "rva": 17011040,
+      "size": null
+    },
+    "?D3DXEncodeBC6HU@DirectX@@YAXPEAEPEBT__m128@@I@Z": {
+      "rva": 17055280,
+      "size": null
+    },
+    "?Function1043e40@@YAXPEAX0@Z": {
+      "rva": 17055296,
+      "size": null
+    },
+    "?D3DXEncodeBC7@DirectX@@YAXPEAEPEBT__m128@@I@Z": {
+      "rva": 17055312,
+      "size": null
+    },
+    "?_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z": {
+      "rva": 16959952,
+      "size": null
+    },
+    "?_ConvertScanline@DirectX@@YAXPEAT__m128@@_KW4DXGI_FORMAT@@2I@Z": {
+      "rva": 16974112,
+      "size": null
+    },
+    "?D3DXEncodeBC1@DirectX@@YAXPEAEPEBT__m128@@MI@Z": {
+      "rva": 16991632,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_CompressBC@DirectX@@YAHAEBUImage@1@0IM_N@Z",
+        "rva": "0x1028500",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BitsPerPixel@DirectX@@YA_KW4DXGI_FORMAT@@@Z",
+        "rva": "0x10202b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXEncodeBC2@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "rva": "0x1034da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXEncodeBC3@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "rva": "0x10351c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXEncodeBC4U@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "rva": "0x1038dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXEncodeBC4S@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "rva": "0x1038ec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXEncodeBC5U@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "rva": "0x1038fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXEncodeBC5S@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "rva": "0x1039160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXEncodeBC6HU@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "rva": "0x1043e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1043e40@@YAXPEAX0@Z",
+        "rva": "0x1043e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXEncodeBC7@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "rva": "0x1043e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z",
+        "rva": "0x102c9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_ConvertScanline@DirectX@@YAXPEAT__m128@@_KW4DXGI_FORMAT@@2I@Z",
+        "rva": "0x1030120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXEncodeBC1@DirectX@@YAXPEAEPEBT__m128@@MI@Z",
+        "rva": "0x1034590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

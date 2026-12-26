@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bc678f80184e85ac31daa17d7c1961569c0ecd2d55214b40056860a7bd98979e.json",
+  "versions": [
+    {
+      "sha256": "bc678f80184e85ac31daa17d7c1961569c0ecd2d55214b40056860a7bd98979e",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?_CompressBC@DirectX@@YAHAEBUImage@1@0IM_N@Z",
+        "?BitsPerPixel@DirectX@@YA_KW4DXGI_FORMAT@@@Z",
+        "?D3DXEncodeBC2@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "?D3DXEncodeBC3@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "?D3DXEncodeBC4U@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "?D3DXEncodeBC4S@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "?D3DXEncodeBC5U@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "?D3DXEncodeBC5S@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "?D3DXEncodeBC6HU@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "?Function1043e40@@YAXPEAX0@Z",
+        "?D3DXEncodeBC7@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "?_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z",
+        "?_ConvertScanline@DirectX@@YAXPEAT__m128@@_KW4DXGI_FORMAT@@2I@Z",
+        "?D3DXEncodeBC1@DirectX@@YAXPEAEPEBT__m128@@MI@Z"
+      ]
+    }
+  ]
+}

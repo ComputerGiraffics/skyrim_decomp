@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/301de05ec88925e519069244096cb15e44a580d68bfecc9cf0e37e9e141dc0a8.json",
+  "versions": [
+    {
+      "sha256": "301de05ec88925e519069244096cb15e44a580d68bfecc9cf0e37e9e141dc0a8",
+      "base": null,
+      "added": [
+        "??$NewOperation@VOperationById_130fb00@@UCurrencyIdList1311a20@@UOptionalFlag_130fb00@@@@YAPEAVOperationById_130fb00@@AEBV?$shared_ptr@VServiceSession@@@std@@AEBUCurrencyIdList1311a20@@$$QEAUOptionalFlag_130fb00@@$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??0OperationById_130fb00@@QEAA@V?$shared_ptr@VServiceSession@@@std@@UCurrencyIdList1311a20@@UOptionalFlag_130fb00@@$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z"
+      ]
+    }
+  ]
+}

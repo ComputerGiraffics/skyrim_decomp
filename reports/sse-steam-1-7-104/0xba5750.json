@@ -1,0 +1,192 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "a25754c0974cb73848709601b01d744fa6e49afa301e5709f70643ae52a06786",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/HkpCollidableCollidableFilter_ba5750.cpp",
+          "reconstruction/bshavok/HkpCollidableCollidableFilter_ba5750.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "b3728cf49f3ed4c6bdc809bccd3e03653d7bfaf3",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "db51ae7db575bfe1a73060561045367f214999a0",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "446ac869814aab89d9ca187ada623cc84b5f792aebc2677b39585190c97d8a40",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "43b37a48d0ee2e40a2e1626fd6e89675900adb0abefe2feacded5eadfb0c6186",
+    "os": "windows",
+    "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51979297207,
+    "rva": "0xba5750",
+    "schema": 2,
+    "source_sha256": "76cb78fa8bcc613658cdbdbf8b79a5525ee7cf5dad4c4782d934d22cf220165d",
+    "status": "pass",
+    "symbols": [
+      "?IsCollisionEnabled@HkpCollidableCollidableFilter_ba5750@@QEBA?AUBool_ba5750@@AEBUCollidable_ba5750@@0@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "446ac869814aab89d9ca187ada623cc84b5f792aebc2677b39585190c97d8a40",
+      "normalized_sha256": "43b37a48d0ee2e40a2e1626fd6e89675900adb0abefe2feacded5eadfb0c6186",
+      "rva": 12212048,
+      "size": 301
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/HkpCollidableCollidableFilter_ba5750.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gemini-4-neon",
+  "function_id": "sse-steam-1-7-104-0xba5750",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh.json",
+    "sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "1ca52155b9df4a832bc317b70e038db6deda5272702586c4299540b7f44c3d5b",
+          "code_sections": 1,
+          "object_sha256": "a25754c0974cb73848709601b01d744fa6e49afa301e5709f70643ae52a06786"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 16,
+          "code_bytes_exact": 285,
+          "code_bytes_total": 301,
+          "eh": {
+            "bytes": 80,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 9,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 4
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 44,
+          "unwind_chained_entries": 3,
+          "unwind_entries": 4
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 12212048,
+          "size": 301,
+          "symbol": "?IsCollisionEnabled@HkpCollidableCollidableFilter_ba5750@@QEBA?AUBool_ba5750@@AEBUCollidable_ba5750@@0@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/HkpCollidableCollidableFilter_ba5750.cpp",
+          "source_revision": "76cb78fa8bcc613658cdbdbf8b79a5525ee7cf5dad4c4782d934d22cf220165d"
+        },
+        "symbol_map_sha256": "8f3c97a7db15529d0c5e3d03f9f4fc0d696fa5af8bf6dc3ada76737722321daf",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xba5750"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/HkpCollidableCollidableFilter_ba5750.cpp",
+    "digest": "76cb78fa8bcc613658cdbdbf8b79a5525ee7cf5dad4c4782d934d22cf220165d",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/HkpCollidableCollidableFilter_ba5750.cpp",
+      "reconstruction/bshavok/HkpCollidableCollidableFilter_ba5750.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/8f3c97a7db15529d0c5e3d03f9f4fc0d696fa5af8bf6dc3ada76737722321daf.json",
+    "sha256": "8f3c97a7db15529d0c5e3d03f9f4fc0d696fa5af8bf6dc3ada76737722321daf"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}
