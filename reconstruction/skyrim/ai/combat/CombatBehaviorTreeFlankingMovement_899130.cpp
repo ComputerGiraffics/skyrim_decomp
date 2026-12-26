@@ -1,10 +1,10 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; a name from sibling decompilation code through CombatPath.h; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h and CombatPath.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; a name from sibling decompilation code; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h and CombatPath.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141110000_7_f4.cpp:282-295 has CombatBehaviorContextFlankingMovement::CheckShouldStalk; the name is taken from CombatPath.h, labelled there, and nothing here is adapted from it (CC0-1.0)
+// Code origin: follows the merged unit CombatBehaviorTreeAcquireWeapon_877a00 (skyrim/ai/combat) in the form of the tree; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141110000_7_f4.cpp:282-295 has CombatBehaviorContextFlankingMovement::CheckShouldStalk; its name is used here, its code is not (CC0-1.0)
 // 0x899130 CombatBehaviorTreeFlankingMovement::BuildTree
 // CI hash: 0x899130 ?BuildTree@CombatBehaviorTreeFlankingMovement@@UEAAXXZ
-// Adapted bodies: CombatBehaviorTreeAcquireWeapon_877a00 (the form of the tree)
+// Adapted bodies: the form of the compared body, from the merged unit 0x877a00 (skyrim/ai/combat/CombatBehaviorTreeAcquireWeapon_877a00.cpp)
 #include "CombatBehaviorTreeFlankingMovement_899130.h"
 
 #include "CombatBehaviorTree_8c4bd0.h"

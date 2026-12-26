@@ -1,9 +1,9 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatPath.h, CombatBlackboardFlag_b04e0.h, CombatBehaviorTreeActionEquipmentSelector_87a740.h and CombatBehaviorTreeNodeObject2_8a1230.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
+// Code origin: follows the merged unit CombatBehaviorTreeAcquireWeapon_877a00 (skyrim/ai/combat) in the form of the tree; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // 0x8d4770 CombatBehaviorTreeUseCover::BuildTree
 // CI hash: 0x8d4770 ?BuildTree@CombatBehaviorTreeUseCover@@UEAAXXZ
-// Adapted bodies: CombatBehaviorTreeAcquireWeapon_877a00 (the form of the tree)
+// Adapted bodies: the form of the compared body, from the merged unit 0x877a00 (skyrim/ai/combat/CombatBehaviorTreeAcquireWeapon_877a00.cpp)
 #include "CombatBehaviorTreeUseCover_8d4770.h"
 
 #include "CombatBehaviorTree_8c4bd0.h"
