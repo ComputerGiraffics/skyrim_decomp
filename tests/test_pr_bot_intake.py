@@ -347,6 +347,20 @@ class LandWithRecordsTests(WorkDir):
         self.assertTrue(git(self.origin, 'log', '-1', '--format=%s', squash).startswith('Reconstruct 1 function'))
         self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', squash))
 
+    def test_a_head_that_conflicts_with_main_is_not_landed_and_leaves_the_tree_clean(self):
+        (self.root / 'reconstruction/U.cpp').write_text('// main changed it too\n' + BODY, newline='\n')
+        git(self.root, 'commit', '-qam', 'main work')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        self.assertFalse(self.land())
+        self.assertEqual(git(self.origin, 'rev-parse', 'main'), git(self.root, 'rev-parse', 'main'))
+        self.assertEqual(git(self.tree, 'status', '--porcelain', '-uno'), '')
+
+    def test_a_landing_uses_no_git_command_that_reads_every_file_in_turn(self):
+        calls, plain = [], self.bot.run
+        self.bot.run = lambda argv, **kw: (calls.append([str(a) for a in argv]), plain(argv, **kw))[1]
+        self.assertTrue(self.land())
+        self.assertFalse([c for c in calls if c[:2] == ['git', 'merge'] or c[:2] == ['git', 'reset'] and '--hard' in c])
+
     def racing(self, name, times=1):
         """Someone else pushes `name` to main right before each of the first `times` pushes; returns the record runs."""
         ran, plain, left = [], self.bot.run, [times]
