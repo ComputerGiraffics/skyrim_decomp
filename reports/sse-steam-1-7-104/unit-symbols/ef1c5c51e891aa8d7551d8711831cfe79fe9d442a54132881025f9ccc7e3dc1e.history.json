@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef1c5c51e891aa8d7551d8711831cfe79fe9d442a54132881025f9ccc7e3dc1e.json",
+  "versions": [
+    {
+      "sha256": "ef1c5c51e891aa8d7551d8711831cfe79fe9d442a54132881025f9ccc7e3dc1e",
+      "base": null,
+      "added": [
+        "?FinishTree_b3f2e0@@YAXPEAXUFinishFlag10e6e20@@@Z",
+        "?FinishCollection_b3f350@@YAXPEAXUFinishFlag10e6e20@@@Z",
+        "??_7hkpShape_10e6e20@@6B@",
+        "??_7hkpBvTreeShape_b3f350@@6B@",
+        "??_7hkpTriSampledHeightFieldBvTreeShape_b3f350@@6B@",
+        "??_7hkpSingleShapeContainer_b3f350@@6B@",
+        "??_7hkpShapeCollection_10e6e20@@6BhkpShape_10e6e20@@@",
+        "??_7hkpShapeCollection_10e6e20@@6BhkpShapeContainer_10e6e20@@@",
+        "??_7hkpTriSampledHeightFieldCollection_b3f350@@6BhkpShape_10e6e20@@@",
+        "??_7hkpTriSampledHeightFieldCollection_b3f350@@6BhkpShapeContainer_10e6e20@@@"
+      ]
+    }
+  ]
+}

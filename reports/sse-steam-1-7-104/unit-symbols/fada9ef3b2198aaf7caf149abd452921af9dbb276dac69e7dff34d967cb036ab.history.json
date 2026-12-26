@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fada9ef3b2198aaf7caf149abd452921af9dbb276dac69e7dff34d967cb036ab.json",
+  "versions": [
+    {
+      "sha256": "fada9ef3b2198aaf7caf149abd452921af9dbb276dac69e7dff34d967cb036ab",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?SampleRotationTrack@@YAXAEAPEBEEMMEHPEAUhkVector4@@@Z",
+        "?ReadKnots@@YAHAEAPEBEAEAH1EMPEAM@Z",
+        "?ReadPackedPointsc4e150@@YAXAEAPEBEHHHHPEAUhkVector4@@@Z",
+        "?g_splineEvaluators@@3QBQ6AXMHPEBMPEBUhkVector4@@PEAU1@@ZB",
+        "?g_alignments1a15d80@@3QBHB",
+        "?g_unpackers20c8560@@3PAP6AXPEBEPEAUhkVector4@@@ZA",
+        "?g_sizes1a15d98@@3QBHB",
+        "?g_identityRotation@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

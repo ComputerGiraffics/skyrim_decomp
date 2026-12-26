@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/31f96202abc0ce33aa7f4549fa92686f9e4b52ace3dff316b451b76a771d678a.json",
+  "versions": [
+    {
+      "sha256": "31f96202abc0ce33aa7f4549fa92686f9e4b52ace3dff316b451b76a771d678a",
+      "base": null,
+      "added": [
+        "?ApplyConstraintValues_c41140@@YAXAEBUConstraintArray_c41140@@AEBUValueArray_c41140@@@Z"
+      ]
+    }
+  ]
+}

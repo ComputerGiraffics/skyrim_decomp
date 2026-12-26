@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7c42b388fa6a9513a35d0f2ec893ac8b22fe75aa15f4afd4ea2eec7f35a5c2e8.json",
+  "versions": [
+    {
+      "sha256": "7c42b388fa6a9513a35d0f2ec893ac8b22fe75aa15f4afd4ea2eec7f35a5c2e8",
+      "base": null,
+      "added": [
+        "__imp_atof",
+        "?Function3803a0@ConsoleFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "??_C@_06FHLCKAHH@toggle@",
+        "?g_20d68f6@@3_NA",
+        "?kText_184089c@@3QBDB",
+        "?kText_1840898@@3QBDB",
+        "?kText_1844350@@3QBDB",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "??_C@_02LIELOMNJ@on@",
+        "?kText_1844370@@3QBDB",
+        "??_C@_03MCADLMAF@off@",
+        "?kText_1844390@@3QBDB",
+        "??_C@_05KAEIDCAL@apply@",
+        "?Function14e81f0@NiAVObject@@QEAAXI_N0@Z",
+        "?kText_18443b8@@3QBDB",
+        "??_C@_06LEMKAMD@remove@",
+        "?kText_1844400@@3QBDB",
+        "?kText_18443e0@@3QBDB",
+        "??_C@_04JGGMGFHP@prim@",
+        "?g_20d69bc@@3MA",
+        "?kText_1844438@@3QBDB",
+        "??_C@_03KHPNBODO@sec@",
+        "?g_20d69c0@@3MA",
+        "?kText_1844470@@3QBDB",
+        "??_C@_03CNCCNHAJ@lum@",
+        "?g_20d69c4@@3MA",
+        "?kText_18444b0@@3QBDB",
+        "??_C@_06HBGBINLP@maxlum@",
+        "?g_20d69c8@@3MA",
+        "?kText_18444f8@@3QBDB",
+        "?kText_18441f8@@3QBDB",
+        "?kText_1844218@@3QBDB",
+        "?kText_1844258@@3QBDB",
+        "?kText_1844290@@3QBDB",
+        "?kText_18442d0@@3QBDB",
+        "?kText_1844308@@3QBDB"
+      ]
+    }
+  ]
+}

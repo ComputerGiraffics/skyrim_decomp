@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c19478a06e0dea479b1465aae573cb10a6902d8efb49e5b6b483cf35f88fdb9.json",
+  "versions": [
+    {
+      "sha256": "4c19478a06e0dea479b1465aae573cb10a6902d8efb49e5b6b483cf35f88fdb9",
+      "base": null,
+      "added": [
+        "??0String_cfc790@@QEAA@PEBD00@Z",
+        "?g_globalHeap_cfc790@@3PEAVMemoryHeap_cfc790@@EA",
+        "?AllocDataCopy2@String_cfc790@@QEAAPEAUStringDataDesc_cfc790@@PEAVMemoryHeap_cfc790@@_K1PEBD121@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

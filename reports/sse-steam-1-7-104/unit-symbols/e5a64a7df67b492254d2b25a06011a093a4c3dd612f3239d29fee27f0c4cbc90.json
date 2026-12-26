@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0DataObjectWriter_c70790@@QEAA@PEAVDataObjectResolver_c70790@@@Z": {
+      "rva": 13043600,
+      "size": 199
+    },
+    "??1DataObjectWriter_c70790@@QEAA@XZ": {
+      "rva": 13043840,
+      "size": 306
+    },
+    "?Add@DataObjectWriter_c70790@@QEAAXAEBVDataObject_c70790@@@Z": {
+      "rva": 13047984,
+      "size": 393
+    },
+    "??0PointerSet_c70790@@QEAA@UAllocatorTagaaa600@@@Z": {
+      "rva": 11228512,
+      "size": null
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?Insert@HandleMap_c70790@@QEAAHAEAVhkMemoryAllocator@@UDataHandle_c70790@@I@Z": {
+      "rva": 13046560,
+      "size": null
+    },
+    "??1PointerSet_c70790@@QEAA@XZ": {
+      "rva": 11228592,
+      "size": null
+    },
+    "??1DataClass_c70790@@QEAA@XZ": {
+      "rva": 12956640,
+      "size": null
+    },
+    "??1DataObject_c70790@@QEAA@XZ": {
+      "rva": 12954128,
+      "size": null
+    },
+    "?ClearAndDeallocate@HandleMap_c70790@@QEAAXAEAVhkMemoryAllocator@@@Z": {
+      "rva": 13045360,
+      "size": null
+    },
+    "?IsNull@DataObject_c70790@@QEBAHXZ": {
+      "rva": 12955184,
+      "size": null
+    },
+    "?GetHandle@DataObject_c70790@@QEBA?AUDataHandle_c70790@@XZ": {
+      "rva": 12955056,
+      "size": null
+    },
+    "?Get@HandleMap_c70790@@QEBAHUDataHandle_c70790@@I@Z": {
+      "rva": 13046224,
+      "size": null
+    },
+    "?Resolve@DataObjectWriter_c70790@@QEAA?AVDataObject_c70790@@AEBV2@@Z": {
+      "rva": 13045072,
+      "size": null
+    },
+    "?GetClass@DataObject_c70790@@QEBA?AVDataClass_c70790@@XZ": {
+      "rva": 12955136,
+      "size": null
+    },
+    "?AddClass@DataObjectWriter_c70790@@QEAAXAEBVDataClass_c70790@@@Z": {
+      "rva": 13044512,
+      "size": null
+    },
+    "?AddMembers@DataObjectWriter_c70790@@QEAAXAEBVDataObject_c70790@@@Z": {
+      "rva": 13048384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0DataObjectWriter_c70790@@QEAA@PEAVDataObjectResolver_c70790@@@Z",
+        "rva": "0xc70790",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1DataObjectWriter_c70790@@QEAA@XZ",
+        "rva": "0xc70880",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@DataObjectWriter_c70790@@QEAAXAEBVDataObject_c70790@@@Z",
+        "rva": "0xc718b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0PointerSet_c70790@@QEAA@UAllocatorTagaaa600@@@Z",
+        "rva": "0xab5560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@HandleMap_c70790@@QEAAHAEAVhkMemoryAllocator@@UDataHandle_c70790@@I@Z",
+        "rva": "0xc71320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1PointerSet_c70790@@QEAA@XZ",
+        "rva": "0xab55b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1DataClass_c70790@@QEAA@XZ",
+        "rva": "0xc5b3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1DataObject_c70790@@QEAA@XZ",
+        "rva": "0xc5aa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearAndDeallocate@HandleMap_c70790@@QEAAXAEAVhkMemoryAllocator@@@Z",
+        "rva": "0xc70e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsNull@DataObject_c70790@@QEBAHXZ",
+        "rva": "0xc5ae30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHandle@DataObject_c70790@@QEBA?AUDataHandle_c70790@@XZ",
+        "rva": "0xc5adb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get@HandleMap_c70790@@QEBAHUDataHandle_c70790@@I@Z",
+        "rva": "0xc711d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Resolve@DataObjectWriter_c70790@@QEAA?AVDataObject_c70790@@AEBV2@@Z",
+        "rva": "0xc70d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetClass@DataObject_c70790@@QEBA?AVDataClass_c70790@@XZ",
+        "rva": "0xc5ae00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddClass@DataObjectWriter_c70790@@QEAAXAEBVDataClass_c70790@@@Z",
+        "rva": "0xc70b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddMembers@DataObjectWriter_c70790@@QEAAXAEBVDataObject_c70790@@@Z",
+        "rva": "0xc71a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

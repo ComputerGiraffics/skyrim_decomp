@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2e4defa7e97fe7a8ee17592567cc4f01984fec4797990b5915ab96604616c618.json",
+  "versions": [
+    {
+      "sha256": "2e4defa7e97fe7a8ee17592567cc4f01984fec4797990b5915ab96604616c618",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function137b4a0@Owner137b4a0@@QEAA?AV?$shared_ptr@VRecord137a430@@@std@@PEAX@Z",
+        "??0TimerScope_137b590@@QEAA@PEAUTimerTarget_137b590@@H_K@Z",
+        "??$allocate_shared@VRecord137a430@@U?$Allocator137a430@VRecord137a430@@@@AEAPEAUOwnerDerived137a430@@AEAPEAXAEAPEAXAEAPEAX@std@@YA?AV?$shared_ptr@VRecord137a430@@@0@AEBU?$Allocator137a430@VRecord137a430@@@@AEAPEAUOwnerDerived137a430@@AEAPEAX22@Z",
+        "??1TimerScope_137b590@@QEAA@XZ"
+      ]
+    }
+  ]
+}

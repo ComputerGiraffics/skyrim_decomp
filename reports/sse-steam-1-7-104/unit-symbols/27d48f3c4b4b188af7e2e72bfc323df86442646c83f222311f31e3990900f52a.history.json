@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27d48f3c4b4b188af7e2e72bfc323df86442646c83f222311f31e3990900f52a.json",
+  "versions": [
+    {
+      "sha256": "27d48f3c4b4b188af7e2e72bfc323df86442646c83f222311f31e3990900f52a",
+      "base": null,
+      "added": [
+        "?ApplyJobResults@HkpObj_adb1f0@@QEAAXPEAUCharEntry_adb1f0@@PEAUJobEntry_adb1f0@@MH@Z",
+        "?GetTrackData@Character_adb1f0@@QEAAPEAXXZ",
+        "?CopyTracks_adb1f0@@YAXPEAXH0H0@Z"
+      ]
+    }
+  ]
+}

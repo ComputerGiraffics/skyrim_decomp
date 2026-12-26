@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/94fef2e1c6286f49a576e616ecc5e0aa7908f1819d626601cdaf2641d495e3f9.json",
+  "versions": [
+    {
+      "sha256": "94fef2e1c6286f49a576e616ecc5e0aa7908f1819d626601cdaf2641d495e3f9",
+      "base": null,
+      "added": [
+        "?OnPhantomRemoved@HkpObj_ba0d80@@UEAAXPEAUPhantom_ba0d80@@@Z",
+        "?RemovePhantomListener@Phantom_ba0d80@@QEAAXPEAVPhantomListener_ba0d80@@@Z"
+      ]
+    }
+  ]
+}
