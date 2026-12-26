@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060)
-// Adapted bodies: <PathManagerUpdate>, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060), CC0-1.0.
+// Adapted bodies: PathManagerUpdate, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060), CC0-1.0.
 // MovementAgentActorAvoider_121df60::PathManagerUpdate, GetDistanceToStoppingPoint, GetSpeed, QueryInterface, UpdateAvoidActors, data, size, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementAgentActorAvoider_121df60: GUESS(low) STANDIN; partial view of MovementAgentActorAvoider (skyrim/ai/movement/MovementAgentActorAvoider_121db60.h), a class the image's type information names, which lacks this slot and these members
 // PathManagerAgent_121df60, PlannerAgent_121df60, Unk_00, Unk_01, Unk_02, AvoidanceParameters_121df60, flags, AvoidActorInfo_121df60, priority, actorID, triggerRepath, Priority_121df60, PathManager_121df60, SpeedQuery_121df60, Registry_121df60, Callee1244e70, UpdateData_121df60, timeDelta, ReturnData_121df60, result, g_enabled20d44d8, g_minSpeed20d4598: GUESS(low)
@@ -10,9 +10,9 @@
 // PathingRequest, PathRequestIndexList, GetIndexList: from skyrim_shared/pathfinding/PathingRequest_11cbea0.h, labelled there
 // Obj17b5d50, g_unk3350950, Obj17b7320, g_unk3351000: from unmapped/support/Obj17b5d50.h and Obj17b7320.h, labelled there; BSFixedString: from bscore/BSFixedString.h, labelled there
 // unk00, unk04, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk50, unk5C, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, registry, request, state, a_distance, a_name, a_data, a_result, a_timeDelta, a_parameters, a_id, a_priority, a_otherID, a_otherPriority, pathManager, distance, info, speed, minSpeed: GUESS(low)
-// Owner121df60: GUESS(low)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim/ai/movement/IMovementState_122cb80.h"
@@ -32,7 +32,7 @@ struct Priority_121df60
     std::uint32_t unk04;  // 04, only keeps the offsets
 };
 
-// What the request's index list getter hands back, read here for its flags.
+// guess: the larger object that begins with the index list which the request's getter hands back; read for its flags.
 struct AvoidanceParameters_121df60 : PathRequestIndexList
 {
     std::uint64_t unk00;  // 00, only keeps the offsets
@@ -40,6 +40,7 @@ struct AvoidanceParameters_121df60 : PathRequestIndexList
     std::uint64_t unk10;  // 10, only keeps the offsets
     std::uint32_t flags;  // 18
 };
+static_assert(offsetof(AvoidanceParameters_121df60, flags) == 0x18, "flags offset");
 
 // One actor to avoid.
 struct AvoidActorInfo_121df60
@@ -142,7 +143,7 @@ class MovementAgentActorAvoider_121df60 : public MovementAgent, public PlannerAg
 public:
     // Sets the result to 0. When avoidance is on and the state is 0, returns if the request's flags have only the first
     // of their two low bits set, else updates the actors to avoid and, when the distance to the stopping point is over
-    // half the actor's length, sets the result to 3 or 4 for the first actor that calls for it.
+    // half of what the movement state's Unk_0B returns (guess: the actor's length), sets the result to 3 or 4 for the first actor that calls for it.
     void PathManagerUpdate(const UpdateData_121df60& a_data, ReturnData_121df60& a_result) override;  // compared: 0x121df60
 
     // Not reconstructed here; guess: refreshes the actors to avoid.
@@ -162,9 +163,4 @@ public:
     std::uint32_t           unk5C;          // 5C, only keeps the offsets
     Priority_121df60        priority;       // 60
     std::int32_t            state;          // 68
-};
-
-// The function compared here belongs to MovementAgentActorAvoider_121df60, so this class holds nothing.
-class Owner121df60
-{
 };

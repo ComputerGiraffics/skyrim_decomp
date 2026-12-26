@@ -5,7 +5,7 @@
 // Adapted bodies: Owner369c70::Function369c70, from src/f4staging/f4blk_140500000_e_o2.cpp (0x14050e120) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // SCRIPT_PARAMETER, TESObjectREFR, unk60, Script, ParseParameters: from Owner359d10_359d10.h, labelled there
 // apParameters, apRefObject, apContainer, apScript, apScriptLocals, pstring, pnodeString, pickDir, fpickLength, uiapplyNodeRotation, uiuseNodeLocalRotation, result, dir, applyRotation, localRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PlayImpactEffect, afReturnValue, auiOffset, apString, apNodeString, aPickDir, afPickLength, abApplyNodeRotation, abUseNodeLocalRotation: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// PlayImpactEffect, afReturnValue, auiOffset, apString, apNodeString, aPickDir, afPickLength, abApplyNodeRotation, abUseNodeLocalRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // g_impactManager31dfd70: GUESS(low); as skyrim/papyrus/ObjectReference_a477c0.h names it
 // BGSImpactManager_369c70: GUESS(low) STANDIN; partial view of BGSImpactManager (skyrim_shared/forms/BGSImpactManager_661bd0.h), which lacks PlayImpactEffect
@@ -51,7 +51,8 @@ class Owner369c70
 public:
     // Reads two names, a direction, a length and two flags, the direction starting as the negated g_point207e540. When that
     // works and the reference has a parent cell with a physics world, has the impact manager play the effect and returns its
-    // answer; returns false when reading fails or there is no such world. In console mode each failure prints its message.
+    // answer; returns false when reading fails or there is no such world. When Script_tls_0x600 is
+    // set (guess: console mode), each failure prints its message.
     static bool Function369c70(const SCRIPT_PARAMETER* apParameters, ScriptData* apScriptData, TESObjectREFR* apRefObject,
                                TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
                                double& afReturnValue, std::uint32_t& auiOffset);

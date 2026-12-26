@@ -19,7 +19,7 @@ struct AnimEntry_6f5fd0
     std::uint32_t State() const { return control & kStateMask; }
 
     std::uint8_t  unk00[0x0C];  // 00
-    volatile long control;      // 0C; volatile: guess: other threads change it, and each test reads it again
+    volatile long control;      // 0C; volatile: guess: other threads change it
 };
 static_assert(offsetof(AnimEntry_6f5fd0, control) == 0x0C, "control offset");
 

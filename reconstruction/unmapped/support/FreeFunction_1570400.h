@@ -4,17 +4,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428b0000_e_f2.cpp:165
 // Adapted bodies: BSOrderedNode::IsEqual, from src/f4staging/f4blk_1428b0000_e_f2.cpp (0x1428be880) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // SameBound_1570400: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Owner1570400, a_left, a_right: GUESS(low)
+// a_left, a_right: GUESS(low)
 // BSOrderedNode, BSOrderedNode::IsEqual, orderedBound, useStaticBound, NiBound, center, radius, x, y, z: from gamebryo/nimain/BSOrderedNode.h, labelled there
 // NiObject, a_object: from declarations/NiNode.h, labelled there
 #pragma once
 
 #include "gamebryo/nimain/BSOrderedNode.h"
-
-// Empty: the compared function is a method of BSOrderedNode, which main's header declares.
-class Owner1570400
-{
-};
 
 // True when both centers and both radii are equal.
 inline bool SameBound_1570400(const NiBound& a_left, const NiBound& a_right)

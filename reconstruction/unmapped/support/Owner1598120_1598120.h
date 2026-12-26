@@ -11,9 +11,9 @@
 #include <cstdint>
 #include <utility>
 
-// Reverses the bytes of one value, in place.
+// Reverses the bytes of one value, in place. Owner1598120::SwapRecordEndianness calls it for each number.
 template <class T>
-void ReverseBytes_1598120(T& field)
+inline void ReverseBytes_1598120(T& field)
 {
     std::uint8_t* bytes = reinterpret_cast<std::uint8_t*>(&field);
     for (unsigned int i = 0; i < sizeof(T) / 2; ++i) {

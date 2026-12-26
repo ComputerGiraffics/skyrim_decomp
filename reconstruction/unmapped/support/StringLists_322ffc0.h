@@ -13,9 +13,8 @@
 #include "BSTArray_1c6510.h"
 #include "StringPair_62bbc0.h"
 
-// Three lists held by one static object. The image shows it: one start-up function (0x9a650) constructs exactly
-// these three and registers the compared teardown for them, and the function at 0x626e00 reads and empties them.
-// What the strings are for is not known.
+// Three lists held by one static object, whose teardown is the compared function. What the strings are for is not
+// known.
 struct StringLists_322ffc0
 {
     BSTArray<StringPair_62bbc0> firstPairs;   // 00

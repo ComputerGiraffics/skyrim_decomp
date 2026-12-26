@@ -14,6 +14,7 @@ void Owner7c06d0::Function7c06d0(BGSLoadGameBuffer* a_buffer)
     a_buffer->LoadDataEndian(&k8, 4, 4);
     std::uint32_t elapsed = 0;
     a_buffer->LoadDataEndian(&elapsed, 4, 4);
+    // guess: the save keeps the time span as 32 bits, so the tick count is cut to 32 bits before the subtraction.
     u10 = static_cast<std::uint32_t>(GetTickCount64()) - elapsed;
     a_buffer->LoadDataEndian(&k18, 4, 4);
     a_buffer->LoadDataEndian(&k1c, 0xC, 4);

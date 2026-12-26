@@ -5,12 +5,12 @@
 // Adapted bodies: SpawnHazard, from src/f4staging/f4blk_140d50000_7_o2.cpp (0x140d57c80) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // MagicTarget: from skyrim_shared/magic/MagicTarget.h, labelled there
 // SpawnHazardEffect_666ed0: GUESS(low) STANDIN; partial view of SpawnHazardEffect (skyrim/magic/SpawnHazardEffect.h), which lacks the members used here; only what the code uses is declared
-// ActiveEffect, ActiveEffect::GetBaseObject, EffectSetting, MagicItem, flags, spell: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
+// ActiveEffect, ActiveEffect::GetBaseObject, EffectSetting, MagicItem, flags, spell, target: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
 // TESObjectREFR, TESObjectREFR::data, OBJ_REFR::location, NiPoint3, x, y, z, BSHandleRefObject::GetRefCount, BSPointerHandle, BSPointerHandle::native_handle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetHandle, kNullHandle: from bscore/BSPointerHandleManagerInterface.h, labelled there
-// SpawnData666ed0, Hazard666ed0, TESObjectREFR_666ed0, EffectSetting_666ed0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// SpawnData666ed0, Hazard666ed0, TESObjectREFR_666ed0, EffectSetting_666ed0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's names with an address added here
 // SpawnData666ed0::InheritAndScale, Hazard666ed0::Spawn, GetTargetStatsObject, spActorCause, hHazard, GetMagnitude: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // parentCell, hazard, hazardScale, cell, impactNormal, forwardVector, actorCause, duration, radius, magnitude, mustSpawn, persistent, ignoreRadiusCheck: GUESS(low); momusdigital/f4_decomp declares no such name in this class
-// SpawnHazardEffect_666ed0::SpawnHazard, MakeHandle, g_pointOrigin331c458, BGSHazard, TESObjectCELL, ActorCause, HandleManager666ed0, kDualCastFlag, kRefCountMask, unk78, unk80, location, a_item, a_setting, a_dualCast, a_scale, a_data, a_ref, pRef, pHazard, data, scale, dualCast, item, none, Owner666ed0: GUESS(low)
+// SpawnHazardEffect_666ed0::SpawnHazard, MakeHandle, g_pointOrigin331c458, BGSHazard, TESObjectCELL, ActorCause, HandleManager666ed0, kDualCastFlag, kRefCountMask, unk78, unk80, location, a_item, a_setting, a_dualCast, a_scale, a_data, a_ref, pRef, pHazard, data, scale, dualCast, item, none: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -116,6 +116,4 @@ public:
     BSPointerHandle<Hazard666ed0> hHazard;  // 98
 };
 static_assert(offsetof(SpawnHazardEffect_666ed0, spActorCause) == 0x90, "spActorCause offset");
-// The unit's name; the body belongs to the view SpawnHazardEffect_666ed0.
-class Owner666ed0 {};
 static_assert(offsetof(SpawnHazardEffect_666ed0, hHazard) == 0x98, "hHazard offset");

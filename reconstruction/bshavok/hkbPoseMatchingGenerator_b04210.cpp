@@ -13,7 +13,7 @@
 
 // Copies the generator: the settings, from worldFromModelRotation through mode, are taken over as one block and
 // the state of the matching starts afresh.
-// noexcept: as main declares it; the Clone at 0xb04b30 has no unwind state that frees its memory if this constructor throws.
+// noexcept: as the header declares it; guess: Havok is built without exceptions.
 hkbPoseMatchingGenerator::hkbPoseMatchingGenerator(const hkbPoseMatchingGenerator& a_rhs) noexcept :
     hkbBlenderGenerator(a_rhs),
     currentMatch(-1),

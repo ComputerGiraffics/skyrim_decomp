@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1421f0000_6_o2.cpp:636
-// Adapted bodies: <Functiond7da90>, from src/f4staging/f4blk_1421f0000_6_o2.cpp (0x1421f6470) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: Ownerd7da90::Functiond7da90, from src/f4staging/f4blk_1421f0000_6_o2.cpp (0x1421f6470) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0xd7da90 Ownerd7da90::Functiond7da90
 // CI hash: 0xd7da90 ?Functiond7da90@Ownerd7da90@@QEAAXPEBIPEAUResourceBase@@@Z
 #include "Ownerd7da90_d7da90.h"
@@ -12,28 +12,18 @@
 // when unkD4 is below two.
 void Ownerd7da90::Functiond7da90(const std::uint32_t* a_id, ResourceBase* a_resource)
 {
-    Ownerd7da90* locked = nullptr;
-    if (unkD4 < 2) {
-        locked = this;
-        lock.Lock();
+    Guardd7da90 guard(this);
+
+    HandleNoded7da90 handle;
+    handle.type     = 0;
+    handle.resource = a_resource;
+    if (a_resource != nullptr) {
+        a_resource->AddRef();
     }
 
-    {
-        HandleNoded7da90 handle;
-        handle.type     = 0;
-        handle.resource = a_resource;
-        if (a_resource != nullptr) {
-            a_resource->AddRef();
-        }
-
-        NodeRefd7da90 key;
-        key.second         = &handle;
-        std::uint64_t hash = *a_id;
-        key.first          = a_id;
-        Calleed7a450(&table, &table, &key, (hash >> 8) ^ hash);
-    }
-
-    if (locked != nullptr) {
-        locked->lock.Unlock();
-    }
+    NodeRefd7da90 key;
+    key.second         = &handle;
+    std::uint64_t hash = *a_id;
+    key.first          = a_id;
+    Calleed7a450(&table, &table, &key, (hash >> 8) ^ hash);
 }

@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_7_f2.cpp:7
 // Adapted bodies: BSPSysSimpleColorModifier_157d420::Function157d420, from src/f4staging/f4blk_1428c0000_7_f2.cpp (0x1428c7180) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // BSPSysSimpleColorModifier_157d420: GUESS(low) STANDIN; partial view of BSPSysSimpleColorModifier (gamebryo/niparticle/BSPSysSimpleColorModifier_157d270.h), a class the image's type information names, which lacks this method
-// Owner157d420, ColorA_157d420, ParticleInfo_157d420, Targets_157d420, PSysData_157d420, Function157d420, Function157d790, g_rtti331f1f8: GUESS(low)
+// ColorA_157d420, ParticleInfo_157d420, Targets_157d420, PSysData_157d420, Function157d420, Function157d790, g_rtti331f1f8: GUESS(low)
 // unk00, unk08, unk14, unk40, unk7E, unk98, age, lifeSpan, colors, particleCount, info, targets, a_time, a_data, a_wanted, type: GUESS(low)
 // color1, color2, color3, fadeInPercent, fadeOutPercent, color1End, color2Start, color2End, color3Start: GUESS(low)
 // r, g, b, a, data, dirty, IsKindOf: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -20,11 +20,6 @@
 
 // Declared only; not yet defined in this repository.
 extern const NiRTTI g_rtti331f1f8;
-
-// Empty: the compared function is a method of the view below.
-class Owner157d420
-{
-};
 
 struct ColorA_157d420
 {

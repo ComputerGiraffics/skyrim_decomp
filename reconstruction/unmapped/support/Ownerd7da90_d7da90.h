@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; thirdparty/scaleform/LoadTaskData_d827e0.h and thirdparty/scaleform/ResourceBinding_d80f00.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Ownerd7da90, Ownerd7da90::Functiond7da90, unkD4, lock, table, type, resource, first, second, Calleed7a450, a_table, a_heapAddr, a_key, a_hash, a_id, a_resource, unk00, unkD8, locked, handle, key: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1421f0000_6_o2.cpp:636
+// Adapted bodies: Ownerd7da90::Functiond7da90, from src/f4staging/f4blk_1421f0000_6_o2.cpp (0x1421f6470) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Ownerd7da90, Ownerd7da90::Functiond7da90, unkD4, lock, table, type, resource, first, second, Calleed7a450, a_table, a_heapAddr, a_key, a_hash, a_id, a_resource, unk00, unkD8, Guardd7da90, guard, owner, a_owner, handle, key: GUESS(low)
 // HandleNoded7da90, NodeRefd7da90: GUESS(low)
 // hash: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GLock, Lock, Unlock: from thirdparty/scaleform/LoadTaskData_d827e0.h, labelled there
@@ -51,6 +53,28 @@ public:
     std::uint8_t unkD8[0x60];  // D8
     GLock        lock;         // 138
     std::uint8_t table;        // 160, start of the table; only its address is used, its size is not known
+};
+// Holds the lock of an object for the length of a scope, when the unkD4 of that object is below two.
+class Guardd7da90
+{
+public:
+    // Takes the lock when unkD4 is below two.
+    explicit Guardd7da90(Ownerd7da90* a_owner) : owner(nullptr)
+    {
+        if (a_owner->unkD4 < 2) {
+            owner = a_owner;
+            owner->lock.Lock();
+        }
+    }
+    // Gives the lock back when it was taken.
+    ~Guardd7da90()
+    {
+        if (owner != nullptr) {
+            owner->lock.Unlock();
+        }
+    }
+
+    Ownerd7da90* owner;  // 00, null when the lock was not taken
 };
 static_assert(offsetof(Ownerd7da90, unkD4) == 0xD4, "unkD4 offset");
 static_assert(offsetof(Ownerd7da90, lock) == 0x138, "lock offset");

@@ -16,8 +16,8 @@ std::uint32_t Owner7c61e0::MoveDown(std::uint32_t a_index)
         return a_index;
     }
 
-    char temp[sizeof(Element7c61e0)];
-    memcpy_s(temp, sizeof(temp), &data[a_index], sizeof(Element7c61e0));
+    Element7c61e0 temp;
+    memcpy_s(&temp, sizeof(temp), &data[a_index], sizeof(Element7c61e0));
 
     std::uint32_t original = a_index;
     while (a_index < (size >> 1)) {
@@ -26,14 +26,14 @@ std::uint32_t Owner7c61e0::MoveDown(std::uint32_t a_index)
         if (left < size - 1 && Compare(data[left], data[left + 1])) {
             child = left + 1;
         }
-        if (Compare(data[child], *reinterpret_cast<Element7c61e0*>(&temp))) {
+        if (Compare(data[child], temp)) {
             break;
         }
         memcpy_s(&data[a_index], sizeof(Element7c61e0), &data[child], sizeof(Element7c61e0));
         a_index = child;
     }
     if (a_index != original) {
-        memcpy_s(&data[a_index], sizeof(Element7c61e0), temp, sizeof(Element7c61e0));
+        memcpy_s(&data[a_index], sizeof(Element7c61e0), &temp, sizeof(Element7c61e0));
     }
     return a_index;
 }

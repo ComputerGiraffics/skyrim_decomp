@@ -10,7 +10,8 @@
 
 // Reads two names, a direction, a length and two flags, the direction starting as the negated g_point207e540. When that
 // works and the reference has a parent cell with a physics world, has the impact manager play the effect and returns its
-// answer; returns false when reading fails or there is no such world. In console mode each failure prints its message.
+// answer; returns false when reading fails or there is no such world. When Script_tls_0x600 is
+// set (guess: console mode), each failure prints its message.
 bool Owner369c70::Function369c70(const SCRIPT_PARAMETER* apParameters, ScriptData* apScriptData, TESObjectREFR* apRefObject,
                                  TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, double&,
                                  std::uint32_t& auiOffset)

@@ -10,7 +10,7 @@
 // FormListener, OnFormInit, a_form: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESRegion_24f6a0: GUESS(low) STANDIN; partial view of TESRegion (unmapped/support/TESRegion_24f5f0.h), which lacks this function
 // ListenerNode, item, next, listeners, unk28, worldSpace, worldSpaceID, Function24f6a0, kInitializedBit, kNotifyBit, formID, node, a_flags, a_bit, form: GUESS(low)
-// TestFlagBit: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
+// TestFlagBit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has this name, as the origin check reports; its file was not opened
 // Unk_00, Unk_01, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12: GUESS(low)
 #pragma once
 

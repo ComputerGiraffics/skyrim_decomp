@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbPoseMatchingGenerator: EXE_RTTI; the RTTI name of the vtable that holds this Clone
 // hkbPoseMatchingGenerator::Clone: GUESS(low); the body copies the object
-// worldFromModelRotation, blendSpeed, minSpeedToSwitch, minSwitchTimeNoError, minSwitchTimeFullError: OBSERVED; member names and types in the image's reflection data of the class
-// startPlayingEventId, startMatchingEventId, rootBoneIndex, otherBoneIndex, anotherBoneIndex, pelvisIndex, mode: OBSERVED; member names and types in the image's reflection data of the class
-// currentMatch, bestMatch, timeSinceBetterMatch, error, resetCurrentMatchLocalTime, poseMatchingUtility: OBSERVED; member names and types in the image's reflection data of the class
+// worldFromModelRotation, blendSpeed, minSpeedToSwitch, minSwitchTimeNoError, minSwitchTimeFullError: OBSERVED; names and offsets from the image's reflection data
+// startPlayingEventId, startMatchingEventId, rootBoneIndex, otherBoneIndex, anotherBoneIndex, pelvisIndex, mode: OBSERVED; names and offsets from the image's reflection data
+// currentMatch, bestMatch, timeSinceBetterMatch, error, resetCurrentMatchLocalTime, poseMatchingUtility: OBSERVED; names and offsets from the image's reflection data
 // a_rhs: GUESS(low)
 // hkbBlenderGenerator: from bshavok/hkbBlenderGenerator.h, labelled there
 // hkVector4: from bshavok/hkVector4.h, labelled there
@@ -29,7 +29,7 @@ public:
 
     hkbPoseMatchingGenerator* Clone() const;
 
-    hkVector4               worldFromModelRotation;      // A0 (a quaternion)
+    hkVector4               worldFromModelRotation;      // A0
     float                   blendSpeed;                  // B0
     float                   minSpeedToSwitch;            // B4
     float                   minSwitchTimeNoError;        // B8

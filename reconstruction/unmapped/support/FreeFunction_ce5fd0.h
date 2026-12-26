@@ -31,7 +31,7 @@ struct Headerce5fd0
 // guess: the record that stands for one block in use.
 struct Handlece5fd0
 {
-    void*         userData;  // 00
+    void*         userData;  // 00, the data handed out; once the block is free, the next record of the pending list
     std::uint32_t marker;    // 08
     std::uint32_t unk0c;     // 0C
 };

@@ -8,7 +8,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // range12, range23, count, ageFraction, lerp: GUESS(low)
 // i, alpha, change: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-#include "Owner157d420_157d420.h"
+#include "FreeFunction_157d420.h"
 
 // Without a color array nothing happens. With one, refreshes the settings when marked dirty, colors every particle
 // from its age fraction, fades its alpha in and out, and when the data is of the queried type passes each alpha to

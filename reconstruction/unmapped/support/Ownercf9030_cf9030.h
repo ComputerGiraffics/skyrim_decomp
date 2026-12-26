@@ -1,22 +1,17 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/BSCriticalSection_5eec80.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_e_f4.cpp:131
 // Adapted bodies: Ownercf9030::Functioncf9030, from src/f4staging/f4blk_142100000_e_f4.cpp (0x14210ea30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Ownercf9030::Functioncf9030, lock, child, pPrev, pNext, Visit, Lockcf9030::pLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Ownercf9030, Nodecf9030, HeapCallbackcf9030, Lockcf9030, Sectioncf9030, Listcf9030, First, IsEnd, root, Unk_00, unk00, unk18, children, a_parent, a_child, a_section, guard, a_visitor: GUESS(low)
+// Ownercf9030, Nodecf9030, HeapCallbackcf9030, Lockcf9030, Listcf9030, First, IsEnd, root, Unk_00, unk00, unk18, children, a_parent, a_child, a_section, guard, a_visitor: GUESS(low)
 // EnterCriticalSection, LeaveCriticalSection: OBSERVED; the Windows imports the code calls
+// RTL_CRITICAL_SECTION: from bscore/BSCriticalSection_5eec80.h, labelled there
 #pragma once
 
 #include <cstdint>
 
-struct Sectioncf9030
-{
-    std::uint64_t unk00[5];  // 00, room of the Windows critical section; only the imports use it
-};
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(Sectioncf9030* a_section);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(Sectioncf9030* a_section);
+#include "../../bscore/BSCriticalSection_5eec80.h"
 
 class Ownercf9030;
 
@@ -29,7 +24,7 @@ struct Nodecf9030
 class HeapCallbackcf9030
 {
 public:
-    virtual void Unk_00();
+    virtual void Unk_00();  // 00
     virtual void Visit(Ownercf9030* a_parent, Ownercf9030* a_child);  // 01, not reconstructed here
 };
 
@@ -38,11 +33,11 @@ class Lockcf9030
 {
 public:
     // Enters the section.
-    explicit Lockcf9030(Sectioncf9030* a_section) : pLock(a_section) { EnterCriticalSection(pLock); }
+    explicit Lockcf9030(RTL_CRITICAL_SECTION* a_section) : pLock(a_section) { EnterCriticalSection(pLock); }
     // Leaves the section.
     ~Lockcf9030() { LeaveCriticalSection(pLock); }
 
-    Sectioncf9030* pLock;  // 00
+    RTL_CRITICAL_SECTION* pLock;  // 00
 };
 
 // The head of the child list, which stands for its end.
@@ -64,9 +59,9 @@ public:
     // Calls slot 01 of the visitor with this object and each entry of its child list, in list order, while holding the lock.
     void Functioncf9030(HeapCallbackcf9030* a_visitor);
 
-    std::uint64_t unk18[14];  // 18, only keeps the offsets
-    Listcf9030    children;   // 88
-    Sectioncf9030 lock;       // 98
+    std::uint64_t        unk18[14];  // 18, only keeps the offsets
+    Listcf9030           children;   // 88
+    RTL_CRITICAL_SECTION lock;       // 98
 };
 
 // The head, seen as an entry, marks the end.

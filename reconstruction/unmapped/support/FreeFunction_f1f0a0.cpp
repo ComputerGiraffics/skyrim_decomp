@@ -11,7 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410e0b20.cpp:359 resembles Cross (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0xf1f0a0 NiTriShapeData_f1f0a0::CalculateNormals
 // CI hash: 0xf1f0a0 ?CalculateNormals@NiTriShapeData_f1f0a0@@UEAAXXZ
-#include "Ownerf1f0a0_f1f0a0.h"
+#include "FreeFunction_f1f0a0.h"
 
 // Has the normals created, adds each triangle's unit normal to the normals of its three vertices, passes the
 // normals on with the vertex count and marks the normals as changed.
