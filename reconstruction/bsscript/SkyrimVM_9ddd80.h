@@ -1,7 +1,8 @@
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original declaration view; name sources are labelled below.
-// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer, AutoMemContext::AutoMemContext as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
+// Adapted bodies: the copy constructor and Attach of NiPointer follow AttachedReference of the merged bscore/CountedReference.h; no other is known. The origin check reports NiPointer::NiPointer, NiPointer::~NiPointer, AutoMemContext::AutoMemContext as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/tallgrassshaderproperty_decls.h:106
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
