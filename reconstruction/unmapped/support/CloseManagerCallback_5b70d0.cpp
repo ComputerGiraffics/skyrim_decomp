@@ -11,7 +11,7 @@ namespace
 constexpr std::uint32_t kLoadOrderChange = 7;  // guess
 }
 
-// Asks before the mod manager is closed with unapplied changes; without any it is closed at once.
+// guess: asks before the mod manager is closed with unapplied changes; without any it is closed at once.
 void RequestClose_5b70d0()
 {
     if (HasChanged_5f3cf0(g_loadOrder32049c0, kLoadOrderChange)) {

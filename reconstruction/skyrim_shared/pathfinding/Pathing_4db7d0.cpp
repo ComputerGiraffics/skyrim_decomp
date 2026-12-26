@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "Pathing_4db7d0.h"
 
-TESForm* Pathing::Function4db7d0(std::uint32_t a_value)
+void Pathing::Function4db7d0(std::uint32_t a_value)
 {
-    return Function1e5860(a_value);
+    Function1e5860(a_value);
 }

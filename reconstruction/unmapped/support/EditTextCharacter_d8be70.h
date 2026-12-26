@@ -12,7 +12,7 @@
 
 class Event_d8be70;
 
-// The text field of GFxEditTextCharacter_d8f7e0 with one more function.
+// The text field of GFxEditTextCharacter_d8f7e0 with the functions that keep it in the list.
 class EditTextCharacter_d8be70 : public GFxEditTextCharacter
 {
 public:

@@ -11,7 +11,7 @@ namespace
 constexpr std::uint32_t kObstacleMemContext = 0x4F;  // as in the merged world/NavMeshObstacleManager_4c9920.h
 }
 
-// Ends the obstacle of the placed object that a collision object belongs to.
+// Ends the obstacles of the placed object that a collision object belongs to.
 void RemoveObstacle_4d1360(const void*, const CollisionHolder_4d1360* a_holder)
 {
     if (a_holder && a_holder->collisionObject) {
@@ -22,7 +22,7 @@ void RemoveObstacle_4d1360(const void*, const CollisionHolder_4d1360* a_holder)
         NiPointer<BSNavmeshObstacleData> obstacle;
         if (const auto* const entry = manager->ColObjToObstacleMap.Find(key)) {
             obstacle = entry->second;
-            if (TESForm* const form = g_pathing31df208->Function4db7d0(obstacle->referenceObstacles->formID)) {
+            if (TESForm* const form = FindForm_4db7d0(g_pathing31df208, obstacle->referenceObstacles->formID)) {
                 // The form is a placed object; both classes are only named here, so this cannot be a static_cast.
                 manager->RemoveObstacleForReference(reinterpret_cast<TESObjectREFR*>(form));
             }

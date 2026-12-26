@@ -6,7 +6,7 @@
 // 0x21b020 BipedAnim_21b020::PutLight
 #include "BipedAnim_21b020.h"
 
-// Puts a light into the slot of the shield or, without one, into the slot of the bare hand.
+// Puts a light into the slot of the shield or of the bare hand, as the flag says. Nothing happens when there is no shield slot.
 void BipedAnim_21b020::PutLight(LightForm_21b020* a_light, bool a_useShieldSlot)
 {
     constexpr std::int32_t kHandToHandMelee = 32;  // guess: the light counts as the bare hand here
