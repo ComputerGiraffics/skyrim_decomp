@@ -1,4 +1,4 @@
-// Source exposure: mixed (this project's unit for 0x11f6720; the pinned image listing).
+// Source exposure: mixed (community headers; this project's unit for 0x11f6720; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
