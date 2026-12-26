@@ -9,7 +9,8 @@
 
 namespace BSCurrent {
 
-// Scales and applies final linear and angular velocity deltas, or zeroes them when not applied.
+// When applied, replaces each final velocity with the scaled difference from arVels, zero in lanes where arVels is zero;
+// otherwise zeroes both.
 void Point::Finalize(bool abApplied, const Velocities& arVels)
 {
     using namespace DirectX;

@@ -43,8 +43,8 @@ void BGSPackageDataBool::LoadPackage(TESFile* a_mod)
 }
 
 // RVA 0x44d7e0, 87 bytes
-// CRASHLOGGER_PDB(59818@2026.10.24) calls this Projectile::GetFaceGenAnimationData. That name is not used: both casts are to
-// BGSPackageDataBool.
+// CRASHLOGGER_PDB(59818@2026.10.24) calls this Projectile::GetFaceGenAnimationData. That name is not used: the cast in the
+// body is to BGSPackageDataBool.
 // Copies bit 1 from a_other when dynamic_cast confirms it is a BGSPackageDataBool.
 void BGSPackageDataBool::Assign(IPackageData* a_other)
 {
