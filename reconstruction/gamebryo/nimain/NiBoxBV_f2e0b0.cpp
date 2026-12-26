@@ -20,7 +20,6 @@ bool NiBoxBV::BoxSphereTestIntersect(float a_time, const NiBoundingVolume& a_box
     const NiSphereBV& sphere = static_cast<const NiSphereBV&>(a_sphere);
 
     NiPoint3 offset = sphere.GetCenter() - box.GetCenter();
-    // fabsf: the centre lies inside when its offset is within the box's extent along each of the three axes.
     if (fabsf(offset.Dot(box.GetAxis(0))) <= box.GetExtent(0) &&
         fabsf(offset.Dot(box.GetAxis(1))) <= box.GetExtent(1) &&
         fabsf(offset.Dot(box.GetAxis(2))) <= box.GetExtent(2))
