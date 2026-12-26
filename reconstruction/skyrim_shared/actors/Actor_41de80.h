@@ -4,7 +4,7 @@
 // Actor, TESObjectREFR, InventoryChanges, InventoryChanges::IItemChangeVisitor, (anonymous namespace)::WarmthCalcFunc: EXE_RTTI
 // Actor::GetWarmthRating: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::GetInventoryChanges, InventoryChanges::VisitWornItems, IItemChangeVisitor::Visit, ShouldVisit, Unk_03, ActorValueOwner::GetActorValue, InventoryEntryData, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::pad00, Actor::pad0A0, Actor::actorValueOwner, WarmthCalcFunc::warmth, VisitResult: GUESS(low)
+// TESObjectREFR::unk00, Actor::unk0A0, Actor::actorValueOwner, WarmthCalcFunc::warmth, VisitResult: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -45,7 +45,7 @@ class TESObjectREFR
 public:
     InventoryChanges* GetInventoryChanges();
 
-    std::uint8_t pad00[0xa0];
+    std::uint8_t unk00[0xa0];
 };
 
 class Actor : public TESObjectREFR
@@ -53,6 +53,6 @@ class Actor : public TESObjectREFR
 public:
     float GetWarmthRating();  // compared: 0x41de80
 
-    std::uint8_t    pad0A0[0x18];
+    std::uint8_t    unk0A0[0x18];
     ActorValueOwner actorValueOwner;  // B8, a base class in the community headers
 };

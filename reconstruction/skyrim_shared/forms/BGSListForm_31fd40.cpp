@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x31fd40 BGSListForm::ClearData
+// CI hash: 0x31fd40 ?ClearData@BGSListForm@@UEAAXXZ
 #include "BGSListForm_31fd40.h"
 
 // Clears the form array and frees any script-added temporary form ID array.

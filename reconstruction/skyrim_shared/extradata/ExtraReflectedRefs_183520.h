@@ -48,3 +48,4 @@ public:
     BSTArray<Element18fc50, BSTArrayHeapAllocator> RefList;      // 10
 };
 static_assert(offsetof(ExtraReflectedRefs, RefList) == 0x10, "RefList offset");
+static_assert(sizeof(ExtraReflectedRefs) == 0x28, "ExtraReflectedRefs size");

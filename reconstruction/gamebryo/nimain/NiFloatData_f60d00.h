@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the neighbouring unit f60d90 supplied the field layout and size table.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiFloatData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FloatKeyLeaf, gFloatKeySizes, NiFloatData::count and the other fields below: GUESS(low); names and offsets reused from the neighbouring unit f60d90
-// NiFloatData::Functionf60d00, NiFloatData::unknown00, NiFloatData::count, NiFloatData::keys, NiFloatData::type, NiFloatData::keySize, gFloatKeyReleasers, a_keys, a_count, a_type: GUESS(low)
+// FloatKeyLeaf, gFloatKeySizes: GUESS(low); from the neighbouring unit f60d90
+// NiFloatData::Functionf60d00, NiFloatData::unknown00, NiFloatData::count, gFloatKeyReleasers, a_keys, a_count: GUESS(low)
+// NiFloatData::keys, NiFloatData::type, NiFloatData::keySize, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>

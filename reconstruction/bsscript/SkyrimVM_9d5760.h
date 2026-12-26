@@ -1,11 +1,16 @@
-// Source exposure: mixed (pinned image listing and labelled declarations).
+// Source exposure: mixed (pinned image listing and labelled declarations; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM, event and policy classes, event handlers, VM member names: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM layout, SkyrimVM::~SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
+// SkyrimVM, BSTEventSink, IFreezeQuery, IStackCallbackSaveInterface, IObjectHandlePolicy, IVirtualMachine, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM::~SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // PendingBindPolicy::attachedScriptsLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // DelayQueueBase lock/freeList queue projection: CRASHLOGGER_PDB(59818@2026.10.24)
 // Constructor, remaining operations, settings, and partial implementation type and field names: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_0_o2.cpp:463 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_a_f4.cpp:55 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141380000_1_o2.cpp:529 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_d_f4.cpp:323 resembles BSTSmartPointer::reset (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:205 resembles BSTSingletonSDM::BSTSingletonSDM (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -412,7 +417,6 @@ namespace SkyrimScript
     public:
         Store() {}
         static void* operator new(std::size_t size) throw();
-        static void operator delete(void* object, std::size_t size) noexcept;
         ~Store() override;
 
     private:
@@ -829,3 +833,48 @@ private:
     SpinLock inventoryEventFilterMapLock;                    // 8950
     InventoryFilters inventoryEventFilterMap;                // 8958
 };
+
+// Default settings, allocation, logging and VM initialization operation names: GUESS(low)
+extern std::int32_t gMinScriptPageSize;
+extern std::int32_t gMaxScriptPageSize;
+extern std::int32_t gMaxScriptMemory;
+extern bool gLoadScriptDebugInfo;
+extern bool gEnableProfiling;
+extern std::uint32_t gVMClock;
+extern float gUpdateBudget;
+extern float gExtraTaskletBudget;
+extern float gLoadScreenBudget;
+extern const char gPapyrusChannel[];
+extern const char gPapyrusLogFile[];
+extern const char gVMInitializationFailed[];
+extern const char gBudgetLogFormat[];
+extern const char gPageLogFormat[];
+extern const std::uint32_t gHandleEnd;
+extern const std::uint32_t gHandleReferenceEnd;
+extern const std::uint32_t gPendingScriptEnd;
+extern const std::uint32_t gBoundObjectEnd;
+extern const std::uint32_t gGenericHashEnd;
+extern const std::uint32_t gStackProfileEnd;
+extern const std::uint32_t gObjectProfileEnd;
+extern const std::uint32_t gScriptProfileEnd;
+extern const std::uint32_t gUserLogEnd;
+extern const std::uint32_t gInventoryFilterEnd;
+extern __declspec(thread) std::uint32_t gAllocationContext_tls_0x768;
+extern "C" int sprintf_s(char*, std::size_t, const char*, ...);
+
+bool CreateVirtualMachine(BSTSmartPointer<BSScript::IVirtualMachine>& vm,
+    BSScript::IVMSaveLoadInterface*& saveLoad, BSScript::IVMDebugInterface*& debug,
+    SkyrimScript::Logger& logger, BSScript::SimpleAllocMemoryPagePolicy& pagePolicy,
+    SkyrimScript::HandlePolicy& handles, SkyrimScript::ObjectBindPolicy& bindings,
+    BSScript::IFreezeQuery& freeze, BSScript::IStackCallbackSaveInterface& callbacks,
+    SkyrimScript::Profiler* profiler, SkyrimScript::SavePatcher& patcher);
+void InitializeScriptNatives(BSTSmartPointer<BSScript::IVirtualMachine>& vm);
+void FinishVirtualMachineStartup(BSScript::IVirtualMachine* vm);
+
+struct ScriptHeap
+{
+    void* Allocate(std::size_t size, std::uint32_t alignment, bool aligned);
+};
+extern ScriptHeap gScriptHeap;
+extern std::uint32_t gScriptHeapState;
+void InitializeScriptHeap(ScriptHeap& heap, std::uint32_t& state);

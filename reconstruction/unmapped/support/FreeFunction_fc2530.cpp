@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xfc2530 Functionfc2530
+// CI hash: 0xfc2530 ?Functionfc2530@@YAIPEBUArgument_fc2530@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_fc2530.h"
 
@@ -25,8 +26,9 @@ unsigned Functionfc2530(const Argument_fc2530* argument)
             break;
         case 'S':
         case 's':
-            if (argument->text)
+            if (argument->text) {
                 size = static_cast<unsigned>(std::strlen(argument->text)) + 1;
+            }
             break;
         }
     }

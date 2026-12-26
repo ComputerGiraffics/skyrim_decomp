@@ -3,14 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x154a900 BSLightingShader::Function154a900
+// CI hash: 0x154a900 ?Function154a900@BSLightingShader@@QEAAXPEBUShaderArgument154a900@@@Z
 // Adapted bodies: none
 // BSLightingShader: GUESS(low)
 #include "BSLightingShader_154a900.h"
 
-// arg: GUESS(low); the byte at offset 0x1C selects the first update
-void BSLightingShader::Function154a900(const void* arg)
+// Sets a pair of shadow states for one kind of argument, then puts two saved states back; marks what changed as dirty.
+void BSLightingShader::Function154a900(const ShaderArgument154a900* arg)
 {
-    if (reinterpret_cast<const std::uint8_t*>(arg)[0x1C] == 10) {
+    if (arg->kind == 10) {
         if (g_shadowState20cfc00.shadowField90 != 0 || g_shadowState20cfc00.shadowField94 != 0xFFu) {
             g_shadowState20cfc00.shadowField90 = 0;
             g_shadowState20cfc00.dirtyFlags |= 0x8u;

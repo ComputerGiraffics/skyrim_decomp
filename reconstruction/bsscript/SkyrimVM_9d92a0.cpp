@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction from the pinned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9d92a0 SkyrimVM::RegisterForUpdate

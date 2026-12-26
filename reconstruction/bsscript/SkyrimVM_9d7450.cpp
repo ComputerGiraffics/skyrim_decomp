@@ -1,41 +1,13 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // 0x9d7450 SkyrimVM::Update
 // CI hash: 0x9d7450 ?Update@SkyrimVM@@QEAAXM@Z
 // Adapted bodies: none
 #include "SkyrimVM_9d7450.h"
 
-// Timing settings and VM update guards: GUESS(low)
-extern float gScriptUpdateBudget;
-extern float gTicksPerSecond;
-extern float gSecondsPerTick;
-extern std::uint32_t gVMClock;
-extern bool gMenuMode;
-extern bool gPaused;
-extern const char gClockReversedFormat[];
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds) noexcept;
-extern "C" int sprintf_s(char*, std::size_t, const char*, ...) noexcept;
-
-std::int64_t ReadPerformanceCounter();
-
-// Calendar::GetDaysPassed: CRASHLOGGER_PDB(59818@2026.10.24)
-// gCalendar: GUESS(low)
-class Calendar
-{
-public:
-    float GetDaysPassed() const;
-};
-extern Calendar* gCalendar;
-
-class PlayerCharacter
-{
-public:
-    bool IsInTransition() const;
-};
-extern PlayerCharacter* gPlayerCharacter;
-
 namespace
 {
+    // Takes the lock: spins first, then sleeps between tries. The thread that holds it may take it again.
     inline void LockSpinLock(BSSpinLock& lock, std::uint32_t pauseAttempts)
     {
         const auto thread = GetCurrentThreadId();
@@ -77,6 +49,7 @@ namespace
     }
 }
 
+// Advances the script clocks, wakes the waiting stacks, sends the due update events and runs the virtual machine for the budget.
 void SkyrimVM::Update(float budget)
 {
     updating = true;

@@ -12,7 +12,7 @@
 #include <cstddef>
 
 class BGSSaveFormBuffer;
-// Function5bbc00, ReadBytes_637e70, g_tlsPtr326750, TlsGuard326750, secondaryAVWeight: GUESS(low); callee and thread-local names are the binder-derived placeholders for the out-of-unit calls and the scoped thread-local tag the listing sets
+// Function5bbc00, ReadBytes_637e70, g_tlsPtr326750, TlsGuard326750: GUESS(low); callee and thread-local names are the binder-derived placeholders for the out-of-unit calls and the scoped thread-local tag the listing sets
 class BGSLoadFormBuffer
 {
 public:
@@ -28,6 +28,7 @@ class NiPoint3;
 class BSFixedString;
 class NiNode;
 
+// secondaryAVWeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValue: GUESS(low); only the by-value mentions in the base declarations need a complete type here
 using ActorValue = std::int32_t;
 

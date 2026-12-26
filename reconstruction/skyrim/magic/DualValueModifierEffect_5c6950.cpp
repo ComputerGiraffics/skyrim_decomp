@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5c6950 DualValueModifierEffect::ReadFromStream_140548AC0
+// CI hash: 0x5c6950 ?ReadFromStream_140548AC0@DualValueModifierEffect@@QEAAXPEAVBGSLoadFormBuffer@@@Z
 // Adapted bodies: none
 #include "DualValueModifierEffect_5c6950.h"
 
@@ -23,6 +24,7 @@ namespace
     };
 }
 
+// Reads the weight of the second actor value from the save buffer.
 void DualValueModifierEffect::ReadFromStream_140548AC0(BGSLoadFormBuffer* a_buf)
 {
     TlsGuard326750 guard(0x5F);

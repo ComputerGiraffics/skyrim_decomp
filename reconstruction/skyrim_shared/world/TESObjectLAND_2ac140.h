@@ -9,15 +9,15 @@
 #include <cstddef>
 
 // ClearWeight2ac140: GUESS(low); terrain layer update
-void ClearWeight2ac140(unsigned char, unsigned short, void*);
+void ClearWeight2ac140(unsigned char, unsigned short, void*);  // callee at 0x2b5d50
 
 class TESObjectLAND
 {
 public:
     std::uint8_t unknown00[0x40];
     void* data;
-    float ReadWeight(unsigned char, unsigned short);
-    void Refresh();
+    float ReadWeight(unsigned char, unsigned short);  // callee at 0x2ac1d0
+    void Refresh();  // callee at 0x2aafe0
 
     bool Function2ac140(unsigned char quadrant, float threshold);
 };

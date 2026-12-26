@@ -8,7 +8,7 @@
 #include <cstdint>
 
 struct ActorProcess {
-    void Function701380();
+    void Function701380();  // callee at 0x701380
 };
 
 class Actor {

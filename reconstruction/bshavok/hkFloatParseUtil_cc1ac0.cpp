@@ -13,7 +13,10 @@ bool* hkFloatParseUtil::Functioncc1ac0(bool* output, float first, float second)
 {
     int firstKind = FloatKind(first);
     int secondKind = FloatKind(second);
-    if (firstKind != secondKind) { *output = false; }
-    else { *output = firstKind != 5 || first == second; }
+    if (firstKind != secondKind) {
+        *output = false;
+    } else {
+        *output = firstKind != 5 || first == second;
+    }
     return output;
 }

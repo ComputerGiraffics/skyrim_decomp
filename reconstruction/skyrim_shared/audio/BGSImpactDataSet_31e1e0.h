@@ -31,7 +31,6 @@ public:
     static void CreateDefaultImpactDataSet();
 
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-    static void  operator delete(void* a_block, std::size_t a_size);  // sized delete at 0x15a743c
 
     std::uint8_t unk20[0x38];  // 20
 };

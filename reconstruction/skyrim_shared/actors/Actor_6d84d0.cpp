@@ -13,5 +13,6 @@ MagicSystem::WardState Actor_6d84d0::Function6d84d0() const
     if (currentProcess) {
         return Function727f80(currentProcess);
     }
-    return static_cast<MagicSystem::WardState>(0);
+    constexpr auto kNoWard = static_cast<MagicSystem::WardState>(0);  // the included header only declares the enum
+    return kNoWard;
 }

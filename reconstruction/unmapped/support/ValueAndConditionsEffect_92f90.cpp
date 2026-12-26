@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x92f90 g_ValueAndConditionsEffectRegistration (initializer)
 // CI hash: 0x92f90 ??__Eg_ValueAndConditionsEffectRegistration@@YAXXZ
 // Adapted bodies: none.

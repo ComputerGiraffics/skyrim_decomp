@@ -18,4 +18,5 @@ public:
 };
 }
 
+// Registers the path builder for its request type at start-up; the compared function removes it at exit.
 static AutoRegisterPathBuilderFactory<PathingRequestRotate, PathBuilderRotatePath> g_PathingRequestRotateBuilderRegistration;

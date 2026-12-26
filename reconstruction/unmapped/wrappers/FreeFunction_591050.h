@@ -4,10 +4,10 @@
 // StepA591050, StepB591050, StepC591050, StepD591050, StepE591050, StepF591050, Function591050: GUESS(low) STANDIN
 #pragma once
 
-void StepA591050();
-void StepB591050();
-void StepC591050();
-void StepD591050();
-void StepE591050();
-void StepF591050();
+void StepA591050();  // callee at 0x591c70
+void StepB591050();  // callee at 0x5a77a0
+void StepC591050();  // callee at 0x596780
+void StepD591050();  // callee at 0x59b870
+void StepE591050();  // callee at 0x585f20
+void StepF591050();  // callee at 0x582840
 void Function591050();

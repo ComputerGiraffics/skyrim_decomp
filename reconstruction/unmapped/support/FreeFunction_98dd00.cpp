@@ -4,6 +4,7 @@
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x98dd00 Function98dd00
+// CI hash: 0x98dd00 ?Function98dd00@@YAX_N0M0M@Z
 
 #include "FreeFunction_98dd00.h"
 

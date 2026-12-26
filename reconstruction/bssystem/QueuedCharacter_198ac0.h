@@ -57,6 +57,9 @@ protected:
     NiAVObject*                    p3D;              // 2C8
 };
 
+static_assert(sizeof(BSPointerHandle<TESObjectREFR>) == 0x4, "BSPointerHandle size");
+static_assert(sizeof(QueuedReference) == 0x2D0, "QueuedReference size");
+
 class QueuedActor : public QueuedReference
 {
 };

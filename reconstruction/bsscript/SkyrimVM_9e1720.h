@@ -1,10 +1,12 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations; CrashLogger PDB names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction; names and declarations as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // SkyrimVM, impl, handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 // IVirtualMachine, SendEvent, IFunctionArguments, IFunctionArguments::operator(), BSFixedString, ISendEventFilter, RelayEvent, VMHandle, TESForm, TESForm::formType, GetHandleForObject, HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM::SendVampirismStateChanged, MemoryContext, g_memoryContext_tls_0x768, kScriptMemoryContext, SingleSimpleArgument, ScriptArgumentArray, ScriptEventName, ReportMissingEventName, vm, value, entry: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140021ea0.cpp:62 resembles MemoryContext::MemoryContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140021ea0.cpp:63 resembles MemoryContext::~MemoryContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -129,3 +131,6 @@ public:
     std::uint8_t unk218[0x120];
     HandlePolicy handlePolicy; // 338
 };
+
+// g_text_19922c8: GUESS(low) STANDIN
+extern const char g_text_19922c8[];

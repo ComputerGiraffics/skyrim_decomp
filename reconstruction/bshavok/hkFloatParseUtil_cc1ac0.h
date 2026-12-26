@@ -9,7 +9,7 @@
 #include <cstddef>
 
 // FloatKind: GUESS(low); floating-point value classification
-extern "C" int FloatKind(float);
+extern "C" int FloatKind(float);  // callee at 0xcc1a60
 
 class hkFloatParseUtil
 {

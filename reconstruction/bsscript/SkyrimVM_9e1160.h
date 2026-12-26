@@ -195,3 +195,6 @@ public:
     std::uint8_t unk000[0x210];  // 000
     BSScript::IVirtualMachine* impl;  // 210
 };
+
+// g_text_1992258: GUESS(low) STANDIN
+extern const char g_text_1992258[];

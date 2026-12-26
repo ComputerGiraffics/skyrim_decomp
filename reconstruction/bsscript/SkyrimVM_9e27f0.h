@@ -1,9 +1,11 @@
-// Source exposure: mixed (pinned image listing and community declarations).
+// Source exposure: mixed (pinned image listing and community declarations; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, ScriptEventSourceHolder, GetSingleton, BSTEventSink, BSTEventSource, AddEventSink, IFreezeQuery, IStackCallbackSaveInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); known TES event names
 // TESAmiiboTouchEvent, TESAmiiboForcedStopDetectionEvent: EXE_RTTI
 // RegisterEventSinks, MemoryContextScope, gMemoryContext_tls_0x768: GUESS(low); source member names and opaque state
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140052e10.cpp:18 resembles MemoryContextScope::MemoryContextScope (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400828f0.cpp:1005 resembles MemoryContextScope::~MemoryContextScope (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -214,3 +216,5 @@ namespace RE
         void RegisterEventSinks();
     };
 }
+
+extern __declspec(thread) std::uint32_t gMemoryContext_tls_0x768;

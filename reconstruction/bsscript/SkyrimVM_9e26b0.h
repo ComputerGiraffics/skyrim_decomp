@@ -1,10 +1,12 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations).
+// Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction; names and declarations as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // SkyrimVM: EXE_RTTI
-// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM::ProcessScriptReloadQueue, SkyrimVM::ReloadScripts, ReloadEntries, ScriptReloadBatch, ScriptReloadQueue, ReloadListPolicy, ScriptReloadQueue::TakePending, g_reloadListPolicy, g_memoryContext_tls_0x768, kScriptMemoryContext, MemoryContext, UpdateLockGuard, owningThread, lockCount, ReloadEntries::SwapField, ReloadEntries::Count, writeIndex, readIndex: GUESS(low); queue fields
+// BSSpinLock, owningThread, lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM::ProcessScriptReloadQueue, SkyrimVM::ReloadScripts, ReloadEntries, ScriptReloadBatch, ScriptReloadQueue, ReloadListPolicy, ScriptReloadQueue::TakePending, g_reloadListPolicy, g_memoryContext_tls_0x768, kScriptMemoryContext, MemoryContext, UpdateLockGuard, ReloadEntries::SwapField, ReloadEntries::Count, writeIndex, readIndex: GUESS(low); queue fields
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140021ea0.cpp:62 resembles MemoryContext::MemoryContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140021ea0.cpp:63 resembles MemoryContext::~MemoryContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>

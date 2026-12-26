@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x1256c80 Function1256c80
+// CI hash: 0x1256c80 ?Function1256c80@@YA_NPEBUObj_1256c80@@@Z
 // Adapted bodies: none
 #include "FreeFunction_1256c80.h"
 

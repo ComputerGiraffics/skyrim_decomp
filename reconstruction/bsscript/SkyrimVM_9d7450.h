@@ -1,18 +1,37 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0)
 //   and Variable::~Variable (one call to its clean-up member) as similar to powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp (GPL-3.0); the unit was drafted from the pinned image listing, and no reuse of either body is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM, IVirtualMachine, BSSpinLock and its members, Variable, ReturnFromLatent, VM timer and event queue names: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, IVirtualMachine, BSSpinLock, BSSpinLock::owningThread, BSSpinLock::lockCount, Variable, ReturnFromLatent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IFunctionArguments, IVirtualMachine::SendEvent, IObjectHandlePolicy::ReleaseHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM layout, isFrozen, impl, memoryPagePolicy, handlePolicy, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
+// isFrozen, impl, memoryPagePolicy, handlePolicy, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM::Update, GetCurrentVMTime, GetCurrentVMMenuModeTime, GetCurrentVMGameTime, UpdateLOSEvents, WaitingTimer, ScriptWantsUpdate, ScriptUpdateCompare: SYMBOLS(tesv-2013-map)
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, Acquire, Release, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, QSize, QBuffer, QAllocSize: SYMBOLS(tesv-2013-map)
 // BSTArray::Add, AddUninitialized, ConstructItems, DestructItems, MoveItems, RemoveFast, RemoveLast, Swap, BSTArrayInternal::SwapItems: SYMBOLS(tesv-2013-map)
 // BSTBinaryHeap, PeekImpl, PopImpl, PushImpl, MoveUp, MoveDown, BSTDefaultBinaryHeap, BSTPriorityQueue, Peek, Pop, Push, GreaterThanOperator: SYMBOLS(tesv-2013-map)
 // ScopedSpinLock, g_memoryContext_tls_0x768, ScriptRegistryContext, BSTArrayAllocatorFunctor, BSTArrayBase::MoveItems, SwapBytes, BSTArrayNoIndex: GUESS(low)
 // WaitingTimer and ScriptWantsUpdate field names, refCount, timing settings, statistics, ScriptEventName, ReportMissingEventName: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ac0000_c_o2.cpp:484 resembles ScopedSpinLock::~ScopedSpinLock (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_5_f4.cpp:467 resembles BSTSmartPointerIntrusiveRefCount::Acquire (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_5_f4.cpp:473 resembles BSTSmartPointerIntrusiveRefCount::Release (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427448a0.cpp:166 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427448a0.cpp:169 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14053db60.cpp:91 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140533d20.cpp:68 resembles Variable::~Variable (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14041ab50.cpp:38 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_c_f4_mbsscraparray-bstarray.cpp:68 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d03c10.cpp:84 resembles BSTArray::Add (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:181 resembles BSTArray::RemoveFast (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:198 resembles BSTArray::RemoveLast (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14076e5b0.cpp:119 resembles BSTArray::AddUninitialized (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b7ac70.cpp:177 resembles BSTArray::ConstructItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f90000_2_f4_mbsscraparray-bstarray.cpp:68 resembles BSTArray::DestructItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c93000.cpp:190 resembles BSTArray::MoveItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_d_o2.cpp:592 resembles BSTBinaryHeap::PushImpl (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -615,3 +634,32 @@ private:
 };
 static_assert(sizeof(SkyrimVM::WaitingTimer) == 0x10, "Waiting timer size");
 static_assert(sizeof(SkyrimVM::ScriptWantsUpdate) == 0x18, "Update event size");
+
+// Timing settings and VM update guards: GUESS(low)
+extern float gScriptUpdateBudget;
+extern float gTicksPerSecond;
+extern float gSecondsPerTick;
+extern std::uint32_t gVMClock;
+extern bool gMenuMode;
+extern bool gPaused;
+extern const char gClockReversedFormat[];
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds) noexcept;
+extern "C" int sprintf_s(char*, std::size_t, const char*, ...) noexcept;
+
+std::int64_t ReadPerformanceCounter();
+
+// Calendar::GetDaysPassed: CRASHLOGGER_PDB(59818@2026.10.24)
+// gCalendar: GUESS(low)
+class Calendar
+{
+public:
+    float GetDaysPassed() const;
+};
+extern Calendar* gCalendar;
+
+class PlayerCharacter
+{
+public:
+    bool IsInTransition() const;
+};
+extern PlayerCharacter* gPlayerCharacter;

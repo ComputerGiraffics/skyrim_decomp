@@ -6,6 +6,6 @@
 
 extern bool g_pendingeafdd0;
 
-void StepAeafdd0();
-void StepBeafdd0();
+void StepAeafdd0();  // callee at 0xeadaa0
+void StepBeafdd0();  // callee at 0xeae560
 void Functioneafdd0();

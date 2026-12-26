@@ -11,7 +11,7 @@
 namespace
 {
 // Room for a path, with its end.
-constexpr std::size_t kMaxPath = 260;
+constexpr std::size_t kMaxPath = 260;  // the path length limit of the Windows headers
 }
 
 // Points the preference settings at the file in the player's own directory, creates that directory and reads the file.

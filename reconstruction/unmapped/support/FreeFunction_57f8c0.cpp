@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x57f8c0 Function57f8c0
+// CI hash: 0x57f8c0 ?Function57f8c0@@YAXXZ
 // Adapted bodies: none
 #include "FreeFunction_57f8c0.h"
 

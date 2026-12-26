@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the shadow state follows the merged BSBatchRenderer units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RendererShadowState154a900, g_shadowState20cfc00: GUESS(low)
-// BSLightingShader: GUESS(low)
+// BSLightingShader, ShaderArgument154a900, kind, arg: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -35,13 +35,19 @@ extern RendererShadowState154a900 g_shadowState20cfc00;
 extern std::uint32_t g_techniqueState20d8ce8;
 extern std::uint32_t g_techniqueState20d8cec;
 
+// The argument of the compared function; only the byte it reads is known.
+struct ShaderArgument154a900
+{
+    std::uint8_t unk00[0x1C];  // 00
+    std::uint8_t kind;         // 1C
+};
+static_assert(offsetof(ShaderArgument154a900, kind) == 0x1C, "kind offset");
+
 class BSLightingShader : public BSShader
 {
 public:
-    void Function154a900(const void* arg);  // compared: 0x154a900
+    void Function154a900(const ShaderArgument154a900* arg);  // compared: 0x154a900
 
-    // TODO members: replace part of the padding with the members the bodies read,
-    // keeping every offset and the size check true.
     std::uint8_t unknown90[0x68];  // 90
 };
 static_assert(sizeof(BSLightingShader) == 0xF8, "BSLightingShader size");
