@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/116dbcad5a9f5f397e35ce71ab14b1b26d024d9ae5141e2a3bfd27a92d10f6e2.json",
+  "versions": [
+    {
+      "sha256": "116dbcad5a9f5f397e35ce71ab14b1b26d024d9ae5141e2a3bfd27a92d10f6e2",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?Function4bc1c0@NavMesh@@QEBAXAEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshVertex@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshTriangle@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshEdgeExtraInfo@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshCoverEdge@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "?CopyTo@BSNavmeshGrid@@QEBAXAEAU1@@Z",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@V?$BSTSmartPointer@VBSNavmeshObstacleUndoData@@UBSTSmartPointerGamebryoRefCount@@@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshClosedDoorInfo@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z"
+      ]
+    }
+  ]
+}
