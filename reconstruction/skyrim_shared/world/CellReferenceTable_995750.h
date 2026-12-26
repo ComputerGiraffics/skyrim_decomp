@@ -4,7 +4,7 @@
 // Adapted bodies: none in this file.
 // CellReferenceTable, CellReferenceTable::Shim, BSContainer, BSContainer::ForEachResult, NiPointer, TESForm, TESBoundObject, TESObjectREFR: from skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there
 // BSScrapArray, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, AddUninitialized, capacity, kNoRoom: from bscore/BSScrapArray.h, labelled there
-// GetBaseObject, IsDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as members of TESObjectREFR in include/RE/T/TESObjectREFR.h there; the merged view of the class leaves them out, so they are statics of the visitor here, with bodies written from the listing
+// GetBaseObject, IsDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as members of TESObjectREFR in include/RE/T/TESObjectREFR.h there; the merged view of the class leaves them out, so they are statics of the visitor here, with their bodies written for this unit
 // PlacedObjectCollector, references, baseObject, AddReference, StoreReference, a_array, a_slot, a_ref, a_visit, index: GUESS(low) STANDIN; no source names the visitor
 // data, objectReference, formFlags, RecordFlags, kDisabled, kContinue, get: from skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there
 #pragma once
