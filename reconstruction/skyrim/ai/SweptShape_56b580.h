@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; Fallout 4 PDB names; 2013 Skyrim map names; the pinned image listing; sibling symbol-file names).
+// Source exposure: mixed (community headers; CrashLogger PDB names; Fallout 4 PDB names; 2013 Skyrim map names; the pinned image listing; sibling symbol-file names; the public Fallout 4 sibling decompilation, through gamebryo/nimain/NiPoint3_f23b90.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatMathUtilities, CheckIntersection, CalculateSupport, Shape, LineSegment, Capsule, Cone, SweptShape: SYMBOLS(fo4-pdb)
@@ -9,6 +9,10 @@
 // NiPoint3, x, y, z, BSTArray, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArrayAllocator, ScrapHeap, _allocator, _data, _capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
+// Adapted bodies: NiPoint3::operator-, NiPoint3::operator-= and NiPoint3::Unitize from gamebryo/nimain/NiPoint3_f23b90.h (this project, MIT), which follows momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_0_f2.cpp:155
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_b_f2.cpp:7
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_b_f2.cpp:26
 #pragma once
 
 #include <cmath>
@@ -24,7 +28,12 @@ public:
     NiPoint3(const NiPoint3& a_pt) : x(a_pt.x), y(a_pt.y), z(a_pt.z) {}
 
     NiPoint3 operator+(const NiPoint3& a_pt) const { return NiPoint3(x + a_pt.x, y + a_pt.y, z + a_pt.z); }
-    NiPoint3 operator-(const NiPoint3& a_pt) const { return NiPoint3(x - a_pt.x, y - a_pt.y, z - a_pt.z); }
+    NiPoint3 operator-(const NiPoint3& a_pt) const
+    {
+        NiPoint3 difference(*this);
+        difference -= a_pt;
+        return difference;
+    }
     NiPoint3 operator*(float a_scalar) const { return NiPoint3(a_scalar * x, a_scalar * y, a_scalar * z); }
     NiPoint3 operator/(float a_scalar) const
     {
@@ -39,14 +48,26 @@ public:
         z += a_pt.z;
         return *this;
     }
+    NiPoint3& operator-=(const NiPoint3& a_pt)
+    {
+        x -= a_pt.x;
+        y -= a_pt.y;
+        z -= a_pt.z;
+        return *this;
+    }
     float Length() const { return sqrtf(x * x + y * y + z * z); }
     void Unitize()
     {
         float length = Length();
         if (length > 1e-06f) {
-            *this = *this / length;
+            float inverse = 1.0f / length;
+            x *= inverse;
+            y *= inverse;
+            z *= inverse;
         } else {
-            *this = NiPoint3(0.0f, 0.0f, 0.0f);
+            x = 0.0f;
+            y = 0.0f;
+            z = 0.0f;
         }
     }
     float Dot(const NiPoint3& a_pt) const { return x * a_pt.x + y * a_pt.y + z * a_pt.z; }
