@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1AnimationFileManagerSingleton@@UEAA@XZ": {
+      "rva": 12481280,
+      "size": 263
+    },
+    "??_7AnimationFileManagerSingleton@@6B@": {
+      "rva": 27302032,
+      "size": null
+    },
+    "??1?$BSTArray_be7170@PEAX@@QEAA@XZ": {
+      "rva": 12496848,
+      "size": null
+    },
+    "?Functionbebc80@@YAXPEAURecordbebc80@@@Z": {
+      "rva": 12500096,
+      "size": null
+    },
+    "??1?$ArrayHolder_be7170@UEntry_be7170@AnimationFileManagerSingleton@@@@QEAA@XZ": {
+      "rva": 12496400,
+      "size": null
+    },
+    "??1?$BSTArray_be7170@ULoadedAnimation@AnimationFileManagerSingleton@@@@QEAA@XZ": {
+      "rva": 12496640,
+      "size": null
+    },
+    "?Free@BSTArrayHeapAllocator@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "??1BSTArrayBase@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "??1BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    },
+    "?g_queuedEntryManager32045f0@@3PEAUQueuedEntryManager32045f0@@EA": {
+      "rva": 52446704,
+      "size": null
+    },
+    "?Pushbc8620@QueuedEntryQueue32045f0@@QEAAXPEAUQueuedEntry@@H@Z": {
+      "rva": 12355104,
+      "size": null
+    },
+    "?liveInstance@?$BSTSingletonSDM@VAnimationFileManagerSingleton@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVAnimationFileManagerSingleton@@EA": {
+      "rva": 52300592,
+      "size": null
+    },
+    "??_7IAnimationClipLoaderSingleton@@6B@": {
+      "rva": 27301976,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AnimationFileManagerSingleton@@UEAA@XZ",
+        "rva": "0xbe7300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7AnimationFileManagerSingleton@@6B@",
+        "rva": "0x1a09890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArray_be7170@PEAX@@QEAA@XZ",
+        "rva": "0xbeafd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionbebc80@@YAXPEAURecordbebc80@@@Z",
+        "rva": "0xbebc80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ArrayHolder_be7170@UEntry_be7170@AnimationFileManagerSingleton@@@@QEAA@XZ",
+        "rva": "0xbeae10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArray_be7170@ULoadedAnimation@AnimationFileManagerSingleton@@@@QEAA@XZ",
+        "rva": "0xbeaf00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_queuedEntryManager32045f0@@3PEAUQueuedEntryManager32045f0@@EA",
+        "rva": "0x32045f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Pushbc8620@QueuedEntryQueue32045f0@@QEAAXPEAUQueuedEntry@@H@Z",
+        "rva": "0xbc8620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?liveInstance@?$BSTSingletonSDM@VAnimationFileManagerSingleton@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVAnimationFileManagerSingleton@@EA",
+        "rva": "0x31e0b30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IAnimationClipLoaderSingleton@@6B@",
+        "rva": "0x1a09858",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

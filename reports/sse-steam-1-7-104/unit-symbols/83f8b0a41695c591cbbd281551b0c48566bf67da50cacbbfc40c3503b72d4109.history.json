@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/83f8b0a41695c591cbbd281551b0c48566bf67da50cacbbfc40c3503b72d4109.json",
+  "versions": [
+    {
+      "sha256": "83f8b0a41695c591cbbd281551b0c48566bf67da50cacbbfc40c3503b72d4109",
+      "base": null,
+      "added": [
+        "?Unk_04@BGSQueuedObjectUpgrade_51b180@@UEAAXXZ",
+        "?g_entryDB31eeb80@@3PEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@EA",
+        "?Function509820@@YAXPEAU?$EntryQueueRing@V?$Entry@PEAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@$01@BSResource@@PEAUBtoEntry@@I@Z"
+      ]
+    }
+  ]
+}
