@@ -68,7 +68,7 @@ public:
 static_assert(sizeof(BSUIMessageData) == 0x28, "BSUIMessageData size");
 
 // Knows whether dialogue subtitles are on.
-// guess: also whether the general subtitles are on, by the name of the second member.
+// guess: also whether the general subtitles are on.
 class SubtitleManager
 {
 public:

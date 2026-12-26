@@ -19,9 +19,8 @@ inline void StoreReference(TESObjectREFR*& a_slot, NiPointer<TESObjectREFR> a_re
 
 // Appends the plain pointer of a counted reference; returns its index, or kNoRoom when there is no room. The array does not
 // count its references.
-// NOTE: original passes the counted pointer by value here and again to StoreReference, so each step holds one more count on
-// the reference while it runs and drops it on return, although the array keeps no count.
-// guess: each helper takes the counted pointer itself so that the reference cannot go away under it.
+// NOTE: original passes the counted pointer by value here and again to StoreReference.
+// guess: each helper takes the counted pointer itself so that the reference cannot go away while the helper runs.
 inline std::uint32_t AddReference(BSScrapArray<TESObjectREFR*>& a_array, NiPointer<TESObjectREFR> a_ref)
 {
     const std::uint32_t index = a_array.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&a_array), a_array.capacity(), sizeof(TESObjectREFR*));

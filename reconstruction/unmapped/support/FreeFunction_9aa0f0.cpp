@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the names of the options in the game's settings movie, interface/quest_journal.swf; community declarations and names, CrashLogger PDB names, FO4 PDB names and sibling sources through the included headers; through the included headers bsmain/SettingT_c3a80.h (bsmain/SettingT.h), skyrim/interface/FxDelegateArgs_94bb30.h, skyrim/interface/GFxValue_9a8880.h and skyrim/interface/SendUIMessage_98df90.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the names of the options in the game's settings movie, interface/quest_journal.swf, and what the script of that movie does with the list; community declarations and names, CrashLogger PDB names, FO4 PDB names and sibling sources through the included headers; through the included headers bsmain/SettingT_c3a80.h (bsmain/SettingT.h), skyrim/interface/FxDelegateArgs_94bb30.h, skyrim/interface/GFxValue_9a8880.h and skyrim/interface/SendUIMessage_98df90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, written from the pinned image listing.
 // 0x9aa0f0 RequestDisplayOptions
@@ -47,10 +47,9 @@ void RequestDisplayOptions(const FxDelegateArgs& a_arguments)
         rows.SetValue(Normalize(fGrassStartFadeDistance_20793e0.data.f, fGrassMinStartFadeDistance_20793b0.data.f, fGrassMaxStartFadeDistance_20793c8.data.f));
         rows.SetDefault(Normalize(g_defaultValue_18a6e64, fGrassMinStartFadeDistance_20793b0.data.f, fGrassMaxStartFadeDistance_20793c8.data.f));
 
-        // The rows of the options 19 to 22 are moved over and their entries fetched, but nothing is written into them; the
-        // steps keep the options from 23 on in their own rows.
-        // guess: this version of the game does not offer these four; 0x9ab260, which applies a changed option, has no case
-        // for their numbers, and the movie leaves a row without a number out of the menu.
+        // NOTE: original steps over the rows of the options 19 to 22 and gives them no number. The settings movie's own
+        // script goes through the list right after this call and takes out every row without a number, so stepping over a
+        // row is how an option is left out of the page, and the options from 23 on still get their own rows.
         rows.MoveNext();  // kShadowFade
         rows.MoveNext();  // kLightFade
         rows.MoveNext();  // kSpecularityFade

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the names of the options in the game's settings movie, interface/quest_journal.swf; community declarations and names, CrashLogger PDB names, FO4 PDB names and sibling sources through the included headers; through the included headers bsmain/SettingT_c3a80.h (bsmain/SettingT.h), skyrim/interface/FxDelegateArgs_94bb30.h, skyrim/interface/GFxValue_9a8880.h and skyrim/interface/SendUIMessage_98df90.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the names of the options in the game's settings movie, interface/quest_journal.swf, and what the script of that movie does with the list; community declarations and names, CrashLogger PDB names, FO4 PDB names and sibling sources through the included headers; through the included headers bsmain/SettingT_c3a80.h (bsmain/SettingT.h), skyrim/interface/FxDelegateArgs_94bb30.h, skyrim/interface/GFxValue_9a8880.h and skyrim/interface/SendUIMessage_98df90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, written from the pinned image listing.
 // Adapted bodies: none
@@ -23,7 +23,8 @@
 
 class INISettingCollection;
 
-// The options of the display page. The numbers are the program's; guess: the order is that of the page in the settings movie.
+// The options of the display page. The numbers are the ones that the function writes into the rows; 19 to 22 it leaves out.
+// guess: the order is that of the page in the settings movie.
 enum DisplayOption
 {
     kBrightness = 13,
