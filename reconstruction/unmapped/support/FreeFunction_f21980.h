@@ -1,0 +1,26 @@
+// Source exposure: mixed (sibling code; declarations of FreeFunction_f20ec0.h, labelled there; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the sibling bodies named below; offsets and callees from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_d_o2.cpp:781
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_d_o2.cpp:1004
+// 0xf21980 FindCollisionDataAndCollisions
+// 0xf21b60 TestCollisionDataAndCollisions
+// FindCollisionDataAndCollisions, TestCollisionDataAndCollisions: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Calleef21690, kSwitchNodeRtti_331c670, time, first, second, collision, firstObject, secondObject, node, i, end, rtti, child, childItem: GUESS(low)
+// Item_f20ec0, Functionf20ec0, Rtti_f20ec0, Holder_f20ec0, Node_f20ec0, SwitchNode_f20ec0: from unmapped/support/FreeFunction_f20ec0.h, labelled there
+// Adapted bodies: FindCollisionDataAndCollisions (0x141bdd740) and TestCollisionDataAndCollisions (0x141bdd930), from src/f4staging/f4blk_141bd0000_d_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+#pragma once
+
+#include "FreeFunction_f20ec0.h"
+
+// The type record of switch nodes.
+extern const Rtti_f20ec0 kSwitchNodeRtti_331c670;
+
+// Tests one pair; returns 1 to stop the search (guess).
+int Calleef21690(float time, Item_f20ec0* first, Item_f20ec0* second);  // callee at 0xf21690, declared only
+
+// Tests the children of a side that has no collision data of its own, one by one in its place; of a switch node only
+// the active child. 1 stops the search, 0 lets it go on.
+int FindCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* second);  // compared: 0xf21980
+// The same for a test that also reports through collision; of a switch node it takes every child up to the active one.
+int TestCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* second, bool* collision);  // compared: 0xf21b60

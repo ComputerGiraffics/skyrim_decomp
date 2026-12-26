@@ -1,0 +1,156 @@
+// Source exposure: mixed (sibling code; declarations of FreeFunction_f20ec0.h, labelled there; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the sibling bodies named below; offsets and callees from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_d_o2.cpp:781
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_d_o2.cpp:1004
+// 0xf21980 FindCollisionDataAndCollisions
+// CI hash: 0xf21980 ?FindCollisionDataAndCollisions@@YAHMPEAUItem_f20ec0@@0@Z
+// 0xf21b60 TestCollisionDataAndCollisions
+// CI hash: 0xf21b60 ?TestCollisionDataAndCollisions@@YAHMPEAUItem_f20ec0@@0PEA_N@Z
+// Labels: FreeFunction_f21980.h.
+// Adapted bodies: FindCollisionDataAndCollisions (0x141bdd740) and TestCollisionDataAndCollisions (0x141bdd930), from src/f4staging/f4blk_141bd0000_d_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+#include "FreeFunction_f21980.h"
+
+// Tests the children of the side without collision data, of a switch node only the active one.
+int FindCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* second)
+{
+    {
+        Holder_f20ec0* firstObject = first->holder;
+
+        if (firstObject->state == 0 && firstObject->AsNode()) {
+            Node_f20ec0* node = static_cast<Node_f20ec0*>(firstObject);
+
+            unsigned int i = 0;
+            unsigned int end = node->childCount;
+
+            // a switch node: only its active child
+            for (const Rtti_f20ec0* rtti = firstObject->TypeRecord(); rtti; rtti = rtti->base) {
+                if (rtti == &kSwitchNodeRtti_331c670) {
+                    i = static_cast<SwitchNode_f20ec0*>(firstObject)->index;
+                    end = i + 1;
+                    break;
+                }
+            }
+
+            for (; i < end; i++) {
+                Holder_f20ec0* child = node->children[i];
+                if (child == 0) {
+                    continue;
+                }
+
+                Item_f20ec0 childItem(first->root, child, first->maxDepth, first->binSize);
+                if (Calleef21690(time, &childItem, second) == 1) {
+                    return 1;
+                }
+            }
+
+            return 0;
+        }
+    }
+
+    {
+        Holder_f20ec0* secondObject = second->holder;
+
+        if (secondObject->state == 0 && secondObject->AsNode()) {
+            Node_f20ec0* node = static_cast<Node_f20ec0*>(secondObject);
+
+            unsigned int i = 0;
+            unsigned int end = node->childCount;
+
+            // a switch node: only its active child
+            for (const Rtti_f20ec0* rtti = secondObject->TypeRecord(); rtti; rtti = rtti->base) {
+                if (rtti == &kSwitchNodeRtti_331c670) {
+                    i = static_cast<SwitchNode_f20ec0*>(secondObject)->index;
+                    end = i + 1;
+                    break;
+                }
+            }
+
+            for (; i < end; i++) {
+                Holder_f20ec0* child = node->children[i];
+                if (child == 0) {
+                    continue;
+                }
+
+                Item_f20ec0 childItem(second->root, child, second->maxDepth, second->binSize);
+                if (Calleef21690(time, first, &childItem) == 1) {
+                    return 1;
+                }
+            }
+
+            return 0;
+        }
+    }
+
+    return 0;
+}
+
+// Tests the children of the side without collision data, of a switch node those up to the active one.
+int TestCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* second, bool* collision)
+{
+    {
+        Holder_f20ec0* firstObject = first->holder;
+
+        if (firstObject->state == 0 && firstObject->AsNode()) {
+            Node_f20ec0* node = static_cast<Node_f20ec0*>(firstObject);
+
+            unsigned int end = node->childCount;
+
+            // a switch node: the children up to its active one
+            for (const Rtti_f20ec0* rtti = firstObject->TypeRecord(); rtti; rtti = rtti->base) {
+                if (rtti == &kSwitchNodeRtti_331c670) {
+                    end = static_cast<SwitchNode_f20ec0*>(firstObject)->index + 1;
+                    break;
+                }
+            }
+
+            for (unsigned int i = 0; i < end; i++) {
+                Holder_f20ec0* child = node->children[i];
+                if (child == 0) {
+                    continue;
+                }
+
+                Item_f20ec0 childItem(first->root, child, first->maxDepth, first->binSize);
+                if (Functionf20ec0(time, &childItem, second, collision) == 1) {
+                    return 1;
+                }
+            }
+
+            return 0;
+        }
+    }
+
+    {
+        Holder_f20ec0* secondObject = second->holder;
+
+        if (secondObject->state == 0 && secondObject->AsNode()) {
+            Node_f20ec0* node = static_cast<Node_f20ec0*>(secondObject);
+
+            unsigned int end = node->childCount;
+
+            // a switch node: the children up to its active one
+            for (const Rtti_f20ec0* rtti = secondObject->TypeRecord(); rtti; rtti = rtti->base) {
+                if (rtti == &kSwitchNodeRtti_331c670) {
+                    end = static_cast<SwitchNode_f20ec0*>(secondObject)->index + 1;
+                    break;
+                }
+            }
+
+            for (unsigned int i = 0; i < end; i++) {
+                Holder_f20ec0* child = node->children[i];
+                if (child == 0) {
+                    continue;
+                }
+
+                Item_f20ec0 childItem(second->root, child, second->maxDepth, second->binSize);
+                if (Functionf20ec0(time, first, &childItem, collision) == 1) {
+                    return 1;
+                }
+            }
+
+            return 0;
+        }
+    }
+
+    return 0;
+}

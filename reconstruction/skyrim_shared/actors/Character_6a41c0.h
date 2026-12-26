@@ -9,6 +9,7 @@
 // TESPackage: EXE_RTTI
 // Actor::GetActorBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess::currentPackage: GUESS(low)
+// Actor::Function674970, a_flagIndex, ActorProcess::IsInCommandState: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -75,6 +76,7 @@ class ActorProcess
 {
 public:
     bool          IsDoingFavor() const;
+    bool          IsInCommandState() const;  // callee at 0x6f5120, declared only
     ActorPackage* GetCurrentPackage();
     ActorPackage* GetRunningPackage() { return currentPackage.package ? &currentPackage : nullptr; }
 
@@ -110,6 +112,7 @@ class Actor : public TESObjectREFR
 {
 public:
     TESNPC* GetActorBase() const { return static_cast<TESNPC*>(data.objectReference); }
+    bool    Function674970(std::int32_t a_flagIndex);  // compared: 0x674970
     bool    IsGuardDuty() const { return FlagBitSet(boolFlags, 16); }
 
     // F8
