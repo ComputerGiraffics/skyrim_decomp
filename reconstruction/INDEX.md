@@ -79683,6 +79683,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_1026f80` | `Function1026f80` (GUESS) | `sse-steam-1-7-104` / `0x1026f80` / 1010 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x1026f80.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1027380` | `Function1027380` (GUESS) | `sse-steam-1-7-104` / `0x1027380` / 440 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x1027380.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1027540` | `Function1027540` (GUESS) | `sse-steam-1-7-104` / `0x1027540` / 324 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x1027540.json` | matched | full | - |
+| `unmapped/support/FreeFunction_1027690` | `Function1027690` (GUESS) | `sse-steam-1-7-104` / `0x1027690` / 920 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x1027690.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1027a30` | `Function1027a30` (GUESS) | `sse-steam-1-7-104` / `0x1027a30` / 467 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x1027a30.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1027c10` | `Function1027c10` (GUESS) | `sse-steam-1-7-104` / `0x1027c10` / 433 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x1027c10.json` | matched | full | - |
 | `unmapped/support/Obj1027dd0` | `Function1027dd0` (GUESS) | `sse-steam-1-7-104` / `0x1027dd0` / 37 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1027dd0.json` | matched | full | - |
