@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?LockTranslations@@YAXAEAUhkaSkeleton@@UhkBool@@@Z": {
+      "rva": 12526816,
+      "size": 63
+    },
+    "?HasValidBones@@YA?AUhkBool@@AEBUhkaSkeleton@@AEBUBoneList_bf2cf0@@@Z": {
+      "rva": 12528880,
+      "size": 64
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?LockTranslations@@YAXAEAUhkaSkeleton@@UhkBool@@@Z",
+        "rva": "0xbf24e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasValidBones@@YA?AUhkBool@@AEBUhkaSkeleton@@AEBUBoneList_bf2cf0@@@Z",
+        "rva": "0xbf2cf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?BuildPath_ac1ae0@@YAXPEBUParentMap_ac1ae0@@PEAXPEAUPtrArray_ac1ae0@@@Z": {
+      "rva": 11279072,
+      "size": 215
+    },
+    "?g_heapAlloc_ac1ae0@@3UAllocator_ac1ae0@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?GrowArray_ac1ae0@@YAXPEAUAllocator_ac1ae0@@PEAUPtrArray_ac1ae0@@H@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?GetWithDefault@ParentMap_ac1ae0@@QEBAPEAXPEAX0@Z": {
+      "rva": 11168096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?BuildPath_ac1ae0@@YAXPEBUParentMap_ac1ae0@@PEAXPEAUPtrArray_ac1ae0@@@Z",
+        "rva": "0xac1ae0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heapAlloc_ac1ae0@@3UAllocator_ac1ae0@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GrowArray_ac1ae0@@YAXPEAUAllocator_ac1ae0@@PEAUPtrArray_ac1ae0@@H@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWithDefault@ParentMap_ac1ae0@@QEBAPEAXPEAX0@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

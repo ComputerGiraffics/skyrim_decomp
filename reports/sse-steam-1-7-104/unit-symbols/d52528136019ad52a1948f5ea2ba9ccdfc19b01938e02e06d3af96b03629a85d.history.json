@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d52528136019ad52a1948f5ea2ba9ccdfc19b01938e02e06d3af96b03629a85d.json",
+  "versions": [
+    {
+      "sha256": "d52528136019ad52a1948f5ea2ba9ccdfc19b01938e02e06d3af96b03629a85d",
+      "base": null,
+      "added": [
+        "?SetWAsFloat@Velocities@BSCurrent@@KAXAEAT__m128@@M@Z"
+      ]
+    }
+  ]
+}

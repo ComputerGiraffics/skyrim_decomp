@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functioncfebf0@GString_cfebf0@@QEAAAEAV1@PEBD_K_J@Z": {
+      "rva": 13626352,
+      "size": 315
+    },
+    "?Functiond05260@@YA_J_JPEBD0@Z": {
+      "rva": 13652576,
+      "size": null
+    },
+    "?g_globalHeapcfebf0@@3PEAVGMemoryHeap_cfebf0@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?AllocDataCopy2@GString@@QEAAPEAUDataDesc@1@PEAVGMemoryHeap@@_K1PEBD121@Z": {
+      "rva": 13621968,
+      "size": null
+    },
+    "memcpy": {
+      "rva": 22714348,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functioncfebf0@GString_cfebf0@@QEAAAEAV1@PEBD_K_J@Z",
+        "rva": "0xcfebf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond05260@@YA_J_JPEBD0@Z",
+        "rva": "0xd05260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeapcfebf0@@3PEAVGMemoryHeap_cfebf0@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocDataCopy2@GString@@QEAAPEAUDataDesc@1@PEAVGMemoryHeap@@_K1PEBD121@Z",
+        "rva": "0xcfdad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy",
+        "rva": "0x15a97ec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

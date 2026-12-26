@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/558a3157c10348da6092259105b7decc1b13cfeda71699b4fa5cbde09356b3d6.json",
+  "versions": [
+    {
+      "sha256": "558a3157c10348da6092259105b7decc1b13cfeda71699b4fa5cbde09356b3d6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BGSTerrainChunk@@QEAA@XZ",
+        "?s_chunkCount31fd090@@3IA",
+        "?g_noiseTexture31fd0a0@@3VNoiseTextureHandle_8aaa0@@A",
+        "?ReleaseTextureEntry24dc20@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}

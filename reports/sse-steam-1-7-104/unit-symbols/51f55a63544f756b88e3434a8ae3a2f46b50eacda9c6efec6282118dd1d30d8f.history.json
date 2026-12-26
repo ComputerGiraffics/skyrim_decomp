@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/51f55a63544f756b88e3434a8ae3a2f46b50eacda9c6efec6282118dd1d30d8f.json",
+  "versions": [
+    {
+      "sha256": "51f55a63544f756b88e3434a8ae3a2f46b50eacda9c6efec6282118dd1d30d8f",
+      "base": null,
+      "added": [
+        "?Accept@DispelAppropriateEffectsVisitor@@UEAAIPEAVTargetEffect@@@Z",
+        "?g_magicDispelMagnitudeMult20ab468@@3MA",
+        "?CalculateCost@MagicItem@@QEAAMPEAVMagicCostActor@@@Z",
+        "?Function5bb0a0@TargetEffect@@QEAAMXZ",
+        "?Dispel@TargetEffect@@QEAAX_N@Z"
+      ]
+    }
+  ]
+}

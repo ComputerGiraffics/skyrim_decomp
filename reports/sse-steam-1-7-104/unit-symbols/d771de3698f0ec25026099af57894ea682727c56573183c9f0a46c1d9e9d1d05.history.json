@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d771de3698f0ec25026099af57894ea682727c56573183c9f0a46c1d9e9d1d05.json",
+  "versions": [
+    {
+      "sha256": "d771de3698f0ec25026099af57894ea682727c56573183c9f0a46c1d9e9d1d05",
+      "base": null,
+      "added": [
+        "?Function38a560@@YAXIPEAVNiAVObject@@@Z",
+        "?NiRTTI_BSDismemberSkinInstance@@3UNiRTTILink@@B",
+        "?UpdateDismemberPartion@BSDismemberSkinInstance@@QEAAXG_N@Z"
+      ]
+    }
+  ]
+}

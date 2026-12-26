@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/114e24cd9e601a8d6765d788adbc9edef14305200407fe8049669dfef29f9423.json",
+  "versions": [
+    {
+      "sha256": "114e24cd9e601a8d6765d788adbc9edef14305200407fe8049669dfef29f9423",
+      "base": null,
+      "added": [
+        "?SetPose@RagdollPose_bf3fa0@@QEAAXPEBUTransform_bf3fa0@@@Z",
+        "?SetPositionAndRotation@RigidBody_bf3fa0@@QEAAXAEBUVector4_bf3fa0@@0@Z",
+        "?Activate@RigidBody_bf3fa0@@QEAAXXZ",
+        "?g_zeroVec_bf3fa0@@3UVector4_bf3fa0@@B"
+      ]
+    }
+  ]
+}

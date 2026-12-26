@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/861ac12375b85a55b4066411e8d6c48c5e3cad00d64fff63381d03be80c9ecc6.json",
+  "versions": [
+    {
+      "sha256": "861ac12375b85a55b4066411e8d6c48c5e3cad00d64fff63381d03be80c9ecc6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSScaleformMovieLoadTask_117f4b0@@QEAA@PEAVIMenu@@PEAPEAVGFxMovieView@@PEBDIM@Z",
+        "??_7BSTask@@6B@",
+        "?g_taskCount_fc7900@@3JA",
+        "??_7BSScaleformMovieLoadTask_117f4b0@@6B@",
+        "?AddRef@GRefCountImpl@@QEAAXXZ",
+        "??1IOTask@@UEAA@XZ"
+      ]
+    }
+  ]
+}

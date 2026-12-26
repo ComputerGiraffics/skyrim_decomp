@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c54b1784117e8865ef9e02b1e53f0c78915523eee9edd5d033aa340baff81ab.json",
+  "versions": [
+    {
+      "sha256": "8c54b1784117e8865ef9e02b1e53f0c78915523eee9edd5d033aa340baff81ab",
+      "base": null,
+      "added": [
+        "?AddCdPoint@hkpSymmetricAgentFlipCollector@@UEAAXAEBUhkpCdPoint@@@Z",
+        "?g_signBitsXyz18ea790@@3T__m128@@B"
+      ]
+    }
+  ]
+}

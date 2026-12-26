@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@3f0000003f0000003f0000003f000000": {
+      "rva": 25334832,
+      "size": null
+    },
+    "__xmm@3f2aaaab3f2aaaab3f2aaaab3f2aaaab": {
+      "rva": 27761936,
+      "size": null
+    },
+    "__xmm@3eaaaaab3eaaaaab3eaaaaab3eaaaaab": {
+      "rva": 27177712,
+      "size": null
+    },
+    "?DecodeBC1@DirectX@@YAXPEAT__m128@@PEBUD3DX_BC1@1@@Z": {
+      "rva": 16999392,
+      "size": 317
+    },
+    "?U565And@?1??XMLoadU565@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU565@23@@Z@4UXMVECTORI32@3@B": {
+      "rva": 27760528,
+      "size": null
+    },
+    "?U565Mul@?1??XMLoadU565@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU565@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760544,
+      "size": null
+    },
+    "?s_Scale@?1??DecodeBC1@DirectX@@YAXPEAT__m128@@PEBUD3DX_BC1@2@@Z@4UXMVECTORF32@2@A": {
+      "rva": 34411776,
+      "size": null
+    },
+    "?g_XMSelect1110@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28658048,
+      "size": null
+    },
+    "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658656,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@3f0000003f0000003f0000003f000000",
+        "rva": "0x1829430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3f2aaaab3f2aaaab3f2aaaab3f2aaaab",
+        "rva": "0x1a79d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3eaaaaab3eaaaaab3eaaaaab3eaaaaab",
+        "rva": "0x19eb2f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DecodeBC1@DirectX@@YAXPEAT__m128@@PEBUD3DX_BC1@1@@Z",
+        "rva": "0x10363e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?U565And@?1??XMLoadU565@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU565@23@@Z@4UXMVECTORI32@3@B",
+        "rva": "0x1a79790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?U565Mul@?1??XMLoadU565@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU565@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a797a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_Scale@?1??DecodeBC1@DirectX@@YAXPEAT__m128@@PEBUD3DX_BC1@2@@Z@4UXMVECTORF32@2@A",
+        "rva": "0x20d1500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMSelect1110@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b54980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

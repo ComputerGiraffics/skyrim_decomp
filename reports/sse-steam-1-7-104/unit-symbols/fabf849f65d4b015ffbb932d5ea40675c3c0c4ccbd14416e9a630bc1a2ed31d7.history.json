@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fabf849f65d4b015ffbb932d5ea40675c3c0c4ccbd14416e9a630bc1a2ed31d7.json",
+  "versions": [
+    {
+      "sha256": "fabf849f65d4b015ffbb932d5ea40675c3c0c4ccbd14416e9a630bc1a2ed31d7",
+      "base": null,
+      "added": [
+        "?TransformPoints11102d0@@YAXAEBUhkTransform@@AEAU?$hkArray@UhkVector4@@@@@Z"
+      ]
+    }
+  ]
+}
