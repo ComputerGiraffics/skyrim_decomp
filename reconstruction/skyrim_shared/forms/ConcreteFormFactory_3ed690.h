@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The form bases, components, containers and the CreateImpl body: from TESForm_2636c0.h and ConcreteFormFactory.h, labelled there
-// TESTopic::ClearTopicInfos: GUESS(low)
 // TESTopic: EXE_RTTI; the product named by the factory's type descriptor
 // TESTopic::TESTopic: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls the separate copy at 0x3ed7e0 TESTopic::ctor, which takes the dialogue type
 // DIALOGUE_DATA, topicFlags, type, subtype: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -58,9 +57,6 @@ public:
         formType = FormType::Dialogue;
     }
     ~TESTopic() override;
-
-    // Deletes the topic's lines and releases their array; defined where the destructor at 0x3f0910 is.
-    void ClearTopicInfos();
 
     DIALOGUE_DATA data;                     // 30
     std::uint32_t priorityAndJournalIndex;  // 34

@@ -6,7 +6,7 @@
 // CI hash: 0x3f0910 ??_GTESTopic@@UEAAPEAXI@Z
 // 0x3f0910 TESTopic::~TESTopic (deleting destructor)
 // compared: 0x3f0910
-// TESTopic::ClearTopicInfos: GUESS(low)
+// ClearTopicInfos, a_topic: GUESS(low)
 #include "TESTopic_3f0910.h"
 
 // Gives an array back to the engine heap.
@@ -16,27 +16,27 @@ inline void FreeLineArray(TESTopicInfo** a_array) noexcept
     MemoryManager::Instance().Deallocate(a_array, false);
 }
 
-// Deletes the topic's lines and releases their array. The topic is left with no lines.
-inline void TESTopic::ClearTopicInfos()
+// Deletes a topic's lines and releases their array. The topic is left with no lines.
+inline void ClearTopicInfos(TESTopic& a_topic)
 {
     // guess: stands for all entries of a line
     constexpr std::uint16_t kAllInfoIndices = 0xFFFF;
 
-    for (std::uint32_t i = 0; i < numTopicInfos; ++i) {
-        TESTopicInfo* info = topicInfos[i];
+    for (std::uint32_t i = 0; i < a_topic.numTopicInfos; ++i) {
+        TESTopicInfo* info = a_topic.topicInfos[i];
         if (info) {
             info->Function3f2620(kAllInfoIndices);
             delete info;
         }
     }
-    FreeLineArray(topicInfos);
-    topicInfos = nullptr;
-    numTopicInfos = 0;
+    FreeLineArray(a_topic.topicInfos);
+    a_topic.topicInfos = nullptr;
+    a_topic.numTopicInfos = 0;
 }
 
 // Gives up the topic's lines and clears the form's data.
 TESTopic::~TESTopic()
 {
-    ClearTopicInfos();
+    ClearTopicInfos(*this);
     TESForm::ClearData();
 }
