@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; declarations of thirdparty/scaleform/GFxNamedFont_d5a280.h and GString_cff530.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functione00300.
-// Functione00300: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is chosen here, the body is adapted from the cited function
+// Functione00300: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name from the first, the body from the second
 // string, flags: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Object_e00300: GUESS(low); name chosen here
 // GString, GStringLH, GString::GetLength, GString::operator=, GString::c_str: from thirdparty/scaleform/GString_cff530.h, labelled there

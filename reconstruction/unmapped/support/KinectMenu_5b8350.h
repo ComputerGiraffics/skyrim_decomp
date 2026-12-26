@@ -95,7 +95,7 @@ public:
 
     // Menus live on the Scaleform heap.
     static inline void* operator new(std::size_t a_size);
-    static void         operator delete(void* a_ptr);  // declared only; no compared function calls it
+    static void         operator delete(void* a_ptr);  // declared only; new in CreateMenu calls it if the constructor throws
 
     void               Function5b8620();  // callee at 0x5b8620, named as in unmapped/support/KinectMenu_5b8620.h; declared only
     static KinectMenu* CreateMenu();      // compared: 0x5b8b10
