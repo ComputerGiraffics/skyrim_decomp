@@ -2,6 +2,7 @@
 // Code origin: adapted in part: the members and the append path follow this project's own InlineText126ba90 (unmapped/buffers/InlineText126ba90.h); the assignment is written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // InlineText12940b0, Get, Length, Free, Append, AppendText, LogNullText, kInlineCapacity, kWarning, heap, length, inlineText, a_other, a_text, a_count: GUESS(low) STANDIN
+// blockSize, copied, heapSize, left, newLength, oldLength: GUESS(low)
 // HookAllocator1268750: from the included header, labelled there
 // Adapted bodies: Get, Length, Free, Append, AppendText and LogNullText, from InlineText126ba90 (reconstruction/unmapped/buffers/InlineText126ba90.h).
 // The class at 0x126ba90 cannot stand for it: that one has room for 31 characters in place of 63, and calls other instances of the checked copy and of the log emitter
