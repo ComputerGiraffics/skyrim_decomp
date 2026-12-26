@@ -1,5 +1,5 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/magic/ActiveEffect_5bb090.h and bscore/BSPointerHandleManagerInterface.h, labelled there; names of skyrim_shared/magic/MagicTarget.h).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the names of one class and its getter from CharmedBaryon/CommonLibSSE-NG@b93280e; the pinned image listing; skyrim/magic/ActiveEffect_5bb090.h and bscore/BSPointerHandleManagerInterface.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_7_o2.cpp:704
 // Adapted bodies: SpawnHazard, from src/f4staging/f4blk_140d50000_7_o2.cpp (0x140d57c80) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.

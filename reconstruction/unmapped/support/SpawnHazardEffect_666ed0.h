@@ -1,9 +1,10 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/magic/ActiveEffect_5bb090.h and bscore/BSPointerHandleManagerInterface.h, labelled there; names of skyrim_shared/magic/MagicTarget.h).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the names of one class and its getter from CharmedBaryon/CommonLibSSE-NG@b93280e; the pinned image listing; skyrim/magic/ActiveEffect_5bb090.h and bscore/BSPointerHandleManagerInterface.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_7_o2.cpp:704
 // Adapted bodies: SpawnHazard, from src/f4staging/f4blk_140d50000_7_o2.cpp (0x140d57c80) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// MagicTarget, MagicTarget::GetTargetStatsObject: from skyrim_shared/magic/MagicTarget.h, labelled there; declared again here, as the reference that getter returns has no parent cell
+// MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view of MagicTarget (skyrim_shared/magic/MagicTarget.h), whose getter returns a reference without the parent cell
+// MagicTarget::GetTargetStatsObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::FunctionSlot01: GUESS(low)
 // SpawnHazardEffect_666ed0: GUESS(low) STANDIN; partial view of SpawnHazardEffect (skyrim/magic/SpawnHazardEffect.h), which lacks the members used here; only what the code uses is declared
 // ActiveEffect, GetBaseObject, EffectSetting, MagicItem, flags, spell, target: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
