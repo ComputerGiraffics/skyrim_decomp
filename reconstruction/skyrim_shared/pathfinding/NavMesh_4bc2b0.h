@@ -310,5 +310,6 @@ class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
 public:
     void CopyNavMeshDataTo(BSTSmartPointer<NavMesh>& a_copy) const;  // compared: 0x4bc2b0
+    void Function4bc1c0(BSTSmartPointer<NavMesh>& a_copy) const;     // compared: 0x4bc1c0
 };
 static_assert(sizeof(NavMesh) == 0x140, "NavMesh size");
