@@ -37,7 +37,7 @@
 #include <cstring>
 
 // Refreshes the collision of a door's 3D when the door starts to open or close; true for those two events.
-// Open, Close: OBSERVED; the event names the compared function compares the payload with
+// Open, Close: OBSERVED; the two animation event names that the payload of the event is tested against.
 bool TESObjectREFR::sub_1401893D0(TESObjectREFR* a_ref, const BSAnimationGraphEvent* a_event)
 {
     bool doorEvent = false;
@@ -120,17 +120,17 @@ void TESObjectREFR::Function2f65b0()
 {
     // everything written to the data before this point is visible to the thread that takes it
     _mm_mfence();
-    LOADED_REF_DATA* data = loadedData;
+    LOADED_REF_DATA* loaded = loadedData;
     // only the thread that swaps the pointer out gets the data back
     // volatile: the interlocked exchange takes a volatile pointer
-    LOADED_REF_DATA* old = static_cast<LOADED_REF_DATA*>(_InterlockedCompareExchangePointer(reinterpret_cast<void* volatile*>(&loadedData), nullptr, data));
-    if (old && old == data) {
-        data->data3D.reset();
+    LOADED_REF_DATA* old = static_cast<LOADED_REF_DATA*>(_InterlockedCompareExchangePointer(reinterpret_cast<void* volatile*>(&loadedData), nullptr, loaded));
+    if (old && old == loaded) {
+        loaded->data3D.reset();
         {
             AutoMemContext context(0x34);
-            data->unk70.reset();
+            loaded->unk70.reset();
         }
-        delete data;
+        delete loaded;
     }
 }
 
@@ -238,6 +238,7 @@ HandleRecord* TESObjectREFR::Function301b00(const ObjectRefHandle& a_handle)
     }
     HandleRecord* record = refr->extraList.GetHandleRecord();
     if (!record) {
+        // NOTE: original hands Create a copy of the handle, although Create takes it by const reference; the copy changes nothing
         const ObjectRefHandle handle = a_handle;
         record = HandleRecord::Create(handle);
         refr->extraList.AddHandleRecord(record);
@@ -282,7 +283,7 @@ bool TESObjectREFR::Function6ac8e0(Actor* a_actor)
             if (TESObjectREFR* ref = marker.get()) {
                 moved = true;
                 TESObjectCELL* cell = ref->parentCell;
-                a_actor->Function677370(ref->data.location, ref->data.angle.z, 0.0f, cell, ref->GetWorldSpace(), moved);
+                a_actor->Function677370(ref->data.location, ref->data.angle.z, 0.0f, cell, ref->GetWorldSpace(), true);
                 a_actor->InitiateDoNothingPackage();
             }
         }
