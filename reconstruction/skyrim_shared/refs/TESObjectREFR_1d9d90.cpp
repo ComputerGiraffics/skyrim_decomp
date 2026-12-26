@@ -42,6 +42,7 @@ bool TESObjectREFR::sub_1401893D0(TESObjectREFR* a_ref, const BSAnimationGraphEv
     bool doorEvent = false;
     if (a_ref && a_event) {
         const char* payload = a_event->payload.value;
+        // The two names stand here as text because the code compares their characters in place; declared as `extern const char` arrays they did not match.
         // literal: OBSERVED; compared inline
         doorEvent = std::strcmp(payload, "Open") == 0 || std::strcmp(payload, "Close") == 0;
         if (!g_disableDoorCollisionUpdate1d9d90 && doorEvent) {

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the sibling decompilation; the pinned image listing; names from BSTBTreePolicy_61ae10.h, ScrapHeapAllocator1d04c0.h and BSFixedString.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: BSTObjectArena::~BSTObjectArena, BSTObjectArena::FreeFrontPage; the body of BSTObjectArenaScrapAlloc::Deallocate is written from the pinned image listing.
+// Code origin: adapted from the sibling decompilation; adapted bodies: BSTObjectArena::~BSTObjectArena, BSTObjectArena::FreeFrontPage; BSTObjectArenaScrapAlloc::Deallocate is declared in main's header, where its name is labelled, and its body here is written from the pinned image listing.
 // BSTObjectArena, BSTObjectArena::~BSTObjectArena, BSTObjectArena::FreeFrontPage, T, Allocator, Page, items, next, head, tailLink, tail, freePages, write, read, count, page: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Element107a620, unk00, text, unk38: GUESS(low) STANDIN; an entry that owns one string, its class is not known
 // ItemsPerPage: GUESS(low)
