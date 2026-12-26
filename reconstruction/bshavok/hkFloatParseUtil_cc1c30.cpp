@@ -6,7 +6,8 @@
 // CI hash: 0xcc1c30 ?parseFloat@hkFloatParseUtil@@SA?AW4hkResult@@AEBVhkSubString@@AEAM@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_3_o2.cpp:413 hkFloatParseUtil::parseFloat (CC0-1.0)
 // Adapted bodies: hkFloatParseUtil::parseFloat
-// kMaxLength, kBufferSize, start, end, at, i, number: GUESS(low)
+// start: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kMaxLength, kBufferSize, end, at, i, number: GUESS(low)
 #include "hkFloatParseUtil_cc1c30.h"
 
 #include <cstring>

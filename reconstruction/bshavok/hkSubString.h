@@ -14,6 +14,8 @@
 class hkSubString
 {
 public:
+    hkSubString() = default;
+
     // The whole of a text that ends with a zero.
     explicit hkSubString(const char* a_text)
         : m_start(a_text)

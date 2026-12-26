@@ -5,7 +5,8 @@
 // a_text, a_target, a_source, a_size: GUESS(low)
 #pragma once
 
-// Whether a step of the library worked.
+// Whether a step of the library worked. The merged hkMapBase_b71400.h has it as an enum class with kSuccess and kFailure;
+// the values are the same, and the users of this header take the plain names of the sibling.
 enum hkResult
 {
     HK_SUCCESS = 0,

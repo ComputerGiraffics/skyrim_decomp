@@ -6,7 +6,8 @@
 // CI hash: 0x3f1080 ?CopyResponseList@ResponseListWrapper@@QEAAXPEBVTESResponse@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14061f190.cpp:59 ResponseListWrapper::CopyResponseList (CC0-1.0)
 // Adapted bodies: ResponseListWrapper::CopyResponseList
-// kResponseContext, previous, source, context, copy: GUESS(low)
+// context: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kResponseContext, previous, source, copy: GUESS(low)
 #include "ResponseListWrapper_3f1080.h"
 
 // Replaces the lines by copies of another list, in the same order.

@@ -6,7 +6,7 @@
 // CI hash: 0xb31c20 ?saveCstring@@YA?AW4hkResult@@PEBDHAEAVhkOArchive@@AEAU?$hkArray@UhkObjectCopierFixup@@@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419c0000_b_o2.cpp:126 saveCstring (CC0-1.0)
 // Adapted bodies: saveCstring
-// writer, fixup: GUESS(low)
+// writer, fixup: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "hkObjectCopierFixup_b31c20.h"
 
 #include "hkArrayOps.h"

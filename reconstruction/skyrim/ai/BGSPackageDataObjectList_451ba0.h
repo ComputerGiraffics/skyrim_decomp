@@ -16,6 +16,8 @@
 #include "ObjectListItem_450e00.h"
 
 // A package's list of objects. As a location it stands for its first object.
+// Partial view: the classes between this one and its two interfaces are left out, so unk10 holds the name that the merged
+// IPackageData_451710.h gives them. Its value38 is the radius here, because it becomes the radius of the location.
 class BGSPackageDataObjectList : public IAIWorldLocationHandle, public IPackageData
 {
 public:

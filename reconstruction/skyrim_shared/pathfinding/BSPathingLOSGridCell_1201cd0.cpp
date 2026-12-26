@@ -6,7 +6,8 @@
 // CI hash: 0x1201cd0 ?SetLOSMapFromSeenTriangles@BSPathingLOSGridCell@@QEBA_NAEAV?$BSTSmartPointer@VBSPathingLOSMap@@@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:441 BSPathingLOSGridCell::SetLOSMapFromSeenTriangles (CC0-1.0)
 // Adapted bodies: BSPathingLOSGridCell::SetLOSMapFromSeenTriangles and, as its second half, BSPathingLOSGridCell::WriteSeenTriangles
-// values, navmesh, triangles, seenCount, triangleCount, count, i, triangle: GUESS(low)
+// triangles, count, triangle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// values, navmesh, seenCount, triangleCount, i: GUESS(low)
 #include "BSPathingLOSGridCell_1201cd0.h"
 
 // Writes the values of the cell's triangles to the values of its whole mesh. A cell without values of its own

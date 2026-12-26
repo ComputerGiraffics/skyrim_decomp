@@ -2,7 +2,7 @@
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Reader: CRASHLOGGER_PDB(59818@2026.10.24); there in an unnamed namespace
-// hkDataWorld: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkDataWorld, hkDataObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // m_parser, m_depth: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_world, m_scopes, m_names, m_cachedTexts, unk100, unk110, unk128, m_rootObjectName, cache, g_rootObjectName, g_emptyText19bfc31, a_stream, a_world, a_text: GUESS(low)
 #pragma once

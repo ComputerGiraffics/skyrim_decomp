@@ -6,7 +6,8 @@
 // CI hash: 0xac58a0 ?remove@hkMultiMap@@QEAAXI@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419e0000_b_o2.cpp:492 hkMultiMap::remove (CC0-1.0)
 // Adapted bodies: hkMultiMap::remove
-// index, lowest, gap, hash: GUESS(low)
+// hash: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// index, lowest, gap: GUESS(low)
 #include "hkMultiMap_ac58a0.h"
 
 // Empties an entry and moves later entries of the same run back into the gap.

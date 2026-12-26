@@ -6,7 +6,8 @@
 // CI hash: 0xab6180 ?write@hkMemoryTrack@@QEAAXPEBXH@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1418e0000_2_o2.cpp:1032 hkMemoryTrack::write (CC0-1.0)
 // Adapted bodies: hkMemoryTrack::write
-// source, blockIndex, blockSize, space, router, target: GUESS(low)
+// blockSize, space, router: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// source, blockIndex, target: GUESS(low)
 #include "hkMemoryTrack_ab6180.h"
 
 #include "hkArrayOps.h"
