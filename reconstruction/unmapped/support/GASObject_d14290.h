@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis (CrashLogger PDB names; names and declarations from the pinned image listing).
+// Source exposure: binary-analysis (names and declarations from the pinned image listing).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GASValue_d14290, GASObject_d14290, InsertMember_d14290, ReleaseValue_d14290: GUESS(low); fetches a member value, updates its flags byte, and writes it back
+// GASValue_d14290, GASObject_d14290, GetMemberRaw, SetMemberFlags, type, flags, InsertMember_d14290, ReleaseValue_d14290: GUESS(low); fetches a member value, updates its flags byte, and writes it back
 #pragma once
 
 #include <cstdint>
@@ -10,7 +10,7 @@ struct GASValue_d14290
 {
     std::uint8_t type;        // 00
     std::uint8_t flags;       // 01
-    std::uint8_t unk02[0x1e]; // 02
+    std::uint8_t unk02[30];   // 02
 
     GASValue_d14290() : type(0), flags(0) {}
 };
