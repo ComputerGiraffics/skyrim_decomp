@@ -1,9 +1,9 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; thirdparty/scaleform/GString_cfdad0.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; thirdparty/scaleform/GString_cfdad0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_5_o2.cpp:136
 // Adapted bodies: GString_cfebf0::Functioncfebf0, from src/f4staging/f4blk_142120000_5_o2.cpp (0x1421251a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// a_text, a_position, a_length, Realloc, Free, Unk_0D, Unk_0E, GetAllocHeap, g_globalHeapcfebf0, kHeapMask, kFlag, HeapType, kGlobal, kLocal, kKept, GetHeapType, type, flag, GetData, SetData, GetHeap, bits, unk08, Functiond05260, a_data, a_object: GUESS(low)
+// a_text, a_position, a_length, Realloc, Free, Unk_0D, Unk_0E, GetAllocHeap, g_globalHeapcfebf0, kHeapMask, kFlag, HeapType, kGlobal, kLocal, kKept, GetHeapType, type, heap, GetData, SetData, GetHeap, bits, unk08, Functiond05260, a_data, a_object: GUESS(low)
 // GString_cfebf0::Functioncfebf0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted from the file named above, the name is chosen here
 // GMemoryHeap_cfebf0, GString_cfebf0: STANDIN GUESS(low); partial views, because the merged classes lack the slots 0B to 0F and the string its data
 // a_oldPtr, a_newSize, a_ptr, oldData, oldSize, insertSize, byteIndex, newData, count: GUESS(low)
@@ -43,6 +43,7 @@ public:
         kKept = 2
     };
 
+    // Which of the heaps the text belongs to.
     HeapType GetHeapType() const { return static_cast<HeapType>(bits & kHeapMask); }
 
     // The descriptor without the heap bits.
