@@ -110,7 +110,7 @@ class Comment(unittest.TestCase):
     def test_the_existing_lines_a_contributor_agent_reads_are_unchanged(self):
         d = decision({0x20: 'fail:host1'}, host_why={0x20: {'host1': 'bytes differ'}})
         body = pr_bot.comment_body(HEAD, d)
-        self.assertIn('Not accepted yet (they stay drafted; push a fix and the bot re-checks the new head):', body)
+        self.assertIn('Not accepted yet (they stay drafted; fix them in a follow-up PR if you wish):', body)
         self.assertIn('- 0x20: did not byte-match on the CI hash check (bytes differ)', body)
 
     def test_a_pr_that_merged_everything_gets_no_table(self):
