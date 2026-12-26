@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Destroy@HkpObj_b2f2e0@@QEAAPEAU1@I@Z": {
+      "rva": 11727584,
+      "size": 261
+    },
+    "?RemoveReference@RefObj_b2f2e0@@QEAAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "??1StringPtr_b2f2e0@@QEAA@XZ": {
+      "rva": 11171792,
+      "size": null
+    },
+    "?g_alloc_b2f2e0@@3UAlloc_b2f2e0@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?g_tlsIndex_b2f2e0@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "__imp_TlsGetValue_b2f2e0": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?FreeAlt_b2f2e0@@YAXPEAX_K@Z": {
+      "rva": 18315904,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Destroy@HkpObj_b2f2e0@@QEAAPEAU1@I@Z",
+        "rva": "0xb2f2e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@RefObj_b2f2e0@@QEAAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1StringPtr_b2f2e0@@QEAA@XZ",
+        "rva": "0xaa77d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_alloc_b2f2e0@@3UAlloc_b2f2e0@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tlsIndex_b2f2e0@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_TlsGetValue_b2f2e0",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeAlt_b2f2e0@@YAXPEAX_K@Z",
+        "rva": "0x1177a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

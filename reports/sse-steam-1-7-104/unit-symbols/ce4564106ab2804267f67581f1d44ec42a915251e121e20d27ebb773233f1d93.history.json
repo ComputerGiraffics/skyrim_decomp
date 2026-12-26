@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ce4564106ab2804267f67581f1d44ec42a915251e121e20d27ebb773233f1d93.json",
+  "versions": [
+    {
+      "sha256": "ce4564106ab2804267f67581f1d44ec42a915251e121e20d27ebb773233f1d93",
+      "base": null,
+      "added": [
+        "local-ti6hvmfn-2ns3uttx-fpaws2eh-72r4flqi-wwylueha-oittecz4-kxiq",
+        "?g_values20cde20@@3PAUGASValue@@A",
+        "?Destroy@GASValue@@QEAAXXZ"
+      ]
+    }
+  ]
+}

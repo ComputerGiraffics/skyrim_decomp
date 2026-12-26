@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c45e886498425337275b0ad692714489cc7af7e2e962977feb8869b500297ea.json",
+  "versions": [
+    {
+      "sha256": "8c45e886498425337275b0ad692714489cc7af7e2e962977feb8869b500297ea",
+      "base": null,
+      "added": [
+        "??$Function1386200@UCapture1386200@@@Owner1386200@@SA?AUSboPayloadBinders1SboBinding@@AEAUCapture1386200@@PEAX_K@Z",
+        "??_7?$CallableBase1386200@UCapture1386200@@@@6B@",
+        "??_7?$CopyableCallable1386200@UCapture1386200@@@@6B@",
+        "Cleanup_13884f0",
+        "gLogChannel_20d5024",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "Text_1acd8d0",
+        "LogConsole_12586a0",
+        "LogSinkEn_128c1a0",
+        "LogSink_12586e0",
+        "gAllocFn_3356368",
+        "Cleanup_1386040"
+      ]
+    }
+  ]
+}

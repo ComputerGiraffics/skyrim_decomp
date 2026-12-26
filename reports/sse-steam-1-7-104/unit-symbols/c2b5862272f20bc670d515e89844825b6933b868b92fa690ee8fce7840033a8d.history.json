@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c2b5862272f20bc670d515e89844825b6933b868b92fa690ee8fce7840033a8d.json",
+  "versions": [
+    {
+      "sha256": "c2b5862272f20bc670d515e89844825b6933b868b92fa690ee8fce7840033a8d",
+      "base": null,
+      "added": [
+        "?IsActive@ImageSpaceEffectDepthOfField@@UEAA_NXZ",
+        "?g_mode20d69d8@@3HA",
+        "?g_imageSpaceManager33d40a0@@3PEAUImageSpaceManager_1551270@@EA"
+      ]
+    }
+  ]
+}

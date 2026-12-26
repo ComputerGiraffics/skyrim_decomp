@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionbedf10@@YAXPEAUObject_bedf10@@PEAX1H@Z": {
+      "rva": 12508944,
+      "size": 167
+    },
+    "?Functiona9f100@@YAPEAUObject2_bedf10@@PEAX00H@Z": {
+      "rva": 11137280,
+      "size": null
+    },
+    "?Functiona9f0e0@@YAPEAUObject2_bedf10@@PEAX@Z": {
+      "rva": 11137248,
+      "size": null
+    },
+    "?Functionaa00a0@@YAPEAUObject2_bedf10@@PEAX@Z": {
+      "rva": 11141280,
+      "size": null
+    },
+    "?Functionbecaa0@@YAXPEAUObject_bedf10@@PEAX11H@Z": {
+      "rva": 12503712,
+      "size": null
+    },
+    "?Functionaa0070@@YAPEAUObject2_bedf10@@PEAX@Z": {
+      "rva": 11141232,
+      "size": null
+    },
+    "?Functionbed670@@YAXPEAUObject_bedf10@@PEAX1H@Z": {
+      "rva": 12506736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionbedf10@@YAXPEAUObject_bedf10@@PEAX1H@Z",
+        "rva": "0xbedf10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona9f100@@YAPEAUObject2_bedf10@@PEAX00H@Z",
+        "rva": "0xa9f100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona9f0e0@@YAPEAUObject2_bedf10@@PEAX@Z",
+        "rva": "0xa9f0e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionaa00a0@@YAPEAUObject2_bedf10@@PEAX@Z",
+        "rva": "0xaa00a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionbecaa0@@YAXPEAUObject_bedf10@@PEAX11H@Z",
+        "rva": "0xbecaa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionaa0070@@YAPEAUObject2_bedf10@@PEAX@Z",
+        "rva": "0xaa0070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionbed670@@YAXPEAUObject_bedf10@@PEAX1H@Z",
+        "rva": "0xbed670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

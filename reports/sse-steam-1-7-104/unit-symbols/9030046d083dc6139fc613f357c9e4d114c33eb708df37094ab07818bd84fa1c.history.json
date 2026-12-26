@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9030046d083dc6139fc613f357c9e4d114c33eb708df37094ab07818bd84fa1c.json",
+  "versions": [
+    {
+      "sha256": "9030046d083dc6139fc613f357c9e4d114c33eb708df37094ab07818bd84fa1c",
+      "base": null,
+      "added": [
+        "?RestoreCode@TerminalUndo_b40ee0@@QEBAXPEAVhkpMoppCode@@@Z"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0b03cb4bad302da236aa41d9a67153e404279b79b16a92449ff39562cf275bbb",
+        "object_sha256": "7f3ba57c7d48444ddd5200e00eeede95e7723518d7415c56db0b915ca5ce213a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/CombatAreaReference_80ef80.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
+    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
+    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51938618002,
+    "run_id": 51971518942,
     "rva": "0x8d41f0",
     "schema": 2,
-    "source_sha256": "8874edb63cddc89fef90af0f9c26c70bfd12e84f5c797c3e50425373d0012ea1",
+    "source_sha256": "16c2f59e767dd03c91a37969b82ee99d9ed6854038fc087093101ae9bd2b406d",
     "status": "pass",
     "symbols": [
       "?SaveGame@CombatRecord8d41f0@@QEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "254f91f99b779349035c615e5a12bfdc3e549f16ea0e88f841e340ec209b8431",
           "code_sections": 1,
-          "object_sha256": "0b03cb4bad302da236aa41d9a67153e404279b79b16a92449ff39562cf275bbb"
+          "object_sha256": "7f3ba57c7d48444ddd5200e00eeede95e7723518d7415c56db0b915ca5ce213a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatRecord8d41f0_8d41f0.cpp",
-          "source_revision": "8874edb63cddc89fef90af0f9c26c70bfd12e84f5c797c3e50425373d0012ea1"
+          "source_revision": "16c2f59e767dd03c91a37969b82ee99d9ed6854038fc087093101ae9bd2b406d"
         },
         "symbol_map_sha256": "709c7043be0aa83863951e9564d290c818fde6fce9e67191261222a7de5a0353",
         "target": {
@@ -178,7 +178,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatRecord8d41f0_8d41f0.cpp",
-    "digest": "8874edb63cddc89fef90af0f9c26c70bfd12e84f5c797c3e50425373d0012ea1",
+    "digest": "16c2f59e767dd03c91a37969b82ee99d9ed6854038fc087093101ae9bd2b406d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/CombatAreaReference_80ef80.h",

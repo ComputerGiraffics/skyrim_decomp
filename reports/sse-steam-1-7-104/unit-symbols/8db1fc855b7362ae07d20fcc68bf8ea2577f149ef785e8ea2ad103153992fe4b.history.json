@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8db1fc855b7362ae07d20fcc68bf8ea2577f149ef785e8ea2ad103153992fe4b.json",
+  "versions": [
+    {
+      "sha256": "8db1fc855b7362ae07d20fcc68bf8ea2577f149ef785e8ea2ad103153992fe4b",
+      "base": null,
+      "added": [
+        "?HideFocusRect@GFxMovieRoot@@QEAAXI@Z",
+        "?Release@GFxASCharacter@@QEAAXXZ",
+        "?gGlobalHeap@@3PEAVGMemoryHeap@@EA"
+      ]
+    }
+  ]
+}

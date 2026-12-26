@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7f3f0632330408fd46e791e9468d239ff099027a0613ec20a69fe1d817d88c4d.json",
+  "versions": [
+    {
+      "sha256": "7f3f0632330408fd46e791e9468d239ff099027a0613ec20a69fe1d817d88c4d",
+      "base": null,
+      "added": [
+        "?GenerateOrRest@BSSynchronizedClipGenerator@@QEAAXAEBVhkbContext@@PEAPEBVhkbGeneratorOutput@@AEAV3@M@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/25b17889e376e85924953aff5e420e0c82ed6d272ef2a463cdafac231c5ed693.json",
+  "versions": [
+    {
+      "sha256": "25b17889e376e85924953aff5e420e0c82ed6d272ef2a463cdafac231c5ed693",
+      "base": null,
+      "added": [
+        "__imp_VirtualFree",
+        "?FreeBlock@HkpObj_10e3850@@QEAAXPEAX@Z",
+        "?RecordFree@HkpObj_10e3850@@QEAAXPEAUBlockHeader_10e3850@@_J@Z",
+        "?Coalesce@HkpObj_10e3850@@QEAAPEAUBlockHeader_10e3850@@PEAU2@@Z",
+        "?FinishFree@HkpObj_10e3850@@QEAAXXZ"
+      ]
+    }
+  ]
+}

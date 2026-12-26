@@ -1,0 +1,194 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "36f39eb0bf23c354a5e519b853ac6ca7ca2fb10a6a53a970a79e9a3c7744ed3a",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/BoundsTree_1135980.cpp",
+          "reconstruction/bshavok/BoundsTree_1135980.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "2e720b779d23f03a8f7e5dcc54db448b27e47006",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "764603b4cf76f3d012fd29d7b49adb4ab6eda6ef",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "2749d439cbe7bf62625ed17b7fdfb87cc9539ffdb7591649a469b4764d13e5b2",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "beec6f5b1f0ebb4b759aa6f071ff23e4f94766a5634c107256d304d6074c4ea4",
+    "os": "windows",
+    "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51966902974,
+    "rva": "0x1135980",
+    "schema": 2,
+    "source_sha256": "d6c9de3bd14db94c5226c43dbc8ca2bb780d6c5c594d43cb2092e1ddc55cf17a",
+    "status": "pass",
+    "symbols": [
+      "?UpdateNode@BoundsTree_1135980@@QEAAXPEAUTreeNode_1135980@@GG@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "2749d439cbe7bf62625ed17b7fdfb87cc9539ffdb7591649a469b4764d13e5b2",
+      "normalized_sha256": "beec6f5b1f0ebb4b759aa6f071ff23e4f94766a5634c107256d304d6074c4ea4",
+      "rva": 18045312,
+      "size": 277
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/BoundsTree_1135980.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x1135980",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+    "sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "e00d22c3251f6c49a4968d067bd96a11537bba38fce6544e67b277763036ca30",
+          "code_sections": 1,
+          "object_sha256": "36f39eb0bf23c354a5e519b853ac6ca7ca2fb10a6a53a970a79e9a3c7744ed3a"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 16,
+          "code_bytes_exact": 261,
+          "code_bytes_total": 277,
+          "eh": {
+            "bytes": 52,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 4
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 18045312,
+          "size": 277,
+          "symbol": "?UpdateNode@BoundsTree_1135980@@QEAAXPEAUTreeNode_1135980@@GG@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/BoundsTree_1135980.cpp",
+          "source_revision": "d6c9de3bd14db94c5226c43dbc8ca2bb780d6c5c594d43cb2092e1ddc55cf17a"
+        },
+        "symbol_map_sha256": "607df0e3feb675f8b7f6daed155c9e8c111d4a3a8438df0a7c01eb4f67951406",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1135980"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/BoundsTree_1135980.cpp",
+    "digest": "d6c9de3bd14db94c5226c43dbc8ca2bb780d6c5c594d43cb2092e1ddc55cf17a",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/BoundsTree_1135980.cpp",
+      "reconstruction/bshavok/BoundsTree_1135980.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/607df0e3feb675f8b7f6daed155c9e8c111d4a3a8438df0a7c01eb4f67951406.json",
+    "sha256": "607df0e3feb675f8b7f6daed155c9e8c111d4a3a8438df0a7c01eb4f67951406"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

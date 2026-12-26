@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ProcessActiveItems@HkpObj_ac1590@@QEAAXPEAX0@Z": {
+      "rva": 11277712,
+      "size": 260
+    },
+    "?g_allocator_ac1590@@3UHkAllocator_ac1590@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?HkArrayReserve_ac1590@@YAXPEAUHkAllocator_ac1590@@PEAUHkPtrArray_ac1590@@HH@Z": {
+      "rva": 11155184,
+      "size": null
+    },
+    "?ProcessItem@HkpObj_ac1590@@QEAAXPEAUHkItem_ac1590@@PEAX1@Z": {
+      "rva": 11277280,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ProcessActiveItems@HkpObj_ac1590@@QEAAXPEAX0@Z",
+        "rva": "0xac1590",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator_ac1590@@3UHkAllocator_ac1590@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HkArrayReserve_ac1590@@YAXPEAUHkAllocator_ac1590@@PEAUHkPtrArray_ac1590@@HH@Z",
+        "rva": "0xaa36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessItem@HkpObj_ac1590@@QEAAXPEAUHkItem_ac1590@@PEAX1@Z",
+        "rva": "0xac13e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

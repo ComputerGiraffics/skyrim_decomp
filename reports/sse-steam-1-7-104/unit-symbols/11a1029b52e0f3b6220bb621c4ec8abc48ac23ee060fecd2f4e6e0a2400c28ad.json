@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CurvePoint@Nurbs_cb7b90@@SA?AVPoint@1@HHAEBU?$ArrayView_cb7b90@M@@AEBU?$ArrayView_cb7b90@VPoint@Nurbs_cb7b90@@@@M@Z": {
+      "rva": 13316208,
+      "size": 223
+    },
+    "?FindSpan@Nurbs_cb7b90@@CAHHHMAEBU?$ArrayView_cb7b90@M@@@Z": {
+      "rva": 13316656,
+      "size": null
+    },
+    "?BasisFuns@Nurbs_cb7b90@@CAXHMHAEBU?$ArrayView_cb7b90@M@@QEAM@Z": {
+      "rva": 13320864,
+      "size": null
+    },
+    "?Scaled_cb83b0@@YA?AVPoint@Nurbs_cb7b90@@MAEBV12@@Z": {
+      "rva": 13337520,
+      "size": null
+    },
+    "??YPoint@Nurbs_cb7b90@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 13311632,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CurvePoint@Nurbs_cb7b90@@SA?AVPoint@1@HHAEBU?$ArrayView_cb7b90@M@@AEBU?$ArrayView_cb7b90@VPoint@Nurbs_cb7b90@@@@M@Z",
+        "rva": "0xcb3070",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindSpan@Nurbs_cb7b90@@CAHHHMAEBU?$ArrayView_cb7b90@M@@@Z",
+        "rva": "0xcb3230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BasisFuns@Nurbs_cb7b90@@CAXHMHAEBU?$ArrayView_cb7b90@M@@QEAM@Z",
+        "rva": "0xcb42a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Scaled_cb83b0@@YA?AVPoint@Nurbs_cb7b90@@MAEBV12@@Z",
+        "rva": "0xcb83b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??YPoint@Nurbs_cb7b90@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0xcb1e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

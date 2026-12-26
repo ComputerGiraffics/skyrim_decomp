@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a81cd0796ce8502114898eab8fb73f9507921fcaf2be1498fc27f37bde062f27.json",
+  "versions": [
+    {
+      "sha256": "a81cd0796ce8502114898eab8fb73f9507921fcaf2be1498fc27f37bde062f27",
+      "base": null,
+      "added": [
+        "?MergeBlocksAdjacentToUpwards@bhkThreadMemorySource_10e3f70@@AEAAXPEAVHeapBlock_10e3f70@@@Z",
+        "?RemoveFreeBlock@bhkThreadMemorySource_10e3f70@@AEAAXPEAVHeapBlock_10e3f70@@_K@Z",
+        "?TreeRemove@HeapBlockFreeHead_10e3f70@@SAXPEAVHeapBlock_10e3f70@@@Z",
+        "?AddFreeBlock@bhkThreadMemorySource_10e3f70@@AEAAXPEAVHeapBlock_10e3f70@@_K@Z"
+      ]
+    }
+  ]
+}

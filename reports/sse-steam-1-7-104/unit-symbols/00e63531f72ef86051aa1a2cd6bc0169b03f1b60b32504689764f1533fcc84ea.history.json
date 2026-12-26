@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00e63531f72ef86051aa1a2cd6bc0169b03f1b60b32504689764f1533fcc84ea.json",
+  "versions": [
+    {
+      "sha256": "00e63531f72ef86051aa1a2cd6bc0169b03f1b60b32504689764f1533fcc84ea",
+      "base": null,
+      "added": [
+        "?SetTopmostEntity@GFxMouseState@@QEAAXPEAUGFxASCharacter@@@Z",
+        "?gGlobalHeap@@3PEAVGMemoryHeap@@EA",
+        "?GetWeakProxy@GFxASCharacter@@QEAAPEAUGFxWeakCharProxy@@XZ"
+      ]
+    }
+  ]
+}
