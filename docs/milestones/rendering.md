@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 324 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 312 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A: Foundation | 500 | 477 | 95.4% | 4 | 0 | 19 | 0 | 8688 |
-| B: Shaders and materials | 538 | 471 | 87.5% | 27 | 1 | 39 | 0 | 49085 |
-| C: Batching, passes, camera, culling | 374 | 336 | 89.8% | 17 | 1 | 20 | 0 | 19138 |
+| A: Foundation | 501 | 478 | 95.4% | 5 | 0 | 18 | 0 | 7798 |
+| B: Shaders and materials | 538 | 471 | 87.5% | 30 | 1 | 36 | 0 | 48581 |
+| C: Batching, passes, camera, culling | 375 | 337 | 89.9% | 18 | 1 | 19 | 0 | 18861 |
 | D: Image space, sky, water system | 856 | 812 | 94.9% | 21 | 1 | 22 | 0 | 32267 |
 | E: Shadows | 134 | 112 | 83.6% | 15 | 0 | 7 | 0 | 14878 |
-| **Total A-E** | 2402 | 2208 | 91.9% | 84 | 3 | 107 | 0 | 124056 |
-| Adjacent, not assigned | 1342 | 1250 | 93.1% | 48 | 1 | 43 | 0 | 68225 |
+| **Total A-E** | 2404 | 2210 | 91.9% | 89 | 3 | 102 | 0 | 122385 |
+| Adjacent, not assigned | 1342 | 1250 | 93.1% | 50 | 1 | 41 | 0 | 67607 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -165,17 +165,17 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| A1 BSGraphics renderer and state | 72 | 63 | 0 | 0 | 9 | 0 | absent from the ready queue (5) | bsshader |
+| A1 BSGraphics renderer and state | 72 | 63 | 1 | 0 | 8 | 0 | absent from the ready queue (5) | bsshader |
 | A2 Render targets, buffers and depth-stencil | 9 | 9 | 0 | 0 | 0 | 0 |  | bsshader |
 | A3 Shader manager, shader resources and textures | 77 | 75 | 0 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
 | A4 Lights | 90 | 85 | 1 | 0 | 4 | 0 | give-up record, register-schedule (3) | gamebryo |
-| A5 Render geometry (shapes, skin instances) | 252 | 245 | 3 | 0 | 4 | 0 | give-up record, register-schedule (4) | gamebryo |
+| A5 Render geometry (shapes, skin instances) | 253 | 246 | 3 | 0 | 4 | 0 | give-up record, register-schedule (4) | gamebryo |
 
 <details><summary>Classes of workstream A with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSGraphics::Renderer | A1 | 66 | 59 | 0 | 0 | 7 | 0 | 0 |
+| BSGraphics::Renderer | A1 | 66 | 59 | 1 | 0 | 6 | 0 | 0 |
 | BSGraphics::State | A1 | 3 | 1 | 0 | 0 | 2 | 0 | 0 |
 | BSScaleformExternalTexture | A3 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
 | BSShaderManager | A3 | 5 | 4 | 0 | 0 | 1 | 0 | 0 |
@@ -196,7 +196,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 67 | 52 | 6 | 0 | 9 | 0 | absent from the ready queue (8) | bsshader |
 | B2 Shader properties and their controllers | 230 | 202 | 10 | 0 | 18 | 0 | absent from the ready queue (16) | bsshader |
-| B3 Shader materials and texture sets | 181 | 166 | 8 | 0 | 7 | 0 | absent from the ready queue (5) | bsshader |
+| B3 Shader materials and texture sets | 181 | 166 | 11 | 0 | 4 | 0 | absent from the ready queue (3) | bsshader |
 | B4 Sky and water shaders, properties and materials | 60 | 51 | 3 | 1 | 5 | 0 | absent from the ready queue (4) | bsshader |
 
 <details><summary>Classes of workstream B with unmatched functions</summary>
@@ -222,13 +222,13 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 | BSLightingShaderMaterialBase | B3 | 13 | 12 | 1 | 0 | 0 | 0 | 0 |
 | BSLightingShaderMaterialMultiLayerParallax | B3 | 13 | 12 | 1 | 0 | 0 | 0 | 9 |
 | BSLightingShaderMaterialSnow | B3 | 11 | 10 | 1 | 0 | 0 | 0 | 0 |
-| BSLightingShaderMaterialFacegen | B3 | 10 | 8 | 0 | 0 | 2 | 0 | 0 |
+| BSLightingShaderMaterialFacegen | B3 | 10 | 8 | 1 | 0 | 1 | 0 | 0 |
 | BSLightingShaderMaterialLandscape | B3 | 10 | 8 | 1 | 0 | 1 | 0 | 0 |
 | BSShaderMaterial | B3 | 10 | 9 | 1 | 0 | 0 | 0 | 12 |
-| BSEffectShaderMaterial | B3 | 9 | 8 | 0 | 0 | 1 | 0 | 13 |
+| BSEffectShaderMaterial | B3 | 9 | 8 | 1 | 0 | 0 | 0 | 13 |
 | BSLightingShaderMaterialFacegenTint | B3 | 9 | 7 | 2 | 0 | 0 | 0 | 3 |
 | BSLightingShaderMaterialHairTint | B3 | 8 | 6 | 1 | 0 | 1 | 0 | 5 |
-| BSTextureSet | B3 | 5 | 4 | 0 | 0 | 1 | 0 | 0 |
+| BSTextureSet | B3 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
 | BSWaterShaderProperty | B4 | 22 | 20 | 0 | 0 | 2 | 0 | 24 |
 | BSSkyShaderProperty | B4 | 14 | 13 | 1 | 0 | 0 | 0 | 24 |
 | BSWaterShaderMaterial | B4 | 14 | 13 | 0 | 1 | 0 | 0 | 9 |
@@ -244,7 +244,7 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | C1 Render passes, batch renderer, accumulators | 141 | 127 | 9 | 0 | 5 | 0 | give-up record, register-schedule (2) | bsshader |
-| C2 Camera, frustum, culling, occlusion and portals | 233 | 209 | 8 | 1 | 15 | 0 | absent from the ready queue (15) | gamebryo |
+| C2 Camera, frustum, culling, occlusion and portals | 234 | 210 | 9 | 1 | 14 | 0 | absent from the ready queue (14) | gamebryo |
 
 <details><summary>Classes of workstream C with unmatched functions</summary>
 
@@ -255,8 +255,8 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 | NiAlphaAccumulator | C1 | 12 | 11 | 1 | 0 | 0 | 0 | 12 |
 | BSShaderProperty::RenderPassArray | C1 | 7 | 6 | 1 | 0 | 0 | 0 | 0 |
 | CullJob_SetupDeferredAppend | C1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
-| NiCamera | C2 | 35 | 31 | 0 | 0 | 4 | 0 | 36 |
-| BSCullingProcess | C2 | 30 | 28 | 0 | 0 | 2 | 0 | 0 |
+| NiCamera | C2 | 35 | 31 | 1 | 0 | 3 | 0 | 36 |
+| BSCullingProcess | C2 | 31 | 29 | 0 | 0 | 2 | 0 | 0 |
 | BSCompoundFrustum | C2 | 29 | 22 | 4 | 1 | 2 | 0 | 0 |
 | BSPortalGraph | C2 | 23 | 21 | 1 | 0 | 1 | 0 | 0 |
 | BSOcclusionPlane | C2 | 18 | 17 | 0 | 0 | 1 | 0 | 30 |
@@ -341,17 +341,17 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 814 | 787 | 22 | 0 | 5 | 0 | absent from the ready queue (3) | gamebryo |
+| X1 Particle systems and emitters | 814 | 787 | 23 | 0 | 4 | 0 | absent from the ready queue (2) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 41 | 3 | 0 | 5 | 0 | absent from the ready queue (5) | unmapped |
 | X3 Game cameras and camera states | 181 | 159 | 3 | 1 | 18 | 0 | absent from the ready queue (15) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 298 | 263 | 20 | 0 | 15 | 0 | absent from the ready queue (13) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 298 | 263 | 21 | 0 | 14 | 0 | absent from the ready queue (12) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | NiPSysEmitterCtlr | X1 | 28 | 24 | 4 | 0 | 0 | 0 | 30 |
-| NiParticleSystem | X1 | 26 | 22 | 3 | 0 | 1 | 0 | 0 |
+| NiParticleSystem | X1 | 26 | 22 | 4 | 0 | 0 | 0 | 0 |
 | BSParticleSystemManager | X1 | 23 | 18 | 3 | 0 | 2 | 0 | 0 |
 | NiPSysGravityModifier | X1 | 17 | 16 | 1 | 0 | 0 | 0 | 0 |
 | NiPSysMeshEmitter | X1 | 15 | 12 | 2 | 0 | 1 | 0 | 33 |
@@ -386,7 +386,7 @@ Scope: listed for context, owned by the general rounds.
 | BSTempEffectGeometryDecal | X4 | 14 | 12 | 2 | 0 | 0 | 0 | 0 |
 | BSTempEffectSimpleDecal | X4 | 13 | 11 | 1 | 0 | 1 | 0 | 36 |
 | BSTempEffectParticle | X4 | 12 | 10 | 1 | 0 | 1 | 0 | 0 |
-| GrassManager | X4 | 10 | 2 | 0 | 0 | 8 | 0 | 0 |
+| GrassManager | X4 | 10 | 2 | 1 | 0 | 7 | 0 | 0 |
 | BGSDecalNode | X4 | 9 | 7 | 2 | 0 | 0 | 0 | 20 |
 | BGSMaterialType | X4 | 8 | 6 | 1 | 0 | 1 | 0 | 0 |
 | BGSReferenceEffect | X4 | 7 | 5 | 2 | 0 | 0 | 0 | 0 |

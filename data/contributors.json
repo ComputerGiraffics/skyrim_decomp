@@ -97,8 +97,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 326,
-      "matched_bytes": 25306
+      "verified_matches": 352,
+      "matched_bytes": 29978
     },
     "df4l": {
       "handle": "df4l",
@@ -277,8 +277,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3,
-      "matched_bytes": 656
+      "verified_matches": 7,
+      "matched_bytes": 1042
     },
     "redwatchwanderer": {
       "handle": "redwatchwanderer",
@@ -313,8 +313,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4100,
-      "matched_bytes": 1124026
+      "verified_matches": 4197,
+      "matched_bytes": 1158692
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -340,8 +340,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 156,
-      "matched_bytes": 18018
+      "verified_matches": 157,
+      "matched_bytes": 18119
     },
     "staff-member": {
       "handle": "staff-member",

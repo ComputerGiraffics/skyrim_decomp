@@ -279,6 +279,14 @@ def missing_config():
                        'your config, and name a local or ssh host in "attempt" and "confirm"')
 
 
+INSTALLED = '.installed'  # written into a compiler folder once a PR bot's own install of it finished
+
+
+def bot_toolchain_dir(config, toolset):
+    """Where the PR bot installs a compiler for the runners config file `config` (tools/compiler_install.py)."""
+    return Path(config).resolve().parent / 'bot-toolchains' / f'msvc-{toolset}'
+
+
 def load(path=None, root=None):
     """The validated config, or None when there is no config file (for_attempt and for_confirm refuse that)."""
     path = Path(path) if path else config_path()
@@ -288,7 +296,13 @@ def load(path=None, root=None):
         raw = json.loads(path.read_text())
     except ValueError as exc:
         raise RunnerError(f'{path}: not JSON ({exc})') from None
-    return validate(raw, root)
+    config = validate(raw, root)
+    # What the PR bot installed for this config is a toolchain of its local host, unless the file names one.
+    for host in config['hosts'].values():
+        if host['backend'] == 'local':
+            for marker in bot_toolchain_dir(path, '*').parent.glob(f'msvc-*/{INSTALLED}'):
+                host['toolchains'].setdefault(marker.parent.name.removeprefix('msvc-'), str(marker.parent))
+    return config
 
 
 def legacy_image(root=None):
