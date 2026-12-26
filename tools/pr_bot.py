@@ -1090,6 +1090,7 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 # Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
 # merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
+CI_LOOKUP = 15  # seconds the compare waits for the result of a finished CI run
 # What one comparison of a head saved: dropped when main gained accepted functions it did not cover.
 COMPARE_KEYS = ('compared_main', 'companions', 'stale', 'host1', 'host2', 'host2_why', 'carried', 'unchanged',
                 'credit-unchanged', 'precheck', 'review_text', 'review_digests', 'review_functions', 'records', 'decision',
@@ -7174,6 +7175,31 @@ class Bot:
         raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the branch was behind '
                         'main; the new head is checked next')
 
+    def merge_main_if_ci_is_older(self, pr, state, ci, units):
+        """Merge main into the branch (`HeadMoved`) when the finished CI run compiled other source than this tree holds.
+
+        `precheck` refuses such a function after the compare, and the merge then throws the compare away. `ci` is the
+        running lookup of the CI result; one that is not finished soon, or failed, is left to the normal course."""
+        try:
+            if state.get('ci') is None and (self.latest_hash_run(pr['headRefOid']) or {}).get('status') != 'completed':
+                return
+            verdicts = ci.result(timeout=CI_LOOKUP)
+        except HeadMoved:
+            raise
+        except Exception:  # raised again where the result is needed
+            return
+        if 'regressed' in verdicts.values():
+            return
+        from check_source_digest import fresh_closure
+        from digest_v2 import tu_digest
+        rows = (state.get('ci') or {}).get('rows') or {}
+        for cpp, rvas in sorted(units.items()):
+            compiled = {rows[str(r)].get('source_sha256') for r in rvas
+                        if verdicts.get(str(r)) == 'pass' and str(r) in rows}
+            if compiled and compiled != {tu_digest(self.tree, fresh_closure(self.tree, cpp))}:
+                self.merge_newer_main(pr, state)
+                return
+
     def refresh_base(self, number, head):
         """True when main was merged into the PR's branch, which gives CI a new head and a current base."""
         try:
@@ -8209,7 +8235,11 @@ class Bot:
                                                                  check_units, mac_done.is_set).items()})
         # Both hosts first: the Reviewer's binding check needs the comparator report and the CI result.
         with ThreadPoolExecutor(max_workers=2) as pool:
-            f_mac, f_ci = pool.submit(mac), pool.submit(ci)
+            f_ci = pool.submit(ci)
+            if not self.dry_run and state.get('host2' + sfx) is None:
+                # A CI run of an older main ends in a new head whatever the compare says, so look at it before that.
+                self.merge_main_if_ci_is_older(pr, state, f_ci, check_units)
+            f_mac = pool.submit(mac)
             host2 = {int(k): v for k, v in f_mac.result().items()}
             host1 = {int(k): v for k, v in f_ci.result().items()}
         progress.begin('checks', 1)

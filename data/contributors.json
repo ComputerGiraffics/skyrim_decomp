@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5642,
-      "matched_bytes": 1307513
+      "verified_matches": 5663,
+      "matched_bytes": 1316027
     },
     "brekembe": {
       "handle": "brekembe",
@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1223,
-      "matched_bytes": 173420
+      "verified_matches": 1239,
+      "matched_bytes": 175542
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -196,8 +196,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 323,
-      "matched_bytes": 31826
+      "verified_matches": 337,
+      "matched_bytes": 35154
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -295,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3318,
-      "matched_bytes": 640210
+      "verified_matches": 3341,
+      "matched_bytes": 656650
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -322,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 141,
-      "matched_bytes": 15821
+      "verified_matches": 145,
+      "matched_bytes": 16577
     },
     "staff-member": {
       "handle": "staff-member",
@@ -441,6 +441,15 @@
       "label": null,
       "verified_matches": 7330,
       "matched_bytes": 979990
+    },
+    "yn1046": {
+      "handle": "yn1046",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 53
     }
   }
 }
