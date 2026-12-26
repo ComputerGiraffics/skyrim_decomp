@@ -33,5 +33,5 @@ struct Object_e00300
 };
 static_assert(offsetof(Object_e00300, flags) == 0x42, "Object_e00300::flags offset");
 
-// Gives the object another text and drops its font when the new text differs from the old one.
+// Gives the object another text and drops its font, if it has one of its own, when the new text differs from the old one.
 void Functione00300(Object_e00300* a_object, const GString& a_other);

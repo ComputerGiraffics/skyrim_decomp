@@ -3,7 +3,7 @@
 // Code origin: written from the pinned image listing; the form of the constructor follows this project's reconstruction of 0x9878e0 (reconstruction/unmapped/support/TutorialMenu_9878e0.h).
 // BSScaleformManager, BSScaleformManager::LoadMovie, ScaleModeType, a_menu, a_view, a_fileName, a_mode, a_backgroundAlpha: CRASHLOGGER_PDB(59818@2026.10.24)
 // ScaleModeType::kNoBorder, GetVariable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_scaleformManager369b060, g_kinectMovieName, g_kinectRootPath, kMenuFlags, kDepthPriority, kMenuMemoryContext, a_value, a_path: GUESS(low)
+// g_scaleformManager369b060, g_kinectMovieName, g_kinectRootPath, kMenuFlags, kDepthPriority, kMenuMemoryContext, context, a_value, a_path: GUESS(low)
 // MenuMovieView, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10: GUESS(low); the Unk_ names say the slot
 // KinectMenu, IMenu, KinectGFxValue, KinectEventSource, g_kinectEventManager, uiMovie, root, menuFlags, depthPriority, Function5b8620, eventSource, AddEventSink, a_size: from KinectMenu_5b8350.h, labelled there
 // GMemory, pGlobalHeap, Alloc: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there

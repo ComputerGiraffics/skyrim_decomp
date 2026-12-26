@@ -10,7 +10,7 @@
 // Adapted bodies: BSTAtomicValue::operator=, from src/f4staging/f4blk_141b50000_3_o2.cpp:621 of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "JobListLocal_ebe4f0.h"
 
-// guess: empties the lists, or restarts the counters when flag bit 4 is set, then resets the event and updates the flags.
+// guess: empties the lists, or, when flag bit 4 is set, copies the initial jobs into the remaining ones and restarts the counters; then resets the event and updates the flags.
 void JobListLocal_ebe4f0::Reset()
 {
     if (IsSet(4)) {
