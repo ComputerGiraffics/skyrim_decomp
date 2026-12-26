@@ -4,7 +4,8 @@
 // SpectatorPackage: EXE_RTTI STANDIN; declared again because the merged one (skyrim/ai/SpectatorPackage_7c1f40.h) has no destructor and no scene object
 // Array7c2a50: STANDIN GUESS(low); declared again because the merged Obj7c2b70 (unmapped/support/Obj7c0290.h) ends after the element pointer
 // Base496dd0, unk08, spectators, node, a_start, a_count, DestroyRange: GUESS(low)
-// DetachChild2, NiAVObject, NiPointer, parent: from unmapped/support/Obj7c0290.h, labelled there
+// DetachChild2, NiAVObject, parent: from unmapped/support/Obj7c0290.h, labelled there
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // BSTArrayBase, BSTArrayHeapAllocator, Free, data, size: from bscore/BSTArray.h, labelled there
 #pragma once
 

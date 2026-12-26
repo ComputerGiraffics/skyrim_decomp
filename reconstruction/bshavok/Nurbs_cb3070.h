@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Nurbs_cb7b90::CurvePoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted from the file named in Nurbs_cb3070.cpp
 // C: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Point, FindSpan, BasisFuns, Scaled_cb83b0, n, p, U, P, u, N, span, i: from bshavok/Nurbs_cb7b90.h, labelled there
+// ArrayView_cb7b90, Point, FindSpan, BasisFuns, Scaled_cb83b0, n, p, U, P, u, N, span, i: from bshavok/Nurbs_cb7b90.h, labelled there
 #pragma once
 
 #include "Nurbs_cb7b90.h"

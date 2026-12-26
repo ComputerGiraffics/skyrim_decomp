@@ -5,7 +5,8 @@
 // Adapted bodies: GString_cfebf0::Functioncfebf0, from src/f4staging/f4blk_142120000_5_o2.cpp (0x1421251a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // a_text, a_position, a_length, Realloc, Free, Unk_0D, Unk_0E, GetAllocHeap, g_globalHeapcfebf0, kHeapMask, kFlag, HeapType, kGlobal, kLocal, kKept, GetHeapType, type, flag, GetData, SetData, GetHeap, bits, unk08, Functiond05260, a_data, a_object: GUESS(low)
 // GString_cfebf0::Functioncfebf0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted from the file named above, the name is chosen here
-// GMemoryHeap_cfebf0, GString_cfebf0: STANDIN GUESS(low); partial views, because the merged classes lack the slots 0B to 0F and the data members a_oldPtr, a_newSize, a_ptr, oldData, oldSize, insertSize, byteIndex, newData, count: GUESS(low)
+// GMemoryHeap_cfebf0, GString_cfebf0: STANDIN GUESS(low); partial views, because the merged classes lack the slots 0B to 0F and the string its data
+// a_oldPtr, a_newSize, a_ptr, oldData, oldSize, insertSize, byteIndex, newData, count: GUESS(low)
 // GString, GString::DataDesc, capacity, refCount, data, AllocDataCopy2, GMemoryHeap, UPInt: from thirdparty/scaleform/GString_cfdad0.h, labelled there
 #pragma once
 
@@ -14,7 +15,7 @@
 
 #include "../../thirdparty/scaleform/GString_cfdad0.h"
 
-// The global heap with the slots these functions call; partial view of GMemoryHeap (thirdparty/scaleform/GString_cfdad0.h).
+// The global heap with the slots these functions call; partial view of the merged GMemoryHeap.
 class GMemoryHeap_cfebf0 : public GMemoryHeap
 {
 public:
@@ -27,7 +28,7 @@ public:
 
 extern GMemoryHeap_cfebf0* g_globalHeapcfebf0;
 
-// Partial view of GString (thirdparty/scaleform/GString_cfdad0.h), which lacks the data member and this method.
+// Partial view of the merged GString, which lacks the data member and this method.
 class GString_cfebf0 : public GString
 {
 public:

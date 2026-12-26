@@ -24,8 +24,7 @@ struct hkXmlLexAnalyzer_cc14e0
     };
 
     // Reads the next token.
-    // Main's Objcc7a10::Functioncc7a10 is this function (0xcc7a10); it is declared to return nothing, and this caller reads the
-    // token it returns.
+    // Main has the function at 0xcc7a10 declared to return nothing; this caller reads the token it returns.
     Token advance();  // callee at 0xcc7a10, declared only
 };
 
@@ -40,7 +39,8 @@ struct hkXmlStreamParser_cc14e0
         TOKEN_ERROR = 6,
     };
 
-    // Reads one tag behind its opening bracket.
+    // Reads one tag behind its opening bracket: a slash and a name are an end tag, a name with its attributes is an opening tag,
+    // or an empty element when a slash follows them. Anything else is an error.
     Token parseBlock();         // compared: 0xcc14e0
     void  AddRange();           // callee at 0xcc1470, declared only; keeps the place of the token in the text
     void  extractAttributes();  // callee at 0xcc16a0, declared only

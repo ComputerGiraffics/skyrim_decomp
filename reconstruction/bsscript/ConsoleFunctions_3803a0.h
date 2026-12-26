@@ -9,8 +9,8 @@
 // g_20d68f6, g_20d69bc, g_20d69c0, g_20d69c4, g_20d69c8, command, amount, thirdArg, fourthArg, previous, console: GUESS(low)
 // kText_18441f8, kText_1844218, kText_1840898, kText_184089c, kText_1844258, kText_1844290, kText_18442d0, kText_1844308, kText_1844350: GUESS(low)
 // kText_1844370, kText_1844390, kText_18443b8, kText_18443e0, kText_1844400, kText_1844438, kText_1844470, kText_18444b0, kText_18444f8: GUESS(low)
-// SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, Script::ParseParameters, TESForm, TESObjectREFR, NiAVObject, ConsoleLog, g_31dfb70, TESObjectREFR::Get3D2, TESObjectREFR::objectReference, TESForm::GetFormEditorID: from bsscript/GameFunctions.h, labelled there
-// ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, Script::ParseParameters, TESForm, TESObjectREFR, NiAVObject, g_31dfb70, TESObjectREFR::Get3D2, TESObjectREFR::objectReference, TESForm::GetFormEditorID, NiAVObject::Function14e81f0: from bsscript/GameFunctions.h, labelled there
+// ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
 #include <cstdint>
