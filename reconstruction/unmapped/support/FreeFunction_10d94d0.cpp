@@ -33,8 +33,8 @@ void FreeFunction_10d94d0(
 
         motion->prevVecA = motion->curVecA;
         motion->prevVecB = motion->curVecB;
-        reinterpret_cast<float*>(&motion->prevVecA)[3] = targetTime;
+        motion->prevVecA.m128_f32[3] = targetTime;
         float stepEnd = GetStepEnd_b5b3c0(island->world);
-        reinterpret_cast<float*>(&motion->curVecA)[3] = 1.0f / (stepEnd - targetTime);
+        motion->curVecA.m128_f32[3] = 1.0f / (stepEnd - targetTime);
     }
 }

@@ -16,15 +16,8 @@ ResourceEntry_ed83e0::ResourceEntry_ed83e0(const NameRef_ed83e0& name, Resolver_
     , field38(nullptr)
     , index(-1)
 {
-    const char* path = name.text;
-    std::uint64_t size = 0;
-    if (!path || resolverIn->OpenPrimary(path, &primaryHandle, &size, false) != 0)
+    if (resolverIn->TryOpenPrimary(name, &primaryHandle) != 0)
     {
-        const char* fallbackPath = name.text;
-        size = 0;
-        if (fallbackPath)
-        {
-            resolverIn->OpenSecondary(fallbackPath, &secondaryHandle, &size, false);
-        }
+        resolverIn->TryOpenSecondary(name, &secondaryHandle);
     }
 }

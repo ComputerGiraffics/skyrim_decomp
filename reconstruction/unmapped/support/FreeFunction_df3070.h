@@ -20,7 +20,7 @@ struct LogBase_df3070
 struct LogSink_df3070
 {
     virtual void Slot00();
-    virtual void LogMessage(std::int32_t level, const char* fmt, void* args);  // slot 1 (0x08)
+    virtual void Slot01();
 
     std::uint64_t unknown08;
     std::uint64_t unknown10;

@@ -46,6 +46,30 @@ struct Resolver_ed83e0
     virtual void Slot02();
     virtual std::uint32_t OpenSecondary(const char* name, SecondaryHandle_ed83e0* outHandle, std::uint64_t* outSize, bool flag);  // slot 3 (0x18)
     virtual std::uint32_t OpenPrimary(const char* name, PrimaryHandle_ed83e0* outHandle, std::uint64_t* outSize, bool flag);  // slot 4 (0x20)
+
+    // Opens the primary resource when name holds a non-null path; returns non-zero on failure.
+    std::uint32_t TryOpenPrimary(const NameRef_ed83e0& name, PrimaryHandle_ed83e0* outHandle)
+    {
+        const char* path = name.text;
+        std::uint64_t size = 0;
+        if (!path)
+        {
+            return 1;
+        }
+        return OpenPrimary(path, outHandle, &size, false);
+    }
+
+    // Opens the secondary resource when name holds a non-null path; returns non-zero on failure.
+    std::uint32_t TryOpenSecondary(const NameRef_ed83e0& name, SecondaryHandle_ed83e0* outHandle)
+    {
+        const char* path = name.text;
+        std::uint64_t size = 0;
+        if (!path)
+        {
+            return 1;
+        }
+        return OpenSecondary(path, outHandle, &size, false);
+    }
 };
 
 struct RefCountBase_ed83e0

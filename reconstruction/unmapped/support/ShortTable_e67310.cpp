@@ -10,13 +10,10 @@ void ShortTable_e67310::Functione67310(BinaryReader_e67310* stream)
 {
     headerValue = stream->ReadInt32();
     ShortArray_e67310* arr = &values;
-    std::int64_t count = stream->ReadInt32();
+    std::int32_t count = stream->ReadInt32();
     Resize_e67f50(arr, count);
-    if (count > 0)
+    for (std::int32_t i = 0; i < count; ++i)
     {
-        for (std::int64_t i = 0; i < count; ++i)
-        {
-            arr->data[i] = stream->ReadUInt16();
-        }
+        arr->data[i] = stream->ReadUInt16();
     }
 }

@@ -23,11 +23,11 @@ const __m128* FreeFunction_10c73d0(const ConstraintHost_10c73d0* host)
         return &data->pivotB;
     default:
     {
-        char buf[0x200];
+        char buf[512];
         ErrStream_10c73d0 stream;
-        InitErrStream_aa6e90(&stream, buf, 0x200);
+        InitErrStream_aa6e90(&stream, buf, 512);
         WriteErrText_aaf000(&stream, g_unsupportedMsg_1a92300);
-        g_errHandler_10c73d0_325a898->Report(1, 0xABBABF3Bu, buf, g_sourceFile_1a92330, 0xB3);
+        g_errHandler_10c73d0_325a898->Report(1, 0xABBABF3Bu, buf, g_sourceFile_1a92330, 179);
         DestroyErrStream_aaeed0(&stream);
         return nullptr;
     }

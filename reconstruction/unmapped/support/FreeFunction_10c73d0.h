@@ -22,6 +22,7 @@ struct ConstraintData_10c73d0
     virtual void Slot10();
     virtual std::int32_t GetType();  // slot 11 (0x58)
 
+    // MSVC pads 0x08..0x10 after vptr because __m128 gives this class 16-byte alignment.
     std::uint8_t unknown10[0x20];
     __m128 pivotA;
     std::uint8_t unknown40[0x20];
