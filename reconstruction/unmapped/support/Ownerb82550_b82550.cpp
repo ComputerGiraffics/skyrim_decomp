@@ -10,7 +10,7 @@
 // guess: takes the constraint of the event and calls constraintBreakingCallback on every listener that is set, from the last to the first and each between two timer commands, then, again from the last to the first, removes each empty entry by moving the later entries down.
 void Ownerb82550::Functionb82550(hkpConstraintBrokenEvent* a_event)
 {
-    hkpConstraintInstance* instance = a_event->m_constraintInstance;
+    hkpConstraintInstance* instance = a_event->constraint;
     for (int i = instance->m_listeners.m_size - 1; i >= 0; --i) {
         if (instance->m_listeners.m_data[i]) {
             hkTimerCommandAdd(g_timerName19f57b8);

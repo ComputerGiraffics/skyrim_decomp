@@ -4,9 +4,8 @@
 // hkTimerCommandAdd, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
 // hkpEntity, hkSmallArray, contactListeners, m_data, m_size: from bshavok/hkpEntity_b4af40.h, labelled there
 // hkpContactListener, contactProcessCallback: from skyrim_shared/refs/hkpGunProjectile_ba8760.h, labelled there
-// hkpContactProcessEvent, m_callbackFiredFrom: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk00: GUESS(low) STANDIN; only what the code uses is declared
-// Ownerb68db0, Ownerb68db0::Dispatchb68db0, a_entity, a_event, i, j, g_timerName19f5720: GUESS(low) STANDIN; g_timerName19f5720 is a timer name in the image, bound by address and not yet defined in this repository
+// hkpContactProcessEvent, callbackFiredFrom: CRASHLOGGER_PDB(59818@2026.10.24); the text of main's hkpWorld_b6b0a0.h, declared again because that header and hkbWorld_ad98a0.h both define hkTimerCommand
+// Ownerb68db0, Ownerb68db0::Dispatchb68db0, a_entity, a_event, i, j, unk00, g_timerName19f5720: GUESS(low) STANDIN; g_timerName19f5720 is a timer name in the image, bound by address and not yet defined in this repository
 #pragma once
 
 #include <cstddef>
@@ -19,10 +18,10 @@
 // guess: partial view of the event; the entity that the listeners were called from; unk00 only keeps its offset.
 struct hkpContactProcessEvent
 {
-    std::uint8_t unk00[0x10];  // 00
-    hkpEntity* m_callbackFiredFrom;  // 10
+    std::uint64_t unk00[2];           // 00
+    hkpEntity*    callbackFiredFrom;  // 10
 };
-static_assert(offsetof(hkpContactProcessEvent, m_callbackFiredFrom) == 0x10, "m_callbackFiredFrom offset");
+static_assert(offsetof(hkpContactProcessEvent, callbackFiredFrom) == 0x10, "hkpContactProcessEvent::callbackFiredFrom offset");
 
 // guess: the name the listener calls are timed under.
 extern const char g_timerName19f5720[];

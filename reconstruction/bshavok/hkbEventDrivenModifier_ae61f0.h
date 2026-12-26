@@ -7,7 +7,7 @@
 // unk48, unk58: GUESS(low) STANDIN; these members are not known yet
 // modifier, isActive: OBSERVED; the image's own descriptions of hkbModifierWrapper and of this class give these names with the types and the offsets
 // Functionb09cb0, a_context, a_arg2: GUESS(low); the function is slot 18 of the class's table
-// Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17: GUESS(low); roles unknown, numbered in hex by table slot
+// Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17: GUESS(low); roles unknown, numbered in hex by table slot
 // hkbModifier: from bshavok/hkbModifier.h, labelled there
 // hkbContext_b01df0: from unmapped/support/hkbContext_b01df0.h, labelled there
 #pragma once
@@ -30,8 +30,6 @@ public:
     hkbEventDrivenModifier* Clone() const;
     static const void* GetVtable();
 
-    virtual void Unk_01();  // 01
-    virtual void Unk_02();  // 02
     virtual void Unk_03();  // 03
     virtual void Unk_04();  // 04
     virtual void Unk_05();  // 05

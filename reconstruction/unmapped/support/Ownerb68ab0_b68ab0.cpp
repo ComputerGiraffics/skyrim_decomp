@@ -10,10 +10,10 @@
 // guess: records a_entity in the event as the one it was fired from, calls contactPointAddedCallback on every listener that is set, from the last to the first and each between two timer commands, then, again from the last to the first, removes each empty entry by moving the later entries down.
 void Ownerb68ab0::Dispatchb68ab0(hkpEntity* a_entity, hkpContactPointAddedEvent* a_event)
 {
-    a_event->m_callbackFiredFrom = a_entity;
+    a_event->callbackFiredFrom = a_entity;
     for (int i = a_entity->contactListeners.m_size - 1; i >= 0; --i) {
         if (a_entity->contactListeners.m_data[i]) {
-            hkTimerCommandAdd(g_timerName19f5700);
+            hkTimerCommandAdd(g_timer19f5700);
             a_entity->contactListeners.m_data[i]->contactPointAddedCallback(a_event);
             hkTimerCommandAdd(g_timerEnd);
         }

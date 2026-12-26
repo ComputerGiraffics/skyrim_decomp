@@ -5,10 +5,9 @@
 // hkSmallArray, m_data, m_size: from bshavok/hkpEntity_b4af40.h, labelled there
 // hkpConstraintListener, constraintBreakingCallback: from bshavok/hkpConstrainedSystemFilter_ba56a0.h, labelled there
 // hkReferencedObject: from bshavok/hkReferencedObject.h, labelled there
-// hkpConstraintInstance: EXE_RTTI STANDIN; partial view with the base the type information gives; only what the code uses is declared
-// m_listeners, hkpConstraintBrokenEvent, m_constraintInstance: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk00, unk10: GUESS(low) STANDIN; only what the code uses is declared
-// Ownerb82550, Ownerb82550::Functionb82550, a_event, instance, i, j, g_timerName19f57b8: GUESS(low) STANDIN; g_timerName19f57b8 is a timer name in the image, bound by address and not yet defined in this repository
+// hkpConstraintInstance, hkpWorld: EXE_RTTI STANDIN; hkpWorld is only named; partial view with the base the type information gives; only what the code uses is declared; declared again because main's bshavok/hkpConstraintInstance_b63bc0.h cannot stand beside hkpConstrainedSystemFilter_ba56a0.h: both bring a class hkBaseObject
+// m_listeners, hkpConstraintBrokenEvent: CRASHLOGGER_PDB(59818@2026.10.24); the event has the text of main's hkpWorld_b71c40.h, declared again because that header and hkpConstrainedSystemFilter_ba56a0.h both define hkpConstraintListener
+// Ownerb82550, Ownerb82550::Functionb82550, a_event, instance, i, j, unk10, world, constraint, g_timerName19f57b8: GUESS(low) STANDIN; g_timerName19f57b8 is a timer name in the image, bound by address and not yet defined in this repository
 #pragma once
 
 #include <cstddef>
@@ -19,8 +18,7 @@
 #include "bshavok/hkpEntity_b4af40.h"
 #include "bshavok/hkpConstrainedSystemFilter_ba56a0.h"
 
-// guess: partial view of the constraint; its list of listeners; unk10 only keeps the offset. The merged hkpPhysicsSystem_b7afa0.h has an empty
-// stand-in for this class, hkpConstraintInstance_b7afa0, but cannot be included together with hkpConstrainedSystemFilter_ba56a0.h.
+// guess: partial view of the constraint; its list of listeners; unk10 only keeps the offset.
 class hkpConstraintInstance : public hkReferencedObject
 {
 public:
@@ -29,13 +27,15 @@ public:
 };
 static_assert(offsetof(hkpConstraintInstance, m_listeners) == 0x40, "m_listeners offset");
 
-// guess: partial view of the event; the constraint it is about; unk00 only keeps its offset.
+class hkpWorld;
+
+// guess: the event; the constraint it is about.
 struct hkpConstraintBrokenEvent
 {
-    std::uint8_t unk00[0x8];  // 00
-    hkpConstraintInstance* m_constraintInstance;  // 08
+    hkpWorld*              world;       // 00
+    hkpConstraintInstance* constraint;  // 08
 };
-static_assert(offsetof(hkpConstraintBrokenEvent, m_constraintInstance) == 0x8, "m_constraintInstance offset");
+static_assert(offsetof(hkpConstraintBrokenEvent, constraint) == 0x8, "hkpConstraintBrokenEvent::constraint offset");
 
 // guess: the name the listener calls are timed under.
 extern const char g_timerName19f57b8[];

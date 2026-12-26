@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through bshavok/hkbBlenderGenerator.h, bshavok/hkQsTransform.h and hkbContext_b01df0.h, CommonLibSSE-NG declarations, CrashLogger PDB names and layouts and sibling declarations).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through bshavok/hkbBlenderGenerator.h, bshavok/hkbBlenderGeneratorChild_b01230.h, bshavok/hkQsTransform.h and hkbContext_b01df0.h, CommonLibSSE-NG declarations, CrashLogger PDB names and layouts and sibling declarations).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkbBlenderGenerator_b01840: GUESS(low) STANDIN; partial view of hkbBlenderGenerator, a class the image's type information names (bshavok/hkbBlenderGenerator.h), which lacks the slots of the class's table after 00 and the callee
-// hkbBlenderGeneratorChild: STANDIN; partial definition of the class main's bshavok/hkbBlenderGenerator.h only declares here; only its table slots up to 03 are declared
-// NodeVisitorb01840, Vfunc00, Vfunc03, Functionb01840, Functionb01df0, Functionb21d20, a_node, a_visitor, a_context, a_arg2, a_arg3, a_arg4, a_worldFromModel, a_referencePose, count, i, child: GUESS(low) STANDIN; roles unknown, table slots numbered in hex
+// hkbBlenderGenerator_b01840: GUESS(low) STANDIN; partial view of hkbBlenderGenerator, a class the image's type information names (bshavok/hkbBlenderGenerator.h), which lacks the slots of the class's table after 02 and the callee
+// NodeVisitorb01840, Vfunc00, Functionb01840, Functionb01df0, Functionb21d20, a_node, a_visitor, a_context, a_arg2, a_arg3, a_arg4, a_worldFromModel, a_referencePose, count, i, child: GUESS(low) STANDIN; roles unknown, table slots numbered in hex
 // Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16: GUESS(low); roles unknown, numbered in hex by table slot
-// hkbBlenderGenerator, hkbBlenderGeneratorChild, children: from bshavok/hkbBlenderGenerator.h, labelled there
+// hkbBlenderGenerator, children: from bshavok/hkbBlenderGenerator.h, labelled there
+// hkbBlenderGeneratorChild, Vfunc03: from bshavok/hkbBlenderGeneratorChild_b01230.h, labelled there
 // hkbBindable, _data, _size: from bshavok/hkbNode.h and bshavok/hkArray.h, labelled there
 // hkbContext_b01df0, hkQsTransform: from unmapped/support/hkbContext_b01df0.h and bshavok/hkQsTransform.h, labelled there
 #pragma once
@@ -14,6 +14,7 @@
 #include <cstdint>
 
 #include "../../bshavok/hkbBlenderGenerator.h"
+#include "../../bshavok/hkbBlenderGeneratorChild_b01230.h"
 #include "../../bshavok/hkQsTransform.h"
 #include "hkbContext_b01df0.h"
 
@@ -24,13 +25,6 @@ class NodeVisitorb01840
 {
 public:
     virtual void Vfunc00(hkbBindable* a_node);  // 00
-};
-
-// A child of a blender generator, with the table slots that its class takes from hkbBindable.
-class hkbBlenderGeneratorChild : public hkbBindable
-{
-public:
-    virtual void Vfunc03(NodeVisitorb01840* a_visitor);  // 03
 };
 
 // The blender generator together with its table, for the units of this class's functions.

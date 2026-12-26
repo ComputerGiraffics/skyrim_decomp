@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkbCharacter_ad80f0: GUESS(low) STANDIN; partial view of hkbCharacter (unmapped/support/hkbCharacter_ad7c90.h), whose header cannot be included with hkMemoryAllocator_aa3a70.h: both define hkMemoryAllocator
-// poseLocal, deletePoseLocal: from unmapped/support/hkbCharacter_ad7c90.h, labelled there
-// Functionad80f0: GUESS(low); CrashLogger files the function under hkbCharacter
+// poseLocal, deletePoseLocal: CRASHLOGGER_PDB(59818@2026.10.24); their types are guesses, as in unmapped/support/hkbCharacter_ad7c90.h
+// Functionad80f0: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24); the PDB files the function under hkbCharacter, the name is a placeholder
 // hkMemoryAllocator, sub_1409C7AF0: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/hkMemoryAllocator_aa3a70.h, labelled there
 // TlsGetValue, g_hkMemoryRouterTlsSlot: from bshavok/hkMemorySystem_abfb00.h, labelled there
 // hkMemoryRouter_ad80f0: GUESS(low) STANDIN; partial view of hkMemoryRouter, a class CrashLogger names (bshavok/hkbNode.h), whose header brings an hkMemoryAllocator without the function called here
-// allocator58, unk00, unk9E, FreeToThreadHeapad80f0, a_block: GUESS(low)
+// allocator58, unk00, unk98, unk9E, FreeToThreadHeapad80f0, a_block: GUESS(low)
 #pragma once
 
 #include <cstddef>

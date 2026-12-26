@@ -5,7 +5,7 @@
 // hkbEvaluateHandleModifier::Clone: GUESS(low); named for what the body does
 // hkbEvaluateHandleModifier::GetVtable: GUESS(low); named for what the body does
 // unk48: GUESS(low) STANDIN; the members are not known yet
-// hkbEvaluateHandleModifier::Vfunc04, Unk_01, Unk_02, Unk_03, unk60, unk70, unk80, unk81, unka0, unka8, unkb0, unkb8, unkba, unke0, unke4, unke5: GUESS(low); roles unknown, table slots numbered in hex
+// hkbEvaluateHandleModifier::Vfunc04, Unk_03, unk60, unk70, unk80, unk81, unka0, unka8, unkb0, unkb8, unkba, unke0, unke4, unke5: GUESS(low); roles unknown, table slots numbered in hex
 // hkVector4: from bshavok/hkVector4.h, labelled there
 #pragma once
 
@@ -24,8 +24,6 @@ public:
     hkbEvaluateHandleModifier* Clone() const;
     static const void* GetVtable();
 
-    virtual void Unk_01();  // 01
-    virtual void Unk_02();  // 02
     virtual void Unk_03();  // 03
     // Clears unk60, gives unk70 a default, marks unkb8 as no index and sets unk80, unka0, unka8, unkb0, unke0 and unke4 to zero.
     virtual void Vfunc04();  // 04, compared: 0xb095a0, in unmapped/support/hkbEvaluateHandleModifier_b095a0.cpp

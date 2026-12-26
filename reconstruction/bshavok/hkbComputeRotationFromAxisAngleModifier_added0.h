@@ -6,7 +6,7 @@
 // hkbComputeRotationFromAxisAngleModifier::GetVtable: GUESS(low); named for what the body does
 // hkbComputeRotationFromAxisAngleModifier::FinishLoadedObject: GUESS(low); named for what the body does
 // unk48: GUESS(low) STANDIN; the members are not known yet
-// hkbComputeRotationFromAxisAngleModifier::Vfunc17, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, unk50, unk60, unk70, unk74, a_context, a_output: GUESS(low); roles unknown, table slots numbered in hex
+// hkbComputeRotationFromAxisAngleModifier::Vfunc17, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, unk50, unk60, unk70, unk74, a_context, a_output: GUESS(low); roles unknown, table slots numbered in hex
 // hkbContext: CRASHLOGGER_PDB(59818@2026.10.24); only named here
 // hkbGeneratorOutput: EXE_RTTI; only named here
 // hkVector4: from bshavok/hkVector4.h, labelled there
@@ -31,8 +31,6 @@ public:
     static const void* GetVtable();
     static void FinishLoadedObject(void* a_object, std::int32_t a_finishing);
 
-    virtual void Unk_01();  // 01
-    virtual void Unk_02();  // 02
     virtual void Unk_03();  // 03
     virtual void Unk_04();  // 04
     virtual void Unk_05();  // 05

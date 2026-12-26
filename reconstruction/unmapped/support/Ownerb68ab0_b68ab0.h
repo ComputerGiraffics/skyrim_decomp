@@ -4,9 +4,8 @@
 // hkTimerCommandAdd, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
 // hkpEntity, hkSmallArray, contactListeners, m_data, m_size: from bshavok/hkpEntity_b4af40.h, labelled there
 // hkpContactListener, contactPointAddedCallback: from skyrim_shared/refs/hkpGunProjectile_ba8760.h, labelled there
-// hkpContactPointAddedEvent, m_callbackFiredFrom: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk00: GUESS(low) STANDIN; only what the code uses is declared
-// Ownerb68ab0, Ownerb68ab0::Dispatchb68ab0, a_entity, a_event, i, j, g_timerName19f5700: GUESS(low) STANDIN; g_timerName19f5700 is a timer name in the image, bound by address and not yet defined in this repository
+// hkpContactPointAddedEvent, callbackFiredFrom: CRASHLOGGER_PDB(59818@2026.10.24); the text of main's hkpWorld_b6b0a0.h, declared again because that header and hkbWorld_ad98a0.h both define hkTimerCommand
+// Ownerb68ab0, Ownerb68ab0::Dispatchb68ab0, a_entity, a_event, i, j, unk00, g_timer19f5700: GUESS(low) STANDIN; g_timer19f5700, named as in hkpWorld_b6b0a0.h, is a timer name in the image, bound by address and not yet defined in this repository
 #pragma once
 
 #include <cstddef>
@@ -19,13 +18,13 @@
 // guess: partial view of the event; the entity that the listeners were called from; unk00 only keeps its offset.
 struct hkpContactPointAddedEvent
 {
-    std::uint8_t unk00[0x18];  // 00
-    hkpEntity* m_callbackFiredFrom;  // 18
+    std::uint64_t unk00[3];           // 00
+    hkpEntity*    callbackFiredFrom;  // 18
 };
-static_assert(offsetof(hkpContactPointAddedEvent, m_callbackFiredFrom) == 0x18, "m_callbackFiredFrom offset");
+static_assert(offsetof(hkpContactPointAddedEvent, callbackFiredFrom) == 0x18, "hkpContactPointAddedEvent::callbackFiredFrom offset");
 
 // guess: the name the listener calls are timed under.
-extern const char g_timerName19f5700[];
+extern const char g_timer19f5700[];
 
 // guess: holds the function at 0xb68ab0; its own class is not known.
 class Ownerb68ab0
