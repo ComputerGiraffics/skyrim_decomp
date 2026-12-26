@@ -1,10 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations through the included merged headers; CrashLogger PDB names; sibling declarations through the included merged headers; community headers, 2013 linker map names, the public New Vegas sibling decompilation through the included header).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the constructor is declared as in bhkAabbPhantom_1083610.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpAabbPhantom: EXE_RTTI; the table that holds the compared function in slot 0x0C
 // GetMotionState, GetType, CalcAabb, AddOverlappingCollidable, IsOverlappingCollidableAdded, RemoveOverlappingCollidable, EnsureDeterministicOrder, Clone, a_aabb, a_collidable, hkpPhantom, hkpPhantomType: from hkpSimpleShapePhantom_b62b90.h, labelled there
 // aabb, overlappingCollidables, orderDirty: from hkpAabbPhantom_b4ec60.h, labelled there
-// a_collisionFilterInfo: the constructor is declared as in bhkAabbPhantom_1083610.h
 // operator new, a_size: from hkpSimpleShapePhantom_b62740.h, labelled there
 // AllocateHavokObject, hkAabb, hkArray, hkpCollidable, hkMotionState: from the included headers, labelled there
 
