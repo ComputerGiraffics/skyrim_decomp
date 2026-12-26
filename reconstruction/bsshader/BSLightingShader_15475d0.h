@@ -6,8 +6,9 @@
 // BSLightingShader: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSLightingShader::Function15475d0: GUESS(low)
 // currentRawTechnique: CRASHLOGGER_PDB(59818@2026.10.24)
-// ShaderThing1C0, ShaderHolder33D40A0, g_shaderPtr20CFDB0, g_shaderPtr20CFDB8: GUESS(low); placeholder fields and globals for measured offsets
-// g_shaderDirtyFlags20CFC04, g_shaderHolder33D40A0, unk10, unk11, unk1C0, Function1579240: GUESS(low); names invented for the measured globals and trailing call
+// ShaderThing1C0, ShaderHolder33D40A0, unk10, unk11, unk1C0: GUESS(low); placeholder fields for measured offsets
+// RendererShadowState, dirtyFlags, textureDirtyFlags, resourceViews, unk08, g_shadowState20cfc00: GUESS(low); the view of bsshader/BSLightingShader_154c9a0.h, reduced
+// g_shaderHolder33D40A0, Function1579240: GUESS(low); names invented for the measured global and trailing call
 #pragma once
 
 #include <cstdint>
@@ -27,9 +28,18 @@ struct ShaderHolder33D40A0
     ShaderThing1C0* unk1C0;
 };
 
-extern std::uint32_t g_shaderDirtyFlags20CFC04;
-extern void* g_shaderPtr20CFDB0;
-extern void* g_shaderPtr20CFDB8;
+// What the renderer will bind at the next draw, with a flag for each texture slot that changed.
+struct RendererShadowState
+{
+    std::uint32_t dirtyFlags;           // 00
+    std::uint32_t textureDirtyFlags;    // 04
+    std::uint8_t  unk08[0x138];         // 08
+    void*         resourceViews[0x20];  // 140
+};
+static_assert(offsetof(RendererShadowState, textureDirtyFlags) == 0x04, "RendererShadowState::textureDirtyFlags offset");
+static_assert(offsetof(RendererShadowState, resourceViews) == 0x140, "RendererShadowState::resourceViews offset");
+
+extern RendererShadowState g_shadowState20cfc00;
 extern ShaderHolder33D40A0* g_shaderHolder33D40A0;
 
 class BSLightingShader : public BSShader

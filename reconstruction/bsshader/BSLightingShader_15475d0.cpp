@@ -9,21 +9,21 @@
 // Adapted bodies: none
 #include "BSLightingShader_15475d0.h"
 
-// Clears the cached shader pointers selected by the flags and runs the trailing update.
+// Unbinds the textures of slots 14 and 15 where the technique or the global state asks for it, then runs the trailing update.
 void BSLightingShader::Function15475d0()
 {
     if ((currentRawTechnique & 0x4000u) != 0) {
-        if (g_shaderPtr20CFDB0 != nullptr) {
-            g_shaderDirtyFlags20CFC04 |= 0x4000u;
-            g_shaderPtr20CFDB0 = nullptr;
+        if (g_shadowState20cfc00.resourceViews[14] != nullptr) {
+            g_shadowState20cfc00.textureDirtyFlags |= 1u << 14;
+            g_shadowState20cfc00.resourceViews[14] = nullptr;
         }
     }
 
     ShaderThing1C0* thing = g_shaderHolder33D40A0->unk1C0;
     if (thing != nullptr && thing->unk10 != 0 && thing->unk11 != 0) {
-        if (g_shaderPtr20CFDB8 != nullptr) {
-            g_shaderDirtyFlags20CFC04 |= 0x8000u;
-            g_shaderPtr20CFDB8 = nullptr;
+        if (g_shadowState20cfc00.resourceViews[15] != nullptr) {
+            g_shadowState20cfc00.textureDirtyFlags |= 1u << 15;
+            g_shadowState20cfc00.resourceViews[15] = nullptr;
         }
     }
 

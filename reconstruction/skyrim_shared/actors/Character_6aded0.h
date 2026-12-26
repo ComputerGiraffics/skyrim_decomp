@@ -2,14 +2,14 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Character, Actor, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorProcess, Function701380, Function6aded0, unk00..unkF0: GUESS(low)
+// ActorProcess, Function701380, Function6aded0, a_value, unk00..unkF0: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 struct ActorProcess {
-    void Function701380();  // callee at 0x701380
+    void Function701380(bool a_value);  // callee at 0x701380
 };
 
 class Actor {
@@ -50,7 +50,7 @@ public:
 
 class Character : public Actor {
 public:
-    void Function6aded0();
+    void Function6aded0(bool a_value);
 };
 
 static_assert(offsetof(Actor, currentProcess) == 0xF8,

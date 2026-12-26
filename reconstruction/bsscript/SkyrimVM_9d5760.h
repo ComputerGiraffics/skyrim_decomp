@@ -14,6 +14,10 @@
 // SkyrimVM::~SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // PendingBindPolicy::attachedScriptsLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // DelayQueueBase lock/freeList queue projection: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSStorage, IStore, Store and their virtual functions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shapes of bscore/BSStorage.h, bsscript/Store_9ceac0.h and skyrim/papyrus/Store_9ceeb0.h, where error codes and seek modes have their types
+// swapBytes, buffer, bWriteToBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
+// Store::stream, Store::relPath, Store::hasOpenFile, Store::fileIsGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// references, position, StreamPointer, ScriptStorePath, GetScriptStoreRoot: GUESS(low)
 // Constructor, remaining operations, settings, and partial implementation type and field names: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_0_o2.cpp:463 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_a_f4.cpp:55 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -357,21 +361,39 @@ namespace BSScript
     };
 }
 
+// A place that values are read from and written to.
+class BSStorage
+{
+public:
+    BSStorage() : references(0), swapBytes(false), buffer(nullptr), bWriteToBuffer(false) {}
+    virtual ~BSStorage();                                                                   // 00
+    virtual std::size_t GetSize() const = 0;                                                // 01
+    virtual std::size_t GetPosition() const = 0;                                            // 02
+    virtual std::uint32_t Seek(std::int32_t a_offset, std::uint32_t a_seekMode) const = 0;  // 03
+    virtual std::uint32_t Read(std::size_t a_numBytes, std::uint8_t* a_bytes) const = 0;    // 04
+    virtual std::uint32_t Write(std::size_t a_numBytes, const std::uint8_t* a_bytes) = 0;   // 05
+
+    long  references;      // 08, changed through interlocked operations once the object is shared
+    bool  swapBytes;       // 0C
+    void* buffer;          // 10
+    bool  bWriteToBuffer;  // 18
+};
+static_assert(sizeof(BSStorage) == 0x20, "BSStorage size");
+
 namespace BSScript
 {
-    // An abstract interface in the community headers; only what is used here is declared.
-    // novtable: the target's constructor of the class made from it stores no table of this one.
-    class __declspec(novtable) IStore
+    // Where compiled scripts are read from.
+    class IStore : public BSStorage
     {
     public:
-        virtual ~IStore();
-        // volatile: the count is changed only through interlocked operations.
-        volatile long references = 0;  // 08
-
-    private:
-        bool reading = false;           // 0C
-        void* stream = nullptr;         // 10
-        bool ownsStream = false;        // 18
+        ~IStore() override;                                                                 // 00
+        std::uint32_t Write(std::size_t a_numBytes, const std::uint8_t* a_bytes) override;  // 05
+        virtual bool Open(const char* a_fileName) = 0;                                      // 06
+        virtual void Close() = 0;                                                           // 07
+        virtual const BSFixedString& GetRelPath() = 0;                                      // 08
+        virtual bool HasOpenFile() const = 0;                                               // 09
+        virtual bool FileIsGood() const = 0;                                                // 0A
+        virtual bool Unk_0B() const = 0;                                                    // 0B
     };
 }
 
@@ -415,9 +437,9 @@ namespace SkyrimScript
 
     const BSFixedString& GetScriptStoreRoot();
 
-    struct WriteStreamPointer
+    struct StreamPointer
     {
-        ~WriteStreamPointer();
+        ~StreamPointer();
         void* stream = nullptr;
     };
 
@@ -430,21 +452,33 @@ namespace SkyrimScript
         BSFixedString name;
     };
 
+    // Reads the compiled file of a script.
     class Store : public BSScript::IStore
     {
     public:
-        Store() {}
+        Store() : position(0), hasOpenFile(false), fileIsGood(true) {}
         // No matching delete: the target gives the block to the global one if the constructor throws.
         static void* operator new(std::size_t size) throw();
-        ~Store() override;
+        ~Store() override;                                                                   // 00
+        std::size_t GetSize() const override;                                                // 01
+        std::size_t GetPosition() const override;                                            // 02
+        std::uint32_t Seek(std::int32_t a_offset, std::uint32_t a_seekMode) const override;  // 03
+        std::uint32_t Read(std::size_t a_numBytes, std::uint8_t* a_bytes) const override;    // 04
+        bool Open(const char* a_fileName) override;                                          // 06
+        void Close() override;                                                               // 07
+        const BSFixedString& GetRelPath() override;                                          // 08
+        bool HasOpenFile() const override;                                                   // 09
+        bool FileIsGood() const override;                                                    // 0A
+        bool Unk_0B() const override;                                                        // 0B
 
     private:
-        void* reader = nullptr;         // 20
-        WriteStreamPointer writer;     // 28
-        ScriptStorePath root;           // 30
-        std::uint8_t majorVersion = 0;  // 38
-        std::uint8_t minorVersion = 1;  // 39
+        std::uint64_t   position;     // 20
+        StreamPointer   stream;       // 28
+        ScriptStorePath relPath;      // 30
+        bool            hasOpenFile;  // 38
+        bool            fileIsGood;   // 39
     };
+    static_assert(sizeof(Store) == 0x40, "Store size");
 
     class HandlePolicy : public BSScript::IObjectHandlePolicy
     {
