@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1df7810894532a992d94a422fd2096473a87ef9bda1abd9113b8b85d7a2b2ef4.json",
+  "versions": [
+    {
+      "sha256": "1df7810894532a992d94a422fd2096473a87ef9bda1abd9113b8b85d7a2b2ef4",
+      "base": null,
+      "added": [
+        "__xmm@000000003f8000000000000000000000",
+        "__real@3c6a161e",
+        "?AddObjectWithVelocity@PhysicsWorldHandler@@UEAAXPEAVNiAVObject@@AEBVNiPoint3@@1@Z",
+        "?NiRTTI_bhkCollisionObject@@3UNiRTTILink@@B",
+        "?NiRTTI_bhkRigidBody@@3UNiRTTILink@@B",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?SetLinearVelocity@bhkRigidBody@@QEAAXAEBUhkVector4@@@Z",
+        "?SetAngularVelocity@bhkRigidBody@@QEAAXAEBUhkVector4@@@Z"
+      ]
+    }
+  ]
+}
