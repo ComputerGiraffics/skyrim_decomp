@@ -1,10 +1,9 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; class shape follows skyrim_shared/inventory/ArmorRatingVisitor.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, Actor, ActorValueOwner, GetActorValue, ActorValue, InventoryEntryData, TESBoundObject, TESObjectARMO, IItemChangeVisitor, HaveNotVisitedArmor, VisitArmor, Visit, armorSum, armorPerks, lightArmorRating, heavyArmorRating, formType, object, actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::GetArmorValue: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorValueOwner::Function41f450: community placeholder name
-// ArmorRatingVisitorBase, GetArmorFinalRating, HandleEntryPoint, GetArmorKind, unknown1BC, unknown00, Unk02, Unk03: GUESS(low) STANDIN
+// PlayerCharacter, Actor, ActorValueOwner, GetActorValue, ActorValue, InventoryEntryData, TESBoundObject, TESObjectARMO, TESObjectARMO::GetSkill, ArmorRatingVisitorBase, GetArmorFinalRating, HandleEntryPoint, IItemChangeVisitor, HaveNotVisitedArmor, VisitArmor, Visit, armorSum, armorPerks, lightArmorRating, heavyArmorRating, formType, object, actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::GetArmorValue, ActorValueOwner::GetArmorRatingSkillMultiplier: CRASHLOGGER_PDB(59818@2026.10.24)
+// kFormTypeArmor, kEntryPointArmorRating, unknown1BC, unknown00, Unk02, Unk03: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -17,6 +16,9 @@ enum class ActorValue : std::uint32_t
     kArmorPerks = 0x41
 };
 
+constexpr std::uint8_t  kFormTypeArmor = 0x1A;
+constexpr std::uint32_t kEntryPointArmorRating = 0x55;
+
 class TESBoundObject
 {
 public:
@@ -27,6 +29,8 @@ public:
 class TESObjectARMO : public TESBoundObject
 {
 public:
+    std::int32_t GetSkill() const;  // compared callee: 0x27edf0
+
     std::uint8_t unknown1B[0x1BC - 0x1B];
     std::int32_t unknown1BC;  // 1BC
 };
@@ -44,7 +48,7 @@ public:
     virtual ~ActorValueOwner();
     virtual float GetActorValue(ActorValue a_value);  // 01
 
-    float Function41f450(float a_value);  // compared callee: 0x41f450
+    static float GetArmorRatingSkillMultiplier(const ActorValueOwner* a_owner, float a_skill);  // compared callee: 0x41f450
 };
 
 class Actor
@@ -54,9 +58,8 @@ public:
     ActorValueOwner actorValueOwner;  // B8
 };
 
-std::int32_t GetArmorKind(TESObjectARMO* a_armor);  // compared callee: 0x27edf0
-float        GetArmorFinalRating(InventoryEntryData* a_entry, float a_armorPerks, float a_skillMultiplier);  // compared callee: 0x2295e0
-void         HandleEntryPoint(std::uint32_t a_entryPoint, Actor* a_perkOwner, TESObjectARMO* a_armor, float* a_value);  // compared callee: 0x38cff0
+float GetArmorFinalRating(InventoryEntryData* a_entry, float a_armorPerks, float a_skillMultiplier);  // compared callee: 0x2295e0
+void  HandleEntryPoint(std::uint32_t a_entryPoint, Actor* a_perkOwner, TESObjectARMO* a_armor, float* a_value);  // compared callee: 0x38cff0
 
 class IItemChangeVisitor
 {
@@ -77,20 +80,20 @@ public:
     {
         ActorValueOwner* owner = &a_actor->actorValueOwner;
         armorPerks = owner->GetActorValue(ActorValue::kArmorPerks);
-        lightArmorRating = owner->Function41f450(owner->GetActorValue(ActorValue::kLightArmor));
-        heavyArmorRating = owner->Function41f450(owner->GetActorValue(ActorValue::kHeavyArmor));
+        lightArmorRating = ActorValueOwner::GetArmorRatingSkillMultiplier(owner, owner->GetActorValue(ActorValue::kLightArmor));
+        heavyArmorRating = ActorValueOwner::GetArmorRatingSkillMultiplier(owner, owner->GetActorValue(ActorValue::kHeavyArmor));
     }
 
     ~ArmorRatingVisitorBase() override {}
 
-    // Adds the rating of one armor entry, after the armor perk entry point.
+    // Adds the rating of one armor entry, after the armor perk entry point (inline copy needed for GetArmorValue; matched at 0x73ae00 in inventory/ArmorRatingVisitor.cpp).
     std::uint32_t Visit(InventoryEntryData* a_entryData) override
     {
         TESObjectARMO* armor = static_cast<TESObjectARMO*>(a_entryData->object);
-        if (armor && armor->formType == 0x1A && armor->unknown1BC != 2 && HaveNotVisitedArmor(armor)) {
-            const float skill = GetArmorKind(armor) == 0xC ? lightArmorRating : heavyArmorRating;
+        if (armor && armor->formType == kFormTypeArmor && armor->unknown1BC != 2 && HaveNotVisitedArmor(armor)) {
+            const float skill = armor->GetSkill() == static_cast<std::int32_t>(ActorValue::kLightArmor) ? lightArmorRating : heavyArmorRating;
             float       rating = GetArmorFinalRating(a_entryData, armorPerks, skill);
-            HandleEntryPoint(0x55, actor, armor, &rating);
+            HandleEntryPoint(kEntryPointArmorRating, actor, armor, &rating);
             armorSum += rating;
             VisitArmor(armor);
         }
