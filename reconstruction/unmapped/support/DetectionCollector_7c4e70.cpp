@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; one name of the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; declarations of unmapped/support/List6b7650.h, bscore/BSTArray_3aa130.h, gamebryo/nimain/NiPointer.h, skyrim/magic/DisguiseEffect_5c5d70.h, skyrim_shared/actors/ActorKnowledge_7c3a80.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; one name of the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; declarations of unmapped/support/List6b7650.h, bscore/BSTArray_3aa130.h, gamebryo/nimain/NiPointer.h, labelled there; two partial views follow skyrim/magic/DisguiseEffect_5c5d70.h and skyrim_shared/actors/ActorKnowledge_7c3a80.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the append step (Append and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // 0x7c4e70 DetectionCollector::DetectionUpdated
