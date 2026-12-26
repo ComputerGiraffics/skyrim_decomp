@@ -6,7 +6,7 @@
 // 0xf6b80 g_textPairs_3356180 (initialiser)
 // CI hash: 0xf6b80 ??__Eg_textPairs_3356180@@YAXXZ
 // Adapted bodies: none.
-#include "FreeFunction_f6b80.h"
+#include "TextPair_f6fd0_f6b80.h"
 
 // A table of 15 pairs of texts.
 static TextPair_f6fd0 g_textPairs_3356180[15] = {
