@@ -121,7 +121,7 @@
 // BSTObjectSet::unk00, BSTObjectSet::unk08, BSTObjectSet::unk28: GUESS(low); purpose unknown
 // ReferenceCaller, ReferenceCaller::operator(), ReferenceCaller::function: GUESS(low)
 // TESObjectCELL, TESObjectCELL::ForEachReference, TESObjectCELL::IsAttached, TESObjectCELL::kAttached, TESObjectCELL::cellFlags, TESObjectCELL::cellState, TESObjectCELL::references, TESObjectCELL::spinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// a_set of TESForm::Unk024 (SetAltered there), TESForm::IsAltered, TESForm::kAltered, TESObjectCELL::IsInteriorCell, TESObjectCELL::kIsInteriorCell, TESObjectCELL::worldSpace, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_set, TESForm::IsAltered, TESForm::kAltered, TESObjectCELL::IsInteriorCell, TESObjectCELL::kIsInteriorCell, TESObjectCELL::worldSpace, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetWorldSpace: GUESS(medium)
 // TESObjectCELL::AttachReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::IsUnk13, TESObjectCELL::kUnk13: GUESS(low)
@@ -1028,7 +1028,7 @@ public:
     bool IsUnk13() const { return (formFlags & kUnk13) != 0; }
     bool IsAttached() const { return cellState == kAttached; }
     bool IsInteriorCell() const { return (cellFlags & kIsInteriorCell) != 0; }
-    // The world space of an exterior cell, or null.
+    // Null for an interior cell.
     TESWorldSpace* GetWorldSpace() const { return IsInteriorCell() ? nullptr : worldSpace; }
 
     static constexpr std::int8_t kAttached = 7;
