@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: BSTObjectArena::~BSTObjectArena, BSTObjectArena::FreeFrontPage.
 // BSTObjectArena, BSTObjectArena::~BSTObjectArena, BSTObjectArena::FreeFrontPage, T, Allocator, Page, items, next, head, tailLink, tail, freePages, write, read, count, page: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Element107a620, unk00, text, unk38: GUESS(low) STANDIN; an entry that owns one string, its class is not known
-// ItemsPerPage, pageEnd: GUESS(low)
+// ItemsPerPage: GUESS(low)
 // BSTObjectArenaScrapAlloc, BSTObjectArenaScrapAlloc::Deallocate, heap, a_block, ScrapHeap, BSFixedString: from the headers that the exposure line names, labelled there
 #pragma once
 
@@ -32,9 +32,8 @@ public:
             read->~T();
             ++read;
             Page* page = head;
-            Page** pageEnd = &page->next;
-            if (read >= reinterpret_cast<T*>(pageEnd)) {
-                FreeFrontPage(page, *pageEnd);
+            if (read >= page->items + ItemsPerPage) {
+                FreeFrontPage(page, page->next);
             }
             --count;
         }

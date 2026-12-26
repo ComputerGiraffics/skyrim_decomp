@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; symbol files; CrashLogger PDB names; the pinned image listing; the image's run-time type information; names from the 2013 linker map and the FO4 symbol files; and through bscore/MemoryManager.h, gamebryo/nimain/NiNode_ee1330.h, labelled there).
-// Code origin: adapted from pull request 1865 by TaylorTurnerIT, closed unmerged: original reconstructions from the pinned image listing; the declarations follow the sources named in the label lines.
+// Code origin: adapted from pull request 1865 of this repository by TaylorTurnerIT (commit 5af8de9cec, closed unmerged; submitted under CC0-1.0) and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the bodies of this unit are taken over from pull request 1865 by TaylorTurnerIT, closed unmerged, and finished; none of them is from a sibling or community source.
+// Adapted bodies: NiControllerManager::{CreateClone, AddSequencesFromFile, Functionf50b90, Functionf50db0, Functionf50fd0, Functionf511b0, Functionf51390, Functionf51900, Functionf51a60, Functionf52020, Functionf52200}, taken over from pull request 1865 and finished; none of them is from a sibling or community source.
 // NiControllerManager, NiControllerSequence: EXE_RTTI
 // NiTSet, NiTPrimitiveSet, NiTObjectSet, NiTMallocInterface, NiAVObjectPalette, NiTSet::_data, NiTSet::_capacity, NiTSet::_size, GetRTTI, CreateClone, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, ProcessClone, PostLinkObject, AsNiControllerManager, Start, Stop, Update, SetTarget, TargetIsRequiredType, NiControllerSequence::name, AnimState, Deactivate, state, owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sequenceArray, activeSequences, stringMap, listener, cumulative, tempBlendSeqs, objectPalette, kInactive, accumRootName: CRASHLOGGER_PDB(59818@2026.10.24)

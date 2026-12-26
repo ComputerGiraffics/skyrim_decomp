@@ -1,12 +1,12 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSReadWriteLock.h, bscore/BSTSmallArray_19aa30.h, bscore/MemoryManager.h, bscore/TaskQueueInterface_667b50.h, declarations/NiNode.h, gamebryo/nimain/NiPoint3_edbd10.h, skyrim_shared/forms/TESForm_333dd0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there).
-// Code origin: declarations adapted from pull request 3076 by dragonhunter056, closed unmerged: original declarations with names as labelled below, except the body of CanBeMagicTarget, adapted from the FNV sibling as the Adapted bodies line says
+// Code origin: adapted from pull request 3076 of this repository by dragonhunter056 (commit c1e74067c4, closed unmerged; submitted under CC0-1.0) and finished here, except the order of the owner fallbacks in GetOwner and the body of CanBeMagicTarget, adapted from the FNV sibling as the Adapted bodies line says.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:49044 (CanBeMagicTarget)
-// Adapted bodies: CanBeMagicTarget, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:49044 (CC0-1.0)
+// Adapted bodies: TESObjectREFR::{sub_1401893D0, Function285360, RefreshLight2e7860, GetMagicTarget, Function2f65b0, Function2f6800, GetOwner, Function300640, GetLockData, Function301b00, Function302a40, Function303590, Function6ac8e0}, taken over from pull request 3076; the order of the owner fallbacks in GetOwner, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115, and CanBeMagicTarget, from the same file, line 49044 (both CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operatornew, the class operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_a_f5.cpp:308 resembles TESObjectREFR::As (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSHandleRefObject, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSTSmallArray, NiPoint3, Function6683f0, Function6684c0, BaseFormComponent, BSFixedString, NiPointer::get, TESForm, TESObjectCELL, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, TaskObject, TaskQueueInterface, AutoMemContext, value, BSReadWriteLock, BSWriteLockGuard, Instance, MemoryManager, AsNode, NiNode, NiObject, z, formFlags: from the headers that the exposure line names, labelled there
+// BSHandleRefObject, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSTSmallArray, NiPoint3, Function6683f0, BaseFormComponent, BSFixedString, NiPointer::get, TESForm, TESObjectCELL, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, TaskObject, TaskQueueInterface, AutoMemContext, value, BSReadWriteLock, BSWriteLockGuard, Instance, MemoryManager, AsNode, NiNode, NiAVObject, NiObject, z, formFlags: from the headers that the exposure line names, labelled there
 // TESObjectREFR, OBJ_REFR, TESBoundObject, TESObjectLIGH, Actor, PlayerCharacter, BGSEncounterZone, ENCOUNTER_ZONE_DATA, BGSLocation, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraData, BaseExtraList, ExtraDataList, ExtraDataType, DoorTeleportData, BSAnimationGraphEvent, MagicTarget, NonActorMagicTarget, TESMagicTargetForm, ActiveEffect, SpellDispelData, BSSimpleList, LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::As, TESObjectREFR::GetCurrentLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,7 +15,7 @@
 // ExtraDataType::kLock, ExtraDataType::kNonActorMagicTarget, ExtraDataType::kUnkB4, DoorTeleportData::linkedDoor, ObjectRefHandle, BSAnimationGraphEvent::tag, BSAnimationGraphEvent::holder, BSAnimationGraphEvent::payload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::postUpdateDispelList, MagicTarget::flags, NonActorMagicTarget::activeEffects, NonActorMagicTarget::targetObject, BSSimpleList::item, BSSimpleList::next, BSSimpleList::empty, GetObjectByName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::sub_1401893D0, TESObjectREFR::GetOwner, TESObjectREFR::GetLockData, TESObjectREFR::GetEncounterZone: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::GetMagicLightData, ExtraDataList::GetLight, ExtraDataList::GetTeleportData, IsTaskPoolRequired, SetMotionType: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::GetMagicLightData, ExtraDataList::GetLight, ExtraDataList::GetTeleportData, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // Names labelled meh321/AddressLibraryDatabase are used with the author's permission as reported by the maintainer.
 // TESObjectREFR::GetTeleportData, TESObjectREFR::GetWorldSpace, GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // CanBeMagicTarget: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -23,7 +23,7 @@
 // ExtraDataList::GetRank: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectLIGH::GenDynamic: GUESS(low); the name reconstruction/INDEX.md lists for the function at 0x274390
 // LOADED_REF_DATA::currentWaterType, LOADED_REF_DATA::relevantWaterHeight, LOADED_REF_DATA::cachedRadius, LOADED_REF_DATA::flags, LOADED_REF_DATA::underwaterCount, LOADED_REF_DATA::data3D, LOADED_REF_DATA::unk00, LOADED_REF_DATA::unk30, LOADED_REF_DATA::unk70, TESWaterForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function285360, TESObjectREFR::RefreshLight2e7860, TESObjectREFR::Function2ef4f0, TESObjectREFR::Function2f65b0, TESObjectREFR::Function2f6800, TESObjectREFR::Function300640: GUESS(low)
+// TESObjectREFR::Function285360, TESObjectREFR::RefreshLight2e7860, TESObjectREFR::Function2f65b0, TESObjectREFR::Function2f6800, TESObjectREFR::Function300640: GUESS(low)
 // TESObjectREFR::Function301030, TESObjectREFR::Function301b00, TESObjectREFR::Function302980, TESObjectREFR::Function302a40, TESObjectREFR::Function303590, TESObjectREFR::Function6ac8e0: GUESS(low)
 // TESObjectREFR::Predestroy, TESObjectREFR::GetEditorLocation1, TESObjectREFR::GetEditorLocation2, TESObjectREFR::ForceEditorLocation, TESObjectREFR::Update3DPosition, TESObjectREFR::UpdateSoundCallBack, TESObjectREFR::SetDialogueWithPlayer, TESObjectREFR::DamageObject, TESObjectREFR::GetFullLODRef, TESObjectREFR::SetFullLODRef, TESObjectREFR::GetSequencer, TESObjectREFR::QCanUpdateSync, TESObjectREFR::GetAllowPromoteToPersistent, TESObjectREFR::HasKeywordHelper, TESObjectREFR::CheckForCurrentAliasPackage, TESObjectREFR::GetCurrentScene, TESObjectREFR::SetCurrentScene, TESObjectREFR::UpdateInDialogue, TESObjectREFR::GetExclusiveBranch, TESObjectREFR::SetExclusiveBranch, TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::SetActorCause, TESObjectREFR::GetActorCause, TESObjectREFR::GetStartingAngle, TESObjectREFR::GetStartingLocation, TESObjectREFR::SetStartingPosition, TESObjectREFR::UpdateRefLight, TESObjectREFR::RemoveItem, TESObjectREFR::AddWornItem, TESObjectREFR::DoTrap1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::DoTrap2, TESObjectREFR::AddObjectToContainer, TESObjectREFR::GetLookingAtLocation, TESObjectREFR::GetMagicCaster, TESObjectREFR::GetMagicTarget, TESObjectREFR::IsChild, TESObjectREFR::GetTemplateActorBase, TESObjectREFR::SetTemplateActorBase, TESObjectREFR::GetFaceNodeSkinned, TESObjectREFR::GetFaceNode, TESObjectREFR::GetFaceGenAnimationData, TESObjectREFR::ClampToGround, TESObjectREFR::DetachHavok, TESObjectREFR::InitHavok, TESObjectREFR::Unk_67, TESObjectREFR::Unk_68, TESObjectREFR::Unk_69, TESObjectREFR::Load3D, TESObjectREFR::Release3DRelatedData, TESObjectREFR::Set3D, TESObjectREFR::ShouldBackgroundClone, TESObjectREFR::Unk_6E, TESObjectREFR::Get3D1, TESObjectREFR::Get3D2, TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::PopulateGraphProjectsToLoad, TESObjectREFR::GetBoundMin, TESObjectREFR::GetBoundMax, TESObjectREFR::Unk_75, TESObjectREFR::InitNonNPCAnimation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -32,12 +32,12 @@
 // ActorCause, BGSAnimationSequencer, BGSDialogueBranch, BGSKeyword, BGSScene, BSAnimNoteReceiver, BSFaceGenAnimationData, BSFaceGenNiNode, BipedAnim, DialogueResponse, Explosion, MagicCaster, Projectile, TESActorBase, TESAmmo, TESPackage, TESTopicInfo, TESWorldSpace, TargetEntry, TrapData, TrapEntry, hkVector4, hkpCollidable, BGSDecalGroup, BSAnimationUpdateData, ITEM_REMOVE_REASON, BSTSmartPointer, MagicSystem::CastingSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::InitiateDoNothingPackage: CRASHLOGGER_PDB(59818@2026.10.24)
 // FormType1d9d90, kActivator, kDoor, kLight, kFurniture, kActorCharacter, FormFlagBit1d9d90, kDeletedBit, kDisabledBit, TestFlagBit1d9d90, RefPtr17ed00, RefPtr17ebe0: GUESS(low)
-// g_nullRefHandle219e55c, g_taskQueueInterface, g_disableDoorCollisionUpdate1d9d90, g_eventName209aaa8, g_nodeName207bcf8, gDefaultEncounterZone, g_handleRecordBase3df240, g_handleRecordBase3df250, PlayerCharacter::singleton: GUESS(low)
-// bhkWorld::Slot25 to bhkWorld::Slot34, bhkWorld::UpdateCollision, RunCollisionCommandC, AttachToNode3044d0, AttachedObject, AttachedObject::Function1047f70, AttachedObject::IncRefCount, AttachedObject::refCount, ExtraUnkB4, ExtraUnkB4::object: GUESS(low)
-// LightHolder2e7860, LightHolder2e7860::light, LightPair2e7860, LightPair2e7860::first, LightPair2e7860::second, HandleRecord, HandleRecord::Create, DoorTeleportData::Function304ae0, BaseExtraList::GetByType, BaseExtraList::Add: GUESS(low)
-// ExtraDataList::GetLightPair16cfd0, ExtraDataList::GetHandleRecord, ExtraDataList::AddHandleRecord, ExtraDataList::GetLinkedHandles, ExtraDataList::GetLinkedRef165bb0, Actor::Function677370: GUESS(low)
+// g_nullRefHandle219e55c, g_taskQueueInterface, g_disableDoorCollisionUpdate1d9d90, g_nodeName207bcf8, gDefaultEncounterZone, g_handleRecordBase3df240, g_handleRecordBase3df250, PlayerCharacter::singleton: GUESS(low)
+// bhkWorld::Slot25 to bhkWorld::Slot34, bhkWorld::UpdateCollision, AttachToNode3044d0, AttachedObject, AttachedObject::Function1047f70, AttachedObject::IncRefCount, AttachedObject::refCount, ExtraUnkB4, ExtraUnkB4::object: GUESS(low)
+// LightHolder2e7860, LightHolder2e7860::light, LightPair2e7860, LightPair2e7860::first, LightPair2e7860::second, LightPair2e7860::IsEmpty, HandleRecord, HandleRecord::Create, DoorTeleportData::Function304ae0, BaseExtraList::GetByType, BaseExtraList::Add: GUESS(low)
+// ExtraDataList::GetLightPair16cfd0, ExtraDataList::HasEmptyLightPair, ExtraDataList::GetHandleRecord, ExtraDataList::AddHandleRecord, ExtraDataList::GetLinkedHandles, ExtraDataList::GetLinkedRef165bb0, Actor::Function677370: GUESS(low)
 // CountedObject2f65b0, CountedObject2f65b0::DeleteThis, CountedObject2f65b0::DecRefCount, CountedObject2f65b0::refCount, Member2f65b0, LOADED_REF_DATA::Function2dd640, LOADED_REF_DATA::unk2C, Member2f65b0::unk00, unk04, unk20, unk90: GUESS(low)
-// a_activate, a_actor, a_affectRequesterOnly, a_angleX, a_angleZ, a_arg, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_backgroundLoading, a_biped, a_bit, a_branch, a_cause, a_cell, a_collidable, a_count, a_data, a_delta, a_deltaTime, a_door, a_dropLoc, a_endSceneAction, a_event, a_extra, a_extraList, a_fallback, a_fireNode, a_firstPerson, a_flag, a_flags, a_force, a_forceDynamic, a_forceEquip, a_forceGreet, a_forceRec, a_form, a_fromRefr, a_handle, a_includeChildren, a_intoChildren, a_item, a_keyword, a_leveledOnly, a_location, a_magicLight, a_motionType, a_moveToRef, a_name, a_node, a_nodeForAnim, a_nodeToTest, a_notEssential, a_obj3D, a_object, a_objectHealth, a_option, a_out, a_outPos, a_outRot, a_outWorldOrCell, a_pos, a_position, a_queue3DTasks, a_reason, a_record, a_ref, a_response, a_root, a_rotate, a_scene, a_set, a_size, a_source, a_target, a_template, a_top, a_topic, a_trap, a_type, a_unk, a_unk2, a_unused, a_useLightRadius, a_velocity, a_velocityTime, a_warp, a_waterHeight, a_worldSpace, AddChange, Allocate, BIPED_OBJECT, CellRank, GetbhkWorld, Lookup, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, T, base, cell, context, count, door, doorEvent, equipIndex, formType, found, handle, linked, lock, locker, marker, moved, noHandle, node, old, owner, pair, queue, rank, record, ref, refr, reset, root, target, teleport, type, world, zone: GUESS(low) STANDIN; placeholder names
+// a_actor, a_affectRequesterOnly, a_angleX, a_angleZ, a_arg, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_backgroundLoading, a_biped, a_bit, a_branch, a_cause, a_cell, a_collidable, a_count, a_data, a_delta, a_deltaTime, a_door, a_dropLoc, a_endSceneAction, a_event, a_extra, a_extraList, a_fallback, a_fireNode, a_firstPerson, a_flag, a_flags, a_forceDynamic, a_forceEquip, a_forceGreet, a_forceRec, a_form, a_fromRefr, a_handle, a_item, a_keyword, a_leveledOnly, a_location, a_magicLight, a_moveToRef, a_name, a_node, a_nodeForAnim, a_nodeToTest, a_notEssential, a_obj3D, a_object, a_objectHealth, a_out, a_outPos, a_outRot, a_outWorldOrCell, a_pos, a_position, a_queue3DTasks, a_reason, a_record, a_ref, a_response, a_root, a_rotate, a_scene, a_set, a_size, a_source, a_target, a_template, a_topic, a_trap, a_type, a_unk, a_unk2, a_unused, a_useLightRadius, a_velocity, a_velocityTime, a_warp, a_waterHeight, a_worldSpace, AddChange, Allocate, BIPED_OBJECT, CellRank, GetbhkWorld, Lookup, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, T, base, cell, context, count, door, doorEvent, equipIndex, formType, found, handle, linked, lock, locker, marker, moved, noHandle, node, old, owner, rank, record, ref, refr, reset, root, target, teleport, world, zone: GUESS(low) STANDIN; placeholder names
 // FORMTYPE: GUESS(low)
 #pragma once
 
@@ -163,16 +163,12 @@ extern bool g_disableDoorCollisionUpdate1d9d90;
 bool IsTaskPoolRequired();  // 0x6e49e0
 
 // Callees on scene objects.
-bool        RunCollisionCommandC(NiAVObject* a_object, bool a_option, bool a_intoChildren, bool a_force);  // 0x104cd50
-bool        SetMotionType(NiAVObject* a_top, std::uint32_t a_motionType, bool a_includeChildren, bool a_force, bool a_activate);  // 0x104cb90
 NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);  // 0xfddac0
 void        AttachToNode3044d0(NiNode* a_node, TESObjectREFR* a_ref, NiAVObject* a_object);
 
 // The object of that name in the tree below the root, or null.
 inline NiAVObject* GetObjectByName(NiAVObject* a_root, const BSFixedString& a_name) { return GetBoneFromName(a_root, a_name, true); }
 
-// The payload of the animation event that starts or ends a door's or activator's motion.
-extern BSFixedString g_eventName209aaa8;
 // Name of the node looked up on a linked reference.
 extern const char* g_nodeName207bcf8;
 
@@ -289,6 +285,9 @@ struct LightHolder2e7860
 
 struct LightPair2e7860
 {
+    // Whether neither of the two lights is made.
+    bool IsEmpty() const { return !second && !first; }
+
     void* first;   // 00
     void* second;  // 08
 };
@@ -338,6 +337,8 @@ public:
     LightHolder2e7860*              GetMagicLightData();
     LightHolder2e7860*              GetLight();
     LightPair2e7860*                GetLightPair16cfd0();
+    // Whether there is a light pair and neither of its two lights is made.
+    bool                            HasEmptyLightPair() { return GetLightPair16cfd0() && GetLightPair16cfd0()->IsEmpty(); }
     HandleRecord*                   GetHandleRecord() const;
     void                            AddHandleRecord(HandleRecord* a_record);
     BSSimpleList<ObjectRefHandle*>* GetLinkedHandles() const;
@@ -554,7 +555,6 @@ public:
     static bool          sub_1401893D0(TESObjectREFR* a_ref, const BSAnimationGraphEvent* a_event);  // compared: 0x1d9d90
     static void          Function285360(TESObjectREFR* a_door);                                      // compared: 0x285360
     void                 RefreshLight2e7860(bool a_magicLight);                                      // compared: 0x2e7860
-    void                 Function2ef4f0(const BSAnimationGraphEvent& a_event);                       // compared: 0x2ef4f0
     void                 Function2f65b0();                                                           // compared: 0x2f65b0
     void                 Function2f6800(AttachedObject* a_object, void* a_arg);                      // compared: 0x2f6800
     TESForm*             GetOwner();                                                                 // compared: 0x300440

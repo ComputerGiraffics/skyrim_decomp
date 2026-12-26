@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers, symbol tables, CrashLogger PDB names and the pinned image listing; through BSMultiBoundAABB_fce760.h, sibling source; the image's run-time type information, FO4 symbol files).
-// Code origin: adapted from pull request 1841 by TaylorTurnerIT, closed unmerged: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
+// Code origin: adapted from pull request 1841 of this repository by TaylorTurnerIT (commit 18b6a0c5b5, closed unmerged; submitted under CC0-1.0) and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundOBB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundOBB::rotation, BSMultiBoundOBB::unk64, BSMultiBoundOBB::GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,7 +7,7 @@
 // BSMultiBoundOBB::CheckBound, BSMultiBoundOBB::WithinFrustum, BSMultiBoundOBB::CompletelyWithinFrustum, BSMultiBoundOBB::MoveToWorld: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // BSMultiBoundOBB::Functionfd0af0: GUESS(low)
 // a_cloning, a_object, a_planes, a_pos, a_targetBound, a_transform, SetCenter, center, fabsf, isAxisAligned: GUESS(low) STANDIN; placeholder names
-// NiBound, NiCloningProcess, NiFrustumPlanes, NiMatrix3, NiPoint3, NiTransform, BSMultiBound, NiObject, BSMultiBoundAABB: from the headers that the exposure line names, labelled there
+// NiBound, NiCloningProcess, NiFrustumPlanes, NiMatrix3, NiPoint3, NiTransform, BSMultiBound, NiObject, BSMultiBoundAABB, BSMultiBoundAABB::size: from the headers that the exposure line names, labelled there
 #pragma once
 
 #include <cstdint>

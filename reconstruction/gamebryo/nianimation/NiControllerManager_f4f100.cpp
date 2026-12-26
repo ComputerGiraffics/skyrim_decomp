@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; symbol files; CrashLogger PDB names; the pinned image listing; the image's run-time type information; names from the 2013 linker map and the FO4 symbol files; and through bscore/MemoryManager.h, gamebryo/nimain/NiNode_ee1330.h, labelled there; and through bscore/AutoMemContext.h, labelled there).
-// Code origin: adapted from pull request 1865 by TaylorTurnerIT, closed unmerged: original reconstructions from the pinned image listing
+// Code origin: adapted from pull request 1865 of this repository by TaylorTurnerIT (commit 5af8de9cec, closed unmerged; submitted under CC0-1.0) and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the bodies of this unit are taken over from pull request 1865 by TaylorTurnerIT, closed unmerged, and finished; none of them is from a sibling or community source.
+// Adapted bodies: NiControllerManager::{CreateClone, AddSequencesFromFile, Functionf50b90, Functionf50db0, Functionf50fd0, Functionf511b0, Functionf51390, Functionf51900, Functionf51a60, Functionf52020, Functionf52200}, taken over from pull request 1865 and finished; none of them is from a sibling or community source.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf4f100 NiControllerManager::CreateClone
 // CI hash: 0xf4f100 ?CreateClone@NiControllerManager@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
@@ -151,7 +151,8 @@ bool NiControllerManager::Functionf51390(
     return false;
 }
 
-// Looks up a_name and an optional time-sync sequence by name, then blends it in from a second sequence made for it.
+// Looks up a_name and an optional time-sync sequence by name, passes both to Functionf52bc0 and
+// blends the named sequence with the one that returns.
 bool NiControllerManager::Functionf51900(const BSFixedString& a_name,
     const BSFixedString& a_destTextKey, float a_duration, std::int32_t a_priority,
     const BSFixedString& a_timeSyncSeqName)

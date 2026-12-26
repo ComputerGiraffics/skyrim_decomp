@@ -1,10 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSReadWriteLock.h, bscore/BSTSmallArray_19aa30.h, bscore/MemoryManager.h, bscore/TaskQueueInterface_667b50.h, declarations/NiNode.h, gamebryo/nimain/NiPoint3_edbd10.h, skyrim_shared/forms/TESForm_333dd0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there).
-// Code origin: adapted from pull request 3076 by dragonhunter056, closed unmerged: original reconstructions from the pinned image listing, except the order of the owner fallbacks in GetOwner, adapted from the FNV sibling as the Adapted bodies line says
+// Code origin: adapted from pull request 3076 of this repository by dragonhunter056 (commit c1e74067c4, closed unmerged; submitted under CC0-1.0) and finished here, except the order of the owner fallbacks in GetOwner and the body of CanBeMagicTarget, adapted from the FNV sibling as the Adapted bodies line says.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Repository drafts: 0x285360, 0x300440 and 0x301580 revise the drafts this repository had for them.
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115 (the order of the owner fallbacks, by way of the repository draft for 0x300440)
-// Adapted bodies: the order of the owner fallbacks in TESObjectREFR::GetOwner, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115 (CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
+// Adapted bodies: TESObjectREFR::{sub_1401893D0, Function285360, RefreshLight2e7860, GetMagicTarget, Function2f65b0, Function2f6800, GetOwner, Function300640, GetLockData, Function301b00, Function302a40, Function303590, Function6ac8e0}, taken over from pull request 3076; the order of the owner fallbacks in GetOwner, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115, and CanBeMagicTarget, from the same file, line 49044 (both CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1d9d90 TESObjectREFR::sub_1401893D0
 // CI hash: 0x1d9d90 ?sub_1401893D0@TESObjectREFR@@SA_NPEAV1@PEBUBSAnimationGraphEvent@@@Z
@@ -14,8 +14,6 @@
 // CI hash: 0x2e7860 ?RefreshLight2e7860@TESObjectREFR@@QEAAX_N@Z
 // 0x2e8dd0 TESObjectREFR::GetMagicTarget
 // CI hash: 0x2e8dd0 ?GetMagicTarget@TESObjectREFR@@UEAAPEAVMagicTarget@@XZ
-// 0x2ef4f0 TESObjectREFR::Function2ef4f0
-// CI hash: 0x2ef4f0 ?Function2ef4f0@TESObjectREFR@@QEAAXAEBUBSAnimationGraphEvent@@@Z
 // 0x2f65b0 TESObjectREFR::Function2f65b0
 // CI hash: 0x2f65b0 ?Function2f65b0@TESObjectREFR@@QEAAXXZ
 // 0x2f6800 TESObjectREFR::Function2f6800
@@ -91,15 +89,9 @@ void TESObjectREFR::RefreshLight2e7860(bool a_magicLight)
     if (!holder || !holder->light || data.objectReference->formType != kLight) {
         return;
     }
-    // NOTE: original gets the light pair with three separate calls and tests two of the results; each call is a new lookup
-    if (extraList.GetLightPair16cfd0()) {
-        if (!extraList.GetLightPair16cfd0()) {
-            return;
-        }
-        const LightPair2e7860* pair = extraList.GetLightPair16cfd0();
-        if (pair->second || pair->first) {
-            return;
-        }
+    // a pair that still holds a light is kept
+    if (extraList.GetLightPair16cfd0() && !extraList.HasEmptyLightPair()) {
+        return;
     }
     TESObjectLIGH* light = static_cast<TESObjectLIGH*>(data.objectReference);
     light->GenDynamic(this, static_cast<NiNode*>(Get3D2()), false, false, false);
@@ -120,33 +112,6 @@ MagicTarget* TESObjectREFR::GetMagicTarget()
         }
     }
     return target;
-}
-
-// On the named animation event, updates the physics of an activator's or a door's 3D and marks the
-// reference changed.
-void TESObjectREFR::Function2ef4f0(const BSAnimationGraphEvent& a_event)
-{
-    const std::uint8_t type = data.objectReference->formType;
-    if (type != kActivator && type != kDoor) {
-        return;
-    }
-    if (_stricmp(a_event.payload.value, g_eventName209aaa8.value) != 0) {
-        return;
-    }
-    if (!parentCell || !parentCell->GetbhkWorld()) {
-        return;
-    }
-    RunCollisionCommandC(Get3D2(), true, true, true);
-    if (IsTaskPoolRequired()) {
-        TaskQueueInterface* const queue = g_taskQueueInterface;
-        // the queue's own unit knows its targets only as task objects
-        queue->Function6684c0(reinterpret_cast<TaskObject*>(Get3D2()), 1, 0);
-    } else {
-        // NOTE: original asks the cell for its physics world again and drops the answer
-        parentCell->GetbhkWorld();
-        SetMotionType(Get3D2(), 1, true, false, true);
-    }
-    AddChange(4);
 }
 
 // Takes the loaded data off the reference and ends it. Of several threads only the one that takes the
