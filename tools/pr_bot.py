@@ -270,6 +270,9 @@ RESERVED_DIRS = ('.local/twins', '.local/stamp-sweep')
 REFILL_EVERY = 3600  # seconds between looks at that count
 RECORD_RETRY_EVERY = 600  # seconds between retries of a record step that failed after its merge
 RECORD_RETRY_MAX = 4 * 3600  # the longest pause for a PR whose retries keep failing; each failure doubles it
+# Pauses before the tries that follow a failed record step at once, by the worker that merged the PR. Main fails its
+# checks until the records land, and afterwards another PR has the tree.
+RECORD_AT_ONCE = (0, 30, 90)
 RECORD_TREE_WAIT = 3600  # seconds one pass of retries waits for PRs that work in the trees it needs
 PROBE_COOLDOWN = 1800  # seconds before the same head's hash run is requested again
 ROWS_RERUN_LIMIT = 3  # runs asked for one head because main published rows its run's base lacked
@@ -9157,7 +9160,7 @@ class Bot:
         for attempt in range(3):
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
             self.run(['git', 'checkout', '--quiet', '--force', '-B', 'regen', 'origin/main'], cwd=self.tree)
-            self.run(['git', 'clean', '-fdq', 'reconstruction', 'docs', 'data/target-hashes'], cwd=self.tree, check=False)
+            self.run(['git', 'clean', '-fdq', *self.CLEAN_DIRS, 'docs'], cwd=self.tree, check=False)
             for script in ('build_index.py', 'build_progress_svg.py'):
                 self.run([sys.executable, f'tools/{script}'], cwd=self.tree, timeout=1800)
             # Offers first: the manifest binds the offered inventory's digest.
@@ -9266,6 +9269,31 @@ class Bot:
             due = busy
         return recorded
 
+    def record_at_once(self, pr, state, rvas, error):
+        """Try the failed record step of a PR this worker just merged again, before its tree goes to another PR.
+
+        The turn at main is free during the pauses. When every try fails, the PR says why, the last error is raised
+        and `retry_records` goes on with it."""
+        number, head = pr['number'], pr['headRefOid']
+        for pause in RECORD_AT_ONCE:
+            if isinstance(error, subprocess.TimeoutExpired):
+                break  # each try would hold the turn at main for as long
+            print(f'{stamp()} pr {number}: records not landed, next try in {pause} s: {type(error).__name__}: {error}',
+                  file=sys.stderr, flush=True)
+            time.sleep(pause)
+            try:
+                self.republish_rows(rvas)
+                with self.landing(number, head):
+                    self.step(number, head, 'land-records')
+                    self.record(pr, state, rvas)
+                return
+            except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError) as exc:
+                same, error = str(exc) == str(error), exc
+                if same and 'record step refused' in str(exc):
+                    break  # a finding about the records, not a race
+        self.say_unrecorded(state, number, head, len(rvas), error)
+        raise error
+
     def retry_record(self, directory, number, head, rvas, wait=0):
         """One PR's record step again: True when it ran, None when its tree stayed busy for `wait` seconds, False when
         a worker still has the PR or has recorded it. Raises what made the step fail."""
@@ -9275,6 +9303,13 @@ class Bot:
         # are cleaned away, and the retry never waits for it while holding the push turn.
         slots = self.task_slots(number, head) or [self]
         slot = next((s for s in slots if s.tree_lock().acquire(blocking=False)), None)
+        if slot is None:
+            with self.pr_lock(number) as mine:
+                if not mine:
+                    return False  # its own worker has it, perhaps in the middle of this very step
+        if slot is None and self.adopt_reports(f'{number}-{head[:8]}', dict.fromkeys(rvas, 'pass')):
+            slot = self  # with a copy of the tasks there is no need to wait for the PR that has their tree now
+            slot.tree_lock().acquire()
         if slot is None:
             slot = slots[0]
             if not slot.tree_lock().acquire(timeout=wait):
@@ -9607,7 +9642,7 @@ class Bot:
             or (state.get('merged') and not state.get('recorded') and decision['merge'])
         )
         if needs_land:
-            refused = False
+            refused, unrecorded = False, None
             with self.landing(number, head):
                 if decision['merge'] and not state.get('merged') and not self.still_open(number):
                     return self.closed(pr, state)
@@ -9648,7 +9683,13 @@ class Bot:
                                    'is, so the PR stays open for the maintainer.')
                 if not refused and state.get('merged') and not state.get('recorded') and decision['merge']:
                     self.step(number, head, 'land-records')
-                    self.record(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'])
+                    accepted = [int(r) for r, v in verdicts.items() if v == 'matched']
+                    try:
+                        self.record(pr, state, accepted)
+                    except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError) as exc:
+                        unrecorded = exc
+            if unrecorded:
+                self.record_at_once(pr, state, accepted, unrecorded)
             if refused:
                 return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
@@ -10487,6 +10528,8 @@ class Bot:
     def record(self, pr, state, rvas):
         self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
         self.run(['git', 'checkout', '--quiet', '--force', '-B', 'record', 'origin/main'], cwd=self.tree)
+        # Files that a failed try left behind would pass for records on main below.
+        self.run(['git', 'clean', '-fdq', *self.CLEAN_DIRS], cwd=self.tree)
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         # A retry after a partial record must not offer what this PR already recorded on main. A function
         # matched by an earlier PR whose record this PR's unit text outdated is recorded again.

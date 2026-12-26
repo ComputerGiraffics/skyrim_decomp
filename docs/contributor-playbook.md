@@ -319,8 +319,8 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
   local `compare` is the only byte check until then. Mark it ready once, after the review is posted.
 - Its "merged and recorded" list also names functions it re-verified because your PR touched a
   header they include. Count your own functions from your units' address lines.
-- After you merge `main` into the branch, your self-review is stale until a ready one names the new
-  head.
+- Merging `main` into the branch keeps your self-review valid as long as the merge leaves the PR's own files
+  unchanged. If it changes one of them, post a ready one for the new head ([self-review.md](self-review.md)).
 - A `// CI hash:` line counts only when it sits wholly inside the first 8192 characters of the
   file. Split a unit that would push one past it.
 - A PR that edits a unit whose accepted functions already fail the second host is blocked as a
