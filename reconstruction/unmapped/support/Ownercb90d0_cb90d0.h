@@ -27,26 +27,26 @@ void hkaCGSolver_float_CopyNegative(Func00e587b0_Class* p, Func00e58880_Class* q
 // guess: a sparse matrix, of which nothing is read here.
 struct Sparsecb90d0;
 
+// Not reconstructed here; guess: copies the second matrix into the first (main declares it with a number for the first).
+void Calleecb8400(struct Matrixcb90d0*, Objcb8810*);  // external: 0xcb8400
+
 // guess: a dense matrix that gives its memory back when destroyed.
-struct Matrixcb90d0
+struct Matrixcb90d0 : public Objcb8810, public Arraycb8650
 {
     // Sets nothing: for a matrix that a later call fills.
     Matrixcb90d0() {}
     // guess: copies another matrix, with main's function for that.
     Matrixcb90d0(const Matrixcb90d0& a_other)
     {
-        Calleecb8400(reinterpret_cast<std::uint64_t>(this), reinterpret_cast<Objcb8810*>(const_cast<Matrixcb90d0*>(&a_other)));
+        Calleecb8400(this, const_cast<Matrixcb90d0*>(&a_other));
     }
     // Not reconstructed here; guess: makes a matrix of the given shape.
     Matrixcb90d0(int a_numRows, int a_numColumns);  // external: 0xcb84c0
     // guess: clears the matrix and gives its memory back.
-    ~Matrixcb90d0() { reinterpret_cast<Arraycb8650*>(this)->ClearAndDeallocate(); }
+    ~Matrixcb90d0() { ClearAndDeallocate(); }
 
-    std::uint32_t* data;              // 00
-    std::int32_t   size;              // 08
-    std::int32_t   capacityAndFlags;  // 0C
-    std::int32_t   numRows;           // 10
-    std::int32_t   numColumns;        // 14
+    std::int32_t numRows;     // 10
+    std::int32_t numColumns;  // 14
 };
 
 // guess: a one-byte Boolean that is a class of its own.

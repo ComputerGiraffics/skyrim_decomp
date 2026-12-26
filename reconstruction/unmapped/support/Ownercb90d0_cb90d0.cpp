@@ -25,7 +25,7 @@ Boolcb90d0 Ownercb90d0::Functioncb90d0(const Sparsecb90d0& a_matrix, Matrixcb90d
     Matrixcb90d0 r;
     {
         Matrixcb90d0 product;
-        reinterpret_cast<Objcb8810*>(const_cast<Matrixcb90d0*>(&a_b))->Functioncb8810(
+        const_cast<Matrixcb90d0&>(a_b).Functioncb8810(
             reinterpret_cast<std::uint64_t>(&r),
             // RULE-EXCEPTION: R19, the outer cast passes the pointer given back as a number
             reinterpret_cast<std::uint64_t>(reinterpret_cast<S_00e58ea0_cls*>(matrix)->Func00e58ea0(

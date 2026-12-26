@@ -30,6 +30,6 @@ public:
     virtual float DoGetRotationSpeed() = 0;  // 06
     virtual void Unk_07() = 0;
     virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& arSpeeds) const = 0;  // 08
-    virtual void Unk_09() = 0; virtual void Unk_0A() = 0; virtual void Unk_0B() = 0; virtual void Unk_0C() = 0; virtual void Unk_0D() = 0; virtual void Unk_0E() = 0;
-    virtual void Unk_0F() = 0; virtual void Unk_10() = 0; virtual void Unk_11() = 0; virtual void Unk_12() = 0; virtual void Unk_13() = 0;
+    virtual void Unk_09() = 0; virtual void Unk_0A() = 0; virtual float Unk_0B() = 0; virtual void Unk_0C() = 0; virtual void Unk_0D() = 0; virtual void Unk_0E() = 0;
+    virtual void Unk_0F() = 0; virtual void Unk_10() = 0; virtual void Unk_11() = 0; virtual void Unk_12() = 0; virtual bool Unk_13() = 0;
 };

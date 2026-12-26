@@ -7,10 +7,11 @@
 // apParameters, apRefObject, apContainer, apScript, apScriptLocals, pstring, pnodeString, pickDir, fpickLength, uiapplyNodeRotation, uiuseNodeLocalRotation, result, dir, applyRotation, localRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayImpactEffect, afReturnValue, auiOffset, apString, apNodeString, aPickDir, afPickLength, abApplyNodeRotation, abUseNodeLocalRotation: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
+// g_impactManager31dfd70: GUESS(low); as skyrim/papyrus/ObjectReference_a477c0.h names it
 // BGSImpactManager_369c70: GUESS(low) STANDIN; partial view of BGSImpactManager (skyrim_shared/forms/BGSImpactManager_661bd0.h), which lacks PlayImpactEffect
 // ScriptData, ScriptLocals, g_31dfb70: from unmapped/support/Owner359d10_359d10.h, labelled there
 // Owner369c70, Function369c70, NiPoint3_369c70, x, y, z, g_point207e540, g_value18121cc, g_text183f048, g_text183f070, g_text183f0b0, Script_tls_0x600: GUESS(low)
-// TESObjectCELL, GetbhkWorld, BGSImpactManager, g_instance31dfd70: from the headers of main that the exposure line names, labelled there
+// TESObjectCELL, GetbhkWorld, BGSImpactManager: from the headers of main that the exposure line names, labelled there
 // Function90f1b0: GUESS(low); from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
@@ -27,6 +28,8 @@ struct NiPoint3_369c70
     float y;  // 04
     float z;  // 08
 };
+
+extern BGSImpactManager* g_impactManager31dfd70;
 
 // Partial view of BGSImpactManager that adds the called method.
 class BGSImpactManager_369c70 : public BGSImpactManager

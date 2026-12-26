@@ -3,9 +3,10 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060)
 // Adapted bodies: <PathManagerUpdate>, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060), CC0-1.0.
+// IMovementState, Unk_0B, Unk_13: from skyrim/ai/movement/IMovementState_122cb80.h, labelled there; guess: the actor's length and whether it moves
 // MovementAgentActorAvoider_121df60: GUESS(low) STANDIN; partial view of MovementAgentActorAvoider (skyrim/ai/movement/MovementAgentActorAvoider_121db60.h), a class the image's type information names, which lacks this slot and these members
 // MovementAgentActorAvoider_121df60::PathManagerUpdate: GUESS(low); name chosen here, body adapted from the file named in the .cpp
-// PathManagerAgent_121df60, PlannerAgent_121df60, Unk_00, Unk_01, Unk_02, AvoidanceParameters_121df60, flags, AvoidActorInfo_121df60, priority, actorID, triggerRepath, Priority_121df60, PathManager_121df60, GetDistanceToStoppingPoint, SpeedQuery_121df60, GetSpeed, Registry_121df60, QueryInterface, StateView_121df60, GetLength, IsMoving, UpdateAvoidActors, Callee1244e70, UpdateData_121df60, timeDelta, ReturnData_121df60, result, g_enabled20d44d8, g_minSpeed20d4598: GUESS(low)
+// PathManagerAgent_121df60, PlannerAgent_121df60, Unk_00, Unk_01, Unk_02, AvoidanceParameters_121df60, flags, AvoidActorInfo_121df60, priority, actorID, triggerRepath, Priority_121df60, PathManager_121df60, GetDistanceToStoppingPoint, SpeedQuery_121df60, GetSpeed, Registry_121df60, QueryInterface, UpdateAvoidActors, Callee1244e70, UpdateData_121df60, timeDelta, ReturnData_121df60, result, g_enabled20d44d8, g_minSpeed20d4598: GUESS(low)
 // MovementAgent, movementState: from skyrim/ai/movement/MovementAgent.h, labelled there
 // PathingRequest, PathRequestIndexList, GetIndexList: from skyrim_shared/pathfinding/PathingRequest_11cbea0.h, labelled there
 // Obj17b5d50, g_unk3350950, Obj17b7320, g_unk3351000: from unmapped/support/Obj17b5d50.h and Obj17b7320.h, labelled there; BSFixedString: from bscore/BSFixedString.h, labelled there
@@ -15,6 +16,7 @@
 
 #include <cstdint>
 
+#include "../../skyrim/ai/movement/IMovementState_122cb80.h"
 #include "../../skyrim/ai/movement/MovementAgent.h"
 #include "../../skyrim_shared/pathfinding/PathingRequest_11cbea0.h"
 #include "Obj17b5d50.h"
@@ -103,34 +105,6 @@ public:
     virtual void Unk_02();
     // Not reconstructed here; guess: hands out the interface that the name stands for.
     virtual void* QueryInterface(const BSFixedString& a_name) const;  // 03
-};
-
-// The movement state, up to the slots the code uses.
-class StateView_121df60
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    // Not reconstructed here; guess: the actor's length.
-    virtual float GetLength() const;  // 0B
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    // Not reconstructed here; guess: whether the actor is moving.
-    virtual bool IsMoving() const;  // 13
 };
 
 // The input of one update.

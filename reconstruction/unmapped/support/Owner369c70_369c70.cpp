@@ -30,7 +30,7 @@ bool Owner369c70::Function369c70(const SCRIPT_PARAMETER* apParameters, ScriptDat
             NiPoint3_369c70 dir = { pickDir.x, pickDir.y, pickDir.z };
             const bool applyRotation = uiapplyNodeRotation != 0;
             const bool localRotation = uiuseNodeLocalRotation != 0;
-            result = static_cast<BGSImpactManager_369c70*>(g_instance31dfd70)
+            result = static_cast<BGSImpactManager_369c70*>(g_impactManager31dfd70)
                          ->PlayImpactEffect(apRefObject, pstring, pnodeString, dir, fpickLength, applyRotation, localRotation);
             if (!result && Script_tls_0x600) {
                 g_31dfb70->Function90f1b0(g_text183f048);

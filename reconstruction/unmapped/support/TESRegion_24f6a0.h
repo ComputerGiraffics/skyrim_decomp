@@ -9,9 +9,9 @@
 // g_dataHandler219ded8: from bsmain/TES_1a2520.h, labelled there
 // FormListener, OnFormInit, a_form: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESRegion_24f6a0: GUESS(low) STANDIN; partial view of TESRegion (unmapped/support/TESRegion_24f5f0.h), which lacks this function
-// ListenerNode, item, next, listeners, unk28, worldSpace, worldSpaceID, unk000, unk0DA8, TestFlagBit, Function24f6a0, kInitializedBit, kNotifyBit, formID, node, a_flags, a_bit, form: GUESS(low)
+// ListenerNode, item, next, listeners, unk28, worldSpace, worldSpaceID, TestFlagBit, Function24f6a0, kInitializedBit, kNotifyBit, formID, node, a_flags, a_bit, form: GUESS(low)
 // Unk_00, Unk_01, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12: GUESS(low)
-// DataHandler24f6a0: GUESS(low) STANDIN; partial view of the data handler
+// TESDataHandler, loadingFiles: from skyrim/controls/TESDataHandler_1c3680.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -20,6 +20,7 @@
 #include "../../skyrim_shared/actors/BGSBodyPartData_38b5d0.h"
 #include "../../skyrim_shared/world/TESWorldSpace_30db60.h"
 #include "../../bsmain/TES_1a2520.h"
+#include "../../skyrim/controls/TESDataHandler_1c3680.h"
 
 // Form flag bit indexes the code tests.
 constexpr std::uint32_t kInitializedBit = 3;
@@ -45,14 +46,6 @@ struct ListenerNode
     FormListener* item;  // 00
     ListenerNode* next;  // 08
 };
-
-// Partial view of the data handler; the leading bytes only keep the offset.
-struct DataHandler24f6a0
-{
-    std::uint8_t unk000[0xDA8];  // 000
-    bool unk0DA8;                // DA8
-};
-static_assert(offsetof(DataHandler24f6a0, unk0DA8) == 0xDA8, "byte at 0xDA8");
 
 class TESRegion_24f6a0 : public TESForm
 {

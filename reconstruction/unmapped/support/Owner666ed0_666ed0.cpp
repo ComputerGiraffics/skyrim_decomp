@@ -11,9 +11,8 @@
 // location with this effect's magnitude and keeps its handle; else does nothing.
 void SpawnHazardEffect_666ed0::SpawnHazard()
 {
-    TESObjectREFR_666ed0* pRef = target->GetTargetStatsObject();
-    const ActiveEffect* effect = reinterpret_cast<const ActiveEffect*>(this);
-    BGSHazard* pHazard = static_cast<const EffectSetting_666ed0*>(effect->GetBaseObject())->hazard;
+    TESObjectREFR_666ed0* pRef = static_cast<TESObjectREFR_666ed0*>(target->GetTargetStatsObject());
+    BGSHazard* pHazard = static_cast<const EffectSetting_666ed0*>(GetBaseObject())->hazard;
     if (pHazard && pRef && pRef->parentCell) {
         SpawnData666ed0 data;
         data.hazard = pHazard;
@@ -24,10 +23,10 @@ void SpawnHazardEffect_666ed0::SpawnHazard()
         data.actorCause = spActorCause;
         data.ignoreRadiusCheck = true;
         data.magnitude = GetMagnitude();
-        float scale = static_cast<const EffectSetting_666ed0*>(effect->GetBaseObject())->hazardScale;
+        float scale = static_cast<const EffectSetting_666ed0*>(GetBaseObject())->hazardScale;
         bool dualCast = (flags & kDualCastFlag) != 0;
         MagicItem* item = spell;
-        data.InheritAndScale(item, effect->GetBaseObject(), dualCast, scale);
+        data.InheritAndScale(item, GetBaseObject(), dualCast, scale);
         hHazard = MakeHandle(Hazard666ed0::Spawn(data));
     }
 }

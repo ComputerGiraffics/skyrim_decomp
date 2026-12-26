@@ -3,11 +3,12 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_e_o2.cpp:283
 // Adapted bodies: Owner359d10::Function359d10, from src/f4staging/f4blk_1404f0000_e_o2.cpp (0x1404fe600) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Form_75d1d0, unk08: Form_75d1d0 from skyrim_shared/actors/Actor_75d1d0.h, labelled there; unk08 GUESS(low)
 // SCRIPT_PARAMETER, TESFullName, GetFullName, MagicItemBase, SpellItem, TESObjectREFR, PlayerCharacter, Script, ParseParameters, apParameters, apRefObject, apContainer, apScript, apScriptLocals, auiOffset, bResult, pActor, pparamForm, iwhichHand, pSpell, pSpellName, pLog, pHand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk60: GUESS(low); guess: the parent cell of the reference
 // apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // afReturnValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Owner359d10, Function359d10, ScriptData, ScriptLocals, unk20, Unk_01 to Unk_04, kFormType3E, kLastHand, AsType3E, g_player3230778, g_31dfb70, g_emptyText17f95a0, g_text1b54478, g_text1b54480, g_format183e398, Script_tls_0x600: GUESS(low)
+// Owner359d10, Function359d10, ScriptData, ScriptLocals, Unk_01 to Unk_04, kFormType3E, kLastHand, AsType3E, g_player3230778, g_31dfb70, g_emptyText17f95a0, g_text1b54478, g_text1b54480, g_format183e398, Script_tls_0x600: GUESS(low)
 // GetReferenceName: GUESS(low); as repository unit 0x2f0b30 names it
 // TESForm, formType, TESObjectCELL, ConsoleLog, Function90f1b0, Actor_75d1d0, Form_75d1d0, EquipMgr_75d1d0, Function6dc560, g_equipMgr31a42f8: from the 3 headers of main that the exposure line names, labelled there
 // Form type 3E and a name part at 30 of the spell here; the sibling has 41 and 68. The parent cell pointer, unk60, is at 60 here and at
@@ -36,11 +37,11 @@ public:
     virtual const char* GetFullName() const;  // 05
 };
 
-// Keeps the place of the form members before the name part.
-class MagicItemBase : public TESForm
+// Keeps the place of the form members before the name part; Form_75d1d0 is the view of a form that the equip manager takes.
+class MagicItemBase : public Form_75d1d0
 {
 public:
-    std::uint64_t unk20[2];  // 20
+    std::uint64_t unk08[5];  // 08
 };
 
 // A view of a spell, with its name part at 30.
@@ -66,7 +67,10 @@ public:
     TESObjectCELL* unk60;  // 60
 };
 
-class PlayerCharacter;
+// The player is an actor; nothing else of it is used here.
+class PlayerCharacter : public Actor_75d1d0
+{
+};
 
 extern PlayerCharacter* g_player3230778;
 extern ConsoleLog*      g_31dfb70;

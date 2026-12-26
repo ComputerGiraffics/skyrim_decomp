@@ -25,8 +25,7 @@ bool Owner359d10::Function359d10(const SCRIPT_PARAMETER* apParameters, ScriptDat
             if (pparamForm && iwhichHand <= kLastHand) {
                 SpellItem* pSpell = dynamic_cast<SpellItem*>(pparamForm);
                 if (pSpell) {
-                    g_equipMgr31a42f8->Function6dc560(reinterpret_cast<Actor_75d1d0*>(g_player3230778),
-                                                      reinterpret_cast<Form_75d1d0*>(pSpell), iwhichHand);
+                    g_equipMgr31a42f8->Function6dc560(g_player3230778, pSpell, iwhichHand);
                 }
                 if (Script_tls_0x600) {
                     const char* pSpellName = !pSpell ? g_emptyText17f95a0 : pSpell->GetFullName();

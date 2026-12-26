@@ -25,14 +25,14 @@ void MovementAgentActorAvoider_121df60::PathManagerUpdate(const UpdateData_121df
         if (pathManager) {
             pathManager->GetDistanceToStoppingPoint(distance);
         }
-        if (distance > reinterpret_cast<StateView_121df60*>(movementState)->GetLength() * 0.5f) {
+        if (distance > movementState->Unk_0B() * 0.5f) {
             for (std::uint32_t i = 0; i < size && a_result.result == 0; ++i) {
                 AvoidActorInfo_121df60& info = data[i];
                 // NOTE: original reads request here without the null test made above.
                 if (Callee1244e70(request->GetIndexList(), actorID, priority, info.actorID, info.priority)) {
                     if (info.triggerRepath) {
                         a_result.result = 3;
-                    } else if (reinterpret_cast<StateView_121df60*>(movementState)->IsMoving() && registry) {
+                    } else if (movementState->Unk_13() && registry) {
                         SpeedQuery_121df60* speed =
                             static_cast<SpeedQuery_121df60*>(registry->QueryInterface(Obj17b7320::g_unk3351000));
                         if (speed) {
