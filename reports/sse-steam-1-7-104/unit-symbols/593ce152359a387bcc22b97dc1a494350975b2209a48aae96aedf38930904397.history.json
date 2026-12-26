@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/593ce152359a387bcc22b97dc1a494350975b2209a48aae96aedf38930904397.json",
+  "versions": [
+    {
+      "sha256": "593ce152359a387bcc22b97dc1a494350975b2209a48aae96aedf38930904397",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ForEach511fd0@TerrainTable@@QEAAXAEAUFlagVisitor511fd0@@@Z",
+        "?g_tombstone20b3360@@3IA",
+        "?SetFlags@BSShaderProperty@@QEAAXI_N@Z",
+        "?g_queuedTaskManager31fd0e8@@3PEAVQueuedTaskManager51c340@@EA",
+        "?Function514ca0@QueuedTaskQueue51c340@@QEAAXPEAVQueuedTaskEntry51c340@@H@Z",
+        "??1TerrainHandle511fd0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

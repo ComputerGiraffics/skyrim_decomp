@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2fbc81e802a7edf5699c5b3eb367962b8169241aa5e904efe86eba9183dd3bd1.json",
+  "versions": [
+    {
+      "sha256": "2fbc81e802a7edf5699c5b3eb367962b8169241aa5e904efe86eba9183dd3bd1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ForEach506530@Member110Flags@@QEAAXAEAUFlagVisitor506530@@@Z",
+        "?g_tombstone20b3328@@3IA",
+        "?SetFlags@BSShaderProperty@@QEAAXI_N@Z",
+        "?g_queuedTaskManager31eeb80@@3PEAVQueuedTaskManager51b280@@EA",
+        "?Function509820@QueuedTaskQueue51b280@@QEAAXPEAVQueuedTaskEntry51b280@@H@Z",
+        "??1QueuedTaskHandle51b280@@QEAA@XZ"
+      ]
+    }
+  ]
+}
