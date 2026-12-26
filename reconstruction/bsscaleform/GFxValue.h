@@ -15,6 +15,7 @@
 // GFxValue::IsManaged: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
 // GFxValue::~GFxValue: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
 // GFxValue::GFxValue, GFxValue::number, GFxValue::string, GFxValue::kNumber, GFxValue::kString, GFxValue::kDisplayObject, GFxValue::kTypeMask, GFxValue::IsDisplayObject, GFxValue::SetMember, GFxValue::ObjectInterface::SetMember: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue::kNull, GFxValue::SetNull: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::objectInterface, GFxValue::type, GFxValue::value: GUESS(low)
 // GFxValue::ObjectInterface::ObjectAddRef, GFxValue::ObjectInterface::GetElement, GFxValue::GetElement, GFxValue::IsArray, GFxValue::SetNumber, GFxValue::operator=, GFxValue::SetString, GFxValue::kBoolean, GFxValue::kArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::ObjectInterface::GetMember, GFxValue::ObjectInterface::SetElement, GFxValue::ObjectInterface::Invoke, GFxValue::GetMember, GFxValue::SetElement, GFxValue::Invoke, GFxValue::IsObject, GFxValue::kObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -49,6 +50,7 @@ public:
     };
 
     static constexpr std::uint32_t kManagedBit = 6;
+    static constexpr std::uint32_t kNull = 1;    // the type of the null value
     static constexpr std::uint32_t kBoolean = 2;  // the type of a truth value
     static constexpr std::uint32_t kNumber = 3;  // the type of a number
     static constexpr std::uint32_t kString = 4;  // the type of a string
@@ -122,6 +124,16 @@ public:
     }
 
     bool IsManaged() const { return ((type >> kManagedBit) & 1) != 0; }
+
+    // Gives back the object of a managed value and becomes the null value.
+    void SetNull()
+    {
+        if (IsManaged()) {
+            objectInterface->ObjectRelease(this, value);
+            objectInterface = nullptr;
+        }
+        type = kNull;
+    }
 
     // Whether the value refers to a clip on the stage.
     bool IsDisplayObject() const { return (type & kTypeMask) == kDisplayObject; }

@@ -59,6 +59,7 @@ namespace BSPlatform
     public:
         BSUserContent(const BSUserContent& a_other);  // callee at 0x584ba0, declared only
         virtual ~BSUserContent();                     // declared only
+        BSUserContent& operator=(const BSUserContent& a_other);  // callee at 0x125f640, declared only
 
         BSString unk08;                                                 // 008
         BSString unk18;                                                 // 018
