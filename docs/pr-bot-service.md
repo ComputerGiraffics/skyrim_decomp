@@ -23,12 +23,14 @@ root of the unpacked pinned toolchain and SDK if you installed them elsewhere. T
 runner's image defaults to the configured target image. Both files stay private.
 
 Some units name a second compiler on their `Recipe:` line: VS 2015 Update 2 (`19.00.23918`, `havok`) or Update 1
-(`19.00.23506`, `vs2015u1`). `init` lists neither. For each one, after a person has read and accepted Microsoft's
-[licence](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/):
+(`19.00.23506`, `vs2015u1`), or VS 2005 (`14.00.50727`, `vs2005`). `init` lists none. For each one, after a person has read and accepted Microsoft's
+[licence](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/) (VS 2005: `License/License.htm`
+on the Windows SDK image that `setup --toolchain vs2005` names):
 
 1. Install it, unless `.local/toolchains/msvc-<id>` is already there:
    `python3.13 tools/contrib.py setup --toolchain vs2015u1 --accept-vs2015-license --exe "$TARGET_IMAGE"` (on
-   Windows `py -3.13` and `"$TargetImage"`; `havok` for Update 2). `--exe` names your local executable.
+   Windows `py -3.13` and `"$TargetImage"`; `havok` for Update 2; `vs2005` with `--accept-vs2005-license`). `--exe`
+   names your local executable.
 2. Name that folder by its full path in the local host's entry of `service-runners.json`, beside `msvc`:
    `"toolchains": {"19.00.23506": "<checkout>/.local/toolchains/msvc-19.00.23506"}`, with one key per compiler.
 
