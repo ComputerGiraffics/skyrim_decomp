@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e32ad2384585c94b1bccb937c20b978e7a73ca6abbc40d1b2da6fca5de86913f.json",
+  "versions": [
+    {
+      "sha256": "e32ad2384585c94b1bccb937c20b978e7a73ca6abbc40d1b2da6fca5de86913f",
+      "base": null,
+      "added": [
+        "?UnpackRotations@@YAXPEAUhkVector4@@PEBG1H@Z",
+        "?UnpackFourRotations@@YAXPEAUhkVector4@@000PEBG@Z"
+      ]
+    }
+  ]
+}
