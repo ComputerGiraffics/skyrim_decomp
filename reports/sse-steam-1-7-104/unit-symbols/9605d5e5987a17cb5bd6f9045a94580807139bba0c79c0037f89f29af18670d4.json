@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Emplace@Owner93f480@@QEAAIPEAVForm93f480@@0V?$ObjectPointer6b7650@VNiRefObject@@@@IM@Z": {
+      "rva": 9696384,
+      "size": 330
+    },
+    "??_7?$BSTArrayAllocatorFunctor@V?$SmallStorage6b7650@$0OA@@@@@6B@": {
+      "rva": 26704352,
+      "size": null
+    },
+    "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "?IsCreated@Form93f480@@QEBA_NXZ": {
+      "rva": 1990672,
+      "size": null
+    },
+    "?g_createdObjectManager219e588@@3PEAVCreatedObjectManager93f480@@EA": {
+      "rva": 35251592,
+      "size": null
+    },
+    "?Function63f540@CreatedObjectManager93f480@@QEAAXPEAVForm93f480@@@Z": {
+      "rva": 6550848,
+      "size": null
+    },
+    "??1?$ObjectPointer6b7650@VNiRefObject@@@@QEAA@XZ": {
+      "rva": 1384496,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@V?$SmallStorage6b7650@$0OA@@@@@UEAA@XZ": {
+      "rva": 9696816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Emplace@Owner93f480@@QEAAIPEAVForm93f480@@0V?$ObjectPointer6b7650@VNiRefObject@@@@IM@Z",
+        "rva": "0x93f480",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@V?$SmallStorage6b7650@$0OA@@@@@6B@",
+        "rva": "0x19779e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsCreated@Form93f480@@QEBA_NXZ",
+        "rva": "0x1e6010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_createdObjectManager219e588@@3PEAVCreatedObjectManager93f480@@EA",
+        "rva": "0x219e588",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function63f540@CreatedObjectManager93f480@@QEAAXPEAVForm93f480@@@Z",
+        "rva": "0x63f540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ObjectPointer6b7650@VNiRefObject@@@@QEAA@XZ",
+        "rva": "0x152030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@V?$SmallStorage6b7650@$0OA@@@@@UEAA@XZ",
+        "rva": "0x93f630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
