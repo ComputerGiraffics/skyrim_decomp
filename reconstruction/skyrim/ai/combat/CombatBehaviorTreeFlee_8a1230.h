@@ -4,11 +4,10 @@
 // CombatBehaviorTreeFlee: EXE_RTTI STANDIN; the class of CombatBehaviorTreeRanged_912d0.h, which declares only its constructor there and not BuildTree
 // CombatBehaviorFleeThroughDoor, CombatBehaviorFleeToAlly: EXE_RTTI
 // CreateEvaluateNode, a_function, a_arg0, a_arg1, kFaceAngleTurn, kText_184e274, kText_195de50, kText_195ef70, kText_195ef80, kText_195ef90, kText_195efa0, kText_195efb0, kText_195efc0, kText_195efd0, kText_195efe8, kText_195eff8, kText_195f010, kText_195f028, kText_195f038, kText_195f048, kText_195f058: GUESS(low)
-// CombatBehaviorContextFlee::Function89edc0, CombatBehaviorContextFlee::Function89ef40: GUESS(low)
 // CombatBehaviorTreeNodeEvaluateFunction: from skyrim/ai/combat/CombatBehaviorTreeActionEquipmentSelector_87a740.h; CombatBehaviorTreeNodeObject2: from skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8a1230.h, labelled there
 // CombatState::BoostConfidence: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ConditionalNode, MemberFunc, GetNode, CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
-// CombatBehaviorContextFlee: from skyrim/ai/combat/CombatBehaviorContextFlee_89ef40.h, labelled there
+// CombatBehaviorContextFlee, StartFlee, Function89edc0: from skyrim/ai/combat/CombatBehaviorContextFlee_89ef40.h, labelled there
 // CombatState, CombatBehaviorFaceAngle, CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorFlee, CombatBehaviorFleeToCover, CombatBehaviorHide, CombatBehaviorParallel, CombatBehaviorRepeat, CombatBehaviorSequence, CombatBehaviorTrackTarget: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 

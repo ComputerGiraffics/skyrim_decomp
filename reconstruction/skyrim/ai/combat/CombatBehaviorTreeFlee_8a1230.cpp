@@ -12,11 +12,15 @@
 // passes, flees to one of several places.
 void CombatBehaviorTreeFlee::BuildTree()
 {
+    // NOTE: original takes StartFlee into a node whose run-time type name holds a pointer to a const member. The merged
+    // declaration of StartFlee is not const, so the pointer is converted here.
+    using ConstCheck = bool (CombatBehaviorContextFlee::*)() const;
+
     CreateTree(
         TreeBuilder(kText_195ef70, CreateContextNode<CombatBehaviorContextFlee>())
             [TreeBuilder(kText_195ef80, CreateNode<CombatBehaviorRepeat>())
                  [TreeBuilder(kText_195ef90, CreateNode<CombatBehaviorSequence>())
-                      [TreeBuilder(kText_195efa0, CreateEvaluateNode(MemberFunc<CombatBehaviorContextFlee>(&CombatBehaviorContextFlee::Function89ef40)))
+                      [TreeBuilder(kText_195efa0, CreateEvaluateNode(MemberFunc<CombatBehaviorContextFlee>(reinterpret_cast<ConstCheck>(&CombatBehaviorContextFlee::StartFlee))))
                        << ConditionalNode(kText_195efb0, MemberFunc<CombatBehaviorContextFlee>(&CombatBehaviorContextFlee::Function89edc0), CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>(), false)
                               [TreeBuilder(kText_195efc0, CreateNode<CombatBehaviorFleeToAlly>())
                                << TreeBuilder(kText_195efd0, CreateNode<CombatBehaviorFleeThroughDoor>())

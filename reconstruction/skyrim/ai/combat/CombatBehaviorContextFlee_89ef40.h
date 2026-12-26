@@ -2,6 +2,7 @@
 // Code origin: original; the listing and the CrashLogger name only
 // SPDX-License-Identifier: CC0-1.0
 // CombatBehaviorContextFlee::StartFlee: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatBehaviorContextFlee::Function89edc0: GUESS(low) STANDIN; the merged CombatBehaviorCondition_89edc0.h declares the same address as a static function of a class guessed there. The run-time type name of the node that calls it takes a const member of this class, which a static function cannot be.
 // CombatBehaviorContextFlee, CombatTlsContext, CombatTlsSubobject, g_combatFleeContext_tls_0x6a0, g_combatFleeManager, FleeDispatch: GUESS(low); names invented for the measured offsets and callee
 #pragma once
 
@@ -33,8 +34,5 @@ class CombatBehaviorContextFlee
 {
 public:
     bool StartFlee();  // compared: 0x89ef40
-
-    // The node classes of the flee tree take const members: the run-time type names of the image's nodes say so.
     bool Function89edc0() const;  // callee at 0x89edc0
-    bool Function89ef40() const;  // callee at 0x89ef40, the body compared above as StartFlee
 };

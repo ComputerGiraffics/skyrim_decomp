@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeFlankingMovement: EXE_RTTI STANDIN; the class of CombatBehaviorTreeRanged_912d0.h, which declares only its constructor there and not BuildTree
-// CombatBehaviorContextFlankingMovement: EXE_RTTI STANDIN; a view of the class of CombatPath.h, which cannot be included here: its CombatPath is a second definition of the one of CombatBehaviorExpression.h
+// CombatBehaviorContextFlankingMovement: EXE_RTTI STANDIN; a view of the class of CombatPath.h, which cannot be included here: its CombatPath is a second definition of the one of CombatBehaviorExpression.h. The class there also has CheckShouldStop and the member targetLocation.
 // CombatBehaviorContextFlankingMovement::CheckShouldStalk: GUESS(low); the name of CombatPath.h
 // kText_195d6b8, kText_195d6d8, kText_195d6e8, kText_195d6f8, kText_195d700, kText_195d710, kText_195d718, kText_195d720, kText_195d730: GUESS(low)
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ConditionalNode, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
