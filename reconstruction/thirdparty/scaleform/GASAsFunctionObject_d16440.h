@@ -152,6 +152,7 @@ public:
     // Constructs the secondary interface sub-object.
     InterfaceBase_d16440();
 
+    // Resets the secondary interface vftable on destruction.
     virtual ~InterfaceBase_d16440() {}
 };
 

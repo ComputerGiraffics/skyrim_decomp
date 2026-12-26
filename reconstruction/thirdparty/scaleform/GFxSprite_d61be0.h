@@ -197,6 +197,7 @@ static_assert(offsetof(GFxSprite, protoA8) == 0xA8, "protoA8 offset");
 static_assert(offsetof(GFxSprite, movieRoot118) == 0x118, "movieRoot118 offset");
 static_assert(offsetof(GFxSprite, asObject318) == 0x318, "asObject318 offset");
 
+// Initializes the movie clip wrapper's weak reference, flags, and ActionScript prototype.
 inline GASMovieClipObject::GASMovieClipObject(void* a_gc, GFxSprite* a_sprite) : ObjectBase_d61be0(a_gc)
 {
     weakRef68 = a_sprite->CreateWeakRef();
