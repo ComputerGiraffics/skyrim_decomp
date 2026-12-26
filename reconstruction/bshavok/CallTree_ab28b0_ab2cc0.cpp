@@ -12,7 +12,7 @@ static constexpr int kNoNode = -1;
 
 // Adds one element to an array that takes its storage from the given allocator; the element is not set.
 template <class T>
-static __forceinline T& ExpandOne(hkArrayBase<T>& a_array, hkMemoryAllocator* a_allocator)  // hot path: every new node of the tree
+static inline T& ExpandOne(hkArrayBase<T>& a_array, hkMemoryAllocator* a_allocator)
 {
     if (a_array.size == (a_array.capacityAndFlags & hkArrayBase<T>::kCapacityMask)) {
         hkArrayUtil::_reserveMore(*a_allocator, &a_array, hkArrayBase<T>::kElementSize);
@@ -21,7 +21,7 @@ static __forceinline T& ExpandOne(hkArrayBase<T>& a_array, hkMemoryAllocator* a_
 }
 
 // Makes a node stand for no address and have no neighbours.
-static __forceinline void ResetNode(hkArrayBase<CallTree_ab28b0::Node>& a_nodes, int a_index)  // hot path: as above
+static inline void ResetNode(hkArrayBase<CallTree_ab28b0::Node>& a_nodes, int a_index)
 {
     a_nodes.data[a_index].m_value = 0;
     a_nodes.data[a_index].m_parent = kNoNode;

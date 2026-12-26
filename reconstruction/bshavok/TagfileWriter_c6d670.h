@@ -43,8 +43,7 @@ public:
     void WriteObjectIndex(const DataObject_c6d670& a_object);  // compared: 0xc6d670
 
     // The object that is written in the place of the given one, or the given one itself.
-    // hot path: asked for every reference that is written
-    __forceinline DataObject_c6d670 Resolve(const DataObject_c6d670& a_object) const
+    inline DataObject_c6d670 Resolve(const DataObject_c6d670& a_object) const
     {
         if (unk88 && !a_object.IsEmpty()) {
             const PairMapc6bf10::Key handle = a_object.GetHandle();

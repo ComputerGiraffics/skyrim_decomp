@@ -14,7 +14,7 @@
 
 class hkClass;
 
-// The class with this address stands for "no class".
+// guess: this class stands for "no class".
 extern const hkClass g_class325b1b0;
 
 // Collects entries, each with a class or without one, and counts the two sorts.

@@ -16,10 +16,10 @@
 
 class hkClass;
 
-// The class with this address stands for "no class"; its members are left out of a copy.
+// guess: this class stands for "no class".
 extern const hkClass g_class325b1b0;
 
-// Copies a class and those it refers to, all but the one given second, and notes each copy in the table.
+// guess: copies a class and those it refers to, all but the one given second, and notes each copy in the table.
 const hkClass* CopyClass_b2da30(const hkClass* a_source, const hkClass* a_skipped, PointerMapaa6820* a_converted, std::int32_t a_flags, std::uint64_t a_key, std::int32_t a_unk);  // callee at 0xb2da30
 
 // Keeps, for each class it was asked for, a copy with the member offsets of another platform.

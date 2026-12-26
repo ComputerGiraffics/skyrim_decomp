@@ -21,7 +21,7 @@ struct DelayedTransition_af2950;
 class hkbStateMachine_af2950 : public hkbGenerator
 {
 public:
-    void Deactivate(const hkbContext& a_context);  // compared: 0xaf2950, slot 07
+    void Deactivate(const hkbContext& a_context);  // compared: 0xaf2950; slot 07 of the table, not declared virtual here because the shared bases leave slots out
 
     // guess: ends the active transitions up to this index.
     void EndTransitions(std::int32_t a_lastIndex, const hkbContext& a_context);  // callee at 0xaf7730
