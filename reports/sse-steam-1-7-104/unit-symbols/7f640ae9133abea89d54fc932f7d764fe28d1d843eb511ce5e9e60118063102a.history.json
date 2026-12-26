@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7f640ae9133abea89d54fc932f7d764fe28d1d843eb511ce5e9e60118063102a.json",
+  "versions": [
+    {
+      "sha256": "7f640ae9133abea89d54fc932f7d764fe28d1d843eb511ce5e9e60118063102a",
+      "base": null,
+      "added": [
+        "?Functionf08c0@Ownerf08c0@@SAXXZ",
+        "?g_text20d32f8@@3PEBDEB",
+        "?g_texts3340820@@3PAPEBDA",
+        "?g_text20d3300@@3PEBDEB",
+        "?g_text20d3308@@3PEBDEB",
+        "?g_text20d3310@@3PEBDEB",
+        "?g_text20d3318@@3PEBDEB",
+        "?g_text20d3320@@3PEBDEB",
+        "?g_text20d3328@@3PEBDEB",
+        "?g_text20d3330@@3PEBDEB",
+        "?g_text20d3338@@3PEBDEB",
+        "?g_text20d3340@@3PEBDEB",
+        "?g_text20d3348@@3PEBDEB",
+        "?g_text20d3358@@3PEBDEB",
+        "?g_text20d3368@@3PEBDEB",
+        "?g_text20d3378@@3PEBDEB",
+        "?g_text20d3350@@3PEBDEB",
+        "?g_text20d3360@@3PEBDEB",
+        "?g_text20d3370@@3PEBDEB",
+        "?g_text20d3380@@3PEBDEB"
+      ]
+    }
+  ]
+}

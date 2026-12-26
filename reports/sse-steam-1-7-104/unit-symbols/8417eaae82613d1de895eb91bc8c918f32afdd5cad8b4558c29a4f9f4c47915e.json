@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function494fc0@BGSProcedureWanderExecState_494fc0@@UEAAXXZ": {
+      "rva": 4804544,
+      "size": 143
+    },
+    "?Get449860@StatePools@@SAPEAV1@XZ": {
+      "rva": 4495456,
+      "size": null
+    },
+    "?Find461a70@StatePools@@QEAAPEAVStatePool@@AEBQEBX@Z": {
+      "rva": 4594288,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function494fc0@BGSProcedureWanderExecState_494fc0@@UEAAXXZ",
+        "rva": "0x494fc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get449860@StatePools@@SAPEAV1@XZ",
+        "rva": "0x449860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find461a70@StatePools@@QEAAPEAVStatePool@@AEBQEBX@Z",
+        "rva": "0x461a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
