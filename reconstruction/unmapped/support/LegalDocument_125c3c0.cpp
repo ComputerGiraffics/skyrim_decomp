@@ -5,6 +5,8 @@
 // Adapted bodies: none
 // 0x125c3c0 LegalDocument_125c3c0::LegalDocument_125c3c0
 // CI hash: 0x125c3c0 ??0LegalDocument_125c3c0@@QEAA@AEBV0@@Z
+// 0x125c530 LegalDocument_125c3c0::operator=
+// CI hash: 0x125c530 ??4LegalDocument_125c3c0@@QEAAAEAV0@AEBV0@@Z
 #include "LegalDocument_125c3c0.h"
 
 #include <cstring>
@@ -22,4 +24,18 @@ LegalDocument_125c3c0::LegalDocument_125c3c0(const LegalDocument_125c3c0& a_othe
         longText.Reset(static_cast<char*>(MemoryManager::Instance().Allocate(size, 0, false)));
         strcpy_s(longText.text, size, a_other.longText.text);
     }
+}
+
+// Copies the other texts; the last one is dropped when the other one is empty.
+LegalDocument_125c3c0& LegalDocument_125c3c0::operator=(const LegalDocument_125c3c0& a_other)
+{
+    if (this != &a_other) {
+        unk00 = a_other.unk00;
+        unk04 = a_other.unk04;
+        title = a_other.title;
+        body = a_other.body;
+        accept = a_other.accept;
+        longText = a_other.longText;
+    }
+    return *this;
 }
