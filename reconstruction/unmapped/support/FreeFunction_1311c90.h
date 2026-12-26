@@ -6,8 +6,7 @@
 // FinishWithCode_1310790, ReleaseRequest_130f880: from unmapped/support/FreeFunction_1311810.h, labelled there
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, OptionalFlag, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, g_noSession_3358030, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 // Obj13109a0: from unmapped/support/Obj13109a0.h, labelled there
-// ServiceRequest, Unk_03, Unk_04, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
-// 0x2000000000005: OBSERVED; the result code the image passes when the list is empty; its wider meaning is not known
+// ServiceRequest, Unk_03, Unk_04, ServiceResultCodes, kNotReady, kNoSession, kEmptyList: from unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -20,7 +20,7 @@ Obj13109a0 GetWalletsByIds1311c90(std::uint64_t a_sessionId, CurrencyNumberList1
     }
 
     if (a_currencyIds.count == 0) {
-        return FinishWithCode_1310790(0x2000000000005, std::move(response));
+        return FinishWithCode_1310790(ServiceResultCodes::kEmptyList, std::move(response));
     }
 
     return GetWalletServiceRoot_12fc5f0()->queue->Submit_13485b0(

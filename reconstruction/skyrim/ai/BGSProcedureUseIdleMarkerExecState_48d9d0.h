@@ -6,7 +6,7 @@
 // The other types and members are labelled in BGSProcedureFlightGrabExecState_46e340.h
 // Adapted bodies: BGSProcedureUseIdleMarkerExecState::SaveGame, adapted from 0x46e340 as above
 // compared: 0x48d9d0
-// a_buffer, a_context, out: GUESS(low) STANDIN; placeholder names
+// a_buffer, a_context, handle, object, out, refr, stream: GUESS(low) STANDIN; placeholder names
 // SaveGame, BSPathingStreamWrite, BSTSmartPointer, PathObject, PathingStreamSaveGame, WriteObject, IProcedureTreeExecState, BGSSaveGameBuffer, ObjectRefHandle, SaveForm, SaveValue, TESForm, get: from skyrim/ai/BGSProcedureFlightGrabExecState_46e340.h, skyrim/ai/BGSProcedureAcquireExecState_45e700.h, skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h and skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 

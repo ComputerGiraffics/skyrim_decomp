@@ -8,6 +8,7 @@
 // BGSMaterialObject: EXE_RTTI
 // Clear: from skyrim_shared/audio/BGSMaterialObject_320fc0.h, labelled there
 // 0x65: OBSERVED; the allocation context number that the image passes in ClearData; the accepted skyrim_shared/forms/BGSKeywordForm_1d8d90.cpp passes the same
+// ctx: GUESS(low) STANDIN; placeholder name
 #pragma once
 
 #include "BGSMaterialObject_320fc0.h"

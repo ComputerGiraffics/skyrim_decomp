@@ -8,6 +8,7 @@
 // GetMember, GiftArray58, GiftGfxValue, GiftMenuBase, IncrementGiftBlur, InitGiftHook, LoadGiftScaleform, g_giftBlurMgr, g_giftInitStr, g_giftMenuMgr, g_giftPropName, getVar88, vtable00: from unmapped/support/GiftMenu_92eb30.h, labelled there
 // GiftMenuBase::movie10, GiftMenuBase::unk18, GiftMenuBase::flags1C, GiftMenuBase::depth20: GUESS(low); declared in the included GiftMenu_92eb30.h
 // 0xA489, 3: OBSERVED; the values the image writes to flags1C and depth20; their meaning is not known
+// 2, 0.0: OBSERVED; the last two arguments the image passes to LoadGiftScaleform; their meaning is not known
 #pragma once
 
 #include <cstddef>
