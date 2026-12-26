@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e3d2687bde4b4d0bf477a7db90c5ee1fa9f5d70abdb8e36f93c5e6bdf5f59100.json",
+  "versions": [
+    {
+      "sha256": "e3d2687bde4b4d0bf477a7db90c5ee1fa9f5d70abdb8e36f93c5e6bdf5f59100",
+      "base": null,
+      "added": [
+        "?EnforceConstraints@HkpObj_aa01e0@@QEAAXXZ",
+        "?SyncLocalSpace@HkpObj_aa01e0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

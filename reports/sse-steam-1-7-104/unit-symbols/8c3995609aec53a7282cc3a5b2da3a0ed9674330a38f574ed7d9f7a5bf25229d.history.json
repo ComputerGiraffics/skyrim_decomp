@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c3995609aec53a7282cc3a5b2da3a0ed9674330a38f574ed7d9f7a5bf25229d.json",
+  "versions": [
+    {
+      "sha256": "8c3995609aec53a7282cc3a5b2da3a0ed9674330a38f574ed7d9f7a5bf25229d",
+      "base": null,
+      "added": [
+        "?SendCollected@?$VisitorCall_12931f0@$00@@QEAAXXZ",
+        "?SendCollected@?$VisitorCall_12931f0@$01@@QEAAXXZ",
+        "??_7?$_Func_impl_no_alloc@V<lambda_c5c1833d8ad106bc15905c9fa1e394f6>@@XW4BNetResult@BSPlatform@@_K@std@@6B@",
+        "??$Send@$00@@YAXAEAU?$VisitorRange_12931f0@$00@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z",
+        "??_7?$_Func_impl_no_alloc@V<lambda_cb4094837e4b1db992d093c26105c604>@@XW4BNetResult@BSPlatform@@_K@std@@6B@",
+        "??$Send@$01@@YAXAEAU?$VisitorRange_12931f0@$01@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z"
+      ]
+    }
+  ]
+}

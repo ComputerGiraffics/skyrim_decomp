@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?MarshallAndDispatch@?$NativeFunction1@VTESObjectREFR@@IPEAVTESForm@@@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10847760,
+      "size": 206
+    },
+    "?GetPageForFrame@Stack@BSScript@@QEBAIPEBVStackFrame@2@@Z": {
+      "rva": 21620720,
+      "size": null
+    },
+    "??$UnpackArgument@PEAVTESForm@@@BSScript@@YAPEAVTESForm@@AEBVStackFrame@0@IIAEAVIVirtualMachine@0@@Z": {
+      "rva": 10542816,
+      "size": null
+    },
+    "??$UnpackObject@VTESObjectREFR@@@BSScript@@YAPEAVTESObjectREFR@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10840864,
+      "size": null
+    },
+    "??4Variable@BSScript@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 21568256,
+      "size": null
+    },
+    "?Cleanup@Variable@BSScript@@QEAAXXZ": {
+      "rva": 21568000,
+      "size": null
+    },
+    "??1Variable@BSScript@@QEAA@XZ": {
+      "rva": 3409232,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction1@VTESObjectREFR@@IPEAVTESForm@@@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa58610",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPageForFrame@Stack@BSScript@@QEBAIPEBVStackFrame@2@@Z",
+        "rva": "0x149e7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackArgument@PEAVTESForm@@@BSScript@@YAPEAVTESForm@@AEBVStackFrame@0@IIAEAVIVirtualMachine@0@@Z",
+        "rva": "0xa0dee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackObject@VTESObjectREFR@@@BSScript@@YAPEAVTESObjectREFR@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "rva": "0xa56b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4Variable@BSScript@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0x1491b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "rva": "0x1491a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Variable@BSScript@@QEAA@XZ",
+        "rva": "0x340550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

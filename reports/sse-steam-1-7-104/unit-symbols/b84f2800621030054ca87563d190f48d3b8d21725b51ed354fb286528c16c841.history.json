@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b84f2800621030054ca87563d190f48d3b8d21725b51ed354fb286528c16c841.json",
+  "versions": [
+    {
+      "sha256": "b84f2800621030054ca87563d190f48d3b8d21725b51ed354fb286528c16c841",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetNumberOfCrimes@ProcessLists@@QEBAHHPEBVActor@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

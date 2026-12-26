@@ -105,6 +105,7 @@ import lint_reconstruction  # noqa: E402
 import mapping_check  # noqa: E402
 import original_authors  # noqa: E402
 import pr_claims  # noqa: E402
+import unfixed_label  # noqa: E402
 import pr_autofix  # noqa: E402
 import pr_bot_deploy  # noqa: E402
 import progress_io  # noqa: E402
@@ -2705,7 +2706,7 @@ def waits_on_author_meta(meta):
     return kind in AUTHOR_WAIT_KINDS or (kind == 'settled' and meta.get('retry') == '0' and meta.get('author') == '1')
 
 
-def sticky_body(sha, text, batch=False, *, meta=None):
+def sticky_body(sha, text, batch=False, *, meta=None, footer=''):
     """The whole bot comment: current head and outcome only, since earlier heads no longer matter. A status
     that waits on the author ends with the fix deadline (FIX_DEADLINE_NOTICE)."""
     lines = [STICKY, f'Bot status for head {sha[:8]} (this comment is updated in place on each push).', '', text]
@@ -2717,13 +2718,12 @@ def sticky_body(sha, text, batch=False, *, meta=None):
         lines[3] = text.replace('\n\n' + FIX_DEADLINE_NOTICE, '').replace(FIX_DEADLINE_NOTICE, '').rstrip()
     body = '\n'.join(lines)
     tag = format_bot_state(meta) if meta else ''
-    limit = GITHUB_COMMENT_LIMIT - (len(tag) + 1 if tag else 0) - len(deadline)
+    limit = GITHUB_COMMENT_LIMIT - sum(len(part) + 1 for part in (tag, footer) if part) - len(deadline)
     if len(body) > limit:
         # The sticky marker stays at the top; only the tail is dropped, never a half-line of it.
         notice = '\n\n(comment cut at the GitHub size limit; the checks ran in full)'
         body = body[:limit - len(notice)].rsplit('\n', 1)[0] + notice
-    body += deadline
-    return f'{body}\n{tag}' if tag else body
+    return '\n'.join(part for part in (body + deadline, tag, footer) if part)
 
 
 def self_review_hold_text(number, status, notice=None):
@@ -2875,7 +2875,9 @@ def finish_sticky(head, state, decision, comment=None, leak_codes=(), *, code_sh
     if notice:
         text = f'{text}\n\n{notice}'
     meta = decision_meta(head, fixed, code_sha, leak_policy) if code_sha is not None else None
-    return sticky_body(head, text, state.get('batch'), meta=meta), create
+    refused = sorted(int(r) for r, v in verdicts.items() if v.startswith('fail:')) if fixed.get('merge') else []
+    footer = unfixed_label.tag(refused) if refused else ''
+    return sticky_body(head, text, state.get('batch'), meta=meta, footer=footer), create
 
 
 def comment_body(sha, decision, leak_codes=()):
@@ -2988,7 +2990,9 @@ def outcome_body(sha, decision, leak_codes=()):
             lines.append(BIG_PR_THANKS)
     failed = {r: v.split(':', 1)[1] for r, v in decision['verdicts'].items() if v.startswith('fail:')}
     if failed:
-        lines.append('Not accepted yet (they stay drafted; push a fix and the bot re-checks the new head):')
+        how = ('fix them in a follow-up PR if you wish' if decision.get('merge')
+               else 'push a fix and the bot re-checks the new head')
+        lines.append(f'Not accepted yet (they stay drafted; {how}):')
         notes = decision.get('notes', {})
         lines += grouped_lines((r, reason_text(decision, r, c), notes.get(r, []) if c == 'review' else ())
                                for r, c in sorted(failed.items()))
@@ -9573,8 +9577,16 @@ class Bot:
         else:
             state.set('told', body)  # `notice_repair` puts it back when the author returns to this head
         self.say(number, body, create=create)
+        if state.get('merged'):
+            self.label_unfixed(number, body)
         state.set('commented', True)
         state.drop('final_comment')
+
+    def label_unfixed(self, number, body):
+        """Label a merged PR whose comment names functions the merge left out. A failure raises, so the comment
+        stays owed and `retry_comments` writes it and the label again."""
+        if unfixed_label.TAG.search(body):
+            self.run(['gh', 'pr', 'edit', str(number), '-R', REPOSITORY, '--add-label', unfixed_label.LABEL])
 
     def retry_comments(self, directory):
         """Post the final sticky comment for PRs that merged before their comment write succeeded."""
@@ -9586,6 +9598,7 @@ class Bot:
                     continue  # its worker is about to post it, or has
                 try:
                     self.without_claim().say(number, body, create=create)
+                    self.label_unfixed(number, body)
                 except Exception as exc:  # one PR must not stop the others
                     print(f'{stamp()} pr {number}: comment retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
                     continue

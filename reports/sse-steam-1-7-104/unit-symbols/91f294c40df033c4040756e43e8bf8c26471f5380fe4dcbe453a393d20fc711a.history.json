@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/91f294c40df033c4040756e43e8bf8c26471f5380fe4dcbe453a393d20fc711a.json",
+  "versions": [
+    {
+      "sha256": "91f294c40df033c4040756e43e8bf8c26471f5380fe4dcbe453a393d20fc711a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateMenu@KinectMenu@@SAPEAV1@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "??0IMenu@@QEAA@XZ",
+        "??_7KinectMenu@@6BIMenu@@@",
+        "??_7KinectMenu@@6BKinectEventSink@@@",
+        "?g_kinectMovieName@@3QBDB",
+        "?g_scaleformManager369b060@@3PEAVBSScaleformManager@@EA",
+        "?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAPEAVMenuMovieView@@PEBDW4ScaleModeType@@M@Z",
+        "?g_kinectRootPath@@3QBDB",
+        "?Function5b8620@KinectMenu@@QEAAXXZ",
+        "?g_kinectEventManager@@3PEAVKinectEventManager@@EA",
+        "?AddEventSink@KinectEventSource@@QEAAXPEAVKinectEventSink@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3KinectMenu@@SAXPEAX@Z",
+        "??1IMenu@@UEAA@XZ",
+        "??1KinectEventSink@@UEAA@XZ",
+        "??1KinectGFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

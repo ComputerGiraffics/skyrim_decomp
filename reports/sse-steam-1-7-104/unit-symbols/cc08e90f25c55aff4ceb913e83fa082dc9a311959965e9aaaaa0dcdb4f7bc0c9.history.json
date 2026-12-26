@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc08e90f25c55aff4ceb913e83fa082dc9a311959965e9aaaaa0dcdb4f7bc0c9.json",
+  "versions": [
+    {
+      "sha256": "cc08e90f25c55aff4ceb913e83fa082dc9a311959965e9aaaaa0dcdb4f7bc0c9",
+      "base": null,
+      "added": [
+        "??0GFxFontCacheManager@@QEAA@AEBUGlyphTextureParams@@_N1@Z",
+        "??0GFxFontCacheManager@@QEAA@_N0@Z",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7GFxFontCacheManager@@6B@",
+        "?CreateCache@GFxFontCacheManager@@QEAAXAEBUGlyphTextureParams@@_N@Z"
+      ]
+    }
+  ]
+}

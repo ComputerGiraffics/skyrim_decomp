@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0GFxFontCacheManager@@QEAA@AEBUGlyphTextureParams@@_N1@Z": {
+      "rva": 15128608,
+      "size": 168
+    },
+    "??0GFxFontCacheManager@@QEAA@_N0@Z": {
+      "rva": 15128784,
+      "size": 224
+    },
+    "??_7GRefCountImplCore@@6B@": {
+      "rva": 26145680,
+      "size": null
+    },
+    "??_7GFxFontCacheManager@@6B@": {
+      "rva": 27524440,
+      "size": null
+    },
+    "?CreateCache@GFxFontCacheManager@@QEAAXAEBUGlyphTextureParams@@_N@Z": {
+      "rva": 15138048,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0GFxFontCacheManager@@QEAA@AEBUGlyphTextureParams@@_N1@Z",
+        "rva": "0xe6d820",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GFxFontCacheManager@@QEAA@_N0@Z",
+        "rva": "0xe6d8d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GRefCountImplCore@@6B@",
+        "rva": "0x18ef390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GFxFontCacheManager@@6B@",
+        "rva": "0x1a3fd58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateCache@GFxFontCacheManager@@QEAAXAEBUGlyphTextureParams@@_N@Z",
+        "rva": "0xe6fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

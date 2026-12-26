@@ -44,7 +44,7 @@ A host can carry the toolchain of a second compiler build for units whose recipe
 {"19.00.23918": "<dir>"}` beside `msvc` (the default 19.16.27054 toolchain). A unit's compiler is the toolset whose
 pin file holds the `cl.exe` hash its recipe records (`toolsets.py`; VS 2015 Update 2 for the Havok objects,
 recipes `msvc-19.00.23918-o2*`; Update 1, `19.00.23506`, for units of recorded libraries, recipes
-`msvc-19.00.23506-o2-gs*`; VS 2005, `14.00.50727`, for the XAPOBase range, recipes `msvc-14.00.50727-o1-gs*`). `unit_spec` then carries `toolset` and `pins`, the host agent picks the toolchain
+`msvc-19.00.23506-o2-gs*`, and for Havok code that Update 2 does not match, its other recipes; VS 2005, `14.00.50727`, for the XAPOBase range, recipes `msvc-14.00.50727-o1-gs*`). `unit_spec` then carries `toolset` and `pins`, the host agent picks the toolchain
 (`--toolchain ID=DIR`, repeated; exit 44 `toolchain-missing` when the host has none, never a verdict), `unit_build`
 checks the binaries against that pin file, `attempt` and `compare_batch` send the unit to a host that has it, and
 `confirm` refuses a host pair where one lacks it (the `ci-hash` host installs 19.00.23918, 19.00.23506 and 14.00.50727 itself). `runners.py status` shows each extra toolchain.
