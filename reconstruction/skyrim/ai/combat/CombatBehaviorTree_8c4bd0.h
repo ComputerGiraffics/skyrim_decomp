@@ -133,6 +133,12 @@ public:
     public:
         TreeBuilder(const char* a_name, CombatBehaviorTreeNode* a_node);  // callee at 0x874040
 
+        // A builder over one node that gets no name.
+        explicit TreeBuilder(CombatBehaviorTreeNode* a_node)
+        {
+            nodes.push_back(a_node);
+        }
+
         TreeBuilder(const TreeBuilder& a_other);                  // declared only: the functions below return a builder by value, and no copy is ever made
 
         // Gives back the storage of the list; the nodes themselves belong to the tree.

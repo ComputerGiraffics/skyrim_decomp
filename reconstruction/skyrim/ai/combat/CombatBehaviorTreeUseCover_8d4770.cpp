@@ -1,0 +1,30 @@
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatPath.h, CombatBlackboardFlag_b04e0.h and CombatBehaviorTreeActionEquipmentSelector_87a740.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
+// 0x8d4770 CombatBehaviorTreeUseCover::BuildTree
+// CI hash: 0x8d4770 ?BuildTree@CombatBehaviorTreeUseCover@@UEAAXXZ
+// Adapted bodies: CombatBehaviorTreeAcquireWeapon_877a00 (the form of the tree)
+#include "CombatBehaviorTreeUseCover_8d4770.h"
+
+#include "CombatBehaviorTree_8c4bd0.h"
+
+// Builds the tree. Guess from the names of its nodes: the actor finds cover, then waits behind it and attacks from it while a
+// check of the cover runs again and again.
+void CombatBehaviorTreeUseCover::BuildTree()
+{
+    TreeBuilder coverCheck(CreateEvaluateNode(MemberFunc<CombatBehaviorContextCover>(&CombatBehaviorContextCover::Function8d3180)));
+
+    CreateTree(
+        TreeBuilder(kText_1966e88, CreateContextNode<CombatBehaviorContextCover>())
+            [TreeBuilder(kText_1966e98, CreateNode<CombatBehaviorSequence>())
+                 [TreeBuilder(kText_1966eb0, CreateNode<CombatBehaviorFindCover>())
+                  << TreeBuilder(kText_1966ec0, CreateNode<CombatBehaviorEnableBlackboardFlag>(&g_usingCoverFlag3255838))
+                         [TreeBuilder(kText_1966ed8, CreateNode<CombatBehaviorParallel>())
+                              [TreeBuilder(kText_1b58020, CreateNode<CombatBehaviorRepeat>(kRepeatDelay, kRepeatOnce))
+                                   [coverCheck]
+                               << TreeBuilder(kText_1966ef0, CreateNode<CombatBehaviorRepeat>(kRepeatOnce))
+                                      [TreeBuilder(kText_1966f08, CreateNode<CombatBehaviorSequence>())
+                                           [TreeBuilder(kText_1966f20, CreateNode<CombatBehaviorWaitBehindCover>())
+                                            << TreeBuilder(kText_1966f38, CreateNode<CombatBehaviorAttackFromCover>())]]]]]]
+            .GetNode());
+}

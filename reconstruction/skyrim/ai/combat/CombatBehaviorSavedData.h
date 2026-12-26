@@ -36,6 +36,10 @@
 // ConditionalChildSelector, ValueChildSelector, CombatTrackTargetAimController, CombatBehaviorFlyingAttack, CombatProjectileAimController: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::Free, BSTArray::Clear: GUESS(low)
+// BSTArrayBase::IAllocatorFunctor, BSTArrayAllocatorFunctor: EXE_RTTI
+// IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, BSTArray::push_back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase::AppendSlot, kNoSlot, allocator: GUESS(low); the names of TreeBuilder_873e50.h
+// CombatState::BoostConfidence: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorContextCloseMovement::Function882350, CombatBehaviorContextCloseMovement::Function882580: GUESS(low)
 // CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorEquipContext::Function88ccf0, CombatBehaviorEquipContext::Function88cde0, CombatBehaviorEquipContext::Function88ce80: GUESS(low)
@@ -300,10 +304,37 @@ public:
 class BSTArrayBase
 {
 public:
+    // Grows or allocates storage for the array that owns this base.
+    struct IAllocatorFunctor
+    {
+        virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_elementSize) = 0;
+        virtual bool Reallocate(std::uint32_t a_minimumCount, std::uint32_t a_frontCount, std::uint32_t a_shiftCount, std::uint32_t a_backCount, std::uint32_t a_elementSize) = 0;
+        virtual void Deallocate() = 0;
+        virtual ~IAllocatorFunctor() {}
+    };
+
+    static constexpr std::uint32_t kNoSlot = 0xFFFFFFFF;
+
     BSTArrayBase();   // callee at 0xce0970
     ~BSTArrayBase();  // callee at 0xce0ca0
 
+    // Makes room for one more element and returns its index, or kNoSlot.
+    std::uint32_t AppendSlot(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elementSize);  // callee at 0xce0a20
+
     std::uint32_t size;  // 00
+};
+
+template <class Allocator>
+struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
+{
+    explicit BSTArrayAllocatorFunctor(Allocator* a_owner) : allocator(a_owner) {}
+
+    bool Allocate(std::uint32_t a_count, std::uint32_t a_elementSize) override;
+    bool Reallocate(std::uint32_t a_minimumCount, std::uint32_t a_frontCount, std::uint32_t a_shiftCount, std::uint32_t a_backCount, std::uint32_t a_elementSize) override;
+    void Deallocate() override;
+    ~BSTArrayAllocatorFunctor() override {}
+
+    Allocator* allocator;  // 08
 };
 
 template <class T>
@@ -312,6 +343,18 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     T&       operator[](std::uint32_t a_index) { return static_cast<T*>(data)[a_index]; }
     const T& operator[](std::uint32_t a_index) const { return static_cast<const T*>(data)[a_index]; }
+
+    void push_back(const T& a_value)
+    {
+        std::uint32_t slot;
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+            slot = AppendSlot(functor, capacity, sizeof(T));
+        }
+        if (slot != kNoSlot) {
+            static_cast<T*>(data)[slot] = a_value;
+        }
+    }
 
     // Gives the storage back and leaves the array empty.
     void Clear()
