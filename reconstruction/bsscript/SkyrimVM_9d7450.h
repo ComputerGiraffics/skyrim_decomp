@@ -4,6 +4,8 @@
 //   and Variable::~Variable (one call to its clean-up member) as similar to powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp (GPL-3.0); the unit was drafted from the pinned image listing, and no reuse of either body is known.
 // TypeInfo, TypeInfo::RawType, kNone, varType, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // rawType, data and the constructor of TypeInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bsscript/IFuncCallQuery_14dd760.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_4_f4.cpp:215
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141317920.cpp:19 resembles TypeInfo::TypeInfo (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, IVirtualMachine, BSSpinLock, BSSpinLock::owningThread, BSSpinLock::lockCount, Variable, ReturnFromLatent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
