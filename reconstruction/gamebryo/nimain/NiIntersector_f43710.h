@@ -25,6 +25,7 @@ public:
         IT_OVERLAP = 3
     };
 
+    NiIntersector();                                                                                      // external, declared only
     virtual ~NiIntersector();                                                                             // 00
     virtual void  Test(const NiPoint3& a_velocity0, const NiPoint3& a_velocity1);                         // 01
     virtual void  Find(const NiPoint3& a_velocity0, const NiPoint3& a_velocity1);                         // 02

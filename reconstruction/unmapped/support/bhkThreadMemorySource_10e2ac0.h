@@ -5,7 +5,8 @@
 // bhkThreadMemorySource_10e2ac0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of bhkThreadMemorySource (bshavok/bhkThreadMemorySource.h), whose merged form keeps these members as unnamed bytes
 // BlockPage, Row, pageList, currAlloc, totalFreeBlocks, totalAllocatedBlocks, totalBytes, elemSize, HeapBlock, HeapBlockFreeHead, rows, smallRowIndexes, largeRowIndexes, lists, largeFreeTrees, allocBase, blockStart, allocEnd, usedRows: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ConstructTables, AddRow, a_blockSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kSmallSizeCount, kLargeSizeCount, kLargeTreeCount, SmallBlockSize, LargeBlockSize, a_size, alignment, cursor, remaining, lastUnits, index, blockSize, units: GUESS(low)
+// SmallBlockSize, LargeBlockSize: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names are chosen here, the bodies are adapted from the cited function
+// kSmallSizeCount, kLargeSizeCount, kLargeTreeCount, a_size, alignment, cursor, remaining, lastUnits, index, blockSize, units: GUESS(low)
 // unk00, unk60, unk90: GUESS(low); members that this function does not use
 #pragma once
 
@@ -69,7 +70,8 @@ private:
         return a_size > 1024 ? 2048 : 1024;
     }
 
-    // Appends an empty row for blocks of one size.
+    // Appends an empty row for blocks of one size. The count of used rows is only raised here, not set, so it has to be zero
+    // before the tables are built.
     void AddRow(std::size_t a_blockSize)
     {
         std::memset(&rows[usedRows], 0, sizeof(Row));
