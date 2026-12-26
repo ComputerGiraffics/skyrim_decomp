@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original code over the included headers; the form follows RemoveAllBoundObjects in VirtualMachine_14b2600.cpp.
 // HasOtherUsers148f010, a_object: GUESS(low) STANDIN; declared as in bsscript/FreeFunction_148f010.h
-// VirtualMachine, VirtualMachine::HandleCObjectDeletion, Object, AttachedScriptArray, AutoMemContext, kScriptValueContext, BSSpinLockGuard: from the included headers, labelled there
+// VirtualMachine, VirtualMachine::HandleCObjectDeletion, attachedScripts, attachedScriptsLock, handlePolicy, objectsAwaitingCleanup, EmptyHandle, SetHandle, Remove, Object, AttachedScriptArray, AutoMemContext, kScriptValueContext, BSSpinLockGuard: from the included headers, labelled there
 // get: from bsscript/VirtualMachine_14b0e40.h, labelled there
 // Adapted bodies: none.
 #pragma once

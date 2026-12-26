@@ -5,7 +5,7 @@
 // aabb, overlappingCollidables, orderDirty: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkAabb, min, max, a_class, a_collector, a_collidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // handle, a_aabb, a_collisionFilterInfo: GUESS(low)
-// operator new, a_size: from hkpSimpleShapePhantom_b62740.h, labelled there
+// operator new, a_size: GUESS(low); written as in the merged hkpSimpleShapePhantom_b62740.h
 #pragma once
 
 #include <cstddef>
@@ -29,6 +29,7 @@ public:
     hkpAabbPhantom(const hkAabb& a_aabb, std::uint32_t a_collisionFilterInfo);  // compared: 0xb4e380
     ~hkpAabbPhantom() override;                                                 // 00
 
+    // Memory for a phantom comes from the allocator of the physics objects.
     static void* operator new(std::size_t a_size) { return AllocateHavokObject(a_size); }
 
     void           CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;  // 02

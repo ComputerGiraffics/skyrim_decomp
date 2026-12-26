@@ -1,11 +1,11 @@
 // Source exposure: mixed (this project's unit for 0x1437200; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: adapted from unmapped/support/LinkAccountRequest_1437200.cpp, checked against the pinned image listing.
 // ResolveLinkRequest_1437410, ResolveExternalLinkRequest_1437660: GUESS(low) STANDIN
 // Text_1b16a28, Text_1b16af8, Text_1b16b08, Text_1b16b18, a_session, a_selected, a_rejected, a_response, SetRejectedValue13d70d0, SetOwnValue13d70c0, a_value: GUESS(low)
 // GetSessionToken1305590: from unmapped/support/LinkAccountRequest_1437200.h, labelled there
 // SessionRequest1437000, SessionPointer1437000, State1305850, ResponseHolder, Function13d70e0, GetSessionValue1305380, BeginJsonObject, AddJsonText, EndJsonObject, kPathPrefixId, body: from the included headers, labelled there
-// Adapted bodies: none.
+// Adapted bodies: the constructors of the source file, from LinkAccountRequest_1437200.cpp of this project, no outside source.
 #pragma once
 
 #include "LinkAccountRequest_1437200.h"

@@ -14,7 +14,7 @@
 
 #include "unmapped/support/FreeFunction_ff22e0.h"
 
-extern const std::uint16_t g_table_1a6fb60[36];  // vertex indices of the twelve triangles, not yet defined in this repository
+extern const std::uint16_t g_table_1a6fb60[36];  // presumably the vertex indices of the twelve triangles; not yet defined in this repository
 
 // Builds a box of 8 vertices and 12 triangles along the segment from start to end with the given widths and heights, without texture coordinates, colors it when a
 // color is given (one alone serves both ends), attaches a new effect property when one is made and stores it, or null, as the box's second property.
