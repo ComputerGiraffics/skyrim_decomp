@@ -3,10 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file.
 // CellReferenceTable, CellReferenceTable::Shim, BSContainer, BSContainer::ForEachResult, NiPointer, TESForm, TESBoundObject, TESObjectREFR: from skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there
-// BSScrapArray, BSScrapArrayAllocator, BSTArrayAllocatorFunctor: from bscore/BSScrapArray.h, labelled there
+// BSScrapArray, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, AddUninitialized, capacity, kNoRoom: from bscore/BSScrapArray.h, labelled there
 // GetBaseObject, IsDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESObjectREFR there, which the merged view of the class leaves out
 // PlacedObjectCollector, references, baseObject, AddReference, StoreReference, a_array, a_slot, a_ref, a_visit, index: GUESS(low) STANDIN; no source names the visitor
-// AddUninitialized, capacity, kNoRoom: from bscore/BSScrapArray.h, labelled there
 // data, objectReference, formFlags, RecordFlags, kDisabled, kContinue, get: from skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there
 #pragma once
 
