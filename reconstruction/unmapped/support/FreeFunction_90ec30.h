@@ -1,4 +1,4 @@
-// Source exposure: mixed (the sibling decompilation, through an earlier draft; the pinned image listing; declarations of bscore/PairArray_17916d0.h and leaves/RecordUpdates.h, labelled there).
+// Source exposure: mixed (the sibling decompilation; the pinned image listing; declarations of bscore/PairArray_17916d0.h and leaves/RecordUpdates.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation (see the .cpp), written again with the array type of bscore/PairArray_17916d0.h.
 // Function90ec30: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling

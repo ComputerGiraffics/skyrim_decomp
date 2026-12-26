@@ -45,7 +45,8 @@ private:
     // The first element.
     Element* Elements() { return static_cast<Element*>(data); }
 
-    // Appends a copy of a_value; does nothing when there is no room.
+    // Appends a copy of a_value; does nothing when there is no room. That can happen here too: the constructor does not
+    // check whether its reserve got the memory.
     void Append(const Element& a_value)
     {
         std::uint32_t index;

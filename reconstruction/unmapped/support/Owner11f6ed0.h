@@ -8,11 +8,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_8_f4.cpp:140 resembles Ref::~Ref (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: adapted from this project's reconstruction of 0x2db8a0 (unmapped/support/TESObjectCELL_2db8a0).
-// Owner11f6ed0, Function11f6ed0, Object, Destroy, unknown08, refs, unknown2C, flag88, flag89, ptr, Slot, key, value, next, Set, unknown00, capacity, slots, Walker, current, limit, Visit, output: GUESS(low)
+// Owner11f6ed0, Function11f6ed0, Object, unknown08, refs, unknown2C, flag88, flag89, ptr, Slot, key, value, next, Set, unknown00, capacity, slots, Walker, current, limit, Visit, output: GUESS(low)
 // Ref: GUESS(low) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); chosen here, and the sibling has the same name
 // Release: GUESS(low) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); chosen here, and the sibling has the same name
-// Cell2db8a0Array, Cell2db8a0Adapter, Append, count, data: from unmapped/support/TESObjectCELL_2db8a0.h, labelled there
-// set, visit, a_free, a_other, a_set, a_atEnd, destination, index, entries, found, slot: GUESS(low); names chosen here
+// Cell2db8a0Array, Cell2db8a0Adapter, Append, count, data and the limit of that array: from unmapped/support/TESObjectCELL_2db8a0.h, labelled there
+// set, visit, held, a_other, a_set, a_atEnd, destination, index, entries, found, slot: GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>
@@ -26,18 +26,7 @@ public:
     // A counted object with two flags.
     struct Object
     {
-        // Destroys the object and frees its memory when asked to.
-        // noexcept: the compared cleanup opens no terminate state around this call, which a call that may throw gets inside an inlined destructor (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
-        virtual void Destroy(std::uint32_t a_free) noexcept;
-
-        // Drops one reference and deletes the object with the last one.
-        inline void Release()
-        {
-            // the count is shared between threads, so it is lowered atomically
-            if (_InterlockedDecrement(&refs) == 0) {
-                Destroy(1);
-            }
-        }
+        virtual ~Object();
 
         unsigned char unknown08[0x20];  // 08
         // volatile: the count is shared between threads and changed only through the interlocked intrinsics
@@ -62,8 +51,10 @@ public:
         // Releases the object and deletes it with the last reference.
         inline ~Ref()
         {
-            if (ptr) {
-                ptr->Release();
+            Object* const held = ptr;
+            // the count is shared between threads, so it is lowered atomically
+            if (held && _InterlockedDecrement(&held->refs) == 0) {
+                delete held;
             }
         }
 

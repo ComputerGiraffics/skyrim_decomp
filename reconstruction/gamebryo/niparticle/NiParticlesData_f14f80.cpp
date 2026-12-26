@@ -11,6 +11,6 @@
 NiParticlesData* NiParticlesDataFactory_f14f80::Create()
 {
     NiParticlesData* data = new NiParticlesData();
-    data->unk10[0] = 1;
+    data->unk10 = true;
     return data;
 }

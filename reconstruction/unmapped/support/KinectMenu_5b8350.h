@@ -61,7 +61,7 @@ public:
 
 struct KinectGFxValue
 {
-    // An undefined value.
+    // Starts out as the undefined value, with every member cleared.
     KinectGFxValue() : objectInterface(nullptr), type(0) {}
 
     inline bool IsManagedValue() const
@@ -89,7 +89,7 @@ static_assert(offsetof(KinectGFxValue, value) == 0x10, "KinectGFxValue::value of
 class KinectMenu : public IMenu, public KinectEventSink
 {
 public:
-    // Loads the movie, sets the menu up and starts listening; inlined into its creator, see KinectMenu_5b8b10.h.
+    // Loads the movie, sets the menu up and starts listening; the body stands in KinectMenu_5b8b10.h.
     KinectMenu();
     ~KinectMenu() override;  // compared: 0x5b8350
 

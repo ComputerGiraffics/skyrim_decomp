@@ -41,7 +41,7 @@ public:
         }
     }
 
-    // Shows or hides every body part of one slot.
+    // guess: shows or hides every body part of one slot.
     void UpdateDismemberPartion(std::uint16_t a_slot, bool a_enable);  // callee at 0x21fe10, declared only
 
     std::uint8_t                 unk10[0x78];    // 10

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the sibling decompilation, through an earlier draft; the pinned image listing; declarations of bscore/PairArray_17916d0.h and leaves/RecordUpdates.h, labelled there).
+// Source exposure: mixed (the sibling decompilation; the pinned image listing; declarations of bscore/PairArray_17916d0.h and leaves/RecordUpdates.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function90ec30.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
