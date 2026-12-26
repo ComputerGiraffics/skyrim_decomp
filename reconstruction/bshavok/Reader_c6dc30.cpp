@@ -22,5 +22,5 @@ Reader::Reader(hkStreamReader* a_stream, hkDataWorld* a_world)
     hkArrayOps::PushBack<const char*>(m_names, g_emptyText19bfc31);
     hkArrayOps::PushBack<const char*>(m_names, nullptr);
     m_depth = 2;
-    m_rootObjectName = cache(hkSubString(g_rootObjectName));
+    m_nullName = cache(hkSubString(g_nullName));
 }
