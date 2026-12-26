@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2e4f7816d4032cf0b0d14cf032f58f2f23c09d4a8abfb383e5ef2879f85e2dfc.json",
+  "versions": [
+    {
+      "sha256": "2e4f7816d4032cf0b0d14cf032f58f2f23c09d4a8abfb383e5ef2879f85e2dfc",
+      "base": null,
+      "added": [
+        "?Functione67310@ShortTable_e67310@@QEAAXPEAUBinaryReader_e67310@@@Z",
+        "?Resize_e67f50@@YAXPEAUShortArray_e67310@@_J@Z"
+      ]
+    }
+  ]
+}
