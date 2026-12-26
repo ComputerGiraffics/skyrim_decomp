@@ -9,7 +9,7 @@
 // BSMultiBoundOBB::Functionfd0af0: GUESS(low)
 // a_cloning, a_object, a_planes, a_pos, a_targetBound, a_transform, isAxisAligned: GUESS(low) STANDIN; placeholder names
 // BSMultiBoundAABB::SetCenter, BSMultiBoundAABB::center: from gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there
-// NiPoint3::operator*, NiMatrix3::operator*, NiTransform::operator*: from gamebryo/nimain/NiNode_ee1330.h, labelled there
+// NiPoint3::operator*, NiMatrix3::operator*, NiTransform::operator*, NiTransform::rotate, NiTransform::scale, NiPoint3::x, NiPoint3::y, NiPoint3::z: from gamebryo/nimain/NiNode_ee1330.h, labelled there
 // NiBound, NiCloningProcess, NiFrustumPlanes, NiMatrix3, NiPoint3, NiTransform, BSMultiBound, NiObject, BSMultiBoundAABB, BSMultiBoundAABB::size: from the headers that the exposure line names, labelled there
 #pragma once
 
