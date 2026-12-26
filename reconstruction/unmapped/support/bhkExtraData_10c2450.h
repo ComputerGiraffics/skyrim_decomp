@@ -9,6 +9,7 @@
 // Deallocate, Obj10c23b0, SmartPtr10c23b0, m_data, m_size: from unmapped/support/Obj10c23b0.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // 62: OBSERVED; the allocation context number that the image passes
+// context: GUESS(low) STANDIN; placeholder name
 #pragma once
 #include "bhkRagdollTemplate_109e660.h"
 #include "Obj10c23b0.h"

@@ -4,7 +4,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x5f8e60 (unmapped/support/BNETRequester_5f8e60)
 // Owner5f6f50, QueueResult, Function5f6f50, a_unk00, a_name, a_result: GUESS(low)
 // a_request, response: GUESS(low) STANDIN; placeholder names
-// BNETRequester, BNETRequester::Request, BNETRequester::RequestResponse, Push, name, responses: from unmapped/support/BNETRequester_5f8e60.h, labelled there
+// BNETRequester, BNETRequester::Request, BNETRequester::RequestResponse, Push, name, responses, unk00: from unmapped/support/BNETRequester_5f8e60.h, labelled there
 // c_str: from unmapped/support/BSUserContent.h, labelled there
 #pragma once
 #include "BNETRequester_5f8e60.h"

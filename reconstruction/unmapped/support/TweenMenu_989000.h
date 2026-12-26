@@ -7,7 +7,7 @@
 // TweenMenuItem::fileHash, TweenMenuItem::fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: TweenMenu::CreateMenu and TweenMenu::TweenMenu, adapted from 0x92bbe0 as above
 // compared: 0x989000
-// a_ptr, a_size: GUESS(low) STANDIN; placeholder names
+// a_ptr, a_size, guard: GUESS(low) STANDIN; placeholder names
 // context20, depthPriority18, flags1C, movie10, AllocMem, DialogueIMenuBase, DialogueMemCtxGuard, LoadMovie, g_dialogueMemMgr, g_dialogueScaleform: from unmapped/support/DialogueMenu_92bbe0.h, labelled there
 // kText_1981900: GUESS(low)
 // 0xcc01, 1, 0: OBSERVED; the values the image writes to flags1C, context20 and depthPriority18; their meaning is not known
