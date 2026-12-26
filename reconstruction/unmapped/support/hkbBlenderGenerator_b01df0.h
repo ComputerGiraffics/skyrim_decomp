@@ -11,5 +11,6 @@
 #include "hkbBlenderGenerator_b01840.h"
 #include "hkbContext_b01df0.h"
 
-// This unit's function belongs to hkbBlenderGenerator; hkbBlenderGenerator_b01840.h declares the view of it.
+// This unit's function is Functionb01df0 of hkbBlenderGenerator_b01840, the view of hkbBlenderGenerator that
+// hkbBlenderGenerator_b01840.h declares.
 static_assert(sizeof(hkbBlenderGenerator) == 0xA0, "hkbBlenderGenerator size");

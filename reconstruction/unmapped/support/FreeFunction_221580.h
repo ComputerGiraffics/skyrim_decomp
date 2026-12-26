@@ -3,6 +3,7 @@
 // sibling array template listed below; stand-in types and other names are ours. Stamped as a twin of exemplar 0x1c9540 (unmapped/support/FreeFunction_1c9540).
 // Labels: v2
 // Function221580, Array221580, Functioneac790, Functioneaca30, base, maxSize, size, elemCount, growBy: GUESS(low)
+// a_memory: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through bshavok/hkMemoryAllocator_aa3a70.h and bshavok/hkMemorySystem_abfb00.h, CrashLogger PDB layouts and CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through bshavok/hkMemoryAllocator_aa3a70.h and bshavok/hkMemorySystem_abfb00.h, CrashLogger PDB layouts and CommonLibSSE-NG declarations; the name hkQsTransform of bshavok/hkQsTransform.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkbCharacter_ad80f0: GUESS(low) STANDIN; partial view of hkbCharacter (unmapped/support/hkbCharacter_ad7c90.h), whose header cannot be included with hkMemoryAllocator_aa3a70.h: both define hkMemoryAllocator
@@ -8,6 +8,7 @@
 // TlsGetValue, g_hkMemoryRouterTlsSlot: from bshavok/hkMemorySystem_abfb00.h, labelled there
 // hkMemoryRouter_ad80f0: GUESS(low) STANDIN; partial view of hkMemoryRouter, a class CrashLogger names (bshavok/hkbNode.h), whose header brings an hkMemoryAllocator without the function called here
 // allocator58, unk00, unk98, unk9E, FreeToThreadHeapad80f0, a_block: GUESS(low)
+// hkQsTransform: from bshavok/hkQsTransform.h, labelled there
 #pragma once
 
 #include <cstddef>

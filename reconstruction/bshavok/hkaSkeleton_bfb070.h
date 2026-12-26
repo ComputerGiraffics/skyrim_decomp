@@ -5,6 +5,7 @@
 // hkaSkeleton::FinishLoadedObject, unk10, unk18: GUESS(low); named for what the body does and by offset
 // referencePose: OBSERVED; the image's own description of this class gives this name with the type and the offset
 // hkArray, hkQsTransform: from bshavok/hkArray.h and bshavok/hkQsTransform.h, labelled there
+// hkReferencedObject, hkStringPtr, hkFinishLoadedObjectFlag, a_flag, a_object, finishing: from bshavok/hkbNode.h, labelled there
 #pragma once
 
 #include <cstddef>

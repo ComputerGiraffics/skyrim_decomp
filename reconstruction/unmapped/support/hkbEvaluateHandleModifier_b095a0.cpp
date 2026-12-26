@@ -12,7 +12,7 @@
 // Clears unk60, gives unk70 a default, marks unkb8 as no index and sets unk80, unka0, unka8, unkb0, unke0 and unke4 to zero.
 void hkbEvaluateHandleModifier::Vfunc04()
 {
-    _mm_store_ps(unk60.quad, _mm_setzero_ps());  // vector clear of the four lanes
+    _mm_store_ps(unk60.quad, _mm_setzero_ps());
     unk70 = reinterpret_cast<const hkVector4&>(g_default19ba510);  // the same four floats under the type of the member
     unk80 = 0;
     unka0 = 0;

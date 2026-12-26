@@ -7,6 +7,7 @@
 // hkbWorld::Functionada580, hkbWorld::Functionadade0, unk00, unk158, unk159: GUESS(low)
 // hkTimerCommand, name, time, hkMonitorStream, start, current, capacity, end, g_hkMonitorStreamTlsIndex, hkTimerCommandAdd: GUESS(low)
 // g_timerStepWorld, g_timerEnd: GUESS(low); timer names in the image, bound by address
+// TlsGetValue: declared here; the Windows function of bshavok/hkMemorySystem_abfb00.h, labelled there
 #pragma once
 
 #include <cstddef>

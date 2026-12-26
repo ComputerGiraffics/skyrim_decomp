@@ -5,6 +5,7 @@
 // hkaDefaultAnimationControl, binding, cropStartAmountLocalTime, cropEndAmountLocalTime: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkaAnimationBinding, animation, hkaAnimation, duration: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown00, unknown18, unknown20, unknown40, unknown48, unknown90, unknownA4, unknown6C, unknown73, unknown107, Functionaea5c0, Functionaea620: GUESS(low)
+// hkbGenerator: from bshavok/hkbGenerator.h, labelled there
 #pragma once
 
 #include <cstddef>

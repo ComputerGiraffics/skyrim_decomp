@@ -3,7 +3,7 @@
 // Code origin: from the pinned image listing; the claim of unk08 and flag11 is adapted from repository unit 0x12fc360.
 // 0x14845e0 Owner1482bb0_1482144::Slot05
 // CI hash: 0x14845e0 ?Slot05@Owner1482bb0_1482144@@UEAAX_K@Z
-// Adapted bodies: Function12fc360, from repository unit 0x12fc360.
+// Adapted bodies: Owner1482bb0_1482144::Slot05, whose claim of unk08 and flag11 is adapted from Function12fc360 of repository unit 0x12fc360.
 #include "Owner1482bb0_1482144_14845e0.h"
 
 #include <intrin.h>

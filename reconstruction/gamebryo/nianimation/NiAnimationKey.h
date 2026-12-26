@@ -21,6 +21,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c2c070.cpp:87; NiAnimationKey::SetTime resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_e_f4.cpp:166; NiMemcpy resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_e_f4.cpp:198; NiFloatKey::SetValue resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// NiPoint3, NiQuaternion: from gamebryo/nimain/NiQuaternion.h, labelled there
+// stream, keys, count, key: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>

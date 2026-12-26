@@ -4,6 +4,8 @@
 // hkbBlenderGeneratorChild: EXE_RTTI
 // generator, boneWeights, weight, worldFromModelWeight, unk48, a_other: GUESS(low)
 // Vfunc03, NodeVisitorb01840, a_visitor: GUESS(low); slot 03 of the table, which 0xb01840 calls for every child
+// hkbBindable: from bshavok/hkbNode.h, labelled there
+// hkRefPtr, hkbGenerator, hkbBoneWeightArray: from bshavok/hkRefPtr.h, bshavok/hkbGenerator.h and bshavok/hkbBoneWeightArray.h, labelled there
 #pragma once
 
 #include "hkbBoneWeightArray.h"

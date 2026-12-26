@@ -7,6 +7,7 @@
 // Functionb1b750, Functionb00310, a_context, a_generator, unk4B, unk54, unk70: GUESS(low); CrashLogger files both functions under this class, the first is slot 04 of its table
 // hkbGenerator: from bshavok/hkbGenerator.h, labelled there
 // hkbContext_b01df0: from unmapped/support/hkbContext_b01df0.h, labelled there
+// defaultEventMode: from bshavok/hkbGeneratorTransitionEffect_b1cae0.h, labelled there
 #pragma once
 
 #include <cstddef>

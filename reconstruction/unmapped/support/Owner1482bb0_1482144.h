@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Owner1482bb0_1482144, Object1240_1482144, Object1258_1482144, unk1A0, unk1B0, unk1C0, unk1240, unk1250, unk1258, unk1268, unk00, unk88, Slot05, a_unk: GUESS(low) STANDIN; partial view, the size, the base offsets and the destructor slots are observed
 // Owner1386b48LockedComposite, Node130a390: GUESS(low) STANDIN; declared in the included header
+// bnet::UniquePtr: declared and labelled in the included headers
+// unk08, flag11, Slot04: from unmapped/support/Object130a390.h, labelled there (through Owner1386b48.h)
 #pragma once
 
 #include <cstddef>

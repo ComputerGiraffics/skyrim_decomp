@@ -9,8 +9,9 @@
 // requestId, response, result, info, service, httpStatus, platformCode, first, second, unk000, length, text: GUESS(low)
 // FunctionImpl::FunctionImpl, bnet::detail::CallbackImpl::CallbackImpl: GUESS(low); the two copy constructors are adapted from this project's reconstruction of 0x12c7da0 (unmapped/support/Obj12c7da0.cpp)
 // Adapted bodies: the copy constructors of FunctionImpl and bnet::detail::CallbackImpl, after Obj12c7da0; nothing else in this file is adapted.
-// bnet::UniquePtr: declared and labelled in the included header
+// bnet::UniquePtr, Delete: declared and labelled in the included header
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1425f0000_d_o2.cpp:745 resembles bnet::ResponseText::ResponseText (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// a_other, object: GUESS(low)
 #pragma once
 
 #include <cstddef>

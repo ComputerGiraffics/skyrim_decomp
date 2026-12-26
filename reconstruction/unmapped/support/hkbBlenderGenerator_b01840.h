@@ -7,7 +7,7 @@
 // hkbBlenderGenerator, children: from bshavok/hkbBlenderGenerator.h, labelled there
 // hkbBlenderGeneratorChild, Vfunc03: from bshavok/hkbBlenderGeneratorChild_b01230.h, labelled there
 // hkbBindable, _data, _size: from bshavok/hkbNode.h and bshavok/hkArray.h, labelled there
-// hkbContext_b01df0, hkQsTransform: from unmapped/support/hkbContext_b01df0.h and bshavok/hkQsTransform.h, labelled there
+// hkbContext_b01df0, worldFromModel, hkQsTransform: from unmapped/support/hkbContext_b01df0.h and bshavok/hkQsTransform.h, labelled there
 #pragma once
 
 #include <cstddef>

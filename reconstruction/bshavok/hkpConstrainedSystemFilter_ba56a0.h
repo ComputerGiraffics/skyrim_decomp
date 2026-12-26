@@ -8,6 +8,7 @@
 // hkpConstraintInstance: EXE_RTTI; only named here
 // hkpConstraintListener::constraintAddedCallback, hkpConstraintListener::constraintRemovedCallback, hkpConstraintListener::constraintDeletedCallback, hkpConstraintListener::constraintViolatedCallback, hkpConstraintListener::constraintBreakingCallback, hkpConstraintListener::constraintRepairedCallback, hkpConstraintBrokenEvent, hkpConstraintRepairedEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_instance, a_event: GUESS(low)
+// hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h, labelled there
 #pragma once
 
 #include <cstddef>

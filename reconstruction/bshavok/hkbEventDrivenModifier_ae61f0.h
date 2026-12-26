@@ -10,6 +10,8 @@
 // Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17: GUESS(low); roles unknown, numbered in hex by table slot
 // hkbModifier: from bshavok/hkbModifier.h, labelled there
 // hkbContext_b01df0: from unmapped/support/hkbContext_b01df0.h, labelled there
+// hkbNode, hkFinishLoadedObjectFlag, a_flag, a_rhs: from bshavok/hkbNode.h, labelled there
+// Functionace3b0, hkbModifierWrapper: from bshavok/hkbBehaviorGraph.h and bshavok/hkbDelayedModifier_b074f0.h, labelled there
 #pragma once
 
 #include <cstddef>

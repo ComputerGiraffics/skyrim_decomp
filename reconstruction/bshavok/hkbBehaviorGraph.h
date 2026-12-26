@@ -1,14 +1,16 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers, also through bshavok/hkbNode.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original; the pinned image listing and community declarations only.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbBehaviorGraph, sub_1409F1790, uniqueIDPool, nodeTemplateToCloneMap, nextUniqueID: CRASHLOGGER_PDB(59818@2026.10.24)
 // data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkbGenerator, hkArray, hkRefPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// variableIDMap, variableValueSet: CRASHLOGGER_PDB(59818@2026.10.24); the PDB leaves the type of variableIDMap open, hkbSymbolIdMap is the class it gives the function called on it (0xaf0420)
+// hkArray, hkRefPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// variableIDMap, variableValueSet, hkbSymbolIdMap: CRASHLOGGER_PDB(59818@2026.10.24); the PDB leaves the type of variableIDMap open, hkbSymbolIdMap is the class it gives the function called on it (0xaf0420)
 // CreateVariableValues, unknown48, unknown90, unknownD0: GUESS(low)
 // Functionace3b0, Functionacead0, a_node, unknown60, unknownE8, unknown12C: GUESS(low); CrashLogger files both functions under this class
 // Mapb2ebd0: from bshavok/hkVtableClassRegistry_b2ebd0.h, labelled there
 // CreateVariableValues: CrashLogger puts 0xacd680 under hkbVariableValueSet, as Create, after the object it makes; the members it uses are the graph's
+// hkbNode, hkbGenerator: from bshavok/hkbNode.h and bshavok/hkbGenerator.h, labelled there
+// hkbBehaviorGraphData, hkbVariableValueSet: from bshavok/hkbBehaviorGraphData_adce60.h and bshavok/hkbVariableValueSet_adfe00.h, labelled there
 #pragma once
 
 #include <cstddef>

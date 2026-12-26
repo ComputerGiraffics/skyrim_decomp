@@ -4,6 +4,7 @@
 // hkStreamWriter, hkStdioStreamWriter: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // hkStdioStreamWriter::m_file, hkStdioStreamWriter::unk18, hkStdioStreamWriter::Functionaad180: GUESS(low); offsets from the image, purposes unknown
 // Unk_01, Unk_02, Unk_03, hkStdioStreamWriter::write, a_data, a_count: GUESS(low)
+// hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h, labelled there
 #pragma once
 
 #include <cstddef>

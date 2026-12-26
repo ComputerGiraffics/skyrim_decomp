@@ -5,6 +5,7 @@
 // hkpContactListener::contactPointCallback, hkpContactListener::collisionAddedCallback, hkpContactListener::collisionRemovedCallback, hkpContactListener::contactPointAddedCallback, hkpContactListener::contactPointRemovedCallback, hkpContactListener::contactProcessCallback, hkpContactPointEvent, hkpCollisionEvent, hkpContactPointAddedEvent, hkpContactPointRemovedEvent, hkpContactProcessEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpGunProjectile::unk18, hkpGunProjectile::Functionba8b80: GUESS(low); offsets from the image, purposes unknown
 // a_event: GUESS(low)
+// hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h, labelled there
 #pragma once
 
 #include <cstddef>

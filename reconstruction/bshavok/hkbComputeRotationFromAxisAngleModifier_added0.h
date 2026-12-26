@@ -10,6 +10,7 @@
 // hkbContext: CRASHLOGGER_PDB(59818@2026.10.24); only named here
 // hkbGeneratorOutput: EXE_RTTI; only named here
 // hkVector4: from bshavok/hkVector4.h, labelled there
+// hkbNode, hkFinishLoadedObjectFlag, a_flag, a_object, finishing, a_rhs: from bshavok/hkbNode.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -27,9 +28,9 @@ public:
     // Havok is built without exceptions, so nothing is undone when the constructor runs.
     hkbComputeRotationFromAxisAngleModifier(const hkbComputeRotationFromAxisAngleModifier& a_rhs) noexcept;
 
-    hkbComputeRotationFromAxisAngleModifier* Clone() const;
-    static const void* GetVtable();
-    static void FinishLoadedObject(void* a_object, std::int32_t a_finishing);
+    hkbComputeRotationFromAxisAngleModifier* Clone() const;  // compared: 0xb06cb0
+    static const void* GetVtable();  // compared: 0xae5f90
+    static void FinishLoadedObject(void* a_object, std::int32_t a_finishing);  // compared: 0xadded0
 
     virtual void Unk_03();  // 03
     virtual void Unk_04();  // 04
@@ -52,7 +53,7 @@ public:
     virtual void Unk_15();  // 15
     virtual void Unk_16();  // 16
     // guess: builds in unk50 a rotation from the axis unk60 and the angle unk70, which is given in degrees; a_context and a_output are not used.
-    virtual void Vfunc17(const hkbContext& a_context, hkbGeneratorOutput& a_output);  // 17, compared: 0xb06d00, in unmapped/support/hkbComputeRotationFromAxisAngleModifier_b06d00.cpp
+    virtual void Vfunc17(const hkbContext& a_context, hkbGeneratorOutput& a_output);  // 17, compared: 0xb06d00, in its own unit unmapped/support/hkbComputeRotationFromAxisAngleModifier_b06d00.cpp (the unit of this header holds the three functions above)
 
     std::uint8_t unk48[0x8];  // 48
     hkVector4    unk50;       // 50

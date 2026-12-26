@@ -7,6 +7,7 @@
 // unk48: GUESS(low) STANDIN; the members are not known yet
 // hkbEvaluateHandleModifier::Vfunc04, Unk_03, unk60, unk70, unk80, unk81, unka0, unka8, unkb0, unkb8, unkba, unke0, unke4, unke5: GUESS(low); roles unknown, table slots numbered in hex
 // hkVector4: from bshavok/hkVector4.h, labelled there
+// hkbNode, hkFinishLoadedObjectFlag, a_flag, a_rhs: from bshavok/hkbNode.h, labelled there
 #pragma once
 
 #include <cstddef>

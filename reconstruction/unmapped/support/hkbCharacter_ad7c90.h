@@ -8,6 +8,8 @@
 // hkQsTransform as the element type of poseLocal, bool as the type of deletePoseLocal: GUESS(low); Functionad8060 makes poseLocal with 48 bytes for each entry, the size of hkQsTransform, and the code only tests and clears deletePoseLocal
 // Functionad7d00, Functionad8060, unk60, unk98: GUESS(low); CrashLogger files the two functions under hkbCharacter and gives Functionad7d00 no result, although it returns the pose
 // hkQsTransform: from bshavok/hkQsTransform.h, labelled there
+// hkbBehaviorGraph: from bshavok/hkbBehaviorGraph.h, labelled there
+// hkStringPtr: from bshavok/hkbNode.h, labelled there
 #pragma once
 
 #include <cstddef>

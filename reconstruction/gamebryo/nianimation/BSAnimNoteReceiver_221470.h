@@ -7,6 +7,7 @@
 // AddReceiver, type, callback, GetAt, Add, a_type, a_callback, a_ref, a_note, a_size, a_index, a_entry: GUESS(low); the owner of AddReceiver follows from the array at 0x10 that it fills
 // Array221580, Function221580, base, size, elemCount: from unmapped/support/FreeFunction_221580.h, labelled there
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// item: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -31,7 +32,7 @@ struct AnimNoteEntry221470
         type(a_type), callback(a_callback)
     {}
 
-    // An entry's memory comes from the process allocator, with no alignment asked for; the class that owns the array gives it back with the global delete.
+    // An entry's memory comes from the process allocator, with no alignment asked for; the destructor of the class that owns the array, in BSAnimNoteReceiver_221470.cpp, gives it back with delete.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);

@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; bscore/MemoryManager.h, drawing on community and symbol-file names; unmapped/support/FreeFunction_f6a790.h, drawing on a sibling decompilation).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; bscore/MemoryManager.h, drawing on community and symbol-file names; unmapped/support/FreeFunction_f6a790.h, drawing on a sibling decompilation; the name HandlerObject as in gamebryo/nianimation/BSAnimNoteListener_f6a620.h, from a sibling decompilation).
 // Code origin: adapted from the merged twin 0x221470 (reconstruction/gamebryo/nianimation/BSAnimNoteReceiver_221470.cpp) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSAnimNoteListener_f6a280, receivers: CRASHLOGGER_PDB(59818@2026.10.24); the image names the array's class for the receivers of BSAnimNoteListener
 // ReceiverArray_f6a280, ReceiverType_f6a280, RemoveEnd, count, AddHandler, key, handler, GetAt, Add, a_key, a_handler, a_size, a_index, a_entry: GUESS(low)
-// HandlerObject: declared as in gamebryo/nianimation/BSAnimNoteListener_f6a620.h
+// HandlerObject: SIBLING(momusdigital/f3_decomp@f5bac1b5) STANDIN; from gamebryo/nianimation/BSAnimNoteListener_f6a620.h, whose declarations come from that sibling
 // Arrayf6a790, Functionf6a790, base, size, elemCount: from unmapped/support/FreeFunction_f6a790.h, labelled there
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// item: GUESS(low)
 #pragma once
 
 #include <cstddef>
