@@ -7,8 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x494fc0 BGSProcedureWanderExecState_494fc0::Function494fc0
 // CI hash: 0x494fc0 ?Function494fc0@BGSProcedureWanderExecState_494fc0@@UEAAXXZ
-// PooledState, StatePool, StatePools, GetKind, Give, Get449860, Find461a70: from skyrim/ai/PooledState.h, labelled there
-// BSTSmartPointer, Reset: from bscore/BSTSmartPointer.h, labelled there
+// PooledState, StatePool, StatePools, GetKind, Give, Get449860, Find461a70, BSTSmartPointer, Reset: from skyrim/ai/PooledState.h and bscore/BSTSmartPointer.h, labelled there
 // kind, pool: GUESS(low)
 #include "BGSProcedureWanderExecState_494fc0.h"
 
