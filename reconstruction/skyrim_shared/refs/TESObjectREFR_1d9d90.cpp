@@ -49,9 +49,7 @@ bool TESObjectREFR::sub_1401893D0(TESObjectREFR* a_ref, const BSAnimationGraphEv
             NiAVObject* root = a_ref->Get3D2();
             if (root) {
                 if (IsTaskPoolRequired()) {
-                    // The queue takes any counted object, but the function it is given to is declared with the stand-in
-                    // TaskObject, which has no base in common with NiAVObject; so the call needs the cast.
-                    g_taskQueueInterface->Function6683f0(reinterpret_cast<TaskObject*>(root), nullptr, 0);
+                    g_taskQueueInterface->Function6683f0(root, nullptr, 0);
                 } else if (a_ref->parentCell) {
                     bhkWorld* world = a_ref->parentCell->GetbhkWorld();
                     if (world) {
@@ -90,7 +88,7 @@ void TESObjectREFR::RefreshLight2e7860(bool a_magicLight)
         return;
     }
     // a pair that still holds a light is kept
-    if (extraList.GetLightPair16cfd0() && !extraList.HasEmptyLightPair()) {
+    if (extraList.HasLightPairInUse()) {
         return;
     }
     TESObjectLIGH* light = static_cast<TESObjectLIGH*>(data.objectReference);

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through NiStream_ee3980.h, community headers, symbol tables, sibling source and CrashLogger PDB names).
+// Source exposure: mixed (sibling source; the pinned image listing; bssystem/NiStream_ee3980.h, labelled there).
 // Code origin: this header declares nothing of its own; the stream classes are those of the merged header bssystem/NiStream_ee3980.h, labelled there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStream: from bssystem/NiStream_ee3980.h, labelled there

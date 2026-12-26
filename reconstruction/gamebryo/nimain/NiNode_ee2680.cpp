@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; through NiNode_ee1330.h, community headers, symbol tables, sibling source and CrashLogger PDB names; the image's run-time type information).
+// Source exposure: mixed (community headers; the pinned image listing; gamebryo/nimain/NiNode_ee1330.h, labelled there).
 // Code origin: adapted from pull request 1841 of this repository by TaylorTurnerIT (commit 18b6a0c5b5, closed unmerged; submitted under CC0-1.0) and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xee2680 NiNode::UpdateSelectedDownwardPass
 // CI hash: 0xee2680 ?UpdateSelectedDownwardPass@NiNode@@UEAAXAEAVNiUpdateData@@I@Z
-// Adapted bodies: NiNode::UpdateSelectedDownwardPass, taken over from pull request 1841 and finished; none of them is from a sibling or community source. The helpers they call are those of NiNode_ee1330.h, which names their sources.
+// Adapted bodies: the body of NiNode::UpdateSelectedDownwardPass is taken over from pull request 1841 and finished; no sibling or community source has a part in the body. Its name is that of the community header, as the label in NiNode_ee2680.h says. The helpers it calls are those of NiNode_ee1330.h, which names their sources.
 
 #include "NiNode_ee2680.h"
 

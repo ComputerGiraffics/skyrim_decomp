@@ -6,7 +6,7 @@
 // Adapted bodies: TESObjectREFR::{sub_1401893D0, Function285360, RefreshLight2e7860, GetMagicTarget, Function2f65b0, Function2f6800, GetOwner, Function300640, GetLockData, Function301b00, Function302a40, Function303590, Function6ac8e0}, taken over from pull request 3076 and finished; the order of the owner fallbacks in GetOwner (through pull request 3076) is adapted from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115, and CanBeMagicTarget (through pull request 3076) from the same file, line 49044 (both CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operatornew, the class operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_a_f5.cpp:308 resembles TESObjectREFR::As (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSHandleRefObject, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSTSmallArray, NiPoint3, Function6683f0, BaseFormComponent, BSFixedString, NiPointer::get, TESForm, TESObjectCELL, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, TaskObject, TaskQueueInterface, AutoMemContext, value, BSReadWriteLock, BSWriteLockGuard, Instance, MemoryManager, TESObjectCELL::GetbhkWorld, TESObjectCELL::CellRank, TESForm::AddChange, MemoryManager::Allocate, AsNode, NiNode, NiAVObject, NiObject, z, formFlags: from the headers that the exposure line names, labelled there
+// BSHandleRefObject, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSTSmallArray, NiPoint3, Function6683f0, BaseFormComponent, BSFixedString, NiPointer::get, TESForm, TESObjectCELL, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, TaskQueueInterface, AutoMemContext, value, BSReadWriteLock, BSWriteLockGuard, Instance, MemoryManager, TESObjectCELL::GetbhkWorld, TESObjectCELL::CellRank, TESForm::AddChange, MemoryManager::Allocate, AsNode, NiNode, NiAVObject, NiObject, z, formFlags: from the headers that the exposure line names, labelled there
 // TESObjectREFR, OBJ_REFR, TESBoundObject, TESObjectLIGH, Actor, PlayerCharacter, BGSEncounterZone, ENCOUNTER_ZONE_DATA, BGSLocation, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraData, BaseExtraList, ExtraDataList, ExtraDataType, DoorTeleportData, BSAnimationGraphEvent, MagicTarget, NonActorMagicTarget, TESMagicTargetForm, ActiveEffect, SpellDispelData, BSSimpleList, LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::As, TESObjectREFR::GetCurrentLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -35,8 +35,8 @@
 // g_nullRefHandle219e55c, g_taskQueueInterface, g_disableDoorCollisionUpdate1d9d90, g_nodeName207bcf8, gDefaultEncounterZone, g_handleRecordBase3df240, g_handleRecordBase3df250, PlayerCharacter::singleton: GUESS(low)
 // bhkWorld::Slot25 to bhkWorld::Slot34, bhkWorld::UpdateCollision, AttachToNode3044d0, AttachedObject, AttachedObject::Function1047f70, AttachedObject::IncRefCount, AttachedObject::refCount, ExtraUnkB4, ExtraUnkB4::object: GUESS(low)
 // LightHolder2e7860, LightHolder2e7860::light, LightPair2e7860, LightPair2e7860::first, LightPair2e7860::second, LightPair2e7860::IsEmpty, HandleRecord, HandleRecord::Create, DoorTeleportData::Function304ae0, BaseExtraList::GetByType, BaseExtraList::Add: GUESS(low)
-// ExtraDataList::GetLightPair16cfd0, ExtraDataList::HasEmptyLightPair, ExtraDataList::GetHandleRecord, ExtraDataList::AddHandleRecord, ExtraDataList::CreateHandleRecord, DoorTeleportData::GetLinkedDoor, BGSLocation::GetHorseLocMarker, ExtraDataList::GetLinkedHandles, ExtraDataList::GetLinkedRef165bb0, Actor::Function677370: GUESS(low)
-// CountedObject2f65b0, CountedObject2f65b0::DeleteThis, CountedObject2f65b0::DecRefCount, CountedObject2f65b0::refCount, Member2f65b0, LOADED_REF_DATA::Function2dd640, LOADED_REF_DATA::unk2C, Member2f65b0::unk00, unk04, unk20, TESObjectREFR::unk30, unk90: GUESS(low)
+// ExtraDataList::GetLightPair16cfd0, ExtraDataList::HasLightPair, ExtraDataList::HasEmptyLightPair, ExtraDataList::HasLightPairInUse, ExtraDataList::GetHandleRecord, ExtraDataList::AddHandleRecord, ExtraDataList::CreateHandleRecord, DoorTeleportData::GetLinkedDoor, BGSLocation::GetHorseLocMarker, ExtraDataList::GetLinkedHandles, ExtraDataList::GetLinkedRef165bb0, Actor::Function677370: GUESS(low)
+// CountedObject2f65b0, CountedObject2f65b0::DeleteThis, CountedObject2f65b0::DecRefCount, CountedObject2f65b0::refCount, Member2f65b0, LOADED_REF_DATA::Function2dd640, LOADED_REF_DATA::unk2C, Member2f65b0::unk00, DoorTeleportData::unk04, BGSLocation::unk20, TESObjectREFR::unk30, TESObjectREFR::unk90: GUESS(low)
 // a_actor, a_affectRequesterOnly, a_angleX, a_angleZ, a_arg, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_backgroundLoading, a_biped, a_bit, a_branch, a_cause, a_cell, a_collidable, a_count, a_data, a_delta, a_deltaTime, a_door, a_dropLoc, a_endSceneAction, a_event, a_extra, a_extraList, a_fallback, a_fireNode, a_firstPerson, a_flag, a_flags, a_forceDynamic, a_forceEquip, a_forceGreet, a_forceRec, a_form, a_fromRefr, a_handle, a_item, a_keyword, a_leveledOnly, a_location, a_magicLight, a_moveToRef, a_name, a_node, a_nodeForAnim, a_nodeToTest, a_notEssential, a_obj3D, a_object, a_objectHealth, a_out, a_outPos, a_outRot, a_outWorldOrCell, a_pos, a_position, a_queue3DTasks, a_reason, a_record, a_ref, a_response, a_root, a_rotate, a_scene, a_set, a_size, a_source, a_target, a_template, a_topic, a_trap, a_type, a_unk, a_unk2, a_unused, a_useLightRadius, a_velocity, a_velocityTime, a_warp, a_waterHeight, a_worldSpace, BIPED_OBJECT, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, T, base, cell, context, count, door, doorEvent, equipIndex, formType, found, linked, loaded, lock, locker, marker, moved, noHandle, node, old, owner, rank, record, ref, refr, reset, root, target, teleport, world, zone: GUESS(low) STANDIN; placeholder names
 // FORMTYPE: GUESS(low)
 #pragma once
@@ -307,7 +307,7 @@ public:
     ObjectRefHandle GetLinkedDoor() const { return linkedDoor; }
 
     // Fills the out pointer with the reference on the other side of the door.
-    // noinline: a function of its own at 0x304ae0, which Function300640 (0x300640) calls; not compared here
+    // noinline: the engine keeps this as its own function at 0x304ae0 that its callers call
     __declspec(noinline) void Function304ae0(NiPointer<TESObjectREFR>& a_out)
     {
         BSPointerHandleLookup::Lookup(linkedDoor, a_out);
@@ -342,8 +342,12 @@ public:
     LightHolder2e7860*              GetMagicLightData();
     LightHolder2e7860*              GetLight();
     LightPair2e7860*                GetLightPair16cfd0();
+    // Whether the list has a light pair.
+    bool                            HasLightPair() { return GetLightPair16cfd0() != nullptr; }
     // Whether there is a light pair and neither of its two lights is made.
-    bool                            HasEmptyLightPair() { return GetLightPair16cfd0() && GetLightPair16cfd0()->IsEmpty(); }
+    bool                            HasEmptyLightPair() { return HasLightPair() && GetLightPair16cfd0()->IsEmpty(); }
+    // Whether there is a light pair that still holds a light.
+    bool                            HasLightPairInUse() { return HasLightPair() && !HasEmptyLightPair(); }
     HandleRecord*                   GetHandleRecord() const;
     void                            AddHandleRecord(HandleRecord* a_record);
 

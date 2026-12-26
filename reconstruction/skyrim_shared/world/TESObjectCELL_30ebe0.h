@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; symbol tables; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; names of the meh321 address library database; the pinned image listing; skyrim_shared/forms/TESForm_333dd0.h, labelled there).
 // Code origin: adapted from pull requests 1844 and 3076 of this repository by TaylorTurnerIT and dragonhunter056 (commits 03081aba3e and c1e74067c4, closed unmerged; submitted under CC0-1.0) and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESObjectCELL::GetOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
