@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e878588bd635d00caf7374cdaeccf46e1ea255fca5945f2add1aaa646daa3c25",
+        "object_sha256": "3d47846cd6b11d81d7eab0e48d0fc73a5718ba2cb76c905bb3bf8ff014480d97",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -38,6 +38,7 @@
           "reconstruction/bshavok/hkAabb.h",
           "reconstruction/bshavok/hkArray.h",
           "reconstruction/bshavok/hkContainerHeapAllocator.h",
+          "reconstruction/bshavok/hkHalf.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkReferencedObject.h",
           "reconstruction/bshavok/hkSmallArray.h",
@@ -52,7 +53,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "91c75dd7821a81a40b3315f065b8722c1514a4e7",
+    "base_sha": "5f2f3c50df2b70df14fcb2d2261f2dfa470a715f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -63,7 +64,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "5c33d14cb9a925ac24031eed27a15f4444ff09e2",
+    "head_sha": "dab6c06f1fd0fc589fa5344a4140727514e37ef7",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -76,10 +77,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51921405731,
+    "run_id": 51956122727,
     "rva": "0x1090d30",
     "schema": 2,
-    "source_sha256": "17f6bf015a57c79a8c35b31b53ffdd504dbe37ec49fde2084876aa1dde4c5d59",
+    "source_sha256": "37991eeb1fe088b0da507c160047247e38f8439e47445a81d234641a6de19448",
     "status": "pass",
     "symbols": [
       "?Slot33@bhkUnaryActionClone_1090d30@@UEAAXPEAVbhkSerializable@@AEAUNiCloningProcess@@@Z"
@@ -115,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "d210e17efca91a333d8aee937c7bce54ed1a3fc8bf78c43b592ce64bbd690851",
           "code_sections": 1,
-          "object_sha256": "e878588bd635d00caf7374cdaeccf46e1ea255fca5945f2add1aaa646daa3c25"
+          "object_sha256": "3d47846cd6b11d81d7eab0e48d0fc73a5718ba2cb76c905bb3bf8ff014480d97"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -178,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/bhkUnaryActionClone_1090d30.cpp",
-          "source_revision": "17f6bf015a57c79a8c35b31b53ffdd504dbe37ec49fde2084876aa1dde4c5d59"
+          "source_revision": "37991eeb1fe088b0da507c160047247e38f8439e47445a81d234641a6de19448"
         },
         "symbol_map_sha256": "c1d954f564f1bf96ab2c60854973ed8505875904eb8c86a72e8dfb49553eb163",
         "target": {
@@ -191,7 +192,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/bhkUnaryActionClone_1090d30.cpp",
-    "digest": "17f6bf015a57c79a8c35b31b53ffdd504dbe37ec49fde2084876aa1dde4c5d59",
+    "digest": "37991eeb1fe088b0da507c160047247e38f8439e47445a81d234641a6de19448",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -203,6 +204,7 @@
       "reconstruction/bshavok/hkAabb.h",
       "reconstruction/bshavok/hkArray.h",
       "reconstruction/bshavok/hkContainerHeapAllocator.h",
+      "reconstruction/bshavok/hkHalf.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkReferencedObject.h",
       "reconstruction/bshavok/hkSmallArray.h",
