@@ -41,6 +41,7 @@ class ResponseListWrapper
 {
 public:
     // noexcept: the exception data of the compared copy gives this call no place of its own before the first state.
+    // The callee itself does not show it, and its accepted copy is declared without it.
     void ClearResponseList() noexcept;                    // callee at 0x3f1010, compared as BSShaderProperty::RenderPassArray::Clear, a list with the same layout
     void CopyResponseList(const TESResponse* a_first);  // compared: 0x3f1080
 
