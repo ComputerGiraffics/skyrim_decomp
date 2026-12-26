@@ -7,7 +7,7 @@
 // 0x139acf0 WebSocketSender139ab10::Send139acf0
 #include "WebSocketSender139ab10.h"
 
-// Sends a message with a value of sixteen bytes. Without a connection the completion is told so and the caller gets an empty request.
+// Sends a message with a text. Without a connection the completion is told so and the caller gets an empty request.
 Request139aa40 WebSocketSender139ab10::Send139ab10(std::uint16_t a_kind, std::uint16_t a_code, Value139ab10 a_value, Unk1397980* a_unk, Completion1397980* a_completion)
 {
     SharedLockGuard13052c0 guard(&lock);
