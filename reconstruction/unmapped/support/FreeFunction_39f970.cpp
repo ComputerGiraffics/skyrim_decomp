@@ -1,5 +1,5 @@
-// Source exposure: mixed (body shape from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; bsscript/BSTScatterTableBase_1f3f0.h, bsscript/BSTScatterTableBase_1f400.h, bsscript/BSTScatterTableBase_1f410.h, bsscript/BSTScatterTableBase_1f420.h, bsscript/BSTScatterTableBase_1f430.h, bsscript/BSTScatterTableBase_1f440.h, bsscript/BSTScatterTableBase_1f450.h and bsscript/BSTScatterTableBase_1f460.h, labelled there).
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Source exposure: mixed (body shape from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; bsscript/BSTScatterTableBase_1f3f0.h, bsscript/BSTScatterTableBase_1f400.h, bsscript/BSTScatterTableBase_1f410.h, bsscript/BSTScatterTableBase_1f420.h, bsscript/BSTScatterTableBase_1f430.h, bsscript/BSTScatterTableBase_1f440.h, bsscript/BSTScatterTableBase_1f450.h, bsscript/BSTScatterTableBase_1f460.h and bsscript/BSTScatterTableBase_9bb380.h, labelled there).
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed; the clearing of one table follows BSTScatterTableBase::ClearEachImpl of bsscript/BSTScatterTableBase_9bb380.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x39f970 ClearEightTables_39f970
