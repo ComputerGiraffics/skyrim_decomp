@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: TaskHandle_11f5580 repeats TaskPtr11f3dd0 of the merged skyrim_shared/pathfinding/TaskTable11f3dd0.h (MIT) with the test in operator= the other way round.
+// Adapted bodies: none
 // 0x11f5580 TaskQueue_11f5580::Push
 #include "TaskQueue_11f5580.h"
 

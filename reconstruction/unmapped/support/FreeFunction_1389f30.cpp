@@ -7,14 +7,14 @@
 #include "FreeFunction_1389f30.h"
 
 // The characters of a text and how many there are.
-static inline TextView_1389f30 ViewOf(const JsonText_1389f30& a_json)
+static inline Value139ab10 ViewOf(const JsonText_1389f30& a_json)
 {
     const std::size_t length = a_json.text.length;
-    return TextView_1389f30(a_json.text.Get(), length);
+    return Value139ab10(a_json.text.Get(), length);
 }
 
 // Puts the ID into a text and sends it.
-Request139aa40 SendId_1389f30(Sender_1389f30* a_sender, const Id_1389f30& a_id, void* a_unk1, Unk1397980* a_unk2, Completion1397980* a_completion)
+Request139aa40 SendId_1389f30(WebSocketSender139ab10* a_sender, const Id_1389f30& a_id, void* a_unk1, Unk1397980* a_unk2, Completion1397980* a_completion)
 {
-    return a_sender->Send_139acf0(0, 1, a_unk1, ViewOf(WriteJson_1389c40(a_id)), a_unk2, a_completion);
+    return a_sender->Send139acf0(0, 1, a_unk1, ViewOf(WriteJson_1389c40(a_id)), a_unk2, a_completion);
 }

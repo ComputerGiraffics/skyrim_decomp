@@ -1,27 +1,30 @@
-// Source exposure: mixed (community headers; this project's unit for 0x11f6720; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Source exposure: mixed (community headers and CrashLogger PDB names through the included headers; the pinned image listing).
+// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: MeshEntryPtr_4d1360 and MeshEntryMap_4d1360 repeat TaskPtr11f3dd0 and TaskMap11f3dd0 of the merged skyrim_shared/pathfinding/TaskTable11f3dd0.h (MIT) for another kind of object.
+// Adapted bodies: none
 // 0x4d1360 RemoveObstacle_4d1360
 #include "FreeFunction_4d1360.h"
 
-inline void ObstacleManager_4d1360::RemoveObstacleForMesh(const void* a_mesh)
+namespace
 {
-    AutoMemContext      context(kObstacleMemContext);
-    BSWriteLockGuard    guard(g_obstacleLock31ecc80);
-    MeshEntryPtr_4d1360 entry;
-    if (meshes.Lookup(a_mesh, entry)) {
-        if (TESObjectREFR* const reference = g_formLookup31df208->GetReference_4db7d0(entry.object->owner->formID)) {
-            RemoveObstacleForReference(reference);
-        }
-    }
+constexpr std::uint32_t kObstacleMemContext = 0x4F;  // as in the merged world/NavMeshObstacleManager_4c9920.h
 }
 
-// Ends the obstacle of a mesh that goes away.
-void RemoveObstacle_4d1360(const void*, const MeshHolder_4d1360* a_holder)
+// Ends the obstacle of the placed object that a collision object belongs to.
+void RemoveObstacle_4d1360(const void*, const CollisionHolder_4d1360* a_holder)
 {
-    if (a_holder && a_holder->mesh) {
-        g_obstacleManager21a05a8->RemoveObstacleForMesh(a_holder->mesh);
+    if (a_holder && a_holder->collisionObject) {
+        bhkNiCollisionObject* const      key = a_holder->collisionObject;
+        NavMeshObstacleManager* const    manager = g_obstacleManager21a05a8;
+        AutoMemContext                   context(kObstacleMemContext);
+        BSWriteLockGuard                 guard(g_obstacleLock31ecc80);
+        NiPointer<BSNavmeshObstacleData> obstacle;
+        if (const auto* const entry = manager->ColObjToObstacleMap.Find(key)) {
+            obstacle = entry->second;
+            if (TESObjectREFR* const reference = g_pathing31df208->Function4db7d0(obstacle->referenceObstacles->formID)) {
+                manager->RemoveObstacleForReference(reference);
+            }
+        }
     }
 }

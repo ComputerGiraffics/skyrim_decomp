@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0xead250; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: PrefixPath repeats the body of the merged unit 0xead250 (reconstruction/bscore/FreeFunction_ead250.cpp).
@@ -10,7 +10,7 @@
 
 namespace
 {
-constexpr char kPathSeparator = 0x5C;  // the character between two directories
+constexpr char kPathSeparator = 0x5C;  // the backslash between two directories
 }
 
 // Puts the directory in front of the text. Leaves an empty text when the result does not fit.

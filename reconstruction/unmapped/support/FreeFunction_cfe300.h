@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0xe37a40; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // CompareNoCase_cfe300, a_left, a_right, a_leftLength, ToLower, a_character, right, leftLength, a, b: GUESS(low)
 #pragma once

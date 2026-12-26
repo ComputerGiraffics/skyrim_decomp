@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0xdac1e0; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // Adapted bodies: SizedObject_dad190::Init repeats the three calls of the merged unit 0xdac1e0 (reconstruction/unmapped/support/FreeFunction_dac1e0.cpp).
@@ -10,12 +10,13 @@
 
 namespace
 {
-// What the merged Derived_dac1e0 uses for the same three calls.
+// guess: the number of the built-in prototype, and the type and flags of a member without a value; as the merged Derived_dac1e0 passes them.
 constexpr int          kPrototype = 0x1E;
 constexpr std::uint8_t kUnsetValue = 0xA;
 constexpr std::uint8_t kMemberFlags = 4;
 }
 
+// Gives the object its prototype and its two size members.
 void SizedObject_dad190::Init(Env_dac1e0* a_env)
 {
     StrCtx_dac1e0* const context = &a_env->pscF0;

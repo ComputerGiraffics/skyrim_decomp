@@ -1,6 +1,6 @@
-// Source exposure: mixed (this project's unit for 0x341fd0; the pinned image listing).
+// Source exposure: mixed (community headers; this project's unit for 0x341fd0; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0x341b30 ScriptLocals_341b30::AddAction
@@ -11,14 +11,14 @@
 void ScriptLocals_341b30::AddAction(TESForm* a_form)
 {
     AutoMemContext context(kMemoryContext);
-    if (!actionList) {
+    if (!GetActions()) {
         actionList = new ActionList_341b30;
     }
     if (!FindAction(a_form)) {
         Action_341b30* const action = new Action_341b30;
         action->form = a_form;
         action->flags = 0;
-        actionList->AddHead(action);
+        GetActions()->AddHead(action);
     }
 }
 

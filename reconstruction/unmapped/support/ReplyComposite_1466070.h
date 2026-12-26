@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Reply_1466070, ReplySink_1466070, ReplyComposite_1466070: GUESS(low) STANDIN
-// Take_12dd9e0, a_reply, queue, unk0E0, lastError, isFinished, unk150, reply, sink, move: GUESS(low)
+// Take_12dd9e0, a_reply, unk00, unk0E0, lastError, isFinished, unk150, reply, sink: GUESS(low)
 // bnet, UniquePtr, SequentialComposite130a960, SingleBuffer130a960, Slot03, object, error: from the included headers, labelled there
 #pragma once
 
@@ -15,12 +15,12 @@
 // What becomes of a finished reply.
 class Reply_1466070;
 
-// guess: takes the finished reply; the two words are not known.
+// guess: takes the finished reply. A partial view.
 struct ReplySink_1466070
 {
     void Take_12dd9e0(bnet::UniquePtr<Reply_1466070>&& a_reply);  // callee at 0x12dd9e0
 
-    void* queue;  // 00
+    void* unk00;  // 00
 };
 
 // A composite whose children run one after the other and that hands a reply on at its end.

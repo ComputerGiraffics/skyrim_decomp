@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0xe37a40; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: CompareNoCase_cfe300 repeats the body of the merged unit 0xe37a40 (reconstruction/unmapped/support/FreeFunction_e37a40.cpp) for two texts of the same kind.

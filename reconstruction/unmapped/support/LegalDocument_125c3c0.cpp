@@ -26,7 +26,7 @@ LegalDocument_125c3c0::LegalDocument_125c3c0(const LegalDocument_125c3c0& a_othe
     }
 }
 
-// Takes over the other texts; the last one is dropped when the other one is empty.
+// Copies the other texts; the last one is dropped when the other one is empty.
 LegalDocument_125c3c0& LegalDocument_125c3c0::operator=(const LegalDocument_125c3c0& a_other)
 {
     if (this != &a_other) {

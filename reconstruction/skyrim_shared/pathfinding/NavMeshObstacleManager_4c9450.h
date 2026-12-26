@@ -8,7 +8,7 @@
 // BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: EXE_RTTI; Buffer is a plain name, the classes under it are left out, a partial view
 // NavMeshObstacleManager::ClearAllObstacles, NavMeshObstacleManager::ProcessAllObstacles, NavMeshObstacleManager::UpdateObstacle, ObstacleA, FormIDMap, QueuedRefsToAddA, QueuedRefsToRemoveA, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ObstaclesToRemoveFromUpdateA, ColObjToObstacleMap, QueuedClosedDoorA, QueuedOpenDoorA, QueuedRemovedDoorA, OpenDoorMap, ClosedDoorMap, CurrentNavMeshTaskMap, ProcessedTasks, BackgroundTasks, ObstacleTaskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); matched to the members here by order
 // TESObjectREFR, bhkNiCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
-// g_obstacleManager21a05a8, ReferenceMap, ObstacleMap, TaskMap, ObstacleTask, taskGroup, flag09, formID, a_obstacle, unk08, unk0A, unk0C, unk14, unk190, unk198, unk208, unk210, unk228, unk240: GUESS(low)
+// g_obstacleManager21a05a8, ReferenceMap, ObstacleMap, TaskMap, ObstacleTask, taskGroup, flag09, formID, referenceObstacles, RemoveObstacleForReference, a_reference, a_obstacle, unk08, unk0A, unk0C, unk14, unk190, unk198, unk208, unk210, unk228, unk240: GUESS(low)
 // BSTHashMap, BSTScatterTable: from bscore/BSTHashMap_3dad50.h; BSTArray: from bscore/BSTArray.h; BSTEventSink: from bscore/BSTEventSink.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; labelled there
 #pragma once
 
@@ -26,9 +26,13 @@ class TESObjectREFR;
 class bhkNiCollisionObject;
 struct CellAttachDetachEvent;
 
-// One obstacle on a navmesh.
+class BSNavmeshReferenceObstacleArray;
+
+// One obstacle on a navmesh. A partial view.
 class BSNavmeshObstacleData : public NiRefObject
 {
+public:
+    BSNavmeshReferenceObstacleArray* referenceObstacles;  // 10; the obstacles of the placed object that made this one
 };
 
 // noinline: own body at 0x4d2d60 (merged unit Obj4d2d60), which 0x4c8fd0 calls
@@ -96,6 +100,7 @@ public:
 
     void ClearAllObstacles();                                           // callee at 0x4c9450
     void ProcessAllObstacles();                                         // 0x4cb4e0
+    void RemoveObstacleForReference(TESObjectREFR* a_reference);        // callee at 0x4c9730
     void UpdateObstacle(NiPointer<BSNavmeshObstacleData>& a_obstacle);  // callee at 0x4cdfb0
 
     std::uint8_t                               unk08;                         // 008

@@ -1,9 +1,9 @@
 // Source exposure: mixed (this project's unit for 0x14caf90; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TaskHandle_11f5580, QueuedTask_11f5580, TaskQueue_11f5580: GUESS(low) STANDIN
-// object, a_other, old, added, number, task, Push, a_task, unk00, lock, tasks, guard: GUESS(low)
-// BSSpinLock, BSSpinLockGuard, BSTArray, BSTArrayHeapAllocator, Task11f3dd0, IncRef, DecRef, Add: from the included headers, labelled there
+// QueuedTask_11f5580, TaskQueue_11f5580: GUESS(low) STANDIN
+// a_other, number, task, Push, a_task, unk00, lock, tasks, guard: GUESS(low)
+// BSSpinLock, BSSpinLockGuard, BSTArray, BSTArrayHeapAllocator, TaskPtr11f3dd0, IncRef, DecRef, Add: from the included headers, labelled there
 #pragma once
 
 #include "bsscript/VirtualMachine_14caf90.h"
@@ -12,50 +12,18 @@
 #include <cstddef>
 #include <cstdint>
 
-// Holds a reference to a task.
-class TaskHandle_11f5580
-{
-public:
-    TaskHandle_11f5580() : object(nullptr) {}
-
-    ~TaskHandle_11f5580()
-    {
-        if (object) {
-            object->DecRef();
-        }
-    }
-
-    // Takes a reference to the other task and drops the one held before.
-    TaskHandle_11f5580& operator=(const TaskHandle_11f5580& a_other)
-    {
-        if (a_other.object != object) {
-            Task11f3dd0* const old = object;
-            Task11f3dd0* const added = a_other.object;
-            if (added) {
-                added->IncRef();
-            }
-            object = added;
-            if (old) {
-                old->DecRef();
-            }
-        }
-        return *this;
-    }
-
-    Task11f3dd0* object;  // 00
-};
-
 // guess: a task with a number.
 struct QueuedTask_11f5580
 {
+    // Assigns the task, since the merged pointer declares no copy constructor.
     QueuedTask_11f5580(const QueuedTask_11f5580& a_other)
     {
         number = a_other.number;
         task = a_other.task;
     }
 
-    std::uint32_t      number;  // 00
-    TaskHandle_11f5580 task;    // 08
+    std::uint32_t  number;  // 00
+    TaskPtr11f3dd0 task;    // 08
 };
 static_assert(sizeof(QueuedTask_11f5580) == 0x10, "queued task size");
 

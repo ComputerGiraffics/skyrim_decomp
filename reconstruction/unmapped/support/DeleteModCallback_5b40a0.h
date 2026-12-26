@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0x5b5470; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DeleteModCallback_5b40a0: GUESS(low) STANDIN
 // a_entry, entry, a_memory, a_size, g_bodyText20ae828, ConfirmDelete_5b40a0, data: GUESS(low)
@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <new>
 
-// Runs when the user confirms that a mod is to be deleted. It keeps the menu entry of the mod.
+// guess: runs when the user confirms that a mod is to be deleted. It keeps the menu entry of the mod.
 class DeleteModCallback_5b40a0 : public MessageCallback_5b5470
 {
 public:

@@ -6,7 +6,7 @@
 // 0x1466070 ReplyComposite_1466070::Slot03
 #include "ReplyComposite_1466070.h"
 
-// Updates the children; once all is done, the reply goes on with the error of this job.
+// Updates the children. Once all is done, notes the error of this job and hands the reply on.
 void ReplyComposite_1466070::Slot03()
 {
     SequentialComposite130a960<SingleBuffer130a960>::Slot03();

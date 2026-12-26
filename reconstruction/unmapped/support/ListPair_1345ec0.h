@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0x1334e60; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ItemList_1345ec0, ListPair_1345ec0: GUESS(low) STANDIN
 // Room, a_other, heap, count, Assign, clear, empty, i, room, objects, numbers: GUESS(low)

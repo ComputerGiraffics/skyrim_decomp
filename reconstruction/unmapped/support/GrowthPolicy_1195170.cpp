@@ -6,11 +6,11 @@
 // 0x1195170 GrowthPolicy_1195170::GetNextSize
 #include "GrowthPolicy_1195170.h"
 
-// A sixteenth of what is in use, as a power of two between the granularity and four times that.
+// guess: a sixteenth of what is in use, the footprint without the free units and the reserve, as a power of two between the granularity and four times that.
 std::size_t GrowthPolicy_1195170::GetNextSize() const
 {
     if (canGrow) {
-        std::size_t size = (footprint - (usedUnits << unitShift) - reserved + 16) / 16;
+        std::size_t size = (footprint - (freeUnits << unitShift) - reserved + 16) / 16;
         size = (size + granularity - 1) / granularity * granularity;
         size = std::size_t(1) << Scaleform::UpperBit(size);
         if (size < granularity) {

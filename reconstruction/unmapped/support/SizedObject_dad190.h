@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0xdac1e0; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SizedObject_dad190: GUESS(low) STANDIN
 // Init, a_env, kPrototype, kUnsetValue, kMemberFlags, context: GUESS(low)

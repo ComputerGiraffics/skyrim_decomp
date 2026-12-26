@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0xead250; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GetBaseDirectory_ead8a0, kPathSeparator, a_text, a_textSize, MakeFullPath_ead360, PrefixPath, a_directory, directoryLength, addSeparator, textLength, total, buffer, bufferLength, directory: GUESS(low)
 // kSeparator_ead250, NormalizePath_ead250: from the included headers, labelled there

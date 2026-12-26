@@ -6,6 +6,8 @@
 // 0x1396520 Owner_1396520::HandleReply
 #include "Owner_1396520.h"
 
+#include <utility>
+
 // Hands the reply on while the context still exists.
 static inline void ProcessReply(Owner_1396520* a_owner, ReplyParams1390170 a_reply)
 {
@@ -15,7 +17,8 @@ static inline void ProcessReply(Owner_1396520* a_owner, ReplyParams1390170 a_rep
     }
 }
 
+// Moves the reply out of the caller and passes it on.
 void Owner_1396520::HandleReply(ReplyParams1390170&& a_reply)
 {
-    ProcessReply(this, static_cast<ReplyParams1390170&&>(a_reply));
+    ProcessReply(this, std::move(a_reply));
 }

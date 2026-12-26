@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0xbeb640; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: HighestFirstHeap_beb8e0::SiftUp repeats the frame of SiftDown in the merged bscore/BinaryHeap9f1520.cpp (CC0-1.0) for the other direction.

@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0x5b5470; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CloseManagerCallback_5b70d0, LoadOrder_32049c0: GUESS(low) STANDIN
 // g_loadOrder32049c0, HasChanged_5f3cf0, a_order, a_what, g_bodyText20ae858, g_method18f4a00, RequestClose_5b70d0, kLoadOrderChange, data: GUESS(low)
@@ -11,7 +11,7 @@
 
 #include <cstdint>
 
-// Runs when the user confirms that the mod manager is to be closed.
+// guess: runs when the user confirms that the mod manager is to be closed.
 class CloseManagerCallback_5b70d0 : public MessageCallback_5b5470
 {
 public:

@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0x5b5470; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: the message box is filled in as in the merged unit 0x5b5470 (reconstruction/unmapped/support/FreeFunction_5b5470.cpp, MIT).

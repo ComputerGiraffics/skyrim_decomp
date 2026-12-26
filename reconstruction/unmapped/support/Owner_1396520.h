@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Connection_1308a40, Context_1396520, Owner_1396520: GUESS(low) STANDIN
-// unk00, unk08, unk10, parent, GetConnection_1308a40, a_parent, Forward_1397b40, a_connection, a_reply, HandleReply, weak_ptr, context, ProcessReply, a_owner, shared_ptr, locked, lock: GUESS(low)
+// unk00, unk08, unk10, parent, GetConnection_1308a40, a_parent, Forward_1397b40, a_connection, a_reply, HandleReply, context, ProcessReply, a_owner, locked: GUESS(low)
 // ReplyParams1390170: from the included headers, labelled there
 #pragma once
 

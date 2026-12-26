@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0xbeb640; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // HighestFirstHeap_beb8e0: GUESS(low) STANDIN
 // SiftUp, a_index, item, start, parent: GUESS(low)

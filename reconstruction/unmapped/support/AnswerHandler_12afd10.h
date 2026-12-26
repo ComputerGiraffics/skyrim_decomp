@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0x12caf20; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Answer_12afd10, AnswerReply_12afd10, AnswerHandler_12afd10: GUESS(low) STANDIN
 // unk00, unk78, AnswerCallback_12afd10, AnswerRequest_12afd10, AnswerParams_12afd10, a_params, a_reply, received, found, request, error, value, AnswerFunction_12afd10, AnswerCallable_12afd10: GUESS(low)
