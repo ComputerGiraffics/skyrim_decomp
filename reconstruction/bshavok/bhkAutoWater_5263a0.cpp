@@ -1,0 +1,32 @@
+// Source exposure: mixed (2013 map names; run-time type information; community headers; CrashLogger PDB names and layouts through BSTArray_ce0cb0.h; sibling decompilation code through AutoMemContext.h; names from a sibling symbol file through bhkAabbPhantom_1083610.h; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the steps are those of the merged bhkAutoWater::Unk_2E (bshavok/bhkAutoWater_526540.cpp).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x5263a0 BGSWaterCollisionManager::bhkAutoWater::bhkAutoWater
+// CI hash: 0x5263a0 ??0bhkAutoWater@BGSWaterCollisionManager@@QEAA@PEAUbhkCinfo@@@Z
+// kWaterFilter, context, info, box: GUESS(low)
+// Adapted bodies: none
+#include "bhkAutoWater_5263a0.h"
+
+namespace
+{
+    // The whole collision filter of water; its low seven bits are the layer.
+    constexpr std::uint32_t kWaterFilter = 0x2000B;
+}
+
+inline void BGSWaterCollisionManager::bhkAutoWater::Build(bhkCinfo* a_cinfo)
+{
+    AutoMemContext context(kPhantomMemoryContext);
+
+    const bhkAabbPhantomCinfo* info = reinterpret_cast<const bhkAabbPhantomCinfo*>(a_cinfo);
+    bshkAutoWater*             box = new bshkAutoWater(info->aabb, kWaterFilter);
+    SetReferencedObject(box);
+    box->removeReference();
+    Unk_31(a_cinfo);
+}
+
+// Builds the wrapper and its Havok box from the settings.
+BGSWaterCollisionManager::bhkAutoWater::bhkAutoWater(bhkCinfo* a_cinfo)
+{
+    Build(a_cinfo);
+}

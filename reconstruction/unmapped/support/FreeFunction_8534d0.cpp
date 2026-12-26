@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: WriteLockGuard_8534d0 follows BSWriteLockGuard in bscore/BSReadWriteLock.h (after CommonLibSSE-NG, MIT).
 // 0x8534d0 Function8534d0
+// 0x853180 Function853180
 #include "FreeFunction_8534d0.h"
 
 // Clears the given bit in the flags stored for the source, if it is set, while holding the write lock.
@@ -21,5 +22,18 @@ void Function8534d0(FlagOwner_8534d0* a_owner, HandleSource_8534d0* a_source, co
         const std::uint64_t newFlags = oldFlags & ~mask;
         PreviousValue_8534d0 previous;
         a_owner->state20->map08.SetAt(handle, newFlags, previous);
+    }
+}
+
+// Makes sure, while holding the write lock, that the source has an entry; a new one starts without flags.
+void Function853180(FlagOwner_8534d0* a_owner, HandleSource_8534d0* a_source)
+{
+    WriteLockGuard_8534d0 guard(a_owner->lock18);
+    Handle_8534d0 handle;
+    GetHandle_8534d0(handle, a_source);
+    if (!a_owner->state20->map08.Find(handle)) {
+        const std::uint64_t noFlags = 0;
+        PreviousValue_8534d0 previous;
+        a_owner->state20->map08.SetAt(handle, noFlags, previous);
     }
 }
