@@ -88,6 +88,8 @@ public:
 static_assert(sizeof(GASObject) == 0x68, "GASObject size");
 
 // The script object that the objects of the filter classes (blur, glow, drop shadow and so on) share.
+// The merged constructors unmapped/support/FreeFunction_de1d90.h and FreeFunction_de5090.h call this one through
+// stand-ins that leave out the members and give the parameters other types.
 class GASBitmapFilterObject : public GASObject
 {
 public:
@@ -98,3 +100,5 @@ public:
     std::uint32_t               unk6C;   // 6C
     GRenderer::BlurFilterParams params;  // 70
 };
+static_assert(offsetof(GASBitmapFilterObject, params) == 0x70, "GASBitmapFilterObject::params offset");
+static_assert(sizeof(GASBitmapFilterObject) == 0xB8, "GASBitmapFilterObject size");

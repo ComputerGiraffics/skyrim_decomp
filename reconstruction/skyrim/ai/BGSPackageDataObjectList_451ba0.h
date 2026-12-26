@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPackageDataObjectList: EXE_RTTI
 // BGSPackageDataObjectList::unk10, BGSPackageDataObjectList::items, BGSPackageDataObjectList::radius: GUESS(low)
-// AllocateLocation, a_context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AllocateLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged ObjectListItem_450e00.h
+// a_context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as there
 // ObjectListItem, AIWorldLocationContext, IAIWorldLocation, IAIWorldLocationHandle, IPackageData: declared in the included headers, labelled there
 // BSTArray: declared in the included header, labelled there
 #pragma once

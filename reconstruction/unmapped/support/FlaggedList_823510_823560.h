@@ -7,7 +7,8 @@
 
 #include "FlaggedList_823510.h"
 
-// The first item that has one of the given flags, or null.
+// The first item that has one of the given flags, or null. The same search as FlaggedList_823510::FindByFlags, which the
+// merged unit compiles as a function of its own; the function compared here has the search in its own body.
 inline FlaggedItem_823510* FirstWithFlags823560(const FlaggedList_823510& a_list, std::uint32_t a_flags)
 {
     if ((a_list.allFlags & a_flags) == 0) {

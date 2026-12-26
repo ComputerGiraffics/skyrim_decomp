@@ -53,9 +53,9 @@ void updateClassVersion1Inplace(hkClass* a_class, hkClassFlagMap& a_flags)
         ClearVtableMark(top, hasVtableOffset);
 
         for (int i = 0; i < a_class->getNumDeclaredMembers(); ++i) {
-            const hkClassMember& member = a_class->getDeclaredMember(i);
-            if (member.m_class != nullptr) {
-                updateClassVersion1Inplace(const_cast<hkClass*>(member.getClass()), a_flags);
+            const hkClassMember* member = a_class->getDeclaredMember(i);
+            if (member->m_class != nullptr) {
+                updateClassVersion1Inplace(const_cast<hkClass*>(member->getClass()), a_flags);
             }
         }
 

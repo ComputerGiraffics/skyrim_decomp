@@ -11,6 +11,8 @@
 #include "bsscript/BSTScatterTable_7c8140.h"
 
 // The table inside a box: from a key to a pair of counted objects.
+// The merged unmapped/support/BoxScatterTable_9b7100.h has this destructor as one of its BoxScatterTable; the class here
+// stays on the table of BSTScatterTable_7c8140.h, whose KillTable this unit compares.
 class InnerTable9b7100 : public BSTScatterTable_7c8140<std::uint64_t, BoxPointer<Box9b7330>>
 {
 public:

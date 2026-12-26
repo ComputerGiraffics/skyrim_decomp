@@ -9,6 +9,8 @@
 // kMaxLength, kBufferSize, start, end, at, i, number: GUESS(low)
 #include "hkFloatParseUtil_cc1c30.h"
 
+#include <cstring>
+
 // Reads a number, or one of the special texts that hold a number sign.
 hkResult hkFloatParseUtil::parseFloat(const hkSubString& a_text, float& a_value)
 {
@@ -25,7 +27,7 @@ hkResult hkFloatParseUtil::parseFloat(const hkSubString& a_text, float& a_value)
             // One of the texts for infinity or not-a-number, which has its exact bits in a table.
             for (int i = 0; i < kSpecialFloatCount; ++i) {
                 if (a_text == g_specialFloatTexts[i]) {
-                    reinterpret_cast<int&>(a_value) = g_specialFloatBits[i];
+                    std::memcpy(&a_value, &g_specialFloatBits[i], sizeof(a_value));
                     return HK_SUCCESS;
                 }
             }

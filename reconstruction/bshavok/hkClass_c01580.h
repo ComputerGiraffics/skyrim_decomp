@@ -39,4 +39,6 @@ struct UpdatedClasses
 };
 
 // Brings the description of a class, of its parents and of its members' classes from version 1 to the next one.
+// The merged caller, unmapped/support/FreeFunction_c01480.cpp, also passes the version number. This body never reads a
+// third argument and its call to itself sets none, so none is declared here.
 void updateClassVersion1Inplace(hkClass* a_class, hkClassFlagMap& a_flags);  // compared: 0xc01580

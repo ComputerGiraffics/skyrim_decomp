@@ -11,6 +11,8 @@
 #include <cstdint>
 
 // A hash map with open addressing that keeps the hash of each key. Its capacity is a power of two.
+// A partial view of the map in the merged FreeFunction_ab59d0.h: the operations object behind the counts (10) is left
+// out. The counts are signed here, because this function extends the mask with its sign.
 class hkCachedHashMap
 {
 public:
@@ -31,4 +33,3 @@ private:
     std::int32_t m_numElems;  // 08
     std::int32_t m_hashMod;   // 0C; the capacity less one
 };
-static_assert(sizeof(hkCachedHashMap) == 0x10, "hkCachedHashMap size");

@@ -56,7 +56,7 @@ public:
 
     const hkClass*       getParent() const;                          // callee at 0xab16e0
     const hkClassMember* getMemberByName(const char* a_name) const;  // callee at 0xab1a50
-    const hkClassMember& getDeclaredMember(int a_index) const;       // callee at 0xab1b80
+    const hkClassMember* getDeclaredMember(int a_index) const;       // callee at 0xab1b80
     int                  getNumDeclaredMembers() const;              // callee at 0xab1ca0
 
     const char*               m_name;                      // 00

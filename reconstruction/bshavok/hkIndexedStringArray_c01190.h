@@ -12,6 +12,8 @@
 #include "hkStringPtr_aa7850.h"
 
 // Finds the position of a text.
+// A partial view of the map in the merged FreeFunction_ab59d0.h: the operations object behind the counts (10) is left
+// out. The counts are signed as in hkCachedHashMap_abf820.h.
 class hkStringIndexMap
 {
 public:

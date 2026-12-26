@@ -26,6 +26,7 @@ struct hkMemoryRouter
 static_assert(sizeof(hkMemoryRouter) == 0x78, "hkMemoryRouter size");
 
 // Bytes written one after the other into blocks of one size.
+// The merged unmapped/support/hkMemoryTrack_ab6360.h has the same object under a name with its address.
 class hkMemoryTrack
 {
 public:

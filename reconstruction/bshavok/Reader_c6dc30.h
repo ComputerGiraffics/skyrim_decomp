@@ -14,12 +14,15 @@
 #include "hkSubString.h"
 #include "hkXmlStreamParser_cc0c90.h"
 
+class hkDataObject;
 class hkDataWorld;
 
 extern const char g_rootObjectName[];    // data at 0x1a18eb8
 extern const char g_emptyText19bfc31[];  // data at 0x19bfc31, the empty string
 
 // Reads the objects of a tagged XML file into a data world.
+// The merged hkXmlTagfileReader_c6d8f0.h has the same object as XmlTagfileParser, a stand-in that derives from its own
+// partial hkXmlStreamParser. Here the parser is a member, as in the sibling, and has its full declaration.
 class Reader
 {
 public:
@@ -37,7 +40,7 @@ private:
     hkXmlBuffer10        m_cachedTexts;     // 0E8
     hkHeapArray<const void*> unk100;            // 100
     hkXmlBuffer10        unk110;            // 110
-    hkHeapArray<const void*> unk128;            // 128
+    hkHeapArray<hkDataObject> unk128;           // 128
     const char*          m_rootObjectName;  // 138
 };
 static_assert(sizeof(Reader) == 0x140, "Reader size");
