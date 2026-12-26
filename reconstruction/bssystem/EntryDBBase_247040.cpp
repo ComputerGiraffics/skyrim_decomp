@@ -1,10 +1,10 @@
-// Source exposure: mixed (the executable's run-time type information; community headers; the pinned image listing; CrashLogger PDB names; the sibling parts of the included NiPointer.h are used for its destructor).
+// Source exposure: mixed (the executable's run-time type information; community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the body is the one of 0x51ffe0 (reconstruction/bssystem/EntryDBBase_51ffe0.cpp) with another data type.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x247040 BSResource::EntryDBBase<LipSynchAnimDB>::ReleaseEntry
 // CI hash: 0x247040 ?ReleaseEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVLipSynchAnim@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@2@I@Z
-// Adapted bodies: ReleaseEntry repeats the body for 0x51ffe0 (reconstruction/bssystem/EntryDBBase_51ffe0.cpp) over another database.
-// result, LipBase: GUESS(low)
+// Adapted bodies: ReleaseEntry repeats the body for 0x51ffe0 (reconstruction/bssystem/EntryDBBase_51ffe0.cpp) over another database. ReleaseData, from Obj2426d0::Function2426d0 (unmapped/support/Obj2426d0.cpp).
+// ReleaseData, result, LipBase: GUESS(low)
 #include "EntryDBBase_247040.h"
 
 using LipBase = BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>>;

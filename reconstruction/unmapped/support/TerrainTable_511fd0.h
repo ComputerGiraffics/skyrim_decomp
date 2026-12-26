@@ -1,7 +1,7 @@
 // Source exposure: mixed (image RTTI; CrashLogger PDB names; the pinned image listing; community declarations; the sibling parts of the included NiPointer.h).
 // Code origin: original reconstruction from the pinned image listing; the walk follows Member110::ForEach5061d0 of reconstruction/unmapped/support/Member110_5061d0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TerrainTable, ForEach511fd0, FlagVisitor511fd0, TerrainEntry511fd0, TerrainMesh511fd0, table, tableSize, ctrl, value, unk00, unk0C, unk10, chunk, kReaderMask, kStateMask, kLoaded, kFailed, kShaderFlag55, HasFinishedEntry, g_tombstone20b3360, a_visitor, a_index, TerrainHandle511fd0, Chunk, Hold, a_entry, a_other, a_handle: GUESS(low)
+// TerrainTable, ForEach511fd0, FlagVisitor511fd0, SetChunkFlag511fd0, TerrainEntry511fd0, TerrainMesh511fd0, table, tableSize, ctrl, value, unk00, unk0C, unk10, chunk, kReaderMask, kStateMask, kLoaded, kFailed, kShaderFlag55, HasFinishedEntry, g_tombstone20b3360, a_visitor, a_index, TerrainHandle511fd0, Chunk, Hold, a_entry, a_other, a_handle: GUESS(low)
 // BGSTerrainChunk, mesh, shaderProperty: GUESS(low) STANDIN; the merged BGSTerrainChunk_5113c0.h leaves out the member at 0x08
 // BSShaderProperty, SetFlags, a_flag, a_set: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueuedTaskEntry51c340, QueuedTaskHandle51c340: from BGSQueuedTerrainDowngrade_51c340.h, labelled there
@@ -48,7 +48,7 @@ public:
 };
 static_assert(offsetof(TerrainEntry511fd0, chunk) == 0x28, "TerrainEntry511fd0::chunk offset");
 
-// Marks a slot of the table whose entry was removed.
+// Marks a slot of the table whose entry was removed; g_removedEntry20b3360 in the merged BGSTerrainManager_511680.h.
 extern std::uint32_t g_tombstone20b3360;
 
 
@@ -66,27 +66,28 @@ public:
     BGSTerrainChunk* Chunk() const { return static_cast<const TerrainEntry511fd0*>(entry)->chunk; }
 };
 
+// Sets or clears the flag in the shader property of the mesh of the held entry's chunk.
+inline void SetChunkFlag511fd0(const TerrainHandle511fd0& a_handle, const bool& a_set)
+{
+    BGSTerrainChunk* chunk = a_handle.Chunk();
+    if (chunk) {
+        BSShaderProperty* property = chunk->mesh->shaderProperty;
+        if (property) {
+            property->SetFlags(kShaderFlag55, a_set);
+        }
+    }
+}
+
 // What the walk gets: a reference to the new value of the flag.
 struct FlagVisitor511fd0
 {
-    // Sets or clears the flag in the shader property of the mesh of the held entry's chunk.
-    void operator()(const TerrainHandle511fd0& a_handle) const
-    {
-        // refers to the flag of the caller
-        const bool&      flag = value;
-        BGSTerrainChunk* chunk = a_handle.Chunk();
-        if (chunk) {
-            BSShaderProperty* property = chunk->mesh->shaderProperty;
-            if (property) {
-                property->SetFlags(kShaderFlag55, flag);
-            }
-        }
-    }
+    void operator()(const TerrainHandle511fd0& a_handle) const { SetChunkFlag511fd0(a_handle, value); }
 
     const bool& value;  // 00
 };
 
-// The hash table of the terrain's entries, behind a reader count. FreeFunction_511630.h names it Sub_511630 and the function Push.
+// The hash table of the terrain's entries, behind a reader count. The merged skyrim_shared/world/BGSTerrainManager_511680.h has the same table
+// at 0x110 of its database, as entries, size and lock; its walk holds the entry in a local handle, and this one hands the handle to the visitor. FreeFunction_511630.h names it Sub_511630 and the function Push.
 class TerrainTable
 {
 public:

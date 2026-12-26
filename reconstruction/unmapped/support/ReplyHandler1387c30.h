@@ -44,6 +44,7 @@ struct ReplyHandler1387c30
     // the quiet one. Clears the flag in all cases.
     void operator()(const Reply1387c30& a_reply) const
     {
+        // the number of the error, kept from before the owner is asked
         const std::uint64_t error = reinterpret_cast<std::uint64_t>(a_reply.error);
         const bool isStored = Function1308e90(owner);
         if (!a_reply.error) {

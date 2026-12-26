@@ -15,7 +15,7 @@ void Owner10b4d10::Reset(bool a_reset)
     if (a_reset && held) {
         Arrays10b4d10* const old = held;
         old->~Arrays10b4d10();
-        GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Deallocate(old);
+        GetThreadScrapHeap(&MemoryManager::Instance(), nullptr)->Deallocate(old);
         held = nullptr;
     }
 }

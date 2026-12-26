@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community headers; the pinned image listing; CrashLogger PDB names; the sibling parts of the included NiPointer.h are used for its destructor).
+// Source exposure: mixed (the executable's run-time type information; community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the body is the one of 0x51ffe0 (reconstruction/bssystem/EntryDBBase_51ffe0.cpp) with another data type.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EntryDBBase: EXE_RTTI STANDIN; declared in EntryDB_246390.h
@@ -11,7 +11,7 @@
 #include "EntryDB_246390.h"
 #include "../unmapped/support/Obj2426d0.h"
 
-// The lip movement of a spoken line. A partial view: only the count that keeps it loaded.
+// The lip movement of a spoken line. A partial view: only the count that keeps it loaded; the merged LipSynchAnim_244430.h has other members.
 class LipSynchAnim
 {
 public:

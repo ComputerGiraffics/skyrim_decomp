@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community headers; the pinned image listing; CrashLogger PDB names and community declarations through hkbNode.h; the sibling parts of the included NiPointer.h are used for its destructor).
+// Source exposure: mixed (the executable's run-time type information; community headers; the pinned image listing; CrashLogger PDB names and community declarations through hkbNode.h).
 // Code origin: original reconstruction from the pinned image listing; the body is the one of 0x51ffe0 (reconstruction/bssystem/EntryDBBase_51ffe0.cpp) with another data type.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xbc87e0 BSResource::EntryDBBase<BShkbHkxDB>::ReleaseEntry

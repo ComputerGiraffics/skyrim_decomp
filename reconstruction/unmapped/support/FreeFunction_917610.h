@@ -87,7 +87,7 @@ static_assert(sizeof(GFxValue_917610) == 0x18, "GFxValue_917610 size");
 struct ItemCard_917610
 {
     void SetForm(void* a_item);                  // callee at 0x948740
-    void SetEntry(void* a_entry, bool a_flag);  // callee at 0x9472c0, matched as ItemCard::Function9472c0 of skyrim/interface/BarterMenu_9013c0.h; guess: fills the card from an inventory entry
+    void SetEntry(void* a_entry, bool a_flag);  // callee at 0x9472c0, declared as ItemCard::Function9472c0 in skyrim/interface/BarterMenu_9013c0.h; guess: fills the card from an inventory entry
 
     GFxValue_917610 obj00;  // 00
 };

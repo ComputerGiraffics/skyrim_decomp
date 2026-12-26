@@ -41,6 +41,6 @@ void Function14842d0(Owner_14842d0* owner)
     }
     if (owner->isWaiting1250 && owner->task1240.Get()) {
         owner->unk198 = owner->error08;
-        Push_12dd9e0(&owner->queue1238, Task_14842d0(static_cast<Task_14842d0&&>(owner->task1240)));
+        Push_12dd9e0(&owner->queue1238, std::move(owner->task1240));
     }
 }

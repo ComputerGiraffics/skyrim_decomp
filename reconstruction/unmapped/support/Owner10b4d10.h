@@ -1,7 +1,7 @@
 // Source exposure: mixed (this project's units for 0x1069160 and 0x10af5e0; the pinned image listing; through AutoMemContext.h and MemoryManager.h, community headers, FO4 PDB hints and sibling sources).
 // Code origin: original reconstruction from the pinned image listing; the array follows ItemArray of Owner1069160.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Owner10b4d10, Reset, Arrays10b4d10, first, second, held, unk00, a_reset, kHeapContext, a_memory, a_manager, a_reserved: GUESS(low)
+// Owner10b4d10, Reset, Arrays10b4d10, first, second, held, unk00, a_reset, kHeapContext, a_memory, a_manager, a_name: GUESS(low)
 // ScrapHeap, Deallocate, GetThreadScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -17,7 +17,7 @@ public:
     void Deallocate(void* a_memory);  // callee at 0xcdfc60
 };
 
-ScrapHeap* GetThreadScrapHeap(MemoryManager* a_manager, std::uint32_t a_reserved);  // callee at 0xcdd7e0
+ScrapHeap* GetThreadScrapHeap(MemoryManager* a_manager, const char* a_name);  // callee at 0xcdd7e0; the parameters as in ThreadScrapHeap_cdd7e0.h
 
 // Two arrays that live on the scratch heap.
 struct Arrays10b4d10

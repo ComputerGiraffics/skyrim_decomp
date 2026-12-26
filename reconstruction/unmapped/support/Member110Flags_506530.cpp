@@ -5,8 +5,20 @@
 // 0x506530 Member110Flags::ForEach506530
 // CI hash: 0x506530 ?ForEach506530@Member110Flags@@QEAAXAEAUFlagVisitor506530@@@Z
 // Adapted bodies: ForEach506530, from Member110::ForEach5061d0 (unmapped/support/Member110_5061d0.cpp).
-// current, expected, index, entry, handle, child, property: GUESS(low)
+// SetBlockFlag506530, a_entry, a_set, shape, current, expected, index, entry, handle, child, property: GUESS(low)
 #include "Member110Flags_506530.h"
+
+// Sets or clears the flag in the shader property of every mesh of an entry's block.
+inline void SetBlockFlag506530(const BlockEntry506030* a_entry, const bool& a_set)
+{
+    for (std::uint32_t child = 0; child < a_entry->block->rootNode->childCount; ++child) {
+        const BSTriShape* shape = static_cast<const BSTriShape*>(MeshAt(a_entry->block, child)->AsGeometry());
+        BSShaderProperty* property = reinterpret_cast<BSShaderProperty*>(shape->properties[1]);
+        if (property) {
+            property->SetFlags(kShaderFlag55, a_set);
+        }
+    }
+}
 
 // Holds the table as a reader, skips empty and removed slots and entries that are neither loaded nor failed, and
 // holds each remaining entry while it sets or clears one flag in the shader property of every mesh of its block.
@@ -29,15 +41,7 @@ void Member110Flags::ForEach506530(FlagVisitor506530& a_visitor)
         _InterlockedIncrement(&entry->state);
         QueuedTaskHandle51b280 handle;
         handle.entry = entry;
-        // refers to the flag of the caller, which is read again for every mesh
-        const bool& value = a_visitor.value;
-        for (std::uint32_t child = 0; child < entry->block->rootNode->childCount; ++child) {
-            const BSTriShape* shape = static_cast<const BSTriShape*>(MeshAt(entry->block, child)->AsGeometry());
-            BSShaderProperty* property = reinterpret_cast<BSShaderProperty*>(shape->properties[1]);
-            if (property) {
-                property->SetFlags(kShaderFlag55, value);
-            }
-        }
+        SetBlockFlag506530(entry, a_visitor.value);
     }
 
     // the reader count is shared between threads

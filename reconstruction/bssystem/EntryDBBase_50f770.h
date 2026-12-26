@@ -53,7 +53,7 @@ struct TableB50f770
     std::uint64_t unk00[6];  // 00
 };
 
-// The distant trees of one block of cells. A partial view: only what its destructor uses is declared.
+// The distant trees of one block of cells. A partial view: only what its destructor uses is declared. The merged BGSDistantTreeBlock_50abd0.h and its siblings have other parts.
 class BGSDistantTreeBlock
 {
 public:
