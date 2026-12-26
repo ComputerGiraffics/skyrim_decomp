@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/16a43c7e728a6dfeb0c692c695c51cd7b7ad9fae6c1efea98e21fb8ce2d568e6.json",
+  "versions": [
+    {
+      "sha256": "16a43c7e728a6dfeb0c692c695c51cd7b7ad9fae6c1efea98e21fb8ce2d568e6",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3f000000",
+        "__real@3e800000",
+        "?Function566400@Owner566400@@QEBAMAEBUPoint566400@@@Z"
+      ]
+    }
+  ]
+}

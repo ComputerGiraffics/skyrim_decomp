@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/570f09f66a6d58e363a871f64d4ada4006cf6e3adb4f33db33434c8dcd19c041.json",
+  "versions": [
+    {
+      "sha256": "570f09f66a6d58e363a871f64d4ada4006cf6e3adb4f33db33434c8dcd19c041",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?SetShapeTransform_b88580@@YAXPEAUShapeVector_b884a0@@PEBUTransform_b88580@@H@Z",
+        "?ReadChildShape_b884a0@@YAPEAUShapeVector_b884a0@@PEAU1@@Z"
+      ]
+    }
+  ]
+}

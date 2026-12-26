@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Function7f5c70@@YAXPEAUOwner_7f5c70@@MPEAX@Z": {
+      "rva": 8346736,
+      "size": 343
+    },
+    "?UpdateBase_7f5c70@@YAXPEAUOwner_7f5c70@@PEAX@Z": {
+      "rva": 8347088,
+      "size": null
+    },
+    "?EnableNode_7f5c70@@YAXPEAX@Z": {
+      "rva": 3038736,
+      "size": null
+    },
+    "?DisableNode_7f5c70@@YAXPEAX@Z": {
+      "rva": 3038992,
+      "size": null
+    },
+    "?g_shadowScene_7f5c70@@3PEAUShadowScene_7f5c70@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?FindLight@ShadowScene_7f5c70@@QEAAPEAXPEAULight_7f5c70@@@Z": {
+      "rva": 22083344,
+      "size": null
+    },
+    "?AddLight@ShadowScene_7f5c70@@QEAAXPEAULight_7f5c70@@_N@Z": {
+      "rva": 22071216,
+      "size": null
+    },
+    "?g_modeHolder_7f5c70@@3PEAUModeHolder_7f5c70@@EA": {
+      "rva": 52057888,
+      "size": null
+    },
+    "?g_timeMult_7f5c70@@3MA": {
+      "rva": 34392776,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function7f5c70@@YAXPEAUOwner_7f5c70@@MPEAX@Z",
+        "rva": "0x7f5c70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateBase_7f5c70@@YAXPEAUOwner_7f5c70@@PEAX@Z",
+        "rva": "0x7f5dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EnableNode_7f5c70@@YAXPEAX@Z",
+        "rva": "0x2e5e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DisableNode_7f5c70@@YAXPEAX@Z",
+        "rva": "0x2e5f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowScene_7f5c70@@3PEAUShadowScene_7f5c70@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindLight@ShadowScene_7f5c70@@QEAAPEAXPEAULight_7f5c70@@@Z",
+        "rva": "0x150f710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddLight@ShadowScene_7f5c70@@QEAAXPEAULight_7f5c70@@_N@Z",
+        "rva": "0x150c7b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modeHolder_7f5c70@@3PEAUModeHolder_7f5c70@@EA",
+        "rva": "0x31a5720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timeMult_7f5c70@@3MA",
+        "rva": "0x20ccac8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

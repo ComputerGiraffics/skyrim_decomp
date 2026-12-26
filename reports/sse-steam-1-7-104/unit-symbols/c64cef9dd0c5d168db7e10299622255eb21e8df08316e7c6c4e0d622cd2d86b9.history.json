@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c64cef9dd0c5d168db7e10299622255eb21e8df08316e7c6c4e0d622cd2d86b9.json",
+  "versions": [
+    {
+      "sha256": "c64cef9dd0c5d168db7e10299622255eb21e8df08316e7c6c4e0d622cd2d86b9",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?Functionde9a10@@YAXPEAUOwner_de9a10@@PEAUMetricCounters_de9a10@@@Z",
+        "?AccumulateMetric_debb00@@YAXPEAUOwner_de9a10@@_KHPEAUMetricCounters_de9a10@@@Z",
+        "?Visit_de6330@Node_de9a10@@QEAAXPEAUVisitor_de9a10@@@Z"
+      ]
+    }
+  ]
+}

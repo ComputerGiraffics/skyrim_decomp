@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FreeFunction_df3070@@YAPEAXPEAUSourceFile_df3070@@HHPEAULogSink_df3070@@PEAUJpegDecoder_df3070@@PEAUPngDecoder_df3070@@PEAX@Z": {
+      "rva": 14626928,
+      "size": 274
+    },
+    "?g_errDefault_1a3bd80@@3QBDB": {
+      "rva": 27508096,
+      "size": null
+    },
+    "?LogImageError_df3190@@YAXPEAULogBase_df3070@@PEBDZZ": {
+      "rva": 14627216,
+      "size": null
+    },
+    "?ReadDds_e6ab70@@YAPEAXPEAUSourceFile_df3070@@PEAX@Z": {
+      "rva": 15117168,
+      "size": null
+    },
+    "?ReadTga_e6b3d0@@YAPEAXPEAUSourceFile_df3070@@HPEAX@Z": {
+      "rva": 15119312,
+      "size": null
+    },
+    "?g_errPng_1a3bd48@@3QBDB": {
+      "rva": 27508040,
+      "size": null
+    },
+    "?g_errJpeg_1a3bd10@@3QBDB": {
+      "rva": 27507984,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FreeFunction_df3070@@YAPEAXPEAUSourceFile_df3070@@HHPEAULogSink_df3070@@PEAUJpegDecoder_df3070@@PEAUPngDecoder_df3070@@PEAX@Z",
+        "rva": "0xdf3070",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_errDefault_1a3bd80@@3QBDB",
+        "rva": "0x1a3bd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogImageError_df3190@@YAXPEAULogBase_df3070@@PEBDZZ",
+        "rva": "0xdf3190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadDds_e6ab70@@YAPEAXPEAUSourceFile_df3070@@PEAX@Z",
+        "rva": "0xe6ab70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadTga_e6b3d0@@YAPEAXPEAUSourceFile_df3070@@HPEAX@Z",
+        "rva": "0xe6b3d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_errPng_1a3bd48@@3QBDB",
+        "rva": "0x1a3bd48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_errJpeg_1a3bd10@@3QBDB",
+        "rva": "0x1a3bd10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

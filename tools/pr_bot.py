@@ -706,6 +706,11 @@ def claim_first_hold_text(problems):
             'Otherwise close this PR, claim, do the work, and open a new one.')
 
 
+def matched_rvas(inventory, build):
+    return {fn['rva'] for fn in inventory.get('functions') or ()
+            if fn.get('build_id') == build and fn.get('status') == 'matched' and isinstance(fn.get('rva'), int)}
+
+
 def state_functions(state):
     """The head's functions from its saved unit read (`units`), or None before the units were read."""
     units = state.get('units') if state is not None else None
@@ -5037,9 +5042,7 @@ class Bot:
             inv_root = self.tree if (self.tree / 'data/progress.json').is_file() else self.root
             try:
                 inventory = self.progress_inventory(inv_root)
-                matched = {fn['rva'] for fn in inventory.get('functions') or ()
-                           if fn.get('build_id') == build and fn.get('status') == 'matched'
-                           and isinstance(fn.get('rva'), int)}
+                matched = matched_rvas(inventory, build)
             except (OSError, ValueError, KeyError):
                 matched = set()
             rvas = sorted(set(effective_functions) - matched)
@@ -5069,11 +5072,30 @@ class Bot:
                 wanted, build, (raw.get('user') or {}).get('login'), held['body'], issues,
                 opened_at=raw.get('created_at'), entries=entries)
         problems = judge(rvas)
+        if problems and rvas and hasattr(self, 'main_matched'):
+            # The checkout read above can be hours behind: a function matched since then needs no claim (#5511).
+            left = sorted(set(rvas) - self.main_matched(build))
+            if left != rvas:
+                rvas, problems = left, judge(left) if left else []
         if problems and rvas and hasattr(self, 'inherited_functions'):
             own = sorted(set(rvas) - self.inherited_functions(pr))
             if own != rvas:
                 problems = judge(own) if own else []
         return problems
+
+    def main_matched(self, build):
+        """RVAs `matched` on main as it is now; a git failure stops the pass rather than holding on old data."""
+        tree = self.tree if (self.tree / '.git').exists() else self.root
+        if not (tree / '.git').exists():
+            return set()  # a synthetic tree has no main to read
+        with self.root_lock:  # recheck slots share the checkout; two fetches at once lose a ref lock
+            self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=tree)
+            blob = self.run(['git', 'rev-parse', 'origin/main:data/progress.json'], cwd=tree).stdout.decode().strip()
+        seen = getattr(self, 'main_matched_seen', None)
+        if not seen or seen[0] != (blob, build):
+            inventory = progress_io.loads(self.run(['git', 'cat-file', 'blob', blob], cwd=tree).stdout)
+            seen = self.main_matched_seen = ((blob, build), matched_rvas(inventory, build))
+        return seen[1]
 
     def check_claim_first(self, pr, state=None):
         problems = self.claim_first_problems(pr, functions=state_functions(state))

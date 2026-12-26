@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Deactivate@HkbBehaviorGraph_acc340@@QEAAXPEAUContext_acc340@@@Z": {
+      "rva": 11322176,
+      "size": 329
+    },
+    "?RemoveActiveNode_acc340@@YAXPEAUHkbBehaviorGraph_acc340@@G@Z": {
+      "rva": 11332368,
+      "size": null
+    },
+    "?RemoveReference_acc340@@YAXPEAX@Z": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?ClearActiveNodes_acc340@@YAXPEAUHkbBehaviorGraph_acc340@@@Z": {
+      "rva": 11342944,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Deactivate@HkbBehaviorGraph_acc340@@QEAAXPEAUContext_acc340@@@Z",
+        "rva": "0xacc340",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveActiveNode_acc340@@YAXPEAUHkbBehaviorGraph_acc340@@G@Z",
+        "rva": "0xaceb10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference_acc340@@YAXPEAX@Z",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearActiveNodes_acc340@@YAXPEAUHkbBehaviorGraph_acc340@@@Z",
+        "rva": "0xad1460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

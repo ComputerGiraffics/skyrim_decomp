@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "??0HkPlatformObjectWriter_cb9ff0@@QEAA@AEBULayout_cb9ff0@@PEAVCache_cb9ff0@@UWriterFlags_cb9ff0@@@Z": {
+      "rva": 13344752,
+      "size": 281
+    },
+    "??_7HkPlatformObjectWriter_cb9ff0@@6B@": {
+      "rva": 27375864,
+      "size": null
+    },
+    "?gMemoryRouterTlsSlot_cb9ff0@@3KA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?gHostLayout_cb9ff0@@3ULayout_cb9ff0@@A": {
+      "rva": 34351240,
+      "size": null
+    },
+    "?CopyLayout_cb9ff0@@YAXPEAULayout_cb9ff0@@AEBU1@@Z": {
+      "rva": 11727952,
+      "size": null
+    },
+    "?Construct@ObjectCopier_cb9ff0@@SAPEAV1@PEAV1@AEBULayout_cb9ff0@@1UWriterFlags_cb9ff0@@@Z": {
+      "rva": 11730000,
+      "size": null
+    },
+    "?GetLayout@HkPlatformObjectWriter_cb9ff0@@QEBAAEBULayout_cb9ff0@@XZ": {
+      "rva": 13345600,
+      "size": null
+    },
+    "?AddReference@RefObj_cb9ff0@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "??0Cache_cb9ff0@@QEAA@XZ": {
+      "rva": 13344256,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0HkPlatformObjectWriter_cb9ff0@@QEAA@AEBULayout_cb9ff0@@PEAVCache_cb9ff0@@UWriterFlags_cb9ff0@@@Z",
+        "rva": "0xcb9ff0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7HkPlatformObjectWriter_cb9ff0@@6B@",
+        "rva": "0x1a1b8f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMemoryRouterTlsSlot_cb9ff0@@3KA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gHostLayout_cb9ff0@@3ULayout_cb9ff0@@A",
+        "rva": "0x20c2888",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyLayout_cb9ff0@@YAXPEAULayout_cb9ff0@@AEBU1@@Z",
+        "rva": "0xb2f450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Construct@ObjectCopier_cb9ff0@@SAPEAV1@PEAV1@AEBULayout_cb9ff0@@1UWriterFlags_cb9ff0@@@Z",
+        "rva": "0xb2fc50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLayout@HkPlatformObjectWriter_cb9ff0@@QEBAAEBULayout_cb9ff0@@XZ",
+        "rva": "0xcba340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference@RefObj_cb9ff0@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Cache_cb9ff0@@QEAA@XZ",
+        "rva": "0xcb9e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

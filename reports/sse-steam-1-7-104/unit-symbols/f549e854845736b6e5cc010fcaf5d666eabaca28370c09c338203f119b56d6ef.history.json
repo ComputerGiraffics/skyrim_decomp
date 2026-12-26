@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f549e854845736b6e5cc010fcaf5d666eabaca28370c09c338203f119b56d6ef.json",
+  "versions": [
+    {
+      "sha256": "f549e854845736b6e5cc010fcaf5d666eabaca28370c09c338203f119b56d6ef",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?ProcessMidphase_c34b80@@YAPEAXPEAUBody_c34b80@@PEAUInput_c34b80@@PEAX2@Z",
+        "?gMonitorStreamTlsSlot_c34b80@@3IA",
+        "?gTimerStart_c34b80@@3QBDB",
+        "?AllocTemp_c34b80@@YAPEAXPEAXH@Z",
+        "?ProcessTree_c34b80@@YAXPEAXPEAUBody_c34b80@@000@Z",
+        "?gMemoryRouterTlsSlot_c34b80@@3IA",
+        "?SlowBlockFree@LifoAllocator_c34b80@@QEAAXPEAXH@Z",
+        "?gTimerEnd_c34b80@@3QBDB"
+      ]
+    }
+  ]
+}

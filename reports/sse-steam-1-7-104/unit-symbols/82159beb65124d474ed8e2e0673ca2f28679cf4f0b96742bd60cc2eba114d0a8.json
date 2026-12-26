@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione25f90@@YAXPEAUShapePath_e25f90@@PEAUTessellator_e25f90@@@Z": {
+      "rva": 14835600,
+      "size": 337
+    },
+    "?Advance_e2a5f0@ShapePath_e25f90@@QEAAXXZ": {
+      "rva": 14853616,
+      "size": null
+    },
+    "?AddPath_e629a0@Tessellator_e25f90@@QEAAXHHHMM@Z": {
+      "rva": 15083936,
+      "size": null
+    },
+    "?GetEdge_e27e20@PathIter_e25f90@@QEAAXPEAUEdge_e25f90@@_N@Z": {
+      "rva": 14843424,
+      "size": null
+    },
+    "?AddQuad_e62780@Tessellator_e25f90@@QEAAXMMMM@Z": {
+      "rva": 15083392,
+      "size": null
+    },
+    "?AllocatePage_e2bf20@PagedVertexArray_e25f90@@QEAAX_K@Z": {
+      "rva": 14860064,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione25f90@@YAXPEAUShapePath_e25f90@@PEAUTessellator_e25f90@@@Z",
+        "rva": "0xe25f90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Advance_e2a5f0@ShapePath_e25f90@@QEAAXXZ",
+        "rva": "0xe2a5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddPath_e629a0@Tessellator_e25f90@@QEAAXHHHMM@Z",
+        "rva": "0xe629a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEdge_e27e20@PathIter_e25f90@@QEAAXPEAUEdge_e25f90@@_N@Z",
+        "rva": "0xe27e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddQuad_e62780@Tessellator_e25f90@@QEAAXMMMM@Z",
+        "rva": "0xe62780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocatePage_e2bf20@PagedVertexArray_e25f90@@QEAAX_K@Z",
+        "rva": "0xe2bf20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

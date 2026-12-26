@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond2c6d0@@YA_NPEAUStringContext_d2c6d0@@AEBVGasString_d2c6d0@@AEAV2@2@Z": {
+      "rva": 13813456,
+      "size": 345
+    },
+    "strchr": {
+      "rva": 22714336,
+      "size": null
+    },
+    "strrchr": {
+      "rva": 22714366,
+      "size": null
+    },
+    "?CreateString_d09c80@StringManager_d2c6d0@@QEAAPEAUStringNode_d2c6d0@@PEBD@Z": {
+      "rva": 13671552,
+      "size": null
+    },
+    "?ReleaseNode_d0a7e0@StringNode_d2c6d0@@QEAAXXZ": {
+      "rva": 13674464,
+      "size": null
+    },
+    "?CreateStringN_d0a130@StringManager_d2c6d0@@QEAAPEAUStringNode_d2c6d0@@PEBD_K@Z": {
+      "rva": 13672752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond2c6d0@@YA_NPEAUStringContext_d2c6d0@@AEBVGasString_d2c6d0@@AEAV2@2@Z",
+        "rva": "0xd2c6d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "strchr",
+        "rva": "0x15a97e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "strrchr",
+        "rva": "0x15a97fe",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateString_d09c80@StringManager_d2c6d0@@QEAAPEAUStringNode_d2c6d0@@PEBD@Z",
+        "rva": "0xd09c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNode_d0a7e0@StringNode_d2c6d0@@QEAAXXZ",
+        "rva": "0xd0a7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStringN_d0a130@StringManager_d2c6d0@@QEAAPEAUStringNode_d2c6d0@@PEBD_K@Z",
+        "rva": "0xd0a130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

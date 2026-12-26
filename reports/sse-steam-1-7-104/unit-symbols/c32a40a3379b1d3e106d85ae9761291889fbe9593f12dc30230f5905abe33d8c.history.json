@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c32a40a3379b1d3e106d85ae9761291889fbe9593f12dc30230f5905abe33d8c.json",
+  "versions": [
+    {
+      "sha256": "c32a40a3379b1d3e106d85ae9761291889fbe9593f12dc30230f5905abe33d8c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0ContainerMenu@@QEAA@XZ",
+        "??0GiftMenuBase@@QEAA@XZ",
+        "??_7ContainerMenu@@6B@",
+        "??0GiftSubA@@QEAA@XZ",
+        "??0GiftSubB@@QEAA@XZ",
+        "?g_containerMenuName90fc30@@3QBDB",
+        "?g_giftMenuMgr@@3PEAXEA",
+        "?LoadGiftScaleform@@YA_NPEAXPEAVGiftMenuBase@@PEAPEAUGiftMovie@@PEBDIM@Z",
+        "?g_containerMenuRoot90fc30@@3QBDB",
+        "?g_giftPropName@@3QBDB",
+        "?GetGiftMember@@YA_NPEAX0PEBDPEAUGiftGfxValue@@_N@Z",
+        "?ReleaseGiftValue@@YAXPEAXPEAUGiftGfxValue@@0@Z",
+        "?RefreshContainer90fc30@@YAXXZ",
+        "?g_giftInitStr@@3QBDB",
+        "?InitGiftHook@@YAXPEBD@Z",
+        "?g_giftBlurMgr@@3PEAXEA",
+        "?IncrementGiftBlur@@YAXPEAX@Z",
+        "??1GiftMenuBase@@UEAA@XZ",
+        "??1GiftGfxValue@@QEAA@XZ",
+        "??1GiftArray58@@QEAA@XZ",
+        "??1GiftSubA@@QEAA@XZ"
+      ]
+    }
+  ]
+}

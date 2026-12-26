@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dd531b1f274edeb3a9a41112b53c80fbed3dc1cd70eed1df135116b6f3b6bd2e.json",
+  "versions": [
+    {
+      "sha256": "dd531b1f274edeb3a9a41112b53c80fbed3dc1cd70eed1df135116b6f3b6bd2e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GBSParticleShaderCollisionEmitter@@UEAAPEAXI@Z",
+        "??_7?$NiTArray@V?$NiPointer@VNiNode@@@@V?$NiTNewInterface@V?$NiPointer@VNiNode@@@@@@@@6B@",
+        "??1?$NiPointer@VNiNode@@@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_V@YAXPEAX_K@Z",
+        "??1BSParticleShaderEmitter@@UEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

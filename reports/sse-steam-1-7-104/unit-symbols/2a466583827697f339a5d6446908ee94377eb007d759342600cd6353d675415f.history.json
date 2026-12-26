@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2a466583827697f339a5d6446908ee94377eb007d759342600cd6353d675415f.json",
+  "versions": [
+    {
+      "sha256": "2a466583827697f339a5d6446908ee94377eb007d759342600cd6353d675415f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1578590@@YAXPEAUListOwner_1578590@@PEAUNode_1578590@@@Z",
+        "?g_memMgrGuard_1578590_369ac98@@3IA",
+        "?g_memMgr_1578590_369a810@@3UMemoryManager_1578590@@A",
+        "?Ensure_cde810@MemoryManager_1578590@@QEAAXPEAI@Z",
+        "?Allocate_cde250@MemoryManager_1578590@@QEAAPEAX_KI_N@Z",
+        "??1NodePtr_1578590@@QEAA@XZ"
+      ]
+    }
+  ]
+}

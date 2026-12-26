@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateCollisionFilter@HkpEntity_b4dcd0@@QEAAXXZ": {
+      "rva": 11853008,
+      "size": 288
+    },
+    "?QueueOperation@World_b4dcd0@@QEAAXPEBUWorldOp_b4dcd0@@@Z": {
+      "rva": 11911808,
+      "size": null
+    },
+    "?UpdateBroadphase_b4dcd0@@YAXPEAPEAUHkpEntity_b4dcd0@@HPEAUWorld_b4dcd0@@@Z": {
+      "rva": 11981712,
+      "size": null
+    },
+    "?IsActive@HkpEntity_b4dcd0@@QEBA?AUBool_b4dcd0@@XZ": {
+      "rva": 11842112,
+      "size": null
+    },
+    "?Activate@HkpEntity_b4dcd0@@QEAAXXZ": {
+      "rva": 11841520,
+      "size": null
+    },
+    "?ReintegrateAndRecollide@World_b4dcd0@@QEAAXPEAUHkpEntity_b4dcd0@@@Z": {
+      "rva": 11978064,
+      "size": null
+    },
+    "?ExecutePendingOperations@World_b4dcd0@@QEAAXXZ": {
+      "rva": 11912160,
+      "size": null
+    },
+    "?ExecutePendingPhantomOperations@World_b4dcd0@@QEAAXXZ": {
+      "rva": 11912192,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateCollisionFilter@HkpEntity_b4dcd0@@QEAAXXZ",
+        "rva": "0xb4dcd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueOperation@World_b4dcd0@@QEAAXPEBUWorldOp_b4dcd0@@@Z",
+        "rva": "0xb5c280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateBroadphase_b4dcd0@@YAXPEAPEAUHkpEntity_b4dcd0@@HPEAUWorld_b4dcd0@@@Z",
+        "rva": "0xb6d390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsActive@HkpEntity_b4dcd0@@QEBA?AUBool_b4dcd0@@XZ",
+        "rva": "0xb4b240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Activate@HkpEntity_b4dcd0@@QEAAXXZ",
+        "rva": "0xb4aff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReintegrateAndRecollide@World_b4dcd0@@QEAAXPEAUHkpEntity_b4dcd0@@@Z",
+        "rva": "0xb6c550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingOperations@World_b4dcd0@@QEAAXXZ",
+        "rva": "0xb5c3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingPhantomOperations@World_b4dcd0@@QEAAXXZ",
+        "rva": "0xb5c400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddPhantom@HkpWorld_b56040@@QEAAPEAVPhantom_b56040@@PEAV2@@Z": {
+      "rva": 11886656,
+      "size": 281
+    },
+    "?QueueOperation@HkpWorld_b56040@@QEAAXPEBUWorldOp_b56040@@@Z": {
+      "rva": 11911808,
+      "size": null
+    },
+    "?AddReference@Phantom_b56040@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "?gHeapAllocator_b56040@@3UHeapAllocator_b56040@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?ReservePhantom_b56040@@YAXAEAUHeapAllocator_b56040@@PEAUPhantomArray_b56040@@H@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?AddPhantomToBroadPhase@HkpWorld_b56040@@QEAAXPEAVPhantom_b56040@@@Z": {
+      "rva": 11920432,
+      "size": null
+    },
+    "?FirePhantomAdded@HkpWorld_b56040@@QEAAXPEAVPhantom_b56040@@@Z": {
+      "rva": 11969920,
+      "size": null
+    },
+    "?UpdateOverlap@Phantom_b56040@@QEAAXXZ": {
+      "rva": 11991168,
+      "size": null
+    },
+    "?ExecutePendingOperations@HkpWorld_b56040@@QEAAXXZ": {
+      "rva": 11912160,
+      "size": null
+    },
+    "?ExecutePendingBodyOperations@HkpWorld_b56040@@QEAAXXZ": {
+      "rva": 11912192,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddPhantom@HkpWorld_b56040@@QEAAPEAVPhantom_b56040@@PEAV2@@Z",
+        "rva": "0xb56040",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueOperation@HkpWorld_b56040@@QEAAXPEBUWorldOp_b56040@@@Z",
+        "rva": "0xb5c280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference@Phantom_b56040@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gHeapAllocator_b56040@@3UHeapAllocator_b56040@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReservePhantom_b56040@@YAXAEAUHeapAllocator_b56040@@PEAUPhantomArray_b56040@@H@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddPhantomToBroadPhase@HkpWorld_b56040@@QEAAXPEAVPhantom_b56040@@@Z",
+        "rva": "0xb5e430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FirePhantomAdded@HkpWorld_b56040@@QEAAXPEAVPhantom_b56040@@@Z",
+        "rva": "0xb6a580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateOverlap@Phantom_b56040@@QEAAXXZ",
+        "rva": "0xb6f880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingOperations@HkpWorld_b56040@@QEAAXXZ",
+        "rva": "0xb5c3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingBodyOperations@HkpWorld_b56040@@QEAAXXZ",
+        "rva": "0xb5c400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

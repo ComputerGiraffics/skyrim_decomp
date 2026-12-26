@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5f9d5bf4338b21d5fef39e696803e744964ecb0e89666ee5a806c89c12ed2017.json",
+  "versions": [
+    {
+      "sha256": "5f9d5bf4338b21d5fef39e696803e744964ecb0e89666ee5a806c89c12ed2017",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?Functioneb0d60@@YAXPEAUVisitor_eb0d60@@@Z",
+        "?GetBucketTable_eb0d60@@YAPEAUBucketTable_eb0d60@@XZ",
+        "??1SpinLockGuard_eb0d60@@QEAA@XZ"
+      ]
+    }
+  ]
+}
