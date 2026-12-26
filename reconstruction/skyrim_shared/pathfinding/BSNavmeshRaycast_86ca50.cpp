@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public sibling momusdigital/f4_decomp, here and through skyrim_shared/pathfinding/BSNavmeshRaycast.h; CommonLibSSE-NG declarations through the same header, labelled there; the pinned image listing).
+// Source exposure: mixed (the public sibling momusdigital/f4_decomp and CommonLibSSE-NG declarations through skyrim_shared/pathfinding/BSNavmeshRaycast_86ca50.h and skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there; the pinned image listing).
 // Code origin: the template is in BSNavmeshRaycast.h, where its origin is declared; this file only instantiates it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x86ca50 BSNavmeshRaycast::Cast

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public sibling momusdigital/f4_decomp, here through the merged NavmeshEdgeStack1241770.cpp; the same sibling and CommonLibSSE-NG declarations through bscore/BSTArray_ce0a20.h and skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there; the pinned image listing).
+// Source exposure: mixed (the public sibling momusdigital/f4_decomp and CommonLibSSE-NG declarations through skyrim_shared/pathfinding/BSNavmeshRaycast_1242a30.h, bscore/BSTArray_ce0a20.h and skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there; the pinned image listing).
 // Code origin: the template is in BSNavmeshRaycast.h, where its origin is declared; this file only instantiates it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1242a30 BSNavmeshRaycast::Cast

@@ -178,8 +178,8 @@ public:
         return info;
     }
 
-    // A triangle. A navmesh without triangles has no storage for them, so its triangle 0 is null; GetEdgeVertexIndices in
-    // BSNavmesh_11df6e0.cpp asks for that and answers false.
+    // A triangle. A navmesh without triangles has no storage for them, so its triangle 0 is null; the merged function at 0x11df6e0 asks
+    // for that and answers false.
     const BSNavmeshTriangle* GetTriangle(std::uint16_t index) const { return triangles.data + index; }
 
     // The centre of a triangle.

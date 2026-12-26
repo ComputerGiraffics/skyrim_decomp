@@ -18,7 +18,7 @@ enum TriangleFlag : std::uint32_t
     kPreferred = 1 << 6
 };
 
-// Bit 9 of the marks. guess: it stands for water, as in FindTriangleForLocationWaterFilter_11b8fe0.h; the names canSwim and canWalk follow from that guess.
+// Bit 9 of the marks. guess: it stands for water, as in the merged filter for water triangles at 0x11b8fe0; the names canSwim and canWalk follow from that guess.
 constexpr std::uint32_t kWater = 1 << 9;
 
 // Whether a triangle is closed to large creatures.
