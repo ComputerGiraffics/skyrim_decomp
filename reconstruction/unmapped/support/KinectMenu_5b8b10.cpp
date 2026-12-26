@@ -1,18 +1,17 @@
-// Source exposure: mixed (CrashLogger PDB names; names through the included headers; the executable's run-time type information; the pinned image listing; declarations of unmapped/buffers/LockedSource_F063_3ccde0.h, unmapped/support/TutorialMenu_9878e0.h, labelled there).
-// Code origin: adapted from this project's reconstruction of 0x9878e0 (reconstruction/unmapped/support/TutorialMenu_9878e0.cpp).
-// SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: adapted from this project's reconstruction of 0x9878e0 (reconstruction/unmapped/support/TutorialMenu_9878e0.cpp).
+// Source exposure: mixed (CrashLogger PDB names; CommonLibSSE-NG declarations; the pinned image listing; declarations of KinectMenu_5b8350.h, bscore/AutoMemContext.h and thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there).
+// SPDX-License-Identifier: MIT
+// Code origin: written from the pinned image listing; the form of the constructor follows this project's reconstruction of 0x9878e0 (reconstruction/unmapped/support/TutorialMenu_9878e0.h).
+// Adapted bodies: none
 // CI hash: 0x5b8b10 ?CreateMenu@KinectMenu@@SAPEAV1@XZ
 // 0x5b8b10 KinectMenu::CreateMenu
-// compared: 0x5b8b10
+// Labels: KinectMenu_5b8b10.h.
 #include "KinectMenu_5b8b10.h"
+#include "../../bscore/AutoMemContext.h"
 
-// Builds the menu under the interface memory tag.
+// Builds the menu; what it allocates is counted for the interface.
 KinectMenu* KinectMenu::CreateMenu()
 {
-    // the memory tag of the interface
-    constexpr std::uint32_t kMenuMemoryTag = 0x46;
-
-    TutorialAllocTagGuard tagGuard(kMenuMemoryTag);
-    return new KinectMenu();
+    constexpr std::uint32_t kMenuMemoryContext = 0x46;
+    AutoMemContext context(kMenuMemoryContext);
+    return new KinectMenu;
 }

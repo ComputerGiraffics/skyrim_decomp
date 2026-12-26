@@ -14,6 +14,8 @@ inline void Owner11f6ed0::Visit::operator()(Ref value) const
         auto* destination = output;
         auto  index = destination->count.Append(Cell2db8a0Adapter(destination), destination->limit, sizeof(value));
         if (index != ~0u) {
+            // The shared header declares this array for the counted pointer of another class. The array of this function
+            // holds Ref, which is one counted pointer as well, so the elements are read as what they are.
             auto* entries = reinterpret_cast<Ref*>(destination->data);
             new (entries + index) Ref(value);
         }

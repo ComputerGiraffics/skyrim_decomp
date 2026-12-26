@@ -27,7 +27,8 @@ struct NamedEntry_25fae0
 struct EntryNode_25fae0
 {
     // Takes a node from the game heap, setting the heap up on first use.
-    // hot path: a thin layer over the two heap calls, a call of its own should not be paid here
+    // hot path: a thin layer over the two heap calls; tested without __forceinline and with the set-up in a helper of its own:
+    // the compiler then calls the operator from all three places, while the listing has the heap calls at each of them
     static __forceinline void* operator new(std::size_t size) throw()
     {
         if (MemMgrGuard_369ac98 != 2) {

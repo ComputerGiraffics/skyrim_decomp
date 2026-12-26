@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-class TutorialMenuBase;
+class TutorialMenu;
 struct TutorialValue30;
 
 extern __declspec(thread) std::uint32_t g_tutorialTlsMemTag;  // tls:0x768
@@ -87,7 +87,7 @@ public:
 struct TutorialScaleformMgr
 {
     bool LoadMovie(
-        TutorialMenuBase*   a_menu,
+        TutorialMenu*       a_menu,
         TutorialMovieView*& a_outView,
         const char*         a_name,
         std::uint32_t       a_scaleMode,
