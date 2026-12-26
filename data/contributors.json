@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5407,
-      "matched_bytes": 1242097
+      "verified_matches": 5497,
+      "matched_bytes": 1262567
     },
     "brekembe": {
       "handle": "brekembe",
@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1209,
-      "matched_bytes": 168580
+      "verified_matches": 1220,
+      "matched_bytes": 172740
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -97,8 +97,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 95,
-      "matched_bytes": 11242
+      "verified_matches": 184,
+      "matched_bytes": 14046
     },
     "df4l": {
       "handle": "df4l",
@@ -196,8 +196,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 251,
-      "matched_bytes": 14860
+      "verified_matches": 279,
+      "matched_bytes": 20351
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -223,8 +223,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 33,
-      "matched_bytes": 2751
+      "verified_matches": 39,
+      "matched_bytes": 3087
     },
     "paultony7": {
       "handle": "paultony7",
@@ -331,8 +331,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 31616,
-      "matched_bytes": 1578258
+      "verified_matches": 31643,
+      "matched_bytes": 1595228
     },
     "struggle387": {
       "handle": "struggle387",
@@ -439,8 +439,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 7209,
-      "matched_bytes": 949055
+      "verified_matches": 7330,
+      "matched_bytes": 979990
     }
   }
 }
