@@ -13,8 +13,8 @@
 // bhkAabbPhantom, hkpAabbPhantom: EXE_RTTI; hkpAabbPhantom is a partial view
 // hkReferencedObject: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // hkMemoryRouter, hkMemoryRouter::heap, hkpAabbPhantom::aabb: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged CinfoTransform.h and bhkAabbPhantom_1083610.h
-// hkAabb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged bhkRigidBody.h
-// bhkAabbPhantomCinfo, bhkAabbPhantomCinfo::aabb, min, max, unk00, unk10, instanceCount, a_filter: GUESS(low); as in the merged bhkAabbPhantom_1083610.h, which stands on the merged bhkRigidBody.h, where the wrappers have no constructors
+// hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged bhkRigidBody.h
+// bhkAabbPhantomCinfo, bhkAabbPhantomCinfo::aabb, unk00, unk10, instanceCount, a_filter: GUESS(low); as in the merged bhkAabbPhantom_1083610.h, which stands on the merged bhkRigidBody.h, where the wrappers have no constructors
 // overlappingCollidables, orderDirty: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged hkpAabbPhantom_b4eba0.h
 // hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkArray, hkBool: from hkArray.h and hkBool.h, labelled there
