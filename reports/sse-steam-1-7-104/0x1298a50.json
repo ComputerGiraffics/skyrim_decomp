@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "628d8b27863fa5a0b132d061345933276301e0ff42e95f218fe6ff4844b1faad",
+        "object_sha256": "9d2d0fb442cf448ed47e37e2769269e03335ffad4bea9b6be980d63c0e18be10",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/unmapped/support/Callback.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e943b6e49946ad087e7842d97608e100e444b551",
+    "base_sha": "a4dbf010a5aee8ed467c3b1c20350dea43ec788d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "a5a94a2ada3052c90941375833af4905408ac281",
+    "head_sha": "4b3c3dbf5a6f238e984815e91da035e0ad42b9ee",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51992310519,
+    "run_id": 51998314989,
     "rva": "0x1298a50",
     "schema": 2,
-    "source_sha256": "898e355f8203f240e9abfbcef842feb502faafdd32c44647f077c82f0a5b3d43",
+    "source_sha256": "74af6abb41ea181f59ad336a2f2367ca39e81c222814afd3a430a82c03a9f41a",
     "status": "pass",
     "symbols": [
       "?MakeCopy@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@SA?AV?$UniquePtr@V?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@@bnet@@AEBV1@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "d1fbc10ae04d02802f338010bf41f250d7e443821be09ec099319fac17adbd4b",
           "code_sections": 1,
-          "object_sha256": "628d8b27863fa5a0b132d061345933276301e0ff42e95f218fe6ff4844b1faad"
+          "object_sha256": "9d2d0fb442cf448ed47e37e2769269e03335ffad4bea9b6be980d63c0e18be10"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -185,7 +185,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/CopyableCallback1299450.cpp",
-          "source_revision": "898e355f8203f240e9abfbcef842feb502faafdd32c44647f077c82f0a5b3d43"
+          "source_revision": "74af6abb41ea181f59ad336a2f2367ca39e81c222814afd3a430a82c03a9f41a"
         },
         "symbol_map_sha256": "dc46675534f3835798a7097df7103fb6a42891ced6670dfe48ba256c231d21db",
         "target": {
@@ -198,7 +198,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/CopyableCallback1299450.cpp",
-    "digest": "898e355f8203f240e9abfbcef842feb502faafdd32c44647f077c82f0a5b3d43",
+    "digest": "74af6abb41ea181f59ad336a2f2367ca39e81c222814afd3a430a82c03a9f41a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/unmapped/support/Callback.h",
