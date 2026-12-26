@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the constant follows the sibling bodies named in NiBlendInterpolator_f5c410.cpp; the class is declared in the included header.
 // kInvalidIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiBlendInterpolator: from gamebryo/nianimation/NiBlendInterpolator_f5b9c0.h, labelled there
+// NiBlendInterpolator, BlendSlot, _ptr, slotEase, slotNormalized, slotPriority, slotTime, slotWeight, source: from gamebryo/nianimation/NiBlendInterpolator_f5b9c0.h, labelled there
 #pragma once
 
 #include "NiBlendInterpolator_f5b9c0.h"

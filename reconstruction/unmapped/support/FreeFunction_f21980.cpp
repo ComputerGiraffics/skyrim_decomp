@@ -7,7 +7,7 @@
 // CI hash: 0xf21980 ?FindCollisionDataAndCollisions@@YAHMPEAUItem_f20ec0@@0@Z
 // 0xf21b60 TestCollisionDataAndCollisions
 // CI hash: 0xf21b60 ?TestCollisionDataAndCollisions@@YAHMPEAUItem_f20ec0@@0PEA_N@Z
-// Labels: FreeFunction_f21980.h.
+// Labels: in the header of this unit.
 // Adapted bodies: FindCollisionDataAndCollisions (0x141bdd740) and TestCollisionDataAndCollisions (0x141bdd930), from src/f4staging/f4blk_141bd0000_d_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_f21980.h"
 

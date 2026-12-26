@@ -7,9 +7,12 @@
 // 0xf21b60 TestCollisionDataAndCollisions
 // FindCollisionDataAndCollisions, TestCollisionDataAndCollisions: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Calleef21690, kSwitchNodeRtti_331c670, time, first, second, collision, firstObject, secondObject, node, i, end, rtti, child, childItem: GUESS(low)
-// NiAVObject, NiNode, NiRTTI: from gamebryo/nimain/NiAVObject_150ed00.h and the headers it includes, labelled there
-// NiSwitchNode: from bsshader/ShadowSceneNode_150ed00.h, labelled there
-// Item_f20ec0, Functionf20ec0: from unmapped/support/FreeFunction_f20ec0.h, labelled there
+// NiAVObject, NiNode, collisionObject: from gamebryo/nimain/NiAVObject_150ed00.h and the headers it includes, labelled there
+// NiRTTI, AsNode, GetRTTI, baseRTTI: from gamebryo/nimain/NiObject_150ed00.h, labelled there
+// _freeIdx, GetAt: from gamebryo/nimain/NiTArray_150ed00.h, labelled there
+// get: from gamebryo/nimain/NiPointer_194880.h, labelled there
+// NiSwitchNode, index: from bsshader/ShadowSceneNode_150ed00.h, labelled there
+// Item_f20ec0, Functionf20ec0, binSize, holder, maxDepth, root: from unmapped/support/FreeFunction_f20ec0.h, labelled there
 // Adapted bodies: FindCollisionDataAndCollisions (0x141bdd740) and TestCollisionDataAndCollisions (0x141bdd930), from src/f4staging/f4blk_141bd0000_d_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #pragma once
 
