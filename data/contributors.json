@@ -109,6 +109,15 @@
       "verified_matches": 14,
       "matched_bytes": 2928
     },
+    "donereater": {
+      "handle": "donereater",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 39
+    },
     "dovasins": {
       "handle": "dovasins",
       "false_claims": 0,
