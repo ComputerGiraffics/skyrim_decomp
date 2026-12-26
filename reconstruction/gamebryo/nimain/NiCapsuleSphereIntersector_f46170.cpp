@@ -5,7 +5,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_e_f2.cpp:333
 // 0xf46170 NiCapsuleSphereIntersector::ComputeContactInformation
 // CI hash: 0xf46170 ?ComputeContactInformation@NiCapsuleSphereIntersector@@UEAAXAEBVNiPoint3@@0@Z
-// Labels: NiCapsuleSphereIntersector_f46170.h.
 // Adapted bodies: the function follows the cited one of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "NiCapsuleSphereIntersector_f46170.h"
 

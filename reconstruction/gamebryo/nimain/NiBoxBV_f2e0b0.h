@@ -10,3 +10,4 @@
 
 // NiBoxBV declares NiBoxBV::BoxSphereTestIntersect.
 #include "NiBoundingVolume_f3a140.h"
+#include "NiPoint3_f23b90.h"
