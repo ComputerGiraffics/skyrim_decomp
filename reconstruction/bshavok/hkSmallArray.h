@@ -13,6 +13,9 @@ template <class T>
 class hkSmallArray
 {
 public:
+    // An empty array that owns no memory yet.
+    hkSmallArray() : data(nullptr), size(0), capacityAndFlags(0x8000) {}
+
     // The place of the first element that equals a_element, or -1.
     std::int32_t IndexOf(const T& a_element) const
     {

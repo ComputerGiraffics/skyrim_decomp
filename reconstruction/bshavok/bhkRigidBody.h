@@ -21,14 +21,17 @@
 // bhkRigidBody::AddActCon, bhkSerializable::CloneCritLock, bhkSerializable::CloneCritUnlock, bhkWorldObject::CopyMembers, bhkWorldObject::CopyCinfo: SYMBOLS(tesv-2013-map)
 // bhkWorldObject::UpdateCollisionFilter, bhkWorldObject::SetCollisionFilter, CFilter::IsBit13Set, CFilter::SetBit13, bhkRigidBodyCinfo::ApplyScale, bhkRigidBodyCinfo::SwapEndian: GUESS(low)
 // hkpMotion::GetMass, hkpEntity::RemoveContactListener: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpRigidBody::sub_140A6EB10, hkHalf, limitContactImpulseUtilAndFlag, damageMultiplier, breakableBody, hkpBreakableBody, solverData, storageIndex, constraintsMaster, hkConstraintInternal, constraintsSlave, hkpConstraintInstance, constraintRuntime, simulationIsland, hkpSimulationIsland, uid, spuCollisionCallback, SpuCollisionCallback, util, hkSpuCollisionCallbackUtil, capacity, eventFilter, userFilter, actions, hkpAction, extendedListeners, ExtendedListeners, npData, hkpEntity::contactPointCallbackDelay, hkpEntity::autoRemoveLevel, hkpEntity::responseModifierFlags, hkpEntity::numShapeKeysInContactPointProperties: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpMaxSizeMotion: EXE_RTTI
+// hkpMaterial::hkpMaterial, hkHalf::value, full, fullBits, a_value, hkpMotion::unk134, hkpEntity::unkEC, hkpEntity::unk13B, hkpEntity::unk2C4, hkpEntity::unk2C8, SpuCollisionCallback::pad0C, a_shape: GUESS(low)
 // hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, hkpEntity::contactListeners, hkpContactListener, hkpEntityListener, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpEntity::GetEntityListeners, hkpEntity::RemoveEntityListener, a_listener, hkpEntity::unkDC, hkpEntity::unk2A0, hkpEntity::unk2B8, hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
+// hkpEntity::GetEntityListeners, hkpEntity::RemoveEntityListener, a_listener, hkpEntity::unkDC, hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
 // bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject::bhkRefObject, bhkSerializable::bhkSerializable, bhkConstraint::bhkConstraint, bhkConstraint::CopyMembers, bhkConstraint::CopyConstraintCinfo, bhkConstraint::objectCount: GUESS(low)
 // bhkCinfoArray, bhkCinfoArray::Release, bhkCinfoArray::FreeElements, hkByteEnum, bhkCinfo, bhkCinfoProperty, bhkWorldObjectCinfo, bhkEntityCinfo, bhkRigidBodyCinfo, HavokBodySettings: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // BodyMotionType and its enumerators: GUESS(low); prefixed forms of the enumerators CommonLibSSE-NG (MIT) lists in hkpMotion::MotionType
 // ContactResponse and its enumerators: GUESS(low); prefixed forms of hkpMaterial::ResponseType in CommonLibSSE-NG (MIT)
-// contactPointCallbackDelay, autoRemoveLevel, responseModifierFlags, numShapeKeysInContactPointProperties: GUESS(low); the settings that end up in the hkpEntity members CommonLibSSE-NG (MIT) names so
+// HavokBodySettings::contactPointCallbackDelay, HavokBodySettings::autoRemoveLevel, HavokBodySettings::responseModifierFlags, HavokBodySettings::numShapeKeysInContactPointProperties: GUESS(low); the settings that end up in the hkpEntity members CommonLibSSE-NG (MIT) names so
 // collisionFilterInfo, allowedPenetrationDepth, forceCollideOntoPpu, enableDeactivation: GUESS(low); as hkpCollidable, its broad phase handle and hkpWorldCinfo are named in CommonLibSSE-NG (MIT)
 // inertiaLocal, position, rotation, centerOfMass, mass, shape, solverSetting, SolverSetting, kSolverSettingDefault, collisionQuality, CollisionQuality, kQualityUnset, kQualityStatic, kQualityCheap, kQualityContinuous: GUESS(low)
 // responseType, linearDamping, angularDamping, timeFactor, maxLinearVelocity, maxAngularVelocity, linearVelocity, angularVelocity, gravityFactor, friction, restitution, rollingFrictionMultiplier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -374,6 +377,7 @@ public:
     virtual void ApplyTorque(float a_deltaTime, const hkVector4& a_torque);                             // 18
     virtual void GetMotionStateAndVelocitiesAndDeactivationType(hkpMotion* a_motionOut);                // 19
 
+    hkpMotion();      // callee at 0xb4f2f0
     float GetMass();  // callee at 0xb4f4b0
 
     std::uint8_t  type;                           // 010
@@ -387,25 +391,87 @@ public:
     std::uint32_t deactivationRefOrientation[2];  // 120
     hkpMotion*    savedMotion;                    // 128
     std::uint16_t savedQualityTypeIndex;          // 130
-    std::uint16_t unk132;                         // 132
-    std::int16_t  gravityFactor;                  // 134, the upper half of a float
+    std::int16_t  gravityFactor;                  // 132, the upper half of a float
+    std::uint16_t unk134;                         // 134
 };
 static_assert(offsetof(hkpMotion, motionState) == 0x20, "hkpMotion motionState offset");
 static_assert(offsetof(hkpMotion, savedMotion) == 0x128, "hkpMotion savedMotion offset");
-static_assert(offsetof(hkpMotion, gravityFactor) == 0x134, "hkpMotion gravityFactor offset");
+static_assert(offsetof(hkpMotion, gravityFactor) == 0x132, "hkpMotion gravityFactor offset");
 static_assert(sizeof(hkpMotion) == 0x140, "hkpMotion size");
+
+// A float of which only the upper sixteen bits are kept.
+class hkHalf
+{
+public:
+    // Keeps the sign, the exponent and the first bits of the mantissa.
+    hkHalf(float a_value)
+    {
+        union
+        {
+            float        full;
+            std::int32_t fullBits;
+        };
+        full = a_value;
+        value = static_cast<std::int16_t>(fullBits >> 16);
+    }
+
+    // Widens the kept bits back to a float.
+    operator float() const
+    {
+        union
+        {
+            float        full;
+            std::int32_t fullBits;
+        };
+        fullBits = value << 16;
+        return full;
+    }
+
+    std::int16_t value;  // 00
+};
+static_assert(sizeof(hkHalf) == 0x2, "hkHalf size");
+
+// The largest motion type; an entity keeps its motion in one of these.
+class hkpMaxSizeMotion : public hkpMotion
+{
+public:
+    hkpMaxSizeMotion() { savedMotion = nullptr; }
+};
+static_assert(sizeof(hkpMaxSizeMotion) == 0x140, "hkpMaxSizeMotion size");
 
 class hkpMaterial
 {
 public:
+    hkpMaterial() : rollingFrictionMultiplier(0.0f), friction(0.5f), restitution(0.4f) {}
+
     std::uint8_t responseType;              // 00
-    std::int16_t rollingFrictionMultiplier;  // 02, the upper half of a float
+    hkHalf       rollingFrictionMultiplier;  // 02
     float        friction;                  // 04
     float        restitution;               // 08
 };
 static_assert(sizeof(hkpMaterial) == 0xC, "hkpMaterial size");
 
 class hkpContactListener;
+class hkpSimulationIsland;
+struct hkConstraintInternal;
+class hkpConstraintInstance;
+class hkpAction;
+class hkpBreakableBody;
+class ExtendedListeners;
+class hkSpuCollisionCallbackUtil;
+
+struct SpuCollisionCallback
+{
+    SpuCollisionCallback() : util(nullptr), capacity(0), eventFilter(3), userFilter(1) {}
+
+    hkSpuCollisionCallbackUtil* util;         // 00
+    std::uint16_t               capacity;     // 08
+    std::uint8_t                eventFilter;  // 0A
+    std::uint8_t                userFilter;   // 0B
+    std::uint32_t               pad0C;        // 0C
+};
+static_assert(sizeof(SpuCollisionCallback) == 0x10, "SpuCollisionCallback size");
+
 class hkpEntityListener;
 
 // A partial view of hkpEntity: only the members the bodies use are named.
@@ -416,13 +482,35 @@ public:
     void RemoveEntityListener(hkpEntityListener* a_listener);    // callee at 0xb4aca0
     void RemoveContactListener(hkpContactListener* a_listener);  // callee at 0xb4af40
 
-    hkpMaterial                       material;          // 0D0
-    std::uint8_t                      unkDC[0x74];       // 0DC
-    hkpMotion                         motion;            // 150
-    hkSmallArray<hkpContactListener*> contactListeners;  // 290
-    std::uint8_t                      unk2A0[0x10];      // 2A0
-    void*                             localFrame;        // 2B0
-    std::uint8_t                      unk2B8[0x18];      // 2B8
+    explicit hkpEntity(const hkpShape* a_shape);  // compared: 0xb4b7c0
+
+    hkpMaterial                         material;                              // 0D0
+    std::uint32_t                       unkDC;                                 // 0DC
+    void*                               limitContactImpulseUtilAndFlag;        // 0E0
+    float                               damageMultiplier;                      // 0E8
+    std::uint32_t                       unkEC;                                 // 0EC
+    hkpBreakableBody*                   breakableBody;                         // 0F0
+    std::uint32_t                       solverData;                            // 0F8
+    std::uint16_t                       storageIndex;                          // 0FC
+    std::uint16_t                       contactPointCallbackDelay;             // 0FE
+    hkSmallArray<hkConstraintInternal>  constraintsMaster;                     // 100
+    hkArray<hkpConstraintInstance*>     constraintsSlave;                      // 110
+    hkArray<std::uint8_t>               constraintRuntime;                     // 120
+    hkpSimulationIsland*                simulationIsland;                      // 130
+    std::uint8_t                        autoRemoveLevel;                       // 138
+    std::uint8_t                        numShapeKeysInContactPointProperties;  // 139
+    std::uint8_t                        responseModifierFlags;                 // 13A
+    std::uint8_t                        unk13B;                                // 13B
+    std::uint32_t                       uid;                                   // 13C
+    SpuCollisionCallback                spuCollisionCallback;                  // 140
+    hkpMaxSizeMotion                    motion;                                // 150
+    hkSmallArray<hkpContactListener*>   contactListeners;                      // 290
+    hkSmallArray<hkpAction*>            actions;                               // 2A0
+    void*                               localFrame;                            // 2B0
+    ExtendedListeners*                  extendedListeners;                     // 2B8
+    std::uint32_t                       npData;                                // 2C0
+    std::uint32_t                       unk2C4;                                // 2C4
+    std::uint64_t                       unk2C8;                                // 2C8
 };
 static_assert(offsetof(hkpEntity, contactListeners) == 0x290, "hkpEntity contactListeners offset");
 static_assert(offsetof(hkpEntity, localFrame) == 0x2B0, "hkpEntity localFrame offset");
@@ -436,6 +524,7 @@ public:
     void GetCinfo(HavokBodySettings& a_cinfoOut);                                                      // callee at 0xb4cbd0
     hkpMotion* GetStoredMotion();                                                                      // callee at 0xb4d460, the stored dynamic motion or null
     void removeReference();                                                                            // callee at 0xaa2770
+    bool sub_140A6EB10();                                                                              // callee at 0xb4d3d0, guess: whether the body may deactivate
 
     void activate();                                                                                   // callee at 0xb4aff0
     void setPosition(const hkVector4& a_position);                                                     // callee at 0xb4ce90
