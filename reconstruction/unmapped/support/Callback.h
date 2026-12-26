@@ -1,11 +1,14 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; one place of the f4_decomp sibling, named by the origin check after drafting and not opened).
-// Code origin: original reconstruction from the pinned image listing; declarations shared by the units that start a request or receive its reply
+// Code origin: original reconstruction from the pinned image listing, the two copy constructors adapted from this project's reconstruction of 0x12c7da0; declarations shared by the units that start a request or receive its reply
 // SPDX-License-Identifier: CC0-1.0
 // bnet_std::void_t, bnet_std::detail::attrib::Copyable, FunctionImpl, ICallableBase, ICopyableCallable, CallableBase, CopyableCallable: EXE_RTTI; the template arguments and the base chain are the image's
 // bnet::BaseCallback, bnet::detail::CallbackImpl, bnet::Callback, bnet::CallbackParams, bnet::HttpResponseInfo: EXE_RTTI; the template arguments, the base chain and the number of table entries are the image's
-// bnet::ResponseText, kInvalidRequest, Service_12e8b90: GUESS(low) STANDIN
+// kInvalidRequest, Service_12e8b90: GUESS(low) STANDIN
+// bnet::ResponseText: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
 // Invoke, CopyTo, MoveTo, callable, storage, Run, GetResult, Clone, MoveToHeap, function, params, isFilled: GUESS(low)
 // requestId, response, result, info, service, httpStatus, platformCode, first, second, unk000, length, text: GUESS(low)
+// FunctionImpl::FunctionImpl, bnet::detail::CallbackImpl::CallbackImpl: GUESS(low); the two copy constructors are adapted from this project's reconstruction of 0x12c7da0 (unmapped/support/Obj12c7da0.cpp)
+// Adapted bodies: the copy constructors of FunctionImpl and bnet::detail::CallbackImpl, after Obj12c7da0; nothing else in this file is adapted.
 // bnet::UniquePtr: declared and labelled in the included header
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1425f0000_d_o2.cpp:745 resembles bnet::ResponseText::ResponseText (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
