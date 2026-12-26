@@ -1,4 +1,4 @@
-// Source exposure: mixed (body shape from the sibling momusdigital/f4_decomp@ac7151ed; the headers of main that FreeFunction_39f970.h includes, labelled there; the pinned image listing).
+// Source exposure: mixed (body shape from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; bsscript/BSTScatterTableBase_1f3f0.h, bsscript/BSTScatterTableBase_1f400.h, bsscript/BSTScatterTableBase_1f410.h, bsscript/BSTScatterTableBase_1f420.h, bsscript/BSTScatterTableBase_1f430.h, bsscript/BSTScatterTableBase_1f440.h, bsscript/BSTScatterTableBase_1f450.h and bsscript/BSTScatterTableBase_1f460.h, labelled there).
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

@@ -1,9 +1,18 @@
-// Source exposure: mixed (body shape from the sibling momusdigital/f4_decomp@ac7151ed; the included headers of main, labelled there; the pinned image listing).
+// Source exposure: mixed (body shape from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; bsscript/BSTScatterTableBase_1f3f0.h, bsscript/BSTScatterTableBase_1f400.h, bsscript/BSTScatterTableBase_1f410.h, bsscript/BSTScatterTableBase_1f420.h, bsscript/BSTScatterTableBase_1f430.h, bsscript/BSTScatterTableBase_1f440.h, bsscript/BSTScatterTableBase_1f450.h and bsscript/BSTScatterTableBase_1f460.h, labelled there).
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; the clearing of one table follows BSTScatterTableBase::ClearEachImpl of bsscript/BSTScatterTableBase_9bb380.h.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140610000_3_o2.cpp:837
 // ClearEightTables_39f970: GUESS(low)
-// ClearTable_39f970, FreeTableEntries_39f970, a_entries, a_table, a_destroy, entry, remaining: GUESS(low); helpers of this file
+// ClearTable_39f970, FreeTableEntries_39f970, a_entries, a_table, a_destroy, remaining: GUESS(low); helpers of this file
+// entry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// g_table209a3b0: from bsscript/BSTScatterTableBase_1f3f0.h, labelled there
+// g_table209a4a0: from bsscript/BSTScatterTableBase_1f400.h, labelled there
+// g_table209a410: from bsscript/BSTScatterTableBase_1f410.h, labelled there
+// g_table209a380: from bsscript/BSTScatterTableBase_1f420.h, labelled there
+// g_table209a470: from bsscript/BSTScatterTableBase_1f430.h, labelled there
+// g_table209a4d0: from bsscript/BSTScatterTableBase_1f440.h, labelled there
+// g_table209a440: from bsscript/BSTScatterTableBase_1f450.h, labelled there
+// g_table209a3e0: from bsscript/BSTScatterTableBase_1f460.h, labelled there
 #pragma once
 
 #include "bsscript/BSTScatterTableBase_1f3f0.h"

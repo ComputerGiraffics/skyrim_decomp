@@ -33,14 +33,14 @@ public:
     };
     static_assert(sizeof(Row) == 0x20, "Row size");
 
-    static constexpr std::uint32_t kSmallSizeCount = 41;  // sizes from 0 to 640 bytes in steps of 16
+    static constexpr std::uint32_t kSmallSizeCount = 41;  // one for each request size from 0 to 640, 16 apart
     static constexpr std::uint32_t kLargeSizeCount = 8;   // sizes from 1 KB to 8 KB in steps of 1 KB
     static constexpr std::uint32_t kLargeTreeCount = 32;
 
     void ConstructTables();  // compared: 0x10e2ac0
 
 private:
-    // The size of the blocks that serve a small request: larger blocks come in coarser steps, and above 512 bytes there is one size.
+    // The size of the blocks that serve a small request: larger blocks come in coarser steps, and above 512 there is one size.
     static std::size_t SmallBlockSize(std::size_t a_size)
     {
         std::size_t alignment;
@@ -79,7 +79,7 @@ private:
 
     std::uint64_t       unk00[7];         // 00
     Row*                rows;             // 38
-    std::uint16_t*      smallRowIndexes;  // 40; the row for each small size, in steps of 16 bytes
+    std::uint16_t*      smallRowIndexes;  // 40; the row for each small size, 16 apart
     std::uint16_t*      largeRowIndexes;  // 48; the row for each large size, in steps of 1 KB
     HeapBlock**         lists;            // 50
     // CommonLibSSE-NG declares a single HeapBlockFreeHead*; this function sets it to 32 cleared pointers, one behind the

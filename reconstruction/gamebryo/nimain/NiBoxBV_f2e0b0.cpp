@@ -1,4 +1,4 @@
-// Source exposure: mixed (body shape from the sibling momusdigital/f4_decomp@ac7151ed; the included headers of main, labelled there; the pinned image listing).
+// Source exposure: mixed (body shape from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; gamebryo/nimain/NiBoundingVolume_f3a140.h, gamebryo/nimain/NiSphereBV_f3c440.h and gamebryo/nimain/NiSqrDistance_f44340.h, labelled there).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
