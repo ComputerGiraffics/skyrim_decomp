@@ -8,7 +8,7 @@
 // Projectile::GetFaceGenAnimationData: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger's name for Assign, not used here
 // 0x44d7e0 BGSPackageDataBool::Assign
 // CI hash: 0x44d7e0 ?Assign@BGSPackageDataBool@@UEAAXPEAVIPackageData@@@Z
-#include "BGSPackageDataBool.h"
+#include "BGSPackageDataBool_44d7e0.h"
 
 // Copies bit 1 of flags08 from a_other when it is a BGSPackageDataBool.
 void BGSPackageDataBool::Assign(IPackageData* a_other)
