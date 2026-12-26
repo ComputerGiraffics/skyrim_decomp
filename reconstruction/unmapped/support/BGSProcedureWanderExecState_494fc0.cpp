@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_5_o2.cpp:132
 // Adapted bodies: BGSProcedureWanderExecState_494fc0::Function494fc0, from src/f4staging/f4blk_140710000_5_o2.cpp (0x140715180) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; and from repository unit 0x494ef0.
+// Labels: BGSProcedureWanderExecState_494fc0.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x494fc0 BGSProcedureWanderExecState_494fc0::Function494fc0
 // CI hash: 0x494fc0 ?Function494fc0@BGSProcedureWanderExecState_494fc0@@UEAAXXZ
@@ -15,7 +16,7 @@
 #include "skyrim/ai/PooledState.h"
 
 // Gives a p state at 0x08 back to the pool of its kind when there is one, clears that member, and releases the
-// reference p at 0x18.
+// reference unk18.
 void BGSProcedureWanderExecState_494fc0::Function494fc0()
 {
     if (PooledState* p = unk08) {

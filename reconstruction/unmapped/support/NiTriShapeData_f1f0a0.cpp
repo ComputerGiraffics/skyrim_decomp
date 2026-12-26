@@ -1,3 +1,4 @@
+// Labels: NiTriShapeData_f1f0a0.h.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // Source exposure: mixed (sibling source: names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nimain/NiGeometryData_ef9cc0.h and gamebryo/nimain/NiTransform_f09600.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0

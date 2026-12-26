@@ -16,6 +16,6 @@ class BGSProcedureWanderExecState_494fc0 : public BGSProcedureWanderExecState
 public:
     virtual void Unk_01();  // 01
     // Gives a p state at 0x08 back to the pool of its kind when there is one, clears that member, and releases the
-    // reference p at 0x18.
+    // reference unk18.
     virtual void Function494fc0();  // 02, compared: 0x494fc0
 };

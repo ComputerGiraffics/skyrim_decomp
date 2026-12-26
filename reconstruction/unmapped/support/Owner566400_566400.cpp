@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_7_f2.cpp:9
 // Adapted bodies: Owner566400::Function566400, from src/f4staging/f4blk_1408c0000_7_f2.cpp (0x1408c72a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Owner566400_566400.h.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x566400 Owner566400::Function566400
 // CI hash: 0x566400 ?Function566400@Owner566400@@QEBAMAEBUPoint566400@@@Z

@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ec0000_9_o2.cpp:343
 // Adapted bodies: Functionc50480, from src/f4staging/f4blk_141ec0000_9_o2.cpp (0x141ec9b00) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Ownerc50480_c50480.h.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xc50480 Ownerc50480::Functionc50480
 // CI hash: 0xc50480 ?Functionc50480@Ownerc50480@@QEAAXXZ

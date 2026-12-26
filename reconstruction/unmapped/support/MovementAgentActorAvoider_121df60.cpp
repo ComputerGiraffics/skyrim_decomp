@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060)
 // Adapted bodies: PathManagerUpdate, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060), CC0-1.0.
+// Labels: MovementAgentActorAvoider_121df60.h.
 // 0x121df60 MovementAgentActorAvoider_121df60::PathManagerUpdate
 // CI hash: 0x121df60 ?PathManagerUpdate@MovementAgentActorAvoider_121df60@@UEAAXAEBUUpdateData_121df60@@AEAUReturnData_121df60@@@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -10,7 +11,7 @@
 
 // Sets the result to 0. When avoidance is on and the state is 0, returns if the request's flags have only the first
 // of their two low bits set, else updates the actors to avoid and, when the distance to the stopping point is over
-// half of what the movement state's Unk_0B returns (guess: the actor's length), sets the result to 3 or 4 for the first actor that calls for it.
+// half of what the movement state's Unk_0B returns (guess: the actor's length), sets the result to 3 or 4 for the first actor that calls for it, when triggerRepath is set or the speed test holds.
 void MovementAgentActorAvoider_121df60::PathManagerUpdate(const UpdateData_121df60& a_data, ReturnData_121df60& a_result)
 {
     a_result.result = 0;

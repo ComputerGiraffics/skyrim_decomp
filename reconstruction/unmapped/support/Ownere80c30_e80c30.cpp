@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Adapted bodies: none.
+// Labels: Ownere80c30_e80c30.h.
 // 0xe80c30 Ownere80c30::Functione80c30
 // CI hash: 0xe80c30 ?Functione80c30@Ownere80c30@@QEAAII@Z
 #include "Ownere80c30_e80c30.h"

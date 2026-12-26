@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_c_o2.cpp:407
 // Adapted bodies: Owner11dd960::Function11dd960, from src/f4staging/f4blk_142500000_c_o2.cpp (0x14250caf0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Owner11dd960_11dd960.h.
 // 0x11dd960 Owner11dd960::Function11dd960
 // CI hash: 0x11dd960 ?Function11dd960@Owner11dd960@@QEAAXPEAVStream11dd960@@@Z
 #include "Owner11dd960_11dd960.h"

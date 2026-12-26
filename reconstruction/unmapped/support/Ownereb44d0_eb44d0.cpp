@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_a_o2.cpp:35
 // Adapted bodies: Functioneb44d0, from src/f4staging/f4blk_141b50000_a_o2.cpp (0x141b5a110) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Ownereb44d0_eb44d0.h.
 // 0xeb44d0 Ownereb44d0::Functioneb44d0
 // CI hash: 0xeb44d0 ?Functioneb44d0@Ownereb44d0@@SAX_NPEBD1I@Z
 #include "Ownereb44d0_eb44d0.h"

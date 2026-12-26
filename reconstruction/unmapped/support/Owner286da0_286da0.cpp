@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_4_o2.cpp:585
 // Adapted bodies: Function286da0, from src/f4staging/f4blk_140340000_4_o2.cpp (0x140344c60) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // CI hash: 0x286da0 ?Function286da0@Owner286da0@@SA_NPEAVTESForm@@@Z
+// Labels: Owner286da0_286da0.h.
 // 0x286da0 Owner286da0::Function286da0
 #include "Owner286da0_286da0.h"
 

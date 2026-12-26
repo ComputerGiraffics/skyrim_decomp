@@ -8,7 +8,7 @@
 // PlayImpactEffect, afReturnValue, auiOffset, apString, apNodeString, aPickDir, afPickLength, abApplyNodeRotation, abUseNodeLocalRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // g_impactManager31dfd70: GUESS(low); as skyrim/papyrus/ObjectReference_a477c0.h names it
-// BGSImpactManager_369c70: GUESS(low) STANDIN; partial view of BGSImpactManager (skyrim_shared/forms/BGSImpactManager_661bd0.h), which lacks PlayImpactEffect
+// apManager: GUESS(low)
 // ScriptData, ScriptLocals, g_31dfb70: from unmapped/support/Owner359d10_359d10.h, labelled there
 // NiPoint3_369c70: GUESS(low) STANDIN; its three components; the headers included here do not declare NiPoint3
 // Owner369c70, Function369c70, x, y, z, g_point207e540, g_value18121cc, g_text183f048, g_text183f070, g_text183f0b0, Script_tls_0x600: GUESS(low)
@@ -31,14 +31,10 @@ struct NiPoint3_369c70
 
 extern BGSImpactManager* g_impactManager31dfd70;
 
-// Partial view of BGSImpactManager that adds the called method.
-class BGSImpactManager_369c70 : public BGSImpactManager
-{
-public:
-    bool PlayImpactEffect(TESObjectREFR* apRefObject, const char* apString, const char* apNodeString,
-                          const NiPoint3_369c70& aPickDir, float afPickLength, bool abApplyNodeRotation,
-                          bool abUseNodeLocalRotation);  // compared callee: 0x642820
-};
+// A method of the manager, which main's class does not declare; here a function that takes the manager first.
+bool PlayImpactEffect(BGSImpactManager* apManager, TESObjectREFR* apRefObject, const char* apString, const char* apNodeString,
+                      const NiPoint3_369c70& aPickDir, float afPickLength, bool abApplyNodeRotation,
+                      bool abUseNodeLocalRotation);  // callee at 0x642820, declared only
 
 extern const NiPoint3_369c70 g_point207e540;      // defined in the game, not yet in this repository
 extern const float           g_value18121cc;      // defined in the game, not yet in this repository

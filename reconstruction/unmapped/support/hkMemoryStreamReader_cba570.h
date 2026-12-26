@@ -1,41 +1,31 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing and its run-time type information; CrashLogger PDB names; bshavok/hkMemoryAllocator_aa3a70.h, bshavok/hkReferencedObject_aa26b0.h and bshavok/LocalPointerArray_1b2b10.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing and its run-time type information; CrashLogger PDB names; bshavok/hkStreamReader_bc69c0.h and bshavok/hkReferencedObjectInlineView.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141930000_5_o2.cpp:672
 // Adapted bodies: ~hkMemoryStreamReader, from src/f4staging/f4blk_141930000_5_o2.cpp (0x141935880) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// hkMemoryStreamReader, hkMemoryStreamReader::~hkMemoryStreamReader: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the code uses is declared
-// hkStreamReader: EXE_RTTI STANDIN; reduced to its destructor, as bshavok/hkStreamReader_bc69c0.h brings a second hkMemoryAllocator without the function called here
+// hkMemoryStreamReader, hkMemoryStreamReader::~hkMemoryStreamReader: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI STANDIN; declared again here, as bshavok/Globals_cba5e0.h gives the class neither its base classes nor its destructor
 // buffer, unk18, unk20: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Routercba570, unk00, ownership, released, heap: GUESS(low)
-// hkBaseObject, hkReferencedObject: from bshavok/hkReferencedObject_aa26b0.h, labelled there
-// hkMemoryAllocator, hkMemoryAllocator::sub_1409C7AF0: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/hkMemoryAllocator_aa3a70.h, labelled there
-// g_stackMemorySlot, TlsGetValue: from bshavok/LocalPointerArray_1b2b10.h, labelled there
+// ownership: GUESS(low)
+// hkMemUtil, bufFree, a_allocator, a_block: GUESS(low); as in bshavok/hkpMoppCodeBuffer_112b0e0.h, which cannot be included beside hkStreamReader_bc69c0.h, since each brings a class hkMemoryAllocator
+// hkStreamReader: from bshavok/hkStreamReader_bc69c0.h, labelled there
+// hkReferencedObjectInlineView, hkMemoryAllocator, hkMemoryRouter, allocator58, g_hkMemoryRouterTlsSlot, TlsGetValue: from bshavok/hkReferencedObjectInlineView.h, labelled there
 #pragma once
 
-#include "../../bshavok/LocalPointerArray_1b2b10.h"
-#include "../../bshavok/hkMemoryAllocator_aa3a70.h"
-#include "../../bshavok/hkReferencedObject_aa26b0.h"
+#include "../../bshavok/hkStreamReader_bc69c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-// guess: the per-thread record, of which only the allocator is used.
-struct Routercba570
+namespace hkMemUtil
 {
-    std::uint8_t       unk00[0x58];  // 00
-    hkMemoryAllocator* heap;         // 58
-};
+    void bufFree(hkMemoryAllocator& a_allocator, void* a_block);  // callee at 0xaa3a70, declared only; frees a block that knows its size
 
-// Does nothing; guess: a counted object has nothing of its own to release. The included header declares it without a body.
-inline hkReferencedObject::~hkReferencedObject() {}
-
-// Reads bytes from somewhere.
-class hkStreamReader : public hkReferencedObject
-{
-public:
-    // Empty and inline; the compared destructor 0xcba570 uses it.
-    ~hkStreamReader() override {}
-};
+    // Frees a block of the calling thread's allocator.
+    inline void bufFree(void* a_block)
+    {
+        bufFree(*static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot))->allocator58, a_block);
+    }
+}
 
 // Reads bytes from a block of memory. The base classes are the ones the image's type information names.
 class hkMemoryStreamReader : public hkStreamReader

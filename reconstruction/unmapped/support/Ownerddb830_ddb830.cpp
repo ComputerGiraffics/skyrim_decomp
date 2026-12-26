@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142310000_f_o2.cpp:346
 // Adapted bodies: SkipButtonSoundDef, from src/f4staging/f4blk_142310000_f_o2.cpp (0x14231f7b0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Ownerddb830_ddb830.h.
 // 0xddb830 Ownerddb830::Functionddb830
 // CI hash: 0xddb830 ?Functionddb830@Ownerddb830@@SAXPEAV1@@Z
 #include "Ownerddb830_ddb830.h"

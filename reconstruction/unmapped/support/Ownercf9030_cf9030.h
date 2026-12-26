@@ -3,7 +3,8 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_e_f4.cpp:131
 // Adapted bodies: Ownercf9030::Functioncf9030, from src/f4staging/f4blk_142100000_e_f4.cpp (0x14210ea30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Ownercf9030::Functioncf9030, lock, child, Visit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Ownercf9030::Functioncf9030: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is chosen here, the body is adapted from the cited function
+// lock, child, Visit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Ownercf9030, HeapCallbackcf9030, Unk_00, unk18, children, a_parent, a_child, guard, a_visitor: GUESS(low)
 // GListNode, GList, GLock, Locker, next, GetFirst, IsNull: from thirdparty/scaleform/GMemoryHeapPT_117c0e0.h, labelled there
 #pragma once

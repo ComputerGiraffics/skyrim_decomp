@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141740000_b_o2.cpp:10
 // Adapted bodies: Functionc3d420, from src/f4staging/f4blk_141740000_b_o2.cpp (0x14174b030) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: FreeFunction_c3d420.h.
 // 0xc3d420 Functionc3d420
 // CI hash: 0xc3d420 ?Functionc3d420@@YAXAEBUSectionc3d420@@PEAHHPEAD2@Z
 #include "FreeFunction_c3d420.h"

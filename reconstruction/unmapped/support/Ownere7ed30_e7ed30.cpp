@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_6_o2.cpp:539
 // Adapted bodies: Functione7ed30, from src/f4staging/f4blk_142420000_6_o2.cpp (0x142426b70) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Ownere7ed30_e7ed30.h.
 // 0xe7ed30 Ownere7ed30::Functione7ed30
 // CI hash: 0xe7ed30 ?Functione7ed30@Ownere7ed30@@QEAAXGG@Z
 #include "Ownere7ed30_e7ed30.h"

@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_9_o2.cpp:392
 // Adapted bodies: Function789a20, from src/f4staging/f4blk_140f10000_9_o2.cpp (0x140f19450) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Owner789a20_789a20.h.
 // 0x789a20 Owner789a20::Function789a20
 // CI hash: 0x789a20 ?Function789a20@Owner789a20@@SAIPEAPEAVActor_789a20@@@Z
 #include "Owner789a20_789a20.h"

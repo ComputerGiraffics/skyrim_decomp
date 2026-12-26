@@ -4,7 +4,7 @@
 // Ownerf08c0, Functionf08c0, g_texts3340820, g_text20d32f8, g_text20d3300, g_text20d3308, g_text20d3310, g_text20d3318, g_text20d3320, g_text20d3328, g_text20d3330, g_text20d3338, g_text20d3340, g_text20d3348, g_text20d3350, g_text20d3358, g_text20d3360, g_text20d3368, g_text20d3370, g_text20d3378, g_text20d3380: GUESS(low)
 #pragma once
 
-// Each of these globals holds the address of one text; guess: the source of a pixel shader. The texts themselves are
+// Each of these globals holds the address of one text. The texts themselves are
 // not given here, and the globals are not yet defined in this repository.
 extern const char* g_text20d32f8;  // 0x20d32f8
 extern const char* g_text20d3300;  // 0x20d3300
@@ -25,8 +25,7 @@ extern const char* g_text20d3370;  // 0x20d3370
 extern const char* g_text20d3378;  // 0x20d3378
 extern const char* g_text20d3380;  // 0x20d3380
 
-// The table of the texts, by kind; guess: the shader set-up at 0x118c300 makes a shader for every entry that is not
-// null. Not yet defined in this repository.
+// The table of the texts, by kind.
 extern const char* g_texts3340820[18];  // 0x3340820
 
 class Ownerf08c0

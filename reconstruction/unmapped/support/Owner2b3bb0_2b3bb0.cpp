@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_4_o2.cpp:43
 // Adapted bodies: Function2b3bb0, from src/f4staging/f4blk_1403a0000_4_o2.cpp (0x1403a4620) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // CI hash: 0x2b3bb0 ?Function2b3bb0@Owner2b3bb0@@QEAAXHHAEBUNiColorA@@@Z
+// Labels: Owner2b3bb0_2b3bb0.h.
 // 0x2b3bb0 Owner2b3bb0::Function2b3bb0
 #include "Owner2b3bb0_2b3bb0.h"
 

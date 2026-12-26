@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/forms/BGSExplosion_261450.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Labels: Owner38aeb0_38aeb0.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x38aeb0 Owner38aeb0::Function38aeb0
 // CI hash: 0x38aeb0 ?Function38aeb0@Owner38aeb0@@QEAAXXZ

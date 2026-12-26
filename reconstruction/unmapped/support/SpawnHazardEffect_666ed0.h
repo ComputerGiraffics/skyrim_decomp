@@ -1,16 +1,18 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/magic/ActiveEffect_5bb090.h and bscore/BSPointerHandleManagerInterface.h; skyrim_shared/magic/MagicTarget.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/magic/ActiveEffect_5bb090.h and bscore/BSPointerHandleManagerInterface.h, labelled there; names of skyrim_shared/magic/MagicTarget.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_7_o2.cpp:704
 // Adapted bodies: SpawnHazard, from src/f4staging/f4blk_140d50000_7_o2.cpp (0x140d57c80) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// MagicTarget, MagicTarget::GetTargetStatsObject: from skyrim_shared/magic/MagicTarget.h, labelled there
+// MagicTarget, MagicTarget::GetTargetStatsObject: names as in skyrim_shared/magic/MagicTarget.h, labelled there; declared again here, as the reference that getter returns has no parent cell
+// MagicTarget::FunctionSlot01: GUESS(low)
 // SpawnHazardEffect_666ed0: GUESS(low) STANDIN; partial view of SpawnHazardEffect (skyrim/magic/SpawnHazardEffect.h), which lacks the members used here; only what the code uses is declared
-// ActiveEffect, ActiveEffect::GetBaseObject, EffectSetting, MagicItem, flags, spell, target: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
+// ActiveEffect, EffectSetting, MagicItem, flags, spell, target: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
 // TESObjectREFR, TESObjectREFR::data, OBJ_REFR::location, NiPoint3, x, y, z, BSHandleRefObject::GetRefCount, BSPointerHandle, BSPointerHandle::native_handle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetHandle, kNullHandle: from bscore/BSPointerHandleManagerInterface.h, labelled there
-// SpawnData666ed0, Hazard666ed0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, with an address added here
+// SpawnData666ed0, Hazard666ed0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, with an address added here
 // TESObjectREFR_666ed0: GUESS(low) STANDIN; partial view of TESObjectREFR (bscore/BSPointerHandleManagerInterface.h), which lacks the parent cell at 60
+// SpawnHazardEffect_666ed0::GetBaseObject: name as in skyrim/magic/ActiveEffect_5bb090.h, labelled there; declared again here over EffectSetting_666ed0
 // EffectSetting_666ed0: GUESS(low) STANDIN; partial view of EffectSetting (skyrim/magic/ActiveEffect_5bb090.h), which lacks the hazard at 70 and its scale at 110
-// SpawnHazardEffect_666ed0::SpawnHazard, SpawnData666ed0::InheritAndScale, Hazard666ed0::Spawn, spActorCause, hHazard, GetMagnitude: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
+// SpawnHazard, InheritAndScale, Spawn, spActorCause, hHazard, GetMagnitude: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // parentCell, hazard, hazardScale, cell, impactNormal, forwardVector, actorCause, duration, radius, magnitude, mustSpawn, persistent, ignoreRadiusCheck: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // MakeHandle, g_pointOrigin331c458, HandleManager666ed0, kDualCastFlag, kRefCountMask, unk78, unk80, location, a_item, a_setting, a_dualCast, a_scale, a_data, a_ref, pRef, scale, dualCast, item, none: GUESS(low)
 // BGSHazard, TESObjectCELL, ActorCause, pHazard, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -21,7 +23,6 @@
 
 #include "../../bscore/BSPointerHandleManagerInterface.h"
 #include "../../skyrim/magic/ActiveEffect_5bb090.h"
-#include "../../skyrim_shared/magic/MagicTarget.h"
 
 class BGSHazard;
 class TESObjectCELL;
@@ -37,6 +38,15 @@ public:
     TESObjectCELL* parentCell;  // 60
 };
 static_assert(offsetof(TESObjectREFR_666ed0, parentCell) == 0x60, "parentCell offset");
+
+// What an effect works on. Only the first three slots of the table are declared.
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();                                 // 00
+    virtual void FunctionSlot01();                          // 01
+    virtual TESObjectREFR_666ed0* GetTargetStatsObject();  // 02, declared only; matched at 0x17ee10 in skyrim_shared/magic/MagicTarget.cpp
+};
 
 struct EffectSetting_666ed0 : EffectSetting
 {
@@ -65,7 +75,7 @@ struct SpawnData666ed0
         forwardVector.z = g_pointOrigin331c458.z;
     }
 
-    // Not reconstructed here; guess: takes values over from the item and the effect setting.
+    // callee at 0x7ecf20, declared only; matched as HazardStrength::SetFromSpell7ecf20 in skyrim/magic/HazardStrength_7ecf20.cpp
     void InheritAndScale(MagicItem* a_item, const EffectSetting* a_setting, bool a_dualCast, float a_scale);
 
     BGSHazard*     hazard;             // 00
@@ -87,7 +97,7 @@ static_assert(offsetof(SpawnData666ed0, ignoreRadiusCheck) == 0x4E, "ignoreRadiu
 class Hazard666ed0 : public TESObjectREFR
 {
 public:
-    // Not reconstructed here; guess: creates a hazard from the spawn data.
+    // callee at 0x7edab0, declared only; guess: creates a hazard from the spawn data.
     static Hazard666ed0* Spawn(const SpawnData666ed0& a_data);
 };
 
@@ -100,7 +110,8 @@ public:
     // When the effect setting has a hazard and the target object exists and has a parent cell, spawns the hazard at the object's
     // location with this effect's magnitude and keeps its handle; else does nothing.
     void SpawnHazard();  // compared: 0x666ed0
-    float GetMagnitude() const;  // callee at 0x5bb0a0, declared only
+    float GetMagnitude() const;  // callee at 0x5bb0a0, declared only; matched in skyrim_shared/magic/ActiveEffect_5bb0a0.cpp
+    const EffectSetting_666ed0* GetBaseObject() const;  // callee at 0x5bb090, declared only; matched as ActiveEffect::GetBaseObject in skyrim/magic/ActiveEffect_5bb090.cpp
 
     // Returns the null handle for a hazard whose masked reference count is zero, and the manager's handle otherwise,
     // also when there is no hazard.
@@ -111,6 +122,7 @@ public:
             none.native_handle = kNullHandle;
             return none;
         }
+        // callee at 0x5c8a80, declared only; matched as RefHandleCreator<Hazard>::Create in skyrim_shared/refs/RefHandleCreator_17e640.cpp
         return BSPointerHandleManagerInterface<Hazard666ed0, HandleManager666ed0>::GetHandle(a_ref);
     }
 

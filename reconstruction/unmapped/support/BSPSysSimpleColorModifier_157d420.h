@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing and its type information; gamebryo/niparticle/BSPSysSimpleColorModifier_157d270.h, gamebryo/nimain/BSFadeNode_1514840.h and gamebryo/nimain/BSDynamicTriShape_43b2e0.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/niparticle/BSPSysSimpleColorModifier_157d270.h, gamebryo/nimain/BSFadeNode_1514840.h and gamebryo/nimain/BSDynamicTriShape_43b2e0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_7_f2.cpp:7

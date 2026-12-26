@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142390000_d_o2.cpp:68
 // Adapted bodies: Ownerdef6d0::Functiondef6d0, from src/f4staging/f4blk_142390000_d_o2.cpp (0x14239d720) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Ownerdef6d0_def6d0.h.
 // 0xdef6d0 Ownerdef6d0::Functiondef6d0
 // CI hash: 0xdef6d0 ?Functiondef6d0@Ownerdef6d0@@QEAAXPEAUVectordef6d0@@PEBUMatrixdef6d0@@MMMM@Z
 #include "Ownerdef6d0_def6d0.h"

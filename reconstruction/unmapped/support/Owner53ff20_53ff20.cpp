@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_0_o2.cpp:387
 // Adapted bodies: Owner53ff20::Function53ff20, from src/f4staging/f4blk_141610000_0_o2.cpp (0x1416106a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Owner53ff20_53ff20.h.
 // 0x53ff20 Owner53ff20::Function53ff20
 // CI hash: 0x53ff20 ?Function53ff20@Owner53ff20@@QEBA_NAEB_KAEAM@Z
 #include "Owner53ff20_53ff20.h"

@@ -53,7 +53,7 @@ class SpellItem : public MagicItemBase, public TESFullName
 {
 };
 
-// A view of a reference; only the name getter and the parent cell are added to the form.
+// A partial view of a reference: the test for form type 3E, the name getter and the parent cell. unk20 is what lies between the form and that cell.
 class TESObjectREFR : public TESForm
 {
 public:
@@ -65,7 +65,7 @@ public:
         return formType == kFormType3E ? this : nullptr;
     }
 
-    const char* GetReferenceName();  // compared callee: 0x2f0b30
+    const char* GetReferenceName();  // callee at 0x2f0b30, declared only
 
     std::uint64_t  unk20[8];    // 20
     TESObjectCELL* unk60;  // 60
@@ -83,6 +83,7 @@ extern const char       g_text1b54478[];    // defined in the game, not yet in t
 extern const char       g_text1b54480[];    // defined in the game, not yet in this repository
 extern const char       g_format183e398[];  // defined in the game, not yet in this repository
 
+// The image keeps this flag in the storage of each thread, at offset 600.
 extern __declspec(thread) bool Script_tls_0x600;
 
 class Script
@@ -90,7 +91,7 @@ class Script
 public:
     static bool ParseParameters(const SCRIPT_PARAMETER* apParameters, ScriptData* apScriptData, std::uint32_t& auiOffset,
                                 TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
-                                ScriptLocals* apScriptLocals, ...);  // compared callee: 0x344ca0
+                                ScriptLocals* apScriptLocals, ...);  // callee at 0x344ca0, declared only
 };
 
 class Owner359d10

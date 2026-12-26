@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Labels: Owner2e3cb0_2e3cb0.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x2e3cb0 Owner2e3cb0::Function2e3cb0
 // CI hash: 0x2e3cb0 ?Function2e3cb0@Owner2e3cb0@@QEAAX_N@Z

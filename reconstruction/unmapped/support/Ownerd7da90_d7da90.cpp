@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; thirdparty/scaleform/LoadTaskData_d827e0.h and thirdparty/scaleform/ResourceBinding_d80f00.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Labels: Ownerd7da90_d7da90.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1421f0000_6_o2.cpp:636
 // Adapted bodies: Ownerd7da90::Functiond7da90, from src/f4staging/f4blk_1421f0000_6_o2.cpp (0x1421f6470) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.

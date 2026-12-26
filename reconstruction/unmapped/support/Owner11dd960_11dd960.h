@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_c_o2.cpp:407
 // Adapted bodies: Owner11dd960::Function11dd960, from src/f4staging/f4blk_142500000_c_o2.cpp (0x14250caf0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Owner11dd960::Function11dd960: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Owner11dd960::Function11dd960: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is chosen here, the body is adapted from the cited function
 // Owner11dd960, Owner11dd960::unk00, Owner11dd960::unk04, Owner11dd960::unk08, Owner11dd960::unk0C, Owner11dd960::unk10, Owner11dd960::unk14, Owner11dd960::unk18, Owner11dd960::unk1C, Owner11dd960::unk20, Owner11dd960::unk28, Stream11dd960, Entry11dd960, Entry11dd960::data, Entry11dd960::unk08, Entry11dd960::count, a_stream, a_value: GUESS(low)
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, total, entry, i, j: GUESS(low)
 #pragma once

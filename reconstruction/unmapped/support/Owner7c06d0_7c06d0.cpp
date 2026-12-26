@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_8_o2.cpp:782
 // Adapted bodies: Function7c06d0, from src/f4staging/f4blk_140f50000_8_o2.cpp (0x140f58ff0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Owner7c06d0_7c06d0.h.
 // 0x7c06d0 Owner7c06d0::Function7c06d0
 // CI hash: 0x7c06d0 ?Function7c06d0@Owner7c06d0@@QEAAXPEAVBGSLoadGameBuffer@@@Z
 #include "Owner7c06d0_7c06d0.h"

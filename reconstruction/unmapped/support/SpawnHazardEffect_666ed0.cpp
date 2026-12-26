@@ -1,8 +1,9 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/magic/ActiveEffect_5bb090.h and bscore/BSPointerHandleManagerInterface.h; skyrim_shared/magic/MagicTarget.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/magic/ActiveEffect_5bb090.h and bscore/BSPointerHandleManagerInterface.h, labelled there; names of skyrim_shared/magic/MagicTarget.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_7_o2.cpp:704
 // Adapted bodies: SpawnHazard, from src/f4staging/f4blk_140d50000_7_o2.cpp (0x140d57c80) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: SpawnHazardEffect_666ed0.h.
 // 0x666ed0 SpawnHazardEffect_666ed0::SpawnHazard
 // CI hash: 0x666ed0 ?SpawnHazard@SpawnHazardEffect_666ed0@@QEAAXXZ
 #include "SpawnHazardEffect_666ed0.h"
@@ -11,8 +12,8 @@
 // location with this effect's magnitude and keeps its handle; else does nothing.
 void SpawnHazardEffect_666ed0::SpawnHazard()
 {
-    TESObjectREFR_666ed0* pRef = static_cast<TESObjectREFR_666ed0*>(target->GetTargetStatsObject());
-    BGSHazard* pHazard = static_cast<const EffectSetting_666ed0*>(GetBaseObject())->hazard;
+    TESObjectREFR_666ed0* pRef = target->GetTargetStatsObject();
+    BGSHazard* pHazard = GetBaseObject()->hazard;
     if (pHazard && pRef && pRef->parentCell) {
         SpawnData666ed0 data;
         data.hazard = pHazard;
@@ -23,7 +24,7 @@ void SpawnHazardEffect_666ed0::SpawnHazard()
         data.actorCause = spActorCause;
         data.ignoreRadiusCheck = true;
         data.magnitude = GetMagnitude();
-        float scale = static_cast<const EffectSetting_666ed0*>(GetBaseObject())->hazardScale;
+        float scale = GetBaseObject()->hazardScale;
         bool dualCast = (flags & kDualCastFlag) != 0;
         MagicItem* item = spell;
         data.InheritAndScale(item, GetBaseObject(), dualCast, scale);

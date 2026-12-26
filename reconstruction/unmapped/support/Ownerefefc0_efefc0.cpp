@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_2_f2.cpp:89
 // Adapted bodies: Functionefefc0, from src/f4staging/f4blk_141bb0000_2_f2.cpp (0x141bb2160) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Ownerefefc0_efefc0.h.
 // 0xefefc0 Ownerefefc0::Functionefefc0
 // CI hash: 0xefefc0 ?Functionefefc0@Ownerefefc0@@SA_NMAEBUBound_efefc0@@AEBUPoint_efefc0@@01AEAMAEAU3@_NAEAVUnk2b6540@@5@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json

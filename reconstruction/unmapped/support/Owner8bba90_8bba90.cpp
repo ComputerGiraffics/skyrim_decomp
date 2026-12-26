@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141160000_d_o2.cpp:522
 // Adapted bodies: Function8bba90, from src/f4staging/f4blk_141160000_d_o2.cpp (0x14116d750) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Owner8bba90_8bba90.h.
 // 0x8bba90 Owner8bba90::Function8bba90
 // CI hash: 0x8bba90 ?Function8bba90@Owner8bba90@@QEAAPEAV1@PEBVCombatBlackboardFlag@@_N@Z
 #include "Owner8bba90_8bba90.h"

@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/forms/TESBoundObject_277a80.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Labels: Owner2e9e40_2e9e40.h.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x2e9e40 Owner2e9e40::Function2e9e40
 // CI hash: 0x2e9e40 ?Function2e9e40@Owner2e9e40@@QEAA_NXZ

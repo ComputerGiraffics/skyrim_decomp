@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_8_o2.cpp:166
 // Adapted bodies: Functionce5fd0, from src/f4staging/f4blk_141b10000_8_o2.cpp (0x141b18290) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: FreeFunction_ce5fd0.h.
 // 0xce5fd0 Functionce5fd0
 // CI hash: 0xce5fd0 ?Functionce5fd0@@YAXPEAUManagerce5fd0@@PEAX1PEAUHandlece5fd0@@@Z
 #include "FreeFunction_ce5fd0.h"

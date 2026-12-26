@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_0_o2.cpp:187
 // Adapted bodies: Functionce2240, from src/f4staging/f4blk_141b10000_0_o2.cpp (0x141b10470) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: FreeFunction_ce2240.h.
 // 0xce2240 Functionce2240
 // CI hash: 0xce2240 ?Functionce2240@@YAIAEAIPEBDH@Z
 #include "FreeFunction_ce2240.h"

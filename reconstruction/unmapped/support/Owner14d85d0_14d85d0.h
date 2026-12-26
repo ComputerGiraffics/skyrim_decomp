@@ -36,7 +36,7 @@ struct ArgumentBlock
     std::uint64_t  unk00;      // 00
     ArgumentBlock* next;       // 08
     std::uint32_t  count;      // 10
-    std::uint32_t  unk14;      // 14, only keeps the offsets
+    std::uint32_t  unk14;      // 14, not used here; what it holds is not known
     Argument*      arguments;  // 18
 };
 

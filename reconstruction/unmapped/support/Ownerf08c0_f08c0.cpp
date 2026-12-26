@@ -1,6 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
+// Labels: Ownerf08c0_f08c0.h.
 // 0xf08c0 Ownerf08c0::Functionf08c0
 // Adapted bodies: none.
 // CI hash: 0xf08c0 ?Functionf08c0@Ownerf08c0@@SAXXZ

@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d00000_2_o2.cpp:172
 // Adapted bodies: Owner635f10::Function635f10, from src/f4staging/f4blk_140d00000_2_o2.cpp (0x140d024c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Labels: Owner635f10_635f10.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x635f10 Owner635f10::Function635f10
 // CI hash: 0x635f10 ?Function635f10@Owner635f10@@SAIAEAUArray635f10@@AEBUSortBySize635f10@@II@Z

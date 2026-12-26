@@ -3,6 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_b_o2.cpp:362 (0x14278bed0)
 // Adapted bodies: ForEachInstruction, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_b_o2.cpp:362 (0x14278bed0), CC0-1.0.
+// Labels: Owner14d85d0_14d85d0.h.
 // 0x14d85d0 Owner14d85d0::ForEachInstruction
 // CI hash: 0x14d85d0 ?ForEachInstruction@Owner14d85d0@@QEBAXAEAVInstructionVisitor14d85d0@@@Z
 #include "Owner14d85d0_14d85d0.h"
