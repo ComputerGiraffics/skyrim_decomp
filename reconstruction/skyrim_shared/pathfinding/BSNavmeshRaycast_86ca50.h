@@ -14,7 +14,7 @@ namespace CombatNavmeshUtilities
     class EdgeFilter86ca50
     {
     public:
-        // The marks of the triangles it keeps out of, bits 9 and 12. guess: the first one stands for water.
+        // The marks of the triangles it keeps out of, bits 9 and 12. guess: what either of them stands for is not known.
         static constexpr std::uint32_t kBarredTriangles = 0x1200;
 
         // Refuses a crossing into a barred triangle, and one over a ledge of either kind.

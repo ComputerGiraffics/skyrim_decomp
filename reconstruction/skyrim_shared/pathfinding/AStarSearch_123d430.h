@@ -2,7 +2,7 @@
 // Code origin: the types follow the pinned image listing; the search and its functions are those of AStarSearch_4eb4a0.h.
 // SPDX-License-Identifier: CC0-1.0
 // BSPathSmootherPOVNode, BSPathSmootherPOVLink: EXE_RTTI STANDIN; the image names them as arguments of the search. The merged AStarSearch_123d670.h declares a search of its own, so it cannot stand beside AStarSearch_4eb4a0.h
-// BSFastNavmeshEdgeLocation: STANDIN GUESS(low); a type of this name is in BSNavmeshRaycast.h, which brings its own NiPoint3 and cannot stand beside AStarSearch_4eb4a0.h
+// SmootherEdgeLocation123d430: STANDIN GUESS(low); an edge handle with a point. The merged BSNavmeshRaycast.h has a type for this, but brings its own NiPoint3 and cannot stand beside AStarSearch_4eb4a0.h
 // Location, crossed, reached, unk00, unk04, unk08, a_other: GUESS(low); the members of the link are those that its copy at 0x123cf20 takes over
 // swap, a_left, a_right, temporary: GUESS(low); in the form of AStarSearch_4eb4a0.h
 // BSFastNavmeshEdgeHandle: from skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there
@@ -13,11 +13,11 @@
 #include "AStarSearch_4eb4a0.h"
 
 // An edge and a point on it.
-struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle
+struct SmootherEdgeLocation123d430 : BSFastNavmeshEdgeHandle
 {
     NiPoint3 Location;  // 18
 };
-static_assert(sizeof(BSFastNavmeshEdgeLocation) == 0x28, "BSFastNavmeshEdgeLocation size");
+static_assert(sizeof(SmootherEdgeLocation123d430) == 0x28, "SmootherEdgeLocation123d430 size");
 
 // A state of the search that smooths a path.
 struct BSPathSmootherPOVNode
@@ -35,8 +35,8 @@ struct BSPathSmootherPOVLink
 {
     std::uint32_t             unk00;    // 00
     NiPoint3                  unk04;    // 04
-    BSFastNavmeshEdgeLocation crossed;  // 10
-    BSFastNavmeshEdgeLocation reached;  // 38
+    SmootherEdgeLocation123d430 crossed;  // 10
+    SmootherEdgeLocation123d430 reached;  // 38
 };
 static_assert(sizeof(BSPathSmootherPOVLink) == 0x60, "BSPathSmootherPOVLink size");
 

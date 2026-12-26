@@ -9,6 +9,5 @@
 // Adapted bodies: none here; GetPathToNode, AllocateSufficient and Reverse are in the header, adapted from the cited sibling sources (CC0-1.0)
 #include "AStarSearch_4eb4a0.h"
 
-// The search over the triangles of a navmesh whose links carry nothing.
 template void AStarSearch<BSFastNavmeshTriLocation, void*, 3>::GetPathToNode<BSTArrayHeapAllocator>(
     const Node* a_finalNode, BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>& a_path, BSTArray<void*, BSTArrayHeapAllocator>& a_links);

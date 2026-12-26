@@ -2,8 +2,8 @@
 // Code origin: the filter follows the pinned image listing and the form of the two line of sight filters of BSNavmeshRaycast.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none; the filters are written from the pinned image listing
-// TriangleFlag::kNoLargeCreatures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NavmeshTriangleMark120c9e0, kWater, IsClosedToLargeCreatures, IsWater, IsLedgeUp, CrossingOptions120c9e0, isLarge, canSwim, canWalk, CanEnter, CrossingFilter120c9e0, neighbour, options, a_triangle, a_info: GUESS(low)
+// TriangleFlag, TriangleFlag::kNoLargeCreatures, TriangleFlag::kPreferred: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kWater, IsClosedToLargeCreatures, IsWater, IsLedgeUp, CrossingOptions120c9e0, isLarge, canSwim, canWalk, CanEnter, CrossingFilter120c9e0, neighbour, options, a_triangle, a_info: GUESS(low)
 // BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, canTraverse, Cast, EDGE_EXTRA_INFO_TYPE, FindMatchingEdgeFunctorUseHandles, flags, info, kLedgeUp, matchEdge, navmesh, result, to, triangle, triangles, type: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
 #pragma once
 
@@ -11,10 +11,11 @@
 
 #include "BSNavmeshRaycast.h"
 
-// Marks of a triangle. guess: the second one stands for water; who may not swim is kept out of it, who may not walk is kept in it.
-enum NavmeshTriangleMark120c9e0 : std::uint32_t
+// Marks of a triangle. guess: bit 9 is taken for water; the names canSwim and canWalk follow from that guess.
+enum TriangleFlag : std::uint32_t
 {
     kNoLargeCreatures = 1 << 4,
+    kPreferred = 1 << 6,
     kWater = 1 << 9
 };
 
@@ -24,7 +25,7 @@ inline bool IsClosedToLargeCreatures(const BSNavmeshTriangle& a_triangle)
     return (a_triangle.flags & kNoLargeCreatures) != 0;
 }
 
-// Whether a triangle lies in water.
+// Whether a triangle carries bit 9, the one taken for water.
 inline bool IsWater(const BSNavmeshTriangle& a_triangle)
 {
     return (a_triangle.flags & kWater) != 0;

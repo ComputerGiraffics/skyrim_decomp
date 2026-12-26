@@ -3,11 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_f_f2_mnipoint3.cpp:125 (a helper that Length resembles; it was not opened)
 // Adapted bodies: none; Length and the filters are written from the pinned image listing
-// TriangleFlag::kPreferred: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HasMark, SharedCrossingFilter120b9c0, PreferredTriangleTest120b9c0, WeightedCrossing120b9c0, TriangleTest, filter, isPreferredTriangle, lastTurn, cost, preferredWeight, wasPreferred, isPreferred, distance, weight, neighbour, options, Length, a_triangle, a_mark, a_direction: GUESS(low)
 // sqrtf: GUESS(low); C runtime function from <cmath>
 // BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSFastNavmeshTriHandle, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, canTraverse, Cast, FindMatchingEdgeFunctorUseHandles, flags, from, info, location, matchEdge, navmesh, NiPoint3, result, to, triangle, triangles, x, y, z: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
-// CanEnter, CrossingOptions120c9e0, IsLedgeUp: from skyrim_shared/pathfinding/BSNavmeshRaycast_120c9e0.h, labelled there
+// CanEnter, CrossingOptions120c9e0, IsLedgeUp, kPreferred, TriangleFlag: from skyrim_shared/pathfinding/BSNavmeshRaycast_120c9e0.h, labelled there
 #pragma once
 
 #include <cmath>
@@ -15,9 +14,6 @@
 
 #include "BSNavmeshRaycast.h"
 #include "BSNavmeshRaycast_120c9e0.h"
-
-// The mark of the triangles that paths should follow.
-constexpr std::uint32_t kPreferred = 1 << 6;
 
 // Whether a triangle carries a mark.
 inline bool HasMark(const BSNavmeshTriangle& a_triangle, std::uint32_t a_mark)
