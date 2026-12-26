@@ -8,6 +8,7 @@
 #include <cstdint>
 
 // The storage of a hash map with open addressing that can hold several values for one key. Its capacity is a power of two.
+// The merged unmapped/support/hkMapBase_ac5a20.h has the same three members under their CrashLogger names.
 struct MultiMapStorage
 {
     struct Entry

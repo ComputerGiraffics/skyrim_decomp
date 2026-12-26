@@ -89,7 +89,9 @@ static_assert(sizeof(GASObject) == 0x68, "GASObject size");
 
 // The script object that the objects of the filter classes (blur, glow, drop shadow and so on) share.
 // The merged constructors unmapped/support/FreeFunction_de1d90.h and FreeFunction_de5090.h call this one through
-// stand-ins that leave out the members and give the parameters other types.
+// stand-ins that leave out the members and give the parameters other types. So does the merged ScriptFilter_de03d0.h, which
+// passes a GASStringContext. Here it is a GASEnvironment, because it goes on to the constructor at 0xd10f50, which the merged
+// Ownerd85800_d85800.h declares with one.
 class GASBitmapFilterObject : public GASObject
 {
 public:

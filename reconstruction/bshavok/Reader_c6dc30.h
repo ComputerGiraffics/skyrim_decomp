@@ -23,7 +23,7 @@ extern const char g_emptyText19bfc31[];  // data at 0x19bfc31, the empty string
 // Reads the objects of a tagged XML file into a data world.
 // The merged hkXmlTagfileReader_c6d8f0.h has the same object as XmlTagfileParser, a stand-in that derives from its own
 // partial hkXmlStreamParser. Here the parser is a member, as in the sibling, and has its full declaration.
-// The merged ValueReaderc6d970.h, a stand-in as well, has the same object with nullName at the same place, and calls cache
+// The merged unmapped/support/ValueReaderc6d970.h, a stand-in as well, has the same object with nullName at the same place, and calls cache
 // InternNamec6e3f0.
 class Reader
 {

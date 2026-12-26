@@ -18,6 +18,7 @@ class hkClass;
 class hkStatisticsCollector;
 
 // Where the bytes of an archive go. A partial view: only the virtual functions stand here, without the base hkReferencedObject.
+// Those named by their slot are not called here, and their parameters are left out.
 class hkStreamWriter
 {
 public:

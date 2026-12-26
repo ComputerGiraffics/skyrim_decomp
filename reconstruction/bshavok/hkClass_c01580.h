@@ -11,7 +11,8 @@
 #include "hkContainerHeapAllocator.h"
 
 // A map from classes to flag words. A partial view of the merged unmapped/support/hkMapBase_aa6b10.h, which lacks these
-// two functions; unmapped/support/Ownerc59c40_c59ca0.h declares them for integer keys.
+// two functions; unmapped/support/Ownerc59c40_c59ca0.h declares them for integer keys, and the merged hkClass_c01400.h names the
+// map that its caller hands on UpdatedClassMap.
 class hkClassFlagMap
 {
 public:

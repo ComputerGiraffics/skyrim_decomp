@@ -13,6 +13,9 @@
 // The table inside a box: from a key to a pair of counted objects.
 // The merged unmapped/support/BoxScatterTable_9b7100.h has this destructor as one of its BoxScatterTable; the class here
 // stays on the table of BSTScatterTable_7c8140.h, whose KillTable this unit compares.
+// The merged unmapped/support/Owner9b5c20_9b5c20.h and leaves/IntrusiveRefRelease.h declare 0x9b7200 as the destructor of a
+// map type of their own. A destructor that only calls KillTable would do the same; it is written as KillTable here because the
+// merged table has no destructor.
 class InnerTable9b7100 : public BSTScatterTable_7c8140<std::uint64_t, BoxPointer<Box9b7330>>
 {
 public:
