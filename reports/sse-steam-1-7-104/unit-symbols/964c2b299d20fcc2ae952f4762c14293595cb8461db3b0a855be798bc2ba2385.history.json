@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/964c2b299d20fcc2ae952f4762c14293595cb8461db3b0a855be798bc2ba2385.json",
+  "versions": [
+    {
+      "sha256": "964c2b299d20fcc2ae952f4762c14293595cb8461db3b0a855be798bc2ba2385",
+      "base": null,
+      "added": [
+        "?Functione54ce0@@YAXAEBUFnCall_e54ce0@@@Z",
+        "?CheckThisPtr@FnCall_e54ce0@@QEBA_NI@Z",
+        "?g_errorFmt_1a2d5a0@@3QBDB",
+        "?LogScriptError@FnCall_e54ce0@@QEBAXPEBD0H@Z",
+        "?DropRefs@ASValue_e54ce0@@QEAAXXZ",
+        "?Arg@FnCall_e54ce0@@QEBAAEAUASValue_e54ce0@@I@Z",
+        "?ToString_d0ead0@ASValue_e54ce0@@QEBA?AUASString_e54ce0@@PEAUASEnv_e54ce0@@H_N@Z",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7LoaderObj_e54ce0@@6B@",
+        "?GetMovieRoot@ASEnv_e54ce0@@QEAAPEAXXZ",
+        "?Functiond41870@@YAXPEAXPEAUTargetObj_e54ce0@@PEAVLoaderObj_e54ce0@@PEBDI@Z",
+        "?Release@GRefCountImpl@@QEAAXXZ",
+        "?ReleaseNode@ASStringNode_e54ce0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

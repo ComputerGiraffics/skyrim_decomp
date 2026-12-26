@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/43e226691cdfc62d098a421c945843607eeebc8f122ae54cf5513ede1c2fb4a8.json",
+  "versions": [
+    {
+      "sha256": "43e226691cdfc62d098a421c945843607eeebc8f122ae54cf5513ede1c2fb4a8",
+      "base": null,
+      "added": [
+        "?Function14eb410@@YAPEAUState_14eb410@@PEAU1@@Z",
+        "?g_rect_14eb410@@3UVec4_14eb410@@A",
+        "?g_flag_14eb410@@3_NA",
+        "?g_pairA_14eb410@@3MA",
+        "?g_pairB_14eb410@@3MA",
+        "?g_col1_14eb410@@3MA",
+        "?g_col0_14eb410@@3MA",
+        "?g_col3_14eb410@@3MA",
+        "?g_col2_14eb410@@3MA",
+        "?g_pos_14eb410@@3UVec3_14eb410@@A"
+      ]
+    }
+  ]
+}

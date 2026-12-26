@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__GSHandlerCheck_EH": {
+      "rva": 22710608,
+      "size": null
+    },
+    "?Function13477c0@@YAPEAUResult_13477c0@@PEAUOwner_13477c0@@UKey_13477c0@@@Z": {
+      "rva": 20215744,
+      "size": 338
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "??8Key_13477c0@@QEBA_NAEBU0@@Z": {
+      "rva": 20471120,
+      "size": null
+    },
+    "?g_logChannel_13477c0@@3IA": {
+      "rva": 34426912,
+      "size": null
+    },
+    "?LogFilter_13477c0@@YA_NIH@Z": {
+      "rva": 19448672,
+      "size": null
+    },
+    "?LogConsoleEnabled_13477c0@@YA_NXZ": {
+      "rva": 19448704,
+      "size": null
+    },
+    "?LogVerbosity_13477c0@@YAHI@Z": {
+      "rva": 19448640,
+      "size": null
+    },
+    "?g_logMsg_13477c0@@3QBDB": {
+      "rva": 28253056,
+      "size": null
+    },
+    "?LogConsole_13477c0@@YAXIPEBDZZ": {
+      "rva": 19890544,
+      "size": null
+    },
+    "?LogSinkEnabled_13477c0@@YA_NII@Z": {
+      "rva": 19448224,
+      "size": null
+    },
+    "?LogSink_13477c0@@YAXIPEBDZZ": {
+      "rva": 19890656,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    },
+    "??1Optional_13477c0@@QEAA@XZ": {
+      "rva": 20210864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__GSHandlerCheck_EH",
+        "rva": "0x15a8950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function13477c0@@YAPEAUResult_13477c0@@PEAUOwner_13477c0@@UKey_13477c0@@@Z",
+        "rva": "0x13477c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??8Key_13477c0@@QEBA_NAEBU0@@Z",
+        "rva": "0x1385d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_logChannel_13477c0@@3IA",
+        "rva": "0x20d5020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogFilter_13477c0@@YA_NIH@Z",
+        "rva": "0x128c360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogConsoleEnabled_13477c0@@YA_NXZ",
+        "rva": "0x128c380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogVerbosity_13477c0@@YAHI@Z",
+        "rva": "0x128c340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_logMsg_13477c0@@3QBDB",
+        "rva": "0x1af1b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogConsole_13477c0@@YAXIPEBDZZ",
+        "rva": "0x12f8170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogSinkEnabled_13477c0@@YA_NII@Z",
+        "rva": "0x128c1a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogSink_13477c0@@YAXIPEBDZZ",
+        "rva": "0x12f81e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Optional_13477c0@@QEAA@XZ",
+        "rva": "0x13464b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

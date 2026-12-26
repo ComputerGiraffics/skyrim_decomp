@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9e63c97b8f11f1c761f6dc2f9753e7d0ec2013e30ca88729b3dfb6617ef8072.json",
+  "versions": [
+    {
+      "sha256": "d9e63c97b8f11f1c761f6dc2f9753e7d0ec2013e30ca88729b3dfb6617ef8072",
+      "base": null,
+      "added": [
+        "?Function359d10@Owner359d10@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "??_R0?AVSpellItem@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_equipMgr31a42f8@@3PEAVEquipMgr_75d1d0@@EA",
+        "?Function6dc560@EquipMgr_75d1d0@@QEAAXPEAVActor_75d1d0@@PEAVForm_75d1d0@@I@Z",
+        "?g_emptyText17f95a0@@3QBDB",
+        "?g_text1b54478@@3QBDB",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_text1b54480@@3QBDB",
+        "?GetReferenceName@TESObjectREFR@@QEAAPEBDXZ",
+        "?g_format183e398@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ"
+      ]
+    }
+  ]
+}

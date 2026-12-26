@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c53b309b904951968a4354277867008cbb7d495ed4feb4532e515ecd8865e3f8.json",
+  "versions": [
+    {
+      "sha256": "c53b309b904951968a4354277867008cbb7d495ed4feb4532e515ecd8865e3f8",
+      "base": null,
+      "added": [
+        "?Function286da0@Owner286da0@@SA_NPEAVTESForm@@@Z",
+        "?g_form31df2b0@@3PEAVTESForm@@EA",
+        "??_R0?AVTESObjectREFR@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast"
+      ]
+    }
+  ]
+}

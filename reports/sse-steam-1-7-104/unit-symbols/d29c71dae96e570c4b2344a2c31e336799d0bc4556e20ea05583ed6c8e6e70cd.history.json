@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d29c71dae96e570c4b2344a2c31e336799d0bc4556e20ea05583ed6c8e6e70cd.json",
+  "versions": [
+    {
+      "sha256": "d29c71dae96e570c4b2344a2c31e336799d0bc4556e20ea05583ed6c8e6e70cd",
+      "base": null,
+      "added": [
+        "?Function635f10@Owner635f10@@SAIAEAUArray635f10@@AEBUSortBySize635f10@@II@Z",
+        "?Functionce0f40@Unlockce0f40@@SAXPEAX00I@Z"
+      ]
+    }
+  ]
+}

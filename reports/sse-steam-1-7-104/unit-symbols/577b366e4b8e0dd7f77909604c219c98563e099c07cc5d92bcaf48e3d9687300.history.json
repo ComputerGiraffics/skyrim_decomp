@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/577b366e4b8e0dd7f77909604c219c98563e099c07cc5d92bcaf48e3d9687300.json",
+  "versions": [
+    {
+      "sha256": "577b366e4b8e0dd7f77909604c219c98563e099c07cc5d92bcaf48e3d9687300",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "?Function954a20@@YAIAEAUEntryArray_954a20@@AEBUEntryComparator_954a20@@II@Z",
+        "?GetName@Entry_954a20@@QEAAPEBDXZ"
+      ]
+    }
+  ]
+}

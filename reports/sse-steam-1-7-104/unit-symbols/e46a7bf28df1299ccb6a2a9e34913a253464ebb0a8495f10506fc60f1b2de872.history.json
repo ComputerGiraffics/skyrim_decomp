@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e46a7bf28df1299ccb6a2a9e34913a253464ebb0a8495f10506fc60f1b2de872.json",
+  "versions": [
+    {
+      "sha256": "e46a7bf28df1299ccb6a2a9e34913a253464ebb0a8495f10506fc60f1b2de872",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function6092d0@@YAIPEAUManager_6092d0@@UKey_6092d0@@_N@Z",
+        "??0Key_6092d0@@QEAA@AEBU0@@Z",
+        "?Lookup_609e40@@YAPEAUEntry_6092d0@@PEAUManager_6092d0@@UKey_6092d0@@@Z",
+        "??0HeapAlloc_6092d0@@QEAA@XZ",
+        "??0ArrayBase_6092d0@@QEAA@XZ",
+        "?g_21a36f8@@3PEAUService_6092d0@@EA",
+        "?Query_a6a800@@YAIPEAUService_6092d0@@PEBUKey_6092d0@@PEAVStringArray_6092d0@@@Z",
+        "?ProcessNames_60a220@@YAIPEAUManager_6092d0@@PEAVStringArray_6092d0@@@Z",
+        "?CheckKey_125b1d0@@YA_NUKey_6092d0@@@Z",
+        "?ProcessEntry_60a720@@YAIPEAUManager_6092d0@@PEAUEntry_6092d0@@@Z",
+        "?Remove_60a120@@YAXPEAUManager_6092d0@@PEAUEntry_6092d0@@@Z",
+        "?Notify_a682f0@@YAXPEAUService_6092d0@@UKey_6092d0@@@Z",
+        "??1FixedStr_6092d0@@QEAA@XZ",
+        "?Free@HeapAlloc_6092d0@@QEAAXXZ",
+        "??1ArrayBase_6092d0@@QEAA@XZ",
+        "??1HeapAlloc_6092d0@@QEAA@XZ",
+        "??1Key_6092d0@@QEAA@XZ",
+        "??1StringArray_6092d0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

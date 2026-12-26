@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e6004922003e594b69ec7c8677b357988663b34cdbca130deec54e6e8105317b.json",
+  "versions": [
+    {
+      "sha256": "e6004922003e594b69ec7c8677b357988663b34cdbca130deec54e6e8105317b",
+      "base": null,
+      "added": [
+        "?Function369c70@Owner369c70@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?Script_tls_0x600@@3_NA",
+        "memset",
+        "__xmm@80000000800000008000000080000000",
+        "?g_point207e540@@3UNiPoint3_369c70@@B",
+        "?g_value18121cc@@3MB",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?g_impactManager31dfd70@@3PEAVBGSImpactManager@@EA",
+        "?PlayImpactEffect@@YA_NPEAVBGSImpactManager@@PEAVTESObjectREFR@@PEBD2AEBUNiPoint3_369c70@@M_N4@Z",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_text183f048@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?g_text183f070@@3QBDB",
+        "?g_text183f0b0@@3QBDB"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f261ebd3fef48f61a299b55f67bcd93a8e480904bb27ac9bfacdb9ed5de8d498.json",
+  "versions": [
+    {
+      "sha256": "f261ebd3fef48f61a299b55f67bcd93a8e480904bb27ac9bfacdb9ed5de8d498",
+      "base": null,
+      "added": [
+        "?Function88ccf0@Owner88ccf0@@QEAA_NXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "?GetItem@CombatEquipment@CombatInventory@@QEBAPEAVCombatInventoryItem@@I@Z",
+        "?CanEquip@CombatInventory@@QEAA_NIPEAVCombatInventoryItem@@@Z",
+        "?IsEquipped@CombatInventory@@QEBA_NPEAVCombatInventoryItem@@@Z"
+      ]
+    }
+  ]
+}
