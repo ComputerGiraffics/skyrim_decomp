@@ -16,7 +16,7 @@
 // GetTriangleCount, triangles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // Cross: GUESS(low) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); only the origin check names the sibling; its file was not opened
 // Difference: GUESS(low) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); only the origin check names the sibling; its file was not opened
-// ReciprocalLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only the origin check names the sibling; its file was not opened
+// ReciprocalLength: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only the origin check names the sibling; its file was not opened
 // result, vertices_, next, faceNormal, scale, i, a, b, c: GUESS(low)
 // bits, reciprocal, exponent, triangle, count, normals, edge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once

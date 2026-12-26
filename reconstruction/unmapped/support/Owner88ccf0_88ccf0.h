@@ -3,11 +3,11 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141100000_5_o2.cpp:1565
 // Adapted bodies: CheckEquipmentChanged, from src/f4staging/f4blk_141100000_5_o2.cpp (0x141105ff0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// GetItem, CanEquip, inventory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// inventory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner88ccf0, Owner88ccf0::Function88ccf0, changed, found: GUESS(low)
 // slot, item: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // CurrentInventory: from skyrim/ai/combat/CombatPath.h, labelled there
-// CombatInventory, CombatInventoryItem, CombatEquipment, unk148, IsEquipped: from skyrim/ai/combat/CombatInventory.h, labelled there
+// CombatInventory, CombatInventoryItem, CombatEquipment, unk148, GetItem, CanEquip, IsEquipped: from skyrim/ai/combat/CombatInventory.h, labelled there
 // NiPointer, _ptr: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 

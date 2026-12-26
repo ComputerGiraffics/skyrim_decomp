@@ -18,7 +18,8 @@ constexpr std::uint32_t kListCount = 66;
 constexpr std::uint32_t kSizeMask = 0xfffffffc;
 constexpr std::uint32_t kFreeMarker = 0xffffffff;
 
-// guess: the header of one block, which is also a node of a ring of free blocks.
+// guess: the header of one block and, while the block is free, a node of a ring of free blocks; next then lies in the
+// first bytes of the data that was handed out.
 struct Headerce5fd0
 {
     std::uint64_t size;  // 00, guess: with two flags in its lowest bits

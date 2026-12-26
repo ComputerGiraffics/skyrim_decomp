@@ -40,7 +40,7 @@ struct ArgumentBlock
     ScriptArgument14d85d0* arguments;  // 18
 };
 
-// guess: the object that is shown each script entry and each of its arguments. A result of zero for an entry ends the walk; one for an argument skips the rest of that entry's arguments.
+// guess: the object that is shown each script entry and each of its arguments. A result of zero for an entry ends the walk; a result of zero for an argument skips the rest of that entry's arguments.
 class InstructionVisitor14d85d0
 {
 public:

@@ -27,7 +27,7 @@ public:
 
     std::uint16_t unk00[3];  // 00
     std::uint16_t unk06;     // 06, number of entries
-    Entry53ff20 unk08[1];    // 08
+    Entry53ff20 unk08[1];    // 08, the first of unk06 entries that follow one another
 };
 static_assert(offsetof(Owner53ff20, unk06) == 0x06, "count offset");
 static_assert(offsetof(Owner53ff20, unk08) == 0x08, "entries offset");
