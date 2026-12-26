@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ab30bda30bce8f11d0ae45ca0d412e3f890e48620600f4224cfb1bc333eea406.json",
+  "versions": [
+    {
+      "sha256": "ab30bda30bce8f11d0ae45ca0d412e3f890e48620600f4224cfb1bc333eea406",
+      "base": null,
+      "added": [
+        "?RestoreGeometry@BSWaterShader@@UEAAXPEAVBSRenderPass@@I@Z",
+        "?g_shadowState@BSGraphics@@3URendererShadowState@1@A",
+        "?g_renderer@BSGraphics@@3VRenderer@1@A"
+      ]
+    }
+  ]
+}

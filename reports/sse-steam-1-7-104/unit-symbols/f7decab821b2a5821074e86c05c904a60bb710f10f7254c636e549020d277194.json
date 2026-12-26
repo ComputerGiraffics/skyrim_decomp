@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?TransferConstraints@HkpObj_b61910@@QEAAXPEAUEntity_b61910@@PEAUConstraintList_b61910@@H@Z": {
+      "rva": 11933968,
+      "size": 263
+    },
+    "?GetConstraints_b61910@@YAPEAUConstraintArray_b61910@@PEAUCollidableOwner_b61910@@@Z": {
+      "rva": 12597632,
+      "size": null
+    },
+    "?GetOwnerIsland_b61910@@YAPEAUIsland_b61910@@PEAUConstraint_b61910@@PEAU1@1@Z": {
+      "rva": 12054576,
+      "size": null
+    },
+    "?RemoveConstraint_b61910@@YAXPEAUConstraintList_b61910@@PEAUConstraint_b61910@@@Z": {
+      "rva": 12611424,
+      "size": null
+    },
+    "?AddConstraint_b61910@@YAXPEAUHkpObj_b61910@@PEAUConstraint_b61910@@@Z": {
+      "rva": 12611040,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?TransferConstraints@HkpObj_b61910@@QEAAXPEAUEntity_b61910@@PEAUConstraintList_b61910@@H@Z",
+        "rva": "0xb61910",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetConstraints_b61910@@YAPEAUConstraintArray_b61910@@PEAUCollidableOwner_b61910@@@Z",
+        "rva": "0xc03980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOwnerIsland_b61910@@YAPEAUIsland_b61910@@PEAUConstraint_b61910@@PEAU1@1@Z",
+        "rva": "0xb7f030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveConstraint_b61910@@YAXPEAUConstraintList_b61910@@PEAUConstraint_b61910@@@Z",
+        "rva": "0xc06f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddConstraint_b61910@@YAXPEAUHkpObj_b61910@@PEAUConstraint_b61910@@@Z",
+        "rva": "0xc06de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

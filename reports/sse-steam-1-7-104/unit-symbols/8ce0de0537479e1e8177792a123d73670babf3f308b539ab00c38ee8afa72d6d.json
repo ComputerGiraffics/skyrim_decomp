@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?PushEntry@HkpObj_af81c0@@QEAAPEAUEntry_af81c0@@HHPEAURefObj_af81c0@@0AEAUArray_af81c0@@@Z": {
+      "rva": 11502016,
+      "size": 254
+    },
+    "?g_memRouter_af81c0@@3UMemRouter_af81c0@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?ReserveMore_af81c0@@YAXPEAUMemRouter_af81c0@@PEAXH@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?AddReference@RefObj_af81c0@@QEAAXXZ": {
+      "rva": 11151024,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?PushEntry@HkpObj_af81c0@@QEAAPEAUEntry_af81c0@@HHPEAURefObj_af81c0@@0AEAUArray_af81c0@@@Z",
+        "rva": "0xaf81c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memRouter_af81c0@@3UMemRouter_af81c0@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveMore_af81c0@@YAXPEAUMemRouter_af81c0@@PEAXH@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference@RefObj_af81c0@@QEAAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

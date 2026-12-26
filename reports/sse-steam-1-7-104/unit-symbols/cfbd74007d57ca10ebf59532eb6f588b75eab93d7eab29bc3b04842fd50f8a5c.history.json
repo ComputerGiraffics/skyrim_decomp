@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cfbd74007d57ca10ebf59532eb6f588b75eab93d7eab29bc3b04842fd50f8a5c.json",
+  "versions": [
+    {
+      "sha256": "cfbd74007d57ca10ebf59532eb6f588b75eab93d7eab29bc3b04842fd50f8a5c",
+      "base": null,
+      "added": [
+        "?getDataChunks@hkaAnimation@@UEBAXIMPEAUDataChunk@1@H@Z",
+        "??0hkErrStream@@QEAA@PEAXH@Z",
+        "?kNoDataChunksText1a0b950@@3QBDB",
+        "??6hkOstream@@QEAAAEAV0@PEBD@Z",
+        "?g_hkError@@3PEAVhkError@@EA",
+        "?kAnimationSourceFile1a0b900@@3QBDB",
+        "??1hkOstream@@UEAA@XZ"
+      ]
+    }
+  ]
+}

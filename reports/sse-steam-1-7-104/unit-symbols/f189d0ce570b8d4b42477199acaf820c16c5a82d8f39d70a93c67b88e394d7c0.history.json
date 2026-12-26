@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f189d0ce570b8d4b42477199acaf820c16c5a82d8f39d70a93c67b88e394d7c0.json",
+  "versions": [
+    {
+      "sha256": "f189d0ce570b8d4b42477199acaf820c16c5a82d8f39d70a93c67b88e394d7c0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CopyMembers@BSTreadTransfInterpolator_f8ccf0@@QEAAXPEAV1@AEAVNiCloningProcess_f8ccf0@@@Z",
+        "?CopyMembersBase@NiKeyBasedInterpolator_f8ccf0@@IEAAXPEAV1@AEAVNiCloningProcess_f8ccf0@@@Z",
+        "??1LinkInfo_f8ccf0@BSTreadTransfInterpolator_f8ccf0@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_V@YAXPEAX_K@Z",
+        "?s_initFence@MemoryManager_f8ccf0@@2IA",
+        "?s_instance@MemoryManager_f8ccf0@@2U1@A",
+        "?InitInstance@MemoryManager_f8ccf0@@SAXPEAU1@PEAI@Z",
+        "?Allocate@MemoryManager_f8ccf0@@QEAAPEAX_KI_N@Z",
+        "??0LinkInfo_f8ccf0@BSTreadTransfInterpolator_f8ccf0@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "??4BSFixedString_f8ccf0@@QEAAAEAV0@AEBV0@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bebc36e1bf2d0bab3e0016a5384256fdbb8da2f6673f7f199ac3b905fbe4027e.json",
+  "versions": [
+    {
+      "sha256": "bebc36e1bf2d0bab3e0016a5384256fdbb8da2f6673f7f199ac3b905fbe4027e",
+      "base": null,
+      "added": [
+        "?BuildCache@HkpObj_c980d0@@QEBAXPEAUKeyCache_c980d0@@@Z"
+      ]
+    }
+  ]
+}

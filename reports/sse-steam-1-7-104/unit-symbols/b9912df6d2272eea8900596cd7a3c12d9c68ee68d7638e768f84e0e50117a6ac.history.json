@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b9912df6d2272eea8900596cd7a3c12d9c68ee68d7638e768f84e0e50117a6ac.json",
+  "versions": [
+    {
+      "sha256": "b9912df6d2272eea8900596cd7a3c12d9c68ee68d7638e768f84e0e50117a6ac",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?BoxSphereTestIntersect@NiBoxBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "?Compute@NiSqrDistance@@SAMAEBVNiPoint3@@AEBVNiBox@@AEAM22@Z",
+        "?Compute@NiSqrDistance@@SAMAEBVNiSegment@@AEBVNiBox@@AEAM222@Z"
+      ]
+    }
+  ]
+}

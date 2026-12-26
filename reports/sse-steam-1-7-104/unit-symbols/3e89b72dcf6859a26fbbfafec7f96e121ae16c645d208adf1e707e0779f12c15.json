@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FireToiCallbacks@HkpObj_b7dbe0@@QEAA?AUBool_b7dbe0@@PEAUToiEvent_b7dbe0@@PEAX@Z": {
+      "rva": 12049376,
+      "size": 251
+    },
+    "?FireContactPointEvent@World_b7dbe0@@QEAAXPEBUContactPointEvent_b7dbe0@@@Z": {
+      "rva": 11972768,
+      "size": null
+    },
+    "?FireContactPointEvent@RigidBody_b7dbe0@@QEAAXPEBUContactPointEvent_b7dbe0@@@Z": {
+      "rva": 11962688,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FireToiCallbacks@HkpObj_b7dbe0@@QEAA?AUBool_b7dbe0@@PEAUToiEvent_b7dbe0@@PEAX@Z",
+        "rva": "0xb7dbe0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FireContactPointEvent@World_b7dbe0@@QEAAXPEBUContactPointEvent_b7dbe0@@@Z",
+        "rva": "0xb6b0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FireContactPointEvent@RigidBody_b7dbe0@@QEAAXPEBUContactPointEvent_b7dbe0@@@Z",
+        "rva": "0xb68940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6776fdf144eaef8eedc8f8502334a5bc1cb70eb7c5fdbf4c666f2d6af5be42d5.json",
+  "versions": [
+    {
+      "sha256": "6776fdf144eaef8eedc8f8502334a5bc1cb70eb7c5fdbf4c666f2d6af5be42d5",
+      "base": null,
+      "added": [
+        "?GetOrCreateASObject@GFxSprite@@QEAAPEAVGASMovieClipObject@@XZ",
+        "?GetGC@EnvContext_d61be0@@QEAAPEAXXZ",
+        "??0ObjectBase_d61be0@@QEAA@PEAX@Z",
+        "??_7GASMovieClipObject@@6BObjectBase_d61be0@@@",
+        "??_7GASMovieClipObject@@6BInterfaceBase_d61be0@@@",
+        "?CreateWeakRef@GFxSprite@@QEAAPEAXXZ",
+        "?Set__proto__@InterfaceBase_d61be0@@QEAAXPEAX0@Z",
+        "?OnDecrement@ObjectBase_d61be0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

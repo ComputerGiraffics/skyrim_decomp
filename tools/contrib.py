@@ -2207,7 +2207,7 @@ SECOND_TOOLCHAINS = {
                         what='the Visual Studio 2015 Update 2 compiler (Havok code)',
                         licence=VS2015_LICENCE, flag='--accept-vs2015-license', installer='vs2015_u2.py'),
     '19.00.23506': dict(alias='vs2015u1', recipe='reconstruction/recipes/msvc-19.00.23506-o2-gs.json',
-                        what='the Visual Studio 2015 Update 1 compiler (code of recorded libraries)',
+                        what='the Visual Studio 2015 Update 1 compiler (code of recorded libraries, some Havok code)',
                         licence=VS2015_LICENCE, flag='--accept-vs2015-license', installer='vs2015_u2.py'),
     '14.00.50727': dict(alias='vs2005', recipe='reconstruction/recipes/msvc-14.00.50727-o1-gs.json',
                         what='the Visual Studio 2005 compiler of the Windows SDK Update for Windows Vista (XAPOBase range)',

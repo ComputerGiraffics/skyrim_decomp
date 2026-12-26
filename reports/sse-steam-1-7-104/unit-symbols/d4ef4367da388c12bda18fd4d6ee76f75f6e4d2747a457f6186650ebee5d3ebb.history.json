@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d4ef4367da388c12bda18fd4d6ee76f75f6e4d2747a457f6186650ebee5d3ebb.json",
+  "versions": [
+    {
+      "sha256": "d4ef4367da388c12bda18fd4d6ee76f75f6e4d2747a457f6186650ebee5d3ebb",
+      "base": null,
+      "added": [
+        "?GetVariable@GFxMovieRoot@@QEAA_NPEAUGFxValue@@PEBD@Z",
+        "?CreateString@StringManager_d49060@@QEAAPEAUStringNode_d49060@@PEBD@Z",
+        "?LookupVariable@Env_d49060@@QEAA_NPEBUStringHandle_d49060@@PEAUScriptValue_d49060@@PEAX22I@Z",
+        "?ConvertASValue@GFxMovieRoot@@QEAAXPEAUEnv_d49060@@PEBUScriptValue_d49060@@PEAUGFxValue@@@Z",
+        "??1ScriptValue_d49060@@QEAA@XZ",
+        "?ReleaseNode@StringNode_d49060@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0eac373b0eab8544012b887ef43ce21595b32102d7c6d4925e04d847b6110893.json",
+  "versions": [
+    {
+      "sha256": "0eac373b0eab8544012b887ef43ce21595b32102d7c6d4925e04d847b6110893",
+      "base": null,
+      "added": [
+        "?ProcessActiveItems@HkpObj_ac1590@@QEAAXPEAX0@Z",
+        "?g_allocator_ac1590@@3UHkAllocator_ac1590@@A",
+        "?HkArrayReserve_ac1590@@YAXPEAUHkAllocator_ac1590@@PEAUHkPtrArray_ac1590@@HH@Z",
+        "?ProcessItem@HkpObj_ac1590@@QEAAXPEAUHkItem_ac1590@@PEAX1@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5194b32b5b8113280854ac3e3030688fa19ad6d9ce488eb4bd7ccdcb9ab79206.json",
+  "versions": [
+    {
+      "sha256": "5194b32b5b8113280854ac3e3030688fa19ad6d9ce488eb4bd7ccdcb9ab79206",
+      "base": null,
+      "added": [
+        "?GetNextKey@hkpExtendedMeshShape_c57700@@UEBAII@Z",
+        "?g_degenerateTriangleTolerance@@3MA",
+        "?IsDegenerate@@YA?AUhkBool@@AEBUhkVector4@@00M@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ApplyDelayedTransitions@hkbStateMachine@@QEAAXAEBVhkbContext@@_N@Z": {
+      "rva": 11500544,
+      "size": 255
+    },
+    "?FindStartState@hkbStateMachine@@QEAAHAEBVhkbContext@@@Z": {
+      "rva": 11504944,
+      "size": null
+    },
+    "?GoToState@hkbStateMachine@@QEAAXHAEBVhkbContext@@_N11@Z": {
+      "rva": 11486720,
+      "size": null
+    },
+    "?StartTransition@hkbStateMachine@@QEAAXAEBVhkbContext@@PEAUDelayedTransition@1@_N@Z": {
+      "rva": 11497920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ApplyDelayedTransitions@hkbStateMachine@@QEAAXAEBVhkbContext@@_N@Z",
+        "rva": "0xaf7c00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindStartState@hkbStateMachine@@QEAAHAEBVhkbContext@@@Z",
+        "rva": "0xaf8d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GoToState@hkbStateMachine@@QEAAXHAEBVhkbContext@@_N11@Z",
+        "rva": "0xaf4600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StartTransition@hkbStateMachine@@QEAAXAEBVhkbContext@@PEAUDelayedTransition@1@_N@Z",
+        "rva": "0xaf71c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

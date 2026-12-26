@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3257b30b042b2441aa30b8db463007bfcd3f27b1d20bc914684f5b2254b46942.json",
+  "versions": [
+    {
+      "sha256": "3257b30b042b2441aa30b8db463007bfcd3f27b1d20bc914684f5b2254b46942",
+      "base": null,
+      "added": [
+        "?removeAll@hkpPhysicsSystem_b7aa70@@QEAAXXZ",
+        "?RemoveReference@hkReferencedObject@@QEAAXXZ"
+      ]
+    }
+  ]
+}
