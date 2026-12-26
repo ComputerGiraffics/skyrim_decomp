@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9c10299800de3809c069a3b48ccb5a6c19be75364b845f7817963cf9f9a22889.json",
+  "versions": [
+    {
+      "sha256": "9c10299800de3809c069a3b48ccb5a6c19be75364b845f7817963cf9f9a22889",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function8cde80@@YAPEAUDerived_8cde80@@PEAUOwner_8cde80@@PEBUSub_8cde80@@PEBUBounds_8cde80@@_KI@Z",
+        "?g_allocState_8cde80@@3IA",
+        "?g_alloc_8cde80@@3UAllocator_8cde80@@A",
+        "?SetUpOnce@Allocator_8cde80@@QEAAXPEAI@Z",
+        "?Allocate@Allocator_8cde80@@QEAAPEAX_KH_N@Z",
+        "??0Sub_8cde80@@QEAA@AEBU0@@Z",
+        "??0Base_8cde80@@QEAA@PEAUOwner_8cde80@@@Z",
+        "??_7Derived_8cde80@@6B@",
+        "??1Sub_8cde80@@QEAA@XZ",
+        "?Init_8da190@Base_8cde80@@QEAAXXZ",
+        "?SetFlag_8d95e0@Base_8cde80@@QEAAXI@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1Param_8cde80@@QEAA@XZ",
+        "??1RefPtr_8cde80@@QEAA@XZ",
+        "??1Base_8cde80@@UEAA@XZ"
+      ]
+    }
+  ]
+}

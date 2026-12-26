@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4069f6ff5a5e2ba37d80f411bda0850f78923cb446577bd5819945d98a634f5f.json",
+  "versions": [
+    {
+      "sha256": "4069f6ff5a5e2ba37d80f411bda0850f78923cb446577bd5819945d98a634f5f",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Functionfbed60@@YAXPEAUMat3_fbed60@@MPEBUVec3_fbed60@@@Z",
+        "__libm_sse2_sincosf_"
+      ]
+    }
+  ]
+}

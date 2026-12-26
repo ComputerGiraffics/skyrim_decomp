@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/395cb6d1b401380e6c425bc0789d5767ab3a368f154c0c15bcb24c75f20aa75a.json",
+  "versions": [
+    {
+      "sha256": "395cb6d1b401380e6c425bc0789d5767ab3a368f154c0c15bcb24c75f20aa75a",
+      "base": null,
+      "added": [
+        "?Function9a0a40@@YAXXZ",
+        "?GetCurrentWorld_9a08d0@@YAPEAUWorld_9a0a40@@XZ",
+        "?g_player_9a0a40@@3PEAUPlayer_9a0a40@@EA",
+        "?GetTerrain_30db20@World_9a0a40@@QEAAPEAUTerrain_9a0a40@@XZ",
+        "?Clear_519810@TerrainNode_9a0a40@@QEAAX_N@Z",
+        "?GetParent_30e090@World_9a0a40@@QEAAPEAU1@XZ",
+        "?g_activeTerrain_9a0a40@@3PEAUTerrain_9a0a40@@EA",
+        "?SetVisible_516e40@Terrain_9a0a40@@QEAAX_N0@Z",
+        "?Update_5170f0@Terrain_9a0a40@@QEAAXAEBI@Z",
+        "?g_flag_9a0a40@@3_NA",
+        "?Enable_5115e0@@YAX_N@Z",
+        "?g_gameState_9a0a40@@3PEAUGameState_9a0a40@@EA",
+        "?Apply_9a0e60@GameState_9a0a40@@QEAAXAEB_N_N@Z",
+        "?GetData_311640@World_9a0a40@@QEAAPEAUWorldData_9a0a40@@XZ",
+        "?g_param_9a0a40@@3PEAXEA",
+        "?Apply_9a0fe0@WorldData_9a0a40@@QEAAXAEBQEAX@Z",
+        "?SendUpdate_14ecb20@@YAXAEBUUpdateArgs_9a0a40@@@Z"
+      ]
+    }
+  ]
+}

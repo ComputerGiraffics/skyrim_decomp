@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9fcf72566023bdc4eecadb179b3b53641ebd285a25cd8651b301d23173137ec7.json",
+  "versions": [
+    {
+      "sha256": "9fcf72566023bdc4eecadb179b3b53641ebd285a25cd8651b301d23173137ec7",
+      "base": null,
+      "added": [
+        "__imp_fminf",
+        "?Function15377f0@@YAXXZ",
+        "?g_forcePass_15377f0@@3_NA",
+        "?g_skipPass_15377f0@@3_NA",
+        "?g_cameraOwner_15377f0@@3PEAVCameraOwner_15377f0@@EA",
+        "?g_enabled_15377f0@@3_NA",
+        "?g_nearDist_15377f0@@3MA",
+        "?g_farDist_15377f0@@3MA",
+        "?g_splitFactor_15377f0@@3MB",
+        "?g_shadowState_15377f0@@3UShadowState_15377f0@@A",
+        "?g_baseFov_15377f0@@3MB",
+        "?UpdateProjection@Camera_15377f0@@QEAAXMMMII_N0M@Z",
+        "?GetViewDepthRange@ShadowState_15377f0@@QEAA?AUDepthRange_15377f0@@XZ",
+        "?g_depthLimit_15377f0@@3MB",
+        "?g_savedRange_15377f0@@3UDepthRange_15377f0@@A",
+        "?SetViewDepthRange@ShadowState_15377f0@@QEAAXMM@Z"
+      ]
+    }
+  ]
+}

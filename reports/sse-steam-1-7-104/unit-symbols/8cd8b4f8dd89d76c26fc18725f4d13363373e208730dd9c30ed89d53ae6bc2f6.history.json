@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8cd8b4f8dd89d76c26fc18725f4d13363373e208730dd9c30ed89d53ae6bc2f6.json",
+  "versions": [
+    {
+      "sha256": "8cd8b4f8dd89d76c26fc18725f4d13363373e208730dd9c30ed89d53ae6bc2f6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0Derived_1446840@@QEAA@$$QEAUUniqueStream_1446840@@AEB_K@Z",
+        "??_7PrimaryBase_1446840@@6B@",
+        "??0AsyncOpBase_1446840@@QEAA@XZ",
+        "??_7NodeBase_1446840@@6B@",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??_7RefMutex_1446840@@6B@",
+        "??0Mutex_1446840@@QEAA@XZ",
+        "??_7MidBase_1446840@@6BPrimaryBase_1446840@@@",
+        "??_7MidBase_1446840@@6BNodeBase_1446840@@@",
+        "??_7Derived_1446840@@6BPrimaryBase_1446840@@@",
+        "??_7Derived_1446840@@6BNodeBase_1446840@@@",
+        "??1PrimaryBase_1446840@@UEAA@XZ",
+        "??1NodeBase_1446840@@QEAA@XZ",
+        "??1UniqueStream_1446840@@QEAA@XZ",
+        "??1RefCountBase_1446840@@QEAA@XZ"
+      ]
+    }
+  ]
+}

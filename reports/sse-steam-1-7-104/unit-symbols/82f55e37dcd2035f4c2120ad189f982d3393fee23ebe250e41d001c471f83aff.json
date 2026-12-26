@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function2dbbe0@@YAIPEBURefSet_2dbbe0@@AEBUVisitor_2dbbe0@@@Z": {
+      "rva": 2997216,
+      "size": 351
+    },
+    "?g_registry_2dbbe0@@3PEAURegistry_2dbbe0@@EA": {
+      "rva": 52057904,
+      "size": null
+    },
+    "?Notify_296720@Registry_2dbbe0@@QEAAXPEAUObjectRef_2dbbe0@@@Z": {
+      "rva": 2713376,
+      "size": null
+    },
+    "?g_worldState_2dbbe0@@3PEAUWorldState_2dbbe0@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?GetActiveCell_1a2610@WorldState_2dbbe0@@QEAAPEAXXZ": {
+      "rva": 1713680,
+      "size": null
+    },
+    "?GetWorldSpace_2f3e00@ObjectRef_2dbbe0@@QEAAPEAUWorldSpace_2dbbe0@@XZ": {
+      "rva": 3096064,
+      "size": null
+    },
+    "?GetTerrainManager_30db20@WorldSpace_2dbbe0@@QEAAPEAUTerrainManager_2dbbe0@@XZ": {
+      "rva": 3201824,
+      "size": null
+    },
+    "?AddRef_516740@TerrainManager_2dbbe0@@QEAAXPEAUObjectRef_2dbbe0@@@Z": {
+      "rva": 5334848,
+      "size": null
+    },
+    "??1RefPtr_2dbbe0@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2dbbe0@@YAIPEBURefSet_2dbbe0@@AEBUVisitor_2dbbe0@@@Z",
+        "rva": "0x2dbbe0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_registry_2dbbe0@@3PEAURegistry_2dbbe0@@EA",
+        "rva": "0x31a5730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Notify_296720@Registry_2dbbe0@@QEAAXPEAUObjectRef_2dbbe0@@@Z",
+        "rva": "0x296720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_worldState_2dbbe0@@3PEAUWorldState_2dbbe0@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActiveCell_1a2610@WorldState_2dbbe0@@QEAAPEAXXZ",
+        "rva": "0x1a2610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldSpace_2f3e00@ObjectRef_2dbbe0@@QEAAPEAUWorldSpace_2dbbe0@@XZ",
+        "rva": "0x2f3e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTerrainManager_30db20@WorldSpace_2dbbe0@@QEAAPEAUTerrainManager_2dbbe0@@XZ",
+        "rva": "0x30db20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddRef_516740@TerrainManager_2dbbe0@@QEAAXPEAUObjectRef_2dbbe0@@@Z",
+        "rva": "0x516740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RefPtr_2dbbe0@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

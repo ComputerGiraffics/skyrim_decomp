@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/03e283399a0522a0766164dda0ecfe9b30cea9b702359af5d4bc1af29f53a58d.json",
+  "versions": [
+    {
+      "sha256": "03e283399a0522a0766164dda0ecfe9b30cea9b702359af5d4bc1af29f53a58d",
+      "base": null,
+      "added": [
+        "?Functione3ca90@@YAXPEAUParagraph_e3ca90@@PEAUAllocator_e3ca90@@PEBUFormat_e3ca90@@@Z",
+        "?InsertSpace_e3ca90_e3df90@@YAPEAGPEAUParagraph_e3ca90@@PEAUAllocator_e3ca90@@_K2@Z",
+        "?ExpandRange_e3ca90_e3e690@@YAXPEAURangeArray_e3ca90@@_K1@Z",
+        "?AllocFormat_e3ca90_dfe290@@YAPEAUFormat_e3ca90@@PEAUAllocator_e3ca90@@PEBU1@@Z",
+        "?SetRange_e3ca90_e45670@@YAXPEAURangeArray_e3ca90@@PEBURangeData_e3ca90@@@Z",
+        "?DestroyFormat_e3ca90_d403b0@@YAXPEAUFormat_e3ca90@@@Z",
+        "?g_heap_e3ca90_3275ae0@@3PEAUHeap_e3ca90@@EA"
+      ]
+    }
+  ]
+}

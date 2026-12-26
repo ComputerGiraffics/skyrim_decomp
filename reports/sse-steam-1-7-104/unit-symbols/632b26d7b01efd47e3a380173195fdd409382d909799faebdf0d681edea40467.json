@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function7468b0@@YAXXZ": {
+      "rva": 7628976,
+      "size": 340
+    },
+    "?g_camera_7468b0@@3PEAUCamera_7468b0@@EA": {
+      "rva": 52057208,
+      "size": null
+    },
+    "?g_shotManager_7468b0@@3PEAUShotManager_7468b0@@EA": {
+      "rva": 52057888,
+      "size": null
+    },
+    "?IsActive_319330@CameraShot_7468b0@@QEAA_NXZ": {
+      "rva": 3248944,
+      "size": null
+    },
+    "?Step_ec1d30@@YAXI@Z": {
+      "rva": 15473968,
+      "size": null
+    },
+    "?g_scene_7468b0@@3PEAUScene_7468b0@@EA": {
+      "rva": 52627264,
+      "size": null
+    },
+    "?Update_8f8680@Camera_7468b0@@QEAAXXZ": {
+      "rva": 9406080,
+      "size": null
+    },
+    "?GetPosition_8f89b0@Camera_7468b0@@QEAAXPEAUVec3_7468b0@@@Z": {
+      "rva": 9406896,
+      "size": null
+    },
+    "?GetSingleton_cca610@AudioManager_7468b0@@SAPEAU1@XZ": {
+      "rva": 13411856,
+      "size": null
+    },
+    "?SetListenerPosition_ccce50@AudioManager_7468b0@@QEAAXAEBUVec3_7468b0@@@Z": {
+      "rva": 13422160,
+      "size": null
+    },
+    "?SetListenerOrientation_cccea0@AudioManager_7468b0@@QEAAXAEBUVec3_7468b0@@0@Z": {
+      "rva": 13422240,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function7468b0@@YAXXZ",
+        "rva": "0x7468b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_camera_7468b0@@3PEAUCamera_7468b0@@EA",
+        "rva": "0x31a5478",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shotManager_7468b0@@3PEAUShotManager_7468b0@@EA",
+        "rva": "0x31a5720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsActive_319330@CameraShot_7468b0@@QEAA_NXZ",
+        "rva": "0x319330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Step_ec1d30@@YAXI@Z",
+        "rva": "0xec1d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_scene_7468b0@@3PEAUScene_7468b0@@EA",
+        "rva": "0x3230740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update_8f8680@Camera_7468b0@@QEAAXXZ",
+        "rva": "0x8f8680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPosition_8f89b0@Camera_7468b0@@QEAAXPEAUVec3_7468b0@@@Z",
+        "rva": "0x8f89b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton_cca610@AudioManager_7468b0@@SAPEAU1@XZ",
+        "rva": "0xcca610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetListenerPosition_ccce50@AudioManager_7468b0@@QEAAXAEBUVec3_7468b0@@@Z",
+        "rva": "0xccce50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetListenerOrientation_cccea0@AudioManager_7468b0@@QEAAXAEBUVec3_7468b0@@0@Z",
+        "rva": "0xcccea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

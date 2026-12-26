@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/682851582c68467ff4dcf031e0a089e848ba0542499ae75447011c81ad638621.json",
+  "versions": [
+    {
+      "sha256": "682851582c68467ff4dcf031e0a089e848ba0542499ae75447011c81ad638621",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function85c1a0@@YAPEAXPEAUOwner_85c1a0@@IPEBIPEAX@Z",
+        "?LockForWrite@ReadWriteLock_85c1a0@@QEAAXXZ",
+        "?HashKey_85c1a0@@YAXPEAII@Z",
+        "?g_memMgrState_85c1a0@@3IA",
+        "?g_memMgr_85c1a0@@3UMemManager_85c1a0@@A",
+        "?InitOnce@MemManager_85c1a0@@QEAAXPEAI@Z",
+        "?Allocate@MemManager_85c1a0@@QEAAPEAX_KH_N@Z",
+        "??0HeapAlloc_85c1a0@@QEAA@XZ",
+        "??0ArrayBase_85c1a0@@QEAA@XZ",
+        "?InsertImpl@ScatterTable_85c1a0@@QEAAXAEBIAEBQEAUEntry_85c1a0@@PEA_N@Z",
+        "?AddItemImpl@Entry_85c1a0@@QEAAPEAXPEBIPEAX@Z",
+        "?UnlockForWrite@ReadWriteLock_85c1a0@@QEAAXXZ",
+        "??1WriteLockGuard_85c1a0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1HeapAlloc_85c1a0@@QEAA@XZ"
+      ]
+    }
+  ]
+}
