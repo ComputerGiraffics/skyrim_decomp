@@ -10,7 +10,8 @@
 struct Bool_b54d10
 {
     Bool_b54d10() = default;
-    explicit Bool_b54d10(bool value) : val(value ? 1 : 0) {}
+    // Initializes the boolean wrapper from a bool value.
+    inline explicit Bool_b54d10(bool value) : val(value ? 1 : 0) {}
 
     std::uint8_t val;
 };

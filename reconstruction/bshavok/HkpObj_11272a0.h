@@ -63,6 +63,7 @@ static_assert(offsetof(RayInput_11272a0, useSubCollector) == 0x40, "useSubCollec
 
 struct SubCollector_11272a0
 {
+    // Initializes the sub-collector with the hit output buffer and parameter.
     inline SubCollector_11272a0(HitOutput_11272a0* hit, std::uint32_t param)
         : earlyOutFraction(1.0f)
         , hitA(hit)

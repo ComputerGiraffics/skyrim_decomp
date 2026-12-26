@@ -25,6 +25,7 @@ struct Allocator_c79030
 
 struct CharBuffer_c79030
 {
+    // Initializes an empty non-owning character buffer bound to alloc.
     inline CharBuffer_c79030(Allocator_c79030* alloc)
         : data(nullptr)
         , size(0)
@@ -33,6 +34,7 @@ struct CharBuffer_c79030
     {
     }
 
+    // Frees the buffer storage through allocator if owned.
     inline ~CharBuffer_c79030()
     {
         const std::int32_t capFlags = capacityAndFlags;

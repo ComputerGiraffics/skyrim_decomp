@@ -32,9 +32,7 @@ Entry_af81c0* HkpObj_af81c0::PushEntry(
         ReserveMore_af81c0(&g_memRouter_af81c0, &a_array, sizeof(Entry_af81c0));
     }
     Entry_af81c0* slot = &a_array.data[a_array.size];
-    if (slot != nullptr) {
-        ::new (slot) Entry_af81c0(item);
-    }
+    ::new (slot) Entry_af81c0(item);
     ++a_array.size;
     Entry_af81c0* result = &a_array.data[a_array.size - 1];
 

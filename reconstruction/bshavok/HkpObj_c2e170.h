@@ -48,6 +48,6 @@ inline float LengthSquared3_c2e170(const __m128 a_vec)
     const __m128 z = _mm_shuffle_ps(sq, sq, 0xAA);  // extract z-squared into lane 0
     const __m128 sum = _mm_add_ss(z, xy);  // add z-squared into scalar dot3 total
     float out;
-    _mm_store_ss(&out, sum);  // extract scalar float result via stack slot
+    _mm_store_ss(&out, sum);  // store scalar dot product result as float
     return out;
 }
