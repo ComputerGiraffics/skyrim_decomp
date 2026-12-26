@@ -6,7 +6,7 @@
 // NiAVObject: from gamebryo/nimain/NiAVObject_f23b90.h, labelled there
 #pragma once
 
-// Declared only: each unit takes the class from the headers it works with.
+// The class of the scene objects, in NiAVObject_f23b90.h.
 class NiAVObject;
 
 // One side of a collision test (guess).

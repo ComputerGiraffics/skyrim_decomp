@@ -80,6 +80,7 @@ void NiBlendInterpolator::RemoveInterpInfo(std::uint8_t index)
         }
     }
     if (--interpCount == 1) {
+        // With two slots the one left is the slot that was not removed, so no search is needed.
         if (slotCapacity == 2) {
             if (index == 0) {
                 singleIdx = 1;
