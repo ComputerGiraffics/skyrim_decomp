@@ -14,7 +14,8 @@ struct Transform_b88580
 };
 static_assert(sizeof(Transform_b88580) == 0x40, "Transform_b88580 size");
 
-// The kinds of shape that keep a whole transform for each entry.
+// The kinds of shape that keep a whole transform for each entry. ShapeStride_b884a0 of the merged header is the same shape seen
+// from the last row, the position, of its first transform.
 struct alignas(16) ShapeTransforms_b88580 : ShapeVector_b884a0
 {
     std::uint8_t     unk08[0x28];    // 08

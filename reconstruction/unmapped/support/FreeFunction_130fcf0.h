@@ -10,4 +10,4 @@
 // The same template as in the included header, declared again for the instance that is compared here.
 template <class Operation, class List, class Option>
 Operation* NewOperation(const std::shared_ptr<ServiceSession>& a_session, const List& a_list, Option&& a_option,
-                        ServiceHolder<Response1310790>&& a_response);  // compared: 0x130fb00, 0x130fba0 and 0x130fc50
+                        ServiceHolder<Response1310790>&& a_response);  // compared here: 0x130fcf0

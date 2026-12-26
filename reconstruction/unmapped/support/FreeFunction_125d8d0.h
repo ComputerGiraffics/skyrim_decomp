@@ -1,22 +1,24 @@
 // Source exposure: mixed (the pinned image listing; the included header bscore/BSString_10d710.h, which draws on community headers and a sibling name; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function125d8d0, Function12766f0, Text_125d8d0, TextPair_125d8d0, TextPair_12766f0, key, shown, Array_125d8d0, AllocatorFunctor_125d8d0, HeapAllocator_125d8d0, Iterator, element, Begin, End, Add, Owner_125d8d0, Owner_12766f0, names, GetShownText_12ecfe0: GUESS(low)
+// Function125d8d0, Function12766f0, Text_125d8d0, TextPair_125d8d0, TextPair_12766f0, key, shown, Array_125d8d0, AllocatorFunctor_125d8d0, HeapAllocator_125d8d0, Iterator, element, Begin, End, Add, Owner_125d8d0, Owner_12766f0, names: GUESS(low)
 // allocator, data, capacity, unk000, a_text, a_key, a_shown, a_other, a_allocator, a_value, a_self, a_out, index: GUESS(low)
 // IAllocatorFunctor_12761d0, ArrayBase_12761d0, AppendIndex: from FreeFunction_12761d0.h, labelled there
+// Set: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only, as in the included BSString_10d710.h
+// Text_125d8d0::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the included BSString_10d710.h
+// Text_125d8d0::size: GUESS(low)
+// Localize12ecfe0: from FreeFunction_12ecfe0.h, labelled there
 // BSString: from bscore/BSString_10d710.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400a15f0.cpp:140 resembles Iterator::operator++ and, at line 144, operator* (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "../../bscore/BSString_10d710.h"
 #include "FreeFunction_12761d0.h"
+#include "FreeFunction_12ecfe0.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
-
-// guess: looks up the text that is shown for a name.
-const char* GetShownText_12ecfe0(const char* a_text);  // callee at 0x12ecfe0, declared only
 
 // The merged string with the constructor that takes a plain text.
 struct Text_125d8d0

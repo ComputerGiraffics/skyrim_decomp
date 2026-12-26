@@ -1,4 +1,4 @@
-// Source exposure: mixed (this project's unit for 0x51a9b0; the pinned image listing).
+// Source exposure: mixed (this project's unit for 0x51a9b0; the pinned image listing and its run-time type information; a CrashLogger PDB name).
 // Code origin: adapted from this project's unit for the merged 0x1175420 (reconstruction/unmapped/support/MemoryFile_1175420.cpp), whose class this function destroys and frees.
 // SPDX-License-Identifier: CC0-1.0
 // MemoryFile_1175790: EXE_RTTI STANDIN; the nested class MemoryFile of ScaleformFile in the image

@@ -13,7 +13,7 @@ void Function125d8d0(Owner_125d8d0* a_self, Array_125d8d0<TextPair_125d8d0>* a_o
 {
     for (Array_125d8d0<BSString>::Iterator it = a_self->names.Begin(); it != a_self->names.End(); ++it) {
         const char* const key = (*it).c_str();
-        const char* const shown = GetShownText_12ecfe0(key);
+        const char* const shown = Localize12ecfe0(key);
         a_out->Add(TextPair_125d8d0{ Text_125d8d0(key), Text_125d8d0(shown) });
     }
 }
@@ -23,7 +23,7 @@ void Function12766f0(Owner_12766f0* a_self, Array_125d8d0<TextPair_12766f0>* a_o
 {
     for (Array_125d8d0<BSString>::Iterator it = a_self->names.Begin(); it != a_self->names.End(); ++it) {
         const char* const key = (*it).c_str();
-        const char* const shown = GetShownText_12ecfe0(key);
+        const char* const shown = Localize12ecfe0(key);
         a_out->Add(TextPair_12766f0{ Text_125d8d0(key), Text_125d8d0(shown) });
     }
 }

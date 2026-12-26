@@ -24,7 +24,8 @@ namespace
 }
 
 // Goes through the shapes that only hold another one, then stores the transform under the index. The kinds that keep a
-// position alone get just that. Each kind has its own step here, as each is a class of its own.
+// position alone get just that. The kinds are numbers here, as
+// their classes are not known. guess: each kind had a step of its own, which the separate cases stand for.
 void SetShapeTransform_b88580(ShapeVector_b884a0* a_shape, const Transform_b88580* a_transform, std::int32_t a_index)
 {
     for (;;) {

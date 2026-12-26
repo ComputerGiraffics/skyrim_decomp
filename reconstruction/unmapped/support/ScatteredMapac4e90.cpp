@@ -17,7 +17,7 @@ std::int64_t ScatteredMapac4e90<Hash>::findOrInsertKey(std::uint64_t a_key, std:
     if (this->m_numElems * 2 + 2 > this->m_hashMod) {
         this->Resize(this->m_hashMod * 2 + 2);
     }
-    std::uint32_t place = (HashOf<Hash>(a_key) * kHashFactor) & this->m_hashMod;
+    std::uint32_t place = (HashedPart<Hash>(a_key) * kHashFactor) & this->m_hashMod;
     for (; this->m_elem[place].key != a_key; place = (place + 1) & this->m_hashMod) {
         if (this->m_elem[place].key == ScatteredMapac5af0<Hash>::kEmptyKey) {
             this->m_elem[place].key = a_key;
