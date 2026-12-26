@@ -840,11 +840,15 @@ class ProcessTests(unittest.TestCase):
         bot = FakeBot(self.work)
         bot.merge_ok = False
         bot.gh_json = lambda *a: {'id': 99, 'headRefOid': HEAD, 'state': 'OPEN', 'mergeable': 'UNKNOWN'}
-        for _ in range(2):
-            with self.assertRaises(pr_bot.Stop):
-                bot.process(PR)
+        with mock.patch.object(pr_bot.time, 'sleep') as sleep, self.assertRaises(pr_bot.Waiting):
+            bot.attempt(PR)
+        self.assertEqual(sleep.call_args_list, [mock.call(1), mock.call(2)])
+        state = pr_bot.State(bot.state_dir, PR['number'], HEAD)
+        self.assertTrue(state.get('failure')['waiting'])
+        self.assertFalse(pr_bot.on_fault(state))
         self.assertEqual((len(bot.seen('review')), len(bot.seen('mac')), len(bot.seen('host1'))), (1, 1, 1))
-        self.assertEqual(len(bot.seen('gh', 'pr', 'merge')), 2)
+        self.assertEqual(len(bot.seen('gh', 'pr', 'merge')), 3)
+        self.assertFalse(bot.seen('record') or bot.seen('gh', 'pr', 'comment'))
         bot.merge_ok = True
         bot.process(PR)
         self.assertEqual((len(bot.seen('review')), len(bot.seen('mac'))), (1, 1))

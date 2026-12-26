@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "32f4f09c3ff8697e311f60f173297a225868194cadc6c8e88b0c2c78138033dd",
+        "object_sha256": "e0daa78d0734b948d738ce841657aa6df46379e4c82e0107426c37844b9cf1f7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/interface/MenuControls_95f730.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "afd1c0290948f318980b4c58bfa27dc170605aba",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "54a6922424c241ee892542aa88c7b525f6f0ff48",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51655166089,
+    "run_id": 51858399867,
     "rva": "0x5e7b80",
     "schema": 2,
-    "source_sha256": "fe37037b04c4872a6878ea94299cdd5d17e791f545087abfabfee7e8d2fb6f36",
+    "source_sha256": "be86950b1050d073d5421b69fb541f6c7969a8da03e47eec39cba5dd051f6e0a",
     "status": "pass",
     "symbols": [
       "?Start@WerewolfEffect@@UEAAXXZ"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "f5e3759dbc7b2acab581d848f67fcb2f47814de586f25d299de31913ec80c89f",
           "code_sections": 3,
-          "object_sha256": "32f4f09c3ff8697e311f60f173297a225868194cadc6c8e88b0c2c78138033dd"
+          "object_sha256": "e0daa78d0734b948d738ce841657aa6df46379e4c82e0107426c37844b9cf1f7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/WerewolfEffect_5e7b80.cpp",
-          "source_revision": "fe37037b04c4872a6878ea94299cdd5d17e791f545087abfabfee7e8d2fb6f36"
+          "source_revision": "be86950b1050d073d5421b69fb541f6c7969a8da03e47eec39cba5dd051f6e0a"
         },
         "symbol_map_sha256": "b94efffae0c78c228459ac236e68313a175ee9a350a2845431f31bc6e98ec4d9",
         "target": {
@@ -206,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/WerewolfEffect_5e7b80.cpp",
-    "digest": "fe37037b04c4872a6878ea94299cdd5d17e791f545087abfabfee7e8d2fb6f36",
+    "digest": "be86950b1050d073d5421b69fb541f6c7969a8da03e47eec39cba5dd051f6e0a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/interface/MenuControls_95f730.h",

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3e5c01546d42eaba7394e7727c78e1ba56af58470f8978d6d71683dd90511fa6",
+        "object_sha256": "ef02fb40caca9734efc612f2434ad110bf5f098a077a05d98745cbdcce4c169b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/interface/MenuControls_95f730.h",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "afd1c0290948f318980b4c58bfa27dc170605aba",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "54a6922424c241ee892542aa88c7b525f6f0ff48",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51655166089,
+    "run_id": 51858399867,
     "rva": "0x5c7ba0",
     "schema": 2,
-    "source_sha256": "e5a439824dd13551fb29b4954bd397a5b0d1089b646751ddd0a972a605489991",
+    "source_sha256": "081806523ae498d49b37b85be44ebefb05958eaea8e528f65a2d0a32e1ff3b2d",
     "status": "pass",
     "symbols": [
       "?Finish@VampireLordEffect@@UEAAXXZ"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "833456140505585db19b8cf8674dcbf9491885a1271fdbcb2717267aac59bdf9",
           "code_sections": 3,
-          "object_sha256": "3e5c01546d42eaba7394e7727c78e1ba56af58470f8978d6d71683dd90511fa6"
+          "object_sha256": "ef02fb40caca9734efc612f2434ad110bf5f098a077a05d98745cbdcce4c169b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/VampireLordEffect_5c7ba0.cpp",
-          "source_revision": "e5a439824dd13551fb29b4954bd397a5b0d1089b646751ddd0a972a605489991"
+          "source_revision": "081806523ae498d49b37b85be44ebefb05958eaea8e528f65a2d0a32e1ff3b2d"
         },
         "symbol_map_sha256": "8198315c86adb683c9aa32475ac4df3f69a2063da5684f9fd6e56846f9e370e0",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/VampireLordEffect_5c7ba0.cpp",
-    "digest": "e5a439824dd13551fb29b4954bd397a5b0d1089b646751ddd0a972a605489991",
+    "digest": "081806523ae498d49b37b85be44ebefb05958eaea8e528f65a2d0a32e1ff3b2d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/interface/MenuControls_95f730.h",
