@@ -126,6 +126,7 @@ public:
 class NiControllerSequence : public NiObject
 {
 public:
+    // Only the state this unit uses; the community header the name comes from lists the others.
     enum class AnimState : std::uint32_t
     {
         kInactive = 0
@@ -171,7 +172,7 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    NiControllerManager();
+    NiControllerManager();  // callee at 0xf52a70
     ~NiControllerManager() override;                              // 00
     const NiRTTI* GetRTTI() const override;                       // 02
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17, compared: 0xf4f100

@@ -14,7 +14,8 @@
 // BSExtraData::next, BaseExtraList::PresenceBitfield, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, ExtraDataList::Add: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataType::kLock, ExtraDataType::kNonActorMagicTarget, ExtraDataType::kUnkB4, DoorTeleportData::linkedDoor, ObjectRefHandle, BSAnimationGraphEvent::tag, BSAnimationGraphEvent::holder, BSAnimationGraphEvent::payload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::postUpdateDispelList, MagicTarget::flags, NonActorMagicTarget::activeEffects, NonActorMagicTarget::targetObject, BSSimpleList::item, BSSimpleList::next, BSSimpleList::empty, GetObjectByName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::sub_1401893D0, TESObjectREFR::GetOwner, TESObjectREFR::GetLockData, TESObjectREFR::GetEncounterZone: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR::sub_1401893D0, TESObjectREFR::GetLockData, TESObjectREFR::GetEncounterZone: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR::GetOwner: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name from the first, the order of the owner fallbacks in the body from the second
 // ExtraDataList::GetMagicLightData, ExtraDataList::GetLight, ExtraDataList::GetTeleportData, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // Names labelled meh321/AddressLibraryDatabase are used with the author's permission as reported by the maintainer.
 // TESObjectREFR::GetTeleportData, TESObjectREFR::GetWorldSpace, GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)

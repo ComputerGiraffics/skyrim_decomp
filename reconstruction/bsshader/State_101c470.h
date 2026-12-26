@@ -17,7 +17,7 @@
 
 struct CameraStateData;
 
-// The state that the renderer shares between its parts; only the members that the destructor releases are known here.
+// guess: a state of the renderer that several of its parts use; only the members that the destructor releases are known here.
 // The class of 0x101c660 cannot serve here: it keeps the camera states in a plain record without a destructor, whose
 // typed members its own compared function reads, while this destructor needs the engine's array at that place.
 class State

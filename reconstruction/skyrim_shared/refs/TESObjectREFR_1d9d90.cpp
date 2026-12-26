@@ -239,7 +239,7 @@ HandleRecord* TESObjectREFR::Function301b00(const ObjectRefHandle& a_handle)
     return record;
 }
 
-// Applies the step to this reference and then to every live reference in its list of linked handles.
+// Applies the step to this reference and then to every reference that a handle in its list of linked handles still leads to.
 void TESObjectREFR::Function302a40(bool a_firstPerson)
 {
     Function302980(a_firstPerson);
