@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_0_o2.cpp:187
 // Adapted bodies: Functionce2240, from src/f4staging/f4blk_141b10000_0_o2.cpp (0x141b10470) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // c, ch, crc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Functionce2240, g_table1a21be0, a_crc, a_text, a_mode, length, kLower, kUpper, tolower, toupper: GUESS(low)
+// Functionce2240, g_table1a21be0, a_crc, a_text, a_mode, length, kLower, kUpper: GUESS(low)
+// tolower, toupper: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstdint>

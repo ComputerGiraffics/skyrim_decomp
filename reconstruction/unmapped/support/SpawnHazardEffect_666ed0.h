@@ -7,12 +7,13 @@
 // SpawnHazardEffect_666ed0: GUESS(low) STANDIN; partial view of SpawnHazardEffect (skyrim/magic/SpawnHazardEffect.h), which lacks the members used here; only what the code uses is declared
 // ActiveEffect, ActiveEffect::GetBaseObject, EffectSetting, MagicItem, flags, spell, target: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
 // TESObjectREFR, TESObjectREFR::data, OBJ_REFR::location, NiPoint3, x, y, z, BSHandleRefObject::GetRefCount, BSPointerHandle, BSPointerHandle::native_handle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetHandle, kNullHandle: from bscore/BSPointerHandleManagerInterface.h, labelled there
-// SpawnData666ed0, Hazard666ed0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's names with an address added here
-// TESObjectREFR_666ed0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; partial view of TESObjectREFR (bscore/BSPointerHandleManagerInterface.h), which lacks the parent cell at 60
-// EffectSetting_666ed0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; partial view of EffectSetting (skyrim/magic/ActiveEffect_5bb090.h), which lacks the hazard at 70 and its scale at 110
-// SpawnHazardEffect_666ed0::SpawnHazard, SpawnData666ed0::InheritAndScale, Hazard666ed0::Spawn, spActorCause, hHazard, GetMagnitude: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SpawnData666ed0, Hazard666ed0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; the sibling's names with an address added here
+// TESObjectREFR_666ed0: GUESS(low) STANDIN; partial view of TESObjectREFR (bscore/BSPointerHandleManagerInterface.h), which lacks the parent cell at 60
+// EffectSetting_666ed0: GUESS(low) STANDIN; partial view of EffectSetting (skyrim/magic/ActiveEffect_5bb090.h), which lacks the hazard at 70 and its scale at 110
+// SpawnHazardEffect_666ed0::SpawnHazard, SpawnData666ed0::InheritAndScale, Hazard666ed0::Spawn, spActorCause, hHazard, GetMagnitude: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // parentCell, hazard, hazardScale, cell, impactNormal, forwardVector, actorCause, duration, radius, magnitude, mustSpawn, persistent, ignoreRadiusCheck: GUESS(low); momusdigital/f4_decomp declares no such name in this class
-// MakeHandle, g_pointOrigin331c458, BGSHazard, TESObjectCELL, ActorCause, HandleManager666ed0, kDualCastFlag, kRefCountMask, unk78, unk80, location, a_item, a_setting, a_dualCast, a_scale, a_data, a_ref, pRef, pHazard, data, scale, dualCast, item, none: GUESS(low)
+// MakeHandle, g_pointOrigin331c458, HandleManager666ed0, kDualCastFlag, kRefCountMask, unk78, unk80, location, a_item, a_setting, a_dualCast, a_scale, a_data, a_ref, pRef, scale, dualCast, item, none: GUESS(low)
+// BGSHazard, TESObjectCELL, ActorCause, pHazard, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>

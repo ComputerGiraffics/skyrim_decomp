@@ -5,8 +5,9 @@
 // Adapted bodies: Function789a20, from src/f4staging/f4blk_140f10000_9_o2.cpp (0x140f19450) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // ref, actor, process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AsCharacterType: GUESS(low)
-// a_ref, flags, formType, currentProcess, actorFlags, IsDeleted, IsDisabled, IsRefreshPending, a_other, a_actor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Owner789a20, Owner789a20::Function789a20, kCharacterType, kNoValue, kDeletedBit, kDisabledBit, kRefreshBit, unk08, unk14, unk1B, unk100, Unk_01 to Unk_E2, Check99, CheckE3, Function69ff80, Function6e7fc0, Function6a00c0, Function7253c0, a_flag: GUESS(low)
+// a_ref, flags, formType, currentProcess, actorFlags, IsDeleted, IsDisabled, IsRefreshPending, a_other, a_actor: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Owner789a20, Owner789a20::Function789a20, kCharacterType, kNoValue, kDeletedBit, kDisabledBit, kRefreshBit, unk08, unk14, unk1B, unk100, Unk_01 to Unk_E2, Check99, CheckE3, Function69ff80, Function6e7fc0, Function6a00c0, Function7253c0: GUESS(low)
+// a_flag: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // PlayerCharacter, PlayerCharacter::singleton: from skyrim_shared/actors/Character_6a00c0.h, labelled there
 // Actor_789a20, Process_789a20: GUESS(low) STANDIN; partial views of an actor and its process, with only what the code uses
 #pragma once

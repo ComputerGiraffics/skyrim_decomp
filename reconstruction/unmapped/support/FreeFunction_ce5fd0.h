@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_8_o2.cpp:166
 // Adapted bodies: Functionce5fd0, from src/f4staging/f4blk_141b10000_8_o2.cpp (0x141b18290) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // manager, handle, header, units, index, bucket: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Functionce5fd0, Headerce5fd0, Handlece5fd0, Managerce5fd0, unk0c, unk00, unk250, unk270, unk284, Calleece64a0, Calleece5d20, a_unused1, a_unused2, data, kListCount, kSizeMask, kFreeMarker, kHeaderSize, userData, marker, size, prev, next, freeLists, overflowList, pendingHead, availableBytes, activeCount, allocatedBytes, freeCount, lastCounter: GUESS(low)
+// Functionce5fd0, Headerce5fd0, Handlece5fd0, Managerce5fd0, unk0c, unk00, unk250, unk270, unk284, Calleece64a0, Calleece5d20, a_unused1, a_unused2, data, kListCount, kSizeMask, kFreeMarker, kHeaderSize: GUESS(low)
+// userData, marker, size, prev, next, freeLists, overflowList, pendingHead, availableBytes, activeCount, allocatedBytes, freeCount, lastCounter: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 #pragma once
 
 #include <cstddef>

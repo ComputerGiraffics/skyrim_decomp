@@ -3,7 +3,8 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d00000_2_o2.cpp:172
 // Adapted bodies: Owner635f10::Function635f10, from src/f4staging/f4blk_140d00000_2_o2.cpp (0x140d024c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Owner635f10, Function635f10, Entry635f10, Array635f10, SortBySize635f10, unk00, unk08, unk10, size, data, a_array, a_order, a_low, a_high, a_item, a_pivot: GUESS(low)
+// Owner635f10, Function635f10, Entry635f10, Array635f10, SortBySize635f10, unk00, unk08, unk10, a_array, a_order, a_low, a_high, a_item, a_pivot: GUESS(low)
+// size, data: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 #pragma once
 
 #include <cstddef>

@@ -3,8 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_c_o2.cpp:129
 // Adapted bodies: GetLipQueued, from src/f4staging/f4blk_140e30000_c_o2.cpp (0x140e3c160) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// lipAnim, control, State: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Owner6f5fd0, Owner6f5fd0::Function6f5fd0, high, unk00, kStateMask, kStateWaiting, kStateLoading, kStateFailed, kStateNone, state: GUESS(low)
+// lipAnim, control, State: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Owner6f5fd0, Owner6f5fd0::Function6f5fd0, unk00, kStateMask, kStateWaiting, kStateLoading, kStateFailed, kStateNone: GUESS(low)
+// high, state: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // HighData_6f5fd0, AnimEntry_6f5fd0, GetWaiting, GetFailed: GUESS(low); partial views, only what the code uses is declared
 #pragma once
 

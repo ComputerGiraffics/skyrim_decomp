@@ -4,7 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141740000_b_o2.cpp:10
 // Adapted bodies: Functionc3d420, from src/f4staging/f4blk_141740000_b_o2.cpp (0x14174b030) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // base, fixups, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Functionc3d420, Sectionc3d420, unk00, a_section, a_outSection, a_curOffset, a_packfileData, a_outBuffer, source, absoluteDataStart, localFixupsOffset, globalFixupsOffset: GUESS(low)
+// Functionc3d420, Sectionc3d420, unk00, a_section, a_outSection, a_curOffset, a_packfileData, a_outBuffer, absoluteDataStart: GUESS(low)
+// source: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// localFixupsOffset, globalFixupsOffset: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 #pragma once
 
 #include <cstddef>
