@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50b6d2aafd9d16881e9e97ad531bc7558f803310d0f9c47100806c40a8324ccc.json",
+  "versions": [
+    {
+      "sha256": "50b6d2aafd9d16881e9e97ad531bc7558f803310d0f9c47100806c40a8324ccc",
+      "base": null,
+      "added": [
+        "?IsSupportedTexture@DirectX@@YA_NPEAUID3D11Device@@AEBUTexMetadata@1@@Z"
+      ]
+    }
+  ]
+}
