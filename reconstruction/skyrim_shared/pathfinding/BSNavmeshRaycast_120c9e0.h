@@ -1,10 +1,10 @@
 // Source exposure: mixed (the public sibling momusdigital/f4_decomp and CommonLibSSE-NG declarations through skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there; the pinned image listing).
-// Code origin: the filter follows the pinned image listing and the form of the two line of sight filters of BSNavmeshRaycast.h.
+// Code origin: the filter follows the pinned image listing; its call operator takes what the ray of BSNavmeshRaycast.h hands to a filter.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none; the filters are written from the pinned image listing
 // TriangleFlag, TriangleFlag::kNoLargeCreatures, TriangleFlag::kPreferred: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kWater, IsClosedToLargeCreatures, IsWater, IsLedgeUp, CrossingOptions120c9e0, isLarge, canSwim, canWalk, CanEnter, CrossingFilter120c9e0, neighbour, options, a_triangle, a_info: GUESS(low)
-// BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, canTraverse, Cast, EDGE_EXTRA_INFO_TYPE, FindMatchingEdgeFunctorUseHandles, flags, info, kLedgeUp, matchEdge, navmesh, result, to, triangle, triangles, type: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
+// BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, canTraverse, Cast, EDGE_EXTRA_INFO_TYPE, FindMatchingEdgeFunctorUseHandles, flags, GetTriangle, info, kLedgeUp, matchEdge, navmesh, result, to, triangle, type: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
 #pragma once
 
 #include <cstdint>
@@ -18,7 +18,7 @@ enum TriangleFlag : std::uint32_t
     kPreferred = 1 << 6
 };
 
-// Bit 9 of the marks. guess: it stands for water; the names canSwim and canWalk follow from that guess.
+// Bit 9 of the marks. guess: it stands for water, as in FindTriangleForLocationWaterFilter_11b8fe0.h; the names canSwim and canWalk follow from that guess.
 constexpr std::uint32_t kWater = 1 << 9;
 
 // Whether a triangle is closed to large creatures.
@@ -58,11 +58,10 @@ static_assert(sizeof(CrossingOptions120c9e0) == 3, "CrossingOptions120c9e0 size"
 class CrossingFilter120c9e0
 {
 public:
-    // Refuses a crossing over a ledge that leads up, and one into a triangle that the options close.
+    // Refuses an edge without a triangle behind it, a crossing over a ledge that leads up, and one into a triangle that the options close.
     bool operator()(const BSFastNavmeshEdgeLocation&, const BSFastNavmeshEdgeHandle& to, const BSNavmeshEdgeExtraInfo* info) const
     {
-        const BSNavmeshTriangle* neighbour = &to.navmesh->triangles[to.triangle];
-        // NOTE: original tests the address it has just formed; it is null only for triangle 0 of a navmesh without triangles.
+        const BSNavmeshTriangle* neighbour = to.navmesh->GetTriangle(to.triangle);
         if (!neighbour) {
             return false;
         }

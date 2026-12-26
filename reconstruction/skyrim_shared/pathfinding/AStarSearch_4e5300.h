@@ -4,7 +4,8 @@
 // ParentSpaceNode, TeleportLink: EXE_RTTI STANDIN; the image names them as arguments of the search. The merged Pathing_4d98d0.h declares a search of its own, so it cannot stand beside AStarSearch_4eb4a0.h
 // isWorldspace, worldspace, interiorCell, ref, teleportLocation: CRASHLOGGER_PDB(59818@2026.10.24); as in Pathing_4d98d0.h
 // TESWorldSpace, TESObjectCELL, TESObjectREFR: OBSERVED; classes the image names, declared only
-// swap, a_left, a_right, temporary: GUESS(low); in the form of AStarSearch_4eb4a0.h
+// swap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name and form of the one in AStarSearch_4eb4a0.h, where the sources are cited
+// a_left, a_right, temporary: GUESS(low)
 // a_finalNode, a_links, a_path, AStarSearch, GetPathToNode, SwapItems: from skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there
 #pragma once
 

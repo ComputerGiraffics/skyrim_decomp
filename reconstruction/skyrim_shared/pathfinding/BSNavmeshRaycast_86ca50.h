@@ -1,9 +1,11 @@
-// Source exposure: mixed (the public sibling momusdigital/f4_decomp and CommonLibSSE-NG declarations through skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there; the pinned image listing).
+// Source exposure: mixed (the public sibling momusdigital/f4_decomp, here and through skyrim_shared/pathfinding/BSNavmeshRaycast.h; CommonLibSSE-NG declarations through the same header, labelled there; the pinned image listing).
 // Code origin: the filter is adapted from the two line of sight filters of BSNavmeshRaycast.h and follows the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: EdgeFilter86ca50::operator() from CheckNavmeshLineOfSightFilter and CheckPathingLineOfSightFilter in BSNavmeshRaycast.h, which are adapted from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_b_o2.cpp:669
+// Adapted bodies: EdgeFilter86ca50::operator() from the cited sibling source (CC0-1.0), through CheckNavmeshLineOfSightFilter and CheckPathingLineOfSightFilter of BSNavmeshRaycast.h
+// body: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); that of EdgeFilter86ca50::operator()
 // EdgeFilter86ca50, kBarredTriangles, neighbour: GUESS(low)
-// BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, canTraverse, Cast, EDGE_EXTRA_INFO_TYPE, FindMatchingEdgeFunctorUseHandles, flags, info, kLedgeDown, kLedgeUp, matchEdge, navmesh, result, to, triangle, triangles, type: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
+// BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, canTraverse, Cast, CombatNavmeshUtilities, EDGE_EXTRA_INFO_TYPE, FindMatchingEdgeFunctorUseHandles, flags, info, kLedgeDown, kLedgeUp, matchEdge, navmesh, result, to, triangle, triangles, type: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
 #pragma once
 
 #include "BSNavmeshRaycast.h"
