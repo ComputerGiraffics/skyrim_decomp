@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?getModelSpaceScale@hkaSkeletonUtils@@SAXAEBVhkaSkeleton_bf2d40@@PEBUhkQsTransform@@HAEAUhkVector4@@@Z": {
+      "rva": 12528960,
+      "size": 63
+    },
+    "?g_vector19ba680@@3UhkVector4@@B": {
+      "rva": 26977920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?getModelSpaceScale@hkaSkeletonUtils@@SAXAEBVhkaSkeleton_bf2d40@@PEBUhkQsTransform@@HAEAUhkVector4@@@Z",
+        "rva": "0xbf2d40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vector19ba680@@3UhkVector4@@B",
+        "rva": "0x19ba680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1fef94e28bffc59ca21ccef4b9bd2fe6ceb16b15e9f44d74c8a15fd10928174.json",
+  "versions": [
+    {
+      "sha256": "f1fef94e28bffc59ca21ccef4b9bd2fe6ceb16b15e9f44d74c8a15fd10928174",
+      "base": null,
+      "added": [
+        "??1GFxCharacterHandle@@QEAA@XZ",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ"
+      ]
+    }
+  ]
+}

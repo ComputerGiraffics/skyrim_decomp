@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3fb75b2f0611dba0c2b75a65baebcea7242a285bec59e3225776e723b2c9324e.json",
+  "versions": [
+    {
+      "sha256": "3fb75b2f0611dba0c2b75a65baebcea7242a285bec59e3225776e723b2c9324e",
+      "base": null,
+      "added": [
+        "__real@437e0000",
+        "__real@47800000",
+        "?getScaleInfo@hkpMoppDefaultAssembler@@UEBAXAEBUMoppBounds@@AEAUMoppCodeInfo@@@Z"
+      ]
+    }
+  ]
+}

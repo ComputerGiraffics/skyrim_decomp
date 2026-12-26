@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/239a2fc9c0cfb17014f9e433317997e18c41c5c05dcd508929571bb70982557d.json",
+  "versions": [
+    {
+      "sha256": "239a2fc9c0cfb17014f9e433317997e18c41c5c05dcd508929571bb70982557d",
+      "base": null,
+      "added": [
+        "??0GFxFontDataCompactedGfx@@QEAA@XZ",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7GFxFontDataCompactedGfx@@6B@",
+        "??_7CompactedGlyphProvider@@6B@"
+      ]
+    }
+  ]
+}

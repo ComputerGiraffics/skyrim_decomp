@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2caadbdf0ba51fe9267bccc42731ffafae07ada724c2abc0f3a2eb21098308c9.json",
+  "versions": [
+    {
+      "sha256": "2caadbdf0ba51fe9267bccc42731ffafae07ada724c2abc0f3a2eb21098308c9",
+      "base": null,
+      "added": [
+        "?sub_1409B8EA0@SkyrimSpeechRecognition@@QEAAXXZ",
+        "?g_player3230778@@3PEAVActor@@EA",
+        "?g_actorEquipManager31a42f8@@3PEAVActorEquipManager@@EA",
+        "?EquipShout@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESShout@@@Z",
+        "?GetVoiceEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "?EquipSpell@ActorEquipManager@@QEAAXPEAVActor@@PEAVSpellItem@@PEAVBGSEquipSlot@@@Z",
+        "?EquipShout@ActorEquipManager@@QEAAXPEAX0@Z"
+      ]
+    }
+  ]
+}
