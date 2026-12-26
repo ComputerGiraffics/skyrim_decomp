@@ -23,7 +23,7 @@
 // hkpMotion::GetMass, hkpEntity::RemoveContactListener: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpRigidBody::sub_140A6EB10, hkHalf, limitContactImpulseUtilAndFlag, damageMultiplier, breakableBody, hkpBreakableBody, solverData, storageIndex, constraintsMaster, hkConstraintInternal, constraintsSlave, hkpConstraintInstance, constraintRuntime, simulationIsland, hkpSimulationIsland, uid, spuCollisionCallback, SpuCollisionCallback, util, hkSpuCollisionCallbackUtil, capacity, eventFilter, userFilter, actions, hkpAction, extendedListeners, ExtendedListeners, npData, hkpEntity::contactPointCallbackDelay, hkpEntity::autoRemoveLevel, hkpEntity::responseModifierFlags, hkpEntity::numShapeKeysInContactPointProperties: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpMaxSizeMotion: EXE_RTTI
-// hkpMaterial::hkpMaterial, hkHalf::value, full, fullBits, a_value, hkpMotion::unk134, hkpEntity::unkEC, hkpEntity::unk13B, hkpEntity::unk2C4, hkpEntity::unk2C8, SpuCollisionCallback::pad0C, a_shape: GUESS(low)
+// hkpMaterial::hkpMaterial, hkHalf::value, full, fullBits, a_value, UpperHalfToFloat, a_half, bits, value, hkpMotion::unk134, hkpEntity::unkEC, hkpEntity::unk13B, hkpEntity::unk2C4, hkpEntity::unk2C8, SpuCollisionCallback::pad0C, a_shape: GUESS(low)
 // hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, hkpEntity::contactListeners, hkpContactListener, hkpEntityListener, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpEntity::GetEntityListeners, hkpEntity::RemoveEntityListener, a_listener, hkpEntity::unkDC, hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
 // bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -399,7 +399,20 @@ static_assert(offsetof(hkpMotion, savedMotion) == 0x128, "hkpMotion savedMotion 
 static_assert(offsetof(hkpMotion, gravityFactor) == 0x132, "hkpMotion gravityFactor offset");
 static_assert(sizeof(hkpMotion) == 0x140, "hkpMotion size");
 
-// A float of which only the upper sixteen bits are kept.
+// Unpacks a float of which only the upper half was kept.
+inline float UpperHalfToFloat(std::int16_t a_half)
+{
+    union
+    {
+        std::int32_t bits;
+        float        value;
+    };
+    bits = a_half << 16;
+    return value;
+}
+
+// A float of which only the upper sixteen bits are kept. The other Havok header families (hkpCdBody_b3fce0.h,
+// hkReferencedObject_af3a50.h, hkpMotion.h) each declare their own and cannot be included with this one.
 class hkHalf
 {
 public:
@@ -416,16 +429,7 @@ public:
     }
 
     // Widens the kept bits back to a float.
-    operator float() const
-    {
-        union
-        {
-            float        full;
-            std::int32_t fullBits;
-        };
-        fullBits = value << 16;
-        return full;
-    }
+    operator float() const { return UpperHalfToFloat(value); }
 
     std::int16_t value;  // 00
 };
