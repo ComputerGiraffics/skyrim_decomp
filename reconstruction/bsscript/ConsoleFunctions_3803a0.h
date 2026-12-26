@@ -4,8 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140510000_8_o2.cpp:1418
 // Adapted bodies: ConsoleFunctions::Function3803a0, from src/f4staging/f4blk_140510000_8_o2.cpp (0x140518e10) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // ConsoleFunctions::Function3803a0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted from the file named above, the name is chosen here
-// ConsoleFunctions, Function14e81f0, kLayer: GUESS(low); a static container for console command handlers, as in the merged units beside this one; the original owner is unverified
-// a_object, a_layer, a_add, a_flag, a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_result, a_opcodeOffsetPtr: GUESS(low)
+// ConsoleFunctions, kLayer: GUESS(low); a static container for console command handlers, as in the merged units beside this one; the original owner is unverified
+// a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_result, a_opcodeOffsetPtr: GUESS(low)
 // g_20d68f6, g_20d69bc, g_20d69c0, g_20d69c4, g_20d69c8, command, amount, thirdArg, fourthArg, previous, console: GUESS(low)
 // kText_18441f8, kText_1844218, kText_1840898, kText_184089c, kText_1844258, kText_1844290, kText_18442d0, kText_1844308, kText_1844350: GUESS(low)
 // kText_1844370, kText_1844390, kText_18443b8, kText_18443e0, kText_1844400, kText_1844438, kText_1844470, kText_18444b0, kText_18444f8: GUESS(low)
@@ -16,10 +16,6 @@
 #include <cstdint>
 
 #include "GameFunctions.h"
-
-// A member function of the scene object, declared free because GameFunctions.h gives NiAVObject no such member.
-// guess: puts a rendering effect on the object and all below it, or takes it off.
-void Function14e81f0(NiAVObject* a_object, std::uint32_t a_layer, bool a_add, bool a_flag);  // callee at 0x14e81f0, declared only
 
 extern bool  g_20d68f6;  // guess: the effect is on
 extern float g_20d69bc;  // guess: the first scale

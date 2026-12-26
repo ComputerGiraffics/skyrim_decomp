@@ -49,7 +49,7 @@ bool ConsoleFunctions::Function3803a0(const SCRIPT_PARAMETER* a_paramInfo, Scrip
     // literal: OBSERVED; compared inline
     } else if (std::strcmp(command, "apply") == 0) {
         if (a_thisObj && a_thisObj->Get3D2()) {
-            Function14e81f0(a_thisObj->Get3D2(), kLayer, true, false);
+            a_thisObj->Get3D2()->Function14e81f0(kLayer, true, false);
             auto* console = g_31dfb70;
             console->Function90f1b0(kText_18443b8, a_thisObj->GetFormEditorID(), a_thisObj->objectReference->GetFormEditorID());
         } else {
@@ -58,7 +58,7 @@ bool ConsoleFunctions::Function3803a0(const SCRIPT_PARAMETER* a_paramInfo, Scrip
     // literal: OBSERVED; compared inline
     } else if (std::strcmp(command, "remove") == 0) {
         if (a_thisObj && a_thisObj->Get3D2()) {
-            Function14e81f0(a_thisObj->Get3D2(), kLayer, false, false);
+            a_thisObj->Get3D2()->Function14e81f0(kLayer, false, false);
             auto* console = g_31dfb70;
             console->Function90f1b0(kText_1844400, a_thisObj->GetFormEditorID(), a_thisObj->objectReference->GetFormEditorID());
         } else {

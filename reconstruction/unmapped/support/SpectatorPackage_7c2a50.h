@@ -26,6 +26,7 @@ public:
 class Array7c2a50 : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
+    // Main's Obj7c2b70::DestroyRange is this function (0x7c2c20); its class has only the element pointer, no count and no allocator.
     void DestroyRange(std::uint32_t a_start, std::uint32_t a_count);  // callee at 0x7c2c20, declared only
 
     // Destroys every entry and frees the storage.

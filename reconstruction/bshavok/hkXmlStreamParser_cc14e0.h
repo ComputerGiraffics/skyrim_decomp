@@ -24,6 +24,8 @@ struct hkXmlLexAnalyzer_cc14e0
     };
 
     // Reads the next token.
+    // Main's Objcc7a10::Functioncc7a10 is this function (0xcc7a10); it is declared to return nothing, and this caller reads the
+    // token it returns.
     Token advance();  // callee at 0xcc7a10, declared only
 };
 

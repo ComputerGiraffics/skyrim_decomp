@@ -46,6 +46,7 @@
 // SetFormResult345810: GUESS(low); the name the merged unit for 0x345810 uses
 // AIProcess::GetTarget: GUESS(low); the name the merged unit for 0x6e9700 uses
 // BSTArraySize, BSTArraySize::size, BSTArray::count: GUESS(low); the size word is a member of BSTArrayBase in CommonLibSSE-NG
+// NiAVObject::Function14e81f0, a_layer, a_add, a_flag: GUESS(low); a member the console command unit of 0x3803a0 calls
 #pragma once
 
 #include <cstddef>
@@ -478,6 +479,9 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual NiObjectNET* AsNode();  // 03
+
+    // guess: puts a rendering effect on the object and all below it, or takes it off.
+    void Function14e81f0(std::uint32_t a_layer, bool a_add, bool a_flag);  // callee at 0x14e81f0, declared only
 };
 
 class InventoryChanges
