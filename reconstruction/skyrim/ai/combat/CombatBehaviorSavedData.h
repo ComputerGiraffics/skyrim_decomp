@@ -1,7 +1,6 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; names from the address library; through CombatBehaviorThread.h, CombatBehaviorTreeNode.h and BGSSaveGameBuffer.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; the Fallout 4 sibling, named by the origin check only; community declarations).
 // Code origin: original; the classes are the template arguments of the image's node classes, with the members their nodes' bodies use; the bodies are written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_c_f4_mbstarray.cpp:90 resembles BSTArray::push_back (named by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_9_f4_mbstarray.cpp:35 resembles BSPointerHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14009bfa0.cpp:539 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140375120.cpp:301 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -11,7 +10,7 @@
 // BSFixedString, CombatBlackboardFlag, Actor, CombatGroup, CombatInventory, CombatState, CombatController, CombatAimController, PRIORITY, AITimeStamp, CombatBehaviorContextCloseMovement, CombatBehaviorAdvance, CombatBehaviorReposition, CombatBehaviorFlank, CombatBehaviorChase, CombatBehaviorBackoff, CombatBehaviorCircle, CombatBehaviorCheckUnreachableTarget, CombatBehaviorMaintainOptimalRange, CombatBehaviorFallback, CombatBehaviorFallbackToRanged, CombatBehaviorOrbit, CombatBehaviorFlankDistant, CombatBehaviorReturnToCombatArea, CombatBehaviorStalk, CombatBehaviorFleeToCover, CombatBehaviorGroundAttack, CombatBehaviorHover, CombatBehaviorPerchAttack, CombatBehaviorAttackFromCover, CombatBehaviorFindCover, CombatBehaviorWaitBehindCover, CombatBehaviorAcquireResource, FLAG, CombatBehaviorContextDodgeThreat, CombatBehaviorContextFindAttackLocation, CombatBehaviorContextRanged, CombatBehaviorDisableAim, CombatBehaviorDodgeThreat, CombatBehaviorDynamicConditionalNode, CombatBehaviorDynamicSelector, CombatBehaviorEnableBlackboardFlag, CombatBehaviorEquipContext, CombatBehaviorFaceAngle, NextChildSelector: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // WeightedRandomChildSelector, CombatBehaviorFallbackSelector, CombatBehaviorFlee, CombatBehaviorFollowPath, CombatBehaviorHide, CombatBehaviorIdle, CombatBehaviorLand, CombatBehaviorLandNearby, CombatBehaviorParallel, CombatBehaviorRangedAttack, CombatBehaviorRepeat, FLAGS, CombatBehaviorSequence, CombatBehaviorTrackTarget, CombatBehaviorWatchTarget, RandomValueChildSelector: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // BGSLoadGameBuffer, CombatObject, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatBehaviorController, AITimer, CombatBehaviorController::GetCurrentCombatState, CombatBehaviorController::GetCurrentCombatInventory, CombatBehaviorController::GetCurrentCombatGroup, CombatBehaviorController::GetCurrentCombatController, CombatBehaviorController::GetCurrentAttacker, CombatBehaviorController::defaultThread, CombatBehaviorController::combatController, AITimeStamp::LoadGame, AITimeStamp::timeStamp, AITimer::SaveGame, AITimer::LoadGame, AITimer::aiTimer, AITimer::timer, BGSLoadGameBuffer::LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatBehaviorController, AITimer, CombatBehaviorController::GetCurrentCombatState, CombatBehaviorController::GetCurrentCombatInventory, CombatBehaviorController::GetCurrentCombatGroup, CombatBehaviorController::GetCurrentCombatController, CombatBehaviorController::GetCurrentAttacker, CombatBehaviorController::defaultThread, CombatBehaviorController::combatController, AITimeStamp::LoadGame, AITimeStamp::timeStamp, AITimer::SaveGame, AITimer::LoadGame, AITimer::aiTimer, AITimer::timer, BGSLoadGameBuffer::LoadDataEndian, CombatState::BoostConfidence: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorSavedData::SaveGame, CombatBehaviorPathing::SaveGame, CombatBehaviorContextCloseMovement::SaveGame, CombatBehaviorAdvance::Exit, CombatBehaviorAdvance::Enter, CombatBehaviorAdvance::LoadGame, CombatBehaviorAdvance::SaveGame, CombatBehaviorReposition::Exit, CombatBehaviorReposition::Enter, CombatBehaviorReposition::LoadGame, CombatBehaviorReposition::SaveGame, CombatBehaviorFlank::Enter, CombatBehaviorFlank::LoadGame, CombatBehaviorFlank::SaveGame, CombatBehaviorFlank::Exit, CombatBehaviorChase::Enter, CombatBehaviorChase::LoadGame, CombatBehaviorChase::SaveGame, CombatBehaviorChase::Exit, CombatBehaviorBackoff::Enter, CombatBehaviorBackoff::LoadGame, CombatBehaviorBackoff::SaveGame, CombatBehaviorBackoff::Exit, CombatBehaviorCircle::Enter, CombatBehaviorCircle::LoadGame, CombatBehaviorCircle::SaveGame, CombatBehaviorCircle::Exit, CombatBehaviorCheckUnreachableTarget::Enter, CombatBehaviorCheckUnreachableTarget::LoadGame, CombatBehaviorCheckUnreachableTarget::SaveGame, CombatBehaviorCheckUnreachableTarget::Exit, CombatBehaviorMaintainOptimalRange::Enter, CombatBehaviorMaintainOptimalRange::LoadGame, CombatBehaviorMaintainOptimalRange::SaveGame, CombatBehaviorMaintainOptimalRange::Exit, CombatBehaviorFallback::Enter, CombatBehaviorFallback::LoadGame, CombatBehaviorFallback::SaveGame, CombatBehaviorFallback::Exit, CombatBehaviorFallbackToRanged::Enter: GUESS(low); named after the node slots that call them
 // CombatBehaviorFallbackToRanged::LoadGame, CombatBehaviorFallbackToRanged::SaveGame, CombatBehaviorFallbackToRanged::Exit, CombatBehaviorOrbit::Enter, CombatBehaviorOrbit::LoadGame, CombatBehaviorOrbit::SaveGame, CombatBehaviorOrbit::Exit, CombatBehaviorFlankDistant::Enter, CombatBehaviorFlankDistant::LoadGame, CombatBehaviorFlankDistant::SaveGame, CombatBehaviorFlankDistant::Exit, CombatBehaviorReturnToCombatArea::Enter, CombatBehaviorReturnToCombatArea::LoadGame, CombatBehaviorReturnToCombatArea::SaveGame, CombatBehaviorReturnToCombatArea::Exit, CombatBehaviorStalk::Enter, CombatBehaviorStalk::LoadGame, CombatBehaviorStalk::SaveGame, CombatBehaviorStalk::Exit, CombatBehaviorFleeToCover::Enter, CombatBehaviorFleeToCover::LoadGame, CombatBehaviorFleeToCover::SaveGame, CombatBehaviorFleeToCover::Exit, CombatBehaviorGroundAttack::Enter, CombatBehaviorGroundAttack::LoadGame, CombatBehaviorGroundAttack::SaveGame, CombatBehaviorGroundAttack::Exit, CombatBehaviorHover::Enter, CombatBehaviorHover::LoadGame, CombatBehaviorHover::SaveGame, CombatBehaviorHover::Exit, CombatBehaviorPerchAttack::Enter, CombatBehaviorPerchAttack::LoadGame, CombatBehaviorPerchAttack::SaveGame, CombatBehaviorPerchAttack::Exit, CombatBehaviorAttackFromCover::Enter, CombatBehaviorAttackFromCover::LoadGame, CombatBehaviorAttackFromCover::SaveGame, CombatBehaviorAttackFromCover::Exit, CombatBehaviorFindCover::Enter: GUESS(low); named after the node slots that call them
 // CombatBehaviorFindCover::LoadGame, CombatBehaviorFindCover::SaveGame, CombatBehaviorFindCover::Exit, CombatBehaviorWaitBehindCover::Enter, CombatBehaviorWaitBehindCover::LoadGame, CombatBehaviorWaitBehindCover::SaveGame, CombatBehaviorWaitBehindCover::Exit, CombatBehaviorAcquireResource::Enter, CombatBehaviorAcquireResource::SaveGame, CombatBehaviorAcquireResource::LoadGame, CombatBehaviorAcquireResource::Exit, CombatBehaviorContextDodgeThreat::SaveGame, CombatBehaviorContextFindAttackLocation::SaveGame, CombatBehaviorContextRanged::SaveGame, CombatCasterData::SaveGame, CombatBehaviorDisableAim::Enter: GUESS(low); named after the node slots that call them
@@ -35,12 +34,8 @@
 // AITimeStamp::SaveGame, CombatBehaviorSavedData::Exit, CombatBehaviorSavedData::LoadGame, CombatBehaviorContextCloseMovement::Enter, CombatBehaviorContextCloseMovement::LoadGame, CombatBehaviorContextCloseMovement::Exit, CombatBehaviorFlyingAttack::Enter, CombatBehaviorFlyingAttack::LoadGame, CombatBehaviorFlyingAttack::SaveGame, CombatBehaviorFlyingAttack::Update, CombatBehaviorFlyingAttack::Exit, CombatCasterData::Exit, CombatCasterData::LoadGame, CombatBehaviorContextDodgeThreat::LoadGame, CombatBehaviorContextDodgeThreat::Exit, CombatBehaviorContextFindAttackLocation::LoadGame, CombatBehaviorContextFindAttackLocation::Exit: GUESS(low); named after the node slots that call them
 // CombatBehaviorContextRanged::Enter, CombatBehaviorContextRanged::LoadGame, CombatBehaviorContextRanged::Exit, CombatBehaviorEquipContext::Enter, CombatBehaviorEquipContext::LoadGame, CombatBehaviorEquipContext::Exit: GUESS(low); named after the node slots that call them
 // ConditionalChildSelector, ValueChildSelector, CombatTrackTargetAimController, CombatBehaviorFlyingAttack, CombatProjectileAimController: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
-// CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArray::Clear: GUESS(low)
-// BSTArrayBase::IAllocatorFunctor, BSTArrayAllocatorFunctor: EXE_RTTI
-// IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, BSTArray::push_back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayBase::AppendSlot, kNoSlot, allocator: GUESS(low); the names of TreeBuilder_873e50.h
-// CombatState::BoostConfidence: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTArray::push_back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArrayBase::AppendSlot: GUESS(low)
 // CombatBehaviorContextCloseMovement::Function882350, CombatBehaviorContextCloseMovement::Function882580: GUESS(low)
 // CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorEquipContext::Function88ccf0, CombatBehaviorEquipContext::Function88cde0, CombatBehaviorEquipContext::Function88ce80: GUESS(low)
@@ -305,37 +300,13 @@ public:
 class BSTArrayBase
 {
 public:
-    // Grows or allocates storage for the array that owns this base.
-    struct IAllocatorFunctor
-    {
-        virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_elementSize) = 0;
-        virtual bool Reallocate(std::uint32_t a_minimumCount, std::uint32_t a_frontCount, std::uint32_t a_shiftCount, std::uint32_t a_backCount, std::uint32_t a_elementSize) = 0;
-        virtual void Deallocate() = 0;
-        virtual ~IAllocatorFunctor() {}
-    };
-
-    static constexpr std::uint32_t kNoSlot = 0xFFFFFFFF;
-
     BSTArrayBase();   // callee at 0xce0970
     ~BSTArrayBase();  // callee at 0xce0ca0
 
-    // Makes room for one more element and returns its index, or kNoSlot.
+    struct IAllocatorFunctor;
     std::uint32_t AppendSlot(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elementSize);  // callee at 0xce0a20
 
     std::uint32_t size;  // 00
-};
-
-template <class Allocator>
-struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
-{
-    explicit BSTArrayAllocatorFunctor(Allocator* a_owner) : allocator(a_owner) {}
-
-    bool Allocate(std::uint32_t a_count, std::uint32_t a_elementSize) override;
-    bool Reallocate(std::uint32_t a_minimumCount, std::uint32_t a_frontCount, std::uint32_t a_shiftCount, std::uint32_t a_backCount, std::uint32_t a_elementSize) override;
-    void Deallocate() override;
-    ~BSTArrayAllocatorFunctor() override {}
-
-    Allocator* allocator;  // 08
 };
 
 template <class T>
@@ -344,18 +315,7 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     T&       operator[](std::uint32_t a_index) { return static_cast<T*>(data)[a_index]; }
     const T& operator[](std::uint32_t a_index) const { return static_cast<const T*>(data)[a_index]; }
-
-    void push_back(const T& a_value)
-    {
-        std::uint32_t slot;
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-            slot = AppendSlot(functor, capacity, sizeof(T));
-        }
-        if (slot != kNoSlot) {
-            static_cast<T*>(data)[slot] = a_value;
-        }
-    }
+    void     push_back(const T& a_value);
 
     // Gives the storage back and leaves the array empty.
     void Clear()

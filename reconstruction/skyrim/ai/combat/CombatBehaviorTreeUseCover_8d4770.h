@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatPath.h, CombatBlackboardFlag_b04e0.h and CombatBehaviorTreeActionEquipmentSelector_87a740.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatPath.h, CombatBlackboardFlag_b04e0.h, CombatBehaviorTreeActionEquipmentSelector_87a740.h and CombatBehaviorTreeNodeObject2_8a1230.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeUseCover: EXE_RTTI STANDIN; the class of CombatBehaviorTreeLowCombat_afad0.h, which declares only its constructor there and not BuildTree
@@ -6,8 +6,8 @@
 // CombatBehaviorContextCover: EXE_RTTI STANDIN; a view of the class of CombatPath.h, which cannot be included here: its CombatPath is a second definition of the one of CombatBehaviorExpression.h. The class there also has Function8a0d90 and the member coverLocation.
 // CombatBehaviorContextCover::Function8d3180: GUESS(low); the name of CombatPath.h
 // CreateEvaluateNode, a_function, a_arg0, a_arg1, kRepeatOnce, kRepeatDelay, kText_1966e88, kText_1966e98, kText_1966eb0, kText_1966ec0, kText_1966ed8, kText_1966ef0, kText_1966f08, kText_1966f20, kText_1966f38, kText_1b58020: GUESS(low)
-// CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
-// CombatBehaviorTreeNodeEvaluateFunction: from skyrim/ai/combat/CombatBehaviorTreeActionEquipmentSelector_87a740.h; CombatBehaviorTreeNodeObject2: from skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8a1230.h, labelled there
+// CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, MemberFunc, CombatBehaviorExpression, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
+// CombatBehaviorTreeNodeEvaluateFunction, CombatBehaviorTreeNodeObject2: from skyrim/ai/combat/CombatBehaviorTreeActionEquipmentSelector_87a740.h and skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8a1230.h, labelled there
 // CombatBlackboardFlag, g_usingCoverFlag3255838: from skyrim/ai/combat/CombatBlackboardFlag_b04e0.h, labelled there
 // CombatBehaviorEnableBlackboardFlag, CombatBehaviorFindCover, CombatBehaviorParallel, CombatBehaviorRepeat, FLAGS, CombatBehaviorSequence, CombatBehaviorWaitBehindCover: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
