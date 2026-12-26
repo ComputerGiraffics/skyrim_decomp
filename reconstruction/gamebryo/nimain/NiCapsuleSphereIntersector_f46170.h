@@ -5,6 +5,10 @@
 // NiCapsuleSphereIntersector, ComputeContactInformation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_kCapsule, m_kSphere, m_fInvRadiusSqr, m_fParameter: GUESS(medium) STANDIN; named like the members of NiBoxCapsuleIntersector
 // g_unitZ20ced68: GUESS(low) STANDIN
+// NiPoint3, Unitize: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
+// Pseudodistance, m_eIntersectionType, IT_CONTACT, m_fContactTime, m_kContactNormal, m_kContactPoint: from gamebryo/nimain/NiIntersector_f43710.h, labelled there
+// a_time, GetCenter, m_fRadius: from gamebryo/nimain/NiSphereBV_f3c440.h, labelled there
+// NiCapsuleBV, GetCapsule, m_kSegment, GetPoint: from gamebryo/nimain/NiBoundingVolume_f3a140.h, labelled there
 #pragma once
 
 #include "NiIntersector_f43710.h"
