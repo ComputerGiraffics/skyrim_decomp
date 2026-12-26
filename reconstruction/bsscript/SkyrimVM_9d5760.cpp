@@ -133,10 +133,10 @@ SkyrimVM::SkyrimVM() :
         }
 
         scriptLoader.SetStore(scriptStore);
-        impl->SetLoader(scriptLoader);
+        impl->SetLinkedCallback(scriptLoader);
         InitializeScriptNatives(impl);
         RegisterEventSinks();
-        impl->AddStatsSink(this);
+        impl->RegisterForStatsEvent(this);
         auto* sources = ScriptEventSourceHolder::GetSingleton();
         sources->initScriptSource.AddEventSink(this);
 

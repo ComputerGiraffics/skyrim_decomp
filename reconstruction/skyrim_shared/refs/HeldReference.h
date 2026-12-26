@@ -11,7 +11,7 @@
 // SetTemporary: GUESS(medium); the name of the accepted unit skyrim_shared/forms/TESForm_1e6260.h
 // AIProcess, BGSScene, IsDead, pCurrentProcess, GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetCurrentProcessType, QMovementControllerNPC: GUESS(low)
-// ControllerPointer4b7590, AsActor, kActorFormType, HeldReference, AddUse, object, a_other, a_size, a_right, unk30, unk48, unk68, unkA0, Unk3B..Unk49, Unk4B..Unk5A, Unk5C..Unk83, Unk85..Unk98: GUESS(low) STANDIN
+// ControllerPointer4b7590, AsActor, kActorFormType, HeldReference, Attach, object, a_other, a_size, a_right, unk30, unk48, unk68, unkA0, Unk3B..Unk49, Unk4B..Unk5A, Unk5C..Unk83, Unk85..Unk98: GUESS(low) STANDIN
 // a_object, a_x, a_y, a_z, a_position, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, BSHandleRefObject, MemoryManager: declared in skyrim_shared/forms/TESForm.h, skyrim_shared/refs/BSPointerHandleLookup.h and bscore/MemoryManager.h
 // Adapted bodies: operator-, operator new (operatornew), AsActor are treated as adapted; the sources below have bodies of the same shape.
@@ -211,8 +211,8 @@ public:
         }
     }
 
-    // The copy sets its pointer again after it took the reference. The pinned image does this; why is not known.
-    HeldReference(const HeldReference& a_other) : object(a_other.object) { object = AddUse(a_other.object); }
+    // Takes one more reference to the other pointer's object.
+    HeldReference(const HeldReference& a_other) : object(a_other.object) { Attach(a_other.object); }
 
     ~HeldReference()
     {
@@ -226,10 +226,7 @@ public:
     {
         if (object != a_object) {
             T* old = object;
-            if (a_object) {
-                a_object->IncRefCount();
-            }
-            object = a_object;
+            Attach(a_object);
             if (old) {
                 old->DecRefCount();
             }
@@ -241,13 +238,14 @@ public:
     explicit operator bool() const { return object != nullptr; }
 
 private:
-    // Counts one more use and returns the object.
-    static T* AddUse(T* a_object)
+    // Takes one more reference to the object and stores the pointer; the copy and the assignment share it, as in
+    // AttachedReference of bscore/CountedReference.h.
+    void Attach(T* a_object)
     {
         if (a_object) {
             a_object->IncRefCount();
         }
-        return a_object;
+        object = a_object;
     }
 
     T* object;  // 00

@@ -8,8 +8,8 @@
 // ActorState1, ActorState1::lifeState, actorState1, boolFlags, kInBleedoutAnimation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the two members lie 8 bytes further on in this build
 // ACTOR_LIFE_STATE, ACTOR_VALUE_MODIFIER: from the included headers, labelled there
 // SetCurrentSceneActionComplete: CRASHLOGGER_PDB(59818@2026.10.24); a member of the base class there
-// SetLifeState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged skyrim/papyrus/ResetFunctor_a44130.h gives this callee the same name
-// GetActorValueModifier, RestoreActorValue, kHealth: GUESS(low); the names that merged units give the same callees, and the health value of CommonLibSSE-NG
+// SetLifeState, GetActorValueModifier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged skyrim/papyrus/ResetFunctor_a44130.h gives the first callee the same name
+// RestoreActorValue, kHealth: GUESS(low); the names that merged units give the same callees, and the health value of CommonLibSSE-NG
 // unk00, unk25, unk000, unk0CC, a_enabled, a_isComplete, a_state, a_modifier, a_value, a_amount: GUESS(low)
 #pragma once
 

@@ -18,6 +18,7 @@
 // swapBytes, buffer, bWriteToBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // Store::stream, Store::relPath, Store::hasOpenFile, Store::fileIsGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // references, position, StreamPointer, ScriptStorePath, GetScriptStoreRoot: GUESS(low)
+// IVirtualMachine::SetLinkedCallback, IVirtualMachine::RegisterForStatsEvent, IVirtualMachine::UnregisterForStatsEvent: CRASHLOGGER_PDB(59818@2026.10.24); the names of these slots
 // Constructor, remaining operations, settings, and partial implementation type and field names: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_0_o2.cpp:463 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_a_f4.cpp:55 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -301,7 +302,7 @@ namespace BSScript
     {
     public:
         virtual ~IVirtualMachine();
-        virtual void SetLoader(ILoader& loader);
+        virtual void SetLinkedCallback(ILoader& loader);               // 01; the type of the argument is the one passed here
         virtual void Slot02();
         virtual void Slot03();
         virtual void Slot04();
@@ -353,8 +354,8 @@ namespace BSScript
         virtual void Slot32();
         virtual void Slot33();
 
-        virtual void AddStatsSink(BSTEventSink<StatsEvent>* sink);      // 34
-        virtual void RemoveStatsSink(BSTEventSink<StatsEvent>* sink);   // 35
+        virtual void RegisterForStatsEvent(BSTEventSink<StatsEvent>* sink);    // 34
+        virtual void UnregisterForStatsEvent(BSTEventSink<StatsEvent>* sink);  // 35
 
         // volatile: the count is changed only through interlocked operations.
         volatile long references;  // 08

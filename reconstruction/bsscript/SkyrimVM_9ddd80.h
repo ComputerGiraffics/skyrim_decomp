@@ -102,24 +102,8 @@ template <class T>
 class NiPointer
 {
 public:
-    // NOTE: original stores the pointer before it takes the reference and again after it.
-    NiPointer(const NiPointer& a_other) : pointer(a_other.pointer)
-    {
-        pointer = Retain(a_other.pointer);
-    }
-
-private:
-    // Retain: GUESS(low)
-    static T* Retain(T* a_object)
-    {
-        if (a_object) {
-            // Acquire a reference atomically.
-            _InterlockedIncrement(&a_object->referenceCount);
-        }
-        return a_object;
-    }
-
-public:
+    // Takes one more reference to the other pointer's object.
+    NiPointer(const NiPointer& a_other) : pointer(a_other.pointer) { Attach(a_other.pointer); }
 
     ~NiPointer()
     {
@@ -131,6 +115,17 @@ public:
     T* operator->() const { return pointer; }
 
 private:
+    // Takes one more reference to the object and stores the pointer, as in AttachedReference of bscore/CountedReference.h.
+    // Attach: GUESS(low)
+    void Attach(T* a_object)
+    {
+        if (a_object) {
+            // Acquire a reference atomically.
+            _InterlockedIncrement(&a_object->referenceCount);
+        }
+        pointer = a_object;
+    }
+
     T* pointer;  // 00
 };
 
