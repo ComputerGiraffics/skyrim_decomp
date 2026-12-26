@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Activate@CharacterActivator_ada3a0@@QEAAXPEAUCharacter_ada3a0@@@Z": {
+      "rva": 11379616,
+      "size": 241
+    },
+    "?PrepareCharacter_ada3a0@@YAXPEAUCharacter_ada3a0@@@Z": {
+      "rva": 11709152,
+      "size": null
+    },
+    "?BindCharacter_ada3a0@@YAXPEAUCharacter_ada3a0@@PEAX111@Z": {
+      "rva": 11708992,
+      "size": null
+    },
+    "?InitPass1@BehaviorGraph_ada3a0@@QEAAX_N@Z": {
+      "rva": 11331712,
+      "size": null
+    },
+    "?InitPass2@BehaviorGraph_ada3a0@@QEAAXXZ": {
+      "rva": 11331360,
+      "size": null
+    },
+    "?InitPass3@BehaviorGraph_ada3a0@@QEAAXXZ": {
+      "rva": 11331808,
+      "size": null
+    },
+    "?GetAnimationBindingSet@Character_ada3a0@@QEAAPEAUBindingSet_ada3a0@@XZ": {
+      "rva": 11369792,
+      "size": null
+    },
+    "?ApplyContext@BindingSet_ada3a0@@QEAAXPEAX@Z": {
+      "rva": 11713840,
+      "size": null
+    },
+    "?ApplyContext@BehaviorGraph_ada3a0@@QEAAXPEAX@Z": {
+      "rva": 11712704,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Activate@CharacterActivator_ada3a0@@QEAAXPEAUCharacter_ada3a0@@@Z",
+        "rva": "0xada3a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrepareCharacter_ada3a0@@YAXPEAUCharacter_ada3a0@@@Z",
+        "rva": "0xb2aae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BindCharacter_ada3a0@@YAXPEAUCharacter_ada3a0@@PEAX111@Z",
+        "rva": "0xb2aa40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitPass1@BehaviorGraph_ada3a0@@QEAAX_N@Z",
+        "rva": "0xace880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitPass2@BehaviorGraph_ada3a0@@QEAAXXZ",
+        "rva": "0xace720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitPass3@BehaviorGraph_ada3a0@@QEAAXXZ",
+        "rva": "0xace8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAnimationBindingSet@Character_ada3a0@@QEAAPEAUBindingSet_ada3a0@@XZ",
+        "rva": "0xad7d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyContext@BindingSet_ada3a0@@QEAAXPEAX@Z",
+        "rva": "0xb2bd30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyContext@BehaviorGraph_ada3a0@@QEAAXPEAX@Z",
+        "rva": "0xb2b8c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
