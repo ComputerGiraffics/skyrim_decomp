@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: CC0-1.0
 // InlineText12940b0, Get, Length, Free, Append, AppendText, LogNullText, kInlineCapacity, kWarning, heap, length, inlineText, a_other, a_text, a_count: GUESS(low) STANDIN
 // HookAllocator1268750: from the included header, labelled there
+// Adapted bodies: Get, Length, Free, Append, AppendText and LogNullText, from InlineText126ba90 (reconstruction/unmapped/buffers/InlineText126ba90.h).
+// The class at 0x126ba90 cannot stand for it: that one has room for 31 characters in place of 63, and calls other instances of the checked copy and of the log emitter
+#pragma once
+
 // CheckedCopy1296c70, Copy: from unmapped/buffers/CheckedCopy1296c70.h, labelled there
 // InlineTextShared, Reserve1268070, text1acd350: from unmapped/buffers/InlineTextShared.h, labelled there
 // GuardedLogEmitters1, LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, Text_1acd380, Wrap1271f50, gLogChannel_20d5024: from unmapped/wrappers/GuardedLogEmitters1.h, labelled there
 // Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
-// Adapted bodies: Get, Length, Free, Append, AppendText and LogNullText, from InlineText126ba90 (reconstruction/unmapped/buffers/InlineText126ba90.h).
-// The class at 0x126ba90 cannot stand for it: that one has room for 31 characters in place of 63, and calls other instances of the checked copy and of the log emitter
-#pragma once
 
 #include <cstddef>
 #include <vector>
