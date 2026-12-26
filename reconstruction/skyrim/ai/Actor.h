@@ -23,6 +23,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_8_f4.cpp:354 resembles Actor::GetHandle (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_b_f4.cpp:188 resembles Actor::IsGuard (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_b_f4.cpp:98 resembles TESForm::As (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d9f8b0.cpp:258 resembles CombatController::operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none. The origin check reports BSTSmartPointer::BSTSmartPointer as similar to include/RE/B/BSTSmartPointer.h:61; NiPoint3::operator- as similar to src/RE/N/NiPoint3.cpp:33 of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); nothing was adapted from it.
 // ForEachResult, ForEachResult::kStop, ForEachResult::kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

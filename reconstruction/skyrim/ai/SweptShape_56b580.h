@@ -43,6 +43,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_0_f2.cpp:155
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_b_f2.cpp:7
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_b_f2.cpp:26
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142510f30.cpp:39 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 resembles NiPoint3::operator-= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: NiPoint3::operator-, NiPoint3::operator-= and NiPoint3::Unitize from gamebryo/nimain/NiPoint3_f23b90.h (this project, MIT), which follows momusdigital/f4_decomp@ac7151ed (CC0-1.0). The origin check reports NiPoint3::operator+ (src/RE/N/NiPoint3.cpp:28), NiPoint3::operator- (src/RE/N/NiPoint3.cpp:33), NiPoint3::operator+= (src/RE/N/NiPoint3.cpp:58), NiPoint3::Length (src/RE/N/NiPoint3.cpp:129), NiPoint3::Dot (src/RE/N/NiPoint3.cpp:111), BSTArray::~BSTArray (include/RE/B/BSTArray.h:427) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
 #pragma once
 
