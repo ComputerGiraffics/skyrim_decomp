@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4da66b62a3fe07bebff0971a065daa4ae331c8dce0560bbf7888f05cc4580634.json",
+  "versions": [
+    {
+      "sha256": "4da66b62a3fe07bebff0971a065daa4ae331c8dce0560bbf7888f05cc4580634",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "?ComputeContactInformation@NiCapsuleSphereIntersector@@UEAAXAEBVNiPoint3@@0@Z",
+        "?GetPoint@NiSegment@@QEBA?AVNiPoint3@@M@Z",
+        "?Unitize@NiPoint3@@QEAAXXZ",
+        "?g_unitZ20ced68@@3VNiPoint3@@B"
+      ]
+    }
+  ]
+}
