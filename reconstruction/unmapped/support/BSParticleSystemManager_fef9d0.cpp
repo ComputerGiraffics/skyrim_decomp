@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; one Fallout 4 symbol name; the pinned image listing; declarations of unmapped/support/List6b7650.h, bscore/BSTArray_3aa130.h, bscore/BSReadWriteLock.h, bscore/AutoMemContext.h, gamebryo/nimain/NiPointer.h, gamebryo/niparticle/BSParticleSystemManager_ff02a0.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; one FO4 symbol name; the pinned image listing; declarations of unmapped/support/List6b7650.h, bscore/BSTArray_3aa130.h, bscore/BSReadWriteLock.h, bscore/AutoMemContext.h, gamebryo/nimain/NiPointer.h, gamebryo/niparticle/BSParticleSystemManager_ff02a0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the append step (Append and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // 0xfef9d0 BSParticleSystemManager_fef9d0::Add
