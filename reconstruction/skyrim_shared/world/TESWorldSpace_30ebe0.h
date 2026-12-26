@@ -12,7 +12,8 @@
 // BSTHashMap::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTHashMap::unk00, BSTHashMap::unk08, BSTHashMap::capacity, BSTHashMap::free, BSTHashMap::good, BSTHashMap::sentinel, BSTHashMap::allocator, BSTHashMap::entries: GUESS(low)
 // TESWorldSpace::unk20, g_worldSpaceLock: GUESS(low)
-// a_cell, a_key, a_value, GetCoordinates, K, SetExteriorWorldSpace, V, bucket, cellX, cellY, context, cur, existing, found, keyHash, last, lock, memcpy_s, node, prev: GUESS(low) STANDIN; placeholder names
+// a_cell, a_key, a_value, K, V, bucket, cellX, cellY, context, cur, existing, found, keyHash, last, lock, node, prev: GUESS(low) STANDIN; placeholder names
+// TESObjectCELL::GetCoordinates, TESObjectCELL::SetExteriorWorldSpace: from skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there
 // TESObjectCELL::kInterior, TESForm, TESObjectCELL, AutoMemContext, BSReadWriteLock, BSWriteLockGuard, cellFlags: from the headers that the exposure line names, labelled there
 #pragma once
 
@@ -113,7 +114,7 @@ public:
 };
 static_assert(sizeof(BSTHashMap<std::int32_t, TESObjectCELL*>) == 0x30, "BSTHashMap size");
 
-// Guards the cell maps of all world spaces.
+// guess: guards the cell maps of all world spaces; ReleaseCell holds it for writing.
 extern BSReadWriteLock g_worldSpaceLock;
 
 // The part of a world space this unit uses.

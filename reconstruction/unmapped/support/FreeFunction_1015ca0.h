@@ -61,6 +61,7 @@ void ConvertFloatToHalfStream(std::uint16_t* apOut, std::uint32_t auiOutStride, 
 void ConvertFloatToUByteStream(std::uint8_t* apOut, std::uint32_t auiOutStride, float* apIn, std::uint32_t auiInStride, std::uint32_t auiCount, float afMin, float afMax, std::uint16_t* apVertexMap);  // callee at 0x1019090
 
 // Gives an attribute its place in the static or the dynamic stream and enters offset and flag in the vertex description.
+// The description holds the offset in units of four bytes, in the four bits from bit 4 * aeEntry + 4 on.
 inline void PackVertexData_ProcessAttribute(void* apSourceData, std::uint32_t& auiOffset, std::uint32_t* apStride, std::uint64_t& auiVertexDesc,
                                             VertexDescEntry aeEntry, std::uint32_t auiSourceDataSize, std::uint32_t auiDynamicFlags)
 {

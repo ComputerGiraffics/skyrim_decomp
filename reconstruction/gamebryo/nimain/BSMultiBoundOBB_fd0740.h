@@ -7,7 +7,8 @@
 // BSMultiBoundOBB::CreateClone, BSMultiBoundOBB::IsEqual, BSMultiBoundOBB::GetWithinPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundOBB::CheckBound, BSMultiBoundOBB::WithinFrustum, BSMultiBoundOBB::CompletelyWithinFrustum, BSMultiBoundOBB::MoveToWorld: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // BSMultiBoundOBB::Functionfd0af0: GUESS(low)
-// a_cloning, a_object, a_planes, a_pos, a_targetBound, a_transform, SetCenter, center, isAxisAligned: GUESS(low) STANDIN; placeholder names
+// a_cloning, a_object, a_planes, a_pos, a_targetBound, a_transform, isAxisAligned: GUESS(low) STANDIN; placeholder names
+// BSMultiBoundAABB::SetCenter, BSMultiBoundAABB::center: from gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there
 // NiBound, NiCloningProcess, NiFrustumPlanes, NiMatrix3, NiPoint3, NiTransform, BSMultiBound, NiObject, BSMultiBoundAABB, BSMultiBoundAABB::size: from the headers that the exposure line names, labelled there
 #pragma once
 

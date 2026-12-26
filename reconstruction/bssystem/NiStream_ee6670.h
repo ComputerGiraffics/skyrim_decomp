@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; through NiStream_ee3980.h, community headers, symbol tables, sibling source and CrashLogger PDB names; the image's run-time type information).
+// Source exposure: mixed (the pinned image listing; through NiStream_ee3980.h, community headers, symbol tables, sibling source and CrashLogger PDB names).
 // Code origin: this header declares nothing of its own; the stream classes are those of the merged header bssystem/NiStream_ee3980.h, labelled there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiStream: EXE_RTTI; from bssystem/NiStream_ee3980.h, labelled there
-// a_string, GetFirstPos, GetNext, RegisterObjects, RemoveAll, SaveBinary, SaveHeader, SaveObjectSizeTable, SaveTopLevelObjects, SetAt, SetSize, UpdateObjectGroups, Write, WriteValue, count, data, entries, fs, get, i, id, len, length, maxLen, maxLenOut, name, numRTTI, obj, pos, rttiMap, rttiNames, sizeInBytes, startInBytes, startingOffset, str, tell: GUESS(low) STANDIN; placeholder names
+// NiStream: from bssystem/NiStream_ee3980.h, labelled there
+// a_string, GetNext, RemoveAll, SaveBinary, SetSize, WriteValue, count, data, entries, fs, get, i, id, len, length, maxLen, maxLenOut, name, numRTTI, obj, pos, rttiMap, rttiNames, sizeInBytes, startInBytes, startingOffset, str, tell: GUESS(low) STANDIN; placeholder names
+// GetFirstPos, RegisterObjects, SaveHeader, SaveObjectSizeTable, SaveTopLevelObjects, SetAt, UpdateObjectGroups, Write: from bssystem/NiStream_ee3980.h, labelled there
 // PreSaveObjectSizeTable, BSFixedString, NiObject, NiTMapItem, _data, _freeIdx, _size, fixedStrings, groups, objects, objectSizes, oStr, registerMap, _name, NiMalloc, NiTStringPointerMap, GetAt, GetStreamableRTTI, SetAtString, StreamCanSkip, NiFree, NiStream::SaveRTTI: from bssystem/NiStream_ee3980.h, labelled there
 #pragma once
 

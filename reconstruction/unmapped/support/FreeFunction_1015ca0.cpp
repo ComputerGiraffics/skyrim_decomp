@@ -27,7 +27,7 @@ std::uint64_t BSGraphics::Utility::PackVertexData(std::uint32_t auiNumVertices, 
 {
     std::uint64_t uiDesc = 0;
     std::uint32_t uistride[2];
-    std::uint32_t uiPositionsOffset = 0;  // the helper reports an offset for every attribute; the positions stand first, so theirs is not used
+    std::uint32_t uiPositionsOffset = 0;  // The helper reports an offset for every attribute it places; the positions stand first, at offset zero.
     std::uint32_t uiTexCoords0Offset = 0;
     std::uint32_t uiTexCoords1Offset = 0;
     std::uint32_t uiNormalsOffset = 0;

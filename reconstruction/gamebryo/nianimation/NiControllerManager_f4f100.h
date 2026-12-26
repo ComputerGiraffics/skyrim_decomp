@@ -3,14 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiControllerManager::{CreateClone, AddSequencesFromFile, Functionf50b90, Functionf50db0, Functionf50fd0, Functionf511b0, Functionf51390, Functionf51900, Functionf51a60, Functionf52020, Functionf52200}, taken over from pull request 1865 and finished; none of them is from a sibling or community source.
 // NiControllerManager, NiControllerSequence: EXE_RTTI
-// NiTSet, NiTPrimitiveSet, NiTObjectSet, NiTMallocInterface, NiAVObjectPalette, NiTSet::_data, NiTSet::_capacity, NiTSet::_size, GetRTTI, CreateClone, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, ProcessClone, PostLinkObject, AsNiControllerManager, Start, Stop, Update, SetTarget, TargetIsRequiredType, NiControllerSequence::name, AnimState, Deactivate, state, owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTSet, NiTPrimitiveSet, NiTObjectSet, NiTMallocInterface, NiAVObjectPalette, NiTSet::_data, NiTSet::_capacity, NiTSet::_size, GetRTTI, CreateClone, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, NiControllerSequence::ProcessClone, NiControllerManager::ProcessClone, PostLinkObject, AsNiControllerManager, Start, Stop, Update, SetTarget, TargetIsRequiredType, NiControllerSequence::name, AnimState, Deactivate, state, owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sequenceArray, activeSequences, stringMap, listener, cumulative, tempBlendSeqs, objectPalette, kInactive, accumRootName: CRASHLOGGER_PDB(59818@2026.10.24)
-// CopyMembers, AddSequence: SYMBOLS(tesv-2013-map); names permitted by the 2026-11-22 decision in docs/authorizations.md
+// NiControllerManager::CopyMembers, AddSequence: SYMBOLS(tesv-2013-map); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // Key, Value, pNext, pSentinel, pTable, uiSize, uiFree, uiLastFree, SequenceMap::GetAt, SequenceStringMap::GetAt: SYMBOLS(fo4-pdb) STANDIN; names only, permitted by the 2026-11-22 decision in docs/authorizations.md
 // SequenceMap, SequenceStringMap, SequenceMapEntry, table, BSFixedStringCI, BSAnimNoteListener, kEmptyFixedString, kManagerMemoryContext, CreateObjects, AddSequencesFromFile, blendWeight, unk00, unk18, unk34, unk6C, unk90: GUESS(low)
 // Functionf50b90, Functionf50db0, Functionf50fd0, Functionf511b0, Functionf51390, Functionf51900, Functionf51a60, Functionf52020, Functionf52200, Functionf52bc0, Functionf57fc0, Functionf581b0, Functionf58370: GUESS(low)
 // a_cloning, a_easeOutTime, a_name, a_object, a_stream, a_target, a_time, a_transition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_dest, a_destFrame, a_destName, a_destTextKey, a_duration, a_fileName, a_firstName, a_key, a_priority, a_rhs, a_secondName, a_sequence, a_sequences, a_size, a_sourceName, a_storeTargets, a_timeSyncSeq, a_timeSyncSeqName, a_value, a_weight, a_weight1, a_weight2, Allocate, GetSize, RemoveAll, T, TAlloc, clone, cloneSequence, dest, destTextKey, entry, first, found, hash, i, memContext, result, second, sequence, sequences, source, temp, timeSyncSeq: GUESS(low) STANDIN; placeholder names
+// a_dest, a_destFrame, a_destName, a_destTextKey, a_duration, a_fileName, a_firstName, a_key, a_priority, a_rhs, a_secondName, a_sequence, a_sequences, a_size, a_sourceName, a_storeTargets, a_timeSyncSeq, a_timeSyncSeqName, a_value, a_weight, a_weight1, a_weight2, GetSize, RemoveAll, T, TAlloc, clone, cloneSequence, dest, destTextKey, entry, first, found, hash, i, memContext, result, second, sequence, sequences, source, temp, timeSyncSeq: GUESS(low) STANDIN; placeholder names
+// MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
+// NiTArray::GetAt: from gamebryo/nimain/NiNode_ee1330.h, labelled there
 // BSFixedString, BSFixedString::empty, CRC32Calculator, CRC32Calculator::SizeOf64, NiCloningProcess, NiPointer, NiTimeController, NiTNewInterface, NiTObjectArray, NiUpdateData, NiObject, NiObjectNET, NiTimeController::CopyMembers, SetSize, AutoMemContext, Instance, MemoryManager, NiRTTI, NiStream: from the headers that the exposure line names, labelled there
 #pragma once
 
@@ -26,7 +28,7 @@ class NiControllerSequence;
 // The memory context in which the copy of a controller manager is made.
 constexpr std::uint32_t kManagerMemoryContext = 0x3F;
 
-// The key of the sequence map: a pooled string. Keys are compared by their pool pointers.
+// The key of the sequence map: a pooled string. The name is a guess; the code here compares only the pool pointers.
 class BSFixedStringCI : public BSFixedString
 {
 public:
@@ -114,7 +116,7 @@ public:
 };
 static_assert(sizeof(SequenceStringMap) == 0x30, "SequenceStringMap size");
 
-// The object palette that the manager and its sequences share. The slots it adds to its base are not needed here and not declared.
+// guess: the object palette that the manager and its sequences share. The slots it adds to its base are not needed here and not declared.
 class NiAVObjectPalette : public NiObject
 {
 public:

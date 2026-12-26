@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling source; the pinned image listing; through NiStream_ee3980.h, community headers, symbol tables and CrashLogger PDB names; the image's run-time type information).
+// Source exposure: mixed (sibling source; the pinned image listing; through NiStream_ee3980.h, community headers, symbol tables and CrashLogger PDB names).
 // Code origin: adapted from pull request 1814 of this repository by TaylorTurnerIT (commit 858b283ff6, closed unmerged; submitted under CC0-1.0), whose text follows the sibling source named below, and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
