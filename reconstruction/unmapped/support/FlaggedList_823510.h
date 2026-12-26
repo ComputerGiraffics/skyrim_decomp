@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// FlaggedList_823510, FindByFlags, FlaggedItem_823510, GetFromFirst, Unk01 to Unk08, Get09, items, count, allFlags, flags28, unk08, unk14, a_flags, begin, end, ItemPlace_823510, place, item, at, a_at, a_other: GUESS(low) STANDIN
+// FlaggedList_823510, FindByFlags, FlaggedItem_823510, GetFromFirst, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Get09, items, count, allFlags, flags28, unk08, unk14, a_flags, begin, end, ItemPlace_823510, place, item, at, a_at, a_other: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
