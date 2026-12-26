@@ -8,7 +8,7 @@
 // slot, item: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // CurrentInventory: from skyrim/ai/combat/CombatPath.h, labelled there
 // CombatInventory, CombatInventoryItem, CombatEquipment, unk148, IsEquipped: from skyrim/ai/combat/CombatInventory.h, labelled there
-// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
+// NiPointer, _ptr: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
 #include <cstddef>
