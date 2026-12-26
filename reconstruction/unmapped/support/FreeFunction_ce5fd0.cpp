@@ -16,10 +16,9 @@ void Functionce5fd0(Managerce5fd0* manager, void* a_unused1, void* a_unused2, Ha
 
     std::uint8_t* data = static_cast<std::uint8_t*>(handle->userData);
     Headerce5fd0* header = reinterpret_cast<Headerce5fd0*>(data - kHeaderSize);
-    const std::uint32_t size = header->size & kSizeMask;
-    const std::uint32_t units = static_cast<std::uint32_t>((static_cast<std::uint64_t>(size) + 7) / 8);
-    // guess: the size owns the whole eight-byte slot, so the store also clears its unused upper half.
-    header->aligned = size;
+    const std::uint64_t size = header->size & kSizeMask;
+    const std::uint32_t units = static_cast<std::uint32_t>((size + 7) / 8);
+    header->size = size;
     manager->allocatedBytes += size;
     const std::uint32_t index = units - 1;
 

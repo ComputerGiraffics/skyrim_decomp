@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_8_o2.cpp:166
 // Adapted bodies: Functionce5fd0, from src/f4staging/f4blk_141b10000_8_o2.cpp (0x141b18290) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // manager, handle, header, units, index, bucket: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Functionce5fd0, Headerce5fd0, Handlece5fd0, Managerce5fd0, unk0c, unk00, unk250, unk270, unk284, Calleece64a0, Calleece5d20, a_unused1, a_unused2, data, kListCount, kSizeMask, kFreeMarker, kHeaderSize, userData, marker, size, aligned, prev, next, freeLists, overflowList, pendingHead, availableBytes, activeCount, allocatedBytes, freeCount, lastCounter: GUESS(low)
+// Functionce5fd0, Headerce5fd0, Handlece5fd0, Managerce5fd0, unk0c, unk00, unk250, unk270, unk284, Calleece64a0, Calleece5d20, a_unused1, a_unused2, data, kListCount, kSizeMask, kFreeMarker, kHeaderSize, userData, marker, size, prev, next, freeLists, overflowList, pendingHead, availableBytes, activeCount, allocatedBytes, freeCount, lastCounter: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -13,17 +13,14 @@
 // The bytes of a block before the data handed out.
 constexpr std::uint32_t kHeaderSize = 0x10;
 constexpr std::uint32_t kListCount = 66;
+// Keeps the lower half of the size word without its two lowest bits.
 constexpr std::uint32_t kSizeMask = 0xfffffffc;
 constexpr std::uint32_t kFreeMarker = 0xffffffff;
 
 // guess: the header of one block, which is also a node of a ring of free blocks.
 struct Headerce5fd0
 {
-    union
-    {
-        std::uint32_t size;     // 00
-        std::uint64_t aligned;  // 00
-    };
+    std::uint64_t size;  // 00, guess: with two flags in its lowest bits
     Headerce5fd0* prev;  // 08
     Headerce5fd0* next;  // 10
 };

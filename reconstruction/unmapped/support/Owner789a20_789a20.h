@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Character_6a00c0.h and unmapped/leaves/Unk7253c0_7253c0.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Character_6a00c0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_9_o2.cpp:392
@@ -6,9 +6,8 @@
 // ref, actor, process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AsCharacterType: GUESS(low)
 // a_ref, flags, formType, currentProcess, actorFlags, IsDeleted, IsDisabled, IsRefreshPending, a_other, a_actor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Owner789a20, Owner789a20::Function789a20, kCharacterType, kNoValue, kDeletedBit, kDisabledBit, kRefreshBit, unk08, unk14, unk1B, unk100, Unk_01 to Unk_E2, Check99, CheckE3, Function69ff80, Function6e7fc0, a_flag: GUESS(low)
-// Character, Character::Function6a00c0, PlayerCharacter, PlayerCharacter::singleton: from skyrim_shared/actors/Character_6a00c0.h, labelled there
-// Unk7253c0, Unk7253c0::Function7253c0: from unmapped/leaves/Unk7253c0_7253c0.h, labelled there
+// Owner789a20, Owner789a20::Function789a20, kCharacterType, kNoValue, kDeletedBit, kDisabledBit, kRefreshBit, unk08, unk14, unk1B, unk100, Unk_01 to Unk_E2, Check99, CheckE3, Function69ff80, Function6e7fc0, Function6a00c0, Function7253c0, a_flag: GUESS(low)
+// PlayerCharacter, PlayerCharacter::singleton: from skyrim_shared/actors/Character_6a00c0.h, labelled there
 // Actor_789a20, Process_789a20: GUESS(low) STANDIN; partial views of an actor and its process, with only what the code uses
 #pragma once
 
@@ -16,7 +15,6 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/actors/Character_6a00c0.h"
-#include "../leaves/Unk7253c0_7253c0.h"
 
 class Actor_789a20;
 
@@ -24,6 +22,8 @@ struct Process_789a20
 {
     // Not reconstructed here; guess: registers the actor with its process again.
     void Function6e7fc0(Actor_789a20* a_actor);
+    // The unit of 0x7253c0 has it on a placeholder class for the same process; declared again for the class the actor holds.
+    std::uint32_t Function7253c0();  // callee at 0x7253c0
 };
 
 // Slots Unk_01 and up, up to the two used ones, are placeholders that only keep the offsets.
@@ -100,6 +100,10 @@ public:
 
     // Returns whether the refresh bit of the actor flags is set.
     bool IsRefreshPending() const { return (actorFlags >> kRefreshBit) & 1; }
+
+    // The unit of 0x6a00c0 has it on a class without the form type, the flags and the table slots used here; declared again
+    // for this view.
+    bool Function6a00c0();  // callee at 0x6a00c0
 
     // Not reconstructed here; guess: tests the actor against another one.
     bool Function69ff80(PlayerCharacter* a_other);

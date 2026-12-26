@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Character_6a00c0.h and unmapped/leaves/Unk7253c0_7253c0.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/actors/Character_6a00c0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_9_o2.cpp:392
@@ -19,10 +19,9 @@ std::uint32_t Owner789a20::Function789a20(Actor_789a20** a_ref)
     Actor_789a20* actor = ref->AsCharacterType();
     if (actor && static_cast<const void*>(actor) != PlayerCharacter::singleton && actor->currentProcess && !actor->IsDeleted() &&
         !actor->IsDisabled() && !actor->CheckE3() && !actor->Check99(true)) {
-        if (!reinterpret_cast<Character*>(actor)->Function6a00c0() && !actor->Function69ff80(PlayerCharacter::singleton)) {
+        if (!actor->Function6a00c0() && !actor->Function69ff80(PlayerCharacter::singleton)) {
             Process_789a20* process = actor->currentProcess;
-            if (!actor->IsRefreshPending() &&
-                reinterpret_cast<Unk7253c0*>(process)->Function7253c0() == kNoValue) {
+            if (!actor->IsRefreshPending() && process->Function7253c0() == kNoValue) {
                 process->Function6e7fc0(actor);
             }
         }
