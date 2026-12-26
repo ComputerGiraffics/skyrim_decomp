@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d3f65f3e21fe91da71c37deb9a991d1fa014436dc2b78401f7dfa7cad6cc9544.json",
+  "versions": [
+    {
+      "sha256": "d3f65f3e21fe91da71c37deb9a991d1fa014436dc2b78401f7dfa7cad6cc9544",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1b4b50@TESWorldSpace@@QEAAPEAVTESObjectCELL@@HH@Z",
+        "?g_suppressCellCreation_tls_0x5d8@@3EA",
+        "?g_lock31df4d0@@3VBSReadWriteLock@@A",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??1BSReadLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}
