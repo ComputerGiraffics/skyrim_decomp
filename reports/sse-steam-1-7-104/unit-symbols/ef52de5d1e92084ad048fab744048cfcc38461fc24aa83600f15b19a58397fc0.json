@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_GetSystemInfo": {
+      "rva": 24936968,
+      "size": null
+    },
+    "__imp_LoadLibraryW": {
+      "rva": 24936936,
+      "size": null
+    },
+    "__imp_GetProcAddress": {
+      "rva": 24936928,
+      "size": null
+    },
+    "__imp_FreeLibrary": {
+      "rva": 24936912,
+      "size": null
+    },
+    "?DetectHardwareThreads@HkpObj_ab37d0@@QEAAXXZ": {
+      "rva": 11220944,
+      "size": 255
+    },
+    "__chkstk": {
+      "rva": 22708080,
+      "size": null
+    },
+    "?kKernel32Name_ab37d0@@3QB_WB": {
+      "rva": 26998384,
+      "size": null
+    },
+    "?kGetLogProcInfoName_ab37d0@@3QBDB": {
+      "rva": 26999400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_GetSystemInfo",
+        "rva": "0x17c8208",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LoadLibraryW",
+        "rva": "0x17c81e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetProcAddress",
+        "rva": "0x17c81e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_FreeLibrary",
+        "rva": "0x17c81d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DetectHardwareThreads@HkpObj_ab37d0@@QEAAXXZ",
+        "rva": "0xab37d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__chkstk",
+        "rva": "0x15a7f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kKernel32Name_ab37d0@@3QB_WB",
+        "rva": "0x19bf670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetLogProcInfoName_ab37d0@@3QBDB",
+        "rva": "0x19bfa68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

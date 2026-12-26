@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/446167e6e94027fb2f7f322f1ba04b6f9fe22ea8ac884cd099adc9c12e029e34.json",
+  "versions": [
+    {
+      "sha256": "446167e6e94027fb2f7f322f1ba04b6f9fe22ea8ac884cd099adc9c12e029e34",
+      "base": null,
+      "added": [
+        "?GetTriangleIndices@MeshSection_cc94d0@@QEBA_NHAEAH00@Z"
+      ]
+    }
+  ]
+}

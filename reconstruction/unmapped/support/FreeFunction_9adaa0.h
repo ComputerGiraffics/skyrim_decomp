@@ -1,6 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b1e50.cpp:112 resembles Iterator::operator* (found by the origin check only; the body was not opened and nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_f_f4.cpp:86 resembles Iterator::operator++ (found by the origin check only; the body was not opened and nothing was adapted from it; CC0-1.0)
 // Object_9adaa0, Handler_9adaa0, String_9adaa0, HeapAllocator_9adaa0, ArrayBase_9adaa0, EntryList_9adaa0, Table_9adaa0, Entry, Iterator, Teardown_9adaa0, ClearList_9adaa0, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, OnRemove, Clear, ForEach, Functor, FindOccupied, Begin, End, UnregisterFunctor, functor, data, capacity, unk0C, size, handle, value, next, current, end, unk00, freeCount, lastFree, unk10, unk18, entries, unk08, handler, name, list, unk40, table, a_handle, a_value, a_list, a_freeStorage, a_teardown, a_freeEntries, a_functor, a_start, a_end, a_current, a_other, found, cur, it, stop: GUESS(low)
 #pragma once
 

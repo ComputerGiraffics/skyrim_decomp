@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ClearEightTables_39f970@@YAXXZ": {
+      "rva": 3799408,
+      "size": 1118
+    },
+    "?g_table209a3b0@@3V?$BSTScatterTableBase@UKey3a2da0@@UValue3a2da0@@@@A": {
+      "rva": 34186160,
+      "size": null
+    },
+    "?DestroyEntry3a2da0@@YAXAEBUKey3a2da0@@AEBUValue3a2da0@@@Z": {
+      "rva": 3813328,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?EnsureInit@MemoryManager@@QEAAXAEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Free@MemoryManager@@QEAAXPEAX_N@Z": {
+      "rva": 13493920,
+      "size": null
+    },
+    "?g_table209a3e0@@3V?$BSTScatterTableBase@UKey3a2920@@UValue3a2920@@@@A": {
+      "rva": 34186208,
+      "size": null
+    },
+    "?DestroyEntry3a2920@@YAXAEBUKey3a2920@@AEBUValue3a2920@@@Z": {
+      "rva": 3813232,
+      "size": null
+    },
+    "?g_table209a410@@3V?$BSTScatterTableBase@UKey3a29e0@@UValue3a29e0@@@@A": {
+      "rva": 34186256,
+      "size": null
+    },
+    "?DestroyEntry3a29e0@@YAXAEBUKey3a29e0@@AEBUValue3a29e0@@@Z": {
+      "rva": 3813248,
+      "size": null
+    },
+    "?g_table209a440@@3V?$BSTScatterTableBase@UKey3a2aa0@@UValue3a2aa0@@@@A": {
+      "rva": 34186304,
+      "size": null
+    },
+    "?DestroyEntry3a2aa0@@YAXAEBUKey3a2aa0@@AEBUValue3a2aa0@@@Z": {
+      "rva": 3813264,
+      "size": null
+    },
+    "?g_table209a470@@3V?$BSTScatterTableBase@UKey3a2b60@@UValue3a2b60@@@@A": {
+      "rva": 34186352,
+      "size": null
+    },
+    "?DestroyEntry3a2b60@@YAXAEBUKey3a2b60@@AEBUValue3a2b60@@@Z": {
+      "rva": 3813280,
+      "size": null
+    },
+    "?g_table209a4a0@@3V?$BSTScatterTableBase@UKey3a2c20@@UValue3a2c20@@@@A": {
+      "rva": 34186400,
+      "size": null
+    },
+    "?DestroyEntry3a2c20@@YAXAEBUKey3a2c20@@AEBUValue3a2c20@@@Z": {
+      "rva": 3813296,
+      "size": null
+    },
+    "?g_table209a4d0@@3V?$BSTScatterTableBase@UKey3a2ce0@@UValue3a2ce0@@@@A": {
+      "rva": 34186448,
+      "size": null
+    },
+    "?DestroyEntry3a2ce0@@YAXAEBUKey3a2ce0@@AEBUValue3a2ce0@@@Z": {
+      "rva": 3813312,
+      "size": null
+    },
+    "?g_table209a380@@3V?$BSTScatterTableBase@UKey3a2860@@UValue3a2860@@@@A": {
+      "rva": 34186112,
+      "size": null
+    },
+    "?DestroyEntry3a2860@@YAXAEBUKey3a2860@@AEBUValue3a2860@@@Z": {
+      "rva": 3813216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ClearEightTables_39f970@@YAXXZ",
+        "rva": "0x39f970",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table209a3b0@@3V?$BSTScatterTableBase@UKey3a2da0@@UValue3a2da0@@@@A",
+        "rva": "0x209a3b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyEntry3a2da0@@YAXAEBUKey3a2da0@@AEBUValue3a2da0@@@Z",
+        "rva": "0x3a2fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EnsureInit@MemoryManager@@QEAAXAEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@MemoryManager@@QEAAXPEAX_N@Z",
+        "rva": "0xcde6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table209a3e0@@3V?$BSTScatterTableBase@UKey3a2920@@UValue3a2920@@@@A",
+        "rva": "0x209a3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyEntry3a2920@@YAXAEBUKey3a2920@@AEBUValue3a2920@@@Z",
+        "rva": "0x3a2f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table209a410@@3V?$BSTScatterTableBase@UKey3a29e0@@UValue3a29e0@@@@A",
+        "rva": "0x209a410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyEntry3a29e0@@YAXAEBUKey3a29e0@@AEBUValue3a29e0@@@Z",
+        "rva": "0x3a2f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table209a440@@3V?$BSTScatterTableBase@UKey3a2aa0@@UValue3a2aa0@@@@A",
+        "rva": "0x209a440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyEntry3a2aa0@@YAXAEBUKey3a2aa0@@AEBUValue3a2aa0@@@Z",
+        "rva": "0x3a2f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table209a470@@3V?$BSTScatterTableBase@UKey3a2b60@@UValue3a2b60@@@@A",
+        "rva": "0x209a470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyEntry3a2b60@@YAXAEBUKey3a2b60@@AEBUValue3a2b60@@@Z",
+        "rva": "0x3a2fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table209a4a0@@3V?$BSTScatterTableBase@UKey3a2c20@@UValue3a2c20@@@@A",
+        "rva": "0x209a4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyEntry3a2c20@@YAXAEBUKey3a2c20@@AEBUValue3a2c20@@@Z",
+        "rva": "0x3a2fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table209a4d0@@3V?$BSTScatterTableBase@UKey3a2ce0@@UValue3a2ce0@@@@A",
+        "rva": "0x209a4d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyEntry3a2ce0@@YAXAEBUKey3a2ce0@@AEBUValue3a2ce0@@@Z",
+        "rva": "0x3a2fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table209a380@@3V?$BSTScatterTableBase@UKey3a2860@@UValue3a2860@@@@A",
+        "rva": "0x209a380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyEntry3a2860@@YAXAEBUKey3a2860@@AEBUValue3a2860@@@Z",
+        "rva": "0x3a2f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

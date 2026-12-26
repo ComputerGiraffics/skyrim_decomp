@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?_DecompressBC@DirectX@@YAHAEBUImage@1@0@Z": {
+      "rva": 16943472,
+      "size": 973
+    },
+    "?BitsPerPixel@DirectX@@YA_KW4DXGI_FORMAT@@@Z": {
+      "rva": 16908976,
+      "size": null
+    },
+    "?D3DXDecodeBC1@DirectX@@YAXPEAT__m128@@PEBE@Z": {
+      "rva": 16989664,
+      "size": null
+    },
+    "?D3DXDecodeBC2@DirectX@@YAXPEAT__m128@@PEBE@Z": {
+      "rva": 16989680,
+      "size": null
+    },
+    "?D3DXDecodeBC3@DirectX@@YAXPEAT__m128@@PEBE@Z": {
+      "rva": 16990496,
+      "size": null
+    },
+    "?Function1038b70@@YAXPEAMPEB_K@Z": {
+      "rva": 17009520,
+      "size": null
+    },
+    "?Function1038be0@@YAXPEAMPEB_K@Z": {
+      "rva": 17009632,
+      "size": null
+    },
+    "?Decode@Owner1038c50@@SAXPEAMPEBUHalf1039d60@@@Z": {
+      "rva": 17009744,
+      "size": null
+    },
+    "?D3DXDecodeBC5S@DirectX@@YAXPEAT__m128@@PEBE@Z": {
+      "rva": 17009936,
+      "size": null
+    },
+    "?Function1043dd0@@YAXPEAX0@Z": {
+      "rva": 17055184,
+      "size": null
+    },
+    "?Function1043df0@Owner1043df0@@SAXPEAX0@Z": {
+      "rva": 17055216,
+      "size": null
+    },
+    "?D3DXDecodeBC7@DirectX@@YAXPEAT__m128@@PEBE@Z": {
+      "rva": 17055248,
+      "size": null
+    },
+    "?_ConvertScanline@DirectX@@YAXPEAT__m128@@_KW4DXGI_FORMAT@@2I@Z": {
+      "rva": 16974112,
+      "size": null
+    },
+    "?_StoreScanline@DirectX@@YA_NPEAX_KW4DXGI_FORMAT@@PEBT__m128@@1@Z": {
+      "rva": 16966256,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_DecompressBC@DirectX@@YAHAEBUImage@1@0@Z",
+        "rva": "0x1028970",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BitsPerPixel@DirectX@@YA_KW4DXGI_FORMAT@@@Z",
+        "rva": "0x10202b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXDecodeBC1@DirectX@@YAXPEAT__m128@@PEBE@Z",
+        "rva": "0x1033de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXDecodeBC2@DirectX@@YAXPEAT__m128@@PEBE@Z",
+        "rva": "0x1033df0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXDecodeBC3@DirectX@@YAXPEAT__m128@@PEBE@Z",
+        "rva": "0x1034120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1038b70@@YAXPEAMPEB_K@Z",
+        "rva": "0x1038b70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1038be0@@YAXPEAMPEB_K@Z",
+        "rva": "0x1038be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Decode@Owner1038c50@@SAXPEAMPEBUHalf1039d60@@@Z",
+        "rva": "0x1038c50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXDecodeBC5S@DirectX@@YAXPEAT__m128@@PEBE@Z",
+        "rva": "0x1038d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1043dd0@@YAXPEAX0@Z",
+        "rva": "0x1043dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1043df0@Owner1043df0@@SAXPEAX0@Z",
+        "rva": "0x1043df0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXDecodeBC7@DirectX@@YAXPEAT__m128@@PEBE@Z",
+        "rva": "0x1043e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_ConvertScanline@DirectX@@YAXPEAT__m128@@_KW4DXGI_FORMAT@@2I@Z",
+        "rva": "0x1030120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_StoreScanline@DirectX@@YA_NPEAX_KW4DXGI_FORMAT@@PEBT__m128@@1@Z",
+        "rva": "0x102e270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

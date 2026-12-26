@@ -133,7 +133,8 @@ TOOLCHAIN_PIN = 'tools/verifier/pinned.sha256'
 # Pin files of the compilers a match record may name besides the default one: the compiler is the
 # one the unit's recipe pins by cl.exe hash (tools/verifier/toolsets.py), and these are the only
 # other builds the gate accepts. VS2015 Update 2 is the build of the target's Havok objects; Update 1 is
-# admitted for units of recorded libraries, VS2005 for the XAPOBase range (docs/authorizations.md).
+# admitted for units of recorded libraries and Havok code that Update 2 does not match, VS2005 for the
+# XAPOBase range (docs/authorizations.md).
 SECOND_TOOLCHAIN_PINS = ('tools/verifier/pinned/19.00.23918.sha256', 'tools/verifier/pinned/19.00.23506.sha256',
                          'tools/verifier/pinned/14.00.50727.sha256')
 VS2005_PIN = SECOND_TOOLCHAIN_PINS[2]

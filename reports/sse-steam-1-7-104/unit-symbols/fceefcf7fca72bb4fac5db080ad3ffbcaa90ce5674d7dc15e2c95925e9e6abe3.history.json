@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fceefcf7fca72bb4fac5db080ad3ffbcaa90ce5674d7dc15e2c95925e9e6abe3.json",
+  "versions": [
+    {
+      "sha256": "fceefcf7fca72bb4fac5db080ad3ffbcaa90ce5674d7dc15e2c95925e9e6abe3",
+      "base": null,
+      "added": [
+        "?FindContactMgr_b4afa0@@YAPEAVhkpContactMgr@@PEBVhkpWorldObject@@0@Z"
+      ]
+    }
+  ]
+}

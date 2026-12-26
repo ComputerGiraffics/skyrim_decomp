@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "ca29a1af5dce59aed9cf201bb17d7a7d9ed6096f888075cc058c2c2470211f86",
+        "object_sha256": "7a3a421a8bdd99e30b3b13423a5064eb869a88b3308b047c18cc0342fda236fb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiBoundingVolume_f3a140.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "81f1a88b825fcc38049da33863fa974a5bbd3db8",
+    "base_sha": "3c05a287c23158d73cb64069f31d2f7ee29f350c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "9df71263b471352228b9a9022843cb602cf1555d",
+    "head_sha": "d6bf4785f09bf0ea9d4ca9abbb98bda05a272bde",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51943040982,
+    "run_id": 51969440384,
     "rva": "0xf3a2c0",
     "schema": 2,
-    "source_sha256": "dca63cf4f85a778a0cfd4150b1ad21b23eeda3fa3664c6161e88721fc9d49f3c",
+    "source_sha256": "97a2604a678002376908708a3fe3f39c47d0dcdc55f65256ef1a04e4a3d72652",
     "status": "pass",
     "symbols": [
       "?HalfSpaceCapsuleTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "180b8cba0936ce49a5b9cbf5bd90a598e1dfc30c75798c2c56b352bbf9bb13c7",
           "code_sections": 1,
-          "object_sha256": "ca29a1af5dce59aed9cf201bb17d7a7d9ed6096f888075cc058c2c2470211f86"
+          "object_sha256": "7a3a421a8bdd99e30b3b13423a5064eb869a88b3308b047c18cc0342fda236fb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiHalfSpaceBV_f3a140.cpp",
-          "source_revision": "dca63cf4f85a778a0cfd4150b1ad21b23eeda3fa3664c6161e88721fc9d49f3c"
+          "source_revision": "97a2604a678002376908708a3fe3f39c47d0dcdc55f65256ef1a04e4a3d72652"
         },
         "symbol_map_sha256": "1f643d05950c242ce9a280160b0c557049f2287e4256c1a63fb7b60c73b581a7",
         "target": {
@@ -182,7 +182,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiHalfSpaceBV_f3a140.cpp",
-    "digest": "dca63cf4f85a778a0cfd4150b1ad21b23eeda3fa3664c6161e88721fc9d49f3c",
+    "digest": "97a2604a678002376908708a3fe3f39c47d0dcdc55f65256ef1a04e4a3d72652",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiBoundingVolume_f3a140.h",

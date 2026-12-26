@@ -76,6 +76,8 @@ SIBLING/SYMBOLS/CRASHLOGGER_PDB labels and original-vs-adapted headers. An inlin
 `// noexcept:` comment citing a terminate state in the target's exception data and a GUESS(low)
 helper name is evidence-backed, not byte-only (docs/code-rules.md, R38); do not count it. Check any target-instruction
 descriptions, game-derived names in drafts and unsupported claims against the allowed sources.
+A `// Update 1:` line says why a unit is Havok code and how the usual compiler, 19.00.23918, differed. Count it as blocking
+when either statement is false, unsupported or names only a register difference (docs/authorizations.md).
 
 Read every function listed under Coverage. Give each one a status: ok (read, no finding), advisory,
 blocking, or unchanged (allowed only where the list says so: the unit already had it on main and the

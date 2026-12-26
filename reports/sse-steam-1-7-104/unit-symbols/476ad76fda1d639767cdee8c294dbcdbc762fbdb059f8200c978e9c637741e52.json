@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CreateKey@GFxObj_d7ee50@@QEAAPEAU1@PEBDPEAXPEAURefObj_d7ee50@@22@Z": {
+      "rva": 14151248,
+      "size": 306
+    },
+    "?g_globalHeap_d7ee50@@3PEAUGlobalHeap_d7ee50@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??_7KeyDataBase_d7ee50@@6B@": {
+      "rva": 26145680,
+      "size": null
+    },
+    "??_7KeyData_d7ee50@@6B@": {
+      "rva": 27451920,
+      "size": null
+    },
+    "??0GString_d7ee50@@QEAA@XZ": {
+      "rva": 13617616,
+      "size": null
+    },
+    "?Assign@GString_d7ee50@@QEAAXPEBD@Z": {
+      "rva": 13620288,
+      "size": null
+    },
+    "?AddRef@RefObj_d7ee50@@QEAAXXZ": {
+      "rva": 13578720,
+      "size": null
+    },
+    "?Release@RefObj_d7ee50@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    },
+    "?g_keyInterface_d7ee50@@3UKeyInterface_d7ee50@@A": {
+      "rva": 34397576,
+      "size": null
+    },
+    "?Init@GFxObj_d7ee50@@QEAAXPEAUKeyInterface_d7ee50@@PEAUKeyData_d7ee50@@@Z": {
+      "rva": 13658416,
+      "size": null
+    },
+    "?Release@KeyDataBase_d7ee50@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "?Release@RefObj_d7ee50@@QEAAXXZ",
+      "?Release@KeyDataBase_d7ee50@@QEAAXXZ"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CreateKey@GFxObj_d7ee50@@QEAAPEAU1@PEBDPEAXPEAURefObj_d7ee50@@22@Z",
+        "rva": "0xd7ee50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_d7ee50@@3PEAUGlobalHeap_d7ee50@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7KeyDataBase_d7ee50@@6B@",
+        "rva": "0x18ef390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7KeyData_d7ee50@@6B@",
+        "rva": "0x1a2e210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GString_d7ee50@@QEAA@XZ",
+        "rva": "0xcfc9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Assign@GString_d7ee50@@QEAAXPEBD@Z",
+        "rva": "0xcfd440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddRef@RefObj_d7ee50@@QEAAXXZ",
+        "rva": "0xcf31e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@RefObj_d7ee50@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_keyInterface_d7ee50@@3UKeyInterface_d7ee50@@A",
+        "rva": "0x20cdd88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Init@GFxObj_d7ee50@@QEAAXPEAUKeyInterface_d7ee50@@PEAUKeyData_d7ee50@@@Z",
+        "rva": "0xd06930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@KeyDataBase_d7ee50@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

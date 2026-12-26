@@ -343,7 +343,7 @@ Match record, recomputed from the tree:
   hash, compiler and flags. Three other compilers are accepted: a recipe whose `compiler.binary_sha256`
   is the `cl.exe` of `tools/verifier/pinned/19.00.23918.sha256` (VS 2015 Update 2, the build of the
   target's Havok objects) or of `tools/verifier/pinned/19.00.23506.sha256` (Update 1, for units of recorded
-  libraries) or of `tools/verifier/pinned/14.00.50727.sha256` (VS 2005, for the XAPOBase range 0x1000-0x7870;
+  libraries and Havok code that Update 2 does not match) or of `tools/verifier/pinned/14.00.50727.sha256` (VS 2005, for the XAPOBase range 0x1000-0x7870;
   `check.SECOND_TOOLCHAIN_PINS`) binds that pin file as its `toolchain_pin`
   instead, and every host then checks its compiler binaries against that file. Which pin file applies is
   read from the recipe, never chosen by the record; other pin files under `pinned/` (the compiler-build
