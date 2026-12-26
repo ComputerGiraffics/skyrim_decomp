@@ -15,7 +15,7 @@ class CombatBehaviorTreeNodeObject2 : public CombatBehaviorTreeHeapNode
 public:
     // Keeps the arguments until the behavior is built.
     CombatBehaviorTreeNodeObject2(const ARG0& a_arg0, const ARG1& a_arg1) : arg0(a_arg0), arg1(a_arg1) {}
-    ~CombatBehaviorTreeNodeObject2() override;
+    ~CombatBehaviorTreeNodeObject2() override;  // declared only, like the one of CombatBehaviorTreeNodeObject1 in the tree header
 
     ARG0 arg0;  // 28
     ARG1 arg1;
