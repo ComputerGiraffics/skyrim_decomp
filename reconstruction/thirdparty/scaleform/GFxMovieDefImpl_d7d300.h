@@ -134,7 +134,29 @@ class GFxMovieDefImpl_d7d300 : public MovieDefBase_d7d300, public StateBagBase_d
 {
 public:
     GFxMovieDefImpl_d7d300();
-    ~GFxMovieDefImpl_d7d300() override;
+
+    // Detaches bind data under its critical sections, cleans up loader state, and releases owned references.
+    ~GFxMovieDefImpl_d7d300() override
+    {
+        BindData_d7d300* const data = bindData.ptr;
+        EnterCriticalSection(&data->cs48);
+        data->unk78 = nullptr;
+        LeaveCriticalSection(&data->cs48);
+
+        EnterCriticalSection(&data->cs98);
+        data->unk20 = nullptr;
+        LeaveCriticalSection(&data->cs98);
+
+        if ((data->stateFlags & 0xFU) <= 1U) {
+            data->cancelFlag = 1;
+        }
+
+        LoaderState_d7d300* const loader = data->unk18->unk40;
+        {
+            ScopedLock_d7d300 guard(loader->unkE8->unk10);
+            Cleanup_d7d300(loader->unkE8->unk38);
+        }
+    }
 
     // Frees the object through the global Scaleform heap.
     static void operator delete(void* a_ptr)

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TlsGetValue, gMemoryRouterTlsSlot_aca320, MemoryAllocator_aca320, Unk_00, BlockAlloc, BlockFree, MemoryRouter_aca320, unk00, heap, RigidBody_aca320, unk08, world, RagdollInstance_aca320, rigidBodies, AddToWorld, RagdollController_aca320, GetRagdollInstance, unk68, DriverContext_aca320, SyncContext_aca320, GetWorld_aca320, HkbRagdollDriver_aca320, unk10, unk18, unk1C, unk20, ragdollInstance, unk90, ragdollController, unkA0, unkC4, ResetDriver, UpdateRagdoll: GUESS(low)
+// TlsGetValue, gMemoryRouterTlsSlot_aca320, MemoryAllocator_aca320, Unk_00, BlockAlloc, BlockFree, MemoryRouter_aca320, unk00, heap, RigidBody_aca320, unk08, world, RagdollInstance_aca320, rigidBodies, AddToWorld, RagdollController_aca320, GetRagdollInstance, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, DriverContext_aca320, SyncContext_aca320, GetWorld_aca320, HkbRagdollDriver_aca320, unk10, unk18, unk1C, unk20, ragdollInstance, unk90, ragdollController, unkA0, unkC4, ResetDriver, UpdateRagdoll: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -66,7 +66,20 @@ struct RagdollController_aca320
         router->heap->BlockFree(a_ptr, static_cast<std::int32_t>(a_size));
     }
 
-    std::uint8_t unk00[0x70];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
+    std::uint64_t unk50;  // 50
+    std::uint64_t unk58;  // 58
+    std::uint64_t unk60;  // 60
+    std::uint64_t unk68;  // 68
 };
 static_assert(sizeof(RagdollController_aca320) == 0x70, "RagdollController_aca320 size");
 

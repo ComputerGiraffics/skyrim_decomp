@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TlsGetValue, gMonitorTlsIndex_1127720, gTimerBegin_1127720, gTimerEnd_1127720, Allocator_1127720, Unk_00, Unk_01, Unk_02, Unk_03, BufFree, gAllocator_1127720, MonitorEvent_1127720, command, timestamp, unk0C, MonitorStream_1127720, unk00, current, unk10, end, MonitorTimer_1127720, PtrArray_1127720, data, size, capacityAndFlags, SetDataUserDealloc, ClearAndDeallocate, MediatorBase_1127720, CollidableMediator_1127720, unk08, BuildTree, KdTreeJob_1127720, collidables, treeOut, field80, numCollidables, KdTreeBuildJob_1127720, PopNextJob_1127720, ProcessJob: GUESS(low)
+// TlsGetValue, gMonitorTlsIndex_1127720, gTimerBegin_1127720, gTimerEnd_1127720, Allocator_1127720, Unk_00, Unk_01, Unk_02, Unk_03, BufFree, gAllocator_1127720, MonitorEvent_1127720, command, timestamp, unk0C, MonitorStream_1127720, unk00, current, unk10, end, MonitorTimer_1127720, PtrArray_1127720, data, size, capacityAndFlags, SetDataUserDealloc, ClearAndDeallocate, MediatorBase_1127720, CollidableMediator_1127720, unk08, unk18, BuildTree, KdTreeJob_1127720, collidables, treeOut, field80, numCollidables, KdTreeBuildJob_1127720, PopNextJob_1127720, ProcessJob: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -122,7 +122,9 @@ public:
 
     void BuildTree(std::int32_t a_field80, std::int32_t a_count, void* a_treeOut);
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
 };
 
 struct KdTreeJob_1127720

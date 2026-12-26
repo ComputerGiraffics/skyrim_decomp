@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// AddPhantom: CRASHLOGGER_PDB(59818@2026.10.24)
-// HeapAllocator_b56040, unk00, gHeapAllocator_b56040, Phantom_b56040, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, CreateOverlapListener, AddReference, UpdateOverlap, unk08, world, unk18, overlapListener, PhantomArray_b56040, data, size, capacityAndFlags, PushBack, ReservePhantom_b56040, WorldOp_b56040, opType, phantom, HkpWorld_b56040, QueueOperation, AddPhantomToBroadPhase, FirePhantomAdded, ExecutePendingOperations, ExecutePendingBodyOperations, pendingOperationsCount, pendingBodyOperationsCount, criticalOperationsLockCount, criticalOperationsLockCountForPhantoms, blockExecutingPendingOperations, unk101, pendingOperationQueueCount, unk114, phantoms: GUESS(low)
+// HkpWorld_b56040, AddPhantom: CRASHLOGGER_PDB(59818@2026.10.24)
+// HeapAllocator_b56040, unk00, gHeapAllocator_b56040, Phantom_b56040, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, CreateOverlapListener, AddReference, UpdateOverlap, unk08, world, unk18, overlapListener, PhantomArray_b56040, data, size, capacityAndFlags, PushBack, ReservePhantom_b56040, WorldOp_b56040, opType, phantom, QueueOperation, AddPhantomToBroadPhase, FirePhantomAdded, ExecutePendingOperations, ExecutePendingBodyOperations, pendingOperationsCount, pendingBodyOperationsCount, criticalOperationsLockCount, criticalOperationsLockCountForPhantoms, blockExecutingPendingOperations, unk101, pendingOperationQueueCount, unk114, phantoms: GUESS(low)
 #pragma once
 
 #include <cstdint>

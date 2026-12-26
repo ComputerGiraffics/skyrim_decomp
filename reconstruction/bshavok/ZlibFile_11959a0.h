@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// AllocInfo_11959a0, statId, MemoryHeap_11959a0, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, AllocAutoHeap, gGlobalHeap_11959a0, gZlibVersion_11959a0, ZlibAlloc_11959a0, ZlibFree_11959a0, ZStream_11959a0, nextIn, availIn, unk0C, nextOut, availOut, unk1C, unk20, zalloc, zfree, opaque, unk48, unk50, unk54, InflateInit_11959a0, RefCountFile_11959a0, Unk_02, Unk_04, IsValid, Tell, AddRef, Release, refCount, unk0C, ZlibImpl_11959a0, file, zstream, initialPos, logicalPos, backSeek, unk69, errorCode, field70, field74, field78, unk7C, ZlibFile_11959a0, impl: GUESS(low)
+// AllocInfo_11959a0, statId, MemoryHeap_11959a0, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, AllocAutoHeap, gGlobalHeap_11959a0, gZlibVersion_11959a0, ZlibAlloc_11959a0, ZlibFree_11959a0, ZStream_11959a0, nextIn, availIn, unk0C, nextOut, availOut, unk1C, unk20, zalloc, zfree, opaque, unk48, unk50, unk54, InflateInit_11959a0, RefCountFile_11959a0, Unk_02, Unk_04, IsValid, Tell, AddRef, Release, refCount, unk0C, FilePtr_11959a0, ptr, ZlibImpl_11959a0, file, zstream, initialPos, logicalPos, backSeek, unk69, errorCode, field70, field74, field78, unk7C, ZlibFile_11959a0, impl: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -77,6 +77,27 @@ public:
     std::uint32_t unk0C;     // 0C
 };
 
+struct FilePtr_11959a0
+{
+    // Initializes an empty smart file pointer.
+    FilePtr_11959a0() : ptr(nullptr) {}
+
+    // Retains the new file pointer and releases any previously held file.
+    inline FilePtr_11959a0& operator=(RefCountFile_11959a0* a_other)
+    {
+        if (a_other != nullptr) {
+            a_other->AddRef();
+        }
+        if (ptr != nullptr) {
+            ptr->Release();
+        }
+        ptr = a_other;
+        return *this;
+    }
+
+    RefCountFile_11959a0* ptr;  // 00
+};
+
 struct ZlibImpl_11959a0
 {
     // Allocates decompression state on the heap associated with a_owner.
@@ -88,12 +109,8 @@ struct ZlibImpl_11959a0
     }
 
     // Initializes the decompression state and binds the underlying file stream.
-    explicit ZlibImpl_11959a0(RefCountFile_11959a0* a_file) : file(nullptr)
+    explicit ZlibImpl_11959a0(RefCountFile_11959a0* a_file)
     {
-        a_file->AddRef();
-        if (file != nullptr) {
-            file->Release();
-        }
         file = a_file;
         initialPos = a_file->Tell();
         logicalPos = 0;
@@ -118,7 +135,7 @@ struct ZlibImpl_11959a0
         }
     }
 
-    RefCountFile_11959a0* file;            // 00
+    FilePtr_11959a0       file;            // 00
     ZStream_11959a0       zstream;         // 08
     std::int32_t          initialPos;      // 60
     std::int32_t          logicalPos;      // 64

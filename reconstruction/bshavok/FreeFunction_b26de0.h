@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TlsGetValue, gMemoryRouterSlot_b26de0, LifoAllocator_b26de0, unk00, slabSize, cur, end, chunkStart, AllocateFromNewSlab, SlowBlockFree, WorkPair_b26de0, first, second, unk10, LifoWorkPair_b26de0, ptr, count, Push, BuildList_b26de0, ComputeStep_b26de0, FinalizeResult_b26de0, EvalPair_b26de0: GUESS(low)
+// TlsGetValue, gMemoryRouterSlot_b26de0, LifoAllocator_b26de0, unk00, slabSize, cur, end, chunkStart, AllocateFromNewSlab, SlowBlockFree, WorkPair_b26de0, entries, LifoWorkPair_b26de0, ptr, count, Push, BuildList_b26de0, ComputeStep_b26de0, FinalizeResult_b26de0, EvalPair_b26de0: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -24,9 +24,7 @@ struct LifoAllocator_b26de0
 
 struct WorkPair_b26de0
 {
-    void*        first;        // 00
-    void*        second;       // 08
-    std::uint8_t unk10[0x70];  // 10
+    void* entries[16];  // 00
 };
 
 struct LifoWorkPair_b26de0
@@ -49,7 +47,7 @@ struct LifoWorkPair_b26de0
     // Appends one pointer entry to the buffer.
     inline void Push(void* a_elem)
     {
-        reinterpret_cast<void**>(ptr)[count++] = a_elem;
+        ptr->entries[count++] = a_elem;
     }
 
     // Releases the LIFO buffer back to the thread allocator.

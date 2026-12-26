@@ -60,7 +60,7 @@ struct Vec4_b87160
     __m128 quad;  // 00
 };
 
-struct ModifierAtom_b87160
+struct alignas(16) ModifierAtom_b87160
 {
     // Initializes the modifier atom type and byte size.
     ModifierAtom_b87160(std::uint16_t a_type, std::uint16_t a_size)
@@ -76,11 +76,11 @@ struct ModifierAtom_b87160
         return router->heap58->BlockAlloc(static_cast<std::int32_t>(a_size));
     }
 
-    std::uint16_t             type;              // 00
-    std::uint8_t              unk02[0x0E];       // 02
-    alignas(16) std::uint16_t modifierAtomSize;  // 10
-    std::uint8_t              unk12[0x0E];       // 12
-    std::uint32_t             unk20[4];          // 20
+    std::uint16_t type;              // 00
+    std::uint8_t  unk02[0x0E];       // 02
+    std::uint16_t modifierAtomSize;  // 10
+    std::uint8_t  unk12[0x0E];       // 12
+    std::uint32_t unk20[4];          // 20
 };
 static_assert(sizeof(ModifierAtom_b87160) == 0x30, "ModifierAtom_b87160 size");
 

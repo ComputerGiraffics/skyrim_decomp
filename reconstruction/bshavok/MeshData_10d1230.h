@@ -87,6 +87,7 @@ class __declspec(novtable) MeshDataBase_10d1230 : public Base_10d1230
 public:
     // Releases all owned arrays and referenced objects.
     ~MeshDataBase_10d1230() override;
+    virtual void Unk_01() = 0;
 
     RefPtr_10d1230      singleRef;  // 18
     RefPtrArray_10d1230 refArray;   // 20
@@ -96,4 +97,6 @@ public:
 
 class MeshData_10d1230 : public MeshDataBase_10d1230
 {
+public:
+    void Unk_01() override;
 };
