@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2240ab3fec4919a9f285926b50273631f84d642d0c696427b1a53ecaf3c63196.json",
+  "versions": [
+    {
+      "sha256": "2240ab3fec4919a9f285926b50273631f84d642d0c696427b1a53ecaf3c63196",
+      "base": null,
+      "added": [
+        "?Functionbc7900@BSResource@@YA?AW4ErrorCode@1@PEAU?$EntryDBBase@UTraitsbc70d0@@@1@PEAXAEBUID@1@1_N1@Z",
+        "?Functionfcaee0@BSResource@@YA?AW4ErrorCode@1@PEAU?$EntryDBBase@UTraits20b450@@@1@PEAXAEBUID@1@1_N1@Z",
+        "?Acquire@?$EntryDBBase@UTraitsbc70d0@@@BSResource@@QEAA_NAEBUID@2@AEAPEAV?$Entry@UTraitsbc70d0@@@2@_N@Z",
+        "?Functionbc7980@BSResource@@YA?AW4ErrorCode@1@PEAU?$EntryDBBase@UTraitsbc70d0@@@1@PEAXPEAV?$Entry@UTraitsbc70d0@@@1@11@Z",
+        "?Acquire@?$EntryDBBase@UTraits20b450@@@BSResource@@QEAA_NAEBUID@2@AEAPEAV?$Entry@UTraits20b450@@@2@_N@Z",
+        "?Function20b970@BSResource@@YA?AW4ErrorCode@1@PEAU?$EntryDBBase@UTraits20b450@@@1@PEAXPEAV?$Entry@UTraits20b450@@@1@11@Z"
+      ]
+    }
+  ]
+}

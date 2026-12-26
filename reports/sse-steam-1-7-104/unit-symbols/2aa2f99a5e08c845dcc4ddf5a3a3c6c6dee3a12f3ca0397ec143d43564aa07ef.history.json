@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2aa2f99a5e08c845dcc4ddf5a3a3c6c6dee3a12f3ca0397ec143d43564aa07ef.json",
+  "versions": [
+    {
+      "sha256": "2aa2f99a5e08c845dcc4ddf5a3a3c6c6dee3a12f3ca0397ec143d43564aa07ef",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?requireCollisionCallbackUtil@hkpCollisionCallbackUtil@@SAXPEAVhkpWorld@@@Z",
+        "?findWorldExtension@hkpWorld@@QEAAPEAVhkpWorldExtension@@H@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0hkpWorldExtension@@QEAA@H@Z",
+        "??_7hkpCollisionCallbackUtil@@6BhkpWorldExtension@@@",
+        "??_7hkpCollisionCallbackUtil@@6BhkpConstraintListener@@@",
+        "??0hkpEndOfStepCallbackUtil@@QEAA@XZ",
+        "?addWorldExtension@hkpWorld@@QEAAXPEAVhkpWorldExtension@@@Z",
+        "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "??1hkpEndOfStepCallbackUtil@@UEAA@XZ",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "??_7hkpWorldPostSimulationListener@@6B@",
+        "??_7hkBaseObject@@6B@"
+      ]
+    }
+  ]
+}
