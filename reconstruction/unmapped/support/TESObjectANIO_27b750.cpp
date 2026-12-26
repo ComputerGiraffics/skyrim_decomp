@@ -12,7 +12,8 @@
 // Reads the subrecords of an animated object: scripts, editor name, bounds, model and the unload event name.
 bool TESObjectANIO::Load(TESFile* a_mod)
 {
-    if (a_mod->GetFormType() != FormType::AnimatedObject) {
+    // A form type is a byte in the form itself, and is compared as one here.
+    if (static_cast<std::uint8_t>(a_mod->GetFormType()) != static_cast<std::uint8_t>(FormType::AnimatedObject)) {
         return false;
     }
     Function1e6900(*a_mod);

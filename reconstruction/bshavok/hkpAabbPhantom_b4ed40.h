@@ -5,7 +5,7 @@
 // GetMotionState, GetType, CalcAabb, AddOverlappingCollidable, IsOverlappingCollidableAdded, RemoveOverlappingCollidable, EnsureDeterministicOrder, Clone, a_aabb, a_collidable, hkpPhantom, hkpPhantomType: from hkpSimpleShapePhantom_b62b90.h, labelled there
 // aabb, overlappingCollidables, orderDirty: from hkpAabbPhantom_b4ec60.h, labelled there
 // a_collisionFilterInfo: the constructor is declared as in bhkAabbPhantom_1083610.h
-// operator new, a_size: GUESS(low)
+// operator new, a_size: from hkpSimpleShapePhantom_b62740.h, labelled there
 // AllocateHavokObject, hkAabb, hkArray, hkpCollidable, hkMotionState: from the included headers, labelled there
 
 #pragma once

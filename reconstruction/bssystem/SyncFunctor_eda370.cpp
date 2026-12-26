@@ -5,9 +5,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b80000_a_o2.cpp:588
 // 0xeda370 CacheDriveTask_eda0f0::CopyStream
 // CI hash: 0xeda370 ?CopyStream@CacheDriveTask_eda0f0@@QEAA?AW4ErrorCode@BSResource@@AEAUCacheContext_eda0f0@@AEBV?$BSTSmartPointer@VStreamView_eda0f0@@@@AEBVSyncFunctor_eda370@@AEBV?$BSTSmartPointer@VCacheDriveOp_eda0f0@@@@@Z
-// Labels: CacheDriveTask_eda0f0.h.
+// Labels: SyncFunctor_eda370.h.
 // Adapted bodies: CacheDriveTask_eda0f0::CopyStream, adapted from reconstruction/bssystem/CacheDriveTask_eda0f0.cpp of this repository, itself from src/f4staging/f4blk_141b80000_a_o2.cpp (0x141b8a9a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-#include "CacheDriveTask_eda0f0.h"
+#include "SyncFunctor_eda370.h"
 
 // Copies a synchronously read source into the destination in buffer-sized packets, pausing when the drive asks for it.
 BSResource::ErrorCode CacheDriveTask_eda0f0::CopyStream(CacheContext_eda0f0& a_context,

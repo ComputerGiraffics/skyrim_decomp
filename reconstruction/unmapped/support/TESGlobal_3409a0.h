@@ -27,7 +27,7 @@ struct FORM;
 struct FORM_GROUP;
 
 // The kinds of record these units read.
-enum class FormType : std::uint8_t
+enum class FormType : std::uint32_t
 {
     Global = 0x09,
     Grass = 0x25,
