@@ -8,7 +8,7 @@
 
 namespace
 {
-    // A random number between two bounds.
+    // A random number between two bounds. guess: the generator belongs to this step; whether others share it is not known.
     inline float RandomBetween_8f3550(float a_minimum, float a_maximum)
     {
         static Generator_ce4400 generator;

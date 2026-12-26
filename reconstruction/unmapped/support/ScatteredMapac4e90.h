@@ -4,6 +4,7 @@
 // ScatteredMapac4e90, HashedPart, a_key, a_value, kHashFactor, place: GUESS(low) STANDIN
 // findOrInsertKey: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); through the merged bshavok/hkMapBase_b71400.h
 // ScatteredMapac5af0, AddressHash, NumberHash, Pair, kEmptyKey, m_elem, m_numElems, m_hashMod, Resize: from ScatteredMapac5af0.h, labelled there
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/hkmap.cpp:866 (InsertKeyIfAbsent; read through the merged bshavok/hkMapBase_b71400.h) (CC0-1.0)
 #pragma once
 
 #include "ScatteredMapac5af0.h"

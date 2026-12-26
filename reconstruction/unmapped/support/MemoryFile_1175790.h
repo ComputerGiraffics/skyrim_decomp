@@ -25,4 +25,4 @@ public:
     std::uint64_t    unk28;  // 28
     Entry51a9b0*     entry;  // 30
 };
-static_assert(sizeof(MemoryFile_1175790) == 0x38, "the size the deleting destructor gives");
+static_assert(sizeof(MemoryFile_1175790) == 0x38, "the end of the last known member");

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the included header bscore/BSString_10d710.h, which draws on community headers and a sibling name; the public Fallout 4 sibling, named by the origin check only).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: the two compared bodies are original, from the pinned image listing; the string and the array with its iterator and allocator functor are adapted from the merged bscore/BSString_10d710.h and unmapped/support/FreeFunction_12761d0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function125d8d0, Function12766f0, Text_125d8d0, TextPair_125d8d0, TextPair_12766f0, key, shown, Array_125d8d0, AllocatorFunctor_125d8d0, HeapAllocator_125d8d0, Iterator, element, Begin, End, Add, Owner_125d8d0, Owner_12766f0, names: GUESS(low)
 // allocator, data, capacity, unk000, a_text, a_key, a_shown, a_other, a_allocator, a_value, a_self, a_out, index: GUESS(low)

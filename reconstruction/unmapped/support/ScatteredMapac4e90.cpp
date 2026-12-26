@@ -6,7 +6,8 @@
 // CI hash: 0xac4e90 ?findOrInsertKey@?$ScatteredMapac4e90@UAddressHash@@@@QEAA_J_K0@Z
 // 0xac4f50 ScatteredMapac4e90::findOrInsertKey
 // CI hash: 0xac4f50 ?findOrInsertKey@?$ScatteredMapac4e90@UNumberHash@@@@QEAA_J_K0@Z
-// Adapted bodies: findOrInsertKey, from the merged bshavok/hkMapBase_b71400.h, there from momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/hkmap.cpp (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/hkmap.cpp:866 (InsertKeyIfAbsent; read through the merged bshavok/hkMapBase_b71400.h) (CC0-1.0)
+// Adapted bodies: findOrInsertKey, from the merged bshavok/hkMapBase_b71400.h, there from momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/hkmap.cpp:866 (CC0-1.0)
 #include "ScatteredMapac4e90.h"
 
 // Returns the place of the key. A key that is not there yet is stored with the value first; the value of one that is there
