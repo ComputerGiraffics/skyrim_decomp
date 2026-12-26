@@ -114,9 +114,7 @@ MagicTarget* TESObjectREFR::GetMagicTarget()
 // data away releases it.
 void TESObjectREFR::Function2f65b0()
 {
-    // NOTE: original issues a full fence here, although the interlocked exchange below is a full barrier itself; the
-    // aim is presumably that everything written to the data before this point is visible to the thread that takes it
-    _mm_mfence();
+    _mm_mfence();  // ordering: see earlier writes before reading the data pointer
     LOADED_REF_DATA* loaded = loadedData;
     // only the thread that swaps the pointer out gets the data back
     // volatile: the interlocked exchange takes a volatile pointer
