@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (names and declarations from the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; names and declarations from the pinned image listing).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GASValue_d14290, GASObject_d14290, GetMemberRaw, SetMemberFlags, type, flags, InsertMember_d14290, ReleaseValue_d14290: GUESS(low); fetches a member value, updates its flags byte, and writes it back
+// SetMemberFlags: CRASHLOGGER_PDB(59818@2026.10.24)
+// GASValue_d14290, GASObject_d14290, GetMemberRaw, type, flags, InsertMember_d14290, ReleaseValue_d14290: GUESS(low); fetches a member value, updates its flags byte, and writes it back
 #pragma once
 
 #include <cstdint>

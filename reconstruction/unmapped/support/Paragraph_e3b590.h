@@ -1,7 +1,8 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Paragraph_e3b590, TextAllocator_e3b590, AllocateParagraphId, TextBuffer_e3b590, FormatArray_e3b590, NewParagraphId, pFormat, StartIndex, UniqueId, ModCounter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// Scaleform::Render::Text::Paragraph::Paragraph: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
