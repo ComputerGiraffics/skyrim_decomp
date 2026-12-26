@@ -11,9 +11,9 @@
 void hkbBlenderGenerator_b01840::Functionb01840(NodeVisitorb01840* a_visitor)
 {
     a_visitor->Vfunc00(this);
-    const std::int32_t count = unk60._size;
+    const std::int32_t count = children._size;
     for (std::int32_t i = 0; i < count; ++i) {
-        hkbBindable_b01840* const child = static_cast<hkbBindable_b01840**>(unk60._data)[i];
+        hkbBlenderGeneratorChild* const child = children._data[i];
         child->Vfunc03(a_visitor);
     }
 }

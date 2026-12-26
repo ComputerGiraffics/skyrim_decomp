@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkbBlenderGenerator_b01840: GUESS(low) STANDIN; partial view of hkbBlenderGenerator, a class the image's type information names (bshavok/hkbBlenderGenerator.h), which lacks the slots of the class's table after 00 and the callee
-// hkbBindable_b01840: GUESS(low) STANDIN; partial view of hkbBindable, a class the image's type information names (bshavok/hkbNode.h), which lacks the slots of the class's table after 00
+// hkbBlenderGeneratorChild: STANDIN; partial definition of the class main's bshavok/hkbBlenderGenerator.h only declares here; only its table slots up to 03 are declared
 // NodeVisitorb01840, Vfunc00, Vfunc03, Functionb01840, Functionb01df0, Functionb21d20, a_node, a_visitor, a_context, a_arg2, a_arg3, a_arg4, a_worldFromModel, a_referencePose, count, i, child: GUESS(low) STANDIN; roles unknown, table slots numbered in hex
-// Unk_01, Unk_02, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16: GUESS(low); roles unknown, numbered in hex by table slot
-// hkbBlenderGenerator, unk60: from bshavok/hkbBlenderGenerator.h, labelled there; the image's own description of that class calls unk60 its children
+// Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16: GUESS(low); roles unknown, numbered in hex by table slot
+// hkbBlenderGenerator, hkbBlenderGeneratorChild, children: from bshavok/hkbBlenderGenerator.h, labelled there
 // hkbBindable, _data, _size: from bshavok/hkbNode.h and bshavok/hkArray.h, labelled there
 // hkbContext_b01df0, hkQsTransform: from unmapped/support/hkbContext_b01df0.h and bshavok/hkQsTransform.h, labelled there
 #pragma once
@@ -17,7 +17,7 @@
 #include "../../bshavok/hkQsTransform.h"
 #include "hkbContext_b01df0.h"
 
-static_assert(offsetof(hkbBlenderGenerator, unk60) == 0x60, "hkbBlenderGenerator::unk60 offset");
+static_assert(offsetof(hkbBlenderGenerator, children) == 0x60, "hkbBlenderGenerator::children offset");
 
 // guess: something that is shown the nodes of a graph one by one.
 class NodeVisitorb01840
@@ -27,11 +27,9 @@ public:
 };
 
 // A child of a blender generator, with the table slots that its class takes from hkbBindable.
-class hkbBindable_b01840 : public hkbBindable
+class hkbBlenderGeneratorChild : public hkbBindable
 {
 public:
-    virtual void Unk_01();                               // 01
-    virtual void Unk_02();                               // 02
     virtual void Vfunc03(NodeVisitorb01840* a_visitor);  // 03
 };
 
@@ -39,8 +37,6 @@ public:
 class hkbBlenderGenerator_b01840 : public hkbBlenderGenerator
 {
 public:
-    virtual void Unk_01();  // 01
-    virtual void Unk_02();  // 02
     // Calls slot 00 of a_visitor with this node, then slot 03 of every child with a_visitor (guess: a walk of the graph).
     virtual void Functionb01840(NodeVisitorb01840* a_visitor);  // 03, compared: 0xb01840, in unmapped/support/hkbBlenderGenerator_b01840.cpp
     virtual void Unk_04();  // 04
