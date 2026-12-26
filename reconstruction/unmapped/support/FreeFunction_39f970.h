@@ -1,0 +1,52 @@
+// Source exposure: mixed (body shape from the sibling momusdigital/f4_decomp@ac7151ed; the included headers of main, labelled there; the pinned image listing).
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed; the clearing of one table follows BSTScatterTableBase::ClearEachImpl of bsscript/BSTScatterTableBase_9bb380.h.
+// SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140610000_3_o2.cpp:837
+// ClearEightTables_39f970: GUESS(low)
+// ClearTable_39f970, FreeTableEntries_39f970, a_entries, a_table, a_destroy, entry, remaining: GUESS(low); helpers of this file
+#pragma once
+
+#include "bsscript/BSTScatterTableBase_1f3f0.h"
+#include "bsscript/BSTScatterTableBase_1f400.h"
+#include "bsscript/BSTScatterTableBase_1f410.h"
+#include "bsscript/BSTScatterTableBase_1f420.h"
+#include "bsscript/BSTScatterTableBase_1f430.h"
+#include "bsscript/BSTScatterTableBase_1f440.h"
+#include "bsscript/BSTScatterTableBase_1f450.h"
+#include "bsscript/BSTScatterTableBase_1f460.h"
+
+// Gives a block of table entries back to the heap that it came from.
+inline void FreeTableEntries_39f970(void* a_entries)
+{
+    if (g_memoryManagerState != MemoryManagerReady) {
+        g_memoryManager.EnsureInit(g_memoryManagerState);
+    }
+    g_memoryManager.Free(a_entries, false);
+}
+
+// Destroys every used entry of a table, gives the block of entries back and leaves the table without room.
+// BSTScatterTableBase::ClearEachImpl of main is not used: it releases through the table's own ReleaseEntries and returns
+// right after that, whereas here both arms go on to set the two counters.
+template <class Key, class Value>
+inline void ClearTable_39f970(BSTScatterTableBase<Key, Value>& a_table, void (&a_destroy)(const Key& key, const Value& value))
+{
+    auto* entry = a_table.entries;
+    if (entry) {
+        for (std::uint32_t remaining = a_table.capacity; remaining--; ++entry) {
+            if (entry->next) {
+                a_destroy(entry->key, entry->value);
+                entry->next = nullptr;
+            }
+        }
+        FreeTableEntries_39f970(a_table.entries);
+        a_table.entries = nullptr;
+        a_table.capacity = 0;
+    } else {
+        a_table.capacity = 0;
+    }
+    a_table.freeCount = a_table.capacity;
+    a_table.lastFree = a_table.capacity;
+}
+
+// Empties eight global tables; what they hold is not identified.
+void ClearEightTables_39f970();

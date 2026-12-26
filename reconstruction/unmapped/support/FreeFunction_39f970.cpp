@@ -1,0 +1,22 @@
+// Source exposure: mixed (body shape from the sibling momusdigital/f4_decomp@ac7151ed; the headers of main that FreeFunction_39f970.h includes, labelled there; the pinned image listing).
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// 0x39f970 ClearEightTables_39f970
+// CI hash: 0x39f970 ?ClearEightTables_39f970@@YAXXZ
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140610000_3_o2.cpp:837
+// Adapted bodies: ClearEightTables_39f970, from src/f4staging/f4blk_140610000_3_o2.cpp (0x1406136f0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+#include "FreeFunction_39f970.h"
+
+// Empties the eight tables one after the other.
+void ClearEightTables_39f970()
+{
+    ClearTable_39f970(g_table209a3b0, DestroyEntry3a2da0);
+    ClearTable_39f970(g_table209a3e0, DestroyEntry3a2920);
+    ClearTable_39f970(g_table209a410, DestroyEntry3a29e0);
+    ClearTable_39f970(g_table209a440, DestroyEntry3a2aa0);
+    ClearTable_39f970(g_table209a470, DestroyEntry3a2b60);
+    ClearTable_39f970(g_table209a4a0, DestroyEntry3a2c20);
+    ClearTable_39f970(g_table209a4d0, DestroyEntry3a2ce0);
+    ClearTable_39f970(g_table209a380, DestroyEntry3a2860);
+}
