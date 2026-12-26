@@ -16,8 +16,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1646,
-      "matched_bytes": 186490
+      "verified_matches": 1654,
+      "matched_bytes": 194444
     },
     "ariizona": {
       "handle": "ariizona",
@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4327,
-      "matched_bytes": 912162
+      "verified_matches": 4741,
+      "matched_bytes": 1051245
     },
     "brekembe": {
       "handle": "brekembe",
@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1029,
-      "matched_bytes": 133880
+      "verified_matches": 1064,
+      "matched_bytes": 138443
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -88,8 +88,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2266,
-      "matched_bytes": 403206
+      "verified_matches": 2511,
+      "matched_bytes": 543084
     },
     "david581": {
       "handle": "david581",
@@ -163,6 +163,15 @@
       "verified_matches": 90,
       "matched_bytes": 2032
     },
+    "hondasasimo": {
+      "handle": "hondasasimo",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 200
+    },
     "ichxorya": {
       "handle": "ichxorya",
       "false_claims": 0,
@@ -199,6 +208,15 @@
       "verified_matches": 1470,
       "matched_bytes": 170655
     },
+    "patrickjnr": {
+      "handle": "patrickjnr",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 193
+    },
     "paultony7": {
       "handle": "paultony7",
       "false_claims": 0,
@@ -232,8 +250,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 815,
-      "matched_bytes": 18172
+      "verified_matches": 847,
+      "matched_bytes": 21001
     },
     "redwatchwanderer": {
       "handle": "redwatchwanderer",
@@ -268,8 +286,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3086,
-      "matched_bytes": 479512
+      "verified_matches": 3144,
+      "matched_bytes": 513019
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
