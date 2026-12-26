@@ -25,6 +25,8 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
+from check_source_digest import fresh_closure  # noqa: E402
+from digest_v2 import tu_digest  # noqa: E402
 import pr_bot  # noqa: E402
 import prereview  # noqa: E402
 
@@ -270,7 +272,7 @@ class Reviewers:
                                                         for r in rvas}})
 
     def handle(self, argv, input):
-        tool = Path(str(argv[0])).name
+        tool = Path(str(argv[0])).stem.lower()
         self.calls.append(tool)
         if self.codex == 'ok':
             Path(argv[argv.index('--output-last-message') + 1]).write_text(self.text(input.decode()))
@@ -411,7 +413,8 @@ class World:
         tool = Path(names[0]).name
         if tool == 'gh':
             return self.github.handle(names)
-        if tool == 'codex':
+        # On Windows the bot resolves codex on PATH, to codex.exe or codex.CMD.
+        if Path(names[0]).stem.lower() == 'codex':
             return self.reviewers.handle(names, kw.get('input') or b'')
         if tool.startswith('python') and any(n.endswith('bind.py') for n in names):
             return self.bind(names, kw)
@@ -1444,6 +1447,17 @@ class BrokenIncludeTests(Replay):
             self.assertIn('Gone.h', pr_bot.include_rejection(fault, files))
         self.assertIsNone(pr_bot.include_rejection(fault, other))
         self.assertIsNone(pr_bot.include_rejection(ValueError('invalid literal for int()'), includer))
+        self.assertIn('includes do not resolve', pr_bot.include_rejection(fault, includer))
+        refused = ValueError('reconstruction/a/Main.h: __COUNTER__; the translation unit cannot be derived')
+        said = pr_bot.include_rejection(refused, includer)
+        self.assertIn('source cannot be read', said)
+        self.assertNotIn('include', said)
+        # The digest's refusal of a comment that names #include quotes the word; nothing there is unresolved.
+        with self.assertRaises(ValueError) as caught:
+            pr_bot.check_source_digest.quoted_includes(b'// see #include order\n', 'reconstruction/a/Main.h')
+        said = pr_bot.include_rejection(caught.exception, includer)
+        self.assertIn('source cannot be read', said)
+        self.assertIn('Change the file the message names', said)
 
 
 class RejectedHeadTests(Replay):
@@ -2036,6 +2050,55 @@ class OldBaseTests(Replay):
         self.assertEqual(self.w.reviewers.calls, [])
         self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
         self.assertFalse(self.w.state(self.bot, 7).get('done'))
+
+    def ci_compiled(self, digest=None, verdict='pass'):
+        """CI's finished run says it compiled `digest`; without one, exactly what the bot's own tree holds."""
+        self.bot.precheck = lambda *args, **kw: {}
+
+        def host1(number, head, functions, state, *rest):
+            own = tu_digest(self.bot.tree, fresh_closure(self.bot.tree, unit_path(0x1000)))
+            state.set('ci', {'rows': {str(0x1000): {'source_sha256': digest or own}}})
+            return {r: verdict for r in functions}
+        self.bot.host1 = host1
+
+    def test_a_ci_run_of_an_older_main_is_seen_before_the_compare(self):
+        self.ci_compiled('0' * 64)
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual(self.w.compiled, [])
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
+                         [self.old, git(self.w.origin, 'rev-parse', 'main')])
+
+    def test_a_ci_run_of_the_same_source_is_compared_on_the_head_as_it_is(self):
+        self.ci_compiled()
+        self.run_pr()
+        self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+        self.assertEqual(self.branch(), self.old)
+        self.assertTrue(self.merged(7))
+
+    def test_the_compare_does_not_wait_for_an_unfinished_ci_run(self):
+        self.ci_compiled('0' * 64)
+        self.w.ci.runs[self.old][-1]['status'] = 'in_progress'
+        self.run_pr()
+        self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+        self.assertEqual(self.branch(), self.old)
+
+    def test_a_failed_lookup_of_the_ci_run_leaves_the_pr_to_the_normal_course(self):
+        self.ci_compiled('0' * 64)
+        self.bot.latest_hash_run = mock.Mock(side_effect=pr_bot.Stop('gh failed'))
+        self.run_pr()
+        self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+        self.assertEqual(self.branch(), self.old)
+
+    def test_the_compare_goes_on_when_main_cannot_be_merged_or_the_ci_run_has_another_verdict(self):
+        for verdict, merges in (('pass', pr_bot.OLD_BASE_MERGES), ('regressed', 0), ('fail', 0)):
+            with self.subTest(verdict=verdict):
+                self.setUp()
+                self.ci_compiled('0' * 64, verdict)
+                self.w.state(self.bot, 7).set('old_base_merges', [time.time()] * merges)
+                self.run_pr()
+                self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+                self.assertEqual(self.branch(), self.old)
 
     def refresh(self):
         return self.bot.merge_newer_main(self.w.github.view(7), self.w.state(self.bot, 7))
