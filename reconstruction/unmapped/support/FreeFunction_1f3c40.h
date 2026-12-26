@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function1f3c40, FixedStr_1f3c40, FixedStrCI_1f3c40, LookupTable_1f3c40, TableOwner_1f3c40, Request_1f3c40, GetDefaultStr_17eed0, g_suffix_1f3c40, a_req: GUESS(low)
+// Function1f3c40, Function1f3d70, a_path, a_name, FixedStr_1f3c40, FixedStrCI_1f3c40, LookupTable_1f3c40, TableOwner_1f3c40, Request_1f3c40, GetDefaultStr_17eed0, g_suffix_1f3c40, a_req: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -128,3 +128,4 @@ struct Request_1f3c40
 };
 
 void* Function1f3c40(Request_1f3c40* a_req, void*);  // compared: 0x1f3c40
+bool Function1f3d70(const char** a_path, FixedStrCI_1f3c40& a_name);  // compared: 0x1f3d70

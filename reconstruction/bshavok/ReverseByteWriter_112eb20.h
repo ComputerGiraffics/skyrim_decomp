@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ReverseByteWriter_112eb20, unk00, capacity, used, buffer, Flush, PutByte, WriteTaggedOffset: GUESS(low)
+// ReverseByteWriter_112eb20, unk00, capacity, used, buffer, Flush, PutByte, WriteTaggedOffset, WriteTaggedShort, a_byte, a_tag, a_offset, a_value: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -11,6 +11,7 @@ class ReverseByteWriter_112eb20
 public:
     void Flush();
     void WriteTaggedOffset(std::int32_t a_tag, std::int32_t a_offset);
+    void WriteTaggedShort(std::int32_t a_tag, std::int32_t a_value);  // compared: 0x112ea80
 
     // Writes one byte in reverse order and flushes when full.
     inline void PutByte(std::uint8_t a_byte)
