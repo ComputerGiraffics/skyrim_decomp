@@ -2638,6 +2638,9 @@ class PoolTests(WorkDir):
         thread = threading.Thread(target=worker)
         thread.start()
         done.wait(5)
+        real = mock.patch.object(FakeBot, 'reports_present', pr_bot.Bot.reports_present)
+        real.start()  # there are no reports, so the tasks cannot be copied out of the busy tree
+        self.addCleanup(real.stop)
         with mock.patch.object(pr_bot, 'RECORD_TREE_WAIT', 0.05):
             self.assertEqual(bot.retry_records(state), [])  # the worker's run is not disturbed; the retry waits
         self.assertEqual(seen, [])
@@ -2659,6 +2662,39 @@ class PoolTests(WorkDir):
         thread.join()
         self.assertEqual(len(seen), 2)
         self.assertFalse(bot.for_slot(1).tree_lock()._is_owned())
+
+    def test_a_retry_copies_the_tasks_out_of_a_busy_tree_and_does_not_wait_for_it(self):
+        state, head = self.approved(7, 'c', merged=True)
+        report = self.work / 'tree-1/.local/tasks/prbot-7-cccccccc-0/attempts/1/0x10/report.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{}')
+        bot = self.claims_bot().for_slot('maint')
+        seen = []
+        bot.record = lambda pr, st, rvas: (seen.append((bot.tree / report.relative_to(self.work / 'tree-1')).is_file()),
+                                           st.set('recorded', True))
+        held, release = threading.Event(), threading.Event()
+
+        def worker():
+            with bot.for_slot(1).tree_lock():
+                held.set()
+                release.wait(10)
+        thread = threading.Thread(target=worker)
+        thread.start()
+        held.wait(5)
+        try:
+            with mock.patch.object(pr_bot, 'comparator_passed', return_value=True), \
+                    mock.patch.object(FakeBot, 'reports_present', pr_bot.Bot.reports_present), \
+                    mock.patch.object(pr_bot, 'RECORD_TREE_WAIT', 0):
+                with bot.pr_lock(7):  # its own worker is still at it
+                    self.assertEqual(bot.retry_records(self.work / 'state'), [])
+                self.assertFalse(bot.tree.exists())
+                self.assertEqual(bot.retry_records(self.work / 'state'), [7])
+        finally:
+            release.set()
+            thread.join()
+        self.assertEqual(seen, [True])
+        self.assertTrue(report.is_file())
+        self.assertFalse(bot.tree_lock()._is_owned())
 
     def test_a_retry_leaves_a_pr_to_the_worker_that_still_finishes_it(self):
         state, head = self.approved(21, 'a', merged=True)
