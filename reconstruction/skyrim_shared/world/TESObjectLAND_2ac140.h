@@ -1,5 +1,6 @@
-// Source exposure: binary-analysis
+// Source exposure: mixed (binary-analysis; community declarations)
 // Code origin: original; pinned-image observations, inferred ownership
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // TESObjectLAND: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
 // Function2ac140: GUESS(low); provisional member name
