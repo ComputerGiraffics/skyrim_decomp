@@ -1,43 +1,26 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0xd66820 GFxSprite::Functiond66820
+// Source exposure: mixed (community headers, CrashLogger PDB names, Skyrim LE symbol map names and FO3 sibling locations not opened, all through the included GFxSprite_d606c0.h; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; follows the merged GFxSprite_d65ec0.cpp
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+// 0xd66820 GFxSprite_d66820::Functiond66820
 // Adapted bodies: none.
 #include "GFxSprite_d66820.h"
 
-// Replaces subObject, releasing any prior instance first (owning pointer assignment).
-static inline void ResetSubObject(GFxSpriteSubObject*& a_slot, GFxSpriteSubObject* a_fresh)
+// Clears the sprite drawing line style, creating the ShapeDrawing lazily and resetting the shape if needed.
+void GFxSprite_d66820::Functiond66820()
 {
-    if (a_slot != nullptr) {
-        ReleaseSubObject(a_slot);
+    ShapeDrawing* current = drawing.get();
+    if (!current) {
+        current = new (movieRoot->heap) ShapeDrawing;
+        drawing.TakeOver(current);
     }
-    a_slot = a_fresh;
-}
-
-// Allocates and constructs a sub-object using the owner's allocator.
-static inline GFxSpriteSubObject* CreateSubObject(GFxSpriteOwner* a_owner)
-{
-    void* mem = a_owner->alloc->Alloc(0xC0, 0);
-    return mem != nullptr ? ConstructSubObject(mem) : nullptr;
-}
-
-// Ensures the sprite sub-object exists and, when CheckSubObject returns false, sets owner flag 0x400 and notifies it.
-void GFxSprite::Functiond66820()
-{
-    GFxSpriteSubObject* obj = subObject;
-    if (obj == nullptr) {
-        obj = CreateSubObject(owner);
-        ResetSubObject(subObject, obj);
-    }
-
-    if (!CheckSubObject(obj)) {
-        if (subObject == nullptr) {
-            ResetSubObject(subObject, CreateSubObject(owner));
+    if (!SetNoLine_e070c0(current)) {
+        if (!drawing.get()) {
+            drawing.TakeOver(new (movieRoot->heap) ShapeDrawing);
         }
-        owner->flags25E0 |= 0x400u;
-        NotifySubObject();
-        SubObjectCallAE0(subObject, 0);
-        SubObjectCall4F0(subObject);
+        movieRoot->flags25e0 |= GFxMovieRoot::kFlag_400;
+        MarkChangedByScript_d35d50();
+        ResetDrawing_e06ae0(drawing.get(), false);
+        ChangeNoLine_e074f0(drawing.get());
     }
 }

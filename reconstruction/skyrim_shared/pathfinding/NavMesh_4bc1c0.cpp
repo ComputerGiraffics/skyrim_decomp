@@ -9,8 +9,9 @@
 #include "NavMesh_4bc1c0.h"
 
 // Copies the parent cell, the geometry, the links and the obstacle list to another mesh.
-void NavMesh_4bc1c0::Function4bc1c0(BSTSmartPointer<NavMesh>& a_copy) const
+void NavMesh::Function4bc1c0(BSTSmartPointer<NavMesh>& a_copy) const
 {
+    // NOTE: original; every list is copied except doorPortals, matching CopyNavMeshDataTo and the cited sibling body.
     a_copy->parentCell = parentCell;
     vertices.CopyTo(a_copy->vertices);
     triangles.CopyTo(a_copy->triangles);
