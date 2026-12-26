@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xd14290 GASObject_d14290::SetMemberFlags
 // CI hash: 0xd14290 ?SetMemberFlags@GASObject_d14290@@QEAA_NPEAXPEBXE@Z
+// CrashLogger names 0xd14290 SetMemberFlags; kept scoped as GASObject_d14290::SetMemberFlags to avoid colliding with other units.
 #include "GASObject_d14290.h"
 
 // Reads member name via GetMemberRaw, sets its flags byte to newFlags, and stores it back.
