@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers).
-// Code origin: adapted from the cited sibling body and checked against the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; names and a body from the sibling momusdigital/f4_decomp@ac7151ed; thirdparty/scaleform/GHashSetd065d0_d065d0.h and thirdparty/scaleform/GHashSetBase_de8370.h, labelled there).
+// Code origin: Add is adapted from momusdigital/f4_decomp@ac7151ed and checked against the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_6_o2.cpp:1054
 // 0xd05f10 GHashSetd065d0::Add
@@ -34,33 +34,33 @@ void GHashSetd065d0::Add(void* a_memAddress, const std::uint64_t& a_value)
     }
 
     // The place is taken: find a free one for the entry that is there.
-    UPInt freeIndex = index;
+    UPInt blankIndex = index;
     do
     {
-        freeIndex = (freeIndex + 1) & table->sizeMask;
-    } while (GetEntry(freeIndex).nextInChain != kFree);
-    Entry* spare = &GetEntry(freeIndex);
+        blankIndex = (blankIndex + 1) & table->sizeMask;
+    } while (GetEntry(blankIndex).nextInChain != kFree);
+    Entry* spare = &GetEntry(blankIndex);
 
-    const UPInt home = HashOf(place->value) & table->sizeMask;
-    if (home == index)
+    const UPInt naturalIndex = HashOf(place->value) & table->sizeMask;
+    if (naturalIndex == index)
     {
         // Same chain: the new value goes to its front.
         spare->nextInChain = place->nextInChain;
         spare->value = place->value;
         place->value = a_value;
-        place->nextInChain = static_cast<SPInt>(freeIndex);
+        place->nextInChain = static_cast<SPInt>(blankIndex);
     }
     else
     {
         // The entry belongs to another chain: move it and mend that chain.
-        Entry* previous = &GetEntry(home);
+        Entry* previous = &GetEntry(naturalIndex);
         while (previous->nextInChain != static_cast<SPInt>(index))
         {
             previous = &GetEntry(previous->nextInChain);
         }
         spare->nextInChain = place->nextInChain;
         spare->value = place->value;
-        previous->nextInChain = static_cast<SPInt>(freeIndex);
+        previous->nextInChain = static_cast<SPInt>(blankIndex);
         place->value = a_value;
         place->nextInChain = kEnd;
     }

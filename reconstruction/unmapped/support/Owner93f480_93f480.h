@@ -1,10 +1,14 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the array of the included bscore/BSTArray_3aa130.h, which draws on sibling game code, type information and community headers; the storage of the included List6b7650.h; the pointer of the included Reference6b7650.h, from community headers; NiRefObject of the included gamebryo/nimain/NiPointer.h, from community headers and sibling source; names from the 2013 linker map; all labelled there; declarations of skyrim/interface/Inventory3DManager_93ec80.h, named there).
+// Source exposure: mixed (the image's run-time type information; one CrashLogger PDB name; one name from the 2013 linker map; the pinned image listing; declarations of bscore/BSTArray_3aa130.h, unmapped/support/List6b7650.h, unmapped/support/Reference6b7650.h, gamebryo/nimain/NiPointer.h, skyrim/interface/Inventory3DManager_93ec80.h, declarations/TESForm.h, bsscript/GameFunctions_362410.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the append step (Emplace and ConstructItems) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // Owner93f480, LoadedModel93f480: GUESS(low) STANDIN; a small list of models and its elements; the element may be LoadedInventoryModel (skyrim/interface/Inventory3DManager_93ec80.h), which declares no way to make one
-// Form93f480, FormHolder93f480, CreatedForms93f480, g_createdForms219e588: GUESS(low) STANDIN; a form, a pointer to one and the object that is told about it, not yet defined in this repository
+// Form93f480: GUESS(low) STANDIN; partial view of TESForm, whose declaration (declarations/TESForm.h) has neither the form type nor IsCreated
+// FormHolder93f480: GUESS(low) STANDIN; a pointer to a form that announces the form
+// CreatedObjectManager93f480: GUESS(low) STANDIN; partial view of BGSCreatedObjectManager (bsscript/GameFunctions_362410.h); that header cannot be included beside bscore/BSTArray_3aa130.h, as both define BSTArrayHeapAllocator
+// g_createdObjectManager219e588, Function63f540: GUESS(low); named as in bsscript/GameFunctions_362410.h
+// IsCreated: CRASHLOGGER_PDB(59818@2026.10.24)
 // ConstructItems: SYMBOLS(tesv-2013-map)
-// Emplace, IsCreated, AddReference, Hold, kAlchemyItem, formType, form, item, object, node, unk18, unk1C, unk00, a_form, a_item, a_object, a_node, a_unk18, a_unk1C, a_start, a_count, index, model, i: GUESS(low)
+// Emplace, Hold, kAlchemyItem, formType, form, item, object, node, unk18, unk1C, unk00, a_form, a_item, a_object, a_node, a_unk18, a_unk1C, a_start, a_count, index, model, i: GUESS(low)
 // BSTArray, BSTArrayAllocatorFunctor, AddUninitialized, QBuffer, QAllocSize: EXE_RTTI; from bscore/BSTArray_3aa130.h, labelled there
 // SmallStorage6b7650, kNoIndex6b7650: GUESS(low); from unmapped/support/List6b7650.h, labelled there
 // ObjectPointer6b7650: GUESS(low); from unmapped/support/Reference6b7650.h, labelled there
@@ -27,7 +31,7 @@ public:
     // The form type of an alchemy item.
     static constexpr std::uint8_t kAlchemyItem = 46;
 
-    bool IsCreated() const;  // not reconstructed here; guess: the form was made while the game ran
+    bool IsCreated() const;  // callee at 0x1e6010; guess: the form was made while the game ran
 
     std::uint8_t unk00[0x1A];  // 00
     std::uint8_t formType;     // 1A
@@ -35,14 +39,14 @@ public:
 static_assert(offsetof(Form93f480, formType) == 0x1A, "Form93f480::formType offset");
 
 // Not reconstructed here; guess: counts the uses of the forms that were made while the game ran.
-class CreatedForms93f480
+class CreatedObjectManager93f480
 {
 public:
-    void AddReference(Form93f480* a_form);  // callee at 0x63f540
+    void Function63f540(Form93f480* a_form);  // callee at 0x63f540
 };
 
 // Not yet defined in this repository.
-extern CreatedForms93f480* g_createdForms219e588;
+extern CreatedObjectManager93f480* g_createdObjectManager219e588;
 
 // A pointer to a form that tells the created forms about an alchemy item among them.
 class FormHolder93f480
@@ -58,7 +62,7 @@ private:
     static void Hold(Form93f480* a_form)
     {
         if (a_form && a_form->IsCreated() && a_form->formType == Form93f480::kAlchemyItem) {
-            g_createdForms219e588->AddReference(a_form);
+            g_createdObjectManager219e588->Function63f540(a_form);
         }
     }
 };

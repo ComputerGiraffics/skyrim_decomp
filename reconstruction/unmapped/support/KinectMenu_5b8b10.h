@@ -57,6 +57,8 @@ extern BSScaleformManager* g_scaleformManager369b060;
 extern const char g_kinectMovieName[];
 extern const char g_kinectRootPath[];
 
+// Loads the movie of the menu, takes its root object, sets how and where the menu is shown and signs it up for the
+// events of the Kinect.
 inline KinectMenu::KinectMenu()
 {
     // what the bits stand for is not known here
@@ -73,6 +75,7 @@ inline KinectMenu::KinectMenu()
     g_kinectEventManager->eventSource.AddEventSink(this);
 }
 
+// Takes the memory of the menu from the global heap of the movie library.
 inline void* KinectMenu::operator new(std::size_t a_size)
 {
     return GMemory::pGlobalHeap->Alloc(a_size, nullptr);

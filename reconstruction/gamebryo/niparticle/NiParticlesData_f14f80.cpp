@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations and sibling symbol-file names through the included NiParticlesData_f14550.h).
+// Source exposure: mixed (the pinned image listing; declarations of gamebryo/niparticle/NiParticlesData_f14550.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x14e98d0 (reconstruction/bscore/BSTreeNode_14e98d0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiParticlesDataFactory_f14f80::Create, adapted from this project's reconstruction of 0x14e98d0 (reconstruction/bscore/BSTreeNode_14e98d0.cpp).

@@ -1,4 +1,4 @@
-// Source exposure: mixed (local observations, community declarations and 2013 linker map names; declarations of reconstruction/bsscript/BSTScatterTableBase_9bb380.h, labelled there).
+// Source exposure: mixed (the pinned image listing; declarations of bsscript/BSTScatterTableBase_9bb380.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0x9bb380 (reconstruction/bsscript/BSTScatterTableBase_9bb380.cpp).
 // PassTable1561d70, DestroyPassEntry1562020, a_key, a_value: GUESS(low)

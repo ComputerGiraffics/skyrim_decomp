@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the list of the included List6b7650.h over the arrays of the included bscore/BSTArray_3aa130.h, which draw on sibling game code, type information and community headers; NiRefObject and NiPointer of the included gamebryo/nimain/NiPointer.h, from community headers and sibling source; all labelled there).
+// Source exposure: mixed (the image's run-time type information; one name of the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; declarations of unmapped/support/List6b7650.h, bscore/BSTArray_3aa130.h, gamebryo/nimain/NiPointer.h, skyrim/magic/DisguiseEffect_5c5d70.h, skyrim_shared/actors/ActorKnowledge_7c3a80.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the append step (Append and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // DetectionCollector: EXE_RTTI STANDIN; partial view beside the one of skyrim/magic/DisguiseEffect_5c5d70.h, whose array holds plain pointers; the listener base between it and NiRefObject is left out
-// DetectionUpdated: from skyrim/magic/DisguiseEffect_5c5d70.h, labelled there
+// DetectionUpdated: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, which the accepted view of the class has too
 // DetectionCollector::~DetectionCollector: EXE_RTTI
 // Check7c4e70: GUESS(low) STANDIN; partial view of ActorKnowledge (skyrim_shared/actors/ActorKnowledge_7c3a80.h), which that declaration takes
 // Values7c4e70, Flags7c4e70: GUESS(low) STANDIN; what the collector is given and its own word of flags, of which only what the code uses is declared

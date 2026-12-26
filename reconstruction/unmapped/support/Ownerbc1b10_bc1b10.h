@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; names from the 2013 linker map; the array of the included bscore/BSTArray_3aa130.h, which draws on sibling game code, type information and community headers; the pointers of the included Reference6b7650.h and bscore/BSTSmartPointer.h, from community headers; the constant of the included List6b7650.h; all labelled there).
+// Source exposure: mixed (the image's run-time type information; names from the 2013 linker map; the pinned image listing; declarations of bscore/BSTArray_3aa130.h, unmapped/support/List6b7650.h, unmapped/support/Reference6b7650.h, bscore/BSTSmartPointer.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the append step (Add and ConstructItems) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // Ownerbc1b10, FlaggedReferencebc1b10: GUESS(low) STANDIN; a list of counted pointers that carry a flag, and its elements
@@ -37,8 +37,8 @@ private:
     // Replaces the flag by a_flag, which is 0 or 1, and leaves the address alone.
     void SetFlag(std::uintptr_t a_flag) { bits = (bits & ~kFlag) | a_flag; }
 
-    // The reference, or its address with the flag in the lowest bit, as AttachedScript in
-    // bsscript/VirtualMachine_14b0e40.h has it.
+    // The reference, or its address with the flag in the lowest bit; the accepted unit of 0x14b0e40 keeps a flag
+    // in the same way.
     union
     {
         Reference6b7650<CountedObject> reference;  // 00

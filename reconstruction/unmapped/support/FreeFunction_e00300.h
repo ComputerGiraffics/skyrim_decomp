@@ -8,6 +8,7 @@
 // GFxNamedFont, GFxNamedFont::Release, CompareNoCase: from thirdparty/scaleform/GFxNamedFont_d5a280.h, labelled there
 // font, HasFont, kStringSet, kFontSet, kNoComma, a_object, a_other, unk00, unk10, unk38, unk40: GUESS(low); names chosen here: unk names say the place, the others the use
 #pragma once
+#include <cstddef>
 #include <cstdint>
 #include "../../thirdparty/scaleform/GFxNamedFont_d5a280.h"
 

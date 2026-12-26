@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; declarations of reconstruction/gamebryo/nimain/BSPortalGraph_fda140.h, labelled there).
+// Source exposure: mixed (the pinned image listing; declarations of gamebryo/nimain/BSPortalGraph_fda140.h, skyrim/controls/MessageHandler_fdca20.h, gamebryo/nimain/NiTransformData_f70c60.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0xfda140 (reconstruction/gamebryo/nimain/BSPortalGraph_fda140.cpp).
 // 0x4d1fe0 Owner4d1fe0::Function4d1fe0

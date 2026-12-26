@@ -1,9 +1,10 @@
-// Source exposure: mixed (pinned image listing; community source; the reference-counted type of unmapped/support/RefPtr121620.h).
+// Source exposure: mixed (the community source of the adapted body; the pinned image listing; declarations of unmapped/support/RefPtr121620.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x121620 (reconstruction/unmapped/support/RefPtr121620.cpp).
 // Adapted bodies: RefPtr11739e0::Assign, treated as adapted: shaped like NiPointer::operator= (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:78, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RefPtr11739e0: GUESS(low) STANDIN
-// ptr, value08, value10, Assign, a_rhs: GUESS(low)
+// ptr, value08, value10, Assign: GUESS(low)
+// a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name it has in NiPointer::operator= there
 // AddRef, RefObject121620, Release: from unmapped/support/RefPtr121620.h, labelled there
 #pragma once
 
