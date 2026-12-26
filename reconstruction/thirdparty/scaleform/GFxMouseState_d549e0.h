@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // GFxMouseState_d549e0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); GFxMouseState, whose merged view in GFxMovieRoot.h has its members at other places
 // topmost, previousTopmost, buttons, prevButtons, cursorType, flags: CRASHLOGGER_PDB(59818@2026.10.24)
-// position, Point_d549e0, MouseEntry_d549e0, Update, kMoved, kUpdated, kButtonsReleased, kButtonsPressed, x, y, type, unk10, a_entry, newPosition: GUESS(low)
+// position, Point_d549e0, MouseEntry_d549e0, Update, kMoved, kUpdated, kButtonsReleased, kButtonsPressed, x, y, type, unk10, a_x, a_y, a_other, a_entry: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -31,7 +31,8 @@ struct MouseEntry_d549e0
     static constexpr std::uint8_t kButtonsReleased = 0x80;
 
     std::uint32_t type;      // 00
-    Point_d549e0  position;  // 04
+    float         x;         // 04
+    float         y;         // 08
     std::uint16_t buttons;   // 0C, one bit for each button that changed
     std::uint8_t  unk0E;     // 0E
     std::uint8_t  flags;     // 0F

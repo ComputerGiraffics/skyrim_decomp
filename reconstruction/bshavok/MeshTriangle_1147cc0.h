@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// MeshTriangle_1147cc0, MeshVertex_1147cc0, Point_1147cc0, HasVertexAt, position, vertices, x, y, z, a_position: GUESS(low) STANDIN; the function stands in front of the one that removes a triangle from a mesh
+// MeshTriangle_1147cc0, MeshVertex_1147cc0, Point_1147cc0, HasVertexAt, position, vertices, x, y, z, a_position, a_other: GUESS(low) STANDIN; the function stands in front of the one that removes a triangle from a mesh
 #pragma once
 
 #include <cstddef>

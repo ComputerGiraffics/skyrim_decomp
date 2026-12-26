@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkVector4_b06940.h, community declarations and a location in the FO3 sibling).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GetPlaneCut111ffe0, AddLanes3, Broadcast, kSmallestSquare, a_start, a_end, a_plane, a_fraction, slope, height: GUESS(low)
+// GetPlaneCut111ffe0, AddLanes3, Broadcast, a_vector, sum, distance, kSmallestSquare, a_start, a_end, a_plane, a_fraction, slope, height: GUESS(low)
 // hkVector4: from bshavok/hkVector4_b06940.h, labelled there
 #pragma once
 

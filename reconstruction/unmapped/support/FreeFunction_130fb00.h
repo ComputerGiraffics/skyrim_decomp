@@ -33,6 +33,7 @@ struct OptionalFlag_130fb00
         }
     }
 
+    // Clears the value, as the merged OptionalFlag in WebRequest_1353b50.h does.
     ~OptionalFlag_130fb00()
     {
         if (hasValue) {

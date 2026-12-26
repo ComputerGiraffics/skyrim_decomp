@@ -16,10 +16,10 @@ const char* GetActorValueColor992510(ActorValue a_value)
     const float expected = player->valueOwner.GetBaseActorValue(a_value) + player->GetActorValueModifier(ACTOR_VALUE_MODIFIER::kDamage, a_value);
     const float difference = current - expected;
     if (difference < -kTolerance) {
-        return "#FF0000";
+        return g_loweredColor1985338;
     }
     if (difference > kTolerance) {
-        return "#189515";
+        return g_raisedColor1985340;
     }
-    return "#FFFFFF";
+    return g_normalColor1985330;
 }

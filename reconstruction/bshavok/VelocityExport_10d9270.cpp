@@ -11,6 +11,7 @@ void VelocityExport_10d9270::StoreVelocities(const hkArray<RigidBody_10d9270*>& 
 {
     for (std::int32_t i = 0; i < a_bodies._size; i++) {
         const RigidBody_10d9270* body = a_bodies._data[i];
+        // The body holds the distance of its accumulator in bytes, known only at run time, hence the cast.
         Accumulator_10d9270* accumulator = reinterpret_cast<Accumulator_10d9270*>(accumulators + body->solverData);
         accumulator->linearVelocity = body->linearVelocity;
         accumulator->angularVelocity.quad = rotations[body->solverData >> kAccumulatorShift].Rotate(body->angularVelocity.quad);

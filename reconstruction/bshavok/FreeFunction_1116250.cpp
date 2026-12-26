@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_1116250.h"
 
-// Copies one lane to all four.
+// Copies one lane to all four. A plain number that is kept as a vector has the same value in every lane, so the results below are broadcast too.
 template <int Lane>
 inline __m128 Broadcast(const __m128& a_vector)
 {
@@ -36,6 +36,6 @@ hkVector4& GetSegmentSphere1116250(hkVector4& a_sphere, const hkVector4& a_start
     center.quad = _mm_add_ps(center.quad, halfway.quad);  // the point in the middle
     const float length = GetLength3(halfway.quad);
     a_sphere = center;
-    reinterpret_cast<float*>(&a_sphere.quad)[3] = length + a_radius;
+    GetFourthLane(a_sphere) = length + a_radius;
     return a_sphere;
 }

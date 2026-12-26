@@ -6,9 +6,10 @@
 #include <cstring>
 #include "DataObject_dce3b0.h"
 
-// Only this one name is treated differently.
+// Only this one name is treated differently. The comparison needs its characters: with an extern array the function does not match.
 bool DataObject_dce3b0::SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags)
 {
+    // literal: OBSERVED; compared inline
     if (!std::strcmp(a_name.c_str(), "data")) {
         return true;
     }

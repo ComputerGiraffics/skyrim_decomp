@@ -8,10 +8,10 @@
 
 #include "GASValue.h"
 
-// A script object whose member "data" cannot be set from outside.
+// A script object with one member that cannot be set from outside.
 class DataObject_dce3b0 : public GASObject
 {
 public:
-    // Says that it has set "data" but leaves it alone; every other member is set as usual.
+    // Says that it has set that member but leaves it alone; every other member is set as usual.
     bool SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags) override;  // 03, compared: 0xdce3b0
 };

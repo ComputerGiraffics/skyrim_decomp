@@ -19,12 +19,11 @@ void GFxMouseState_d549e0::Update(const MouseEntry_d549e0& a_entry)
     }
 
     // Only a move by whole units counts.
-    if (static_cast<std::int32_t>(a_entry.position.x) != static_cast<std::int32_t>(position.x) ||
-        static_cast<std::int32_t>(a_entry.position.y) != static_cast<std::int32_t>(position.y)) {
+    if (static_cast<std::int32_t>(a_entry.x) != static_cast<std::int32_t>(position.x) ||
+        static_cast<std::int32_t>(a_entry.y) != static_cast<std::int32_t>(position.y)) {
         flags |= kMoved;
     } else {
         flags &= ~kMoved;
     }
-    const Point_d549e0 newPosition(a_entry.position.x, a_entry.position.y);
-    position = newPosition;
+    position = Point_d549e0(a_entry.x, a_entry.y);
 }

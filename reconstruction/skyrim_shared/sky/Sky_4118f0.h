@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sky_4118f0: STANDIN GUESS(low); presumably Sky, whose functions stand around this one and whose members fit; it is a partial view because the merged declarations name another set of members
+// Sky_4118f0: STANDIN GUESS(low); presumably Sky, whose functions stand around this one and whose members fit; it is a partial view because Sky_410cd0.h, which has the other members at the same places, declares an integer at 0x1D8, where this function keeps a float
 // lastWeather, currentWeatherPct, flags, TESWeather: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // KeepTransition, keptWeatherPct, kTransitionKept, a_keep: GUESS(low)
 #pragma once

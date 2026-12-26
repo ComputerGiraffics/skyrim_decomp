@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter_992510: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view of PlayerCharacter with the base that holds the actor values
 // ActorValueOwner, GetActorValue, GetPermanentActorValue, GetBaseActorValue, ActorValue, ACTOR_VALUE_MODIFIER, kDamage, GetActorValueModifier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to what the function needs
-// GetActorValueColor992510, g_player3230778, valueOwner, kTolerance, a_value, a_modifier, current, expected, difference: GUESS(low)
+// GetActorValueColor992510, g_player3230778, g_loweredColor1985338, g_raisedColor1985340, g_normalColor1985330, valueOwner, kTolerance, a_value, a_modifier, current, expected, difference: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -37,6 +37,11 @@ public:
 static_assert(offsetof(PlayerCharacter_992510, valueOwner) == 0xB8, "valueOwner offset");
 
 extern PlayerCharacter_992510* g_player3230778;  // data at 0x3230778
+
+// The three colours, written as the menus take them.
+extern const char g_loweredColor1985338[];  // data at 0x1985338
+extern const char g_raisedColor1985340[];   // data at 0x1985340
+extern const char g_normalColor1985330[];   // data at 0x1985330
 
 // The colour a menu shows a value of the player in: red when something lowers it, green when something raises it,
 // white otherwise. Damage counts as neither.

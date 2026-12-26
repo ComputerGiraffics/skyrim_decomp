@@ -13,7 +13,7 @@ inline __m128 AddLanes3(const __m128& a_vector)
     return _mm_add_ss(_mm_shuffle_ps(a_vector, a_vector, _MM_SHUFFLE(2, 2, 2, 2)), sum);                   // z added to that
 }
 
-// The first lane in all four.
+// The first lane in all four, the way a plain number is kept as a vector.
 inline __m128 Broadcast(const __m128& a_vector)
 {
     return _mm_shuffle_ps(a_vector, a_vector, _MM_SHUFFLE(0, 0, 0, 0));  // the same lane four times

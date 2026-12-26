@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; run-time type information and more through hkMotionState_b4f6a0.h, CrashLogger PDB names, community declarations, the public Fallout 3 sibling decompilation and the public New Vegas sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MotionStateWarp_c02fe0, WarpToPosition, WarpToTransform, SetCenterOfMass, Functionaa4730, a_position, a_transform, a_motionState, a_rotation, a_sweptTransform, a_center, a_kept, rotation, center, kept: GUESS(low); the owners of the functions are not known
+// MotionStateWarp_c02fe0, WarpToPosition, WarpToTransform, SetCenterOfMass, Functionaa4730, a_position, a_transform, a_motionState, a_rotation, a_sweptTransform, a_center, a_kept, rotation, center, kept, swept: GUESS(low); the owners of the functions are not known
 // hkMotionState, hkSweptTransform: from bshavok/hkMotionState_b4f6a0.h, labelled there
 #pragma once
 
