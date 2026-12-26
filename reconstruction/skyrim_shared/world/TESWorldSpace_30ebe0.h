@@ -1,14 +1,14 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers, symbol-tables; sibling decompilation through the included headers; names from the 2013 linker map, FO4 symbol files; and through bscore/AutoMemContext.h, bscore/BSReadWriteLock.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there).
 // Code origin: adapted from pull request 1844 of this repository by TaylorTurnerIT (commit 03081aba3e, closed unmerged; submitted under CC0-1.0) and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: TESWorldSpace::ReleaseCell, BSTHashMap::GetAt, BSTHashMap::Remove, taken over from pull request 1844 and finished; none of them is from a sibling or community source. The sibling resemblances the origin check reports are listed below.
+// Adapted bodies: TESWorldSpace::ReleaseCell, BSTHashMap::GetAt, BSTHashMap::Remove, taken over from pull request 1844 and finished; no body is from a sibling or community source. The sibling resemblances the origin check reports are listed below.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:402 resembles BSTHashMap::Remove (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESWorldSpace, BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::cellMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::ReleaseCell: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // BSTHashMap::GetAt: GUESS(low)
 // BSCRC32, BSCRC32::hashValue, BSTHashMap::Entry, BSTHashMap::Entry::key, BSTHashMap::Entry::value: GUESS(low)
-// BSTHashMap::Remove: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is from pull request 1844, and the sibling has the same one
+// BSTHashMap::Remove: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only: the sibling has it, as the origin check reports; the body is from pull request 1844
 // BSTHashMap::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTHashMap::unk00, BSTHashMap::unk08, BSTHashMap::capacity, BSTHashMap::free, BSTHashMap::good, BSTHashMap::sentinel, BSTHashMap::allocator, BSTHashMap::entries: GUESS(low)
 // TESWorldSpace::unk20, g_worldSpaceLock: GUESS(low)

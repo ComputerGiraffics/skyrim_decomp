@@ -18,6 +18,8 @@
 struct CameraStateData;
 
 // The state that the renderer shares between its parts; only the members that the destructor releases are known here.
+// bsshader/State_101c660.h cannot serve here: it keeps the camera states in a plain record without a destructor, whose
+// typed members its own compared function reads, while this destructor needs the engine's array at that place.
 class State
 {
 public:

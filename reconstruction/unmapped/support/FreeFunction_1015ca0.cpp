@@ -8,8 +8,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_3_o2.cpp:870
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_3_o2.cpp:833
 // Adapted bodies: BSGraphics::Utility::PackVertexData, BSGraphics::Utility::PackVertexData_ProcessAttribute and GetRGBA, from src/f4staging/f4blk_141d20000_3_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// PackVertexData, PackVertexData_ProcessAttribute: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetRGBA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of NiColorA there, here it takes the colour as its first argument
 // ForwardTarget10193C0: from bsshader/BSShaderResourceManager_1582470.h, labelled there
 #include "FreeFunction_1015ca0.h"
+
+#include <cstring>
 
 #include "bsshader/BSShaderResourceManager_1582470.h"
 
@@ -112,12 +116,12 @@ std::uint64_t BSGraphics::Utility::PackVertexData(std::uint32_t auiNumVertices, 
             DirectX::PackedVector::XMConvertFloatToHalfStream(pDst + 3, uistride[0], &apSkinBoneWeights->Alpha_C, sizeof(NiColorA), auiNumVertices);
             // The four bone indices of a vertex, one byte each, are copied at once.
             const std::uint32_t indexStride = uistride[0] >> 2;
-            std::uint32_t* pIndicesDst = reinterpret_cast<std::uint32_t*>(pDst + 4);
-            std::uint32_t* pIndicesSrc = reinterpret_cast<std::uint32_t*>(apSkinBoneIndices);
+            std::uint8_t* pIndicesDst = reinterpret_cast<std::uint8_t*>(pDst + 4);
+            const std::uint8_t* pIndicesSrc = apSkinBoneIndices;
             for (std::uint32_t i = 0; i < auiNumVertices; ++i) {
-                *pIndicesDst = *pIndicesSrc;
-                ++pIndicesSrc;
-                pIndicesDst += indexStride;
+                std::memcpy(pIndicesDst, pIndicesSrc, sizeof(std::uint32_t));
+                pIndicesSrc += sizeof(std::uint32_t);
+                pIndicesDst += indexStride * sizeof(std::uint32_t);
             }
         }
         if (apLandscapeData1 && !((auiDynamicFlags >> 7) & 1)) {

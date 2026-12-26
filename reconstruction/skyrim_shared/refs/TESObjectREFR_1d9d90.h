@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSReadWriteLock.h, bscore/BSTSmallArray_19aa30.h, bscore/MemoryManager.h, bscore/TaskQueueInterface_667b50.h, declarations/NiNode.h, gamebryo/nimain/NiPoint3_edbd10.h, skyrim_shared/forms/TESForm_333dd0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there).
-// Code origin: adapted from pull request 3076 of this repository by dragonhunter056 (commit c1e74067c4, closed unmerged; submitted under CC0-1.0) and finished here, except the order of the owner fallbacks in GetOwner and the body of CanBeMagicTarget, adapted from the FNV sibling as the Adapted bodies line says.
+// Code origin: adapted from pull request 3076 of this repository by dragonhunter056 (commit c1e74067c4, closed unmerged; submitted under CC0-1.0), whose text follows the sibling source named below in the order of the owner fallbacks in GetOwner and in CanBeMagicTarget, and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:49044 (CanBeMagicTarget)
-// Adapted bodies: TESObjectREFR::{sub_1401893D0, Function285360, RefreshLight2e7860, GetMagicTarget, Function2f65b0, Function2f6800, GetOwner, Function300640, GetLockData, Function301b00, Function302a40, Function303590, Function6ac8e0}, taken over from pull request 3076; the order of the owner fallbacks in GetOwner, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115, and CanBeMagicTarget, from the same file, line 49044 (both CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:49044 (CanBeMagicTarget, through pull request 3076)
+// Adapted bodies: TESObjectREFR::{sub_1401893D0, Function285360, RefreshLight2e7860, GetMagicTarget, Function2f65b0, Function2f6800, GetOwner, Function300640, GetLockData, Function301b00, Function302a40, Function303590, Function6ac8e0}, taken over from pull request 3076 and finished; the order of the owner fallbacks in GetOwner (through pull request 3076) is adapted from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115, and CanBeMagicTarget (through pull request 3076) from the same file, line 49044 (both CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operatornew, the class operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_a_f5.cpp:308 resembles TESObjectREFR::As (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSHandleRefObject, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSTSmallArray, NiPoint3, Function6683f0, BaseFormComponent, BSFixedString, NiPointer::get, TESForm, TESObjectCELL, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, TaskObject, TaskQueueInterface, AutoMemContext, value, BSReadWriteLock, BSWriteLockGuard, Instance, MemoryManager, AsNode, NiNode, NiAVObject, NiObject, z, formFlags: from the headers that the exposure line names, labelled there
@@ -99,6 +99,8 @@ namespace MagicSystem { enum class CastingSource : int; }
 extern const std::uint32_t g_nullRefHandle219e55c;
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
+// Smart pointers made from a handle. Both derive from NiPointer<TESObjectREFR> (BSPointerHandleSmartPointer in
+// skyrim_shared/refs/BSPointerHandleLookup.h), so a function that takes a NiPointer<TESObjectREFR>& takes them too.
 using RefPtr17ed00 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 using RefPtr17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
@@ -154,7 +156,7 @@ public:
     virtual void UpdateCollision(NiAVObject* a_object, bool a_arg2, bool a_arg3, std::int32_t a_arg4, bool a_arg5);  // 35
 };
 
-// The queue of work for the main thread.
+// guess: the queue of work that the main thread carries out
 extern TaskQueueInterface* g_taskQueueInterface;
 // Switches the update of a door's collision off.
 extern bool g_disableDoorCollisionUpdate1d9d90;

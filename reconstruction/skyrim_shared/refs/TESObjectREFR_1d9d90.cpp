@@ -1,10 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSReadWriteLock.h, bscore/BSTSmallArray_19aa30.h, bscore/MemoryManager.h, bscore/TaskQueueInterface_667b50.h, declarations/NiNode.h, gamebryo/nimain/NiPoint3_edbd10.h, skyrim_shared/forms/TESForm_333dd0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there).
-// Code origin: adapted from pull request 3076 of this repository by dragonhunter056 (commit c1e74067c4, closed unmerged; submitted under CC0-1.0) and finished here, except the order of the owner fallbacks in GetOwner and the body of CanBeMagicTarget, adapted from the FNV sibling as the Adapted bodies line says.
+// Code origin: adapted from pull request 3076 of this repository by dragonhunter056 (commit c1e74067c4, closed unmerged; submitted under CC0-1.0), whose text follows the sibling source named below in the order of the owner fallbacks in GetOwner and in CanBeMagicTarget, and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Repository drafts: 0x285360, 0x300440 and 0x301580 revise the drafts this repository had for them.
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115 (the order of the owner fallbacks, by way of the repository draft for 0x300440)
-// Adapted bodies: TESObjectREFR::{sub_1401893D0, Function285360, RefreshLight2e7860, GetMagicTarget, Function2f65b0, Function2f6800, GetOwner, Function300640, GetLockData, Function301b00, Function302a40, Function303590, Function6ac8e0}, taken over from pull request 3076; the order of the owner fallbacks in GetOwner, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115, and CanBeMagicTarget, from the same file, line 49044 (both CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115 (the order of the owner fallbacks in GetOwner, through pull request 3076)
+// Adapted bodies: TESObjectREFR::{sub_1401893D0, Function285360, RefreshLight2e7860, GetMagicTarget, Function2f65b0, Function2f6800, GetOwner, Function300640, GetLockData, Function301b00, Function302a40, Function303590, Function6ac8e0}, taken over from pull request 3076 and finished; the order of the owner fallbacks in GetOwner (through pull request 3076) is adapted from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115, and CanBeMagicTarget (through pull request 3076) from the same file, line 49044 (both CC0-1.0); the handle lookup, smart pointer and types are Skyrim's
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1d9d90 TESObjectREFR::sub_1401893D0
 // CI hash: 0x1d9d90 ?sub_1401893D0@TESObjectREFR@@SA_NPEAV1@PEBUBSAnimationGraphEvent@@@Z
@@ -49,7 +48,8 @@ bool TESObjectREFR::sub_1401893D0(TESObjectREFR* a_ref, const BSAnimationGraphEv
             NiAVObject* root = a_ref->Get3D2();
             if (root) {
                 if (IsTaskPoolRequired()) {
-                    // the queue's own unit knows its targets only as task objects
+                    // The queue takes any counted object. Its header, bscore/TaskQueueInterface_667b50.h, only declares the stand-in
+                    // TaskObject for them, which has no base in common with NiAVObject; so the call needs the cast.
                     g_taskQueueInterface->Function6683f0(reinterpret_cast<TaskObject*>(root), nullptr, 0);
                 } else if (a_ref->parentCell) {
                     bhkWorld* world = a_ref->parentCell->GetbhkWorld();
