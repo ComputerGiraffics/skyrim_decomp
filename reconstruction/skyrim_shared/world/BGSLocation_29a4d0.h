@@ -75,27 +75,7 @@ public:
     static bool GetRefMetaData(std::uint32_t a_refID, SpecialRefMetaData* a_data);  // 0x29b0b0
 
     // Whether a reference died and has not been brought back since.
-    static bool IsRefDead(std::uint32_t a_refID)
-    {
-        bool dead = false;
-        SpecialRefMetaData data;
-        if (GetRefMetaData(a_refID, &data) && data.TestFlag(SpecialRefMetaData::kDead)) {
-            TESForm* form = LookupByID(a_refID);
-            if (form) {
-                // The view the form gives of itself as a reference is read-only, so it only tells here that the form is one.
-                NiPointer<TESObjectREFR> ref(form->AsReference2() ? static_cast<TESObjectREFR*>(form) : nullptr);
-                if (ref) {
-                    Actor* actor = ref->AsActor();
-                    if (actor) {
-                        dead = !actor->ShouldReset(g_calendar21a05d0->GetHoursPassed(), false);
-                    }
-                }
-            } else {
-                dead = !TESObjectCELL::isCellReset(g_calendar21a05d0->GetHoursPassed(), data.uiLastSeenTime, true);
-            }
-        }
-        return dead;
-    }
+    static bool IsRefDead(std::uint32_t a_refID);  // compared: 0x29af60
 
     BGSLocation*             parentLoc;               // 48
     TESFaction*              unreportedCrimeFaction;  // 50
