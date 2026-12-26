@@ -8,8 +8,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_3_o2.cpp:870
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_3_o2.cpp:833
 // Adapted bodies: BSGraphics::Utility::PackVertexData, BSGraphics::Utility::PackVertexData_ProcessAttribute and GetRGBA, from src/f4staging/f4blk_141d20000_3_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// PackVertexData, PackVertexData_ProcessAttribute: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetRGBA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of NiColorA there, here it takes the colour as its first argument
 // ForwardTarget10193C0: from bsshader/BSShaderResourceManager_1582470.h, labelled there
 #include "FreeFunction_1015ca0.h"
 
