@@ -83,7 +83,7 @@ extern const char       g_text1b54478[];    // defined in the game, not yet in t
 extern const char       g_text1b54480[];    // defined in the game, not yet in this repository
 extern const char       g_format183e398[];  // defined in the game, not yet in this repository
 
-// The image keeps this flag in the storage of each thread, at offset 600.
+// The image keeps this flag in the storage of each thread, at offset 0x600.
 extern __declspec(thread) bool Script_tls_0x600;
 
 class Script

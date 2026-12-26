@@ -3,14 +3,13 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_7_o2.cpp:704
 // Adapted bodies: SpawnHazard, from src/f4staging/f4blk_140d50000_7_o2.cpp (0x140d57c80) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// MagicTarget, MagicTarget::GetTargetStatsObject: names as in skyrim_shared/magic/MagicTarget.h, labelled there; declared again here, as the reference that getter returns has no parent cell
+// MagicTarget, MagicTarget::GetTargetStatsObject: from skyrim_shared/magic/MagicTarget.h, labelled there; declared again here, as the reference that getter returns has no parent cell
 // MagicTarget::FunctionSlot01: GUESS(low)
 // SpawnHazardEffect_666ed0: GUESS(low) STANDIN; partial view of SpawnHazardEffect (skyrim/magic/SpawnHazardEffect.h), which lacks the members used here; only what the code uses is declared
-// ActiveEffect, EffectSetting, MagicItem, flags, spell, target: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
+// ActiveEffect, GetBaseObject, EffectSetting, MagicItem, flags, spell, target: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
 // TESObjectREFR, TESObjectREFR::data, OBJ_REFR::location, NiPoint3, x, y, z, BSHandleRefObject::GetRefCount, BSPointerHandle, BSPointerHandle::native_handle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetHandle, kNullHandle: from bscore/BSPointerHandleManagerInterface.h, labelled there
 // SpawnData666ed0, Hazard666ed0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, with an address added here
 // TESObjectREFR_666ed0: GUESS(low) STANDIN; partial view of TESObjectREFR (bscore/BSPointerHandleManagerInterface.h), which lacks the parent cell at 60
-// SpawnHazardEffect_666ed0::GetBaseObject: name as in skyrim/magic/ActiveEffect_5bb090.h, labelled there; declared again here over EffectSetting_666ed0
 // EffectSetting_666ed0: GUESS(low) STANDIN; partial view of EffectSetting (skyrim/magic/ActiveEffect_5bb090.h), which lacks the hazard at 70 and its scale at 110
 // SpawnHazard, InheritAndScale, Spawn, spActorCause, hHazard, GetMagnitude: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // parentCell, hazard, hazardScale, cell, impactNormal, forwardVector, actorCause, duration, radius, magnitude, mustSpawn, persistent, ignoreRadiusCheck: GUESS(low); momusdigital/f4_decomp declares no such name in this class

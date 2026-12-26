@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/hkReferencedObjectInlineView.h, labelled there; CommonLibSSE-NG declarations through them).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/hkReferencedObjectInlineView.h, labelled there; CommonLibSSE-NG declarations through it).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Labels: hkbCompiledExpressionSet_b1f8e0.h.

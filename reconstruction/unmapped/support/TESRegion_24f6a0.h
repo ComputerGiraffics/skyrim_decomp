@@ -72,7 +72,7 @@ public:
 
     ListenerNode* listeners;  // 20
     void* unk28;              // 28
-    // guess: the slot holds the form ID until that is resolved to the pointer.
+    // The slot holds the form ID until Function24f6a0 has looked the world space up.
     union
     {
         TESWorldSpace* worldSpace;  // 30

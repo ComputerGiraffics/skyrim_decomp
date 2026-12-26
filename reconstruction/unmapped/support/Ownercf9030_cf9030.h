@@ -30,7 +30,7 @@ public:
     // Calls slot 01 of the visitor with this object and each entry of its child list, in list order, while holding the lock.
     void Functioncf9030(HeapCallbackcf9030* a_visitor);
 
-    std::uint64_t      unk18[14];  // 18, only keeps the offsets
+    std::uint64_t      unk18[14];  // 18, not used here; what it holds is not known
     GList<Ownercf9030> children;   // 88
     GLock              lock;       // 98
 };

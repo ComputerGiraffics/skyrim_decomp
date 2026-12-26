@@ -102,7 +102,7 @@ public:
     // Not reconstructed here; guess: makes each vector unit length.
     static void Functionf059e0(NiPoint3* a_vectors, std::uint32_t a_count, std::uint32_t a_stride);
 
-    std::uint32_t unk68[4];    // 68, only keeps the offset
+    std::uint32_t unk68[4];    // 68, not used here; what it holds is not known
     std::uint16_t* triangles;  // 78
 };
 static_assert(offsetof(NiTriShapeData_f1f0a0, triangles) == 0x78, "triangles offset");

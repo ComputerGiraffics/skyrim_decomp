@@ -5,7 +5,7 @@
 // Adapted bodies: CheckEquipmentChanged, from src/f4staging/f4blk_141100000_5_o2.cpp (0x141105ff0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // GetItem, CanEquip, inventory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner88ccf0, Owner88ccf0::Function88ccf0, changed, found: GUESS(low)
-// Function824770: GUESS(low); as in unmapped/support/FreeFunction_824770.h, where it takes a partial view of this inventory; declared again here over CombatInventory
+// Function824770, a_inventory, a_target: GUESS(low); as in unmapped/support/FreeFunction_824770.h, where it takes a partial view of this inventory; declared again here over CombatInventory
 // slot, item: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // CombatBehaviorThread, CombatBehaviorController, CombatController, controller, combatController, combatInventory, g_currentThread_tls_0x6a0: from skyrim/ai/combat/CombatBehaviorController_86eb80.h, labelled there
 // CombatInventory, CombatEquipment, unk148: from skyrim/ai/combat/CombatInventory_825180.h, labelled there

@@ -6,7 +6,7 @@
 // PathManagerUpdate, GetDistanceToStoppingPoint, GetSpeed, QueryInterface, UpdateAvoidActors, data, size, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // MovementAgentActorAvoider_121df60: GUESS(low) STANDIN; partial view of MovementAgentActorAvoider (skyrim/ai/movement/MovementAgentActorAvoider_121db60.h), a class the image's type information names, which lacks this slot and these members
 // PlannerAgent_121df60: GUESS(low) STANDIN; partial view of PlannerAgent (skyrim/ai/movement/MovementPlannerArbiter_12247c0.h), which has a count at 08; only the virtual table here
-// PathManagerAgent_121df60, Unk_00, Unk_01, Unk_02, AvoidanceParameters_121df60, flags, AvoidActorInfo_121df60, priority, actorID, triggerRepath, Priority_121df60, PathManager_121df60, SpeedQuery_121df60, Registry_121df60, Callee1244e70, UpdateData_121df60, timeDelta, ReturnData_121df60, result, g_enabled20d44d8, g_minSpeed20d4598: GUESS(low)
+// PathManagerAgent_121df60, PathingRequest_121df60, Unk_00, Unk_01, Unk_02, AvoidanceParameters_121df60, flags, AvoidActorInfo_121df60, priority, actorID, triggerRepath, Priority_121df60, PathManager_121df60, SpeedQuery_121df60, Registry_121df60, Callee1244e70, UpdateData_121df60, timeDelta, ReturnData_121df60, result, g_enabled20d44d8, g_minSpeed20d4598: GUESS(low)
 // MovementAgent, movementState, IMovementState, IMovementState::Unk_0B, IMovementState::Unk_13: from skyrim/ai/movement/MovementAgent.h and IMovementState_122cb80.h, labelled there; guess: the actor's length and whether it moves
 // PathingRequest, PathRequestIndexList, GetIndexList: from skyrim_shared/pathfinding/PathingRequest_11cbea0.h, labelled there
 // Obj17b5d50, g_unk3350950, Obj17b7320, g_unk3351000: from unmapped/support/Obj17b5d50.h and Obj17b7320.h, labelled there; BSFixedString: from bscore/BSFixedString.h, labelled there
@@ -29,32 +29,40 @@ extern float g_minSpeed20d4598;
 // A pair of values handed to the avoidance test.
 struct Priority_121df60
 {
-    std::int32_t  unk00;  // 00, only keeps the offsets
-    std::uint32_t unk04;  // 04, only keeps the offsets
+    std::int32_t  unk00;  // 00, not used here; what it holds is not known
+    std::uint32_t unk04;  // 04, not used here; what it holds is not known
 };
 
 // guess: the larger object that begins with the index list which the request's getter hands back; read for its flags.
 struct AvoidanceParameters_121df60 : PathRequestIndexList
 {
-    std::uint64_t unk00;  // 00, only keeps the offsets
-    std::uint64_t unk08;  // 08, only keeps the offsets
-    std::uint64_t unk10;  // 10, only keeps the offsets
+    std::uint64_t unk00;  // 00, not used here; what it holds is not known
+    std::uint64_t unk08;  // 08, not used here; what it holds is not known
+    std::uint64_t unk10;  // 10, not used here; what it holds is not known
     std::uint32_t flags;  // 18
 };
 static_assert(offsetof(AvoidanceParameters_121df60, flags) == 0x18, "flags offset");
 
+// A path request whose getter is declared over the view above; main's index list has no flags.
+class PathingRequest_121df60 : public PathingRequest
+{
+public:
+    // callee at 0x11cbea0, declared only; matched as PathingRequest::GetIndexList in skyrim_shared/pathfinding/PathingRequest_11cbea0.cpp
+    AvoidanceParameters_121df60& GetIndexList();
+};
+
 // One actor to avoid.
 struct AvoidActorInfo_121df60
 {
-    std::uint64_t    unk00;          // 00, only keeps the offsets
-    std::uint64_t    unk08;          // 08, only keeps the offsets
-    std::uint64_t    unk10;          // 10, only keeps the offsets
-    std::uint64_t    unk18;          // 18, only keeps the offsets
-    std::uint32_t    unk20;          // 20, only keeps the offsets
+    std::uint64_t    unk00;          // 00, not used here; what it holds is not known
+    std::uint64_t    unk08;          // 08, not used here; what it holds is not known
+    std::uint64_t    unk10;          // 10, not used here; what it holds is not known
+    std::uint64_t    unk18;          // 18, not used here; what it holds is not known
+    std::uint32_t    unk20;          // 20, not used here; what it holds is not known
     Priority_121df60 priority;       // 24
     std::uint32_t    actorID;        // 2C
-    std::uint64_t    unk30;          // 30, only keeps the offsets
-    std::uint32_t    unk38;          // 38, only keeps the offsets
+    std::uint64_t    unk30;          // 30, not used here; what it holds is not known
+    std::uint32_t    unk38;          // 38, not used here; what it holds is not known
     std::uint8_t     triggerRepath;  // 3C
 };
 static_assert(sizeof(AvoidActorInfo_121df60) == 0x40, "AvoidActorInfo_121df60 size");
@@ -154,14 +162,14 @@ public:
     static bool Callee1244e70(PathRequestIndexList& a_parameters, std::uint32_t a_id, const Priority_121df60& a_priority,
                               std::uint32_t a_otherID, const Priority_121df60& a_otherPriority);
 
-    std::uint64_t           unk28;          // 28, only keeps the offsets
+    std::uint64_t           unk28;          // 28, not used here; what it holds is not known
     std::uint32_t           actorID;        // 30
     Registry_121df60*       registry;       // 38
-    PathingRequest*         request;        // 40
+    PathingRequest_121df60* request;        // 40
     AvoidActorInfo_121df60* data;           // 48
-    std::uint64_t           unk50;          // 50, only keeps the offsets
+    std::uint64_t           unk50;          // 50, not used here; what it holds is not known
     std::uint32_t           size;           // 58
-    std::uint32_t           unk5C;          // 5C, only keeps the offsets
+    std::uint32_t           unk5C;          // 5C, not used here; what it holds is not known
     Priority_121df60        priority;       // 60
     std::int32_t            state;          // 68
 };

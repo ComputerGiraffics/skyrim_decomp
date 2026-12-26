@@ -31,7 +31,7 @@ public:
     // Passes the three arguments to slot 04 of every listener in the list; does nothing when the list is empty.
     void Functionaf3ef0(void* a_context, float a_value, void* a_output);  // compared: 0xaf3ef0
 
-    std::uint64_t            unk00[6];  // 00, only keeps the offsets
+    std::uint64_t            unk00[6];  // 00, not used here; what it holds is not known
     hkArray<Listeneraf3ef0*> unk30;     // 30
 };
 static_assert(offsetof(Owneraf3ef0, unk30) == 0x30, "Owneraf3ef0::unk30 offset");

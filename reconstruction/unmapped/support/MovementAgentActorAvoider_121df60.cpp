@@ -16,7 +16,7 @@ void MovementAgentActorAvoider_121df60::PathManagerUpdate(const UpdateData_121df
 {
     a_result.result = 0;
     if (g_enabled20d44d8 && state == 0) {
-        if (request && (static_cast<AvoidanceParameters_121df60&>(request->GetIndexList()).flags & 3) == 1) {
+        if (request && (request->GetIndexList().flags & 3) == 1) {
             return;
         }
         UpdateAvoidActors(a_data.timeDelta);
