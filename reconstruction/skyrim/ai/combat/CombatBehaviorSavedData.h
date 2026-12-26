@@ -34,8 +34,8 @@
 // AITimeStamp::SaveGame, CombatBehaviorSavedData::Exit, CombatBehaviorSavedData::LoadGame, CombatBehaviorContextCloseMovement::Enter, CombatBehaviorContextCloseMovement::LoadGame, CombatBehaviorContextCloseMovement::Exit, CombatBehaviorFlyingAttack::Enter, CombatBehaviorFlyingAttack::LoadGame, CombatBehaviorFlyingAttack::SaveGame, CombatBehaviorFlyingAttack::Update, CombatBehaviorFlyingAttack::Exit, CombatCasterData::Exit, CombatCasterData::LoadGame, CombatBehaviorContextDodgeThreat::LoadGame, CombatBehaviorContextDodgeThreat::Exit, CombatBehaviorContextFindAttackLocation::LoadGame, CombatBehaviorContextFindAttackLocation::Exit: GUESS(low); named after the node slots that call them
 // CombatBehaviorContextRanged::Enter, CombatBehaviorContextRanged::LoadGame, CombatBehaviorContextRanged::Exit, CombatBehaviorEquipContext::Enter, CombatBehaviorEquipContext::LoadGame, CombatBehaviorEquipContext::Exit: GUESS(low); named after the node slots that call them
 // ConditionalChildSelector, ValueChildSelector, CombatTrackTargetAimController, CombatBehaviorFlyingAttack, CombatProjectileAimController: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
-// CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArray::Clear: GUESS(low)
+// CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTArray::push_back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArrayBase::AppendSlot: GUESS(low)
 // CombatBehaviorContextCloseMovement::Function882350, CombatBehaviorContextCloseMovement::Function882580: GUESS(low)
 // CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorEquipContext::Function88ccf0, CombatBehaviorEquipContext::Function88cde0, CombatBehaviorEquipContext::Function88ce80: GUESS(low)
@@ -301,6 +301,9 @@ public:
     BSTArrayBase();   // callee at 0xce0970
     ~BSTArrayBase();  // callee at 0xce0ca0
 
+    struct IAllocatorFunctor;
+    std::uint32_t AppendSlot(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elementSize);  // callee at 0xce0a20
+
     std::uint32_t size;  // 00
 };
 
@@ -310,6 +313,7 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     T&       operator[](std::uint32_t a_index) { return static_cast<T*>(data)[a_index]; }
     const T& operator[](std::uint32_t a_index) const { return static_cast<const T*>(data)[a_index]; }
+    void     push_back(const T& a_value);
 
     // Gives the storage back and leaves the array empty.
     void Clear()
