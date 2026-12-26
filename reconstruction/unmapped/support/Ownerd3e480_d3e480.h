@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142270000_2_f4.cpp:494
 // Adapted bodies: Ownerd3e480::Ownerd3e480, from src/f4staging/f4blk_142270000_2_f4.cpp (0x1422724c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Ownerd3e480::Ownerd3e480, pLoadStates, Level0Path, Url, Data, FileLen, Done, Succeeded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// RefStartd3e480, Taskd3e480, refCount, taskId, state, a_states, a_level0Path, a_url, kTaskId, states, Holder, a_other, a_taskId: GUESS(low)
+// RefStartd3e480, Taskd3e480, refCount, taskId, state, a_states, a_level0Path, a_url, kTaskId, states, Holder, Unk_01, a_other, a_taskId: GUESS(low)
 // GString, GString::GString: from thirdparty/scaleform/GString.h, labelled there
 // GRefCountImpl, GRefCountImpl::AddRef: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 // GString_d3e480: GUESS(low) STANDIN; partial view of GString (thirdparty/scaleform/GString.h), which lacks the copy constructor
