@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/673b0316b9a7275df325eb5064f01f93669da8a53bca38efd257601ceff632b4.json",
+  "versions": [
+    {
+      "sha256": "673b0316b9a7275df325eb5064f01f93669da8a53bca38efd257601ceff632b4",
+      "base": null,
+      "added": [
+        "?IsOrderedBefore@@YA_NAEBUHandlePair_10dcf30@@0@Z"
+      ]
+    }
+  ]
+}
