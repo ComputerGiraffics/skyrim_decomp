@@ -11,7 +11,7 @@
 // Owner11f6ed0, Function11f6ed0, Object, unknown08, refs, unknown2C, flag88, flag89, ptr, Slot, key, value, next, Set, unknown00, capacity, slots, Walker, current, limit, Visit, output: GUESS(low)
 // Ref: GUESS(low) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); chosen here, and the sibling has the same name
 // Release: GUESS(low) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); chosen here, and the sibling has the same name
-// Cell2db8a0Array, Cell2db8a0Adapter, Append, count, data and the limit of that array: from unmapped/support/TESObjectCELL_2db8a0.h, labelled there
+// Cell2db8a0Array, Cell2db8a0Adapter, Append, count, data: from unmapped/support/TESObjectCELL_2db8a0.h, labelled there
 // set, visit, held, a_other, a_set, a_atEnd, destination, index, entries, found, slot: GUESS(low); names chosen here
 #pragma once
 
