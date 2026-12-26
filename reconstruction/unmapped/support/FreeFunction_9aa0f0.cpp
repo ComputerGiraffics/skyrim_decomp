@@ -7,8 +7,8 @@
 // Adapted bodies: none
 #include "FreeFunction_9aa0f0.h"
 
-// Describes the options of the display page: writes the number, the present value and the default value of each option that
-// this version of the game offers into its row of the list that the movie passed.
+// Describes the options of the display page: writes the number, the present value and the default value of each option
+// except 19 to 22 into its row of the list that the movie passed.
 void RequestDisplayOptions(const FxDelegateArgs& a_arguments)
 {
     GFxValue list = a_arguments[0];
@@ -47,11 +47,10 @@ void RequestDisplayOptions(const FxDelegateArgs& a_arguments)
         rows.SetValue(Normalize(fGrassStartFadeDistance_20793e0.data.f, fGrassMinStartFadeDistance_20793b0.data.f, fGrassMaxStartFadeDistance_20793c8.data.f));
         rows.SetDefault(Normalize(g_defaultValue_18a6e64, fGrassMinStartFadeDistance_20793b0.data.f, fGrassMaxStartFadeDistance_20793c8.data.f));
 
-        // The movie still lists the options 19 to 22, which this version of the game does not offer: 0x9ab260, which applies
-        // a changed option, has no case for these four numbers. The program moves on past their rows and writes nothing into
-        // them; without these steps the options from 23 on would land in the wrong rows. 0x9a8f30, which does the same work
-        // for the gameplay page, passes over the row of option 12 in this way.
-        // guess: the movie leaves a row without a number out of the menu.
+        // The rows of the options 19 to 22 are moved over and their entries fetched, but nothing is written into them; the
+        // steps keep the options from 23 on in their own rows.
+        // guess: this version of the game does not offer these four; 0x9ab260, which applies a changed option, has no case
+        // for their numbers, and the movie leaves a row without a number out of the menu.
         rows.MoveNext();  // kShadowFade
         rows.MoveNext();  // kLightFade
         rows.MoveNext();  // kSpecularityFade

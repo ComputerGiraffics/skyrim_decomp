@@ -5,7 +5,7 @@
 // FxDelegateArgs, GFxValue, GetElement, IsArray, SetMember: from skyrim/interface/FxDelegateArgs_94bb30.h and skyrim/interface/GFxValue_9a8880.h, labelled there
 // SettingT, data, f, b, g_defaultValue_18a6e54: from bsmain/SettingT.h and bsmain/SettingT_c3a80.h, labelled there
 // SubtitleManager, ShowDialogueSubtitles, ShowGeneralSubtitles, g_subtitleManager21a05b0: from skyrim/interface/SendUIMessage_98df90.h, labelled there
-// DisplayOption, kBrightness, kHUDOpacity, kActorFade, kItemFade, kObjectFade, kGrassFade, kShadowFade, kLightFade, kSpecularityFade, kTreeFade, kCrosshair, kDialogueSubtitles, kGeneralSubtitles, kDepthOfField: GUESS(low); named after the options of the display page in the settings movie, which has them in this order
+// DisplayOption, kBrightness, kHUDOpacity, kActorFade, kItemFade, kObjectFade, kGrassFade, kShadowFade, kLightFade, kSpecularityFade, kTreeFade, kCrosshair, kDialogueSubtitles, kGeneralSubtitles, kDepthOfField: GUESS(low); guess: named after the options of the display page in the settings movie, in the order in which that page has them
 // fGamma_20d0340, fHUDOpacity_20bc818, fLODFadeOutMultActors_2077bf8, fLODFadeOutMultItems_2077c10, fLODFadeOutMultObjects_2077c28, fGrassStartFadeDistance_20793e0, bCrosshairEnabled_20bc8c0, fGammaMin_20bc7e8, fGammaMax_20bc800, fActorLODMin_20bc890, fActorLODMax_20bc8a8, fItemLODMin_20bc860, fItemLODMax_20bc878, fObjectLODMin_20bc830, fObjectLODMax_20bc848, fGrassMinStartFadeDistance_20793b0, fGrassMaxStartFadeDistance_20793c8: GUESS(low); each named after the text of the setting's name
 // g_dynamicDOFBlurMultiplier_34364e4: GUESS(low); 0x9ab260 writes it together with the setting of that name
 // g_defaultValue_18a6e50, g_defaultValue_18a6e58, g_defaultValue_18a6e5c, g_defaultValue_18a6e60, g_defaultValue_18a6e64, g_defaultValue_18a6e68, g_defaultValue_18a6e6c, g_defaultValue_18a6e70, g_defaultValue_18a6e74: GUESS(low); default values of the options, named by their addresses
@@ -23,7 +23,7 @@
 
 class INISettingCollection;
 
-// The options of the display page, in the order in which the settings movie lists them. The numbers are the program's.
+// The options of the display page. The numbers are the program's; guess: the order is that of the page in the settings movie.
 enum DisplayOption
 {
     kBrightness = 13,
@@ -78,8 +78,8 @@ extern const char kText_1978594[];
 extern const char kText_1989920[];
 extern const char kText_1989928[];
 
-// The rows of one page of the settings menu. The movie passes a list with one entry for each option it knows; the program
-// goes through the rows from the first to the last and describes the options that it offers.
+// The rows of one page of the settings menu, gone through from the first to the last.
+// guess: the movie passes a list with one entry for each option it knows.
 class OptionRows
 {
 public:
@@ -94,7 +94,8 @@ public:
     // Moves on to the next row and fetches its entry.
     void MoveNext() { list.GetElement(next++, &entry); }
 
-    // Tells the movie the number of the option; 0x9ab260 gets it back when the player changes the option.
+    // Tells the movie the number of the option.
+    // guess: 0x9ab260 gets it back when the player changes the option.
     void SetID(DisplayOption a_id) { Write(kText_1989920, a_id); }
 
     // Tells the movie where the option stands now.
