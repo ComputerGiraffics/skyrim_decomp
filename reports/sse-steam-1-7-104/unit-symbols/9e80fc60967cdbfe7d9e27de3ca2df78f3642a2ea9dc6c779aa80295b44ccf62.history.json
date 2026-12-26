@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e80fc60967cdbfe7d9e27de3ca2df78f3642a2ea9dc6c779aa80295b44ccf62.json",
+  "versions": [
+    {
+      "sha256": "9e80fc60967cdbfe7d9e27de3ca2df78f3642a2ea9dc6c779aa80295b44ccf62",
+      "base": null,
+      "added": [
+        "__xmm@40590000000000004059000000000000",
+        "__real@42c80000",
+        "__real@4034000000000000",
+        "__GSHandlerCheck",
+        "?Functiond93d30@@YAXPEBUCharacter_d93d30@@PEAUDisplayInfo_d93d30@@@Z",
+        "__security_cookie",
+        "?SetIdentity@Matrix2D_d93d30@@QEAAXXZ",
+        "?GetGeomData@Character_d93d30@@QEBAXAEAUGeomData_d93d30@@_N@Z",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

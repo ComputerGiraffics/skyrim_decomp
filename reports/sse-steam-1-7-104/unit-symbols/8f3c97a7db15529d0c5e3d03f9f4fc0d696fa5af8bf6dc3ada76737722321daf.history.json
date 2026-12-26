@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8f3c97a7db15529d0c5e3d03f9f4fc0d696fa5af8bf6dc3ada76737722321daf.json",
+  "versions": [
+    {
+      "sha256": "8f3c97a7db15529d0c5e3d03f9f4fc0d696fa5af8bf6dc3ada76737722321daf",
+      "base": null,
+      "added": [
+        "?IsCollisionEnabled@HkpCollidableCollidableFilter_ba5750@@QEBA?AUBool_ba5750@@AEBUCollidable_ba5750@@0@Z",
+        "?GetNumConstraints@Entity_ba5750@@QEBAHXZ",
+        "?GetConstraint@Entity_ba5750@@QEBAPEAUConstraint_ba5750@@H@Z"
+      ]
+    }
+  ]
+}

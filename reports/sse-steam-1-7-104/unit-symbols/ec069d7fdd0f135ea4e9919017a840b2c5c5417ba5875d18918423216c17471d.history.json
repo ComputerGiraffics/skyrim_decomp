@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ec069d7fdd0f135ea4e9919017a840b2c5c5417ba5875d18918423216c17471d.json",
+  "versions": [
+    {
+      "sha256": "ec069d7fdd0f135ea4e9919017a840b2c5c5417ba5875d18918423216c17471d",
+      "base": null,
+      "added": [
+        "__imp_WideCharToMultiByte",
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "?Function59b480@@YAXXZ",
+        "?g_keyText_59b480@@3QB_WB",
+        "?Set_eb1d20@FixedStringW_59b480@@QEAAXPEB_WI@Z",
+        "?g_scaleformMgr_59b480@@3PEAUScaleformMgr_59b480@@EA",
+        "?Translate_11706c0@ScaleformMgr_59b480@@QEAA_NAEBVFixedStringW_59b480@@AEAV2@@Z",
+        "?Get_eb1be0@FixedStringW_59b480@@QEBAPEB_WXZ",
+        "??$_Emplace_reallocate@AEBQEBD@?$vector@PEBDV?$allocator@PEBD@std@@@std@@QEAAPEAPEBDQEAPEBDAEBQEBD@Z",
+        "?Dispatch_15bb460@@YAXIAEBV?$vector@PEBDV?$allocator@PEBD@std@@@std@@PEAX@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1FixedStringW_59b480@@QEAA@XZ",
+        "??1?$vector@PEBDV?$allocator@PEBD@std@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe618f28b75b91b9ff1bebba82fa9033116cfd93cfdc670a247613c0f9755ecb.json",
+  "versions": [
+    {
+      "sha256": "fe618f28b75b91b9ff1bebba82fa9033116cfd93cfdc670a247613c0f9755ecb",
+      "base": null,
+      "added": [
+        "?MultiplyVector@DenseMatrix_bf7250@@QEBAXAEBUDenseVector_bf7250@@AEAU2@@Z",
+        "?ResizeVector_bf7250@@YAXPEAUDenseVector_bf7250@@H@Z"
+      ]
+    }
+  ]
+}

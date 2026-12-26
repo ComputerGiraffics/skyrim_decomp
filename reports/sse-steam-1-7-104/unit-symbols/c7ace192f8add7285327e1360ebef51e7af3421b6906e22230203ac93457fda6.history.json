@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7ace192f8add7285327e1360ebef51e7af3421b6906e22230203ac93457fda6.json",
+  "versions": [
+    {
+      "sha256": "c7ace192f8add7285327e1360ebef51e7af3421b6906e22230203ac93457fda6",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?Function7d82b0@@YAXPEAUManager_7d82b0@@AEBUHandle_7d82b0@@@Z",
+        "?g_memoryContext_7d82b0_tls_0x768@@3IA",
+        "?DestroyRange@EntryArray_7d82b0@@QEAAXII@Z",
+        "?MoveArrayElements_7d82b0@@YAXPEAIPEAXIIII@Z",
+        "?g_dataHandler_7d82b0@@3PEAUDataHandler_7d82b0@@EA",
+        "?IsLoading@DataHandler_7d82b0@@QEAA_NXZ",
+        "?g_playerHandle_7d82b0@@3UHandle_7d82b0@@A",
+        "?g_uiQueue_7d82b0@@3PEAUUIQueue_7d82b0@@EA",
+        "?QueueUpdate@UIQueue_7d82b0@@QEAAXI_N0@Z",
+        "??1ScopedTlsContext_7d82b0@@QEAA@XZ",
+        "??1SpinLockGuard_7d82b0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

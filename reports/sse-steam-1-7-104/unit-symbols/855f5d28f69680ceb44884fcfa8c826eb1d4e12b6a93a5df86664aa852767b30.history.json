@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/855f5d28f69680ceb44884fcfa8c826eb1d4e12b6a93a5df86664aa852767b30.json",
+  "versions": [
+    {
+      "sha256": "855f5d28f69680ceb44884fcfa8c826eb1d4e12b6a93a5df86664aa852767b30",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0Derived_9804a0@@QEAA@IIIPEAUNiNode_9804a0@@0@Z",
+        "??0Base0_9804a0@@QEAA@XZ",
+        "??_7Derived_9804a0@@6BBase0_9804a0@@@",
+        "??_7Derived_9804a0@@6BBase1_9804a0@@@",
+        "??0Sub0_9804a0@@QEAA@XZ",
+        "??0Sub1_9804a0@@QEAA@XZ",
+        "?g_memMgrGuard_9804a0@@3IA",
+        "?g_memMgrInst_9804a0@@3PAEA",
+        "?MemMgrEnsure_9804a0@@YAXPEAXPEAI@Z",
+        "?MemMgrAlloc_9804a0@@YAPEAXPEAX_KI_N@Z",
+        "??0NiNode_9804a0@@QEAA@G@Z",
+        "?g_graphKey_9804a0@@3PEAXEA",
+        "?AttachGraph@Base0_9804a0@@QEAAXPEAXPEAUNiNode_9804a0@@I@Z",
+        "??1Base0_9804a0@@UEAA@XZ",
+        "??1Base1_9804a0@@UEAA@XZ",
+        "??1Member28_9804a0@@QEAA@XZ",
+        "??1NiPtr_9804a0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1Sub0_9804a0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

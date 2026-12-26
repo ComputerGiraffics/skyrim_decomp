@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function236ef0@@YAPEAUInventoryEntryData_236ef0@@PEAUInventoryChanges_236ef0@@I_N@Z": {
+      "rva": 2322160,
+      "size": 341
+    },
+    "?HasTemporaryFlag@ExtraDataList_236ef0@@QEAA_NXZ": {
+      "rva": 1460288,
+      "size": null
+    },
+    "?NormalizeExtraLists@InventoryEntryData_236ef0@@QEAAXPEAX_N1@Z": {
+      "rva": 2269888,
+      "size": null
+    },
+    "?IsWorn@ExtraDataList_236ef0@@QEAA_N_N0@Z": {
+      "rva": 1459760,
+      "size": null
+    },
+    "?GetBipedObjectForm@BoundObject_236ef0@@QEAAPEAUBipedForm_236ef0@@XZ": {
+      "rva": 1909184,
+      "size": null
+    },
+    "?FillsBipedSlot@BipedForm_236ef0@@QEBA_NI@Z": {
+      "rva": 1909104,
+      "size": null
+    },
+    "??1ScopedTlsContext_236ef0@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "?g_tlsContext_236ef0@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function236ef0@@YAPEAUInventoryEntryData_236ef0@@PEAUInventoryChanges_236ef0@@I_N@Z",
+        "rva": "0x236ef0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasTemporaryFlag@ExtraDataList_236ef0@@QEAA_NXZ",
+        "rva": "0x164840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NormalizeExtraLists@InventoryEntryData_236ef0@@QEAAXPEAX_N1@Z",
+        "rva": "0x22a2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsWorn@ExtraDataList_236ef0@@QEAA_N_N0@Z",
+        "rva": "0x164630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBipedObjectForm@BoundObject_236ef0@@QEAAPEAUBipedForm_236ef0@@XZ",
+        "rva": "0x1d21c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FillsBipedSlot@BipedForm_236ef0@@QEBA_NI@Z",
+        "rva": "0x1d2170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScopedTlsContext_236ef0@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tlsContext_236ef0@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

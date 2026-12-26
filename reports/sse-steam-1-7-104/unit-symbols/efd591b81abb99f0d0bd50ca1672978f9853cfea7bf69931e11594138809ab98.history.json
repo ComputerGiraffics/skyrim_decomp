@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/efd591b81abb99f0d0bd50ca1672978f9853cfea7bf69931e11594138809ab98.json",
+  "versions": [
+    {
+      "sha256": "efd591b81abb99f0d0bd50ca1672978f9853cfea7bf69931e11594138809ab98",
+      "base": null,
+      "added": [
+        "__imp_GetAddrInfoW",
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function147b410@Resolver_147b410@@QEAA?AV?$unique_ptr@UAddrInfoW_147b410@@P6AXPEAU1@@Z@std@@AEBUStringView_147b410@@PEB_W@Z",
+        "__security_cookie",
+        "?TrimHost_13dbe10@@YA?AUStringView_147b410@@U1@@Z",
+        "?Assign@WideStr_147b410@@QEAAXPEB_W_K@Z",
+        "?FormatError_13e3200@@YAPEBDH@Z",
+        "?g_logTag_147b410@@3QBDB",
+        "?LogError@Resolver_147b410@@QEAAXPEBD0@Z",
+        "?FreeAddrInfo_147a200@@YAXPEAUAddrInfoW_147b410@@@Z",
+        "?g_alloc_147b410@@3PEAXEA",
+        "?g_free_147b410@@3P6AXPEAX@ZEA",
+        "__security_check_cookie",
+        "??1WideStr_147b410@@QEAA@XZ",
+        "??1WideHeap_147b410@@QEAA@XZ"
+      ]
+    }
+  ]
+}

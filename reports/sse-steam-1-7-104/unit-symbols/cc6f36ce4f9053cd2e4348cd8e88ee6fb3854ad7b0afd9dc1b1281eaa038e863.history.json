@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc6f36ce4f9053cd2e4348cd8e88ee6fb3854ad7b0afd9dc1b1281eaa038e863.json",
+  "versions": [
+    {
+      "sha256": "cc6f36ce4f9053cd2e4348cd8e88ee6fb3854ad7b0afd9dc1b1281eaa038e863",
+      "base": null,
+      "added": [
+        "?Function21df20@@YAXPEAXPEAUObject_21df20@@I@Z",
+        "?g_skinManager_21df20@@3USkinManager_21df20@@A",
+        "?Lookup@SkinManager_21df20@@QEAAPEAUSkinData_21df20@@PEAUSkinInstance_21df20@@@Z",
+        "?SetPartState@SkinData_21df20@@QEAAXG_N@Z"
+      ]
+    }
+  ]
+}

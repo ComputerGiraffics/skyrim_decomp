@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c2f31ed6fa9b2030362a900c643507f47b9e0729122fb3fe4f3e8c069b5a8e47.json",
+  "versions": [
+    {
+      "sha256": "c2f31ed6fa9b2030362a900c643507f47b9e0729122fb3fe4f3e8c069b5a8e47",
+      "base": null,
+      "added": [
+        "?Functione1d800@@YAXPEAUFontData_e1d800@@PEAUStream_e1d800@@@Z",
+        "?g_logFormat_e1d800@@3QBDB",
+        "?LogParse_d634c0@Stream_e1d800@@QEAAXPEBDH@Z",
+        "?PopulateBuffer_d78540@Stream_e1d800@@QEAAXH@Z",
+        "??$Add@UNodeRef@?$GHashNode@GGU?$IdentityHash@G@@@@@?$GHashSetBase@U?$GHashNode@GGU?$IdentityHash@G@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetEntry@U?$GHashNode@GGU?$IdentityHash@G@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBUNodeRef@?$GHashNode@GGU?$IdentityHash@G@@@@_K@Z",
+        "?PopulateBuffer1_d78530@Stream_e1d800@@QEAAXXZ"
+      ]
+    }
+  ]
+}

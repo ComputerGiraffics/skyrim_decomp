@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/606743c6c504bd486f3eaf6460c65c2ca63b111bc5c8afdab3cfcb4824ce21e1.json",
+  "versions": [
+    {
+      "sha256": "606743c6c504bd486f3eaf6460c65c2ca63b111bc5c8afdab3cfcb4824ce21e1",
+      "base": null,
+      "added": [
+        "?Functionce3ca0@@YAXPEAUBuffer_ce3ca0@@@Z",
+        "?g_memMgrGuard_ce3ca0_369ac98@@3IA",
+        "?g_memMgr_ce3ca0_369a810@@3UMemoryManager_ce3ca0@@A",
+        "?Ensure_cde810@MemoryManager_ce3ca0@@QEAAXPEAI@Z",
+        "?Allocate_cde250@MemoryManager_ce3ca0@@QEAAPEAX_KI_N@Z"
+      ]
+    }
+  ]
+}

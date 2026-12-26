@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7425283f7d517890e815a2009d2de451b4e812f30a155fae9d38e42295d5f8ce.json",
+  "versions": [
+    {
+      "sha256": "7425283f7d517890e815a2009d2de451b4e812f30a155fae9d38e42295d5f8ce",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?ProcessJob@AabbTreeAabbJob_1126170@@SAHPEAXPEAU1@@Z",
+        "?g_monitorStreamSlot_1126170@@3IA",
+        "?g_timerBegin_1126170@@3QBDB",
+        "?QueryTreeA_1126170@@YAHPEAXPEAUAabbTreeAabbCommand_1126170@@PEAPEAXH@Z",
+        "?QueryTreeB_1126170@@YAHPEAXPEAUAabbTreeAabbCommand_1126170@@PEAPEAXH@Z",
+        "?QueryTreeC_1126170@@YAHPEAXPEAUAabbTreeAabbCommand_1126170@@PEAPEAXH@Z",
+        "?g_timerEnd_1126170@@3QBDB",
+        "?FinishJob_1126170@@YAHPEAX00H@Z"
+      ]
+    }
+  ]
+}

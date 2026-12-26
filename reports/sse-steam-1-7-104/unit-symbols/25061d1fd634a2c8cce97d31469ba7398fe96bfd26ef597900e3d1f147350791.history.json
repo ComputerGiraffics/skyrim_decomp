@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/25061d1fd634a2c8cce97d31469ba7398fe96bfd26ef597900e3d1f147350791.json",
+  "versions": [
+    {
+      "sha256": "25061d1fd634a2c8cce97d31469ba7398fe96bfd26ef597900e3d1f147350791",
+      "base": null,
+      "added": [
+        "?SetWeldingInfo@ExtendedMeshShape_c57830@@QEAAXIG@Z",
+        "?gAllocator_c57830@@3UAllocator_c57830@@A",
+        "?Reserve_c57830@@YAXAEAUAllocator_c57830@@PEAUUint16Array_c57830@@HH@Z"
+      ]
+    }
+  ]
+}

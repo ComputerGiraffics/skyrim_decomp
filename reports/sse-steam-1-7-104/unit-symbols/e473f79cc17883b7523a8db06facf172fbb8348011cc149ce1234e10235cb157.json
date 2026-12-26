@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetMember_db3510@StringObj_db3510@@UEAA_NPEAUContext_db3510@@AEBUString_db3510@@PEAUValue_db3510@@@Z": {
+      "rva": 14365968,
+      "size": 342
+    },
+    "?ResolveLower_d0aa20@StringNode_db3510@@QEAAXXZ": {
+      "rva": 13675040,
+      "size": null
+    },
+    "?GetMemberBase_d12990@Iface_db3510@@QEAAEPEAUContext_db3510@@AEBUString_db3510@@PEAUValue_db3510@@@Z": {
+      "rva": 13707664,
+      "size": null
+    },
+    "?GetLength_d0a470@StringField_db3510@@QEAAHXZ": {
+      "rva": 13673584,
+      "size": null
+    },
+    "?DropRefs_d0cd70@Value_db3510@@QEAAXXZ": {
+      "rva": 13684080,
+      "size": null
+    },
+    "?HandleBuiltin_d12b80@BuiltinMem_db3510@@QEAA_NPEAUGasObj_db3510@@PEAUContext_db3510@@AEBUString_db3510@@PEAUValue_db3510@@_N@Z": {
+      "rva": 13708160,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetMember_db3510@StringObj_db3510@@UEAA_NPEAUContext_db3510@@AEBUString_db3510@@PEAUValue_db3510@@@Z",
+        "rva": "0xdb3510",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveLower_d0aa20@StringNode_db3510@@QEAAXXZ",
+        "rva": "0xd0aa20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMemberBase_d12990@Iface_db3510@@QEAAEPEAUContext_db3510@@AEBUString_db3510@@PEAUValue_db3510@@@Z",
+        "rva": "0xd12990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLength_d0a470@StringField_db3510@@QEAAHXZ",
+        "rva": "0xd0a470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DropRefs_d0cd70@Value_db3510@@QEAAXXZ",
+        "rva": "0xd0cd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleBuiltin_d12b80@BuiltinMem_db3510@@QEAA_NPEAUGasObj_db3510@@PEAUContext_db3510@@AEBUString_db3510@@PEAUValue_db3510@@_N@Z",
+        "rva": "0xd12b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

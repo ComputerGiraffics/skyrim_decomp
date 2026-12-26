@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f2b824068ed12083732ba7875316f1b43553c1fb4345719140cf70da2e9ad339.json",
+  "versions": [
+    {
+      "sha256": "f2b824068ed12083732ba7875316f1b43553c1fb4345719140cf70da2e9ad339",
+      "base": null,
+      "added": [
+        "?SetAnimationBinding@DefaultAnimationControl_bfd590@@QEAAXPEAUAnimationBinding_bfd590@@@Z",
+        "?gAllocator_bfd590@@3UAllocator_bfd590@@A",
+        "?Reserve_bfd590@@YAXAEAUAllocator_bfd590@@PEAUByteArray_bfd590@@HH@Z",
+        "?MemSet_bfd590@@YAXPEAXHH@Z"
+      ]
+    }
+  ]
+}

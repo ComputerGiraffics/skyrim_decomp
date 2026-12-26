@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/839691aab0ddd063f2a43740a279ff8b93493dbaf78ce225d38bd6d1f0cb350f.json",
+  "versions": [
+    {
+      "sha256": "839691aab0ddd063f2a43740a279ff8b93493dbaf78ce225d38bd6d1f0cb350f",
+      "base": null,
+      "added": [
+        "??0SharedTask_1303c30@@QEAA@V?$shared_ptr@UTaskArgA_1303c30@@@std@@V?$shared_ptr@UTaskArgB_1303c30@@@2@@Z",
+        "??_7SharedTaskBase_1303c30@@6B@",
+        "?g_taskCounter_33513f0@@3U?$atomic@_J@std@@A",
+        "??_7SharedTask_1303c30@@6B@"
+      ]
+    }
+  ]
+}

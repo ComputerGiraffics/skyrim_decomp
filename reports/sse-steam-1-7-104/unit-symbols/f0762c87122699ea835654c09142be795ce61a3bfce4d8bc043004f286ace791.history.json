@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f0762c87122699ea835654c09142be795ce61a3bfce4d8bc043004f286ace791.json",
+  "versions": [
+    {
+      "sha256": "f0762c87122699ea835654c09142be795ce61a3bfce4d8bc043004f286ace791",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0Owner_a779f0@@QEAA@AEBU0@@Z",
+        "??0HeapAlloc_a779f0@@QEAA@XZ",
+        "??0ArrayBase_a779f0@@QEAA@XZ",
+        "??4FixedStr_a779f0@@QEAAAEAU0@AEBU0@@Z",
+        "??_7HeapAllocFunctor_a779f0@@6B@",
+        "?g_memInitState_a779f0@@3HA",
+        "?g_memManager_a779f0@@3UMemManager_a779f0@@A",
+        "?InitMemManager_a779f0@@YAXPEAUMemManager_a779f0@@PEAH@Z",
+        "?Allocate@MemManager_a779f0@@QEAAPEAX_KI_N@Z",
+        "??0FixedStr_a779f0@@QEAA@AEBU0@@Z",
+        "??0SubObj_a779f0@@QEAA@AEBU0@@Z",
+        "?AddUninitialized@ArrayBase_a779f0@@QEAAIAEBUIAllocatorFunctor_a779f0@@II@Z",
+        "??_7IAllocatorFunctor_a779f0@@6B@",
+        "??1FixedStr_a779f0@@QEAA@XZ",
+        "??1PtrArray_a779f0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1HeapAlloc_a779f0@@QEAA@XZ",
+        "??1HeapAllocFunctor_a779f0@@UEAA@XZ"
+      ]
+    }
+  ]
+}

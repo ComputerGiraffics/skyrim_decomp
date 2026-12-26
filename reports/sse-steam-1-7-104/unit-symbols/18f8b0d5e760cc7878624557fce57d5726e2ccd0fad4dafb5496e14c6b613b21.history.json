@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/18f8b0d5e760cc7878624557fce57d5726e2ccd0fad4dafb5496e14c6b613b21.json",
+  "versions": [
+    {
+      "sha256": "18f8b0d5e760cc7878624557fce57d5726e2ccd0fad4dafb5496e14c6b613b21",
+      "base": null,
+      "added": [
+        "__real@3ff0000000000000",
+        "?Function331010@@YA_NPEAUTESObjectREFR_331010@@0PEAXAEAN@Z",
+        "?g_playerCharacter_331010@@3PEAUTESObjectREFR_331010@@EA",
+        "?GetFactionRank@TESActorBaseData_331010@@QEBACPEAUTESFaction_331010@@_N@Z",
+        "?g_consoleLog_331010@@3PEAUConsoleLog_331010@@EA",
+        "?g_consoleFmt_331010@@3QBDB",
+        "?Print@ConsoleLog_331010@@QEAAXPEBDZZ",
+        "?g_consoleMode_331010@@3EA"
+      ]
+    }
+  ]
+}

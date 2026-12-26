@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b8583edd240b9aad89a2a77806493ee78f69978c1299a0359d7fbfa8c281e64.json",
+  "versions": [
+    {
+      "sha256": "3b8583edd240b9aad89a2a77806493ee78f69978c1299a0359d7fbfa8c281e64",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?UpdateRagdoll@HkbRagdollDriver_aca320@@QEAAXPEAUDriverContext_aca320@@@Z",
+        "?ResetDriver@HkbRagdollDriver_aca320@@QEAAXXZ",
+        "?GetRagdollInstance@RagdollController_aca320@@QEBAPEAURagdollInstance_aca320@@XZ",
+        "??1RagdollController_aca320@@QEAA@XZ",
+        "?gMemoryRouterTlsSlot_aca320@@3KA",
+        "??0RagdollController_aca320@@QEAA@PEAURagdollInstance_aca320@@@Z",
+        "?SyncContext_aca320@@YAXPEAUDriverContext_aca320@@@Z",
+        "?GetWorld_aca320@@YAPEAXPEAUDriverContext_aca320@@@Z",
+        "?AddToWorld@RagdollInstance_aca320@@QEAAXPEAX_N@Z"
+      ]
+    }
+  ]
+}
