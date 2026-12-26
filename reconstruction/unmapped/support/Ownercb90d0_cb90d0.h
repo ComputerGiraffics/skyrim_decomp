@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141fc0000_8_f4.cpp:7
 // Adapted bodies: Functioncb90d0, from src/f4staging/f4blk_141fc0000_8_f4.cpp (0x141fc8170) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // n, r, d, q, temp, deltaNew, epsilon, i, dq, deltaOld: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Ownercb90d0, Functioncb90d0, Boolcb90d0, value, Matrixcb90d0, data, size, capacityAndFlags, numRows, numColumns, Sparsecb90d0, a_matrix, a_x, a_b, a_maxIterations, a_tolerance, a_other, a_numRows, a_numColumns, alpha, factor, kRecompute, beta, obj, values, p, a_value, matrix, product: GUESS(low)
+// Ownercb90d0, Functioncb90d0, Boolcb90d0, value, Matrixcb90d0, numRows, numColumns, Sparsecb90d0, a_matrix, a_x, a_b, a_maxIterations, a_tolerance, a_other, a_numRows, a_numColumns, alpha, factor, kRecompute, beta, obj, values, p, a_value, matrix, product: GUESS(low)
 // Calleecb89c0, Calleecb8aa0, Calleecb8cf0: GUESS(low)
 // Arraycb8650, ClearAndDeallocate, Objcb8810, Functioncb8810, Calleecb8400, Functioncb8a40, Functioncb8bf0, Ownercb89a0, Slot9, Ownercb89b0, tell, S_00e58ea0_cls, Func00e58ea0, S_00e58ea0_Gen: from unmapped/support/Arraycb8650.h, unmapped/support/Objcb8810.h, unmapped/support/FreeFunction_cb8a40.h, unmapped/support/FreeFunction_cb8bf0.h, skyrim/ai/Ownercb89a0.h, bssystem/Ownercb89b0.h, gamebryo/nimain/S_00e58ea0_cls_cb8770.h, labelled there
 // hkaCGSolver_float_ScaleAdd_00e58960, hkaCGSolver_float_CopyNegative, Func00e587b0_Class, Func00e58880_Class: GUESS(low); as repository units 0xcb8c70 and 0xcb8910 name them

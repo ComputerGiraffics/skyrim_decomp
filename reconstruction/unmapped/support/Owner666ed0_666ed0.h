@@ -10,7 +10,7 @@
 // SpawnData666ed0, Hazard666ed0, TESObjectREFR_666ed0, EffectSetting_666ed0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // SpawnData666ed0::InheritAndScale, Hazard666ed0::Spawn, GetTargetStatsObject, spActorCause, hHazard, GetMagnitude: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // parentCell, hazard, hazardScale, cell, impactNormal, forwardVector, actorCause, duration, radius, magnitude, mustSpawn, persistent, ignoreRadiusCheck: GUESS(low); momusdigital/f4_decomp declares no such name in this class
-// SpawnHazardEffect_666ed0::SpawnHazard, MakeHandle, g_pointOrigin331c458, BGSHazard, TESObjectCELL, ActorCause, HandleManager666ed0, kDualCastFlag, kRefCountMask, unk78, unk80, location, a_item, a_setting, a_dualCast, a_scale, a_data, a_ref, effect, pRef, pHazard, data, scale, dualCast, item, none, Owner666ed0: GUESS(low)
+// SpawnHazardEffect_666ed0::SpawnHazard, MakeHandle, g_pointOrigin331c458, BGSHazard, TESObjectCELL, ActorCause, HandleManager666ed0, kDualCastFlag, kRefCountMask, unk78, unk80, location, a_item, a_setting, a_dualCast, a_scale, a_data, a_ref, pRef, pHazard, data, scale, dualCast, item, none, Owner666ed0: GUESS(low)
 #pragma once
 
 #include <cstddef>
