@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b088f4ab46f8559eb9e7b39a2cb32c78dc187e7414f76ed141be3bf28037eea2.json",
+  "versions": [
+    {
+      "sha256": "b088f4ab46f8559eb9e7b39a2cb32c78dc187e7414f76ed141be3bf28037eea2",
+      "base": null,
+      "added": [
+        "?AddCollisionPair@HkpObj_10dcb20@@QEAAXPEBUHandlePair_10dcb20@@@Z",
+        "?g_Allocator_10dcb20@@3PEAXEA",
+        "?ReserveMore_10dcb20@@YAXPEAXPEAUHandlePairArray_10dcb20@@H@Z",
+        "?CreateCollisionAgent_10dcb20@@YAXPEAUCollidable_10dcb20@@0PEAUCollisionInput_10dcb20@@@Z"
+      ]
+    }
+  ]
+}

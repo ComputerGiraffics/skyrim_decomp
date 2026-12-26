@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90c11cef0fe8e2155b3e8684927c78a6f5a720af9d72ebdf2dfd98b6d546128b.json",
+  "versions": [
+    {
+      "sha256": "90c11cef0fe8e2155b3e8684927c78a6f5a720af9d72ebdf2dfd98b6d546128b",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?SetSteerAngle@HkpObj_b75d10@@QEAAXM@Z",
+        "sinf"
+      ]
+    }
+  ]
+}

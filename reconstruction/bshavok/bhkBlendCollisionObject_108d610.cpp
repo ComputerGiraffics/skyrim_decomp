@@ -19,15 +19,6 @@ inline bool IsBipedLayer(std::uint32_t a_layer)
     return a_layer == kBiped || a_layer == kDeadBip || a_layer == kBipedNoCC;
 }
 
-// The world object as a rigid body, or null when it is of another kind.
-inline bhkRigidBody* CastToRigidBody(bhkWorldObject* a_object)
-{
-    if (!a_object) {
-        return nullptr;
-    }
-    return IsKindOf(a_object, &NiRTTI_bhkRigidBody) ? static_cast<bhkRigidBody*>(a_object) : nullptr;
-}
-
 // Puts the body of a character limb into this object's world. The name is a guess.
 void bhkBlendCollisionObject::AddBodyToWorld()
 {

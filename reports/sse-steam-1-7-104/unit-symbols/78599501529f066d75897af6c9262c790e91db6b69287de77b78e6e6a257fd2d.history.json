@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/78599501529f066d75897af6c9262c790e91db6b69287de77b78e6e6a257fd2d.json",
+  "versions": [
+    {
+      "sha256": "78599501529f066d75897af6c9262c790e91db6b69287de77b78e6e6a257fd2d",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__xmm@3f800000000000000000000000000000",
+        "__real@7f7fffff",
+        "?Decode@D3DX_BC6H@DirectX@@QEBAX_NPEAVHDRColorA@2@@Z",
+        "?Encode@D3DX_BC6H@DirectX@@QEAAX_NQEBVHDRColorA@2@@Z",
+        "?MapColorsQuantized@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@QEBVINTColor@2@_KAEBUINTEndPntPair@2@@Z",
+        "?OptimizeOne@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBVINTColor@2@_KMAEBUINTEndPntPair@2@AEAU52@@Z",
+        "?AssignIndices@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBUINTEndPntPair@2@QEA_KQEAM@Z",
+        "?QuantizeEndPts@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@PEAUINTEndPntPair@2@@Z",
+        "?EmitBlock@D3DX_BC6H@DirectX@@AEAAXPEBUEncodeParams@12@QEBUINTEndPntPair@2@QEB_K@Z",
+        "?Refine@D3DX_BC6H@DirectX@@AEAAXPEAUEncodeParams@12@@Z",
+        "?MapColors@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@_K1PEB_K@Z",
+        "?RoughMSE@D3DX_BC6H@DirectX@@AEBAMPEAUEncodeParams@12@@Z",
+        "??0EncodeParams@D3DX_BC6H@DirectX@@QEAA@QEBVHDRColorA@2@_N@Z",
+        "?ms_aModeToInfo@D3DX_BC6H@DirectX@@0QBHB",
+        "?ms_aDesc@D3DX_BC6H@DirectX@@0QAY0FC@$$CBUModeDescriptor@12@A",
+        "?ms_aInfo@D3DX_BC6H@DirectX@@0QBUModeInfo@12@B",
+        "?SignExtend@INTColor@DirectX@@QEAAAEAV12@AEBVLDRColorA@2@@Z",
+        "?TransformInverse@DirectX@@YAXQEAUINTEndPntPair@1@AEBVLDRColorA@1@_N@Z",
+        "?g_aFixUp@DirectX@@3QAY1EA@2$$CBEA",
+        "?g_aPartitionTable@DirectX@@3QAY1EA@BA@$$CBEA",
+        "?Unquantize@D3DX_BC6H@DirectX@@CAHHE_N@Z",
+        "?g_aWeights4@DirectX@@3QBHB",
+        "?g_aWeights3@DirectX@@3QBHB",
+        "?XMConvertHalfToFloat@PackedVector@DirectX@@YAMG@Z",
+        "?GeneratePaletteQuantized@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@AEBUINTEndPntPair@2@QEAVINTColor@2@@Z",
+        "?PerturbOne@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@QEBVINTColor@2@_KEAEBUINTEndPntPair@2@AEAU52@MH@Z",
+        "?SwapIndices@D3DX_BC6H@DirectX@@CAXPEBUEncodeParams@12@QEAUINTEndPntPair@2@QEA_K@Z",
+        "?EndPointsFit@D3DX_BC6H@DirectX@@CA_NPEBUEncodeParams@12@QEBUINTEndPntPair@2@@Z",
+        "?OptimizeEndPoints@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBMQEBUINTEndPntPair@2@QEAU42@@Z",
+        "?OptimizeRGB@DirectX@@YAMQEBVHDRColorA@1@PEAV21@1_K2PEB_K@Z",
+        "?XMConvertFloatToHalf@PackedVector@DirectX@@YAGM@Z"
+      ]
+    }
+  ]
+}

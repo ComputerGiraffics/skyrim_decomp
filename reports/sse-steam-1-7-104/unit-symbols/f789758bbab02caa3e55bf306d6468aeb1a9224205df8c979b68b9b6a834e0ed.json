@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0StringLH_cfd010@@QEAA@PEBD@Z": {
+      "rva": 13619216,
+      "size": 177
+    },
+    "?g_globalHeap_cfd010@@3PEAVMemoryHeap_cfd010@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?g_nullData_cfd010@@3UStringDataDesc_cfd010@@A": {
+      "rva": 34393600,
+      "size": null
+    },
+    "memcpy": {
+      "rva": 22714348,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0StringLH_cfd010@@QEAA@PEBD@Z",
+        "rva": "0xcfd010",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_cfd010@@3PEAVMemoryHeap_cfd010@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nullData_cfd010@@3UStringDataDesc_cfd010@@A",
+        "rva": "0x20cce00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy",
+        "rva": "0x15a97ec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

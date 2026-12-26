@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // data, size, capacityAndFlags: CRASHLOGGER_PDB(59818@2026.10.24)
-// IndexOf, a_element, i: GUESS(low)
+// IndexOf, a_element, i, kDontDeallocate: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -13,6 +13,12 @@ template <class T>
 class hkSmallArray
 {
 public:
+    // Marks an array that does not own its memory.
+    static constexpr std::uint16_t kDontDeallocate = 0x8000;
+
+    // An empty array that owns no memory yet.
+    hkSmallArray() : data(nullptr), size(0), capacityAndFlags(kDontDeallocate) {}
+
     // The place of the first element that equals a_element, or -1.
     std::int32_t IndexOf(const T& a_element) const
     {

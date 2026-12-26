@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond66820@GFxSprite_d66820@@QEAAXXZ": {
+      "rva": 14051360,
+      "size": 255
+    },
+    "??0ShapeDrawing@@QEAA@XZ": {
+      "rva": 14706944,
+      "size": null
+    },
+    "?Release_cf3270@RefCountBase@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    },
+    "?SetNoLine_e070c0@@YA_NPEAVShapeDrawing@@@Z": {
+      "rva": 14708928,
+      "size": null
+    },
+    "?MarkChangedByScript_d35d50@GFxASCharacter@@QEAAXXZ": {
+      "rva": 13851984,
+      "size": null
+    },
+    "?ResetDrawing_e06ae0@@YAXPEAVShapeDrawing@@_N@Z": {
+      "rva": 14707424,
+      "size": null
+    },
+    "?ChangeNoLine_e074f0@@YAXPEAVShapeDrawing@@@Z": {
+      "rva": 14710000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond66820@GFxSprite_d66820@@QEAAXXZ",
+        "rva": "0xd66820",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ShapeDrawing@@QEAA@XZ",
+        "rva": "0xe06900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release_cf3270@RefCountBase@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetNoLine_e070c0@@YA_NPEAVShapeDrawing@@@Z",
+        "rva": "0xe070c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarkChangedByScript_d35d50@GFxASCharacter@@QEAAXXZ",
+        "rva": "0xd35d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResetDrawing_e06ae0@@YAXPEAVShapeDrawing@@_N@Z",
+        "rva": "0xe06ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ChangeNoLine_e074f0@@YAXPEAVShapeDrawing@@@Z",
+        "rva": "0xe074f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

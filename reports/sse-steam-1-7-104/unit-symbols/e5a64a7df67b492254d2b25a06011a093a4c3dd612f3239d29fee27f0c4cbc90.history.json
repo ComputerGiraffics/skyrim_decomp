@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5a64a7df67b492254d2b25a06011a093a4c3dd612f3239d29fee27f0c4cbc90.json",
+  "versions": [
+    {
+      "sha256": "e5a64a7df67b492254d2b25a06011a093a4c3dd612f3239d29fee27f0c4cbc90",
+      "base": null,
+      "added": [
+        "??0DataObjectWriter_c70790@@QEAA@PEAVDataObjectResolver_c70790@@@Z",
+        "??1DataObjectWriter_c70790@@QEAA@XZ",
+        "?Add@DataObjectWriter_c70790@@QEAAXAEBVDataObject_c70790@@@Z",
+        "??0PointerSet_c70790@@QEAA@UAllocatorTagaaa600@@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "?Insert@HandleMap_c70790@@QEAAHAEAVhkMemoryAllocator@@UDataHandle_c70790@@I@Z",
+        "??1PointerSet_c70790@@QEAA@XZ",
+        "??1DataClass_c70790@@QEAA@XZ",
+        "??1DataObject_c70790@@QEAA@XZ",
+        "?ClearAndDeallocate@HandleMap_c70790@@QEAAXAEAVhkMemoryAllocator@@@Z",
+        "?IsNull@DataObject_c70790@@QEBAHXZ",
+        "?GetHandle@DataObject_c70790@@QEBA?AUDataHandle_c70790@@XZ",
+        "?Get@HandleMap_c70790@@QEBAHUDataHandle_c70790@@I@Z",
+        "?Resolve@DataObjectWriter_c70790@@QEAA?AVDataObject_c70790@@AEBV2@@Z",
+        "?GetClass@DataObject_c70790@@QEBA?AVDataClass_c70790@@XZ",
+        "?AddClass@DataObjectWriter_c70790@@QEAAXAEBVDataClass_c70790@@@Z",
+        "?AddMembers@DataObjectWriter_c70790@@QEAAXAEBVDataObject_c70790@@@Z"
+      ]
+    }
+  ]
+}

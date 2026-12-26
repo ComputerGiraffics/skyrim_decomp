@@ -71,14 +71,7 @@ class HighlighterRangeIterator_e75ee0
 {
 public:
     // Starts at a_position with an empty range and calls LoadRangee77200.
-    HighlighterRangeIterator_e75ee0(const Highlighter* a_highlighter, std::uint64_t a_position, std::uint32_t a_mask) :
-        highlighter(a_highlighter),
-        position(a_position),
-        index(0),
-        mask(a_mask)
-    {
-        LoadRangee77200();
-    }
+    HighlighterRangeIterator_e75ee0(const Highlighter* a_highlighter, std::uint64_t a_position, std::uint32_t a_mask);  // compared: 0xe75f30
 
     void LoadRangee77200();  // callee at 0xe77200, not reconstructed here; guess: finds the next range that is wanted
 

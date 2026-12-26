@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetSize@SmallItemArray_11dd000@@QEAA_NI@Z": {
+      "rva": 18731008,
+      "size": 261
+    },
+    "??1Object1203690@@QEAA@XZ": {
+      "rva": 18888336,
+      "size": null
+    },
+    "?ReserveStorage@SmallItemArray_11dd000@@QEAA_NIII@Z": {
+      "rva": 13510336,
+      "size": null
+    },
+    "?GrowStorage@SmallItemArray_11dd000@@QEAA_NIIIIII@Z": {
+      "rva": 13510528,
+      "size": null
+    },
+    "?ConstructItems@SmallItemArray_11dd000@@QEAAXII@Z": {
+      "rva": 18729648,
+      "size": null
+    },
+    "?DestructItems@SmallItemArray_11dd000@@QEAAXII@Z": {
+      "rva": 18729856,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetSize@SmallItemArray_11dd000@@QEAA_NI@Z",
+        "rva": "0x11dd000",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Object1203690@@QEAA@XZ",
+        "rva": "0x1203690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveStorage@SmallItemArray_11dd000@@QEAA_NIII@Z",
+        "rva": "0xce26c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GrowStorage@SmallItemArray_11dd000@@QEAA_NIIIIII@Z",
+        "rva": "0xce2780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConstructItems@SmallItemArray_11dd000@@QEAAXII@Z",
+        "rva": "0x11dcab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestructItems@SmallItemArray_11dd000@@QEAAXII@Z",
+        "rva": "0x11dcb80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

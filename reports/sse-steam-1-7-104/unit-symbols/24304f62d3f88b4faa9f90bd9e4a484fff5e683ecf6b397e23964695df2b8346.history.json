@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/24304f62d3f88b4faa9f90bd9e4a484fff5e683ecf6b397e23964695df2b8346.json",
+  "versions": [
+    {
+      "sha256": "24304f62d3f88b4faa9f90bd9e4a484fff5e683ecf6b397e23964695df2b8346",
+      "base": null,
+      "added": [
+        "local-gvhdritv-e4tkehry-bbkhchb5-tyfocrw2-efsr3bch-5xrvp4rd-csia",
+        "?live@?$InstanceCounted@UCounted33513f8@@@@2VInstanceCounter@@A"
+      ]
+    }
+  ]
+}
