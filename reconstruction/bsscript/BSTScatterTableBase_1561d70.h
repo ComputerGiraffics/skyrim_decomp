@@ -3,7 +3,7 @@
 // Code origin: adapted from this project's reconstruction of 0x9bb380 (reconstruction/bsscript/BSTScatterTableBase_9bb380.cpp).
 // PassTable1561d70, DestroyPassEntry1562020, a_key, a_value: GUESS(low)
 // Adapted bodies: the compared function; adapted from this project's reconstruction of 0x9bb380 (reconstruction/bsscript/BSTScatterTableBase_9bb380.cpp).
-// BSTScatterTableBase, EnsureInit, Free, MemoryManagerReady, g_memoryManager, g_memoryManagerState: from bsscript/BSTScatterTableBase_9bb380.h, labelled there
+// BSTScatterTableBase, EnsureInit, Free, MemoryManagerReady, g_memoryManager, g_memoryManagerState, entries, ClearEachImpl: from bsscript/BSTScatterTableBase_9bb380.h, labelled there
 // storage: GUESS(low); names chosen here
 #pragma once
 

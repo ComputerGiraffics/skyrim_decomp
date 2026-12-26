@@ -12,6 +12,7 @@
 // ResetEvent: OBSERVED; imported from kernel32, declared as the Windows interface has it
 // a_event: GUESS(low); name chosen here
 // BSTArray, BSTArrayHeapAllocator, Begin, Clear, End: from reconstruction/bscore/BSTArray_ce0a20.h, labelled there
+// CopyTo: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
 
 #include "../../bscore/BSTArray_ce0a20.h"

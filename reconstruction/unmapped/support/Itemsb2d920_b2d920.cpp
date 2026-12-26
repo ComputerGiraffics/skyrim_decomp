@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation; names and declarations from momusdigital/f4_decomp@ac7151ed; bshavok/hkReferencedObject.h, labelled there; unmapped/support/FreeFunction_aa66b0.h, labelled there; unmapped/support/Objaa6680.h, labelled there; unmapped/leaves/Leafaa6510.h, labelled there; bshavok/LocalPointerArray_1b2b10.h, labelled there; the pinned image listing).
+// Source exposure: mixed (sibling decompilation; names and declarations from momusdigital/f4_decomp@ac7151ed; bshavok/hkReferencedObject.h, labelled there; unmapped/support/FreeFunction_aa66b0.h, labelled there; unmapped/support/Objaa6680.h, labelled there; unmapped/leaves/Leafaa6510.h, labelled there; bshavok/LocalPointerArray_1b2b10.h, labelled there; bshavok/hkClass_c01400.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json

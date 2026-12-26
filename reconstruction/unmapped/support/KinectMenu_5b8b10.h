@@ -4,9 +4,10 @@
 // KinectMenu: EXE_RTTI STANDIN; declared again with its two bases, because the merged KinectMenu declarations (skyrim/interface/KinectMenu_5b8770.h and others) lack the members that building it uses; only those are declared
 // KinectSourceOwner, gKinectSourceOwner, unk00, source, value38, CreateMenu, kScaleMode, kMenuFlags, kDepthPriority, kMenuMemoryTag, gKinectMenuName, gKinectRootPath: GUESS(low)
 // KinectMenu::sub_14053BBA0: CRASHLOGGER_PDB(59818@2026.10.24)
-// Add, LockedSource_F063_3ccde0, p117_3ccde0: from unmapped/buffers/LockedSource_F063_3ccde0.h, labelled there
-// Alloc, GetVariable, LoadMovie, TutorialAllocTagGuard, TutorialMenu, TutorialMenuBase, TutorialValue30, g_tutorialGlobalHeap, g_tutorialScaleformMgr: from unmapped/support/TutorialMenu_9878e0.h, labelled there
+// Add, LockedSource_F063_3ccde0, p117_3ccde0, Sink: from unmapped/buffers/LockedSource_F063_3ccde0.h, labelled there
+// Alloc, GetVariable, LoadMovie, TutorialAllocTagGuard, TutorialMenu, TutorialMenuBase, TutorialValue30, g_tutorialGlobalHeap, g_tutorialScaleformMgr, movie10, flags1C, depthPriority18: from unmapped/support/TutorialMenu_9878e0.h, labelled there
 // a_event, a_source, a_size, a_ptr: GUESS(low); names chosen here
+// ProcessEvent, Event: from unmapped/buffers/LockedArray_3ccde0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -36,7 +37,7 @@ public:
     {
         // how the movie is scaled to the screen
         constexpr std::uint32_t kScaleMode = 3;
-        // the flags and depth every such menu carries
+        // guess: how this menu behaves, and its place in the stack of menus
         constexpr std::uint32_t kMenuFlags = 0x18800;
         constexpr std::uint8_t  kDepthPriority = 6;
 

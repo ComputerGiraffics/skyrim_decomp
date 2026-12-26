@@ -16,7 +16,7 @@ Vertex_10f9eb0* Function10f9eb0(VertexList_10f9eb0* a_object, const Vertex_10f9e
         pool = a_object->m_allocator.allocateNewPool();
     }
     Block_10f9eb0* block = pool->m_free;
-    pool->m_free = reinterpret_cast<Block_10f9eb0*>(block->m_vertex.m_next);
+    pool->m_free = block->m_nextFree;
     block->m_owner = pool;
     ++pool->m_used;
     Vertex_10f9eb0* vertex = &block->m_vertex;

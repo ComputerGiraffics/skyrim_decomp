@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation; names and declarations from momusdigital/f4_decomp@ac7151ed; bshavok/hkReferencedObject.h, labelled there; unmapped/support/FreeFunction_aa66b0.h, labelled there; unmapped/support/Objaa6680.h, labelled there; unmapped/leaves/Leafaa6510.h, labelled there; bshavok/LocalPointerArray_1b2b10.h, labelled there; the pinned image listing).
+// Source exposure: mixed (sibling decompilation; names and declarations from momusdigital/f4_decomp@ac7151ed; bshavok/hkReferencedObject.h, labelled there; unmapped/support/FreeFunction_aa66b0.h, labelled there; unmapped/support/Objaa6680.h, labelled there; unmapped/leaves/Leafaa6510.h, labelled there; bshavok/LocalPointerArray_1b2b10.h, labelled there; bshavok/hkClass_c01400.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Ownerb2d920::~Ownerb2d920: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
@@ -6,11 +6,12 @@
 // hkBaseObject: from bshavok/hkReferencedObject.h, labelled there
 // Objaa6680, Functionaa66b0: from unmapped/support/Objaa6680.h and unmapped/support/FreeFunction_aa66b0.h, labelled there
 // Invoke: GUESS(low); as unmapped/leaves/Leafaa6510.h names them
-// ArrayHeap, GetArrayHeap, BlockFree: from bshavok/LocalPointerArray_1b2b10.h, labelled there
+// ArrayHeap, GetArrayHeap, BlockFree, g_containerHeap_20bce08: from bshavok/LocalPointerArray_1b2b10.h, bshavok/hkClass_c01400.h, labelled there
 // Leafaa6510: from unmapped/leaves/Leafaa6510.h, labelled there
 #pragma once
 
 #include "../../bshavok/LocalPointerArray_1b2b10.h"
+#include "../../bshavok/hkClass_c01400.h"
 #include "../../bshavok/hkReferencedObject.h"
 #include "../leaves/Leafaa6510.h"
 #include "FreeFunction_aa66b0.h"
@@ -45,11 +46,11 @@ struct Itemsb2d920
 class Mapb2d920 : public Leafaa6510
 {
 public:
-    // Empties the table with the array heap, then passes itself to the callee.
+    // Empties the table, whose slots go back to the array heap, then calls the last step of the base.
     ~Mapb2d920()
     {
-        // the array heap is passed as the allocator the callee takes
-        Functionaa66b0(table, reinterpret_cast<hkMemoryAllocator&>(GetArrayHeap()));
+        // the same heap as above, here under the type that this callee takes
+        Functionaa66b0(table, g_containerHeap_20bce08);
         Invoke();
     }
 

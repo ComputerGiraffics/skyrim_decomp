@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; declarations of unmapped/wrappers/SboPayloadBinders1.h, unmapped/leaves/VirtualTail13884f0.h and skyrim_shared/conditions/ConditionalVirtualCall.cpp, labelled there).
+// Source exposure: mixed (pinned image listing; declarations of unmapped/wrappers/SboPayloadBinders1.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x1258710 (reconstruction/unmapped/wrappers/SboPayloadBinders1.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -16,8 +16,7 @@ SboPayloadBinders1SboBinding Owner1386200::Function1386200(Capture& source, void
     if (capacity >= sizeof(Callable))
     {
         result.instance = new (storage) Callable(std::move(source));
-        // the cleanup pointer is stored with its argument type erased
-        result.cleanup = reinterpret_cast<SboPayloadBinders1CleanupFunction*>(&VirtualTail13884f0::Dispatch);
+        result.cleanup = Cleanup_13884f0;
         return result;
     }
     if (!LogFilter_128c360(gLogChannel_20d5024, 0))
@@ -33,7 +32,7 @@ SboPayloadBinders1SboBinding Owner1386200::Function1386200(Capture& source, void
     }
     void* heap = gAllocFn_3356368(sizeof(Callable));
     result.instance = new (heap) Callable(std::move(source));
-    result.cleanup = reinterpret_cast<SboPayloadBinders1CleanupFunction*>(&ConditionalCallAt1386040);
+    result.cleanup = Cleanup_1386040;
     return result;
 }
 

@@ -4,6 +4,8 @@
 // Owner4d1fe0, Function4d1fe0, roomArray, a_room, index: GUESS(low)
 // Adapted bodies: Owner4d1fe0::Function4d1fe0 removes a room as reconstruction/gamebryo/nimain/BSPortalGraph_fda140.cpp does.
 // BSMultiBoundRoom: from gamebryo/nimain/BSPortalGraph_fda140.h, labelled there
+// BSTArray, BSTArrayHeapAllocator, Find, kNotFound, Erase: from skyrim/controls/MessageHandler_fdca20.h, labelled there
+// _ptr: from gamebryo/nimain/NiTransformData_f70c60.h, labelled there
 #pragma once
 
 #include "BSPortalGraph_fda140.h"

@@ -6,6 +6,7 @@
 // RecordUpdates, IsWhitespace_ce7660: from leaves/RecordUpdates.h, labelled there
 // Target90eb50, Function90eb50, g_target20ba928, g_target20ba940, a_text, a_target, a_first: GUESS(low); names chosen here
 // g_array3256038, g_array3256050: GUESS(low); the names that bscore/PairArray_17916d0.cpp gives to the same arrays
+// Clear: from bscore/PairArray_58eb10.h, labelled there
 #pragma once
 
 #include "../../bscore/PairArray_17916d0.h"

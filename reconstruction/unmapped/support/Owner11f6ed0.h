@@ -8,7 +8,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_8_f4.cpp:140 resembles Ref::~Ref (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: adapted from this project's reconstruction of 0x2db8a0 (unmapped/support/TESObjectCELL_2db8a0).
-// Owner11f6ed0, Function11f6ed0, Object, Destroy, Release, unknown08, refs, unknown2C, flag88, flag89, Ref, ptr, Slot, key, value, next, Set, unknown00, capacity, slots, Walker, current, limit, Visit, output: GUESS(low)
+// Owner11f6ed0, Function11f6ed0, Object, Destroy, unknown08, refs, unknown2C, flag88, flag89, ptr, Slot, key, value, next, Set, unknown00, capacity, slots, Walker, current, limit, Visit, output: GUESS(low)
+// Ref: GUESS(low) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); chosen here, and the sibling has the same name
+// Release: GUESS(low) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); chosen here, and the sibling has the same name
 // Cell2db8a0Array, Cell2db8a0Adapter, Append, count, data: from unmapped/support/TESObjectCELL_2db8a0.h, labelled there
 // set, visit, a_free, a_other, a_set, a_atEnd, destination, index, entries, found, slot: GUESS(low); names chosen here
 #pragma once
