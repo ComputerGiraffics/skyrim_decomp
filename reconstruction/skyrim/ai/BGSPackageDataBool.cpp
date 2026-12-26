@@ -43,6 +43,7 @@ void BGSPackageDataBool::LoadPackage(TESFile* a_mod)
 }
 
 // RVA 0x44d7e0, 87 bytes
+// CrashLogger names 0x44d7e0 Projectile::GetFaceGenAnimationData; this unit uses BGSPackageDataBool::Assign because the dynamic_cast RTTI targets and bit-1 layout at +0x8 match BGSPackageDataBool.
 // Copies bit 1 from a_other when dynamic_cast confirms it is a BGSPackageDataBool.
 void BGSPackageDataBool::Assign(IPackageData* a_other)
 {

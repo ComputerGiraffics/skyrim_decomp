@@ -5,7 +5,7 @@
 // 0xfcb870 BSCurrent::Point::Finalize
 // CI hash: 0xfcb870 ?Finalize@Point@BSCurrent@@QEAAX_NAEBVVelocities@2@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_8_o2.cpp:1412
-#include "BSCurrentPoint_fcb870.h"
+#include "Point_fcb870.h"
 
 namespace BSCurrent {
 
