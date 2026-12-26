@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ad9b928c40f588c9350948aa1a20a089e7db5d88bd8ad1424d41ec3d0dfd64f2.json",
+  "versions": [
+    {
+      "sha256": "ad9b928c40f588c9350948aa1a20a089e7db5d88bd8ad1424d41ec3d0dfd64f2",
+      "base": null,
+      "added": [
+        "?updateClassVersion1Inplace@@YAXPEAVhkClass@@AEAVhkClassFlagMap@@@Z",
+        "?getWithDefault@hkClassFlagMap@@QEBA_KPEBVhkClass@@_K@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?insert@hkClassFlagMap@@QEAAHAEAVhkMemoryAllocator@@PEBVhkClass@@_K@Z",
+        "?g_hasVtableName@@3QBDB",
+        "?g_hkClassClass@@3VhkClass@@B",
+        "?getMemberByName@hkClass@@QEBAPEBUhkClassMember@@PEBD@Z",
+        "?getParent@hkClass@@QEBAPEBV1@XZ",
+        "?g_numImplementedInterfacesName@@3QBDB",
+        "?getNumDeclaredMembers@hkClass@@QEBAHXZ",
+        "?getDeclaredMember@hkClass@@QEBAPEBUhkClassMember@@H@Z",
+        "?getClass@hkClassMember@@QEBAPEBVhkClass@@XZ"
+      ]
+    }
+  ]
+}

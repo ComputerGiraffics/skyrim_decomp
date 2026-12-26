@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a0c7119876da33c4f536e7329effee722f3564a829c6ed222f7f148f5566a7da.json",
+  "versions": [
+    {
+      "sha256": "a0c7119876da33c4f536e7329effee722f3564a829c6ed222f7f148f5566a7da",
+      "base": null,
+      "added": [
+        "??0GASBitmapFilterObject@@QEAA@PEAVGASEnvironment@@II@Z",
+        "??0GASObject@@QEAA@PEAVGASEnvironment@@@Z",
+        "??_7GASBitmapFilterObject@@6BGRefCountBaseGC@@@",
+        "??_7GASBitmapFilterObject@@6BGASObjectInterface@@@",
+        "??0Cxformd6dcf0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

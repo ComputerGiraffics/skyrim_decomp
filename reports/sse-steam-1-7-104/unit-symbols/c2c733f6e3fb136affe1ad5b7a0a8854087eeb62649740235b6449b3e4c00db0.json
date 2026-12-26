@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetMaterialAt404480@@YAIPEBUhkpCdBody@@AEBVNiPoint3@@@Z": {
+      "rva": 4211840,
+      "size": 75
+    },
+    "?g_tes32303b8@@3PEAVTES@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?GetLandMaterialType@TES@@QEAAIAEBVNiPoint3@@@Z": {
+      "rva": 1726928,
+      "size": null
+    },
+    "?GetFallbackMaterial1051d50@@YAIPEBUhkpCdBody@@AEBVNiPoint3@@@Z": {
+      "rva": 17112400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetMaterialAt404480@@YAIPEBUhkpCdBody@@AEBVNiPoint3@@@Z",
+        "rva": "0x404480",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tes32303b8@@3PEAVTES@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLandMaterialType@TES@@QEAAIAEBVNiPoint3@@@Z",
+        "rva": "0x1a59d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFallbackMaterial1051d50@@YAIPEBUhkpCdBody@@AEBVNiPoint3@@@Z",
+        "rva": "0x1051d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
