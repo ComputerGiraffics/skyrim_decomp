@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dcbd5dd5b6fc781d9219400dac1ea7574ee825fe10e43425e84575f8890be9a0.json",
+  "versions": [
+    {
+      "sha256": "dcbd5dd5b6fc781d9219400dac1ea7574ee825fe10e43425e84575f8890be9a0",
+      "base": null,
+      "added": [
+        "?ConstructRange@?$BSTArray@UCombatTarget@@@@QEAAXII@Z",
+        "?ZERO@NiPoint3@@2V1@B"
+      ]
+    }
+  ]
+}
