@@ -11,7 +11,7 @@
 // Frees the owned text data; the members and the base are torn down after it.
 GFxStaticTextCharacter_e07ff0::~GFxStaticTextCharacter_e07ff0()
 {
-    // guess: the original tests the pointer itself. The deleting destructor keeps its registers only with this test.
+    // guess: the original tests the pointer itself; the compared deleting destructor (0xe081c0) matches only with the test.
     if (unk1e0) {
         delete unk1e0;
     }
