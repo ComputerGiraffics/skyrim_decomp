@@ -2,10 +2,10 @@
 // Code origin: the filter follows the pinned image listing; the merged NavmeshEdgeStack1241770::AddVisibleEdge is the same test as a function of its own.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: RaisedEdgeCollector1242a30::operator() from NavmeshEdgeStack1241770.cpp, which is adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_7_f2.cpp:20 (CC0-1.0)
-// RaisedEdgeCollector1242a30, crossing, planeHeight, meshHeight, unk20: GUESS(low)
+// crossing, planeHeight, meshHeight, unk20: GUESS(low)
 // edges, planeOrigin, planeNormal: GUESS(low); the names of the merged NavmeshEdgeStack1241770.h, which brings another NiPoint3 and so cannot stand beside BSNavmeshRaycast.h
 // Function11fd240, a_point, a_origin, a_normal, a_height, a_item: GUESS(low); Function11fd240 is declared as in the merged unmapped/support/FreeFunction_11fd240.h, which brings another NiPoint3
-// RaisedEdgeCollector1242a30: STANDIN; the merged NavmeshEdgeStack1241770 has the same members, but it has no call operator, takes BSNavmeshEdgeLocation and brings another NiPoint3
+// RaisedEdgeCollector1242a30: STANDIN GUESS(low); the merged NavmeshEdgeStack1241770 has the same members, but it has no call operator, takes BSNavmeshEdgeLocation and brings another NiPoint3
 // Add, BSScrapArrayAllocator, BSTArray: from bscore/BSTArray_ce0a20.h, labelled there
 // BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, canTraverse, Cast, ComputeTriangleZForLocation, FindMatchingEdgeFunctorUseHandles, from, location, matchEdge, navmesh, NiPoint3, result, triangle, z: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
 #pragma once
