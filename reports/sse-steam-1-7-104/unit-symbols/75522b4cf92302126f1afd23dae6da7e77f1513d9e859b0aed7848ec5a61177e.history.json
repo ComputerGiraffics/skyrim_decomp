@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/75522b4cf92302126f1afd23dae6da7e77f1513d9e859b0aed7848ec5a61177e.json",
+  "versions": [
+    {
+      "sha256": "75522b4cf92302126f1afd23dae6da7e77f1513d9e859b0aed7848ec5a61177e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function14842d0@@YAXPEAUOwner_14842d0@@@Z",
+        "?LockAcquire_12fc220@@YAXPEAULockObj_12fc220@@@Z",
+        "?PrepareOwner_1382d40@@YAXPEAUOwner_14842d0@@@Z",
+        "?LockRelease_12fc220@@YAXPEAULockObj_12fc220@@@Z",
+        "GetSlotsEnd_12fc220",
+        "?Push_12dd9e0@@YAXPEAUHolder_12dd9e0@@$$QEAV?$UniquePtr@VBaseWork_14842d0@@@bnet@@@Z",
+        "??1LockGuard_12fc220@@QEAA@XZ",
+        "??1?$UniquePtr@VBaseWork_14842d0@@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

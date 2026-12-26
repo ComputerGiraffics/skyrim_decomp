@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f115531ed65ead48510785cc0558ca1f92a209ec256c956e4aa396d677ce3da9.json",
+  "versions": [
+    {
+      "sha256": "f115531ed65ead48510785cc0558ca1f92a209ec256c956e4aa396d677ce3da9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function4d1fe0@Owner4d1fe0@@QEAA_NAEBV?$NiPointer@VBSMultiBoundRoom@@@@@Z",
+        "?Move@BSTArrayBase@@QEAAXPEAXIIII@Z"
+      ]
+    }
+  ]
+}

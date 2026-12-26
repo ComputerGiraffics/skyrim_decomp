@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/398eb713332559512ef50a594603de5da91029a01b018711c46a8a10aebe4621.json",
+  "versions": [
+    {
+      "sha256": "398eb713332559512ef50a594603de5da91029a01b018711c46a8a10aebe4621",
+      "base": null,
+      "added": [
+        "?UpdateViewAndPerspective@GFxCharacter_d39e90@@QEAAXXZ",
+        "?AddRef@GRefCountImpl@@QEAAXXZ",
+        "?Release@GRefCountImpl@@QEAAXXZ"
+      ]
+    }
+  ]
+}

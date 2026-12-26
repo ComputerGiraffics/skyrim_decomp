@@ -1,0 +1,194 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "ff770e0f07fc05df75e23d6c448459c9ded9f9f0a504e1ed57e79e915d34d958",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/thirdparty/scaleform/GASBitmapFilterObject_ddd540.cpp",
+          "reconstruction/thirdparty/scaleform/GASBitmapFilterObject_ddd540.h",
+          "reconstruction/unmapped/support/Cxformd6dcf0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "4a20adc31268102dab6bef7f2aec0eb7fedfb977",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "dab4c95f1a6526366ed41ee1b5e965021e8a14f769ea949ec08c8a324a2cb98e",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "d98e5fae8b78595412f5929c64cdea98153b765d7e96ad6938195508c0e7b612",
+    "os": "windows",
+    "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51969253625,
+    "rva": "0xddd540",
+    "schema": 2,
+    "source_sha256": "07307ba6e1da98a98b8cdfdae627651c0e8ab0980e74f931bd84de8607423c9b",
+    "status": "pass",
+    "symbols": [
+      "??0GASBitmapFilterObject@@QEAA@PEAVGASEnvironment@@II@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "dab4c95f1a6526366ed41ee1b5e965021e8a14f769ea949ec08c8a324a2cb98e",
+      "normalized_sha256": "d98e5fae8b78595412f5929c64cdea98153b765d7e96ad6938195508c0e7b612",
+      "rva": 14538048,
+      "size": 130
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/thirdparty/scaleform/GASBitmapFilterObject_ddd540.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xddd540",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-noeh.json",
+    "sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "c1a6ed61ada5f33ff69ccd49eb3e5d0cf1890baf77bf23d65e29181913aa1fac",
+          "code_sections": 1,
+          "object_sha256": "ff770e0f07fc05df75e23d6c448459c9ded9f9f0a504e1ed57e79e915d34d958"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 16,
+          "code_bytes_exact": 114,
+          "code_bytes_total": 130,
+          "eh": {
+            "bytes": 16,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 4
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 14538048,
+          "size": 130,
+          "symbol": "??0GASBitmapFilterObject@@QEAA@PEAVGASEnvironment@@II@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/thirdparty/scaleform/GASBitmapFilterObject_ddd540.cpp",
+          "source_revision": "07307ba6e1da98a98b8cdfdae627651c0e8ab0980e74f931bd84de8607423c9b"
+        },
+        "symbol_map_sha256": "a0c7119876da33c4f536e7329effee722f3564a829c6ed222f7f148f5566a7da",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xddd540"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/thirdparty/scaleform/GASBitmapFilterObject_ddd540.cpp",
+    "digest": "07307ba6e1da98a98b8cdfdae627651c0e8ab0980e74f931bd84de8607423c9b",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/thirdparty/scaleform/GASBitmapFilterObject_ddd540.cpp",
+      "reconstruction/thirdparty/scaleform/GASBitmapFilterObject_ddd540.h",
+      "reconstruction/unmapped/support/Cxformd6dcf0.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/a0c7119876da33c4f536e7329effee722f3564a829c6ed222f7f148f5566a7da.json",
+    "sha256": "a0c7119876da33c4f536e7329effee722f3564a829c6ed222f7f148f5566a7da"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

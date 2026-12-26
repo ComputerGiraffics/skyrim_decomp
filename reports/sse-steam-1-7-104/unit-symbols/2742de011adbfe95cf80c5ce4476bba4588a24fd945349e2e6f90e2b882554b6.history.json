@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2742de011adbfe95cf80c5ce4476bba4588a24fd945349e2e6f90e2b882554b6.json",
+  "versions": [
+    {
+      "sha256": "2742de011adbfe95cf80c5ce4476bba4588a24fd945349e2e6f90e2b882554b6",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?RemoveElement@BSTMapBase_14ccd70@@QEAA_NAEB_K@Z",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "??1Part383b70@@QEAA@XZ"
+      ]
+    }
+  ]
+}

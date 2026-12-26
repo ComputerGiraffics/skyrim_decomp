@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c0e2ea215c721beef7d40ed6e2f35ed13bb2f1c4da23ebba668b5be2aaf50062.json",
+  "versions": [
+    {
+      "sha256": "c0e2ea215c721beef7d40ed6e2f35ed13bb2f1c4da23ebba668b5be2aaf50062",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BGSFootIkRaycastInterfaceDB@@QEAA@XZ",
+        "??_7FootIkBase@@6B@",
+        "?g_footIkSingleton@@3PEAVBGSFootIkRaycastInterfaceDB@@EA",
+        "??_7BGSFootIkRaycastInterfaceDB@@6B@",
+        "?g_footIkSentinel@@3EA",
+        "?g_footIkMemMgrState@@3IA",
+        "?g_footIkMemMgr@@3UFootIkMemManager@@A",
+        "?InitFootIkMemMgr@@YAXPEAUFootIkMemManager@@PEAI@Z",
+        "?AllocFootIkMem@@YAPEAXPEAUFootIkMemManager@@_KI_N@Z",
+        "??0FootIkArrayAllocBase@@QEAA@XZ",
+        "??0FootIkArrayCountBase@@QEAA@XZ",
+        "?Reserve@FootIkArray@@QEAAXI@Z",
+        "??1FootIkBase@@UEAA@XZ",
+        "??1?$FootIkSingletonBase@VBGSFootIkRaycastInterfaceDB@@@@QEAA@XZ",
+        "??1FootIkMapWrapper@@QEAA@XZ",
+        "??1FootIkArray@@QEAA@XZ",
+        "??1FootIkArrayAllocBase@@QEAA@XZ",
+        "?CreateSingleton@BGSFootIkRaycastInterfaceDB@@SAXXZ",
+        "?g_footIkStorage@@3T?$_Align_type@N$0FI@@std@@A",
+        "?g_footIkInterface@@3PEAVBGSFootIkRaycastInterfaceDB@@EA"
+      ]
+    }
+  ]
+}

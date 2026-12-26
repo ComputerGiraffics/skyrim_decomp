@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_ResetEvent": {
+      "rva": 24936752,
+      "size": null
+    },
+    "?Reset@JobListLocal_ebe4f0@@QEAAXXZ": {
+      "rva": 15459568,
+      "size": 174
+    },
+    "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@V?$BSTAtomicValue@_J@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z": {
+      "rva": 15452992,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_ResetEvent",
+        "rva": "0x17c8130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reset@JobListLocal_ebe4f0@@QEAAXXZ",
+        "rva": "0xebe4f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@V?$BSTAtomicValue@_J@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "rva": "0xebcb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

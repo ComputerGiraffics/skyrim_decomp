@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/102d79bd14e6f69448a70edd990e0d5f313ecaa36579a34ede384fc7e7f12c66.json",
+  "versions": [
+    {
+      "sha256": "102d79bd14e6f69448a70edd990e0d5f313ecaa36579a34ede384fc7e7f12c66",
+      "base": null,
+      "added": [
+        "__xmm@bf800000000000003f800000bf800000",
+        "__xmm@bf8000003f80000000000000bf800000",
+        "__xmm@000000003f8000003f80000000000000",
+        "__xmm@3f800000000000000000000000000000",
+        "__xmm@000000003f8000003f8000003f800000",
+        "__CxxFrameHandler3",
+        "?InitQuad@QuadOwner14f40d0@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?CreateTriShape@@YAPEAVQuadShape152f520@@IPEBGIPEBUQuadPoint152f520@@PEBUQuadTexCoord152f520@@PEBX333333333@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}
