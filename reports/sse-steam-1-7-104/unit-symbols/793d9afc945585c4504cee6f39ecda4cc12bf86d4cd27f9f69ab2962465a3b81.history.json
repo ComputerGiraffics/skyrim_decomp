@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/793d9afc945585c4504cee6f39ecda4cc12bf86d4cd27f9f69ab2962465a3b81.json",
+  "versions": [
+    {
+      "sha256": "793d9afc945585c4504cee6f39ecda4cc12bf86d4cd27f9f69ab2962465a3b81",
+      "base": null,
+      "added": [
+        "?HideButton@UI_bottomBar@@QEAA_NPEBD@Z",
+        "??_C@_00CNPNBAHC@@"
+      ]
+    }
+  ]
+}

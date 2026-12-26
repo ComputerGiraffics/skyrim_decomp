@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1a517e3f36e6b639e96384c416e7e6cc9d5df3de8c0ee8012a41c8b807ea45f6.json",
+  "versions": [
+    {
+      "sha256": "1a517e3f36e6b639e96384c416e7e6cc9d5df3de8c0ee8012a41c8b807ea45f6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AllocateLocation@BGSPackageDataObjectList@@UEBAPEBVIAIWorldLocation@@AEAVAIWorldLocationContext@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetSmartPointer@HandleManager450e00@@SA_NAEBV?$BSPointerHandle@VRefr450e00@@@@AEAV?$CountedRef450e00@VRefr450e00@@@@@Z",
+        "?g_minLocationRadius@@3VSetting450e00@@A",
+        "?GetRadius@Refr450e00@@QEBAMXZ",
+        "?CreateRefLocation448940@@YAPEBVIAIWorldLocation@@AEBV?$CountedRef450e00@VRefr450e00@@@@M@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$CountedRef450e00@VRefr450e00@@@@QEAA@XZ",
+        "??1HandleRef450e00@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b4aa7f902c02f3e8675d4dd9c306d1f4fb410ba8cd61ab8eb1f45591fd62009c.json",
+  "versions": [
+    {
+      "sha256": "b4aa7f902c02f3e8675d4dd9c306d1f4fb410ba8cd61ab8eb1f45591fd62009c",
+      "base": null,
+      "added": [
+        "?ReleaseEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVLipSynchAnim@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@2@I@Z",
+        "?Function242700@@YA_NPEAX0@Z",
+        "?g_tombstone2079f40@@3IA",
+        "?Callee245630@@YAXPEAXI@Z",
+        "??3@YAXPEAX_K@Z",
+        "?Function246e80@@YAXPEAX0I@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/91bbe1214a6e06d58fed9f473886b26a39ebe07958ce70bfe2c83e222d4ed51f.json",
+  "versions": [
+    {
+      "sha256": "91bbe1214a6e06d58fed9f473886b26a39ebe07958ce70bfe2c83e222d4ed51f",
+      "base": null,
+      "added": [
+        "__imp_ResetEvent",
+        "?Reset@JobListLocal_ebe4f0@@QEAAXXZ",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@V?$BSTAtomicValue@_J@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z"
+      ]
+    }
+  ]
+}

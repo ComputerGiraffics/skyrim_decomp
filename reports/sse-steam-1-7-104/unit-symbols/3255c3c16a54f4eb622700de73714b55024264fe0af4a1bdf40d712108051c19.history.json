@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3255c3c16a54f4eb622700de73714b55024264fe0af4a1bdf40d712108051c19.json",
+  "versions": [
+    {
+      "sha256": "3255c3c16a54f4eb622700de73714b55024264fe0af4a1bdf40d712108051c19",
+      "base": null,
+      "added": [
+        "?GetSegmentSphere1116250@@YAAEAUhkVector4@@AEAU1@AEBU1@1M@Z",
+        "?g_half19ba490@@3T__m128@@B"
+      ]
+    }
+  ]
+}

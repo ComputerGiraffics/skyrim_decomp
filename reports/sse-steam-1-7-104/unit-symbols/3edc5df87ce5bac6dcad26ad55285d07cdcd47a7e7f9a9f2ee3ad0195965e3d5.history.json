@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3edc5df87ce5bac6dcad26ad55285d07cdcd47a7e7f9a9f2ee3ad0195965e3d5.json",
+  "versions": [
+    {
+      "sha256": "3edc5df87ce5bac6dcad26ad55285d07cdcd47a7e7f9a9f2ee3ad0195965e3d5",
+      "base": null,
+      "added": [
+        "__xmm@3f0000003f0000003f0000003f000000",
+        "__xmm@3f2aaaab3f2aaaab3f2aaaab3f2aaaab",
+        "__xmm@3eaaaaab3eaaaaab3eaaaaab3eaaaaab",
+        "?DecodeBC1@DirectX@@YAXPEAT__m128@@PEBUD3DX_BC1@1@@Z",
+        "?U565And@?1??XMLoadU565@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU565@23@@Z@4UXMVECTORI32@3@B",
+        "?U565Mul@?1??XMLoadU565@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU565@23@@Z@4UXMVECTORF32@3@B",
+        "?s_Scale@?1??DecodeBC1@DirectX@@YAXPEAT__m128@@PEBUD3DX_BC1@2@@Z@4UXMVECTORF32@2@A",
+        "?g_XMSelect1110@DirectX@@3UXMVECTORU32@1@B",
+        "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B"
+      ]
+    }
+  ]
+}

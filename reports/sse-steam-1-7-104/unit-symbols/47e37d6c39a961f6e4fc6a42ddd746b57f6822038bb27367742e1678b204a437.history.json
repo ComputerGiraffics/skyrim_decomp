@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/47e37d6c39a961f6e4fc6a42ddd746b57f6822038bb27367742e1678b204a437.json",
+  "versions": [
+    {
+      "sha256": "47e37d6c39a961f6e4fc6a42ddd746b57f6822038bb27367742e1678b204a437",
+      "base": null,
+      "added": [
+        "__real@ba83126f",
+        "__real@3a83126f",
+        "?GetActorValueColor992510@@YAPEBDW4ActorValue@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter_992510@@EA",
+        "?GetActorValueModifier@PlayerCharacter_992510@@QEBAMW4ACTOR_VALUE_MODIFIER@@W4ActorValue@@@Z",
+        "?g_loweredColor1985338@@3QBDB",
+        "?g_raisedColor1985340@@3QBDB",
+        "?g_normalColor1985330@@3QBDB"
+      ]
+    }
+  ]
+}

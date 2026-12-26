@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9605d5e5987a17cb5bd6f9045a94580807139bba0c79c0037f89f29af18670d4.json",
+  "versions": [
+    {
+      "sha256": "9605d5e5987a17cb5bd6f9045a94580807139bba0c79c0037f89f29af18670d4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Emplace@Owner93f480@@QEAAIPEAVForm93f480@@0V?$ObjectPointer6b7650@VNiRefObject@@@@IM@Z",
+        "??_7?$BSTArrayAllocatorFunctor@V?$SmallStorage6b7650@$0OA@@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?IsCreated@Form93f480@@QEBA_NXZ",
+        "?g_createdObjectManager219e588@@3PEAVCreatedObjectManager93f480@@EA",
+        "?Function63f540@CreatedObjectManager93f480@@QEAAXPEAVForm93f480@@@Z",
+        "??1?$ObjectPointer6b7650@VNiRefObject@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@V?$SmallStorage6b7650@$0OA@@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
