@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,9 +27,10 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "65348b9fdcf4f1eac3736c819a7827c4315c7397402e8765b14fb3bfef38105b",
+        "object_sha256": "6f76941a14430ed87a094f67d1e3bf66700efc10bd17e1f8f23380fe4900417f",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkbBlendingTransitionEffect_b1ba10.cpp",
           "reconstruction/bshavok/hkbBlendingTransitionEffect_b1ba10.h",
           "reconstruction/bshavok/hkbGenerator.h",
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b707a1c218475560953e1eaafbff1d3129e48870",
+    "base_sha": "10e99bfacc40c0272558cda9fecf16c2bb74eca4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "6dbf18cb751770a02c692ecd0e74e318affb087e",
+    "head_sha": "eca96360c3ef28312d118acb3ea41b5981b5cd31",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51846784728,
+    "run_id": 51871423515,
     "rva": "0xb1ba10",
     "schema": 2,
-    "source_sha256": "033084d8137ef121769d757bec87ed4d5ff1bf1c63395e8f13b980ab1613c86e",
+    "source_sha256": "1f4b25bce7e11b04e30334411eb21effb515c9b5c2b300d381954a1f15dbcdc5",
     "status": "pass",
     "symbols": [
       "?Functionb1ba10@hkbBlendingTransitionEffect@@QEBA_NXZ"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "8fc69c60f9eecd6a400fde89d9b2cf291200fd037cb159b83b65976e95541d50",
           "code_sections": 1,
-          "object_sha256": "65348b9fdcf4f1eac3736c819a7827c4315c7397402e8765b14fb3bfef38105b"
+          "object_sha256": "6f76941a14430ed87a094f67d1e3bf66700efc10bd17e1f8f23380fe4900417f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkbBlendingTransitionEffect_b1ba10.cpp",
-          "source_revision": "033084d8137ef121769d757bec87ed4d5ff1bf1c63395e8f13b980ab1613c86e"
+          "source_revision": "1f4b25bce7e11b04e30334411eb21effb515c9b5c2b300d381954a1f15dbcdc5"
         },
         "symbol_map_sha256": "46d187b63f0beeb348ccd2398f2109f787d840f9726f2166fb1e034485458d7f",
         "target": {
@@ -178,9 +179,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkbBlendingTransitionEffect_b1ba10.cpp",
-    "digest": "033084d8137ef121769d757bec87ed4d5ff1bf1c63395e8f13b980ab1613c86e",
+    "digest": "1f4b25bce7e11b04e30334411eb21effb515c9b5c2b300d381954a1f15dbcdc5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkbBlendingTransitionEffect_b1ba10.cpp",
       "reconstruction/bshavok/hkbBlendingTransitionEffect_b1ba10.h",
       "reconstruction/bshavok/hkbGenerator.h",

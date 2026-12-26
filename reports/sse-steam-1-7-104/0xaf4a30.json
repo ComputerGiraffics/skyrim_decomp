@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "70941b8e2eb1c8bea5e8eed0e67800731e0b5d41c12c5b4a45ec762564c094ee",
+        "object_sha256": "26d44ef65308454b89a8815ef1aabd886b362b1e40a5c4267ef6b0d71f4f4a69",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkArray.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkbGenerator.h",
           "reconstruction/bshavok/hkbNode.h",
           "reconstruction/bshavok/hkbStateMachine_af4a30.cpp",
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6af10003337fcc292e27d98b7edd9cf9cb20cd8b",
+    "base_sha": "10e99bfacc40c0272558cda9fecf16c2bb74eca4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "0f4d413c6d5aa6c67ce97981836e171923007016",
+    "head_sha": "eca96360c3ef28312d118acb3ea41b5981b5cd31",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "e2f14ad5fe841c878971811f423c8c6d4544043335361031eff0ff8b04954d5c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51837346078,
+    "run_id": 51871423515,
     "rva": "0xaf4a30",
     "schema": 2,
-    "source_sha256": "d38a97c7259b2331adb987f0f4e2acd4e0ef7c9216117c018674dc192b6a6206",
+    "source_sha256": "d021cd32e160dbcd5238b62334819d5bde9d3a8fcd47d90f16933bfdf480d664",
     "status": "pass",
     "symbols": [
       "?findStateIndex@hkbStateMachine@@QEAAHH@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "f2a1dfaa2d4ff2e2b9c5ebcf45e6531ea8f58d6a593980e76beba0a49faaad7f",
           "code_sections": 1,
-          "object_sha256": "70941b8e2eb1c8bea5e8eed0e67800731e0b5d41c12c5b4a45ec762564c094ee"
+          "object_sha256": "26d44ef65308454b89a8815ef1aabd886b362b1e40a5c4267ef6b0d71f4f4a69"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkbStateMachine_af4a30.cpp",
-          "source_revision": "d38a97c7259b2331adb987f0f4e2acd4e0ef7c9216117c018674dc192b6a6206"
+          "source_revision": "d021cd32e160dbcd5238b62334819d5bde9d3a8fcd47d90f16933bfdf480d664"
         },
         "symbol_map_sha256": "4cc1a7424635c35a86f0d22d760fdc3c190274440b79ffebd5ff7e15cbbf189f",
         "target": {
@@ -180,10 +181,11 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkbStateMachine_af4a30.cpp",
-    "digest": "d38a97c7259b2331adb987f0f4e2acd4e0ef7c9216117c018674dc192b6a6206",
+    "digest": "d021cd32e160dbcd5238b62334819d5bde9d3a8fcd47d90f16933bfdf480d664",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkArray.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkbGenerator.h",
       "reconstruction/bshavok/hkbNode.h",
       "reconstruction/bshavok/hkbStateMachine_af4a30.cpp",

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,9 +25,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b51876e0652984f780b5343b401e213431fcb816f350d52164dbb61b18205be1",
+        "object_sha256": "a8dbddc07fe857f4eb65781c8546b9f493425fab830dc68f79c760c9a16d33c2",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkbCharacterAddedInfo_10d2430.cpp",
           "reconstruction/bshavok/hkbCharacterAddedInfo_10d2430.h",
           "reconstruction/bshavok/hkbNode.h"
@@ -36,18 +37,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "984e707d5a6b1feb980e57e1966a95233242f485",
+    "base_sha": "10e99bfacc40c0272558cda9fecf16c2bb74eca4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "9580ca827a7def2e4ad026c94e8f3fd4f1551664",
+    "head_sha": "eca96360c3ef28312d118acb3ea41b5981b5cd31",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +61,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51834428019,
+    "run_id": 51871423515,
     "rva": "0x10d2430",
     "schema": 2,
-    "source_sha256": "74b0a4a39bb3371a9272315aed6fd4c774b4fe7ab6907ca5734b539fc5d8c0e6",
+    "source_sha256": "445c7c8844759148bb709a4bcab0176865c692a13735b596445ea1558e3f8eb6",
     "status": "pass",
     "symbols": [
       "?GetVtable@hkbCharacterAddedInfo@@SAPEBXXZ"
@@ -92,14 +93,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "95d82606bf9cef5cd312e46624dedbc0b7afbe912fa677c27417224d5dbb070d",
           "code_sections": 1,
-          "object_sha256": "b51876e0652984f780b5343b401e213431fcb816f350d52164dbb61b18205be1"
+          "object_sha256": "a8dbddc07fe857f4eb65781c8546b9f493425fab830dc68f79c760c9a16d33c2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -161,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkbCharacterAddedInfo_10d2430.cpp",
-          "source_revision": "74b0a4a39bb3371a9272315aed6fd4c774b4fe7ab6907ca5734b539fc5d8c0e6"
+          "source_revision": "445c7c8844759148bb709a4bcab0176865c692a13735b596445ea1558e3f8eb6"
         },
         "symbol_map_sha256": "450e0b32f10c212fbc9c8ed40f76ec3824a9c3930248fc0f3ddf57654118381d",
         "target": {
@@ -174,9 +175,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkbCharacterAddedInfo_10d2430.cpp",
-    "digest": "74b0a4a39bb3371a9272315aed6fd4c774b4fe7ab6907ca5734b539fc5d8c0e6",
+    "digest": "445c7c8844759148bb709a4bcab0176865c692a13735b596445ea1558e3f8eb6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkbCharacterAddedInfo_10d2430.cpp",
       "reconstruction/bshavok/hkbCharacterAddedInfo_10d2430.h",
       "reconstruction/bshavok/hkbNode.h"

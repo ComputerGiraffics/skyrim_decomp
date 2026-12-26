@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,29 +26,30 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "418bbc6f0208b9ebcededaf658dfcec75166b02554af94096c517395404a16c3",
+        "object_sha256": "77b3b4a6398e2d57fd8806a4206481839223c19913f53446b0ac6eefd2582593",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/BSBoneSwitchGeneratorBoneData_bb3850.cpp",
           "reconstruction/bshavok/BSBoneSwitchGeneratorBoneData_bb3850.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkbNode.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "b707a1c218475560953e1eaafbff1d3129e48870",
+    "base_sha": "10e99bfacc40c0272558cda9fecf16c2bb74eca4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "6dbf18cb751770a02c692ecd0e74e318affb087e",
+    "head_sha": "eca96360c3ef28312d118acb3ea41b5981b5cd31",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51846784728,
+    "run_id": 51871423515,
     "rva": "0xbb3850",
     "schema": 2,
-    "source_sha256": "cb15836c4346323a16fc2d09bacdc8e2b6bf76191970fe3046679f0dd2cb16fa",
+    "source_sha256": "133ad55269bcc515a38c05b15882144405e084b0c8caaa5c46963a667f80d876",
     "status": "pass",
     "symbols": [
       "??0BSBoneSwitchGeneratorBoneData@@QEAA@UhkFinishLoadedObjectFlag@@@Z"
@@ -93,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "97a4a630af03deea11a437e28c9d92107d1372b1138543d5afe98068d64da21f",
           "code_sections": 1,
-          "object_sha256": "418bbc6f0208b9ebcededaf658dfcec75166b02554af94096c517395404a16c3"
+          "object_sha256": "77b3b4a6398e2d57fd8806a4206481839223c19913f53446b0ac6eefd2582593"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/BSBoneSwitchGeneratorBoneData_bb3850.cpp",
-          "source_revision": "cb15836c4346323a16fc2d09bacdc8e2b6bf76191970fe3046679f0dd2cb16fa"
+          "source_revision": "133ad55269bcc515a38c05b15882144405e084b0c8caaa5c46963a667f80d876"
         },
         "symbol_map_sha256": "e2bbd29c0b4f6705b60f5f407bcf7dd2c2e982ab8e9c21a182155bf2913ca6ee",
         "target": {
@@ -176,11 +177,12 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/BSBoneSwitchGeneratorBoneData_bb3850.cpp",
-    "digest": "cb15836c4346323a16fc2d09bacdc8e2b6bf76191970fe3046679f0dd2cb16fa",
+    "digest": "133ad55269bcc515a38c05b15882144405e084b0c8caaa5c46963a667f80d876",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/BSBoneSwitchGeneratorBoneData_bb3850.cpp",
       "reconstruction/bshavok/BSBoneSwitchGeneratorBoneData_bb3850.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkbNode.h"
     ]
   },

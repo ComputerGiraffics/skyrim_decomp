@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,9 +25,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4f93fb2d5d6c9a2f2edb31ca839648e670c6dc2fc7a062a25bb97905fdf715e5",
+        "object_sha256": "17a5779953305ac2b6918fcbf74da06b4cf4d52360aa4ae79dd5ee027885707b",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkbNode.h",
           "reconstruction/bshavok/hkpGroupCollisionFilter_b9b5d0.cpp",
           "reconstruction/bshavok/hkpGroupCollisionFilter_b9b5d0.h"
@@ -36,18 +37,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "7798b4a9b0b709a33b0a572fdf87bad426e08f6d",
+    "base_sha": "10e99bfacc40c0272558cda9fecf16c2bb74eca4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "15a848f418f770e865479b60d571ebc386a8e259",
+    "head_sha": "eca96360c3ef28312d118acb3ea41b5981b5cd31",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +61,10 @@
     "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51845226469,
+    "run_id": 51871423515,
     "rva": "0xb9b5d0",
     "schema": 2,
-    "source_sha256": "2a08614c83d6aee52f5bdc0b5894fa251239b056af1dfbbb798d83734f03e989",
+    "source_sha256": "c0bf65ff0e620b6bdc93a9abad7ddae3c4f6a70553bb3f91efeee56e07231822",
     "status": "pass",
     "symbols": [
       "?FinishLoadedObject@hkpGroupCollisionFilter@@SAXPEAXH@Z"
@@ -92,14 +93,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "4de38bc924157c7e324ceafca09a85daf4d8888b1e71300cf3e84f3a71c3937e",
           "code_sections": 1,
-          "object_sha256": "4f93fb2d5d6c9a2f2edb31ca839648e670c6dc2fc7a062a25bb97905fdf715e5"
+          "object_sha256": "17a5779953305ac2b6918fcbf74da06b4cf4d52360aa4ae79dd5ee027885707b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -161,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkpGroupCollisionFilter_b9b5d0.cpp",
-          "source_revision": "2a08614c83d6aee52f5bdc0b5894fa251239b056af1dfbbb798d83734f03e989"
+          "source_revision": "c0bf65ff0e620b6bdc93a9abad7ddae3c4f6a70553bb3f91efeee56e07231822"
         },
         "symbol_map_sha256": "f39062ea0626229e773ed7cde3bcb7014819b22a639cd4abb1273ee00b98dffa",
         "target": {
@@ -174,9 +175,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkpGroupCollisionFilter_b9b5d0.cpp",
-    "digest": "2a08614c83d6aee52f5bdc0b5894fa251239b056af1dfbbb798d83734f03e989",
+    "digest": "c0bf65ff0e620b6bdc93a9abad7ddae3c4f6a70553bb3f91efeee56e07231822",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkbNode.h",
       "reconstruction/bshavok/hkpGroupCollisionFilter_b9b5d0.cpp",
       "reconstruction/bshavok/hkpGroupCollisionFilter_b9b5d0.h"
