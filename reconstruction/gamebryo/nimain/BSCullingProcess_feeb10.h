@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header generated/crashlogger_pdb/types/NiCullingProcess.h for NiCullingProcess.
 // BSCullingProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiCullingProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSCullingProcess::Functionfeeb10, CullingProcessManager, g_cullingProcessManager, unknown128: STANDIN GUESS(low)
 #pragma once
 
@@ -44,9 +45,8 @@ extern CullingProcessManager* g_cullingProcessManager;
 class BSCullingProcess : public NiCullingProcess
 {
 public:
-    virtual ~BSCullingProcess();
-
     void Functionfeeb10();  // compared: 0xfeeb10
 
     std::uint8_t unknown128[0x300D0];  // 128
 };
+static_assert(offsetof(BSCullingProcess, unknown128) == 0x128, "unknown128 offset");
