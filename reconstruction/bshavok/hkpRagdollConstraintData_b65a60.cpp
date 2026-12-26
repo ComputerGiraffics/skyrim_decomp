@@ -5,7 +5,7 @@
 // 0xb65a60 hkpRagdollConstraintData::Atoms::Atoms
 // CI hash: 0xb65a60 ??0Atoms@hkpRagdollConstraintData@@QEAA@XZ
 // Adapted bodies: none.
-#include "hkpRagdollConstraintData_b64e80.h"
+#include "hkpRagdollConstraintData_b65a60.h"
 
 // A ragdoll joint has motors and friction, and limits its twist and its swing. Each atom sets its own start state.
 hkpRagdollConstraintData::Atoms::Atoms()
