@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names; sibling symbol-file names; a sibling body; declarations of ai/Actor.h, labelled there).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names; names of the sibling symbol file tesv-2013-map; an F4 sibling body; declarations of ai/Actor.h, labelled there).
 // Code origin: CreateCellAt: original reconstruction from the pinned image listing; AssignToCell: adapted from the sibling body named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_4_o2.cpp:81
@@ -24,6 +24,7 @@ inline float RoundDown(float a_value)
 }
 }
 
+// Returns the cell at the place in the world space; when there is none, makes one if the caller wants it and this thread may create cells.
 TESObjectCELL* TESDataHandler::CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_worldSpace, bool a_create)
 {
     if (!a_worldSpace) {
@@ -58,7 +59,7 @@ bool TESDataHandler::AssignToCell(TESObjectCELL* a_cell, TESObjectREFR* a_ref)
     const bool altered = a_cell->IsAltered();
     a_cell->AttachReference(a_ref, false);
     if (a_ref->objectReference == g_baseObject31df238 || a_ref->objectReference == g_baseObject31df288) {
-        a_cell->SetAltered(altered);
+        a_cell->Unk024(altered);  // sets the altered flag; SetAltered in the community headers
     }
     return true;
 }

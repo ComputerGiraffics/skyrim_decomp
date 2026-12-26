@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (declarations of FreeFunction_f20ec0.h and NiAVObject_150ed00.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xf20ec0 Functionf20ec0
 // Adapted bodies: none.
@@ -8,9 +8,9 @@
 // Route incomplete pairs to the fallback and bypass the preliminary check for special pairs.
 int Functionf20ec0(float value, Item_f20ec0* left, Item_f20ec0* right, bool* special)
 {
-    auto* first = left->holder->state;
+    auto* first = static_cast<State_f20ec0*>(left->holder->collisionObject);
     if (first) {
-        auto* second = right->holder->state;
+        auto* second = static_cast<State_f20ec0*>(right->holder->collisionObject);
         if (second) {
             const unsigned a = first->kind;
             const unsigned b = second->kind;

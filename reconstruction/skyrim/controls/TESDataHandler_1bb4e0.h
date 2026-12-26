@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; CommonLibSSE-NG declarations; sibling symbol-file names; a sibling body).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; CommonLibSSE-NG declarations; names of the sibling symbol file tesv-2013-map; an F4 sibling body).
 // Code origin: CreateCellAt: original reconstruction from the pinned image listing, the signature follows the CrashLogger PDB prototype; AssignToCell: adapted from the sibling body named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESDataHandler, TESObjectCELL, TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

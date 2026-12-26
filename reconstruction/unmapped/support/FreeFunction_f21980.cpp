@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling code; declarations of FreeFunction_f20ec0.h and NiRTTI_805e0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (sibling code; declarations of FreeFunction_f20ec0.h, NiAVObject_150ed00.h and ShadowSceneNode_150ed00.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling bodies named below; offsets and callees from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_d_o2.cpp:781
@@ -16,26 +16,26 @@
 int FindCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* second)
 {
     {
-        Holder_f20ec0* firstObject = first->holder;
+        NiAVObject* firstObject = first->holder;
 
-        if (firstObject->state == 0 && firstObject->IsNode()) {
-            Node_f20ec0* node = static_cast<Node_f20ec0*>(firstObject);
+        if (firstObject->collisionObject == nullptr && firstObject->AsNode()) {
+            NiNode* node = static_cast<NiNode*>(firstObject);
 
             unsigned int i = 0;
-            unsigned int end = node->childCount;
+            unsigned int end = node->children._freeIdx;
 
             // a switch node: only its active child
             for (const NiRTTI* rtti = firstObject->GetRTTI(); rtti; rtti = rtti->baseRTTI) {
                 if (rtti == &kSwitchNodeRtti_331c670) {
-                    i = static_cast<SwitchNode_f20ec0*>(firstObject)->index;
+                    i = static_cast<NiSwitchNode*>(firstObject)->index;
                     end = i + 1;
                     break;
                 }
             }
 
             for (; i < end; i++) {
-                Holder_f20ec0* child = node->children[i];
-                if (child == 0) {
+                NiAVObject* child = node->children.GetAt(i).get();
+                if (child == nullptr) {
                     continue;
                 }
 
@@ -50,26 +50,26 @@ int FindCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* 
     }
 
     {
-        Holder_f20ec0* secondObject = second->holder;
+        NiAVObject* secondObject = second->holder;
 
-        if (secondObject->state == 0 && secondObject->IsNode()) {
-            Node_f20ec0* node = static_cast<Node_f20ec0*>(secondObject);
+        if (secondObject->collisionObject == nullptr && secondObject->AsNode()) {
+            NiNode* node = static_cast<NiNode*>(secondObject);
 
             unsigned int i = 0;
-            unsigned int end = node->childCount;
+            unsigned int end = node->children._freeIdx;
 
             // a switch node: only its active child
             for (const NiRTTI* rtti = secondObject->GetRTTI(); rtti; rtti = rtti->baseRTTI) {
                 if (rtti == &kSwitchNodeRtti_331c670) {
-                    i = static_cast<SwitchNode_f20ec0*>(secondObject)->index;
+                    i = static_cast<NiSwitchNode*>(secondObject)->index;
                     end = i + 1;
                     break;
                 }
             }
 
             for (; i < end; i++) {
-                Holder_f20ec0* child = node->children[i];
-                if (child == 0) {
+                NiAVObject* child = node->children.GetAt(i).get();
+                if (child == nullptr) {
                     continue;
                 }
 
@@ -91,24 +91,24 @@ int FindCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* 
 int TestCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* second, bool* collision)
 {
     {
-        Holder_f20ec0* firstObject = first->holder;
+        NiAVObject* firstObject = first->holder;
 
-        if (firstObject->state == 0 && firstObject->IsNode()) {
-            Node_f20ec0* node = static_cast<Node_f20ec0*>(firstObject);
+        if (firstObject->collisionObject == nullptr && firstObject->AsNode()) {
+            NiNode* node = static_cast<NiNode*>(firstObject);
 
-            unsigned int end = node->childCount;
+            unsigned int end = node->children._freeIdx;
 
             // a switch node: the children up to its active one
             for (const NiRTTI* rtti = firstObject->GetRTTI(); rtti; rtti = rtti->baseRTTI) {
                 if (rtti == &kSwitchNodeRtti_331c670) {
-                    end = static_cast<SwitchNode_f20ec0*>(firstObject)->index + 1;
+                    end = static_cast<NiSwitchNode*>(firstObject)->index + 1;
                     break;
                 }
             }
 
             for (unsigned int i = 0; i < end; i++) {
-                Holder_f20ec0* child = node->children[i];
-                if (child == 0) {
+                NiAVObject* child = node->children.GetAt(i).get();
+                if (child == nullptr) {
                     continue;
                 }
 
@@ -123,24 +123,24 @@ int TestCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* 
     }
 
     {
-        Holder_f20ec0* secondObject = second->holder;
+        NiAVObject* secondObject = second->holder;
 
-        if (secondObject->state == 0 && secondObject->IsNode()) {
-            Node_f20ec0* node = static_cast<Node_f20ec0*>(secondObject);
+        if (secondObject->collisionObject == nullptr && secondObject->AsNode()) {
+            NiNode* node = static_cast<NiNode*>(secondObject);
 
-            unsigned int end = node->childCount;
+            unsigned int end = node->children._freeIdx;
 
             // a switch node: the children up to its active one
             for (const NiRTTI* rtti = secondObject->GetRTTI(); rtti; rtti = rtti->baseRTTI) {
                 if (rtti == &kSwitchNodeRtti_331c670) {
-                    end = static_cast<SwitchNode_f20ec0*>(secondObject)->index + 1;
+                    end = static_cast<NiSwitchNode*>(secondObject)->index + 1;
                     break;
                 }
             }
 
             for (unsigned int i = 0; i < end; i++) {
-                Holder_f20ec0* child = node->children[i];
-                if (child == 0) {
+                NiAVObject* child = node->children.GetAt(i).get();
+                if (child == nullptr) {
                     continue;
                 }
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through TexMetadata.h, labelled there; names from the included GridCellArray_226fa0.h, ComPtr.h, ID3D11Device.h, bscore/BSString.h and bscore/MemoryManager.h, labelled there; the pinned image listing).
+// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through TexMetadata.h, labelled there; names from the included GridCellArray_226fa0.h, ComPtr.h, ID3D11Device.h, bscore/BSString.h and bscore/MemoryManager.h, labelled there; an F4 sibling body named by the origin check only, not opened; the pinned image listing).
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // Code origin: adapted from DirectXTex/DirectXTexWIC.cpp; the copy through a block of its own follows WICTextureLoader/WICTextureLoader.cpp of the same revision.
 // Labels: v2
@@ -7,12 +7,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_2_o2.cpp:118 resembles _GetWICDither (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // pfGuid, hr, pWIC, source, FC, bpp, rowPitch, temp: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // slicePitch: GUESS(low)
-// operator new[]: declared in skyrim_shared/world/GridCellArray_226fa0.h
+// operator new[]: from skyrim_shared/world/GridCellArray_226fa0.h, labelled there; operator delete[]: from bscore/BSString.h, labelled there
 // 0x1027690 DirectX::_EncodeImage
 // CI hash: 0x1027690 ?_EncodeImage@DirectX@@YAHAEBUImage@1@IPEAUIWICBitmapFrameEncode@1@PEAUIPropertyBag2@1@@Z
 #include "FreeFunction_1027690.h"
 
+// Used from there: only operator delete[], which gives the block of pixels back to the game heap.
 #include "../../bscore/BSString.h"
+// Used from there: only operator new[], which takes the block of pixels from the game heap.
 #include "../../skyrim_shared/world/GridCellArray_226fa0.h"
 
 #include <cstring>

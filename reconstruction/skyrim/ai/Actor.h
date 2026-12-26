@@ -121,7 +121,7 @@
 // BSTObjectSet::unk00, BSTObjectSet::unk08, BSTObjectSet::unk28: GUESS(low); purpose unknown
 // ReferenceCaller, ReferenceCaller::operator(), ReferenceCaller::function: GUESS(low)
 // TESObjectCELL, TESObjectCELL::ForEachReference, TESObjectCELL::IsAttached, TESObjectCELL::kAttached, TESObjectCELL::cellFlags, TESObjectCELL::cellState, TESObjectCELL::references, TESObjectCELL::spinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// TESForm::SetAltered, TESForm::IsAltered, TESForm::kAltered, a_set, TESObjectCELL::IsInteriorCell, TESObjectCELL::kIsInteriorCell, TESObjectCELL::worldSpace, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_set of TESForm::Unk024 (SetAltered there), TESForm::IsAltered, TESForm::kAltered, TESObjectCELL::IsInteriorCell, TESObjectCELL::kIsInteriorCell, TESObjectCELL::worldSpace, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetWorldSpace: GUESS(medium)
 // TESObjectCELL::AttachReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::IsUnk13, TESObjectCELL::kUnk13: GUESS(low)
@@ -510,7 +510,7 @@ public:
     virtual void Unk021();  // 021
     virtual void Unk022();  // 022
     virtual void Unk023();  // 023
-    virtual void SetAltered(bool a_set);  // 024
+    virtual void Unk024(bool a_set);  // 024
     virtual void Unk025();  // 025
     virtual void Unk026();  // 026
     virtual void Unk027();  // 027
