@@ -21,9 +21,10 @@
 // bhkRigidBody::AddActCon, bhkSerializable::CloneCritLock, bhkSerializable::CloneCritUnlock, bhkWorldObject::CopyMembers, bhkWorldObject::CopyCinfo: SYMBOLS(tesv-2013-map)
 // bhkWorldObject::UpdateCollisionFilter, bhkWorldObject::SetCollisionFilter, CFilter::IsBit13Set, CFilter::SetBit13, bhkRigidBodyCinfo::ApplyScale, bhkRigidBodyCinfo::SwapEndian: GUESS(low)
 // hkpMotion::GetMass, hkpEntity::RemoveContactListener: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpRigidBody::sub_140A6EB10, hkHalf, limitContactImpulseUtilAndFlag, damageMultiplier, breakableBody, hkpBreakableBody, solverData, storageIndex, constraintsMaster, hkConstraintInternal, constraintsSlave, hkpConstraintInstance, constraintRuntime, simulationIsland, hkpSimulationIsland, uid, spuCollisionCallback, SpuCollisionCallback, util, hkSpuCollisionCallbackUtil, capacity, eventFilter, userFilter, actions, hkpAction, extendedListeners, ExtendedListeners, npData, hkpEntity::contactPointCallbackDelay, hkpEntity::autoRemoveLevel, hkpEntity::responseModifierFlags, hkpEntity::numShapeKeysInContactPointProperties: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpMaxSizeMotion: EXE_RTTI
-// hkpMaterial::hkpMaterial, hkHalf::value, full, fullBits, a_value, UpperHalfToFloat, a_half, bits, value, hkpMotion::unk134, hkpEntity::unkEC, hkpEntity::unk13B, hkpEntity::unk2C4, hkpEntity::unk2C8, SpuCollisionCallback::pad0C, a_shape: GUESS(low)
+// hkpRigidBody::sub_140A6EB10, limitContactImpulseUtilAndFlag, damageMultiplier, breakableBody, hkpBreakableBody, solverData, storageIndex, constraintsMaster, hkConstraintInternal, constraintsSlave, hkpConstraintInstance, constraintRuntime, simulationIsland, hkpSimulationIsland, uid, spuCollisionCallback, SpuCollisionCallback, util, hkSpuCollisionCallbackUtil, capacity, eventFilter, userFilter, actions, hkpAction, extendedListeners, ExtendedListeners, npData, hkpEntity::contactPointCallbackDelay, hkpEntity::autoRemoveLevel, hkpEntity::responseModifierFlags, hkpEntity::numShapeKeysInContactPointProperties: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpMaxSizeMotion: EXE_RTTI; the image's type records put hkpKeyframedRigidMotion between it and hkpMotion, which is left out here
+// hkHalf, UpperHalfToFloat: declared and labelled in the included hkHalf.h
+// hkpMaterial::hkpMaterial, hkpMotion::unk134, hkpEntity::unkEC, hkpEntity::unk13B, hkpEntity::unk2C4, hkpEntity::unk2C8, a_shape: GUESS(low)
 // hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, hkpEntity::contactListeners, hkpContactListener, hkpEntityListener, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpEntity::GetEntityListeners, hkpEntity::RemoveEntityListener, a_listener, hkpEntity::unkDC, hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
 // bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -60,6 +61,7 @@
 #include "../unmapped/support/NiPointer.h"
 #include "hkAabb.h"
 #include "hkContainerHeapAllocator.h"
+#include "hkHalf.h"
 #include "hkArray.h"
 #include "hkSmallArray.h"
 #include "hkVector4.h"
@@ -399,42 +401,6 @@ static_assert(offsetof(hkpMotion, savedMotion) == 0x128, "hkpMotion savedMotion 
 static_assert(offsetof(hkpMotion, gravityFactor) == 0x132, "hkpMotion gravityFactor offset");
 static_assert(sizeof(hkpMotion) == 0x140, "hkpMotion size");
 
-// Unpacks a float of which only the upper half was kept.
-inline float UpperHalfToFloat(std::int16_t a_half)
-{
-    union
-    {
-        std::int32_t bits;
-        float        value;
-    };
-    bits = a_half << 16;
-    return value;
-}
-
-// A float of which only the upper sixteen bits are kept. The other Havok header families (hkpCdBody_b3fce0.h,
-// hkReferencedObject_af3a50.h, hkpMotion.h) each declare their own and cannot be included with this one.
-class hkHalf
-{
-public:
-    // Keeps the sign, the exponent and the first bits of the mantissa.
-    hkHalf(float a_value)
-    {
-        union
-        {
-            float        full;
-            std::int32_t fullBits;
-        };
-        full = a_value;
-        value = static_cast<std::int16_t>(fullBits >> 16);
-    }
-
-    // Widens the kept bits back to a float.
-    operator float() const { return UpperHalfToFloat(value); }
-
-    std::int16_t value;  // 00
-};
-static_assert(sizeof(hkHalf) == 0x2, "hkHalf size");
-
 // The largest motion type; an entity keeps its motion in one of these.
 class hkpMaxSizeMotion : public hkpMotion
 {
@@ -460,9 +426,9 @@ class hkpSimulationIsland;
 struct hkConstraintInternal;
 class hkpConstraintInstance;
 class hkpAction;
-class hkpBreakableBody;
-class ExtendedListeners;
-class hkSpuCollisionCallbackUtil;
+struct hkpBreakableBody;
+struct ExtendedListeners;
+struct hkSpuCollisionCallbackUtil;
 
 struct SpuCollisionCallback
 {
@@ -472,13 +438,12 @@ struct SpuCollisionCallback
     std::uint16_t               capacity;     // 08
     std::uint8_t                eventFilter;  // 0A
     std::uint8_t                userFilter;   // 0B
-    std::uint32_t               pad0C;        // 0C
 };
 static_assert(sizeof(SpuCollisionCallback) == 0x10, "SpuCollisionCallback size");
 
 class hkpEntityListener;
 
-// A partial view of hkpEntity: only the members the bodies use are named.
+// hkpEntity; its virtual functions beyond those of hkpWorldObject are not declared yet.
 class hkpEntity : public hkpWorldObject
 {
 public:
