@@ -9,7 +9,6 @@
 // QPtr: SYMBOLS(fo4-pdb); as in bssystem/NiStream_ee3980.h
 // Function1e6900, Function1e6640, LoadStruct, LoadEditorID, LoadAlternateTextures, LoadTextureSwapChunk, ReadDataEndian, ReadStruct, SwapEndian16, SwapEndian32, buffer, a_size, a_alignment, a_struct, a_data, a_formVersion, read, size, editorID, context: GUESS(low)
 // ChunkID and their values, TESFile::formVersion, unk members, kFormLoadContext, kMaxEditorIDSize: GUESS(low); the values are the ones the functions test or pass
-// AnimatedObject, kBNAM: OBSERVED; the numbers that 0x27b750 compares with
 // LoadFullNameChunk and LoadSubrecord: named as in the merged units skyrim_shared/forms/TESFullName_1e83d0.h and unmapped/support/TESModel_1eade0.h
 #pragma once
 
@@ -32,7 +31,6 @@ enum class FormType : std::uint32_t
 {
     Global = 0x09,
     Grass = 0x25,
-    AnimatedObject = 0x53,
     WordOfPower = 0x76,
     ReverbParam = 0x86
 };
@@ -44,7 +42,6 @@ enum ChunkID : std::int32_t
     kEDID = 0x44494445,
     kOBND = 0x444E424F,
     kANAM = 0x4D414E41,
-    kBNAM = 0x4D414E42,
     kDATA = 0x41544144,
     kDNAM = 0x4D414E44,
     kFLTV = 0x56544C46,

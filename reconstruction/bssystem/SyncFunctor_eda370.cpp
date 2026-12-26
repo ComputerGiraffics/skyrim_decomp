@@ -10,7 +10,8 @@
 // Adapted bodies: CacheDriveTask_eda0f0::CopyStream, adapted from reconstruction/bssystem/CacheDriveTask_eda0f0.cpp of this repository, itself from src/f4staging/f4blk_141b80000_a_o2.cpp (0x141b8a9a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "SyncFunctor_eda370.h"
 
-// Copies a synchronously read source into the destination in buffer-sized packets, pausing when the drive asks for it.
+// Copies a synchronously read source into the destination in buffer-sized packets and tells the operation about each packet, an
+// error and the end.
 BSResource::ErrorCode CacheDriveTask_eda0f0::CopyStream(CacheContext_eda0f0& a_context,
     const BSTSmartPointer<StreamView_eda0f0>& a_destination, const SyncFunctor_eda370& a_source,
     const BSTSmartPointer<CacheDriveOp_eda0f0>& a_operation)
