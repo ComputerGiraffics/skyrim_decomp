@@ -1,0 +1,28 @@
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through unmapped/support/TESGlobal_3409a0.h and bsscript/BSTHashMap_14b0e40.h, sibling sources, FO4 PDB hints and the 2013 map)
+// Code origin: original reconstruction from the pinned image listing; declarations as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESObjectANIO, TESObjectANIO::Load, formEditorID, unloadEventName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// kEventNameSize: GUESS(low); the size the function reads
+// TESForm, TESModelTextureSwap, TESFile, a_mod: from unmapped/support/TESGlobal_3409a0.h, labelled there
+// NonNullString: from bsscript/BSTHashMap_14b0e40.h, labelled there
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bsscript/BSTHashMap_14b0e40.h"
+#include "unmapped/support/TESGlobal_3409a0.h"
+
+// The longest path-sized text of an event name.
+constexpr std::uint32_t kEventNameSize = 0x104;
+
+class TESObjectANIO : public TESForm, public TESModelTextureSwap
+{
+public:
+    bool Load(TESFile* a_mod) override;  // 06, compared: 0x27b750
+
+    BSFixedString formEditorID;     // 58
+    BSFixedString unloadEventName;  // 60
+};
+static_assert(offsetof(TESObjectANIO, unloadEventName) == 0x60, "TESObjectANIO::unloadEventName offset");
+static_assert(sizeof(TESObjectANIO) == 0x68, "TESObjectANIO size");

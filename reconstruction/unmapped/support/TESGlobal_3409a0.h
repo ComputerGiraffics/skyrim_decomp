@@ -27,10 +27,11 @@ struct FORM;
 struct FORM_GROUP;
 
 // The kinds of record these units read.
-enum class FormType : std::uint32_t
+enum class FormType : std::uint8_t
 {
     Global = 0x09,
     Grass = 0x25,
+    AnimatedObject = 0x53,
     WordOfPower = 0x76,
     ReverbParam = 0x86
 };
@@ -42,6 +43,7 @@ enum ChunkID : std::int32_t
     kEDID = 0x44494445,
     kOBND = 0x444E424F,
     kANAM = 0x4D414E41,
+    kBNAM = 0x4D414E42,
     kDATA = 0x41544144,
     kDNAM = 0x4D414E44,
     kFLTV = 0x56544C46,
