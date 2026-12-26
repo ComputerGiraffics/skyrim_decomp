@@ -42231,6 +42231,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/AIProcess_6ff030` | `Function6ff030` (GUESS) | `sse-steam-1-7-104` / `0x6ff030` / 24 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6ff030.json` | matched | full | - |
 | `skyrim/ai/AIProcess_6ff050` | `AIProcess::GetHeadtrackTarget` (COMMUNITY) | `sse-steam-1-7-104` / `0x6ff050` / 66 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6ff050.json` | matched | full | - |
 | `skyrim/ai/AIProcess_6ff0a0` | `AIProcess::Function6ff0a0` (GUESS) | `sse-steam-1-7-104` / `0x6ff0a0` / 45 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6ff0a0.json` | matched | full | - |
+| `skyrim/ai/AIProcess_6ff0e0` | `AIProcess::Function6ff0e0` (GUESS) | `sse-steam-1-7-104` / `0x6ff0e0` / 39 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6ff0e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6ff110` | `Function6ff110` (GUESS) | `sse-steam-1-7-104` / `0x6ff110` / 114 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6ff110.json` | matched | full | - |
 | `skyrim/ai/AIProcess` | `AIProcess::Function6ff190` (GUESS) | `sse-steam-1-7-104` / `0x6ff190` / 24 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6ff190.json` | matched | full | - |
 | `skyrim/ai/AIProcess_6ff1b0` | `AIProcess::GetDoorActivated` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x6ff1b0` / 38 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6ff1b0.json` | matched | full | - |
