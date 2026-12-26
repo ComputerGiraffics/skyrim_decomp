@@ -1,0 +1,30 @@
+// Source exposure: mixed (this project's unit for 0x5b5470; the pinned image listing).
+// Code origin: original, from the pinned image listing; the form follows that unit.
+// SPDX-License-Identifier: CC0-1.0
+// DeleteModCallback_5b40a0: GUESS(low) STANDIN
+// a_entry, entry, a_memory, a_size, g_bodyText20ae828, ConfirmDelete_5b40a0, data, Add: GUESS(low)
+// GFxValue, MessageCallback_5b5470, MessageBoxData_5b5470, QueueMessageBox_5b5470, g_buttonA_5b5470, g_buttonB_5b5470, bodyText, buttons, callback, unk38, unk48: from the included headers, labelled there
+#pragma once
+
+#include "FreeFunction_5b5470.h"
+#include "../../bsscaleform/GFxValue.h"
+
+#include <cstddef>
+#include <new>
+
+// Runs when the user confirms that a mod is to be deleted. It keeps the menu entry of the mod.
+class DeleteModCallback_5b40a0 : public MessageCallback_5b5470
+{
+public:
+    explicit DeleteModCallback_5b40a0(const GFxValue& a_entry) : entry(a_entry) {}
+    ~DeleteModCallback_5b40a0() override;  // 00
+
+    // The merged base class has one that keeps the memory.
+    static void operator delete(void* a_memory, std::size_t a_size) { ::operator delete(a_memory, a_size); }
+
+    GFxValue entry;  // 10
+};
+
+extern const char* g_bodyText20ae828;  // data at 0x20ae828
+
+void ConfirmDelete_5b40a0(const GFxValue& a_entry);  // compared: 0x5b40a0

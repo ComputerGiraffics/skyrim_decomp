@@ -1,0 +1,20 @@
+// Source exposure: mixed (this project's unit for 0x5b5470; the pinned image listing).
+// Code origin: original, from the pinned image listing; the form follows that unit.
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// Adapted bodies: none
+// 0x5b40a0 ConfirmDelete_5b40a0
+#include "DeleteModCallback_5b40a0.h"
+
+// Asks before the mod is deleted.
+void ConfirmDelete_5b40a0(const GFxValue& a_entry)
+{
+    MessageBoxData_5b5470* const data = new MessageBoxData_5b5470();
+    data->bodyText = g_bodyText20ae828;
+    data->buttons.Add(g_buttonA_5b5470);
+    data->buttons.Add(g_buttonB_5b5470);
+    data->unk38 = 0x19;
+    data->callback = new DeleteModCallback_5b40a0(a_entry);
+    data->unk48 = 0x0A;
+    QueueMessageBox_5b5470(data);
+}
