@@ -4,6 +4,8 @@
 // TESObjectLAND: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
 // Function2ac140: GUESS(low); provisional member name
 // Recipe: reconstruction/recipes/o2-fpfast.json
+// data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReadWeight, Refresh, unknown00: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>

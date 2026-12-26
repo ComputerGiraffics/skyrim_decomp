@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// GrabActorEffect, GrabActorEffect::Initialize: CRASHLOGGER_PDB(59818@2026.10.24)
+// GrabActorEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // GrabActorEffectRegistrar, GrabActorEffectRegistrar::GrabActorEffectRegistrar, GrabActorEffect::Create, GrabActorEffect::CheckCast, archetype, create, checkCast, checkTarget, g_GrabActorEffectRegistration: GUESS(low)
 #pragma once
 

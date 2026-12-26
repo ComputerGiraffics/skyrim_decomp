@@ -13,7 +13,7 @@
 // Clears the cached shader pointers selected by the flags and runs the trailing update.
 void BSLightingShader::Function15475d0()
 {
-    if ((unknown94 & 0x4000u) != 0) {
+    if ((currentRawTechnique & 0x4000u) != 0) {
         if (g_shaderPtr20CFDB0 != nullptr) {
             g_shaderDirtyFlags20CFC04 |= 0x4000u;
             g_shaderPtr20CFDB0 = nullptr;

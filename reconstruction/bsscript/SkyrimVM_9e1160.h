@@ -21,6 +21,7 @@ public:
     ~BSFixedString();
 
 private:
+    // A member with its own copy and clean-up: the target's unwind data has a step for it inside this class.
     struct EntryRef
     {
         EntryRef() = default;
@@ -34,7 +35,7 @@ private:
 
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. A null name is reported; the compiler drops that check here, because each name is a fixed array.
 class ScriptEventName :
     public BSFixedString
 {

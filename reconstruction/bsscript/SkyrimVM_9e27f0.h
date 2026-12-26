@@ -2,8 +2,10 @@
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, ScriptEventSourceHolder, GetSingleton, BSTEventSink, BSTEventSource, AddEventSink, IFreezeQuery, IStackCallbackSaveInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); known TES event names
+// sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTArray, BSSpinLock, owningThread, lockCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// data, capacity, size, unk0C, unk14: GUESS(low)
 // TESAmiiboTouchEvent, TESAmiiboForcedStopDetectionEvent: EXE_RTTI
-// RegisterEventSinks, MemoryContextScope, gMemoryContext_tls_0x768: GUESS(low); source member names and opaque state
+// RegisterEventSinks, MemoryContextScope, gMemoryContext_tls_0x768: GUESS(low); source member names
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140052e10.cpp:18 resembles MemoryContextScope::MemoryContextScope (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400828f0.cpp:1005 resembles MemoryContextScope::~MemoryContextScope (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -70,6 +72,22 @@ namespace RE
         virtual ~BSTEventSink();
     };
 
+    template <class T>
+    struct BSTArray
+    {
+        T* data;                 // 00
+        std::uint32_t capacity;  // 08
+        std::uint32_t unk0C;     // 0C
+        std::uint32_t size;      // 10
+        std::uint32_t unk14;     // 14
+    };
+
+    struct BSSpinLock
+    {
+        std::uint32_t owningThread;  // 00
+        std::uint32_t lockCount;     // 04
+    };
+
     template <class Event>
     class BSTEventSource
     {
@@ -77,8 +95,13 @@ namespace RE
         void AddEventSink(BSTEventSink<Event>* sink);
 
     private:
-        std::uint64_t sourceState[11];  // 00
+        BSTArray<BSTEventSink<Event>*> sinks;               // 00
+        BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+        BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+        BSSpinLock lock;                                    // 48
+        bool notifying;                                     // 50
     };
+    static_assert(sizeof(BSTEventSource<TESActivateEvent>) == 0x58, "BSTEventSource size");
 
     class ScriptEventSourceHolder
     {

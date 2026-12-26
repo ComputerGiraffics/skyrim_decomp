@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_2_o2.cpp:259 resembles CheckSuspicionsVsFormList::operator() (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "ForEachResult_447390.h"
 
-// Marks the actor suspicious and stops the walk at the first form that raises suspicion.
+// Stops the walk at the first form that raises suspicion, and notes in this visitor that there was one.
 BSContainer::ForEachResult GuardUtils::CheckSuspicionsVsFormList::operator()(TESForm* a_form)
 {
     if (CheckSuspicionsVsForm(a_form, actor)) {

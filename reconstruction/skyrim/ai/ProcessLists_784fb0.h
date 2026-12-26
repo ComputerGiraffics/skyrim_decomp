@@ -2,47 +2,42 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ProcessLists, Function784fb0: GUESS(low); placeholder names from the queue row
-// BSSpinLock, Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// owningThread, lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk128, Function789070, unk140: GUESS(low) STANDIN
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_c_f4.cpp:192 resembles SpinLockGuard::SpinLockGuard (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSSpinLock, BSSpinLockGuard: from the included header, labelled there
+// interfaceEffects, interfaceEffectsLock: CRASHLOGGER_PDB(59818@2026.10.24)
+// TempEffectArray784fb0, Function78a070, a_arg: GUESS(low) STANDIN; an array of BSTempEffect pointers in the PDB
+// data, capacity, size, unk0C, unk14, unk00, unk148: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class BSSpinLock
+#include "../../bscore/BSSpinLockGuard_14b8dd0.h"
+
+class BSTempEffect;
+
+class TempEffectArray784fb0
 {
 public:
-    // noexcept: non-throwing operation matching the target signature
-    void Lock(std::uint32_t a_pauseAttempts) noexcept;
+    void Function78a070(float* a_arg);  // callee at 0x78a070
 
-    unsigned long owningThread;  // 00
-    long lockCount;              // 04
+    BSTempEffect** data;     // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t unk14;     // 14
 };
-static_assert(sizeof(BSSpinLock) == 0x8, "BSSpinLock size");
-
-class Unk128_784fb0
-{
-public:
-    void Function789070(float* a_arg);
-
-    std::uint8_t unk00[0x18];  // 00
-};
-static_assert(sizeof(Unk128_784fb0) == 0x18, "Unk128_784fb0 size");
+static_assert(sizeof(TempEffectArray784fb0) == 0x18, "effect array size");
 
 class ProcessLists
 {
 public:
-    void Function784fb0(float a_arg);
+    void Function784fb0(float a_arg);  // compared: 0x784fb0
 
-    std::uint8_t unk00[0x128];     // 00
-    Unk128_784fb0 unk128;          // 128
-    BSSpinLock unk140;             // 140
-    std::uint8_t unk148[0xA8];     // 148
+    std::uint8_t unk00[0x128];               // 00
+    TempEffectArray784fb0 interfaceEffects;  // 128
+    BSSpinLock interfaceEffectsLock;         // 140
+    std::uint8_t unk148[0xA8];               // 148
 };
-static_assert(offsetof(ProcessLists, unk128) == 0x128, "unk128 offset");
-static_assert(offsetof(ProcessLists, unk140) == 0x140, "unk140 offset");
+static_assert(offsetof(ProcessLists, interfaceEffects) == 0x128, "interfaceEffects offset");
+static_assert(offsetof(ProcessLists, interfaceEffectsLock) == 0x140, "interfaceEffectsLock offset");
 static_assert(sizeof(ProcessLists) == 0x1F0, "ProcessLists size");
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();

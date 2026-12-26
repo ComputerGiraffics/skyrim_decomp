@@ -33,7 +33,7 @@ private:
 
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. A null name is reported; the compiler drops that check here, because each name is a fixed array.
 class ScriptEventName :
     public BSFixedString
 {

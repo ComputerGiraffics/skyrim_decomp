@@ -13,9 +13,7 @@ void hkpEntityListener::EntitySetMotionTypeCallback(hkpEntity* a_entity)
     {
         return;
     }
-    std::uint8_t storage;
-    const bool* active = a_entity->GetActiveFlag(&storage);
-    if (!*active)
+    if (!a_entity->isActive())
     {
         return;
     }

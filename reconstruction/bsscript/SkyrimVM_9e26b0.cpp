@@ -37,15 +37,9 @@ void SkyrimVM::ProcessScriptReloadQueue()
 {
     MemoryContext context(kScriptMemoryContext);
     ScriptReloadBatch pending;
-    pending.list.writeIndex = 0;
-    pending.list.readIndex = 0;
-    pending.list.capacity = 0;
-    pending.list.policy = &g_reloadListPolicy;
-    pending.list.entries = nullptr;
-
     ScriptReloadQueue::TakePending(pending);
 
-    if (pending.list.Count() != 0) {
+    if (pending.list.size() != 0) {
         ReloadScripts(pending, false);
     }
 }

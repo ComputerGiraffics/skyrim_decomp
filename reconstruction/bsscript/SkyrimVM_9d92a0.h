@@ -7,6 +7,7 @@
 // BSSpinLock, AutoMemContext, SkyrimVM::handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock::owningThread, BSSpinLock::lockCount, IObjectHandlePolicy, HandlePolicy, VMHandle, VMTypeID and BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptRegistryContext, g_memoryContext_tls_0x768, AutoMemContext::previous, ScopedSpinLock, unknown layout padding: GUESS(low)
+// HandleTable, capacity, freeCount, lastFree, sentinel, entries, objectHandlesLock, objectHandles, handleReferences: GUESS(low)
 // GetCurrentThreadId: OBSERVED
 // SkyrimVM::queuedOnUpdateEventLock, SkyrimVM::queuedOnUpdateEvents: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM::RegisterForUpdate: SYMBOLS(tesv-2013-map)
@@ -67,6 +68,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId() no
 class BSSpinLock
 {
 public:
+    // noexcept: without it the compiler writes an exception table that the target does not have.
     void Lock(std::uint32_t pauseCount) noexcept;
 
     void Unlock() noexcept
@@ -101,6 +103,7 @@ public:
 
     ~ScopedSpinLock()
     {
+        // NOTE: original tests the pointer although it always has one.
         if (lock) {
             lock->Unlock();
         }
@@ -137,6 +140,20 @@ namespace BSScript
 
 namespace SkyrimScript
 {
+    // A hash table; what its entries hold is not known.
+    struct HandleTable
+    {
+        std::uint64_t unknown00;  // 00
+        std::uint32_t unknown08;  // 08
+        std::uint32_t capacity;   // 0C
+        std::uint32_t freeCount;  // 10
+        std::uint32_t lastFree;   // 14
+        const void* sentinel;     // 18
+        std::uint64_t unknown20;  // 20
+        void* entries;            // 28
+    };
+    static_assert(sizeof(HandleTable) == 0x30, "HandleTable size");
+
     class HandlePolicy : public BSScript::IObjectHandlePolicy
     {
     public:
@@ -154,7 +171,9 @@ namespace SkyrimScript
         void ConvertHandleToString(VMHandle handle, BSFixedString& result) const override;
 
     private:
-        std::uint8_t unknown08[0x68];  // 08
+        BSSpinLock objectHandlesLock;  // 08
+        HandleTable objectHandles;     // 10
+        HandleTable handleReferences;  // 40
     };
 }
 static_assert(sizeof(SkyrimScript::HandlePolicy) == 0x70, "Handle policy size");

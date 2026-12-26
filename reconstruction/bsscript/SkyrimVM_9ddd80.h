@@ -19,6 +19,11 @@
 #include <cstdint>
 #include <intrin.h>
 
+// g_text_1845b68, g_text_1845b88, g_text_1845be0: GUESS(low) STANDIN; the names of the start, end and change events
+extern const char g_text_1845b68[];
+extern const char g_text_1845b88[];
+extern const char g_text_1845be0[];
+
 using VMHandle = std::uint64_t;
 
 class BSFixedString
@@ -35,7 +40,7 @@ private:
 
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. A null name is reported; the compiler drops that check here, because each name is a fixed array.
 class ScriptEventName :
     public BSFixedString
 {
@@ -95,6 +100,7 @@ template <class T>
 class NiPointer
 {
 public:
+    // NOTE: original stores the pointer before it takes the reference and again after it.
     NiPointer(const NiPointer& a_other) : pointer(a_other.pointer)
     {
         pointer = Retain(a_other.pointer);

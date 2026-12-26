@@ -5,14 +5,14 @@
 // DualValueModifierEffect, DualValueModifierEffect::IsCausingHealthDamage, DualValueModifierEffect::SaveGame, DualValueModifierEffect::LoadGame, DualValueModifierEffect::~DualValueModifierEffect, DualValueModifierEffect::ModifyActorValue, DualValueModifierEffect::GetAdditionalActorValue, DualValueModifierEffect::GetSecondaryAVWeight, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, ActiveEffect::EvaluateConditions, ActiveEffect::IsCausingHealthDamage, ActiveEffect::SetLocation, ActiveEffect::SaveGame, ActiveEffect::LoadGame, ActiveEffect::FinishLoadGame, ActiveEffect::Revert, ActiveEffect::Compare, ActiveEffect::HandleEvent, ActiveEffect::SwitchAttachedRoot, ActiveEffect::HandleQueuedStart, ActiveEffect::ShouldDispelOnDeath, ActiveEffect::GetAllowMultipleCastingSourceStacking, ActiveEffect::ClearTargetImpl, ActiveEffect::~ActiveEffect, ActiveEffect::Start, ActiveEffect::Finish, ActiveEffect::CanFinish, ActiveEffect::CheckCustomSkillUseConditions, ActiveEffect::GetCustomSkillUseMagnitudeMultiplier, ValueModifierEffect::OnAdd, ValueModifierEffect::Update, ValueModifierEffect::IsCausingHealthDamage, ValueModifierEffect::GetAllowMultipleCastingSourceStacking, ValueModifierEffect::ClearTargetImpl, ValueModifierEffect::~ValueModifierEffect, ValueModifierEffect::Start, ValueModifierEffect::Finish, ValueModifierEffect::CheckCustomSkillUseConditions, ValueModifierEffect::GetCustomSkillUseMagnitudeMultiplier, ValueModifierEffect::SetActorValue, ValueModifierEffect::ShouldModifyOnStart, ValueModifierEffect::ModifyOnStart, ValueModifierEffect::ShouldModifyOnUpdate, ValueModifierEffect::ModifyOnUpdate, ValueModifierEffect::ShouldModifyOnFinish, ValueModifierEffect::ModifyOnFinish, ValueModifierEffect::ModifyActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect, ValueModifierEffect, BGSSaveFormBuffer, BGSLoadFormBuffer, Actor, MagicTarget, TESObjectREFR, NiPoint3, BSFixedString, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DualValueModifierEffect::ReadFromStream_140548AC0: CRASHLOGGER_PDB(59818@2026.10.24)
-// unknown08, unknown90, unknown98: GUESS(low)
+// unknown08, unknown90, unknown9C: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
 class BGSSaveFormBuffer;
-// Function5bbc00, ReadBytes_637e70, g_tlsPtr326750, TlsGuard326750: GUESS(low); callee and thread-local names are the binder-derived placeholders for the out-of-unit calls and the scoped thread-local tag the listing sets
+// Function5bbc00, ReadBytes_637e70, g_tlsPtr326750, TlsGuard326750: GUESS(low); placeholder names for two callees and for the thread-local tag that a scope sets
 class BGSLoadFormBuffer
 {
 public:

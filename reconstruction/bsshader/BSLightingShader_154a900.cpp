@@ -19,25 +19,25 @@ void BSLightingShader::Function154a900(const ShaderArgument154a900* arg)
         }
     }
 
-    const std::uint32_t technique = g_techniqueState20d8cec;
-    if (technique != 6) {
-        if (g_shadowState20cfc00.shadowField88 != technique) {
-            g_shadowState20cfc00.shadowField88 = technique;
-            if (g_shadowState20cfc00.shadowField8c != technique) {
+    const std::uint32_t saved88 = g_savedState20d8cec;
+    if (saved88 != 6) {
+        if (g_shadowState20cfc00.shadowField88 != saved88) {
+            g_shadowState20cfc00.shadowField88 = saved88;
+            if (g_shadowState20cfc00.shadowField8c != saved88) {
                 g_shadowState20cfc00.dirtyFlags |= 0x4u;
             } else {
                 g_shadowState20cfc00.dirtyFlags &= ~0x4u;
             }
         }
-        g_techniqueState20d8cec = 6;
+        g_savedState20d8cec = 6;
     }
 
-    const std::uint32_t other = g_techniqueState20d8ce8;
-    if (other != 0xD) {
-        if (g_shadowState20cfc00.shadowFieldB0 != other) {
-            g_shadowState20cfc00.shadowFieldB0 = other;
+    const std::uint32_t savedB0 = g_savedState20d8ce8;
+    if (savedB0 != 0xD) {
+        if (g_shadowState20cfc00.shadowFieldB0 != savedB0) {
+            g_shadowState20cfc00.shadowFieldB0 = savedB0;
             g_shadowState20cfc00.dirtyFlags |= 0x80u;
         }
-        g_techniqueState20d8ce8 = 0xD;
+        g_savedState20d8ce8 = 0xD;
     }
 }

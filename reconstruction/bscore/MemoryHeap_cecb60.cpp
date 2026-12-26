@@ -13,6 +13,9 @@
 
 namespace
 {
+// The size of a block; the three bits above it are flags.
+constexpr std::uint64_t kSizeMask = 0x1FFFFFFFFFFFFFFFULL;
+
 struct CriticalSectionGuard
 {
     CRITICAL_SECTION_9c93bfc5* section;
@@ -25,6 +28,7 @@ struct CriticalSectionGuard
 
     ~CriticalSectionGuard()
     {
+        // NOTE: original tests the pointer although it always has one.
         if (section) {
             LeaveCriticalSection(section);
         }
@@ -42,10 +46,10 @@ void MemoryHeap::sub_140C0F090(void* a_ptr)
     CriticalSectionGuard guard(&criticalSection.criticalSection);
 
     HeapBlock* block = static_cast<HeapBlock*>(a_ptr) - 1;  // the header stands in front of the data
-    std::uint64_t size = block->memSize & 0x1FFFFFFFFFFFFFFFULL;
+    std::uint64_t size = block->memSize & kSizeMask;
     size = (size + 0x0F) & ~0x0FULL;
     blockMemAllocated -= sizeof(HeapBlock) + size;
 
-    FuncCed080(block);
+    sub_140C0F4F0(block);
     FuncCecd00(block);
 }

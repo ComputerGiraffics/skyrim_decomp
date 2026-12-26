@@ -10,6 +10,7 @@
 #include <cstdint>
 
 class InventoryEntryData;
+class TESBoundObject;
 
 class InventoryChanges
 {
@@ -17,8 +18,10 @@ public:
     class IItemChangeVisitor
     {
     public:
-        virtual ~IItemChangeVisitor() {}
-        virtual std::uint32_t Visit(InventoryEntryData* a_entryData) = 0;
+        virtual ~IItemChangeVisitor() {}                                                             // 00
+        virtual std::uint32_t Visit(InventoryEntryData* a_entryData) = 0;                            // 01
+        virtual bool ShouldVisit(InventoryEntryData* a_entryData, TESBoundObject* a_object);         // 02
+        virtual std::uint32_t Unk_03(InventoryEntryData* a_entryData, void* a_arg2, bool* a_arg3);  // 03
     };
 
     // callee 0x236300

@@ -4,6 +4,7 @@
 // Actor: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
 // Function693940: GUESS(low); provisional member name
 // Recipe: reconstruction/recipes/o2-fpfast.json
+// flags, state, SetState, SetMode, ReadValue, SetValue, unknown00, unknowncc: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>
