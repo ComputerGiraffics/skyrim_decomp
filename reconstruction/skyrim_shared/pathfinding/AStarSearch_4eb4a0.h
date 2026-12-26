@@ -12,6 +12,7 @@
 // SwapItems, a_left, a_right, a_temporary, a_itemSize: GUESS(low); named as in the merged bscore/FreeFunction_41def0.h
 // a_array, a_count, a_other, a_finalNode, a_path, a_links, T, Allocator, Link, N, kUsualSteps: GUESS(low)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: declared in the merged header; NiPoint3: from bsscript/Actor_6c5220.h; labelled there
+// Adapted bodies: GetPathToNode, AllocateSufficient and Reverse from the cited sibling sources (CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -110,3 +111,26 @@ public:
     template <class Allocator>
     void GetPathToNode(const Node* a_finalNode, BSTArray<T, Allocator>& a_path, BSTArray<Link, Allocator>& a_links);  // compared: 0x4eb4a0
 };
+
+// Walks from the node back to the start, then turns both lists around.
+template <class T, class Link, int N>
+template <class Allocator>
+void AStarSearch<T, Link, N>::GetPathToNode(const Node* a_finalNode, BSTArray<T, Allocator>& a_path, BSTArray<Link, Allocator>& a_links)
+{
+    if (!a_finalNode) {
+        return;
+    }
+
+    a_path.Clear();
+    a_links.Clear();
+    AllocateSufficient(a_path, kUsualSteps);
+    AllocateSufficient(a_links, kUsualSteps);
+    while (a_finalNode->pParentAStarNode) {
+        a_path.Add(a_finalNode->NodeData);
+        a_links.Add(a_finalNode->ParentLink);
+        a_finalNode = a_finalNode->pParentAStarNode;
+    }
+    a_path.Add(a_finalNode->NodeData);
+    Reverse(a_path);
+    Reverse(a_links);
+}

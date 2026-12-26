@@ -1,0 +1,55 @@
+// Source exposure: mixed (the pinned image listing; run-time type information; sibling sources, 2013 linker map names and community headers through skyrim_shared/pathfinding/AStarSearch_4e8990.h and skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there).
+// Code origin: the types follow the pinned image listing; the search and its functions are those of AStarSearch_4eb4a0.h.
+// SPDX-License-Identifier: CC0-1.0
+// BSPathSmootherPOVNode, BSPathSmootherPOVLink: EXE_RTTI STANDIN; the image names them as arguments of the search. The merged AStarSearch_123d670.h declares a search of its own, so it cannot stand beside AStarSearch_4eb4a0.h
+// BSFastNavmeshEdgeLocation: STANDIN GUESS(low); a type of this name is in BSNavmeshRaycast.h, which brings its own NiPoint3 and cannot stand beside AStarSearch_4eb4a0.h
+// Location, crossed, reached, unk00, unk04, unk08, a_other: GUESS(low); the members of the link are those that its copy at 0x123cf20 takes over
+// swap, a_left, a_right, temporary: GUESS(low); in the form of AStarSearch_4eb4a0.h
+// BSFastNavmeshEdgeHandle: from skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there
+// a_finalNode, a_links, a_path, AStarSearch, GetPathToNode, SwapItems: from skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there
+#pragma once
+
+#include "AStarSearch_4e8990.h"
+#include "AStarSearch_4eb4a0.h"
+
+// An edge and a point on it.
+struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle
+{
+    NiPoint3 Location;  // 18
+};
+static_assert(sizeof(BSFastNavmeshEdgeLocation) == 0x28, "BSFastNavmeshEdgeLocation size");
+
+// A state of the search that smooths a path.
+struct BSPathSmootherPOVNode
+{
+    // Copies the two members.
+    BSPathSmootherPOVNode(const BSPathSmootherPOVNode& a_other) : unk00(a_other.unk00), unk08(a_other.unk08) {}
+
+    const void*   unk00;  // 00
+    std::uint32_t unk08;  // 08
+};
+static_assert(sizeof(BSPathSmootherPOVNode) == 0x10, "BSPathSmootherPOVNode size");
+
+// The step from one state to the next. guess: over the first edge to the second.
+struct BSPathSmootherPOVLink
+{
+    std::uint32_t             unk00;    // 00
+    NiPoint3                  unk04;    // 04
+    BSFastNavmeshEdgeLocation crossed;  // 10
+    BSFastNavmeshEdgeLocation reached;  // 38
+};
+static_assert(sizeof(BSPathSmootherPOVLink) == 0x60, "BSPathSmootherPOVLink size");
+
+// Exchanges two states as whole blocks.
+inline void swap(BSPathSmootherPOVNode& a_left, BSPathSmootherPOVNode& a_right)
+{
+    std::uint64_t temporary[sizeof(BSPathSmootherPOVNode) / sizeof(std::uint64_t)];
+    SwapItems(&a_left, &a_right, temporary, sizeof(BSPathSmootherPOVNode));
+}
+
+// Exchanges two steps as whole blocks.
+inline void swap(BSPathSmootherPOVLink& a_left, BSPathSmootherPOVLink& a_right)
+{
+    std::uint64_t temporary[sizeof(BSPathSmootherPOVLink) / sizeof(std::uint64_t)];
+    SwapItems(&a_left, &a_right, temporary, sizeof(BSPathSmootherPOVLink));
+}
