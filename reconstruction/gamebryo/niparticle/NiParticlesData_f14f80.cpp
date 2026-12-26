@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "NiParticlesData_f14f80.h"
 
-// Returns new particle data from the engine heap with its first flag set.
+// Returns new particle data from the engine heap with the first byte at 0x10 set to 1.
 NiParticlesData* NiParticlesDataFactory_f14f80::Create()
 {
     NiParticlesData* data = new NiParticlesData();

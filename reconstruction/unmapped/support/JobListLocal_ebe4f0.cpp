@@ -13,7 +13,7 @@
 // guess: empties the lists, or restarts the counters when flag bit 4 is set, then resets the event and updates the flags.
 void JobListLocal_ebe4f0::Reset()
 {
-    if ((bool)((uiFlags >> 4) & 1)) {
+    if (IsSet(4)) {
         Initial.CopyTo(Remaining);
         for (auto it = Counters.Begin(), itEnd = Counters.End(); it != itEnd; ++it) {
             *it = 0;

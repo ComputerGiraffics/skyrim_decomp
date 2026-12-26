@@ -1,10 +1,12 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; the list of the included List6b7650.h over the arrays of the included bscore/BSTArray_3aa130.h, which draw on sibling game code, type information and community headers; NiRefObject and NiPointer of the included gamebryo/nimain/NiPointer.h, from community headers and sibling source; all labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the append step (Append and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
-// DetectionCollector: EXE_RTTI
+// DetectionCollector: EXE_RTTI STANDIN; partial view beside the one of skyrim/magic/DisguiseEffect_5c5d70.h, whose array holds plain pointers; the listener base between it and NiRefObject is left out
+// DetectionUpdated: from skyrim/magic/DisguiseEffect_5c5d70.h, labelled there
 // DetectionCollector::~DetectionCollector: EXE_RTTI
-// Check7c4e70, Values7c4e70, Flags7c4e70: GUESS(low) STANDIN; what the collector is given and its own word of flags, of which only what the code uses is declared
-// AddCheck, Unk_03, Unk_04, Finish, IsSet, HasAll, Set, checks, expectedCount, flags, values, count, bits, unk00, unk10, a_check, a_bit, a_mask, kAllAskedBit, kFinishedBit, kFinished, kFound, kUnkBit3: GUESS(low)
+// Check7c4e70: GUESS(low) STANDIN; partial view of ActorKnowledge (skyrim_shared/actors/ActorKnowledge_7c3a80.h), which that declaration takes
+// Values7c4e70, Flags7c4e70: GUESS(low) STANDIN; what the collector is given and its own word of flags, of which only what the code uses is declared
+// Unk_03, Unk_04, Finish, IsSet, HasAll, Set, checks, expectedCount, flags, values, count, bits, unk00, unk10, a_check, a_bit, a_mask, kAllAskedBit, kFinishedBit, kFinished, kFound, kUnkBit3: GUESS(low)
 // List6b7650, Append: GUESS(low); from unmapped/support/List6b7650.h, labelled there
 // BSTArrayHeapAllocator, iSize: EXE_RTTI; from bscore/BSTArray_3aa130.h, labelled there
 // NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
@@ -50,7 +52,7 @@ public:
     std::uint32_t bits;  // 00
 };
 
-// Collects checks until it is finished. guess: the checks are detection checks that ran on their own.
+// Collects checks until it is finished.
 class DetectionCollector : public NiRefObject
 {
 public:
@@ -59,7 +61,7 @@ public:
     // Unless the collector is finished, keeps a_check, remembers that something was found when the count of its values
     // is above zero, and, once the bit kAllAskedBit is set, finishes when the expected number of checks is there or when both
     // kFound and kUnkBit3 are set. Returns 0 in every case.
-    virtual std::uint32_t AddCheck(Check7c4e70* a_check);  // 02; compared: 0x7c4e70
+    virtual std::int32_t DetectionUpdated(Check7c4e70* a_check);  // 02; compared: 0x7c4e70
 
     virtual void Unk_03();      // 03; not reconstructed here
     virtual void Unk_04();      // 04; not reconstructed here

@@ -18,6 +18,7 @@ public:
     static constexpr SPInt kEnd = -1;   // the last entry of a chain
 
     void Add(void* a_memAddress, const std::uint64_t& a_value, UPInt a_hash);
+    void Add(void* a_memAddress, const std::uint64_t& a_value);  // compared: 0xd05f10
 
 private:
     static UPInt HashOf(std::uint64_t a_value) { return (a_value >> 6) ^ a_value; }

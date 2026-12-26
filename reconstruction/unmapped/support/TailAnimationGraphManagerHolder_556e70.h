@@ -76,8 +76,7 @@ public:
     // Clears the two members.
     WeaponAnimationGraphManagerHolder_556e70() : unk08(0), unk10(nullptr) {}
 
-    // Does nothing of its own here; what the class releases is not known from this function.
-    ~WeaponAnimationGraphManagerHolder_556e70() override {}
+    ~WeaponAnimationGraphManagerHolder_556e70() override;  // 00; callee at 0x556b00, declared only
 
     std::uint32_t unk08;  // 08
     std::uint32_t unk0C;  // 0C; not set

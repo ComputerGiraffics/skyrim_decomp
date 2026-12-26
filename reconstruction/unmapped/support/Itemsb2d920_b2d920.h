@@ -46,7 +46,7 @@ struct Itemsb2d920
 class Mapb2d920 : public Leafaa6510
 {
 public:
-    // Empties the table, whose slots go back to the array heap, then calls the last step of the base.
+    // Hands the table and the array heap to the callee that empties it, then calls the last step of the base.
     ~Mapb2d920()
     {
         // the same heap as above, here under the type that this callee takes

@@ -5,7 +5,7 @@
 // Adapted bodies: BSTAtomicValue::operator=, from src/f4staging/f4blk_141b50000_3_o2.cpp:621 of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // JobListLocal_ebe4f0::Reset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; the address at the end of the class name is added here
 // BSTAtomicValue, Value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view, as the sibling has it
-// aValue: GUESS(low); name chosen here
+// aValue, IsSet, a_bit: GUESS(low); names chosen here
 // JobListLocal_ebe4f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
 // it, itEnd, PendingA, Remaining, Initial, hDoneEvent, unkA8, unkB8, unkC4, unkC8, uiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the sibling has them
 // Counters, unk60, unk70, unkB0, unkBC, unkCC: GUESS(low); names chosen here
@@ -21,7 +21,7 @@
 
 extern "C" __declspec(dllimport) std::int32_t __stdcall ResetEvent(void* a_event);
 
-// A number that is set by assignment. guess: the original sets it atomically elsewhere.
+// A number that is set by assignment.
 template <class T>
 class BSTAtomicValue
 {
@@ -39,6 +39,9 @@ class JobListLocal_ebe4f0
 {
   public:
     void Reset();
+
+    // True when the bit numbered a_bit of the flags is set.
+    bool IsSet(std::uint32_t a_bit) const { return (uiFlags >> a_bit) & 1; }
     BSTArray<BSTAtomicValue<std::int64_t>, BSTArrayHeapAllocator> PendingA;
     BSTArray<BSTAtomicValue<std::int64_t>, BSTArrayHeapAllocator> Remaining;
     BSTArray<BSTAtomicValue<std::int64_t>, BSTArrayHeapAllocator> Initial;

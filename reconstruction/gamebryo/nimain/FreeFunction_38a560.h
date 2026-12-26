@@ -13,5 +13,5 @@
 
 #include <cstdint>
 
-// Hides one body part and shows its replacement part in every dismember skin under an object.
+// In every dismember skin under an object, switches part a_slot off and part a_slot + 200 on. guess: the second replaces the first.
 void Function38a560(std::uint32_t a_slot, NiAVObject* object);  // compared: 0x38a560

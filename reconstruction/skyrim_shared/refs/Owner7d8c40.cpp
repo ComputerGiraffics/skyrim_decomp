@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations and CrashLogger PDB names through RefValueList_18cd60.h; the pinned image listing; declarations of skyrim_shared/refs/RefValueList_18cd60.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x18cd60 (reconstruction/skyrim_shared/refs/RefValueList_18cd60.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: adapted from this project's reconstruction of 0x18cd60 (reconstruction/skyrim_shared/refs/RefValueList_18cd60.cpp).
+// Adapted bodies: Owner7d8c40::Function7d8c40, from this project's reconstruction of 0x18cd60 (reconstruction/skyrim_shared/refs/RefValueList_18cd60.cpp).
 // CI hash: 0x7d8c40 ?Function7d8c40@Owner7d8c40@@QEAAXPEAVBGSSaveGameBuffer@@@Z
 // 0x7d8c40 Owner7d8c40::Function7d8c40
 #include "Owner7d8c40.h"

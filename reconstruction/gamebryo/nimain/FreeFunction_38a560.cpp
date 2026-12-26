@@ -9,11 +9,11 @@
 
 namespace
 {
-    // Added to a part's number to get the number of its replacement part.
+    // Added to a part's number to get the number of the part that is switched on. guess: its replacement.
     constexpr std::uint16_t kReplacementOffset = 200;
 }
 
-// Walks down to the geometry and swaps one body part of each dismember skin for its replacement.
+// In every dismember skin under an object, switches part a_slot off and part a_slot + 200 on. guess: the second replaces the first.
 void Function38a560(std::uint32_t a_slot, NiAVObject* object)
 {
     if (object) {

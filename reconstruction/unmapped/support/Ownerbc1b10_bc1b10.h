@@ -18,7 +18,7 @@
 #include "List6b7650.h"
 #include "Reference6b7650.h"
 
-// A counted pointer that keeps a flag in its lowest bit, which the address of an object never uses.
+// A counted pointer that keeps a flag in its lowest bit.
 class FlaggedReferencebc1b10
 {
 public:
@@ -37,6 +37,8 @@ private:
     // Replaces the flag by a_flag, which is 0 or 1, and leaves the address alone.
     void SetFlag(std::uintptr_t a_flag) { bits = (bits & ~kFlag) | a_flag; }
 
+    // The reference, or its address with the flag in the lowest bit, as AttachedScript in
+    // bsscript/VirtualMachine_14b0e40.h has it.
     union
     {
         Reference6b7650<CountedObject> reference;  // 00

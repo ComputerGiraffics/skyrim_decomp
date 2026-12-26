@@ -122,8 +122,8 @@ static_assert(sizeof(NavMeshArray4ddd90) == 0x18, "NavMeshArray4ddd90 size");
 class CellNavigation_4ddd90
 {
 public:
-    // While the lock is held for reading, appends a counted pointer to each navmesh, except those that are marked as
-    // deleted, to a_list, a list in scratch storage.
+    // While the lock is held for reading, appends a counted pointer to each navmesh for which IsDeleted is false to
+    // a_list, a list in scratch storage.
     void Update05(List6b7650<NavMeshPointer4ddd90, BSScrapArrayAllocator>* const& a_list);  // compared: 0x4ddd90
 
     // Does the same for a list in heap storage.

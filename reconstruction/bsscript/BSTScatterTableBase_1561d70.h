@@ -11,7 +11,7 @@
 
 #include "BSTScatterTableBase_9bb380.h"
 
-// The table of a batch renderer that maps one 32-bit number to another.
+// A table that maps one 32-bit number to another. guess: a batch renderer owns it.
 using PassTable1561d70 = BSTScatterTableBase<std::uint32_t, std::uint32_t>;
 
 template <> void PassTable1561d70::ReleaseEntries();

@@ -8,9 +8,9 @@
 
 #include "NiParticlesData_f14550.h"
 
-// Makes particle data with its first flag set.
+// Makes particle data whose first byte at 0x10 is 1.
 struct NiParticlesDataFactory_f14f80
 {
-    // Returns new particle data from the engine heap with its first flag set.
+    // Returns new particle data from the engine heap with the first byte at 0x10 set to 1.
     static NiParticlesData* Create();  // compared: 0xf14f80
 };

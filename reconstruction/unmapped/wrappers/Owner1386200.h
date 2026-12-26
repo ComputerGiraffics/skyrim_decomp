@@ -14,9 +14,9 @@
 #include <new>
 #include <utility>
 
-// Ends the life of a callable in the caller's storage.
+// Handed out with a callable in the caller's storage. guess: ends its life.
 extern "C" SboPayloadBinders1CleanupFunction Cleanup_13884f0;  // callee at 0x13884f0, declared only
-// The same for one on the heap, which is also freed.
+// Handed out with a callable on the heap. guess: ends its life and frees it.
 extern "C" SboPayloadBinders1CleanupFunction Cleanup_1386040;  // callee at 0x1386040, declared only
 
 // A raw pointer and a shared reference that travel with the stored callable.
@@ -26,7 +26,7 @@ struct Capture1386200
     std::shared_ptr<void> reference;  // 08
 };
 
-// Takes the capture over before the copyable wrapper finishes construction.
+// The base of the stored callable, which holds the capture.
 template <class Capture>
 class CallableBase1386200
 {

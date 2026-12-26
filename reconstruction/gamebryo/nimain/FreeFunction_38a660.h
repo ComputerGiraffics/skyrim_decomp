@@ -4,7 +4,8 @@
 // BSDismemberSkinInstance, numPartitions, partitions, unk98, UpdateDismemberPartion, netimmerse_cast, NiRTTI_BSDismemberSkinInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSDismemberSkinInstance: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSDismemberSkinInstanceData, editorVisible, startNetBoneSet, slot: GUESS(low)
-// Function38a660, IsKindOf, ShowAllPartitions, unk10, unk8C, a_arg, object, type, a_slot, a_enable: GUESS(low)
+// IsKindOf: GUESS(low); the name is our own, the resemblance to the sibling bodies named below was found by the origin check
+// Function38a660, ShowAllPartitions, unk10, unk8C, a_arg, object, type, a_slot, a_enable: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (not opened while drafting; nothing was adapted from it)
 // rtti, node, geometry, skin: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_6_o2.cpp:351 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)

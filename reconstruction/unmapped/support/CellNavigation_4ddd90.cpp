@@ -8,8 +8,8 @@
 // CI hash: 0x4dded0 ?Update06@CellNavigation_4ddd90@@QEAAXAEBQEAV?$List6b7650@VNavMeshPointer4ddd90@@VBSTArrayHeapAllocator@@@@@Z
 #include "CellNavigation_4ddd90.h"
 
-// While the lock is held for reading, appends a counted pointer to each navmesh, except those that are marked as
-// deleted, to a_list, a list in scratch storage.
+// While the lock is held for reading, appends a counted pointer to each navmesh for which IsDeleted is false to
+// a_list, a list in scratch storage.
 void CellNavigation_4ddd90::Update05(List6b7650<NavMeshPointer4ddd90, BSScrapArrayAllocator>* const& a_list)
 {
     BSReadLockGuard guard(g_navMeshLock31ecc68);

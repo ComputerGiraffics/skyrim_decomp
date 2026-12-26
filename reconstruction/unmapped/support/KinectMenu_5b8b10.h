@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; CommonLibSSE-NG declarations; the pinned image listing; declarations of KinectMenu_5b8350.h, bscore/AutoMemContext.h and thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there).
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; the form of the constructor follows this project's reconstruction of 0x9878e0 (reconstruction/unmapped/support/TutorialMenu_9878e0.h).
 // BSScaleformManager, BSScaleformManager::LoadMovie, ScaleModeType, a_menu, a_view, a_fileName, a_mode, a_backgroundAlpha: CRASHLOGGER_PDB(59818@2026.10.24)
 // ScaleModeType::kNoBorder, GetVariable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
