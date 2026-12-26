@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations of the sibling decompilation through the included header; the pinned image listing).
+// Source exposure: mixed (names and declarations of the sibling decompilation through bssystem/CacheDriveTask_eda0f0.h; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: CacheDriveTask_eda0f0::CopyStream.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -6,6 +6,7 @@
 // 0xeda370 CacheDriveTask_eda0f0::CopyStream
 // CI hash: 0xeda370 ?CopyStream@CacheDriveTask_eda0f0@@QEAA?AW4ErrorCode@BSResource@@AEAUCacheContext_eda0f0@@AEBV?$BSTSmartPointer@VStreamView_eda0f0@@@@AEBVSyncFunctor_eda370@@AEBV?$BSTSmartPointer@VCacheDriveOp_eda0f0@@@@@Z
 // Labels: SyncFunctor_eda370.h.
+// a_context, a_destination, a_source, a_operation, result, remaining, bufferSize, read, written: GUESS(low)
 // Adapted bodies: CacheDriveTask_eda0f0::CopyStream, adapted from reconstruction/bssystem/CacheDriveTask_eda0f0.cpp of this repository, itself from src/f4staging/f4blk_141b80000_a_o2.cpp (0x141b8a9a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "SyncFunctor_eda370.h"
 

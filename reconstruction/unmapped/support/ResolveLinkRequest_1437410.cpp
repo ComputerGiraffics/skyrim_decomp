@@ -1,6 +1,6 @@
 // Source exposure: mixed (this project's unit for 0x1437200; the pinned image listing).
-// Code origin: adapted from unmapped/support/LinkAccountRequest_1437200.cpp, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from unmapped/support/LinkAccountRequest_1437200.cpp, checked against the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1437410 ResolveLinkRequest_1437410::ResolveLinkRequest_1437410
 // 0x1437660 ResolveExternalLinkRequest_1437660::ResolveExternalLinkRequest_1437660

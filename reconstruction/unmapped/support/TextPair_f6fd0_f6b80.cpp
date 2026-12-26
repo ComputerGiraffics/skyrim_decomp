@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/TextPair_f6fd0.h, labelled there).
-// Code origin: adapted from unmapped/support/TextPair_f6fd0.cpp (0xf6fd0), checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from unmapped/support/TextPair_f6fd0.cpp (0xf6fd0), checked against the pinned image listing.
 // g_textPairs_3356180: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xf6b80 g_textPairs_3356180 (initialiser)
 // CI hash: 0xf6b80 ??__Eg_textPairs_3356180@@YAXXZ
-// Adapted bodies: none.
+// Adapted bodies: the table initialiser, from unmapped/support/TextPair_f6fd0.cpp of this project, no outside source.
 #include "TextPair_f6fd0_f6b80.h"
 
 // A table of 15 pairs of texts.

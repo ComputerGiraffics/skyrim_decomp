@@ -16,6 +16,7 @@
 // source, size, position, fileSize, path, drive, unk08, buffer, bufferSize, unk20, unk28, unk30, pauseEvent, blockingMutex, pauseFlags: GUESS(low); names chosen here
 // a_word, a_bits, a_buffer, a_bytes, a_read, a_written, a_offset, a_transferred, a_block, a_buffered, a_fullReadHint, openFlags, a_drive, a_context, a_destination, a_source, a_operation: GUESS(low)
 // a_handle, a_milliseconds, result, remaining, read, written, previous: GUESS(low)
+// SyncFunctor_eda370: GUESS(low); a forward declaration here
 #pragma once
 
 #include <cstddef>
