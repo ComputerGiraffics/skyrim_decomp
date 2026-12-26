@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f0d4e850e1fef1cf66ff26919ce58ce0ac24b94e4b60995251ab790c96d57898",
+        "object_sha256": "a813440cbc47bca7d53c08d4315fdf85027dd8d4a3422dd7d173b8136344f258",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/Array984d10.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a4dbe6c133ace06890d32ace8238a3c4b7ceeebc",
+    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "160221f9c849f56f7604ed2807c61fbb38f920e5",
+    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51958991045,
+    "run_id": 51971518942,
     "rva": "0x127a9f0",
     "schema": 2,
-    "source_sha256": "998be571c26a8c256e61d3db82277348ce32a831960a258ae59b9bdd1f59f513",
+    "source_sha256": "f97dc7c99fe68fd6d8039da17b7dabe340b0aed81a3c2ed6cde2187b2b968d30",
     "status": "pass",
     "symbols": [
       "?Erase@?$ErasableArray_1272b20@UTextElement_127a9f0@@@@QEAA?AV?$ArrayPlace_1272b20@UTextElement_127a9f0@@@@AEBV2@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "c93cf51d28fedea12f57d610a5b064d18c28563b8c78d9f1872d40a67860cbb7",
           "code_sections": 1,
-          "object_sha256": "f0d4e850e1fef1cf66ff26919ce58ce0ac24b94e4b60995251ab790c96d57898"
+          "object_sha256": "a813440cbc47bca7d53c08d4315fdf85027dd8d4a3422dd7d173b8136344f258"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/ErasableArray_1272b20.cpp",
-          "source_revision": "998be571c26a8c256e61d3db82277348ce32a831960a258ae59b9bdd1f59f513"
+          "source_revision": "f97dc7c99fe68fd6d8039da17b7dabe340b0aed81a3c2ed6cde2187b2b968d30"
         },
         "symbol_map_sha256": "a8ac5a33183d5d92d31c3c89c8224740b33151bd0696a6e21e2f49dc59236969",
         "target": {
@@ -181,7 +181,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/ErasableArray_1272b20.cpp",
-    "digest": "998be571c26a8c256e61d3db82277348ce32a831960a258ae59b9bdd1f59f513",
+    "digest": "f97dc7c99fe68fd6d8039da17b7dabe340b0aed81a3c2ed6cde2187b2b968d30",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/Array984d10.h",

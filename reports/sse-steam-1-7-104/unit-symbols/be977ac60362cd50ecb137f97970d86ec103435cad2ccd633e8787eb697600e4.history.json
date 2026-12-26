@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/be977ac60362cd50ecb137f97970d86ec103435cad2ccd633e8787eb697600e4.json",
+  "versions": [
+    {
+      "sha256": "be977ac60362cd50ecb137f97970d86ec103435cad2ccd633e8787eb697600e4",
+      "base": null,
+      "added": [
+        "?UpdateSelectedDownwardPass@NiNode@@UEAAXAEAVNiUpdateData@@I@Z",
+        "?Merge@NiBound@@QEAAXPEBV1@@Z"
+      ]
+    }
+  ]
+}

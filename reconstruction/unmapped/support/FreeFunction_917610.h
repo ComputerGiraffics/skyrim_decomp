@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function917610: GUESS(low)
+// Function917610, Function9174d0, SetEntry, a_entry, a_flag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -86,7 +86,8 @@ static_assert(sizeof(GFxValue_917610) == 0x18, "GFxValue_917610 size");
 
 struct ItemCard_917610
 {
-    void SetForm(void* a_item);  // callee at 0x948740
+    void SetForm(void* a_item);                  // callee at 0x948740
+    void SetEntry(void* a_entry, bool a_flag);  // callee at 0x9472c0, declared as ItemCard::Function9472c0 in skyrim/interface/BarterMenu_9013c0.h; guess: fills the card from an inventory entry
 
     GFxValue_917610 obj00;  // 00
 };
@@ -120,4 +121,5 @@ extern const char g_strA_917610[];  // global at 0x19739bc
 extern const char g_strB_917610[];  // global at 0x1974148
 extern const char g_strC_917610[];  // global at 0x1974150
 
+void Function9174d0(Menu_917610* a_self, void* a_entry);  // compared: 0x9174d0
 void Function917610(Menu_917610* a_self, void* a_item);  // compared: 0x917610

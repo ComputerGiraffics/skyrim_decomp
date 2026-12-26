@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "15e3c2e1b36b5a2229ce7feab3b9d3bed56617b79b1ca57a404a05e34b2cf3c9",
+        "object_sha256": "adb01eee378d19281cc54668a6dab29da766891e66f31f44a6ed44e51969fef7",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/hkVector4.h",
           "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bd56b0.cpp",
           "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bd56b0.h",
           "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bd5830.h"
@@ -38,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b0e47852db942b6610a7835593b4d506955bda89",
+    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "bece22cae933b98332b39a43339029e8b052947c",
+    "head_sha": "4a20adc31268102dab6bef7f2aec0eb7fedfb977",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51912897430,
+    "run_id": 51969253625,
     "rva": "0xbd56b0",
     "schema": 2,
-    "source_sha256": "ca370fc60f68f98e09d92c0869b55e2b59dc97a3ff8e75452fb4a3636e1614dd",
+    "source_sha256": "866174062e5f4c9b8f9c59cc73c55feb4bb4aa44f699005ce331df2603dca084",
     "status": "pass",
     "symbols": [
       "?GetGraphVariableFloat@BShkbAnimationGraph_bd56b0@@QEBA_NAEBVBSFixedString@@AEAM@Z"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "35a678ef01894fa2d414129fcacb12719e58a8aa398faca5691be89a1bae97d7",
           "code_sections": 1,
-          "object_sha256": "15e3c2e1b36b5a2229ce7feab3b9d3bed56617b79b1ca57a404a05e34b2cf3c9"
+          "object_sha256": "adb01eee378d19281cc54668a6dab29da766891e66f31f44a6ed44e51969fef7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bd56b0.cpp",
-          "source_revision": "ca370fc60f68f98e09d92c0869b55e2b59dc97a3ff8e75452fb4a3636e1614dd"
+          "source_revision": "866174062e5f4c9b8f9c59cc73c55feb4bb4aa44f699005ce331df2603dca084"
         },
         "symbol_map_sha256": "f22d8bfdf70344f5118848084ac827322eb6e5f9827423e130d992008594ac27",
         "target": {
@@ -178,9 +179,10 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bd56b0.cpp",
-    "digest": "ca370fc60f68f98e09d92c0869b55e2b59dc97a3ff8e75452fb4a3636e1614dd",
+    "digest": "866174062e5f4c9b8f9c59cc73c55feb4bb4aa44f699005ce331df2603dca084",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/hkVector4.h",
       "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bd56b0.cpp",
       "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bd56b0.h",
       "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bd5830.h"
