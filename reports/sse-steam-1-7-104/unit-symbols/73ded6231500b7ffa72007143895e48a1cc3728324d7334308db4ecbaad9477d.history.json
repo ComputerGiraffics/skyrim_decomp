@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/73ded6231500b7ffa72007143895e48a1cc3728324d7334308db4ecbaad9477d.json",
+  "versions": [
+    {
+      "sha256": "73ded6231500b7ffa72007143895e48a1cc3728324d7334308db4ecbaad9477d",
+      "base": null,
+      "added": [
+        "?CreateArray@GFxMovieRoot@@QEAAXPEAUGFxValue@@@Z",
+        "?CreateString@GFxMovieRoot@@QEAAXPEAUGFxValue@@PEBD@Z",
+        "?CreateStringW@GFxMovieRoot@@QEAAXPEAUGFxValue@@PEBX@Z",
+        "?GetMouseState@GFxMovieRoot@@QEAAXIPEAM0PEAI@Z",
+        "?GetVariableArraySize@GFxMovieRoot@@QEAAIPEBD@Z",
+        "?GotoLabeledFrame@GFxMovieRoot@@QEAA_NPEBDH@Z",
+        "?Invoke@GFxMovieRoot@@QEAA_NPEBDPEAX0ZZ",
+        "?InvokeArgs@GFxMovieRoot@@QEAA_NPEBDPEAX01@Z",
+        "?RemovePrePassCharacter@GFxMovieRoot@@QEAAXPEAX@Z",
+        "?SetModalClip@GFxMovieRoot@@QEAAXPEAUGFxASCharacter@@I@Z",
+        "?SetPause@GFxMovieRoot@@QEAAX_N@Z",
+        "?CreateArrayObject@@YAPEAUGASArrayObject@@PEAUGASGlobalContext@@PEAX1IH@Z",
+        "?InitObject@GASValue@@QEAAXPEAUGASArrayObject@@@Z",
+        "?ConvertValue@GFxMovieRoot@@QEAAXPEAXAEBUGASValue@@0@Z",
+        "?Destroy@GASValue@@QEAAXXZ",
+        "?ReleaseInternal@GASArrayObject@@QEAAXXZ",
+        "?CreateStringNode@GASStringManager@@QEAAPEAUGASStringNode@@PEBD@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?CreateStringNodeW@GASStringManager@@QEAAPEAUGASStringNode@@PEBX@Z",
+        "?ClearValue@GFxValue@@QEAAXXZ",
+        "__real@41a00000",
+        "?FindVariable@GASGlobalContext@@QEAA_NPEBUGASString@@PEAUGASValue@@PEAX22I@Z",
+        "?ToObject@GASValue@@QEAAPEAUGASObject@@PEAUGASGlobalContext@@@Z",
+        "?Release@GFxLog@@QEAAXXZ",
+        "?gLogGotoLabeledFrameFmt@@3QBDB",
+        "?LogMessage@GFxLogInner@@QEAAXPEBD0@Z",
+        "?FindInvokeTarget@GFxMovieRoot@@QEAAPEAXPEBD@Z",
+        "?InvokeInternal@GFxMovieRoot@@QEAA_NPEBDPEAXPEAUGASValue@@01@Z",
+        "?InvokeHelper@GASStringCtx@@QEAA_NPEBDPEAUGASValue@@0PEAX@Z",
+        "?gGlobalHeap@@3PEAVGMemoryHeap@@EA",
+        "memmove",
+        "?CreateHandle@GFxASCharacter@@QEAAPEAUGFxCharacterHandle@@XZ",
+        "?GetTimerTicks@@YA_KXZ",
+        "??1GFxCharacterHandle@@QEAA@XZ"
+      ]
+    }
+  ]
+}

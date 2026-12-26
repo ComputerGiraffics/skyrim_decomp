@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a400500b3f8a039fcadd1f7dee95d36e881a121ea4e26823d89f42d1c5c8a29e.json",
+  "versions": [
+    {
+      "sha256": "a400500b3f8a039fcadd1f7dee95d36e881a121ea4e26823d89f42d1c5c8a29e",
+      "base": null,
+      "added": [
+        "?GetMaxSizeOfCombinedDataChunks@hkaSplineCompressedAnimation@@UEBAHXZ"
+      ]
+    }
+  ]
+}
