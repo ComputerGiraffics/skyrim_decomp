@@ -23,7 +23,7 @@ struct CameraStateData;
 class State
 {
 public:
-    // Drops the cached camera states and the counted objects; the members do all of it.
+    // Drops the camera states (cached ones, by a guess) and the counted objects; the members do all of it.
     ~State();  // compared: 0x101c470
 
     NiPointer<NiRefObject> defaultTextureProjNoiseMap;         // 00

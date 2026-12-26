@@ -8,7 +8,7 @@
 // Adapted bodies: State::~State, from src/f4staging/f4blk_141d20000_1_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "State_101c470.h"
 
-// Drops the cached camera states and the counted objects; the members do all of it.
+// Drops the camera states (cached ones, by a guess) and the counted objects; the members do all of it.
 State::~State()
 {
 }

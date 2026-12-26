@@ -10,9 +10,9 @@
 // SequenceMap, SequenceStringMap, SequenceMapEntry, table, BSFixedStringCI, BSAnimNoteListener, kEmptyFixedString, kManagerMemoryContext, CreateObjects, AddSequencesFromFile, blendWeight, unk00, unk18, unk34, unk6C, unk90: GUESS(low)
 // Functionf50b90, Functionf50db0, Functionf50fd0, Functionf511b0, Functionf51390, Functionf51900, Functionf51a60, Functionf52020, Functionf52200, Functionf52bc0, Functionf57fc0, Functionf581b0, Functionf58370: GUESS(low)
 // a_cloning, a_easeOutTime, a_name, a_object, a_stream, a_target, a_time, a_transition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_dest, a_destFrame, a_destName, a_destTextKey, a_duration, a_fileName, a_firstName, a_key, a_priority, a_rhs, a_secondName, a_sequence, a_sequences, a_size, a_sourceName, a_storeTargets, a_timeSyncSeq, a_timeSyncSeqName, a_value, a_weight, a_weight1, a_weight2, GetSize, RemoveAll, T, TAlloc, clone, cloneSequence, dest, destTextKey, entry, first, found, hash, i, memContext, result, second, sequence, sequences, source, temp, timeSyncSeq: GUESS(low) STANDIN; placeholder names
+// a_dest, a_destFrame, a_destName, a_destTextKey, a_duration, a_fileName, a_firstName, a_key, a_priority, a_rhs, a_secondName, a_sequence, a_sequences, a_size, a_sourceName, a_storeTargets, a_timeSyncSeq, a_timeSyncSeqName, a_value, a_weight, a_weight1, a_weight2, T, TAlloc, clone, cloneSequence, dest, destTextKey, entry, first, found, hash, i, memContext, result, second, sequence, sequences, source, temp, timeSyncSeq: GUESS(low) STANDIN; placeholder names
 // MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
-// NiTArray::GetAt: from gamebryo/nimain/NiNode_ee1330.h, labelled there
+// NiTArray::GetAt, NiTArray::GetSize, NiTArray::RemoveAll: from gamebryo/nimain/NiNode_ee1330.h, labelled there
 // BSFixedString, BSFixedString::empty, CRC32Calculator, CRC32Calculator::SizeOf64, NiCloningProcess, NiPointer, NiTimeController, NiTNewInterface, NiTObjectArray, NiUpdateData, NiObject, NiObjectNET, NiTimeController::CopyMembers, SetSize, AutoMemContext, Instance, MemoryManager, NiRTTI, NiStream: from the headers that the exposure line names, labelled there
 #pragma once
 

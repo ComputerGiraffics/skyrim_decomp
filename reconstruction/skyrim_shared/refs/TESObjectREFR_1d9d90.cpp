@@ -114,7 +114,8 @@ MagicTarget* TESObjectREFR::GetMagicTarget()
 // data away releases it.
 void TESObjectREFR::Function2f65b0()
 {
-    // everything written to the data before this point is visible to the thread that takes it
+    // NOTE: original issues a full fence here, although the interlocked exchange below is a full barrier itself; the
+    // aim is presumably that everything written to the data before this point is visible to the thread that takes it
     _mm_mfence();
     LOADED_REF_DATA* loaded = loadedData;
     // only the thread that swaps the pointer out gets the data back

@@ -26,6 +26,8 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_ar
         a_arg2 |= 1;
     }
 
+    // Two loops over the children: unless flag 13 is set, the first stops after the first child whose bound counts,
+    // which the node takes over as it is; the second goes on from there and merges the later bounds into it.
     std::uint32_t count = children.GetSize();
     std::uint32_t i = 0;
     if (!TestBit(flags, 13)) {

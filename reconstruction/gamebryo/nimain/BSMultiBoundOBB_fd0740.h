@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; FO4 symbol files; the image's run-time type information; the pinned image listing; gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there).
+// Source exposure: mixed (community headers; CrashLogger PDB names; FO4 symbol files; the image's run-time type information; the pinned image listing; gamebryo/nimain/BSMultiBoundAABB_fce760.h, gamebryo/nimain/NiNode_ee1330.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from pull request 1841 of this repository by TaylorTurnerIT (commit 18b6a0c5b5, closed unmerged; submitted under CC0-1.0) and finished here.
 // BSMultiBoundOBB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -9,6 +9,7 @@
 // BSMultiBoundOBB::Functionfd0af0: GUESS(low)
 // a_cloning, a_object, a_planes, a_pos, a_targetBound, a_transform, isAxisAligned: GUESS(low) STANDIN; placeholder names
 // BSMultiBoundAABB::SetCenter, BSMultiBoundAABB::center: from gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there
+// NiPoint3::operator*, NiMatrix3::operator*, NiTransform::operator*: from gamebryo/nimain/NiNode_ee1330.h, labelled there
 // NiBound, NiCloningProcess, NiFrustumPlanes, NiMatrix3, NiPoint3, NiTransform, BSMultiBound, NiObject, BSMultiBoundAABB, BSMultiBoundAABB::size: from the headers that the exposure line names, labelled there
 #pragma once
 

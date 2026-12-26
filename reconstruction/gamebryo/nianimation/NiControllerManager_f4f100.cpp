@@ -205,6 +205,7 @@ bool NiControllerManager::Functionf52020(const BSFixedString& a_firstName,
     NiControllerSequence* first = nullptr;
     NiControllerSequence* second = nullptr;
     if (stringMap.table.GetAt(a_firstName, first) && stringMap.table.GetAt(a_secondName, second)) {
+        // NOTE: original stores each weight in its sequence first and then clamps the stored value.
         first->blendWeight = a_weight;
         if (!(first->blendWeight >= 0.0f)) {
             first->blendWeight = 0.0f;
