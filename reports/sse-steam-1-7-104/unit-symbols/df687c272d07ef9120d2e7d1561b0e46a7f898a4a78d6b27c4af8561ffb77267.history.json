@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df687c272d07ef9120d2e7d1561b0e46a7f898a4a78d6b27c4af8561ffb77267.json",
+  "versions": [
+    {
+      "sha256": "df687c272d07ef9120d2e7d1561b0e46a7f898a4a78d6b27c4af8561ffb77267",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RequestUploadPart12e9a40@@YA?AVObj13109a0@@_KAEBVUploadId12e9a40@@AEBVUploadPart12e9a40@@PEAV?$SessionResponseFactory@UResponse13707c0@@@@@Z",
+        "?IsServiceReady_12fce70@@YA_NXZ",
+        "?FinishWithCode_12da340@@YA?AVObj13109a0@@_K$$QEAV?$ReleasingPtr@UResponse13707c0@@@@@Z",
+        "?FindSession_13050d0@@YA?AV?$shared_ptr@VSession@@@std@@_K@Z",
+        "?Function1305bc0@@YA_NV?$shared_ptr@X@std@@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??0UploadPartRequest_136fff0@@QEAA@V?$shared_ptr@VSession@@@std@@AEBVUploadId12e9a40@@AEBVUploadPart12e9a40@@$$QEAV?$ReleasingPtr@UResponse13707c0@@@@@Z",
+        "?ReleaseRequest_12d7bc0@@YAXPEAX@Z",
+        "?GetWalletServiceRoot_12fc5f0@@YAPEAUWalletServiceRoot@@XZ",
+        "?Submit_13485b0@WalletRequestQueue@@QEAA?AVObj13109a0@@$$QEAV?$ReleasingPtr@VServiceRequestBase@@@@@Z",
+        "??1?$ReleasingPtr@UResponse13707c0@@@@QEAA@XZ",
+        "??1?$shared_ptr@VSession@@@std@@QEAA@XZ",
+        "??1?$ReleasingPtr@VUploadPartRequest_136fff0@@@@QEAA@XZ",
+        "??1?$ReleasingPtr@VServiceRequestBase@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

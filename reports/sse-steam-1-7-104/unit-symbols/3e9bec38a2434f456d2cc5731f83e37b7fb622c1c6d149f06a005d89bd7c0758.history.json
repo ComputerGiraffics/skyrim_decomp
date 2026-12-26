@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3e9bec38a2434f456d2cc5731f83e37b7fb622c1c6d149f06a005d89bd7c0758.json",
+  "versions": [
+    {
+      "sha256": "3e9bec38a2434f456d2cc5731f83e37b7fb622c1c6d149f06a005d89bd7c0758",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1MovementAgentPathFollowerVirtual@@UEAA@XZ",
+        "??_7MovementAgentPathFollowerVirtual@@6BMovementAgent@@@",
+        "??_7MovementAgentPathFollowerVirtual@@6BIMovementPlannerAgent@@@",
+        "??_7MovementAgentPathFollowerVirtual@@6BIMovementPathManagerAgent@@@",
+        "??_7MovementAgentPathFollowerVirtual@@6BIMovementQueryPathFollowing@@@",
+        "??_7MovementAgentPathFollowerVirtual@@6BIMovementSetPathFollowing@@@",
+        "?g_plannerInterfaceName@@3UInterfaceName@@B",
+        "?g_pathManagerInterfaceName@@3UInterfaceName@@B",
+        "??1PathFollowerData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??_7IMovementSetPathFollowing@@6B@",
+        "??1IMovementInterface@@UEAA@XZ",
+        "??1IMovementQueryPathFollowing@@UEAA@XZ",
+        "??1IMovementPathManagerAgent@@UEAA@XZ",
+        "??1IMovementPlannerAgent@@UEAA@XZ",
+        "??1MovementAgent@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef4c60ded9747ff863a7a2dbf7c0ec8c790180626e10fa3308bd37600d51bf31.json",
+  "versions": [
+    {
+      "sha256": "ef4c60ded9747ff863a7a2dbf7c0ec8c790180626e10fa3308bd37600d51bf31",
+      "base": null,
+      "added": [
+        "local-mo22beqw-kjhb64se-2ffmmd73-tgs3m6dt-sipx6jyr-xyg4zmec-n25a",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?MemberArray@BGSNewVoicePowerEvent@@1V?$BSTArray@VBGSStoryEventMember@@@@A",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?kId_18e5f80@@3QBDB",
+        "?kActorName_18410ac@@3QBDB",
+        "??0BGSStoryEventMember@@QEAA@W4DATA_TYPE@0@PEBD1@Z",
+        "?kId_1b54568@@3QBDB",
+        "?kVoicePowerName_17e3760@@3QBDB",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "?kNewVoicePowerEventId_18e6528@@3QBDB",
+        "?kNewVoicePowerEventName_18e6530@@3QBDB",
+        "?RegisterEvent_5330a0@@YAIPEAVBGSStoryEventManager@@PEBD1PEAV?$BSTArray@VBGSStoryEventMember@@@@_N@Z",
+        "?uiIndex@BGSNewVoicePowerEvent@@1IA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}
