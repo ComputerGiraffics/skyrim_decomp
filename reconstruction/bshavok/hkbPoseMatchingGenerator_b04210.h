@@ -6,7 +6,7 @@
 // CI hash: 0xb04210 ??0hkbPoseMatchingGenerator@@QEAA@AEBV0@@Z
 // Owneraa5f70::Functionaa5f70: from bshavok/Owneraa5f70.h, labelled there
 // a_rhs: GUESS(low)
-// hkbPoseMatchingGenerator, worldFromModelRotation: from bshavok/hkbPoseMatchingGenerator_b04b30.h, labelled there
+// hkbPoseMatchingGenerator, worldFromModelRotation, hkbBlenderGenerator, currentMatch, bestMatch, timeSinceBetterMatch, error, resetCurrentMatchLocalTime, poseMatchingUtility: from bshavok/hkbPoseMatchingGenerator_b04b30.h, labelled there
 // Adapted bodies: none.
 #pragma once
 

@@ -5,7 +5,7 @@
 // Adapted bodies: SpawnHazard, from src/f4staging/f4blk_140d50000_7_o2.cpp (0x140d57c80) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // MagicTarget: from skyrim_shared/magic/MagicTarget.h, labelled there
 // SpawnHazardEffect_666ed0: GUESS(low) STANDIN; partial view of SpawnHazardEffect (skyrim/magic/SpawnHazardEffect.h), which lacks the members used here; only what the code uses is declared
-// ActiveEffect, ActiveEffect::GetBaseObject, EffectSetting, MagicItem: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
+// ActiveEffect, ActiveEffect::GetBaseObject, EffectSetting, MagicItem, flags, spell: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
 // TESObjectREFR, TESObjectREFR::data, OBJ_REFR::location, NiPoint3, x, y, z, BSHandleRefObject::GetRefCount, BSPointerHandle, BSPointerHandle::native_handle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetHandle, kNullHandle: from bscore/BSPointerHandleManagerInterface.h, labelled there
 // SpawnData666ed0, Hazard666ed0, TESObjectREFR_666ed0, EffectSetting_666ed0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // SpawnData666ed0::InheritAndScale, Hazard666ed0::Spawn, GetTargetStatsObject, spActorCause, hHazard, GetMagnitude: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
