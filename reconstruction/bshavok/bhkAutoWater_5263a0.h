@@ -1,4 +1,4 @@
-// Source exposure: mixed (2013 map names; run-time type information; community headers; CrashLogger PDB names and layouts through BSTArray_ce0cb0.h; sibling decompilation code through AutoMemContext.h; names from a sibling symbol file through bhkAabbPhantom_1083610.h; the pinned image listing).
+// Source exposure: mixed (2013 map names; run-time type information; community headers; CrashLogger PDB names, and its layouts through BSTArray_ce0cb0.h; sibling decompilation code through AutoMemContext.h; names from a sibling symbol file through bhkAabbPhantom_1083610.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the declarations of BGSWaterUpdateI and bshkAutoWater repeat those of the merged bhkAutoWater_526540.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSWaterUpdateI, bshkAutoWater, bhkAutoWater: EXE_RTTI
@@ -10,15 +10,18 @@
 // entry, first, found, ClearTrackedRefs, a_cinfo, BGSWaterUpdateI::Unk_01, BGSWaterUpdateI::Unk_06, bshkAutoWater::Unk_01: GUESS(low)
 // Update: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/world/BGSWaterCollisionManager_526290.h
 // ShouldUpdate, OnUpdateCamera, a_deltaTime: GUESS(low); the first two are named as in the merged skyrim_shared/forms/BGSWaterUpdateI_525200.h
-// bhkAabbPhantom, hkpAabbPhantom, hkReferencedObject: EXE_RTTI; hkpAabbPhantom and hkReferencedObject are partial views
-// bhkAabbPhantomCinfo, aabb, hkAabb, unk10, instanceCount, a_filter: GUESS(low); as in the merged bhkAabbPhantom_1083610.h, which stands on the merged bhkRigidBody.h, where the wrappers have no constructors
+// bhkAabbPhantom, hkpAabbPhantom: EXE_RTTI; hkpAabbPhantom is a partial view
+// hkReferencedObject: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// hkMemoryRouter, hkMemoryRouter::heap, hkpAabbPhantom::aabb: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged CinfoTransform.h and bhkAabbPhantom_1083610.h
+// hkAabb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged bhkRigidBody.h
+// bhkAabbPhantomCinfo, bhkAabbPhantomCinfo::aabb, min, max, unk00, unk10, instanceCount, a_filter: GUESS(low); as in the merged bhkAabbPhantom_1083610.h, which stands on the merged bhkRigidBody.h, where the wrappers have no constructors
 // overlappingCollidables, orderDirty: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged hkpAabbPhantom_b4eba0.h
 // hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkArray, hkBool: from hkArray.h and hkBool.h, labelled there
 // bhkAutoWater::Build: GUESS(low); the steps of Unk_2E, which the merged bhkAutoWater_526540.cpp compares, expanded in the constructor
 // hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkReferencedObject::removeReference: SYMBOLS(tesv-2013-map)
-// hkMemoryRouter, g_hkMemoryRouterTlsSlot, kPhantomMemoryContext, kWaterFilter: GUESS(low); as in the merged CinfoTransform.h and bhkAutoWater_526540.cpp
+// g_hkMemoryRouterTlsSlot, kPhantomMemoryContext, kWaterFilter: GUESS(low); as in the merged CinfoTransform.h and bhkAutoWater_526540.cpp
 // bhkPhantom: from bhkSimpleShapePhantom_1087940.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
 #pragma once
 

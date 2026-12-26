@@ -6,7 +6,7 @@
 // 0x134f230 DeleteElement134f2d0<Tag134f230>
 // CI hash: 0x134f2d0 ??$DeleteElement134f2d0@UTag134f2d0@@@@YAXPEAUElement134f2d0@@@Z
 // CI hash: 0x134f230 ??$DeleteElement134f2d0@UTag134f230@@@@YAXPEAUElement134f2d0@@@Z
-// Adapted bodies: none.
+// Adapted bodies: the release of the memory from Function13539f0 of the merged unmapped/support/FreeFunction_13539f0.cpp
 #include "FreeFunction_134f2d0.h"
 
 // Destroys an element and gives its memory back, when there is one. Memory is only given back while both functions are set.

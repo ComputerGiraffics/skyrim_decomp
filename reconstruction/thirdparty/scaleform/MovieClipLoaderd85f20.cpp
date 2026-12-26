@@ -55,7 +55,7 @@ void DataLoadere56100::NotifyLoad(Environmentd85f20* a_environment, bool a_succe
     a_environment->stack.Pop();
 }
 
-// The server has answered with a status number.
+// guess: the server has answered with a status number.
 void DataLoaderd883f0::NotifyHttpStatus(Environmentd85f20* a_environment, double a_status)
 {
     new (a_environment->stack.Push()) NumberValued882f0(a_status);

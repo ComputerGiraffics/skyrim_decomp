@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the merged unit unmapped/support/FreeFunction_5f49c0 (0x5f49c0), itself after unmapped/support/FreeFunction_5f3ee0; the request that is made comes from the pinned image listing.
 // Function5f59a0, Function5f5c40, Fn5f72e0, Fn5fa8a0, Function12568c0, Answer5fa8a0, ContentCallback5fa8a0, a_unused, a_answer: GUESS(low)
-// Fn5f6f50, Fn5f7140, Fn5fa810: GUESS(low); the second and third are named as in the merged unmapped/support/FreeFunction_5f49c0.h, the last after the merged unmapped/support/Obj5fa810.h, where its parameters were not known
+// Fn5f6f50, Fn5f7140, Fn5fa810: GUESS(low); the first two are named as in the merged unmapped/support/FreeFunction_5f49c0.h, the last after the merged unmapped/support/Obj5fa810.h, where its parameters were not known
 // Self5f49c0, State1598ef0, flag11F, unk08, Fn1598ef0: from unmapped/support/FreeFunction_5f49c0.h, labelled there
 // Platform31e0138, g_platform31e0138: GUESS(low) STANDIN; declared again because the merged unmapped/support/FreeFunction_6003c0.h lacks this request function
 // Platform31e0138::Function1257860, ContentListCallback: GUESS(low); the merged unmapped/support/Obj1257860.h has the function on a class of its own, with a callback whose parameters were not known

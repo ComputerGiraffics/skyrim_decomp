@@ -1,11 +1,11 @@
-// Source exposure: mixed (2013 map names; run-time type information; community headers; CrashLogger PDB names and layouts through BSTArray_ce0cb0.h; sibling decompilation code through AutoMemContext.h; names from a sibling symbol file through bhkAabbPhantom_1083610.h; the pinned image listing).
+// Source exposure: mixed (2013 map names; run-time type information; community headers; CrashLogger PDB names, and its layouts through BSTArray_ce0cb0.h; sibling decompilation code through AutoMemContext.h; names from a sibling symbol file through bhkAabbPhantom_1083610.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the steps are those of the merged bhkAutoWater::Unk_2E (bshavok/bhkAutoWater_526540.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5263a0 BGSWaterCollisionManager::bhkAutoWater::bhkAutoWater
 // CI hash: 0x5263a0 ??0bhkAutoWater@BGSWaterCollisionManager@@QEAA@PEAUbhkCinfo@@@Z
 // kWaterFilter, context, info, box: GUESS(low)
-// Adapted bodies: bhkAutoWater::Build from bhkAutoWater::Unk_2E of the merged bshavok/bhkAutoWater_526540.cpp
+// Adapted bodies: bhkAutoWater::Build from bhkAutoWater::Unk_2E of the merged bshavok/bhkAutoWater_526540.cpp; the constructor of BGSWaterUpdateI from the merged bshavok/bhkAutoWater_526540.h; operator new and operator delete of hkpAabbPhantom from the merged bshavok/CinfoTransform.h
 #include "bhkAutoWater_5263a0.h"
 
 namespace

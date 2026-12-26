@@ -5,7 +5,7 @@
 // Adapted bodies: ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_e_f4.cpp:89 (CC0-1.0), through the merged ExtraSayTopicInfoOnceADay_186d10.cpp
 // SayOnceTopicInfos, ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay, TESTopicInfo, BSExtraData, next, info, dateStamp, hourStamp, saidOnceTopicInfos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraSayTopicInfoOnceADay::ExtraSayTopicInfoOnceADay: GUESS(low) STANDIN; without an argument, only so that the compiler writes the class's virtual table
-// The classes are declared again: the list of the merged ExtraSayTopicInfoOnceADay_186c10.h has no callback in RemoveHead, and the exception data of the compared function counts one.
+// The classes are declared again: the list of the merged ExtraSayTopicInfoOnceADay_186c10.h has no callback in RemoveHead. guess: the original list has one, as that of bscore/BSSimpleList.h does.
 // infos: GUESS(low)
 // BSSimpleList: from bscore/BSSimpleList.h, labelled there
 #pragma once

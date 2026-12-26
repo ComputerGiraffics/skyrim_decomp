@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfcaee0 BSResource::Functionfcaee0
 // 0xbc7900 BSResource::Functionbc7900
-// Adapted bodies: none.
+// Adapted bodies: both functions from Functionfcb6b0 of the merged unmapped/support/FreeFunction_fcb6b0.cpp
 #include "EntryDBBase_fcaee0.h"
 
 // Gets the entry of a file and hands it on; tells when there is no such file.

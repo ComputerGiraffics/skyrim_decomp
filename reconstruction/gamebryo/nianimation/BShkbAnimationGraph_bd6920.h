@@ -5,7 +5,8 @@
 // quadVariableValues, wordVariableValues: CRASHLOGGER_PDB(59818@2026.10.24)
 // Quadbd6920, x, y, z, w: GUESS(low) STANDIN; the same as QuadValue in the merged bshavok/hkbVariableValueSet_bd6db0.h, whose hkArray.h defines hkArray a second time
 // FindEntry, a_table, hash: GUESS(low) STANDIN
-// a_variableName, a_in, entry, set, found: GUESS(low)
+// a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// entry, set, found: GUESS(low)
 // BShkbAnimationGraph, VariableIndexTable, hkArray: from BShkbAnimationGraph_bd5830.h, labelled there
 #pragma once
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (2013 map names; the pinned image listing; the sources of bshavok/hkArray.h, named there).
+// Source exposure: mixed (2013 map names; community headers; the pinned image listing; the sources of bshavok/hkArray.h, named there).
 // Code origin: original reconstruction from the pinned image listing; the search and the removal follow the merged 0xb6f620 (bshavok/hkpPhantom_b6f620).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
