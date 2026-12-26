@@ -6,7 +6,7 @@
 // BSMultiBoundOBB::CreateClone, BSMultiBoundOBB::IsEqual, BSMultiBoundOBB::GetWithinPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundOBB::CheckBound, BSMultiBoundOBB::WithinFrustum, BSMultiBoundOBB::CompletelyWithinFrustum, BSMultiBoundOBB::MoveToWorld: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // BSMultiBoundOBB::Functionfd0af0: GUESS(low)
-// a_cloning, a_object, a_planes, a_pos, a_targetBound, a_transform, SetCenter, center, fabsf, isAxisAligned: GUESS(low) STANDIN; placeholder names
+// a_cloning, a_object, a_planes, a_pos, a_targetBound, a_transform, SetCenter, center, isAxisAligned: GUESS(low) STANDIN; placeholder names
 // NiBound, NiCloningProcess, NiFrustumPlanes, NiMatrix3, NiPoint3, NiTransform, BSMultiBound, NiObject, BSMultiBoundAABB, BSMultiBoundAABB::size: from the headers that the exposure line names, labelled there
 #pragma once
 
@@ -28,7 +28,7 @@ public:
     bool          GetWithinPoint(const NiPoint3& a_pos) const override;                     // 2C
     bool          MoveToWorld(const NiTransform& a_transform) override;                     // 2E, compared: 0xfd0740
 
-    bool Functionfd0af0() const;
+    bool Functionfd0af0() const;  // callee at 0xfd0af0
 
     NiMatrix3 rotation;  // 40
     bool      unk64;     // 64

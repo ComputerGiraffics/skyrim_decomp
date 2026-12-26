@@ -35,7 +35,7 @@
 // g_nullRefHandle219e55c, g_taskQueueInterface, g_disableDoorCollisionUpdate1d9d90, g_nodeName207bcf8, gDefaultEncounterZone, g_handleRecordBase3df240, g_handleRecordBase3df250, PlayerCharacter::singleton: GUESS(low)
 // bhkWorld::Slot25 to bhkWorld::Slot34, bhkWorld::UpdateCollision, AttachToNode3044d0, AttachedObject, AttachedObject::Function1047f70, AttachedObject::IncRefCount, AttachedObject::refCount, ExtraUnkB4, ExtraUnkB4::object: GUESS(low)
 // LightHolder2e7860, LightHolder2e7860::light, LightPair2e7860, LightPair2e7860::first, LightPair2e7860::second, LightPair2e7860::IsEmpty, HandleRecord, HandleRecord::Create, DoorTeleportData::Function304ae0, BaseExtraList::GetByType, BaseExtraList::Add: GUESS(low)
-// ExtraDataList::GetLightPair16cfd0, ExtraDataList::HasEmptyLightPair, ExtraDataList::GetHandleRecord, ExtraDataList::AddHandleRecord, ExtraDataList::GetLinkedHandles, ExtraDataList::GetLinkedRef165bb0, Actor::Function677370: GUESS(low)
+// ExtraDataList::GetLightPair16cfd0, ExtraDataList::HasEmptyLightPair, ExtraDataList::GetHandleRecord, ExtraDataList::AddHandleRecord, ExtraDataList::CreateHandleRecord, DoorTeleportData::GetLinkedDoor, BGSLocation::GetHorseLocMarker, ExtraDataList::GetLinkedHandles, ExtraDataList::GetLinkedRef165bb0, Actor::Function677370: GUESS(low)
 // CountedObject2f65b0, CountedObject2f65b0::DeleteThis, CountedObject2f65b0::DecRefCount, CountedObject2f65b0::refCount, Member2f65b0, LOADED_REF_DATA::Function2dd640, LOADED_REF_DATA::unk2C, Member2f65b0::unk00, unk04, unk20, unk90: GUESS(low)
 // a_actor, a_affectRequesterOnly, a_angleX, a_angleZ, a_arg, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_backgroundLoading, a_biped, a_bit, a_branch, a_cause, a_cell, a_collidable, a_count, a_data, a_delta, a_deltaTime, a_door, a_dropLoc, a_endSceneAction, a_event, a_extra, a_extraList, a_fallback, a_fireNode, a_firstPerson, a_flag, a_flags, a_forceDynamic, a_forceEquip, a_forceGreet, a_forceRec, a_form, a_fromRefr, a_handle, a_item, a_keyword, a_leveledOnly, a_location, a_magicLight, a_moveToRef, a_name, a_node, a_nodeForAnim, a_nodeToTest, a_notEssential, a_obj3D, a_object, a_objectHealth, a_out, a_outPos, a_outRot, a_outWorldOrCell, a_pos, a_position, a_queue3DTasks, a_reason, a_record, a_ref, a_response, a_root, a_rotate, a_scene, a_set, a_size, a_source, a_target, a_template, a_topic, a_trap, a_type, a_unk, a_unk2, a_unused, a_useLightRadius, a_velocity, a_velocityTime, a_warp, a_waterHeight, a_worldSpace, AddChange, Allocate, BIPED_OBJECT, CellRank, GetbhkWorld, Lookup, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, T, base, cell, context, count, door, doorEvent, equipIndex, formType, found, handle, linked, loaded, lock, locker, marker, moved, noHandle, node, old, owner, rank, record, ref, refr, reset, root, target, teleport, world, zone: GUESS(low) STANDIN; placeholder names
 // FORMTYPE: GUESS(low)
@@ -160,10 +160,10 @@ extern TaskQueueInterface* g_taskQueueInterface;
 extern bool g_disableDoorCollisionUpdate1d9d90;
 
 // Whether the scene may not be changed from this thread now, so that the work has to be queued.
-bool IsTaskPoolRequired();  // 0x6e49e0
+bool IsTaskPoolRequired();  // callee at 0x6e49e0
 
 // Callees on scene objects.
-NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);  // 0xfddac0
+NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);  // callee at 0xfddac0
 void        AttachToNode3044d0(NiNode* a_node, TESObjectREFR* a_ref, NiAVObject* a_object);
 
 // The object of that name in the tree below the root, or null.
@@ -301,6 +301,9 @@ struct HandleRecord
 class DoorTeleportData
 {
 public:
+    // The handle of the door on the other side.
+    ObjectRefHandle GetLinkedDoor() const { return linkedDoor; }
+
     // Fills the out pointer with the reference on the other side of the door.
     // noinline: a function of its own at 0x304ae0, which Function300640 (0x300640) calls
     __declspec(noinline) void Function304ae0(NiPointer<TESObjectREFR>& a_out)
@@ -332,8 +335,8 @@ public:
     BSExtraData*                    GetByType(ExtraDataType a_type) const;
     BSExtraData*                    Add(BSExtraData* a_extra);
     TESForm*                        GetOwner();
-    std::int32_t                    GetRank() const;            // 0x164600
-    DoorTeleportData*               GetTeleportData() const;    // 0x1644b0
+    std::int32_t                    GetRank() const;            // callee at 0x164600
+    DoorTeleportData*               GetTeleportData() const;    // callee at 0x1644b0
     LightHolder2e7860*              GetMagicLightData();
     LightHolder2e7860*              GetLight();
     LightPair2e7860*                GetLightPair16cfd0();
@@ -341,6 +344,15 @@ public:
     bool                            HasEmptyLightPair() { return GetLightPair16cfd0() && GetLightPair16cfd0()->IsEmpty(); }
     HandleRecord*                   GetHandleRecord() const;
     void                            AddHandleRecord(HandleRecord* a_record);
+
+    // inline: helper of Function301b00. Creates the record of a handle and adds it to the list.
+    HandleRecord* CreateHandleRecord(ObjectRefHandle a_handle)
+    {
+        HandleRecord* record = HandleRecord::Create(a_handle);
+        AddHandleRecord(record);
+        return record;
+    }
+
     BSSimpleList<ObjectRefHandle*>* GetLinkedHandles() const;
     void                            GetLinkedRef165bb0(NiPointer<TESObjectREFR>& a_out);
 
@@ -378,6 +390,9 @@ extern BGSEncounterZone* gDefaultEncounterZone;
 class BGSLocation : public TESForm
 {
 public:
+    // The handle of the marker where the horse of a rider is put.
+    ObjectRefHandle GetHorseLocMarker() const { return horseLocMarker; }
+
     std::uint8_t    unk20[0x48];     // 20
     ObjectRefHandle horseLocMarker;  // 68
 };
@@ -410,7 +425,7 @@ public:
 class Member2f65b0
 {
 public:
-    ~Member2f65b0();  // 0x21eab0
+    ~Member2f65b0();  // callee at 0x21eab0
 
     std::uint64_t unk00[7];  // 00
 };
@@ -565,7 +580,7 @@ public:
     void                 Function303590();                                                           // compared: 0x303590
     bool                 Function6ac8e0(Actor* a_actor);                                             // compared: 0x6ac8e0
 
-    BGSEncounterZone* GetEncounterZone() const;  // 0x300ab0
+    BGSEncounterZone* GetEncounterZone() const;  // callee at 0x300ab0
     BGSLocation*      GetCurrentLocation() const;
     DoorTeleportData* GetTeleportData() const;
     TESWorldSpace*    GetWorldSpace() const;
@@ -598,7 +613,7 @@ public:
     static constexpr std::uint8_t FORMTYPE = kActorCharacter;
 
     void Function677370(const NiPoint3& a_position, float a_angleZ, float a_unk, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, bool a_unk2);
-    void InitiateDoNothingPackage();  // 0x67fc60
+    void InitiateDoNothingPackage();  // callee at 0x67fc60
 };
 
 class PlayerCharacter : public Actor

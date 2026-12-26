@@ -1,7 +1,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers, symbol-tables; sibling decompilation through the included headers; names from the 2013 linker map, FO4 symbol files; and through bscore/AutoMemContext.h, bscore/BSReadWriteLock.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there).
 // Code origin: adapted from pull request 1844 of this repository by TaylorTurnerIT (commit 03081aba3e, closed unmerged; submitted under CC0-1.0) and finished here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: TESWorldSpace::ReleaseCell, taken over from pull request 1844 and finished; none of them is from a sibling or community source. The sibling resemblances the origin check reports are listed below.
+// Adapted bodies: TESWorldSpace::ReleaseCell, BSTHashMap::GetAt, BSTHashMap::Remove, taken over from pull request 1844 and finished; none of them is from a sibling or community source. The sibling resemblances the origin check reports are listed below.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:402 resembles BSTHashMap::Remove (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESWorldSpace, BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::cellMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

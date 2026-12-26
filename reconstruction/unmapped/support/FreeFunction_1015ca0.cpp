@@ -14,7 +14,8 @@
 #include "bsshader/BSShaderResourceManager_1582470.h"
 
 // Packs the vertex data of a mesh into one buffer, when it is given and large enough, and returns the vertex description.
-// The attributes named in auiDynamicFlags belong to a second stream: they get their place in the description, but are not written here.
+// An attribute named in auiDynamicFlags belongs to a second stream: it gets its place in the description there, and its own block below is skipped.
+// The tangent has no flag of its own: its y is written with the normal, its x and z follow the flag of the binormal.
 std::uint64_t BSGraphics::Utility::PackVertexData(std::uint32_t auiNumVertices, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1,
                                                   NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors,
                                                   NiColorA* apSkinBoneWeights, std::uint8_t* apSkinBoneIndices, NiColorA* apLandscapeData1,
@@ -24,7 +25,7 @@ std::uint64_t BSGraphics::Utility::PackVertexData(std::uint32_t auiNumVertices, 
 {
     std::uint64_t uiDesc = 0;
     std::uint32_t uistride[2];
-    std::uint32_t uiPositionsOffset = 0;
+    std::uint32_t uiPositionsOffset = 0;  // the helper reports an offset for every attribute; the positions stand first, so theirs is not used
     std::uint32_t uiTexCoords0Offset = 0;
     std::uint32_t uiTexCoords1Offset = 0;
     std::uint32_t uiNormalsOffset = 0;
@@ -55,8 +56,8 @@ std::uint64_t BSGraphics::Utility::PackVertexData(std::uint32_t auiNumVertices, 
             ForwardTarget10193C0(pDst + 2, uistride[0], &apPositions->z, sizeof(NiPoint3), auiNumVertices, apVertexMap);
         }
         // The x of the tangent stands behind the position, y and z behind the normal and the binormal.
-        const std::uint32_t tangentDynamic = (auiDynamicFlags >> 4) & 1;
-        if (apTangents && !tangentDynamic) {
+        const std::uint32_t binormalDynamic = (auiDynamicFlags >> 4) & 1;
+        if (apTangents && !binormalDynamic) {
             if (auiDynamicFlags & 1) {
                 ForwardTarget10193C0(apTangentXBuffer, auiTangentXBufferStride, &apTangents->x, sizeof(NiPoint3), auiNumVertices, apVertexMap);
             } else {
@@ -86,7 +87,7 @@ std::uint64_t BSGraphics::Utility::PackVertexData(std::uint32_t auiNumVertices, 
                 ConvertFloatToUByteStream(pDst + 3, uistride[0], &apTangents->y, sizeof(NiPoint3), auiNumVertices, minimum, maximum, apVertexMap);
             }
         }
-        if (apBinormals && !tangentDynamic) {
+        if (apBinormals && !binormalDynamic) {
             std::uint8_t* pDst = reinterpret_cast<std::uint8_t*>(apBuffer + uiBinormalsOffset);
             ConvertFloatToUByteStream(pDst, uistride[0], &apBinormals->x, sizeof(NiPoint3), auiNumVertices, minimum, maximum, apVertexMap);
             ConvertFloatToUByteStream(pDst + 1, uistride[0], &apBinormals->y, sizeof(NiPoint3), auiNumVertices, minimum, maximum, apVertexMap);

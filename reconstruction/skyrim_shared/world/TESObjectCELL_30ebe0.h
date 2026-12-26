@@ -28,7 +28,7 @@ public:
     void         SetExteriorWorldSpace(TESWorldSpace* a_world);
     bhkWorld*    GetbhkWorld() const;
     TESForm*     GetOwner();
-    std::int32_t CellRank();  // 0x2be5e0
+    std::int32_t CellRank();  // callee at 0x2be5e0
 
     std::uint8_t  unk20[0x20];  // 20
     std::uint16_t cellFlags;    // 40

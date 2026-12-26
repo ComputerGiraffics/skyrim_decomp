@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSReadWriteLock.h, bscore/BSTSmallArray_19aa30.h, bscore/MemoryManager.h, bscore/TaskQueueInterface_667b50.h, declarations/NiNode.h, gamebryo/nimain/NiPoint3_edbd10.h, skyrim_shared/forms/TESForm_333dd0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there).
 // Code origin: adapted from pull request 3076 of this repository by dragonhunter056 (commit c1e74067c4, closed unmerged; submitted under CC0-1.0) and finished here, except the order of the owner fallbacks in GetOwner and the body of CanBeMagicTarget, adapted from the FNV sibling as the Adapted bodies line says.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Repository drafts: 0x285360, 0x300440 and 0x301580 revise the drafts this repository had for them.
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) as a permitted sibling pin.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:48115 (the order of the owner fallbacks, by way of the repository draft for 0x300440)
@@ -68,8 +68,7 @@ void TESObjectREFR::Function285360(TESObjectREFR* a_door)
 {
     if (a_door) {
         if (DoorTeleportData* teleport = a_door->GetTeleportData()) {
-            const ObjectRefHandle handle = teleport->linkedDoor;
-            RefPtr17ed00          linked(handle);
+            RefPtr17ed00 linked(teleport->GetLinkedDoor());
             if (linked) {
                 linked->Function301030();
             }
@@ -154,8 +153,7 @@ TESForm* TESObjectREFR::GetOwner()
     }
     if (!owner) {
         if (DoorTeleportData* teleport = extraList.GetTeleportData()) {
-            const ObjectRefHandle handle = teleport->linkedDoor;
-            RefPtr17ed00          door(handle);
+            RefPtr17ed00 door(teleport->GetLinkedDoor());
             if (door) {
                 owner = door->extraList.GetOwner();
             }
@@ -213,8 +211,7 @@ BSExtraData* TESObjectREFR::GetLockData()
     if (!lock) {
         DoorTeleportData* teleport = extraList.GetTeleportData();
         if (teleport) {
-            const ObjectRefHandle handle = teleport->linkedDoor;
-            RefPtr17ed00          linked(handle);
+            RefPtr17ed00 linked(teleport->GetLinkedDoor());
             if (linked) {
                 lock = linked->extraList.GetByType(ExtraDataType::kLock);
             }
@@ -238,10 +235,7 @@ HandleRecord* TESObjectREFR::Function301b00(const ObjectRefHandle& a_handle)
     }
     HandleRecord* record = refr->extraList.GetHandleRecord();
     if (!record) {
-        // NOTE: original hands Create a copy of the handle, although Create takes it by const reference; the copy changes nothing
-        const ObjectRefHandle handle = a_handle;
-        record = HandleRecord::Create(handle);
-        refr->extraList.AddHandleRecord(record);
+        record = refr->extraList.CreateHandleRecord(a_handle);
     }
     return record;
 }
@@ -278,8 +272,7 @@ bool TESObjectREFR::Function6ac8e0(Actor* a_actor)
     bool moved = false;
     if (a_actor) {
         if (BGSLocation* location = GetCurrentLocation()) {
-            const ObjectRefHandle handle = location->horseLocMarker;
-            RefPtr17ed00          marker(handle);
+            RefPtr17ed00 marker(location->GetHorseLocMarker());
             if (TESObjectREFR* ref = marker.get()) {
                 moved = true;
                 TESObjectCELL* cell = ref->parentCell;

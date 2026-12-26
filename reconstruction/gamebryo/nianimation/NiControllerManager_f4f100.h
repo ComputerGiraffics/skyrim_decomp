@@ -7,7 +7,7 @@
 // sequenceArray, activeSequences, stringMap, listener, cumulative, tempBlendSeqs, objectPalette, kInactive, accumRootName: CRASHLOGGER_PDB(59818@2026.10.24)
 // CopyMembers, AddSequence: SYMBOLS(tesv-2013-map); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // Key, Value, pNext, pSentinel, pTable, uiSize, uiFree, uiLastFree, SequenceMap::GetAt, SequenceStringMap::GetAt: SYMBOLS(fo4-pdb) STANDIN; names only, permitted by the 2026-11-22 decision in docs/authorizations.md
-// SequenceMap, SequenceStringMap, SequenceMapEntry, table, BSFixedStringCI, BSAnimNoteListener, kEmptyFixedString, CreateObjects, AddSequencesFromFile, blendWeight, unk00, unk18, unk34, unk6C, unk90: GUESS(low)
+// SequenceMap, SequenceStringMap, SequenceMapEntry, table, BSFixedStringCI, BSAnimNoteListener, kEmptyFixedString, kManagerMemoryContext, CreateObjects, AddSequencesFromFile, blendWeight, unk00, unk18, unk34, unk6C, unk90: GUESS(low)
 // Functionf50b90, Functionf50db0, Functionf50fd0, Functionf511b0, Functionf51390, Functionf51900, Functionf51a60, Functionf52020, Functionf52200, Functionf52bc0, Functionf57fc0, Functionf581b0, Functionf58370: GUESS(low)
 // a_cloning, a_easeOutTime, a_name, a_object, a_stream, a_target, a_time, a_transition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_dest, a_destFrame, a_destName, a_destTextKey, a_duration, a_fileName, a_firstName, a_key, a_priority, a_rhs, a_secondName, a_sequence, a_sequences, a_size, a_sourceName, a_storeTargets, a_timeSyncSeq, a_timeSyncSeqName, a_value, a_weight, a_weight1, a_weight2, Allocate, GetSize, RemoveAll, T, TAlloc, clone, cloneSequence, dest, destTextKey, entry, first, found, hash, i, memContext, result, second, sequence, sequences, source, temp, timeSyncSeq: GUESS(low) STANDIN; placeholder names
@@ -22,6 +22,9 @@
 
 class BSAnimNoteListener;
 class NiControllerSequence;
+
+// The memory context in which the copy of a controller manager is made.
+constexpr std::uint32_t kManagerMemoryContext = 0x3F;
 
 // The key of the sequence map: a pooled string. Keys are compared by their pool pointers.
 class BSFixedStringCI : public BSFixedString
@@ -104,7 +107,7 @@ static_assert(sizeof(SequenceMap) == 0x28, "SequenceMap size");
 class SequenceStringMap
 {
 public:
-    bool GetAt(const BSFixedStringCI& a_key, NiControllerSequence*& a_value) const;
+    bool GetAt(const BSFixedStringCI& a_key, NiControllerSequence*& a_value) const;  // callee at 0xf538d0
 
     std::uint64_t unk00;  // 00
     SequenceMap   table;  // 08
