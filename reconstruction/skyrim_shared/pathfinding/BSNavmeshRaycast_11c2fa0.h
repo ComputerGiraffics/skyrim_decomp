@@ -14,7 +14,7 @@
 // The kind of an edge that is no ledge. guess: it only leads into another navmesh.
 constexpr EDGE_EXTRA_INFO_TYPE kPortal = static_cast<EDGE_EXTRA_INFO_TYPE>(0);
 
-// The store of the edges that the ray passes; only its call operator is used here. Function1241580 in unmapped/support is this operator over stand-in types of its own.
+// The store of the edges that the ray passes; only its call operator is used here. The merged unit in unmapped/support for 0x1241580 writes it over stand-in types of its own.
 class PassedEdges11c2fa0
 {
 public:
