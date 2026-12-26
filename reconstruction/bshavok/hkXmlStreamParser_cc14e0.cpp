@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; declarations of unmapped/support/Objcc7a10.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkXmlStreamParser_cc14e0::parseBlock.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
@@ -13,37 +13,37 @@
 // or an empty element when a slash follows them. Anything else is an error.
 hkXmlStreamParser_cc14e0::Token hkXmlStreamParser_cc14e0::parseBlock()
 {
-    hkXmlLexAnalyzer_cc14e0::Token tok = m_lex.advance();
-    if (tok == hkXmlLexAnalyzer_cc14e0::TOKEN_SLASH) {
-        if (m_lex.advance() != hkXmlLexAnalyzer_cc14e0::TOKEN_IDENT) {
+    int tok = m_lex.Functioncc7a10();
+    if (tok == TOKEN_SLASH) {
+        if (m_lex.Functioncc7a10() != TOKEN_IDENT) {
             return TOKEN_ERROR;
         }
         AddRange();
-        return (m_lex.advance() == hkXmlLexAnalyzer_cc14e0::TOKEN_TAG_END) ? TOKEN_CLOSE : TOKEN_ERROR;
+        return (m_lex.Functioncc7a10() == TOKEN_TAG_END) ? TOKEN_CLOSE : TOKEN_ERROR;
     }
-    if (tok != hkXmlLexAnalyzer_cc14e0::TOKEN_IDENT) {
+    if (tok != TOKEN_IDENT) {
         return TOKEN_ERROR;
     }
     AddRange();
-    tok = m_lex.advance();
+    tok = m_lex.Functioncc7a10();
     while (true) {
-        if (tok == hkXmlLexAnalyzer_cc14e0::TOKEN_TAG_END) {
+        if (tok == TOKEN_TAG_END) {
             extractAttributes();
             return TOKEN_OPEN;
         }
-        if (tok != hkXmlLexAnalyzer_cc14e0::TOKEN_IDENT) {
-            if (tok != hkXmlLexAnalyzer_cc14e0::TOKEN_SLASH) {
+        if (tok != TOKEN_IDENT) {
+            if (tok != TOKEN_SLASH) {
                 return TOKEN_ERROR;
             }
-            hkXmlLexAnalyzer_cc14e0::Token next = m_lex.advance();
+            int next = m_lex.Functioncc7a10();
             extractAttributes();
-            return (next == hkXmlLexAnalyzer_cc14e0::TOKEN_TAG_END) ? TOKEN_EMPTY : TOKEN_ERROR;
+            return (next == TOKEN_TAG_END) ? TOKEN_EMPTY : TOKEN_ERROR;
         }
         AddRange();
-        if (m_lex.advance() != hkXmlLexAnalyzer_cc14e0::TOKEN_EQ || m_lex.advance() != hkXmlLexAnalyzer_cc14e0::TOKEN_STR) {
+        if (m_lex.Functioncc7a10() != TOKEN_EQ || m_lex.Functioncc7a10() != TOKEN_STR) {
             return TOKEN_ERROR;
         }
         AddRange();
-        tok = m_lex.advance();
+        tok = m_lex.Functioncc7a10();
     }
 }

@@ -19,8 +19,8 @@
 // What a combat group knows about one actor it fights.
 struct CombatTarget
 {
-    // A new one has no target and no attacked member; its places are the origin without a space, and its times lie before
-    // every other.
+    // A new one has no target and no attacked member. The default constructors of the included header make its places the
+    // origin without a space and its times earlier than every other.
     CombatTarget() : targetHandle(0), attackedMember(0) {}
 
     std::uint32_t    targetHandle;        // 00; the number in an actor handle

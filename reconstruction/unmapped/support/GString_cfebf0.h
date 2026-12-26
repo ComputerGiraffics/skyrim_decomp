@@ -10,8 +10,10 @@
 // GString, GString::DataDesc, capacity, refCount, data, AllocDataCopy2, GMemoryHeap, UPInt: from thirdparty/scaleform/GString_cfdad0.h, labelled there
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <intrin.h>
 
 #include "../../thirdparty/scaleform/GString_cfdad0.h"
 
@@ -79,6 +81,8 @@ public:
     std::uintptr_t       bits;   // 00
     GMemoryHeap_cfebf0*   unk08;  // 08
 };
+static_assert(offsetof(GString_cfebf0, unk08) == 0x8, "GString_cfebf0::unk08 offset");
+static_assert(sizeof(GString_cfebf0) == 0x10, "GString_cfebf0 size");
 
-// Not reconstructed here; guess: the byte offset of a character position in UTF-8 text.
-std::intptr_t Functiond05260(std::intptr_t a_position, const char* a_text, std::intptr_t a_length);
+// guess: the byte offset of a character position in UTF-8 text.
+std::intptr_t Functiond05260(std::intptr_t a_position, const char* a_text, std::intptr_t a_length);  // callee at 0xd05260, declared only

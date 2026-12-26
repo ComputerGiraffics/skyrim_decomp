@@ -24,6 +24,8 @@ GString_cfebf0& GString_cfebf0::Functioncfebf0(const char* a_text, UPInt a_posit
     // volatile: the interlocked intrinsics take a volatile long pointer; the add drops one reference.
     const long count = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&oldData->refCount), -1);
     if (count - 1 == 0) {
+        // NOTE: original frees the old descriptor through the global heap, whichever heap gave the new one (guess: its Free
+        // finds the owning heap from the address).
         g_globalHeapcfebf0->Free(oldData);
     }
     return *this;
