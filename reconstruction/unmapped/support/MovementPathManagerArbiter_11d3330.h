@@ -8,6 +8,8 @@
 // unk00: GUESS(low) STANDIN; placeholder names
 // Unregister: GUESS(low)
 // ArbiterArray, IMovementInterface, InterfaceName, InterfaceRegistry, MovementArbiter, RemoveInterface: from unmapped/support/MovementPlannerArbiter_1226d10.h, labelled there
+// guard: GUESS(low) STANDIN; placeholder name
+// 0x11d3620, 0x11d35d0: OBSERVED; what these two addresses do, as this project's accepted functions there have it
 #pragma once
 #include <cstddef>
 #include "MovementAgentPathFollowerVirtual_122ac30.h"
@@ -76,8 +78,7 @@ public:
     // compared: 0x11d3330
 
     // Takes the arbiter's interfaces out of the registry, when there is one, and forgets the registry. The function at
-    // 0x11d3620 does the same for an arbiter that lives on and can be registered again (0x11d35d0 stores the next
-    // registry here).
+    // 0x11d3620 does the same outside the destructor, under the lock, and 0x11d35d0 stores a registry again.
     void Unregister()
     {
         if (registry != nullptr) {

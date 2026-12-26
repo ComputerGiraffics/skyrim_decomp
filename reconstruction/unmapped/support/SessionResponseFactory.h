@@ -17,7 +17,7 @@ class Session : public Owner1305590
 {
 };
 
-// Makes empty responses of one kind for the caller, as WalletResponseFactory does for wallet responses.
+// The caller's factory of responses of one kind; only MakeResponse is called, as on WalletResponseFactory.
 template <class Response>
 class SessionResponseFactory
 {

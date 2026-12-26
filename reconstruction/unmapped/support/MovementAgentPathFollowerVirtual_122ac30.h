@@ -7,6 +7,7 @@
 // block, obj: GUESS(low) STANDIN; placeholder names
 // IMovementInterface, InterfaceName, InterfaceRegistry, RefCountedObj, RemoveInterface, g_plannerInterfaceName: from unmapped/support/MovementPlannerArbiter_1226d10.h, labelled there
 // Unregister: GUESS(low)
+// 0x1229e70, 0x1229e20: OBSERVED; what these two addresses do, as this project's accepted functions there have it
 #pragma once
 #include <cstddef>
 #include "MovementPlannerArbiter_1226d10.h"
@@ -75,7 +76,7 @@ struct PathFollowerDataPtr
     PathFollowerData* ptr;  // 0x00
 };
 
-// A counted reference to an object with a virtual destructor.
+// A counted reference to an object that is deleted with its last reference.
 struct SharedRefPtr
 {
     // Releases what the pointer holds.
@@ -104,9 +105,8 @@ public:
     ~MovementAgentPathFollowerVirtual() override;
     // compared: 0x122ac30 (deleting dtor)
 
-    // Takes the agent's interfaces out of the registry, when there is one, and forgets the registry. The agent's virtual
-    // table has the same helper as a function of its own (0x1229e70); after that call the agent lives on and can be
-    // registered again (0x1229e20 stores the next registry here).
+    // Takes the agent's interfaces out of the registry, when there is one, and forgets the registry. The same steps are a
+    // function of their own at 0x1229e70, outside the destructor, and 0x1229e20 stores a registry again.
     void Unregister()
     {
         if (registry != nullptr) {

@@ -15,7 +15,7 @@
 #include "BGSMaterialObject_320fc0.h"
 
 
-// Clears the file data and the property list while the form allocation context is active.
+// Clears the file data and the property list inside an AutoMemContext with the number 0x65.
 inline void BGSMaterialObject::ClearData()
 {
     AutoMemContext ctx(0x65);

@@ -8,6 +8,7 @@
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 // Obj13109a0: from unmapped/support/Obj13109a0.h, labelled there
 // ServiceRequest, Unk_03, Unk_04, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
+// 0x23040: OBSERVED; the size of the object, as the image has it
 #pragma once
 
 #include <cstddef>
@@ -47,10 +48,10 @@ static_assert(offsetof(CuratedSettings1369db0, list) == 0x168, "CuratedSettings1
 void ReleaseRequest_12d7840(void* a_request);  // 0x12d7840, declared only
 
 // Ends a request with a result code before it is sent.
-// Obj12db050.h declares the same function with its own result type and a pointer in place of the code; the callers here pass other values.
+// The code is declared as a plain number, which is what the calls in this unit pass; see also Obj12db050.h for this address.
 Obj13109a0 FinishWithCode_12db050(std::uint64_t a_code, WalletResponsePtr&& a_response);  // 0x12db050, declared only
 
-// The request about curated user made content.
+// Guess from the names: the request about curated user made content.
 class SendCuratedContentRequest_1369db0 : public ServiceRequest<WalletResponse>
 {
 public:

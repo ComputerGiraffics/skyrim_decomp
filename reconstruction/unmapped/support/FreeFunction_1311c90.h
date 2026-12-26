@@ -7,6 +7,7 @@
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, OptionalFlag, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, g_noSession_3358030, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 // Obj13109a0: from unmapped/support/Obj13109a0.h, labelled there
 // ServiceRequest, Unk_03, Unk_04, ServiceResultCodes, kNotReady, kNoSession, kEmptyList: from unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
+// 0x23040: OBSERVED; the size of the object, as the image has it
 #pragma once
 
 #include <cstddef>
@@ -24,7 +25,7 @@ struct CurrencyNumberList139f530
 };
 static_assert(sizeof(CurrencyNumberList139f530) == 0x10, "CurrencyNumberList139f530 size");
 
-// The request for the user's wallets in the currencies with the listed ids.
+// Guess from the names: the request for the user's wallets in the currencies with the listed ids.
 class GetWalletsByIdsRequest_139f530 : public ServiceRequest<WalletResponse>
 {
 public:

@@ -5,6 +5,7 @@
 // PurchaseUgcModWithNoteRequest_13731a0, PurchaseUgcModWithNote12e4d80, a_priceId, a_annotation: GUESS(low); after the path and field names that the request's constructor writes
 // a_factory, a_request, a_response, a_session, a_sessionId, response, session: GUESS(low) STANDIN; placeholder names
 // FinishWithCode_12daef0, Function1305bc0, FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue, Obj13109a0, ServiceRequest, Unk_03, Unk_04, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/FreeFunction_13120f0.h, unmapped/support/FreeFunction_1305bc0.h, unmapped/support/FreeFunction_13128e0.h, unmapped/support/Obj13109a0.h and unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
+// 0x23040: OBSERVED; the size of the object, as the image has it
 #pragma once
 
 #include <cstdint>
@@ -16,7 +17,7 @@
 
 void ReleaseRequest_12d7680(void* a_request);  // 0x12d7680, declared only
 
-// The request for a purchase of user made content that carries a note.
+// Guess from the names: the request for a purchase of user made content that carries a note.
 class PurchaseUgcModWithNoteRequest_13731a0 : public ServiceRequest<WalletResponse>
 {
 public:

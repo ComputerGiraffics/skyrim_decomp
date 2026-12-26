@@ -15,7 +15,7 @@ struct Response134aa20
     std::int64_t unk078;         // 078
     std::uint8_t unk080[0x228];  // 080
     FixedText<0x200> text;       // 2A8
-    std::uint64_t sessionId;     // 4B8; the session that the request belongs to
+    std::uint64_t sessionId;     // 4B8; MakeSessionResponse stores the session id here
 };
 static_assert(offsetof(Response134aa20, text) == 0x2A8, "Response134aa20 text offset");
 static_assert(offsetof(Response134aa20, sessionId) == 0x4B8, "Response134aa20 sessionId offset");

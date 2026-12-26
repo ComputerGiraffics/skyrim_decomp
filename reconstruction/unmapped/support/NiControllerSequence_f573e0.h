@@ -7,6 +7,7 @@
 // NiBlendInterpolator_f573e0, InterpArrayItem_f573e0, BlendItem_f573e0: STANDIN GUESS(low); partial views; that file does not have these three names
 // SetItem, ucIndex, ui, kItem, pkBlendInterp, kComputeWeights, m_uFlags, m_ucInterpCount, m_ucSingleIdx, m_fSingleTime, m_fHighSumOfWeights, m_fNextHighSumOfWeights, m_fHighEaseSpinner, m_fWeight, m_fEaseSpinner, m_fUpdateTime, m_pkBlendInterp, m_ucBlendIdx: GUESS(low); names chosen here for the use
 // unk00, unk08, unk0C, unk10, unk19, unk1C, unk28, unk30, unk34, unk38, unk40, unk48, unk54, unk5C, unk7C, unk88, unkA2, unkA4, Unk_00 to Unk_24: GUESS(low); names chosen here: unk and Unk_ names say the place
+// 4: OBSERVED; the flag bit that SetItem sets in m_uFlags, named kComputeWeights here
 #pragma once
 
 #include <cstdint>

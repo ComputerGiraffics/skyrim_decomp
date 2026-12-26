@@ -5,15 +5,20 @@
 // Owner5f6f50, QueueResult, Function5f6f50, a_unk00, a_name, a_result: GUESS(low)
 // a_request, response: GUESS(low) STANDIN; placeholder names
 // BNETRequester, BNETRequester::Request, BNETRequester::RequestResponse, Push, name, responses, unk00: from unmapped/support/BNETRequester_5f8e60.h, labelled there
-// c_str: from unmapped/support/BSUserContent.h, labelled there
+// BSStringT_5f8e60::EMPTY, c_str: from unmapped/support/BSUserContent.h, labelled there
 #pragma once
 #include "BNETRequester_5f8e60.h"
+
+// A request made from a number and a name alone; the name may be missing.
+inline BNETRequester::Request::Request(std::uint32_t a_unk00, const char* a_name)
+    : unk00(a_unk00), name(a_name ? a_name : BSStringT_5f8e60::EMPTY)
+{}
 
 // The requester seen with the call that reports the result of a request made only from a number and a name.
 class Owner5f6f50 : public BNETRequester
 {
 public:
-    // Queues a response that only reports the result of a request. Like the other Queue functions of the requester it takes the request itself.
+    // Queues a response that only reports the result of a request.
     void QueueResult(std::uint32_t a_result, const Request& a_request)
     {
         auto response = std::make_shared<RequestResponse>(a_request.unk00, a_request.name.c_str(), a_result);

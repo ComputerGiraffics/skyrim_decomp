@@ -14,7 +14,7 @@
 // Looks up a whole-number field of a JSON object.
 extern "C" int JsonLookup_13e6ad0(void* doc, const char* key, long long* out);
 
-// Groups the reader of a duration field.
+// Guess: groups the reader of a duration field.
 struct Owner1447fc0
 {
     static bool Function1447fc0(JsonFieldExtractors1JsonReader* reader, const char* key, void* out, bool quietErr, bool quietMissing);  // compared: 0x1447fc0

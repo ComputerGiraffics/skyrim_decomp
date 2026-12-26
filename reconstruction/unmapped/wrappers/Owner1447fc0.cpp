@@ -18,7 +18,7 @@ namespace
     constexpr unsigned long long kFieldLookupError = 0x1000000010002ull;
 }
 
-// Reads a count of seconds from a JSON field as a tick count and logs why it could not.
+// Guess from the factor: reads a number of seconds from a JSON field and stores it as ticks, times 10000000; logs why it could not.
 bool Owner1447fc0::Function1447fc0(JsonFieldExtractors1JsonReader* reader, const char* key, void* out, bool quietErr, bool quietMissing)
 {
     long long seconds = 0;

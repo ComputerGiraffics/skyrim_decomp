@@ -7,6 +7,7 @@
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 // Obj13109a0: from unmapped/support/Obj13109a0.h, labelled there
 // ServiceRequest, Unk_03, Unk_04, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
+// 0x23058: OBSERVED; the size of the object, as the image has it
 #pragma once
 
 #include <cstdint>
@@ -22,10 +23,10 @@ extern std::shared_ptr<Session> g_noSession_3359f80;  // 0x3359f80
 void ReleaseRequest_13d7eb0(void* a_request);  // 0x13d7eb0, declared only
 
 // Ends a request with a result code before it is sent.
-// Obj13d8600.h declares the same function with its own result type and a pointer in place of the code; the callers here pass constants.
+// The code is declared as a plain number, which is what the calls in this unit pass; see also Obj13d8600.h for this address.
 Obj13109a0 FinishWithCode_13d8600(std::uint64_t a_code, WalletResponsePtr&& a_response);  // 0x13d8600, declared only
 
-// The request for the contents of a catalog.
+// Guess from the names: the request for the contents of a catalog.
 class GetCatalogContentsRequest_1441770 : public ServiceRequest<WalletResponse>
 {
 public:

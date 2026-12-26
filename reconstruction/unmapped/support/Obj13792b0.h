@@ -5,6 +5,7 @@
 // Base13792b0, Mid13792b0, Obj13792b0, unk00008, part, unk22FF8, holder, unk23038, holder2: GUESS(low)
 // Buffer128b600: from unmapped/support/Buffer128b600.h, labelled there
 // Holder1328840: from unmapped/support/Obj1328840.h, labelled there
+// 0x23050: OBSERVED; the size of the object, as the image has it
 #pragma once
 #include "Buffer128b600.h"
 #include "Obj1328840.h"
@@ -41,6 +42,7 @@ class Obj13792b0 : public Mid13792b0
 {
 public:
     // Creates the object; the second holder starts as its own constructor leaves it.
+    // emission helper, not compared
     Obj13792b0();
 
     Holder1328840 holder2;  // 23040

@@ -51,8 +51,8 @@ bool TESRegionDataObjects252300::Func8(TESRegionDataObjectsFile* file)
         }
 
         nodes[i] = new TESRegionNode252300(parent, &records[i]);
-        // The node's class has its own operator new, which hands on what the engine's heap gives. That is null when the heap
-        // has no room, and then there is no node to ask for its object.
+        // This is the operator new of the node's class (declared in an included header), which may give null; then
+        // there is no node to ask for its object.
         if (nodes[i] && nodes[i]->GetObject()) {
             if (parent) {
                 parent->children->Add(nodes[i]);

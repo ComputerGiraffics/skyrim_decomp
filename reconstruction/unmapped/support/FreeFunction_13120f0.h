@@ -7,6 +7,7 @@
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, MakeResponse, MakeWalletResponse, Session, Submit_13485b0, WalletResponse, WalletResponseFactory, WalletResponsePtr, g_noSession_3358030, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 // Obj13109a0: from unmapped/support/Obj13109a0.h, labelled there
 // ServiceRequest, Unk_03, Unk_04, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
+// 0x23040: OBSERVED; the size of the object, as the image has it
 #pragma once
 
 #include <cstdint>
@@ -18,10 +19,10 @@
 void ReleaseRequest_130f940(void* a_request);  // 0x130f940, declared only
 
 // Ends a request with a result code before it is sent.
-// Obj12daef0.h declares the same function with its own result type and a pointer in place of the code; the callers here pass constants.
+// The code is declared as a plain number, which is what the calls in this unit pass; see also Obj12daef0.h for this address.
 Obj13109a0 FinishWithCode_12daef0(std::uint64_t a_code, WalletResponsePtr&& a_response);  // 0x12daef0, declared only
 
-// The request for a purchase at a price.
+// Guess from the names: the request for a purchase at a price.
 class PurchaseByPriceIdRequest_13a0b80 : public ServiceRequest<WalletResponse>
 {
 public:

@@ -8,7 +8,7 @@
 // CI hash: 0x3210b0 ??1BGSMaterialObject@@UEAA@XZ
 #include "BGSMaterialObject_3210b0.h"
 
-// Clears the form data before the block list, the material base, the model and the form are destroyed.
+// Calls ClearData before the bases and members are destroyed.
 BGSMaterialObject::~BGSMaterialObject()  // compared: 0x3210b0
 {
     BGSMaterialObject::ClearData();

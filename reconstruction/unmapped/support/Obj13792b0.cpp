@@ -6,7 +6,7 @@
 // CI hash: 0x13792b0 ??_GObj13792b0@@UEAAPEAXI@Z
 #include "Obj13792b0.h"
 
-// Creates the object with its second holder empty.
+// Creates the object; the second holder starts as its own constructor leaves it.
 // emission helper, not compared
 Obj13792b0::Obj13792b0()
 {

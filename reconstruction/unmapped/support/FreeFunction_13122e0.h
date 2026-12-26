@@ -7,6 +7,7 @@
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, MakeResponse, MakeWalletResponse, Session, WalletResponse, WalletResponseFactory, WalletResponsePtr, g_noSession_3358030, queue: from unmapped/support/FreeFunction_13128e0.h, labelled there
 // Obj13109a0: from unmapped/support/Obj13109a0.h, labelled there
 // ServiceRequest, Unk_03, Unk_04, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
+// 0x23040: OBSERVED; the size of the object, as the image has it
 #pragma once
 
 #include <cstdint>
@@ -15,7 +16,7 @@
 #include "FreeFunction_13120f0.h"
 #include "ServiceResultCodes.h"
 
-// The request for a purchase at a price, with a note that the caller gives.
+// Guess from the names: the request for a purchase at a price, with a note that the caller gives.
 class PurchaseWithAnnotationRequest_13a0d40 : public ServiceRequest<WalletResponse>
 {
 public:

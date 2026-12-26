@@ -4,6 +4,7 @@
 // UploadPartRequest_136fff0, RequestUploadPart12e9a40, UploadId12e9a40, UploadPart12e9a40, a_uploadId, a_part: GUESS(low); after the path and field names that the request's constructor writes
 // FinishWithCode_12da340, ReleaseRequest_12d7bc0, a_code, a_factory, a_request, a_response, a_session, a_sessionId, response, session: GUESS(low) STANDIN; placeholder names
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, queue, MakeResponse, MakeSessionResponse, Session, SessionResponseFactory, Response13707c0, Function1305bc0, ServiceRequest, Unk_03, Unk_04, Obj13109a0, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/FreeFunction_13128e0.h, unmapped/support/SessionResponseFactory.h, unmapped/support/ServiceRequest_13707c0.h, unmapped/support/FreeFunction_1305bc0.h, unmapped/support/ServiceRequest.h and unmapped/support/Obj13109a0.h and unmapped/support/ServiceResultCodes.h, labelled there
+// 0x23040: OBSERVED; the size of the object, as the image has it
 #pragma once
 
 #include <cstdint>
@@ -14,10 +15,10 @@
 #include "SessionResponseFactory.h"
 #include "ServiceResultCodes.h"
 
-// The identifier of an upload that the server has started.
+// Guess from the names: the identifier of an upload that the server has started.
 class UploadId12e9a40;
 
-// One part of an upload: its number and its digest.
+// Guess from the names: one part of an upload, with its number and its digest.
 class UploadPart12e9a40;
 
 void ReleaseRequest_12d7bc0(void* a_request);  // 0x12d7bc0, declared only
@@ -25,7 +26,7 @@ void ReleaseRequest_12d7bc0(void* a_request);  // 0x12d7bc0, declared only
 // Ends a request with a result code before it is sent.
 Obj13109a0 FinishWithCode_12da340(std::uint64_t a_code, ReleasingPtr<Response13707c0>&& a_response);  // 0x12da340, declared only
 
-// The request for sending one part of an upload.
+// Guess from the names: the request for sending one part of an upload.
 class UploadPartRequest_136fff0 : public ServiceRequest<Response13707c0>
 {
 public:

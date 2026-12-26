@@ -9,6 +9,7 @@
 // Response13b8c00: from unmapped/support/ServiceRequest_13b8c00.h, labelled there
 // Obj13109a0: from unmapped/support/Obj13109a0.h, labelled there
 // ServiceRequest, ServiceRequestBase, Unk_03, Unk_04, gGlobalAllocFn, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
+// 0x23040: OBSERVED; the size of the object, as the image has it
 #pragma once
 
 #include <cstddef>
@@ -30,7 +31,7 @@ static_assert(offsetof(LinkableAccountsResponse13bab90, sessionId) == 0x4B8, "Li
 
 using LinkableAccountsResponsePtr = ReleasingPtr<LinkableAccountsResponse13bab90>;
 
-// Makes empty responses for the caller.
+// The caller's factory of responses; only the slot that makes one is called here.
 class LinkableAccountsResponseFactory
 {
 public:
@@ -62,10 +63,10 @@ extern std::shared_ptr<Session> g_noSession_3358f98;  // 0x3358f98
 void ReleaseRequest_12ede90(void* a_request);  // 0x12ede90, declared only
 
 // Ends a request with a result code before it is sent.
-// Obj131f840.h declares the same function with its own result type and a pointer in place of the code; the callers here pass constants.
+// The code is declared as a plain number, which is what the calls in this unit pass; see also Obj131f840.h for this address.
 Obj13109a0 FinishWithCode_131f840(std::uint64_t a_code, LinkableAccountsResponsePtr&& a_response);  // 0x131f840, declared only
 
-// The request for the accounts that can be linked.
+// Guess from the names: the request for the accounts that can be linked.
 class GetLinkableAccountsRequest_13bab90 : public ServiceRequest<Response13b8c00>
 {
 public:

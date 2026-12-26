@@ -4,6 +4,7 @@
 // UpdateEntitlementsRequest_1487b90, UpdateEntitlements14733b0, a_token: GUESS(low); after the path and field names that the request's constructor writes
 // FinishWithCode_12da290, ReleaseRequest_14729e0, g_noSession_33d36a8, a_code, a_factory, a_request, a_response, a_sessionId, response, session, token: GUESS(low) STANDIN; placeholder names
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, queue, MakeResponse, MakeSessionResponse, Session, SessionResponseFactory, Response134aa20, Function1305590, ServiceRequest, Unk_03, Unk_04, Obj13109a0, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/FreeFunction_13128e0.h, unmapped/support/SessionResponseFactory.h, unmapped/support/ServiceRequest_134aa20.h, unmapped/support/FreeFunction_1305590.h, unmapped/support/ServiceRequest.h and unmapped/support/Obj13109a0.h and unmapped/support/ServiceResultCodes.h, labelled there
+// 0x23040: OBSERVED; the size of the object, as the image has it
 #pragma once
 
 #include <cstdint>
@@ -19,10 +20,10 @@ extern std::shared_ptr<Session> g_noSession_33d36a8;  // 0x33d36a8
 void ReleaseRequest_14729e0(void* a_request);  // 0x14729e0, declared only
 
 // Ends a request with a result code before it is sent.
-// ServiceQueue_13485b0.h declares the same function as Response12da290::Fail, for its own holder of a response.
+// See also Response12da290::Fail in ServiceQueue_13485b0.h for this address.
 Obj13109a0 FinishWithCode_12da290(std::uint64_t a_code, ReleasingPtr<Response134aa20>&& a_response);  // 0x12da290, declared only
 
-// The request that brings the entitlements of a user up to date.
+// Guess from the names: the request that brings the entitlements of a user up to date.
 class UpdateEntitlementsRequest_1487b90 : public ServiceRequest<Response134aa20>
 {
 public:

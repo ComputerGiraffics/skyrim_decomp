@@ -18,6 +18,7 @@ void Owner14d1d0::DeleteItems()
     }
     while (list.next) {
         Func_14c970* following = list.next->next;
+        // The entry is cut off before it is deleted: the destructor of Func_14c970 calls Clear, which would otherwise delete the rest of the chain.
         list.next->next = nullptr;
         delete list.next;
         list.next = following;

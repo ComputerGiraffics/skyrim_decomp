@@ -4,6 +4,7 @@
 // GetSecondaryIdsRequest_13c1fe0, GetSecondaryIds1324470, ExternalIdList1324470, items, count, a_token, a_service, a_externalIds: GUESS(low); after the path and field names that the request's constructor writes
 // FinishWithCode_131f000, ReleaseRequest_131d530, g_noSession_3358f98, a_code, a_factory, a_request, a_response, a_sessionId, response, session, token: GUESS(low) STANDIN; placeholder names
 // FindSession_13050d0, GetWalletServiceRoot_12fc5f0, IsServiceReady_12fce70, MakeReleasing, ReleasingPtr, Submit_13485b0, MakeResponse, MakeWalletResponse, WalletResponse, WalletResponseFactory, WalletResponsePtr, queue, Session, Function1305590, Obj13109a0, ServiceRequest, Unk_03, Unk_04, ServiceResultCodes, kNotReady, kNoSession: from unmapped/support/FreeFunction_13128e0.h, unmapped/support/SessionResponseFactory.h, unmapped/support/FreeFunction_1305590.h, unmapped/support/Obj13109a0.h and unmapped/support/ServiceRequest.h and unmapped/support/ServiceResultCodes.h, labelled there
+// 0x23040: OBSERVED; the size of the object, as the image has it
 #pragma once
 
 #include <cstddef>
@@ -14,7 +15,7 @@
 #include "SessionResponseFactory.h"
 #include "ServiceResultCodes.h"
 
-// A list of external identifiers: the first entry and the number of entries.
+// Guess from the names: a list of external identifiers: the first entry and the number of entries.
 struct ExternalIdList1324470
 {
     const char* const* items;  // 00
@@ -28,7 +29,7 @@ void ReleaseRequest_131d530(void* a_request);  // 0x131d530, declared only
 // Ends a request with a result code before it is sent.
 Obj13109a0 FinishWithCode_131f000(std::uint64_t a_code, WalletResponsePtr&& a_response);  // 0x131f000, declared only
 
-// The request for the secondary ids that a service has for a list of external ids.
+// Guess from the names: the request for the secondary ids that a service has for a list of external ids.
 class GetSecondaryIdsRequest_13c1fe0 : public ServiceRequest<WalletResponse>
 {
 public:
