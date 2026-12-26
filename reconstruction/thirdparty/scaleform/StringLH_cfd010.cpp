@@ -24,6 +24,7 @@ StringLH_cfd010::StringLH_cfd010(const char* a_str)
         desc->refCount = 1;
         desc->size = len;
     }
+    // quirk(R36): original executes zero-length memcpy unconditionally even when a_str is null.
     std::memcpy(desc->data, a_str, len);
     pData = reinterpret_cast<std::uintptr_t>(desc) | 1u;
 }

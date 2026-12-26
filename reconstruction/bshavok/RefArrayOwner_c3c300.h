@@ -1,8 +1,7 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkReferencedObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// Allocator_c3c300, AllocStorage_c3c300, g_heapAlloc_c3c300, Array_c3c300, BShkbHkxDBData_c3c300, Slot00, Slot01, Slot02, Slot03, BufFree, ReleaseRef, memSizeFlags08, refCount0A, OnLastRef, vtbl, data, size, capacityAndFlags, entries, a_ptr, a_bytes: GUESS(low)
+// Allocator_c3c300, AllocStorage_c3c300, g_heapAlloc_c3c300, Array_c3c300, RefObject_c3c300, RefArrayOwner_c3c300, Slot00, Slot01, Slot02, Slot03, BufFree, ReleaseRef, memSizeFlags08, refCount0A, OnLastRef, vtbl, data, size, capacityAndFlags, entries, a_ptr, a_bytes: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,7 +26,7 @@ extern AllocStorage_c3c300 g_heapAlloc_c3c300;
 
 struct Array_c3c300
 {
-    // Frees owned storage via the global Havok heap allocator and resets the header.
+    // Frees owned storage via the global heap allocator and resets the header.
     ~Array_c3c300()
     {
         const std::int32_t cap = capacityAndFlags;
@@ -46,11 +45,11 @@ struct Array_c3c300
 };
 static_assert(sizeof(Array_c3c300) == 0x10, "Array_c3c300 size");
 
-class hkReferencedObject
+class RefObject_c3c300
 {
 public:
     // Resets the base vftable pointer on destruction.
-    virtual ~hkReferencedObject() {}
+    virtual ~RefObject_c3c300() {}
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -62,15 +61,15 @@ public:
     std::uint16_t memSizeFlags08;  // 0x08
     std::int16_t  refCount0A;      // 0x0A
 };
-static_assert(offsetof(hkReferencedObject, refCount0A) == 0x0A, "refCount0A offset");
-static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
+static_assert(offsetof(RefObject_c3c300, refCount0A) == 0x0A, "refCount0A offset");
+static_assert(sizeof(RefObject_c3c300) == 0x10, "RefObject_c3c300 size");
 
-class BShkbHkxDBData_c3c300 : public hkReferencedObject
+class RefArrayOwner_c3c300 : public RefObject_c3c300
 {
 public:
     // Notifies single-reference entries, releases all entry references, and frees the entry array.
-    ~BShkbHkxDBData_c3c300() override;
+    ~RefArrayOwner_c3c300() override;
 
     Array_c3c300 entries;  // 0x10
 };
-static_assert(offsetof(BShkbHkxDBData_c3c300, entries) == 0x10, "entries offset");
+static_assert(offsetof(RefArrayOwner_c3c300, entries) == 0x10, "entries offset");

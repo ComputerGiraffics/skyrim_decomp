@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GASAsFunctionObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryHeap_d16440, g_globalHeap_d16440, GFxCharacterHandle_d16440, CharHandlePtr_d16440, GRefCountNTSImpl_d16440, RefNTSPtr_d16440, HeapBuf_d16440, SubObj_d16440, GASStringNode_d16440, ASString_d16440, InterfaceBase_d16440, GASObject_d16440, FunctionBase_d16440, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Free, Release, ReleaseNode, refCount, refCount10, ptr, data, data00, size08, unk00, unk08, unk10, unk14, unk28, node, handle70, ptr78, buf80, subA0, strC0, unkC8, a_ptr: GUESS(low)
+// MemoryHeap_d16440, g_globalHeap_d16440, Handle_d16440, HandlePtr_d16440, RefTarget_d16440, RefPtr_d16440, HeapBuf_d16440, SubObj_d16440, StringNode_d16440, StringHandle_d16440, InterfaceBase_d16440, ObjectBase_d16440, FunctionBase_d16440, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Free, Release, ReleaseNode, refCount, refCount10, ptr, data, data00, size08, unk00, unk08, unk10, unk14, unk28, node, handle70, ptr78, buf80, subA0, strC0, unkC8, a_ptr: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,16 +28,16 @@ public:
 
 extern MemoryHeap_d16440* g_globalHeap_d16440;
 
-struct GFxCharacterHandle_d16440
+struct Handle_d16440
 {
-    // Destroys the character handle contents.
-    ~GFxCharacterHandle_d16440();
+    // Destroys the handle contents.
+    ~Handle_d16440();
 
     // Decrements the reference count and frees this handle when non-positive.
     void Release()
     {
         if (--refCount <= 0) {
-            this->~GFxCharacterHandle_d16440();
+            this->~Handle_d16440();
             g_globalHeap_d16440->Free(this);
         }
     }
@@ -45,43 +45,43 @@ struct GFxCharacterHandle_d16440
     std::int32_t refCount;  // 0x00
 };
 
-struct CharHandlePtr_d16440
+struct HandlePtr_d16440
 {
-    // Initializes the character handle pointer.
-    CharHandlePtr_d16440();
+    // Initializes the handle pointer.
+    HandlePtr_d16440();
 
-    // Releases the owned character handle when non-null.
-    ~CharHandlePtr_d16440()
+    // Releases the owned handle when non-null.
+    ~HandlePtr_d16440()
     {
-        GFxCharacterHandle_d16440* p = ptr;
+        Handle_d16440* p = ptr;
         if (p != nullptr) {
             p->Release();
         }
     }
 
-    GFxCharacterHandle_d16440* ptr;  // 0x00
+    Handle_d16440* ptr;  // 0x00
 };
 
-struct GRefCountNTSImpl_d16440
+struct RefTarget_d16440
 {
-    // Releases one non-thread-safe reference.
+    // Releases one reference.
     void Release();
 };
 
-struct RefNTSPtr_d16440
+struct RefPtr_d16440
 {
     // Initializes the pointer.
-    RefNTSPtr_d16440();
+    RefPtr_d16440();
 
     // Releases the owned target when non-null.
-    ~RefNTSPtr_d16440()
+    ~RefPtr_d16440()
     {
         if (ptr != nullptr) {
             ptr->Release();
         }
     }
 
-    GRefCountNTSImpl_d16440* ptr;  // 0x00
+    RefTarget_d16440* ptr;  // 0x00
 };
 
 struct HeapBuf_d16440
@@ -114,7 +114,7 @@ struct SubObj_d16440
 };
 static_assert(sizeof(SubObj_d16440) == 0x20, "SubObj_d16440 size");
 
-struct GASStringNode_d16440
+struct StringNode_d16440
 {
     // Releases this string node back to its string manager.
     void ReleaseNode();
@@ -130,20 +130,20 @@ struct GASStringNode_d16440
     std::uint8_t  unk00[0x10];  // 0x00
     std::uint32_t refCount;     // 0x10
 };
-static_assert(offsetof(GASStringNode_d16440, refCount) == 0x10, "refCount offset");
+static_assert(offsetof(StringNode_d16440, refCount) == 0x10, "refCount offset");
 
-struct ASString_d16440
+struct StringHandle_d16440
 {
     // Initializes the interned string handle.
-    ASString_d16440();
+    StringHandle_d16440();
 
     // Releases the interned string node on destruction.
-    ~ASString_d16440()
+    ~StringHandle_d16440()
     {
         node->Release();
     }
 
-    GASStringNode_d16440* node;  // 0x00
+    StringNode_d16440* node;  // 0x00
 };
 
 class InterfaceBase_d16440
@@ -155,27 +155,27 @@ public:
     virtual ~InterfaceBase_d16440() {}
 };
 
-class GASObject_d16440
+class ObjectBase_d16440
 {
 public:
-    // Constructs the base ActionScript object.
-    GASObject_d16440();
+    // Constructs the base object.
+    ObjectBase_d16440();
 
-    virtual ~GASObject_d16440();
+    virtual ~ObjectBase_d16440();
 
     std::uint8_t  unk08[0x08];  // 0x08
     std::uint32_t refCount10;   // 0x10
     std::uint8_t  unk14[0x0C];  // 0x14
 };
-static_assert(sizeof(GASObject_d16440) == 0x20, "GASObject_d16440 size");
+static_assert(sizeof(ObjectBase_d16440) == 0x20, "ObjectBase_d16440 size");
 
-class FunctionBase_d16440 : public GASObject_d16440, public InterfaceBase_d16440
+class FunctionBase_d16440 : public ObjectBase_d16440, public InterfaceBase_d16440
 {
 public:
     // Constructs the intermediate function base.
     FunctionBase_d16440();
 
-    // Resets both vftables before chaining to GASObject::~GASObject.
+    // Resets both vftables before chaining to ObjectBase_d16440::~ObjectBase_d16440.
     ~FunctionBase_d16440() override {}
 
     std::uint8_t unk28[0x48];  // 0x28
@@ -188,18 +188,18 @@ public:
     // Constructs the function object so the compiler emits its vftable and deleting destructor.
     GASAsFunctionObject();
 
-    // Frees heap-allocated instances back to the global Scaleform heap.
+    // Frees heap-allocated instances back to the global heap.
     static void operator delete(void* a_ptr)
     {
         g_globalHeap_d16440->Free(a_ptr);
     }
 
-    CharHandlePtr_d16440 handle70;  // 0x70
-    RefNTSPtr_d16440     ptr78;     // 0x78
-    HeapBuf_d16440       buf80;     // 0x80
-    SubObj_d16440        subA0;     // 0xA0
-    ASString_d16440      strC0;     // 0xC0
-    std::uint64_t        unkC8;     // 0xC8
+    HandlePtr_d16440    handle70;  // 0x70
+    RefPtr_d16440       ptr78;     // 0x78
+    HeapBuf_d16440      buf80;     // 0x80
+    SubObj_d16440       subA0;     // 0xA0
+    StringHandle_d16440 strC0;     // 0xC0
+    std::uint64_t       unkC8;     // 0xC8
 };
 static_assert(offsetof(GASAsFunctionObject, handle70) == 0x70, "handle70 offset");
 static_assert(offsetof(GASAsFunctionObject, ptr78) == 0x78, "ptr78 offset");

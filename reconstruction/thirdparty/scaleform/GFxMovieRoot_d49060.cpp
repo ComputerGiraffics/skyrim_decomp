@@ -13,9 +13,9 @@ bool GFxMovieRoot::GetVariable(GFxValue* a_outVal, const char* a_varPath)
         return false;
     }
 
-    Env_d49060*      env = movie58->GetEnv();
-    GASString_d49060 varName(env->strCtxF0->strMgr4F8, a_varPath);
-    GASValue_d49060  asVal;
+    Env_d49060*         env = movie58->GetEnv();
+    StringHandle_d49060 varName(env->strCtxF0->strMgr4F8, a_varPath);
+    ScriptValue_d49060  asVal;
 
     bool result;
     if (env->LookupVariable(&varName, &asVal, nullptr, nullptr, nullptr, 0)) {

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Allocator_c6e0e0, AllocStorage_c6e0e0, g_heapAlloc_c6e0e0, Array_c6e0e0, Member10_c6e0e0, RefBase_c6e0e0, Member58_c6e0e0, Container_c6e0e0, Slot00, Slot01, Slot02, Slot03, BufFree, vtbl, data, size, capacityAndFlags, elem00, numElems08, hashMod0C, unk10, vtbl00, unk08, data20, size28, capacityAndFlags2C, ref30, unk38, base00, member10, array28, array38, subBase48, member58, arrayA0, a_ptr, a_bytes: GUESS(low)
+// Allocator_c6e0e0, AllocStorage_c6e0e0, g_heapAlloc_c6e0e0, Array_c6e0e0, Member10_c6e0e0, RefBase_c6e0e0, Member58_c6e0e0, Container_c6e0e0, Slot00, Slot01, Slot02, Slot03, BufFree, vtbl, data, size, capacityAndFlags, elem00, numElems08, hashMod0C, unk10, memSizeFlags08, refCount0A, vtbl00, unk08, data20, size28, capacityAndFlags2C, ref30, unk38, base00, member10, array28, array38, subBase48, member58, arrayA0, a_ptr, a_bytes: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -64,8 +64,8 @@ public:
     // Empty inline destructor resets the base vftable pointer.
     virtual ~RefBase_c6e0e0() {}
 
-    std::uint16_t memSizeAndFlags;  // 0x08
-    std::int16_t  referenceCount;   // 0x0A
+    std::uint16_t memSizeFlags08;  // 0x08
+    std::int16_t  refCount0A;      // 0x0A
 };
 static_assert(sizeof(RefBase_c6e0e0) == 0x10, "RefBase_c6e0e0 size");
 

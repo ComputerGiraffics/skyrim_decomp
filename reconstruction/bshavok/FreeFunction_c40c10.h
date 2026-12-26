@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (reconstructed solely from the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TaggedString_c40c10, StateInfo_c40c10, StateArray_c40c10, StateMachine_c40c10, FixedString_c40c10, ResolveStateId_c40c10, GetPtr, GetStateIndex, Length, NotEquals, Equals, raw, name60, stateId68, data, size, states90, unk00, a_stateId, a_str, a_sm, a_name: GUESS(low)
+// TaggedString_c40c10, StateInfo_c40c10, StateArray_c40c10, StateMachine_c40c10, FixedString_c40c10, ResolveStateId_c40c10, GetPtr, GetStateIndex, GetStateName, Length, NotEquals, Equals, raw, name60, stateId68, data, size, states90, unk00, a_stateId, a_str, a_sm, a_name: GUESS(low)
 #pragma once
 
 #include <cstddef>

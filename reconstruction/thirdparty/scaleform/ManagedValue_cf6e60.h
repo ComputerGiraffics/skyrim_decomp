@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// MemoryHeap_cf6e60, g_globalHeap_cf6e60, GRefCountImpl_cf6e60, InterfaceBase_cf6e60, RefObject_cf6e60, GASStringNode_cf6e60, GFxCharacterHandle_cf6e60, GASObject_cf6e60, ManagedValue_cf6e60, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Free, Release, ReleaseNode, GetGcObject, OnDecrement, CleanManaged, refCount, unk00, unk08, objInterface, type, value, a_ptr: GUESS(low)
+// MemoryHeap_cf6e60, g_globalHeap_cf6e60, RefTarget_cf6e60, InterfaceBase_cf6e60, RefObject_cf6e60, StringNode_cf6e60, HandleObj_cf6e60, GcObject_cf6e60, ManagedValue_cf6e60, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Free, Release, ReleaseNode, GetGcObject, OnDecrement, CleanManaged, vtbl, vtbl00, refCount08, refCount, ref00, iface18, unk00, unk0C, objInterface, type, value, a_ptr: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,7 +27,7 @@ public:
 
 extern MemoryHeap_cf6e60* g_globalHeap_cf6e60;
 
-struct GRefCountImpl_cf6e60
+struct RefTarget_cf6e60
 {
     // Decrements the reference count and destroys the object when zero.
     void Release();
@@ -36,7 +36,7 @@ struct GRefCountImpl_cf6e60
     std::int32_t refCount08;   // 0x08
     std::uint8_t unk0C[0x0C];  // 0x0C
 };
-static_assert(sizeof(GRefCountImpl_cf6e60) == 0x18, "GRefCountImpl_cf6e60 size");
+static_assert(sizeof(RefTarget_cf6e60) == 0x18, "RefTarget_cf6e60 size");
 
 struct InterfaceBase_cf6e60
 {
@@ -45,12 +45,12 @@ struct InterfaceBase_cf6e60
 
 struct RefObject_cf6e60
 {
-    GRefCountImpl_cf6e60 ref00;    // 0x00
+    RefTarget_cf6e60     ref00;    // 0x00
     InterfaceBase_cf6e60 iface18;  // 0x18
 };
 static_assert(offsetof(RefObject_cf6e60, iface18) == 0x18, "iface18 offset");
 
-struct GASStringNode_cf6e60
+struct StringNode_cf6e60
 {
     // Releases this string node back to its string manager.
     void ReleaseNode();
@@ -58,20 +58,20 @@ struct GASStringNode_cf6e60
     std::uint8_t  unk00[0x10];  // 0x00
     std::uint32_t refCount;     // 0x10
 };
-static_assert(offsetof(GASStringNode_cf6e60, refCount) == 0x10, "refCount offset");
+static_assert(offsetof(StringNode_cf6e60, refCount) == 0x10, "refCount offset");
 
-struct GFxCharacterHandle_cf6e60
+struct HandleObj_cf6e60
 {
-    // Destroys the character handle contents.
-    ~GFxCharacterHandle_cf6e60();
+    // Destroys the handle contents.
+    ~HandleObj_cf6e60();
 
     std::int32_t refCount;  // 0x00
 };
 
-struct GASObject_cf6e60
+struct GcObject_cf6e60
 {
     // Resolves the GC-managed object header for this object.
-    GASObject_cf6e60* GetGcObject();
+    GcObject_cf6e60* GetGcObject();
 
     // Notifies the collector after decrementing the external reference count.
     void OnDecrement();
@@ -79,7 +79,7 @@ struct GASObject_cf6e60
     std::uint8_t  unk00[0x10];  // 0x00
     std::uint32_t refCount;     // 0x10
 };
-static_assert(offsetof(GASObject_cf6e60, refCount) == 0x10, "refCount offset");
+static_assert(offsetof(GcObject_cf6e60, refCount) == 0x10, "refCount offset");
 
 struct ManagedValue_cf6e60
 {

@@ -14,6 +14,7 @@ void IdMapper_b2b1a0::Rebuild(EntryArray_b2b1a0* a_entries)
     MapObject_b2b1a0*    mapObj = BuildMap_b2b1a0(a_entries, src->items20, src->count28);
 
     const std::int32_t newSize = a_entries->size;
+    // quirk(R36): original guards the loop with newSize > oldSize and repeatedly removes oldSize + 1 on each iteration.
     if (newSize > oldSize) {
         for (std::int32_t i = oldSize; i < newSize; ++i) {
             const std::int32_t idx = (oldSize < 0) ? oldSize : mapObj->map20.GetWithDefault(oldSize + 1, -1);
@@ -22,12 +23,6 @@ void IdMapper_b2b1a0::Rebuild(EntryArray_b2b1a0* a_entries)
         }
     }
 
-    if (mapObj != nullptr) {
-        mapObj->AddReference();
-    }
-    if (mapA0 != nullptr) {
-        mapA0->RemoveReference();
-    }
-    mapA0 = mapObj;
+    mapA0.Assign(mapObj);
     mapObj->RemoveReference();
 }

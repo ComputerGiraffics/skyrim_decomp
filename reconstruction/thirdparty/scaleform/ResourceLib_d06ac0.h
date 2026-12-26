@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// HeapDesc_d06ac0, MemoryHeap_d06ac0, g_globalHeap_d06ac0, g_imagesHeapName_d06ac0, Owner_d06ac0, Lock_d06ac0, PtrSlot_d06ac0, HeapPtr_d06ac0, GRefCountImplCore_d06ac0, GRefCountImpl_d06ac0, ResourceLib_d06ac0, Slot00, Slot01, Slot02, Slot03, CreateHeap, Slot05, Slot06, Slot07, Release, flags, minAlign, granularity, reserve, threshold, limit, heapId, arena, debugInfo00, lockCount08, recursionCount0C, owningThread10, lockSemaphore18, spinCount20, refCount, ptr, owner10, lock18, unk40, imageHeap48, unk00, flag20, a_name, a_desc, a_owner, a_flags, a_minAlign, a_granularity, a_reserve, a_threshold, a_limit, a_heapId, a_arena: GUESS(low)
+// HeapDesc_d06ac0, MemoryHeap_d06ac0, g_globalHeap_d06ac0, g_imagesHeapName_d06ac0, Owner_d06ac0, Lock_d06ac0, PtrSlot_d06ac0, HeapPtr_d06ac0, RefCountCore_d06ac0, RefCountBase_d06ac0, ResourceLib_d06ac0, Slot00, Slot01, Slot02, Slot03, CreateHeap, Slot05, Slot06, Slot07, Release, Reset, flags, minAlign, granularity, reserve, threshold, limit, heapId, arena, debugInfo00, lockCount08, recursionCount0C, owningThread10, lockSemaphore18, spinCount20, refCount, ptr, owner10, lock18, unk40, imageHeap48, unk00, flag20, a_name, a_desc, a_owner, a_ptr, a_flags, a_minAlign, a_granularity, a_reserve, a_threshold, a_limit, a_heapId, a_arena: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -84,29 +84,38 @@ struct HeapPtr_d06ac0
     // Initializes the heap pointer to null.
     HeapPtr_d06ac0() : ptr(nullptr) {}
 
+    // Releases any currently owned heap and stores a_ptr.
+    void Reset(MemoryHeap_d06ac0* a_ptr)
+    {
+        if (ptr != nullptr) {
+            ptr->Release();
+        }
+        ptr = a_ptr;
+    }
+
     MemoryHeap_d06ac0* ptr;  // 0x00
 };
 
-class GRefCountImplCore_d06ac0
+class RefCountCore_d06ac0
 {
 public:
-    virtual ~GRefCountImplCore_d06ac0();
+    virtual ~RefCountCore_d06ac0();
 
-    volatile std::int32_t refCount;  // volatile: atomic refcount at 0x08 initialized before derived vtable store
+    volatile std::int32_t refCount;  // volatile: atomic reference count modified concurrently
 };
-static_assert(sizeof(GRefCountImplCore_d06ac0) == 0x10, "GRefCountImplCore_d06ac0 size");
+static_assert(sizeof(RefCountCore_d06ac0) == 0x10, "RefCountCore_d06ac0 size");
 
-class GRefCountImpl_d06ac0 : public GRefCountImplCore_d06ac0
+class RefCountBase_d06ac0 : public RefCountCore_d06ac0
 {
 public:
     // Initializes the reference count to 1.
-    GRefCountImpl_d06ac0()
+    RefCountBase_d06ac0()
     {
         refCount = 1;
     }
 };
 
-class ResourceLib_d06ac0 : public GRefCountImpl_d06ac0
+class ResourceLib_d06ac0 : public RefCountBase_d06ac0
 {
 public:
     // Constructs the resource library and creates its dedicated image heap.

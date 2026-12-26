@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Shape_c055d0, AgentInput_c055d0, SecondaryEntry_c055d0, AgentEntry_c055d0, Dispatcher_c055d0, DispatchEnv_c055d0, ResolveAgentType_c055d0, shape, type, flag, isFlipped, secondaryTable, secondaryEntries, mainTable, altTable, agents, dispatcher, useAltTable, a_inputA, a_inputB, a_env, a_outType, a_outFlipped, unk00, unk01, unk04, unk6b0, unk1cc0: GUESS(low)
+// Shape_c055d0, AgentInput_c055d0, SecondaryEntry_c055d0, AgentEntry_c055d0, Dispatcher_c055d0, DispatchEnv_c055d0, ResolveAgentType_c055d0, shape, type, flag, isFlipped, secondaryTable, secondaryEntries, mainTable, altTable, agents, dispatcher, useAltTable, a_inputA, a_inputB, a_env, a_outType, a_outFlipped, unk00, unk01, unk04, unk08, unk6b0, unk1110, unk1cc0: GUESS(low)
 #pragma once
 
 #include <cstddef>

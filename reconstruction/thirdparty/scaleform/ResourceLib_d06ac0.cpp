@@ -14,9 +14,5 @@ ResourceLib_d06ac0::ResourceLib_d06ac0(Owner_d06ac0* a_owner) : lock18(0)
     const std::uint32_t heapFlags = (a_owner != nullptr && a_owner->flag20 != 0) ? 0x1004u : 4u;
     HeapDesc_d06ac0     desc(heapFlags, 0x40, 0x1000, 0, ~std::size_t{ 0 }, 0, 7, 0);
 
-    MemoryHeap_d06ac0* created = g_globalHeap_d06ac0->CreateHeap(g_imagesHeapName_d06ac0, desc);
-    if (imageHeap48.ptr != nullptr) {
-        imageHeap48.ptr->Release();
-    }
-    imageHeap48.ptr = created;
+    imageHeap48.Reset(g_globalHeap_d06ac0->CreateHeap(g_imagesHeapName_d06ac0, desc));
 }

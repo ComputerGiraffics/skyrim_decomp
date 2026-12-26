@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (reconstructed solely from the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// AllocStorage_b2bdf0, Allocator_b2bdf0, Bool_b2bdf0, ClassDesc_b2bdf0, Node_b2bdf0, NodeInfo_b2bdf0, NodeInfoArray_b2bdf0, VtableRegistry_b2bdf0, RegistryHost_b2bdf0, BehaviorReset_b2bdf0, g_heapAlloc_b2bdf0, g_registry_b2bdf0, g_targetClass_b2bdf0, CollectNodes_b2bdf0, Slot00, Slot01, Slot02, Slot03, Slot04, BufFree, IsSuperClass, Reset, GetClassForObject, GetVtableRegistry, ResetNodes, vtbl, value, node50, data, size, capacityAndFlags, graph80, unk00, unk58, a_ptr, a_bytes, a_other, a_obj, a_graph, a_owner, a_mode, a_out, a_filter: GUESS(low)
+// AllocStorage_b2bdf0, Allocator_b2bdf0, Bool_b2bdf0, ClassDesc_b2bdf0, Node_b2bdf0, NodeInfo_b2bdf0, NodeInfoArray_b2bdf0, VtableRegistry_b2bdf0, RegistryHost_b2bdf0, BehaviorReset_b2bdf0, g_heapAlloc_b2bdf0, g_registry_b2bdf0, g_targetClass_b2bdf0, CollectNodes_b2bdf0, Slot00, Slot01, Slot02, Slot03, Slot04, BufFree, IsSuperClass, Reset, GetClassForObject, GetVtableRegistry, ResetNodes, vtbl, value, node50, data, size, capacityAndFlags, graph80, unk00, unk58, a_v, a_ptr, a_bytes, a_other, a_obj, a_graph, a_owner, a_mode, a_out, a_filter: GUESS(low)
 #pragma once
 
 #include <cstddef>

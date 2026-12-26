@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (reconstructed solely from the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BindingSet_ada3a0, CharacterSetupData_ada3a0, BehaviorGraph_ada3a0, Character_ada3a0, Listener_ada3a0, ListenerArray_ada3a0, CharacterActivator_ada3a0, PrepareCharacter_ada3a0, BindCharacter_ada3a0, ApplyContext, InitPass1, InitPass2, InitPass3, GetAnimationBindingSet, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, OnActivate, Activate, bindingSet38, flag12D, setup50, behaviorGraph58, bindingSet68, data, size, listeners30, field40, field60, field78, fieldB0, fieldE8, unk00, unk3C, unk41, unk61, unk79, unkB1, a_ctx, a_flag, a_char, a_b0, a_78, a_40, a_e8: GUESS(low)
+// BindingSet_ada3a0, CharacterSetupData_ada3a0, BehaviorGraph_ada3a0, Character_ada3a0, Listener_ada3a0, ListenerArray_ada3a0, SubState_ada3a0, CharacterActivator_ada3a0, PrepareCharacter_ada3a0, BindCharacter_ada3a0, ApplyContext, InitPass1, InitPass2, InitPass3, GetAnimationBindingSet, GetConfiguredBindingSet, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, OnActivate, Activate, bindingSet38, flag12D, setup50, behaviorGraph58, bindingSet68, data, size, field00, listeners30, field40, field60, field78, fieldB0, fieldE8, unk00, unk48, unk68, unk80, unkB8, a_ctx, a_flag, a_char, a_b0, a_78, a_40, a_e8: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -92,6 +92,11 @@ struct ListenerArray_ada3a0
 };
 static_assert(offsetof(ListenerArray_ada3a0, size) == 0x08, "size offset");
 
+struct SubState_ada3a0
+{
+    void* field00;  // 0x00
+};
+
 class CharacterActivator_ada3a0
 {
 public:
@@ -100,15 +105,15 @@ public:
 
     std::uint8_t         unk00[0x30];  // 0x00
     ListenerArray_ada3a0 listeners30;  // 0x30
-    std::uint8_t         field40;      // 0x40
-    std::uint8_t         unk41[0x1F];  // 0x41
-    std::uint8_t         field60;      // 0x60
-    std::uint8_t         unk61[0x17];  // 0x61
-    std::uint8_t         field78;      // 0x78
-    std::uint8_t         unk79[0x37];  // 0x79
-    std::uint8_t         fieldB0;      // 0xB0
-    std::uint8_t         unkB1[0x37];  // 0xB1
-    std::uint8_t         fieldE8;      // 0xE8
+    SubState_ada3a0      field40;      // 0x40
+    std::uint8_t         unk48[0x18];  // 0x48
+    SubState_ada3a0      field60;      // 0x60
+    std::uint8_t         unk68[0x10];  // 0x68
+    SubState_ada3a0      field78;      // 0x78
+    std::uint8_t         unk80[0x30];  // 0x80
+    SubState_ada3a0      fieldB0;      // 0xB0
+    std::uint8_t         unkB8[0x30];  // 0xB8
+    SubState_ada3a0      fieldE8;      // 0xE8
 };
 static_assert(offsetof(CharacterActivator_ada3a0, listeners30) == 0x30, "listeners30 offset");
 static_assert(offsetof(CharacterActivator_ada3a0, field40) == 0x40, "field40 offset");

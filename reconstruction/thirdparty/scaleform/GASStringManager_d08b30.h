@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GASStringManager: CRASHLOGGER_PDB(59818@2026.10.24)
-// GRefCountImplCore_d08b30, GRefCountImpl_d08b30, StringLH_d08b30, StringNode_d08b30, StringMap_d08b30, g_emptyStr_d08b30, BernsteinHashCIS_d08b30, AllocateNodePage, InsertNode, refCount, pData, str, lower, hashFlags, size, table, map10, heap18, freeNodes20, pageList28, field30, field38, emptyNode40, field48, str50, a_heap, a_data, a_size, a_seed, a_map, a_key: GUESS(low)
+// RefCountCore_d08b30, RefCountBase_d08b30, LocalString_d08b30, StringNode_d08b30, StringMap_d08b30, g_emptyStr_d08b30, HashStringCI_d08b30, AllocateNodePage, InsertNode, refCount, pData, str, lower, hashFlags, size, table, map10, heap18, freeNodes20, pageList28, field30, field38, emptyNode40, field48, str50, a_heap, a_data, a_size, a_seed, a_map, a_key: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -10,36 +10,36 @@
 
 extern const char g_emptyStr_d08b30[];
 
-// Computes a case-insensitive Bernstein hash of a_data.
-std::size_t BernsteinHashCIS_d08b30(const void* a_data, std::size_t a_size, std::size_t a_seed);
+// Computes a case-insensitive hash of a_data.
+std::size_t HashStringCI_d08b30(const void* a_data, std::size_t a_size, std::size_t a_seed);
 
-class GRefCountImplCore_d08b30
+class RefCountCore_d08b30
 {
 public:
-    virtual ~GRefCountImplCore_d08b30();
+    virtual ~RefCountCore_d08b30();
 
-    volatile std::int32_t refCount;  // volatile: atomic refcount at 0x08 initialized before derived vtable store
+    volatile std::int32_t refCount;  // volatile: atomic reference count modified concurrently
 };
-static_assert(sizeof(GRefCountImplCore_d08b30) == 0x10, "GRefCountImplCore_d08b30 size");
+static_assert(sizeof(RefCountCore_d08b30) == 0x10, "RefCountCore_d08b30 size");
 
-class GRefCountImpl_d08b30 : public GRefCountImplCore_d08b30
+class RefCountBase_d08b30 : public RefCountCore_d08b30
 {
 public:
     // Initializes the reference count to 1.
-    GRefCountImpl_d08b30()
+    RefCountBase_d08b30()
     {
         refCount = 1;
     }
 };
 
-struct StringLH_d08b30
+struct LocalString_d08b30
 {
     // Constructs an empty local-heap string.
-    StringLH_d08b30();
+    LocalString_d08b30();
 
     void* pData;  // 0x00
 };
-static_assert(sizeof(StringLH_d08b30) == 0x08, "StringLH_d08b30 size");
+static_assert(sizeof(LocalString_d08b30) == 0x08, "LocalString_d08b30 size");
 
 struct StringNode_d08b30
 {
@@ -64,7 +64,7 @@ struct StringMap_d08b30
     void* table;  // 0x00
 };
 
-class GASStringManager : public GRefCountImpl_d08b30
+class GASStringManager : public RefCountBase_d08b30
 {
 public:
     // Allocates a page of string nodes and links them onto freeNodes20.
@@ -81,7 +81,7 @@ public:
     void*              field38;      // 0x38
     StringNode_d08b30* emptyNode40;  // 0x40
     void*              field48;      // 0x48
-    StringLH_d08b30    str50;        // 0x50
+    LocalString_d08b30 str50;        // 0x50
 };
 static_assert(offsetof(GASStringManager, map10) == 0x10, "map10 offset");
 static_assert(offsetof(GASStringManager, heap18) == 0x18, "heap18 offset");

@@ -23,7 +23,7 @@ GASStringManager::GASStringManager(void* a_heap) : heap18(a_heap), field48(nullp
     if (node != nullptr) {
         node->refCount = 1;
         emptyNode40->size = 0;
-        const std::uint32_t hash = static_cast<std::uint32_t>(BernsteinHashCIS_d08b30(g_emptyStr_d08b30, 0, 0x1505));
+        const std::uint32_t hash = static_cast<std::uint32_t>(HashStringCI_d08b30(g_emptyStr_d08b30, 0, 0x1505));
         emptyNode40->hashFlags = (hash & 0x00FFFFFFu) | 0xC0000000u;
         emptyNode40->str = g_emptyStr_d08b30;
         emptyNode40->lower = emptyNode40;

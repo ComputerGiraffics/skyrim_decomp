@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GFxSprite, GASMovieClipObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryHeap_d61be0, MovieRoot_d61be0, EnvContext_d61be0, Context_d61be0, ObjectBase_d61be0, InterfaceBase_d61be0, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Alloc, GetGC, GetContext, GetEnvContext, Set__proto__, OnDecrement, CreateWeakRef, GetOrCreateASObject, heap38, strCtxF0, refCount, weakRef68, unk70, unk72, protoA8, movieRoot118, asObject318, unk00, unk08, unk14, unk28, gap08, unkB0, gap120, a_size, a_info, a_heap, a_gc, a_strCtx, a_proto, a_sprite: GUESS(low)
+// MemoryHeap_d61be0, MovieRoot_d61be0, EnvContext_d61be0, StringContext_d61be0, Context_d61be0, ObjectBase_d61be0, InterfaceBase_d61be0, ObjectPtr_d61be0, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Alloc, GetGC, GetContext, GetEnvContext, Set__proto__, OnDecrement, CreateWeakRef, Assign, GetOrCreateASObject, heap38, data00, strCtxF0, refCount, weakRef68, unk70, unk72, ptr, protoA8, movieRoot118, asObject318, unk00, unk08, unk14, unk28, gap08, unkB0, gap120, a_size, a_info, a_heap, a_gc, a_strCtx, a_proto, a_sprite, a_obj: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -38,10 +38,15 @@ struct EnvContext_d61be0
     void* GetGC();
 };
 
+struct StringContext_d61be0
+{
+    void* data00;  // 0x00
+};
+
 struct Context_d61be0
 {
-    std::uint8_t unk00[0xF0];  // 0x00
-    std::uint8_t strCtxF0;     // 0xF0
+    std::uint8_t         unk00[0xF0];  // 0x00
+    StringContext_d61be0 strCtxF0;     // 0xF0
 };
 static_assert(offsetof(Context_d61be0, strCtxF0) == 0xF0, "strCtxF0 offset");
 
@@ -98,6 +103,25 @@ static_assert(offsetof(GASMovieClipObject, weakRef68) == 0x68, "weakRef68 offset
 static_assert(offsetof(GASMovieClipObject, unk70) == 0x70, "unk70 offset");
 static_assert(offsetof(GASMovieClipObject, unk72) == 0x72, "unk72 offset");
 static_assert(sizeof(GASMovieClipObject) == 0x78, "GASMovieClipObject size");
+
+struct ObjectPtr_d61be0
+{
+    // Replaces the stored movie clip object, releasing any previous reference.
+    void Assign(GASMovieClipObject* a_obj)
+    {
+        GASMovieClipObject* old = ptr;
+        if (old != nullptr) {
+            const std::uint32_t count = old->refCount;
+            if ((count & 0x03FFFFFFu) != 0) {
+                old->refCount = count - 1;
+                old->OnDecrement();
+            }
+        }
+        ptr = a_obj;
+    }
+
+    GASMovieClipObject* ptr;  // 0x00
+};
 
 class GFxSprite
 {
@@ -166,8 +190,8 @@ public:
     void*               protoA8;        // 0x0A8
     std::uint8_t        unkB0[0x68];    // 0x0B0
     MovieRoot_d61be0*   movieRoot118;   // 0x118
-    std::uint8_t        gap120[0x1F8];  // 0x120
-    GASMovieClipObject* asObject318;    // 0x318
+    std::uint8_t      gap120[0x1F8];  // 0x120
+    ObjectPtr_d61be0  asObject318;    // 0x318
 };
 static_assert(offsetof(GFxSprite, protoA8) == 0xA8, "protoA8 offset");
 static_assert(offsetof(GFxSprite, movieRoot118) == 0x118, "movieRoot118 offset");

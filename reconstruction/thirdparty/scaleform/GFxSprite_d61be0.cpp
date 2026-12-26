@@ -9,17 +9,8 @@
 // Returns the cached ActionScript movie clip object, allocating and initializing one if absent.
 GASMovieClipObject* GFxSprite::GetOrCreateASObject()
 {
-    if (asObject318 == nullptr) {
-        GASMovieClipObject* obj = new (movieRoot118->heap38) GASMovieClipObject(GetEnvContext()->GetGC(), this);
-        GASMovieClipObject* old = asObject318;
-        if (old != nullptr) {
-            const std::uint32_t count = old->refCount;
-            if ((count & 0x03FFFFFFu) != 0) {
-                old->refCount = count - 1;
-                old->OnDecrement();
-            }
-        }
-        asObject318 = obj;
+    if (asObject318.ptr == nullptr) {
+        asObject318.Assign(new (movieRoot118->heap38) GASMovieClipObject(GetEnvContext()->GetGC(), this));
     }
-    return asObject318;
+    return asObject318.ptr;
 }

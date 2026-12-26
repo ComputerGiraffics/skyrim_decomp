@@ -12,7 +12,7 @@ void ManagedValue_cf6e60::CleanManaged()
     switch (type & 0x8Fu) {
     case 4:
     {
-        GASStringNode_cf6e60* node = static_cast<GASStringNode_cf6e60*>(payload);
+        StringNode_cf6e60* node = static_cast<StringNode_cf6e60*>(payload);
         if (--node->refCount == 0) {
             node->ReleaseNode();
         }
@@ -26,7 +26,7 @@ void ManagedValue_cf6e60::CleanManaged()
     case 6:
     case 7:
     {
-        GASObject_cf6e60*   obj = static_cast<GASObject_cf6e60*>(payload)->GetGcObject();
+        GcObject_cf6e60*    obj = static_cast<GcObject_cf6e60*>(payload)->GetGcObject();
         const std::uint32_t count = obj->refCount;
         if ((count & 0x03FFFFFFu) != 0) {
             obj->refCount = count - 1;
@@ -36,9 +36,9 @@ void ManagedValue_cf6e60::CleanManaged()
     }
     case 8:
     {
-        GFxCharacterHandle_cf6e60* handle = static_cast<GFxCharacterHandle_cf6e60*>(payload);
+        HandleObj_cf6e60* handle = static_cast<HandleObj_cf6e60*>(payload);
         if (--handle->refCount <= 0) {
-            handle->~GFxCharacterHandle_cf6e60();
+            handle->~HandleObj_cf6e60();
             g_globalHeap_cf6e60->Free(handle);
         }
         break;
