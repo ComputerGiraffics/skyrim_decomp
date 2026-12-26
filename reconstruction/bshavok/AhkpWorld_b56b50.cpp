@@ -27,12 +27,8 @@ void AhkpWorld_b56b50::ActivateBodiesInAabb(const Aabb_b56b50* a_aabb)
         BroadPhaseHandle_b56b50* const handle = handles.data[i].handle;
         auto* const collidable = reinterpret_cast<Collidable_b56b50*>(
             reinterpret_cast<char*>(handle) + handle->handleOwnerDelta);
-        if (collidable->type == 1) {
-            auto* const body = reinterpret_cast<RigidBody_b56b50*>(
-                reinterpret_cast<char*>(collidable) + collidable->ownerDelta);
-            if (body != nullptr) {
-                body->Activate();
-            }
+        if (RigidBody_b56b50* const body = collidable->GetRigidBody()) {
+            body->Activate();
         }
     }
 }

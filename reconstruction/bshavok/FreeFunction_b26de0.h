@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TlsGetValue, gMemoryRouterSlot_b26de0, LifoAllocator_b26de0, unk00, slabSize, cur, end, chunkStart, AllocateFromNewSlab, SlowBlockFree, WorkPair_b26de0, entries, LifoWorkPair_b26de0, ptr, count, Push, BuildList_b26de0, ComputeStep_b26de0, FinalizeResult_b26de0, EvalPair_b26de0: GUESS(low)
+// TlsGetValue, gMemoryRouterSlot_b26de0, LifoAllocator_b26de0, unk00, slabSize, cur, end, chunkStart, AllocateFromNewSlab, SlowBlockFree, LifoWorkPair_b26de0, ptr, count, Push, BuildList_b26de0, ComputeStep_b26de0, FinalizeResult_b26de0, EvalPair_b26de0: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -22,14 +22,9 @@ struct LifoAllocator_b26de0
     std::uint8_t* chunkStart;   // 28
 };
 
-struct WorkPair_b26de0
-{
-    void* entries[16];  // 00
-};
-
 struct LifoWorkPair_b26de0
 {
-    // Acquires a 0x80-byte LIFO buffer from the thread allocator.
+    // Acquires a 0x80-byte LIFO pointer buffer from the thread allocator.
     LifoWorkPair_b26de0()
     {
         auto* const alloc = static_cast<LifoAllocator_b26de0*>(TlsGetValue(gMemoryRouterSlot_b26de0));
@@ -37,9 +32,9 @@ struct LifoWorkPair_b26de0
         std::uint8_t* const next = p + 0x80;
         if (alloc->slabSize >= 0x80 && next <= alloc->end) {
             alloc->cur = next;
-            ptr = reinterpret_cast<WorkPair_b26de0*>(p);
+            ptr = reinterpret_cast<void**>(p);
         } else {
-            ptr = static_cast<WorkPair_b26de0*>(alloc->AllocateFromNewSlab(0x80));
+            ptr = static_cast<void**>(alloc->AllocateFromNewSlab(0x80));
         }
         count = 0;
     }
@@ -47,7 +42,7 @@ struct LifoWorkPair_b26de0
     // Appends one pointer entry to the buffer.
     inline void Push(void* a_elem)
     {
-        ptr->entries[count++] = a_elem;
+        ptr[count++] = a_elem;
     }
 
     // Releases the LIFO buffer back to the thread allocator.
@@ -62,11 +57,11 @@ struct LifoWorkPair_b26de0
         }
     }
 
-    WorkPair_b26de0* ptr;    // 00
-    std::int32_t     count;  // 08
+    void**       ptr;    // 00
+    std::int32_t count;  // 08
 };
 
-std::int32_t BuildList_b26de0(WorkPair_b26de0* a_pair, std::int32_t a_count, void* a_outBuf);
+std::int32_t BuildList_b26de0(void** a_pair, std::int32_t a_count, void* a_outBuf);
 void         ComputeStep_b26de0(void* a_first, float a_param, void* a_listBuf, std::int32_t a_count, void* a_outState);
 void         FinalizeResult_b26de0(void* a_second, void* a_state, float* a_outValue);
 float        EvalPair_b26de0(float a_param, void* a_first, void* a_second);

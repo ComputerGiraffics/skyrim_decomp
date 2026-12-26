@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TlsGetValue, gMemoryRouterTlsSlot_b56b50, MemoryAllocator_b56b50, Unk_00, BlockAlloc, MemoryRouter_b56b50, unk00, heap, HeapAllocator_b56b50, Unk_01, Unk_02, Unk_03, BufFree, gHeapAllocator_b56b50, CopyMemory_b56b50, Aabb_b56b50, min, max, RigidBody_b56b50, Activate, Collidable_b56b50, ownerDelta, unk21, type, BroadPhaseHandle_b56b50, handleOwnerDelta, HandleEntry_b56b50, handle, HandleArray_b56b50, ClearAndDeallocate, data, size, capacityAndFlags, BroadPhase_b56b50, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, QueryAabb, WorldOp_b56b50, opType, aabbCopy, AhkpWorld_b56b50, QueueOperation, ActivateBodiesInAabb, broadPhase, unk90, criticalOperationsLockCount: GUESS(low)
+// TlsGetValue, gMemoryRouterTlsSlot_b56b50, MemoryAllocator_b56b50, Unk_00, BlockAlloc, MemoryRouter_b56b50, unk00, heap, HeapAllocator_b56b50, Unk_01, Unk_02, Unk_03, BufFree, gHeapAllocator_b56b50, CopyMemory_b56b50, Aabb_b56b50, min, max, RigidBody_b56b50, Activate, Collidable_b56b50, GetRigidBody, ownerDelta, unk21, type, BroadPhaseHandle_b56b50, handleOwnerDelta, HandleEntry_b56b50, handle, HandleArray_b56b50, ClearAndDeallocate, data, size, capacityAndFlags, BroadPhase_b56b50, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, QueryAabb, WorldOp_b56b50, opType, aabbCopy, AhkpWorld_b56b50, QueueOperation, ActivateBodiesInAabb, broadPhase, unk90, criticalOperationsLockCount: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -52,6 +52,15 @@ struct RigidBody_b56b50
 
 struct Collidable_b56b50
 {
+    // Returns the owning rigid body when this collidable belongs to one, or null otherwise.
+    inline RigidBody_b56b50* GetRigidBody()
+    {
+        if (type != 1) {
+            return nullptr;
+        }
+        return reinterpret_cast<RigidBody_b56b50*>(reinterpret_cast<char*>(this) + ownerDelta);
+    }
+
     std::uint8_t unk00[0x20];  // 00
     std::int8_t  ownerDelta;   // 20
     std::uint8_t unk21[0x7];   // 21

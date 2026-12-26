@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// HkbBehaviorGraph_acc340, Context_acc340, Character_acc340, EventQueue_acc340, Node_acc340, ActiveNodeEntry_acc340, ActiveNodeList_acc340, RemoveActiveNode_acc340, RemoveReference_acc340, ClearActiveNodes_acc340, Deactivate, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, unk00, unk18, unk20, eventQueue, character, activeBehavior, unk10, cloneState, nodeKind, unk58, node, behavior, unk68, isActive, unk89, entries, count, unk48, unk49, activeNodes, unkA0, unkB8, unkC0, unkD8, unkE0, unkE8, graphActive: GUESS(low)
+// HkbBehaviorGraph_acc340, Context_acc340, Character_acc340, EventQueue_acc340, Node_acc340, ActiveNodeEntry_acc340, ActiveNodeList_acc340, RemoveActiveNode_acc340, RemoveReference_acc340, ClearActiveNodes_acc340, Deactivate, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, unk00, unk08, unk18, unk20, eventQueue, character, activeBehavior, unk10, cloneState, nodeKind, unk58, node, behavior, unk68, isActive, unk89, entries, count, unk48, unk49, activeNodes, unkA0, unkB8, unkC0, unkD8, unkE0, unkE8, graphActive: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -42,7 +42,7 @@ public:
     virtual void Unk_06();
     virtual void Deactivate(Context_acc340* a_context);
 
-    std::uint8_t  unk00[0x38];  // 08
+    std::uint8_t  unk08[0x38];  // 08
     std::uint16_t cloneState;   // 40
     std::uint8_t  nodeKind;     // 42
 };
