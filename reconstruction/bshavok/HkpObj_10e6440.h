@@ -22,7 +22,7 @@ struct Alloc_10e6440
 
 extern Alloc_10e6440 g_alloc_10e6440;
 
-// Returns the global allocator by reference so virtual dispatch is preserved.
+// Returns a reference to the global allocator instance.
 inline Alloc_10e6440& GetAlloc_10e6440()
 {
     return g_alloc_10e6440;

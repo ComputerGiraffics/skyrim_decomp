@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
-// HkpObj_b38d60, Bool_b38d60, ShapeBuffer_b38d60, ChildShape_b38d60, ShapeContainer_b38d60, Shape_b38d60, ErrorHandler_b38d60: GUESS(low)
+// HkpObj_b38d60, Bool_b38d60, ShapeBuffer_b38d60, ChildShape_b38d60, ShapeContainer_b38d60, Shape_b38d60, ErrorHandler_b38d60, g_errorHandler_b38d60, CheckEdgeWelding_b38d60: GUESS(low)
 #pragma once
 
 #include <cstddef>

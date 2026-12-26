@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
-// HkpObj_11605e0, FilterState_11605e0, ScratchBuffer_11605e0, QueryContext_11605e0: GUESS(low)
+// HkpObj_11605e0, FilterState_11605e0, ScratchBuffer_11605e0, QueryContext_11605e0, g_defaultVec_11605e0, ExecuteQuery_11605e0: GUESS(low)
 #pragma once
 
 #include <cstddef>

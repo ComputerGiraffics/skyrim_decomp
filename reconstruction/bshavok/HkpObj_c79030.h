@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
-// HkpObj_c79030, Allocator_c79030, CharBuffer_c79030, g_Tag0_c79030, g_Tag1_c79030, g_Tag2_c79030, g_Tag3_c79030, g_Tag4_c79030, g_Tag5_c79030, g_Tag6_c79030: GUESS(low)
+// HkpObj_c79030, Allocator_c79030, CharBuffer_c79030, g_Tag0_c79030, g_Tag1_c79030, g_Tag2_c79030, g_Tag3_c79030, g_Tag4_c79030, g_Tag5_c79030, g_Tag6_c79030, DecodeCallback_c79030, DecodeHeader_c79030, FindSubstring_c79030: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -6,11 +6,6 @@
 // Adapted bodies: none
 #include "HkpObj_c77740.h"
 
-extern "C" {
-__declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-}
-
 // Locks the allocator, delegates buffer reallocation, updates tracking map, and flags cross-thread use.
 void* HkpObj_c77740::BufRealloc(void* ptr, std::int32_t oldSize, std::int32_t& reqSize)
 {

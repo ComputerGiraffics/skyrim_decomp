@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
-// HkpObj_10dcb20, BroadPhaseHandle_10dcb20, HandlePair_10dcb20, HandlePairArray_10dcb20, Collidable_10dcb20, Entity_10dcb20, AgentSlot_10dcb20, Dispatcher_10dcb20, CollisionInput_10dcb20, WorldData_10dcb20, SimContext_10dcb20, g_Allocator_10dcb20: GUESS(low)
+// HkpObj_10dcb20, BroadPhaseHandle_10dcb20, HandlePair_10dcb20, HandlePairArray_10dcb20, Collidable_10dcb20, Entity_10dcb20, AgentSlot_10dcb20, Dispatcher_10dcb20, CollisionInput_10dcb20, WorldData_10dcb20, SimContext_10dcb20, g_Allocator_10dcb20, ReserveMore_10dcb20, CreateCollisionAgent_10dcb20: GUESS(low)
 #pragma once
 
 #include <cstddef>

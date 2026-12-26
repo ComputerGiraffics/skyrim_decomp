@@ -9,17 +9,17 @@
 // Sets default rigid body transform, inertia, damping, friction, and motion parameters.
 HkpObj_b69bd0::HkpObj_b69bd0()
 {
-    position = _mm_setzero_ps(); // zero-initialize position vector register
+    position = _mm_setzero_ps(); // zero-initialize default position vector
     rotation = g_quatIdentity_b69bd0;
-    linearVelocity = _mm_setzero_ps(); // zero-initialize linear velocity register
-    angularVelocity = _mm_setzero_ps(); // zero-initialize angular velocity register
+    linearVelocity = _mm_setzero_ps(); // zero-initialize default linear velocity
+    angularVelocity = _mm_setzero_ps(); // zero-initialize default angular velocity
     inertiaTensor.col0 = _mm_setzero_ps(); // zero-initialize inertia column zero
     inertiaTensor.col1 = _mm_setzero_ps(); // zero-initialize inertia column one
     inertiaTensor.col2 = _mm_setzero_ps(); // zero-initialize inertia column two
     inertiaTensor.col0.m128_f32[0] = 1.0f;
     inertiaTensor.col1.m128_f32[1] = 1.0f;
     inertiaTensor.col2.m128_f32[2] = 1.0f;
-    centerOfMass = _mm_setzero_ps(); // zero-initialize center of mass register
+    centerOfMass = _mm_setzero_ps(); // zero-initialize default center of mass
     mass = 1.0f;
     linearDamping = 0.0f;
     angularDamping = 0.05f;

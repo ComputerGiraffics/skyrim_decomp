@@ -18,7 +18,7 @@ struct Alloc_1101bc0
 
 extern Alloc_1101bc0 g_alloc_1101bc0;
 
-// Returns the global allocator by reference so virtual dispatch is preserved.
+// Returns a reference to the global allocator instance.
 inline Alloc_1101bc0& GetAlloc_1101bc0()
 {
     return g_alloc_1101bc0;

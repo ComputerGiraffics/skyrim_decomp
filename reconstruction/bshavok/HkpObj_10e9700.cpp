@@ -28,7 +28,7 @@ void HkpObj_10e9700::QuantizeVertices(
         __m128 invScaleVec = _mm_set1_ps(invScale); // broadcast inverse scale across lanes
         alignas(16) float scaled[4];
         __m128 diff = _mm_sub_ps(inVerts->data[i], *origin); // subtract quantization origin vector
-        _mm_store_ps(scaled, _mm_mul_ps(diff, invScaleVec)); // multiply by inverse scale and spill
+        _mm_store_ps(scaled, _mm_mul_ps(diff, invScaleVec)); // scale vertex offset into float array
         for (std::int32_t j = 0; j < 3; ++j) {
             outCoords->data[i * 3 + j] = static_cast<std::uint16_t>(FloatToInt_10e9700(scaled[j] + 0.5f));
         }

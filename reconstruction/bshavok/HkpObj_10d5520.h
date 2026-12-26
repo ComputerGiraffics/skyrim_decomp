@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
-// HkpObj_10d5520, AgentInterface_10d5520, AgentEntry_10d5520, AgentTableSlot_10d5520, Dispatcher_10d5520, CollisionInput_10d5520, ToiOutput_10d5520, g_SkipToiFlush_10d5520: GUESS(low)
+// HkpObj_10d5520, AgentInterface_10d5520, AgentEntry_10d5520, AgentTableSlot_10d5520, Dispatcher_10d5520, CollisionInput_10d5520, ToiOutput_10d5520, g_SkipToiFlush_10d5520, DispatchAgent_10d5520: GUESS(low)
 #pragma once
 
 #include <cstddef>

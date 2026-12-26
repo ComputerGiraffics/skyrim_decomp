@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
-// HkpObj_b61910, Constraint_b61910, Collidable_b61910, ConstraintEntry_b61910, ConstraintArray_b61910, ConstraintList_b61910, Island_b61910, CollidableOwner_b61910, Entity_b61910: GUESS(low)
+// HkpObj_b61910, Constraint_b61910, Collidable_b61910, ConstraintEntry_b61910, ConstraintArray_b61910, ConstraintList_b61910, Island_b61910, CollidableOwner_b61910, Entity_b61910, GetConstraints_b61910, GetOwnerIsland_b61910, RemoveConstraint_b61910, AddConstraint_b61910: GUESS(low)
 #pragma once
 
 #include <cstddef>

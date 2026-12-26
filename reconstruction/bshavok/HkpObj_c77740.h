@@ -1,11 +1,16 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
-// HkpObj_c77740, InnerAllocator_c77740, AllocInfo_c77740, AllocSlot_c77740, AllocMap_c77740, CrossThreadList_c77740: GUESS(low)
+// HkpObj_c77740, InnerAllocator_c77740, AllocInfo_c77740, AllocSlot_c77740, AllocMap_c77740, CrossThreadList_c77740, GetCurrentThreadId_c77740, EnterCriticalSection, LeaveCriticalSection: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+extern "C" {
+__declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+__declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+}
 
 struct InnerAllocator_c77740
 {

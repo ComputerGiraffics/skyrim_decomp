@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
-// HkpObj_11272a0, Vec4_11272a0, HitOutput_11272a0, SubObj_11272a0, RayInput_11272a0, SubCollector_11272a0, Collector_11272a0, QueryBundle_11272a0: GUESS(low)
+// HkpObj_11272a0, Vec4_11272a0, HitOutput_11272a0, SubObj_11272a0, RayInput_11272a0, SubCollector_11272a0, Collector_11272a0, QueryBundle_11272a0, Callback_11272a0, g_callback_11272a0: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -49,7 +49,7 @@ struct Alloc_b2f2e0
 
 extern Alloc_b2f2e0 g_alloc_b2f2e0;
 
-// Returns the global allocator by reference so virtual dispatch is preserved.
+// Returns a reference to the global allocator instance.
 inline Alloc_b2f2e0& GetAlloc_b2f2e0()
 {
     return g_alloc_b2f2e0;
