@@ -6,7 +6,7 @@
 // CI hash: 0xf08c0 ?Functionf08c0@Ownerf08c0@@SAXXZ
 #include "Ownerf08c0_f08c0.h"
 
-// Fills the eighteen members of the table from eighteen separate global values.
+// Copies eighteen 8-byte globals, one after the other, into the eighteen members of one global object.
 void Ownerf08c0::Functionf08c0()
 {
     g_table3340820.unk00 = g_value20d32f8;

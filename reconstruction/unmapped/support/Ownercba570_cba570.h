@@ -23,11 +23,12 @@ struct Routercba570
     hkMemoryAllocator* heap;         // 58
 };
 
-// guess: the base of the reader, with nothing of its own to destroy.
+// guess: the base of the reader. The code shows only that a base class is torn down after the buffer is given back; its name
+// and that its destructor is empty are guesses.
 class Basecba570
 {
 public:
-    // Nothing of its own to destroy.
+    // guess: nothing of its own to destroy.
     virtual ~Basecba570() {}
 };
 

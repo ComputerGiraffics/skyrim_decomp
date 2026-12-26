@@ -32,6 +32,8 @@ extern const std::uint32_t* g_sqrtMantissaTable331d980;
 // a_value (half of its exponent, the mantissa from the table), and one divided by that is returned.
 inline float ReciprocalLength(float a_value)
 {
+    // RULE-EXCEPTION: R9, the original halves the exponent and takes the mantissa from a table, so it works on the bits of the
+    // float in place; with a union for value and bits the code differs.
     std::uint32_t* bits = reinterpret_cast<std::uint32_t*>(&a_value);
     float reciprocal;
     if (*bits == 0)

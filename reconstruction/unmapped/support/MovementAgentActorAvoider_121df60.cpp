@@ -6,7 +6,7 @@
 // 0x121df60 MovementAgentActorAvoider_121df60::PathManagerUpdate
 // CI hash: 0x121df60 ?PathManagerUpdate@MovementAgentActorAvoider_121df60@@UEAAXAEBUUpdateData_121df60@@AEAUReturnData_121df60@@@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
-#include "FreeFunction_121df60.h"
+#include "MovementAgentActorAvoider_121df60.h"
 
 // Sets the result to 0. When avoidance is on and the state is 0, returns if the request's flags have only the first
 // of their two low bits set, else updates the actors to avoid and, when the distance to the stopping point is over

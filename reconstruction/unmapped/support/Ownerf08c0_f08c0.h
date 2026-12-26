@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// guess: a table of eighteen pointer-sized values.
+// Eighteen 8-byte members; guess: pointers. What they stand for is not known.
 struct Tablef08c0
 {
     void* unk00;  // 00
@@ -34,7 +34,7 @@ static_assert(sizeof(Tablef08c0) == 0x90, "eighteen pointers");
 
 extern Tablef08c0 g_table3340820;  // 0x3340820; not yet defined in this repository
 
-// The values copied into the table; not yet defined in this repository.
+// The globals that are copied, declared only: not yet defined in this repository, and no content of them is given here.
 extern void* g_value20d32f8;  // 0x20d32f8
 extern void* g_value20d3300;  // 0x20d3300
 extern void* g_value20d3308;  // 0x20d3308
@@ -57,6 +57,6 @@ extern void* g_value20d3380;  // 0x20d3380
 class Ownerf08c0
 {
 public:
-    // Fills the eighteen members of the table from eighteen separate global values.
+    // Copies eighteen 8-byte globals, one after the other, into the eighteen members of one global object.
     static void Functionf08c0();
 };

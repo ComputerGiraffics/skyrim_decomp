@@ -5,7 +5,7 @@
 // Adapted bodies: SpawnHazard, from src/f4staging/f4blk_140d50000_7_o2.cpp (0x140d57c80) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0x666ed0 SpawnHazardEffect_666ed0::SpawnHazard
 // CI hash: 0x666ed0 ?SpawnHazard@SpawnHazardEffect_666ed0@@QEAAXXZ
-#include "FreeFunction_666ed0.h"
+#include "SpawnHazardEffect_666ed0.h"
 
 // When the effect setting has a hazard and the target object exists and has a parent cell, spawns the hazard at the object's
 // location with this effect's magnitude and keeps its handle; else does nothing.

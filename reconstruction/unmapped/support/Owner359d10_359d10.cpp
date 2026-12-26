@@ -9,8 +9,9 @@
 #include "Owner359d10_359d10.h"
 
 // For a reference of type 3E, reads a form and a hand number and returns false when that fails. With a form and a hand of at
-// most 3, has the equip manager receive the player, the form as a spell and the hand when the form casts to one, and in
-// console mode prints the reference name, a hand word and the spell name, or the empty text. True in every other case.
+// most 3, has the equip manager receive the player, the form as a spell and the hand when the form casts to one, and when
+// Script_tls_0x600 is set (guess: console mode) prints the reference name, a hand word and the spell name, or the empty text.
+// True in every other case.
 bool Owner359d10::Function359d10(const SCRIPT_PARAMETER* apParameters, ScriptData* apScriptData, TESObjectREFR* apRefObject,
                                  TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, double&,
                                  std::uint32_t& auiOffset)

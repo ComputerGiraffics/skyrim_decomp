@@ -4,9 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_e_f4.cpp:131
 // Adapted bodies: Ownercf9030::Functioncf9030, from src/f4staging/f4blk_142100000_e_f4.cpp (0x14210ea30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Ownercf9030::Functioncf9030, lock, child, pPrev, pNext, Visit, Lockcf9030::pLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Ownercf9030, Nodecf9030, HeapCallbackcf9030, Lockcf9030, Listcf9030, First, IsEnd, root, Unk_00, unk00, unk18, children, a_parent, a_child, a_section, guard, a_visitor: GUESS(low)
-// EnterCriticalSection, LeaveCriticalSection: OBSERVED; the Windows imports the code calls
-// RTL_CRITICAL_SECTION: from bscore/BSCriticalSection_5eec80.h, labelled there
+// Ownercf9030, Nodecf9030, HeapCallbackcf9030, Lockcf9030, Listcf9030, First, IsEnd, root, Unk_00, unk18, children, a_parent, a_child, a_section, guard, a_visitor: GUESS(low)
+// RTL_CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection: from bscore/BSCriticalSection_5eec80.h, labelled there
 #pragma once
 
 #include <cstdint>
