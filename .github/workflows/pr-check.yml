@@ -137,7 +137,7 @@ jobs:
         id: u2
         shell: pwsh
         run: python tools/verifier/vs2015_u2.py install --accept-license --root "$env:RUNNER_TEMP/msvc-v140u2" --sdk-from "$env:RUNNER_TEMP/msvc-v141" --work "$env:RUNNER_TEMP/u2-work"
-      # The same for Update 1 (code of recorded libraries; docs/authorizations.md).
+      # The same for Update 1 (code of recorded libraries, some Havok code; docs/authorizations.md).
       - name: Install the VS2015 Update 1 compiler when a recipe names it
         if: steps.prepare.outputs.mode == 'check' && contains(steps.prepare.outputs.toolsets, '19.00.23506')
         id: u1
