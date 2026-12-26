@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: local stand-in for GFxSprite layout.
 // GFxSprite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxSprite::Functiond66820, GFxSpriteAlloc, GFxSpriteOwner, GFxSpriteSubObject, unknown00, unknown08, unknown38, unknown118, unknown320, unknown25E0, ConstructSubObject, ReleaseSubObject, CheckSubObject, NotifySubObject, SubObjectCallAE0, SubObjectCall4F0: STANDIN GUESS(low)
+// GFxSprite::Functiond66820, ResetSubObject, CreateSubObject, GFxSpriteAlloc, GFxSpriteOwner, GFxSpriteSubObject, unknown00, unknown08, unknown40, unknown120, unknown328, alloc, flags25E0, owner, subObject, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Alloc, ConstructSubObject, ReleaseSubObject, CheckSubObject, NotifySubObject, SubObjectCallAE0, SubObjectCall4F0: STANDIN GUESS(low)
 #pragma once
 
 #include <cstdint>

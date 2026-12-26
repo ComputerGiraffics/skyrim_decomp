@@ -6,27 +6,34 @@
 // Adapted bodies: none.
 #include "GFxSprite_d66820.h"
 
-// Lazily allocates and initializes the sprite sub-object if missing or invalid.
+// Replaces subObject, releasing any prior instance first (owning pointer assignment).
+static inline void ResetSubObject(GFxSpriteSubObject*& a_slot, GFxSpriteSubObject* a_fresh)
+{
+    if (a_slot != nullptr) {
+        ReleaseSubObject(a_slot);
+    }
+    a_slot = a_fresh;
+}
+
+// Allocates and constructs a sub-object using the owner's allocator.
+static inline GFxSpriteSubObject* CreateSubObject(GFxSpriteOwner* a_owner)
+{
+    void* mem = a_owner->alloc->Alloc(0xC0, 0);
+    return mem != nullptr ? ConstructSubObject(mem) : nullptr;
+}
+
+// Ensures the sprite sub-object exists and, when CheckSubObject returns false, sets owner flag 0x400 and notifies it.
 void GFxSprite::Functiond66820()
 {
     GFxSpriteSubObject* obj = subObject;
     if (obj == nullptr) {
-        void* mem = owner->alloc->Alloc(0xC0, 0);
-        obj = mem != nullptr ? ConstructSubObject(mem) : nullptr;
-        if (subObject != nullptr) {
-            ReleaseSubObject(subObject);
-        }
-        subObject = obj;
+        obj = CreateSubObject(owner);
+        ResetSubObject(subObject, obj);
     }
 
     if (!CheckSubObject(obj)) {
         if (subObject == nullptr) {
-            void* mem = owner->alloc->Alloc(0xC0, 0);
-            GFxSpriteSubObject* fresh = mem != nullptr ? ConstructSubObject(mem) : nullptr;
-            if (subObject != nullptr) {
-                ReleaseSubObject(subObject);
-            }
-            subObject = fresh;
+            ResetSubObject(subObject, CreateSubObject(owner));
         }
         owner->flags25E0 |= 0x400u;
         NotifySubObject();
