@@ -20,7 +20,7 @@ bool ScriptOwner_db95c0::Functiondb95c0(TargetObj_db95c0* target)
         SharedEnv_db95c0* env = sharedEnv;
         ValueSlot_db95c0 val;
         std::uint8_t flags = 1u;
-        target->SetMember(this, env->memberKey, InitValue_d0bb00(&val, obj), &flags);
+        target->SetMember(this, &env->memberKey, InitValue_d0bb00(&val, obj), &flags);
         DestroyValue_d0be30(&val);
 
         if (obj && (obj->refCount & 0x3FFFFFFu) != 0u)

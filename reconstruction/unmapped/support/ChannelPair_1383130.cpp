@@ -5,8 +5,6 @@
 // 0x1383130 ChannelPair_1383130::Function1383130
 #include "ChannelPair_1383130.h"
 
-#include <utility>
-
 // Tries each slot enabled in mask and returns the first non-null handle, or an empty handle.
 AcquiredHandle_1383130 ChannelPair_1383130::Function1383130(std::uint8_t mask)
 {

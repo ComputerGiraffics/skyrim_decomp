@@ -8,7 +8,7 @@
 
 struct AcquiredHandle_1383130
 {
-    // Releases an empty handle through its callback if present and clears the pointer.
+    // Releases a held handle through its callback if present and clears the pointer.
     ~AcquiredHandle_1383130()
     {
         if (releaseFn)
@@ -39,7 +39,12 @@ struct ChannelSlot_1383130
     // Attempts to acquire a handle from this slot.
     AcquiredHandle_1383130 TryAcquire();  // external: 0x13831f0
 
-    std::uint8_t data[0xC8];
+    std::uint64_t unknown00;
+    std::int32_t activeIndex;
+    std::uint32_t unknown0C;
+    std::uint8_t unknown10[0x88];
+    void* mutex;
+    std::uint8_t unknownA0[0x28];
 };
 
 class ChannelPair_1383130

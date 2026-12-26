@@ -7,21 +7,21 @@
 
 #include <cstdint>
 
-// Dispatches on host->data->GetType() to return the active secondary block pointer or logs an error.
-void* FreeFunction_10c74b0(const ConstraintHost_10c74b0* host)
+// Dispatches on host->data->GetType() to return the active secondary pivot pointer or logs an error.
+const __m128* FreeFunction_10c74b0(const ConstraintHost_10c74b0* host)
 {
     ConstraintData_10c74b0* data = host->data;
     switch (data->GetType())
     {
     case 0:
-        return data->block40;
+        return &data->pivot40;
     case 1:
     case 2:
     case 6:
     case 7:
-        return data->blockA0;
+        return &data->pivotA0;
     case 8:
-        return data->block30;
+        return &data->pivot30;
     default:
     {
         char buf[0x200];

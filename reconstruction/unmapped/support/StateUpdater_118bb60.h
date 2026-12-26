@@ -36,6 +36,7 @@ struct SubState_118bb60
 void InitDefault_118fbf0(SubState_118bb60* sub, void* context);  // external: 0x118fbf0
 void InitWith_118fb60(SubState_118bb60* sub, const void* source, void* context);  // external: 0x118fb60
 
+// Initializes the sub-state from optional inputs, copies payload if provided, and sets mode and kind.
 inline void SubState_118bb60::Configure(std::uint32_t modeIn, const void* primary, const PayloadBlock_118bb60* payloadIn,
                                         const void* secondary, void* context)
 {

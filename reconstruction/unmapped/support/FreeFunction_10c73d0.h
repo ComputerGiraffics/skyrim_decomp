@@ -5,6 +5,7 @@
 #pragma once
 
 #include <cstdint>
+#include <intrin.h>
 
 struct ConstraintData_10c73d0
 {
@@ -21,9 +22,10 @@ struct ConstraintData_10c73d0
     virtual void Slot10();
     virtual std::int32_t GetType();  // slot 11 (0x58)
 
-    std::uint8_t unknown08[0x28];
-    std::uint8_t block30[0x30];
-    std::uint8_t block60[0x30];
+    std::uint8_t unknown10[0x20];
+    __m128 pivotA;
+    std::uint8_t unknown40[0x20];
+    __m128 pivotB;
 };
 
 struct ConstraintHost_10c73d0
@@ -34,7 +36,10 @@ struct ConstraintHost_10c73d0
 
 struct ErrStream_10c73d0
 {
-    std::uint8_t storage[0x20];
+    std::uint64_t vtablePtr;
+    std::uint64_t flags;
+    void* writer;
+    std::uint64_t unknown18;
 };
 
 struct ErrHandler_10c73d0
@@ -53,5 +58,5 @@ void InitErrStream_aa6e90(ErrStream_10c73d0* stream, char* buf, std::int32_t buf
 void WriteErrText_aaf000(ErrStream_10c73d0* stream, const char* text);  // external: 0xaaf000
 void DestroyErrStream_aaeed0(ErrStream_10c73d0* stream);  // external: 0xaaeed0
 
-// Selects the constraint data sub-block for host's constraint type, logging an error if unsupported.
-void* FreeFunction_10c73d0(const ConstraintHost_10c73d0* host);  // compared: 0x10c73d0
+// Selects the constraint pivot vector for host's constraint type, logging an error if unsupported.
+const __m128* FreeFunction_10c73d0(const ConstraintHost_10c73d0* host);  // compared: 0x10c73d0

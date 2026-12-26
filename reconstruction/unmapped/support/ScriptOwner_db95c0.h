@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// HeapAlloc_db95c0, SharedEnv_db95c0, ValueSlot_db95c0, RefObject_db95c0, TargetObj_db95c0, ScriptOwner_db95c0, g_funcTable_1a34660, RegisterTable_d1d920, InitObject_d6aba0, InitValue_d0bb00, DestroyValue_d0be30, ReleaseObject_cf6c80, Functiondb95c0: GUESS(low); registers a function table and binds a newly constructed member object on a script target
+// HeapAlloc_db95c0, MemberKey_db95c0, SharedEnv_db95c0, ValueSlot_db95c0, RefObject_db95c0, TargetObj_db95c0, ScriptOwner_db95c0, g_funcTable_1a34660, RegisterTable_d1d920, InitObject_d6aba0, InitValue_d0bb00, DestroyValue_d0be30, ReleaseObject_cf6c80, Functiondb95c0: GUESS(low); registers a function table and binds a newly constructed member object on a script target
 #pragma once
 
 #include <cstddef>
@@ -22,16 +22,26 @@ struct HeapAlloc_db95c0
     virtual void* Alloc(std::size_t size, void* info);  // slot 10 (0x50)
 };
 
+struct MemberKey_db95c0
+{
+    void* node;
+};
+
 struct SharedEnv_db95c0
 {
     std::uint8_t unknown00[0x298];
-    std::uint8_t memberKey[0x288];
+    MemberKey_db95c0 memberKey;
+    std::uint8_t unknown2A0[0x280];
     HeapAlloc_db95c0* heap;
 };
 
 struct ValueSlot_db95c0
 {
-    std::uint8_t storage[0x20];
+    std::uint8_t type;
+    std::uint8_t unknown01[7];
+    std::uint64_t value08;
+    std::uint64_t value10;
+    std::uint64_t value18;
 };
 
 struct RefObject_db95c0
@@ -54,7 +64,7 @@ struct TargetObj_db95c0
     virtual void Slot07();
     virtual void Slot08();
     virtual void Slot09();
-    virtual void SetMember(ScriptOwner_db95c0* env, const void* key, const ValueSlot_db95c0* val, const std::uint8_t* flags);  // slot 10 (0x50)
+    virtual void SetMember(ScriptOwner_db95c0* env, const MemberKey_db95c0* key, const ValueSlot_db95c0* val, const std::uint8_t* flags);  // slot 10 (0x50)
 };
 
 extern const void* g_funcTable_1a34660;  // data at 0x1a34660

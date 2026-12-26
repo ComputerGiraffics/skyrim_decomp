@@ -26,7 +26,7 @@ void* FreeFunction_df3070(
         {
             if (logger)
             {
-                LogImageError_df3190(logger->logState, g_errJpeg_1a3bd10, path);
+                LogImageError_df3190(&logger->logBase, g_errJpeg_1a3bd10, path);
             }
         }
         else
@@ -39,7 +39,7 @@ void* FreeFunction_df3070(
         {
             if (logger)
             {
-                LogImageError_df3190(logger->logState, g_errPng_1a3bd48, path);
+                LogImageError_df3190(&logger->logBase, g_errPng_1a3bd48, path);
             }
         }
         else
@@ -56,7 +56,7 @@ void* FreeFunction_df3070(
     default:
         if (logger)
         {
-            LogImageError_df3190(logger->logState, g_errDefault_1a3bd80, path);
+            LogImageError_df3190(&logger->logBase, g_errDefault_1a3bd80, path);
         }
         break;
     }

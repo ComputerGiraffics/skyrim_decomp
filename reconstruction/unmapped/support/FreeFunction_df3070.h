@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SourceFile_df3070, LogSink_df3070, JpegDecoder_df3070, PngDecoder_df3070, g_errJpeg_1a3bd10, g_errPng_1a3bd48, g_errDefault_1a3bd80, LogImageError_df3190, ReadDds_e6ab70, ReadTga_e6b3d0, FreeFunction_df3070: GUESS(low); dispatches image loading by file format across JPEG, PNG, TGA, and DDS handlers
+// SourceFile_df3070, LogBase_df3070, LogSink_df3070, JpegDecoder_df3070, PngDecoder_df3070, g_errJpeg_1a3bd10, g_errPng_1a3bd48, g_errDefault_1a3bd80, LogImageError_df3190, ReadDds_e6ab70, ReadTga_e6b3d0, FreeFunction_df3070: GUESS(low); dispatches image loading by file format across JPEG, PNG, TGA, and DDS handlers
 #pragma once
 
 #include <cstdint>
@@ -12,10 +12,19 @@ struct SourceFile_df3070
     virtual const char* GetFilePath();  // slot 1 (0x08)
 };
 
+struct LogBase_df3070
+{
+    std::uint64_t handle;
+};
+
 struct LogSink_df3070
 {
-    std::uint8_t unknown00[0x18];
-    std::uint8_t logState[0x8];
+    virtual void Slot00();
+    virtual void LogMessage(std::int32_t level, const char* fmt, void* args);  // slot 1 (0x08)
+
+    std::uint64_t unknown08;
+    std::uint64_t unknown10;
+    LogBase_df3070 logBase;
 };
 
 struct JpegDecoder_df3070
@@ -35,7 +44,7 @@ extern const char g_errJpeg_1a3bd10[];  // data at 0x1a3bd10
 extern const char g_errPng_1a3bd48[];  // data at 0x1a3bd48
 extern const char g_errDefault_1a3bd80[];  // data at 0x1a3bd80
 
-void LogImageError_df3190(void* logState, const char* fmt, ...);  // external: 0xdf3190
+void LogImageError_df3190(LogBase_df3070* logBase, const char* fmt, ...);  // external: 0xdf3190
 void* ReadDds_e6ab70(SourceFile_df3070* file, void* heap);  // external: 0xe6ab70
 void* ReadTga_e6b3d0(SourceFile_df3070* file, std::int32_t formatFlags, void* heap);  // external: 0xe6b3d0
 
