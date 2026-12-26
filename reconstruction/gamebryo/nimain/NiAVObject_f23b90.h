@@ -21,9 +21,6 @@
 // GetChildAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // unk18, unk19, unk1A, unk1B, unk1C, unk1D, unk1E, unk1F, unk20, unk21, unk22, unk23, unk24, unk25, unk26, unk27, unk28, unk29, unk2A, unk2B, unk2C, unk2D, unk2E: GUESS(low) STANDIN
 // unk38, unkB0, unkF4, unk110: GUESS(low) STANDIN
-// NiSwitchNode: EXE_RTTI
-// activeIndex: GUESS(low)
-// unk128: GUESS(low) STANDIN
 // Adapted bodies: GetAt follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_b_o2.cpp:731 (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTObjectArray.h:51 resembles GetAt (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; comments there attribute that text to an SDK).
 // The sources cited next have a body of the same shape as GetAt.
@@ -36,7 +33,7 @@
 
 #include "NiBound_efeca0.h"
 #include "NiPoint3_f23b90.h"
-#include "../nimain/NiPointer.h"
+#include "NiPointer.h"
 
 class BSFixedString;
 class BSGeometry;
@@ -241,12 +238,3 @@ public:
     NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;  // 110
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
-
-// A node that switches between its children (guess).
-class NiSwitchNode : public NiNode
-{
-public:
-    std::uint16_t unk128;       // 128
-    std::int32_t  activeIndex;  // 12C, the place of the child that is switched on (guess)
-};
-static_assert(offsetof(NiSwitchNode, activeIndex) == 0x12C, "NiSwitchNode::activeIndex offset");

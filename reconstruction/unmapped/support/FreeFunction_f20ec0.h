@@ -1,36 +1,22 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (names of the sibling decompilation; the class name of NiAVObject_f23b90.h, labelled there; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Functionf20ec0, Item_f20ec0, holder, a_holder, check_f20ec0, process_f20ec0, fallback_f20ec0: GUESS(low)
-// locked, intersectCache, kNeedTest, root, maxDepth, binSize, a_root, a_maxDepth, a_binSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiAVObject: from gamebryo/nimain/NiAVObject_f23b90.h, labelled there
+// Functionf20ec0, State_f20ec0, unknown, kind, Holder_f20ec0, state, Item_f20ec0, holder, check_f20ec0, process_f20ec0, fallback_f20ec0: GUESS(low)
 #pragma once
 
-// The class of the scene objects, in NiAVObject_f23b90.h.
-class NiAVObject;
+struct State_f20ec0 {
+    char unknown[0x34];
+    unsigned kind;
+};
 
-// One side of a collision test (guess).
+struct Holder_f20ec0 {
+    char unknown[0x40];
+    State_f20ec0* state;
+};
+
 struct Item_f20ec0 {
-    // A side below a_root that stands for a_holder; not locked, and still to be tested.
-    Item_f20ec0(void* a_root, NiAVObject* a_holder, unsigned a_maxDepth, unsigned a_binSize)
-    {
-        root = a_root;
-        holder = a_holder;
-        maxDepth = a_maxDepth;
-        binSize = a_binSize;
-        locked = false;
-        intersectCache = kNeedTest;
-    }
-
-    // The value of intersectCache before the first test.
-    static constexpr unsigned kNeedTest = 2;
-
-    bool locked;
-    unsigned intersectCache;
-    void* root;
-    NiAVObject* holder;
-    unsigned maxDepth;
-    unsigned binSize;
+    char unknown[0x10];
+    Holder_f20ec0* holder;
 };
 
 extern "C" {
