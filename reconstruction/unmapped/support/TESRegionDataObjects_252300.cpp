@@ -37,7 +37,7 @@ bool TESRegionDataObjects252300::Func8(TESRegionDataObjectsFile* file)
     auto* records = new TESRegionRecord252300[count];
     file->Read(records, size);
     auto** nodes = new TESRegionNode252300*[count];
-    // BUG: original clears four bytes per pointer, so only the first half of the array; it relies on parents that come first.
+    // BUG: original clears only the first half of the array of pointers; an entry whose parent comes later and lies in the second half reads a pointer that was never set.
     std::memset(nodes, 0, count * 4u);
     for (unsigned i = 0; i < count; ++i) {
         TESRegionNode252300* parent;

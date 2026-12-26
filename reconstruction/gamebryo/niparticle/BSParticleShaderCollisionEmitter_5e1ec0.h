@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations, the image's run-time type information, the pinned image listing; locations in the Fallout siblings reported by the origin check, not opened; gamebryo/niparticle/BSParticleShaderEmitter_15355b0.h labelled there).
-// Code origin: bodies written from the pinned image listing; declarations of the classes named in the label lines from CommonLibSSE-NG (MIT)
+// Code origin: bodies and declarations written from the pinned image listing; from CommonLibSSE-NG (MIT) only what a label line marks COMMUNITY: the member name NiTArray::size here, BSParticleShaderEmitter and NiRefObject through the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParticleShaderCollisionEmitter, NiTArray, NiPointer: EXE_RTTI
 // NiTNewInterface: EXE_RTTI STANDIN; only the name is used, as the allocator argument of the array

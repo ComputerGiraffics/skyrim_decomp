@@ -24,7 +24,7 @@ static_assert(sizeof(TESRegionRecord252300) == 24, "Region entry size");
 // The region node as this loader builds it, from a saved entry.
 struct TESRegionNode252300 : TESRegionDataObjectsNode
 {
-    TESRegionNode252300(TESRegionNode252300* parent, TESRegionRecord252300* record);
+    TESRegionNode252300(TESRegionNode252300* parent, TESRegionRecord252300* record);  // declared only
 };
 
 struct TESRegionDataObjects252300 : TESRegionDataObjects
