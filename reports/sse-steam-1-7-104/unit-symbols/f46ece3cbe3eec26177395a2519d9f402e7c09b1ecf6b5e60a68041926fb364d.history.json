@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f46ece3cbe3eec26177395a2519d9f402e7c09b1ecf6b5e60a68041926fb364d.json",
+  "versions": [
+    {
+      "sha256": "f46ece3cbe3eec26177395a2519d9f402e7c09b1ecf6b5e60a68041926fb364d",
+      "base": null,
+      "added": [
+        "?isValid@hkbExtractRagdollPoseModifier@@QEBA_NAEAVhkStringPtr@@@Z",
+        "?g_enableComputeWorldFromModelPath19d8a08@@3QBDB",
+        "?findBindingByMemberPath@hkbVariableBindingSet@@QEAAPEAUBinding@@PEBD@Z",
+        "?g_poseMatchingBone0Path19d88a8@@3QBDB",
+        "?g_poseMatchingBone1Path19d89b0@@3QBDB",
+        "?g_poseMatchingBone2Path19d89e0@@3QBDB",
+        "?g_missingPoseMatchingBonesError19e4ab0@@3QBDB",
+        "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "?g_repeatedPoseMatchingBoneError19e4ae0@@3QBDB"
+      ]
+    }
+  ]
+}
