@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import check  # noqa: E402
 import pr_bot  # noqa: E402
 import pr_bot_service  # noqa: E402
-from verifier import runners  # noqa: E402
+from verifier import runners, toolsets  # noqa: E402
 import self_review  # noqa: E402
 
 LEGACY_LOGIN = next(iter(pr_bot.repo_slug.LEGACY_MAINTAINERS))
@@ -879,6 +879,13 @@ class ProcessTests(unittest.TestCase):
         with mock.patch.object(runners, 'load', lambda: runners.validate(config, '.')):
             self.assertFalse(pr_bot.awaits_toolchain(saved))  # installed since
             self.assertIsNone(bot.process(PR)['blocked'])
+
+    def test_the_default_compiler_never_counts_as_lacking(self):
+        bot = FakeBot(self.work)
+        bot.base_text = lambda _head, _name: '// Recipe: reconstruction/recipes/x.json\n'
+        with mock.patch.object(toolsets, 'toolset_of_recipe', return_value=toolsets.DEFAULT), \
+                mock.patch.object(pr_bot, 'lacking_toolchains', set):
+            bot.check_toolchains(HEAD, ['unit.cpp'])
 
     def test_a_compare_that_fails_for_a_missing_compiler_leaves_the_pr_too(self):
         bot = FakeBot(self.work)

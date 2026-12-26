@@ -80,6 +80,7 @@ import bounded_run  # noqa: E402
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
+import compiler_install  # noqa: E402
 import bot_awake  # noqa: E402
 import bot_sources  # noqa: E402
 import bot_stall  # noqa: E402
@@ -738,7 +739,10 @@ def lacking_toolchains(wanted):
 def awaits_toolchain(state):
     """True while this bot leaves the head alone for a compiler that is still not installed."""
     wanted = state.get('no_toolchain')
-    return bool(wanted and lacking_toolchains(wanted))
+    lacking = lacking_toolchains(wanted) if wanted else None
+    if lacking:
+        compiler_install.request(lacking)  # nothing unless a polling bot enabled it; once per compiler
+    return bool(lacking)
 
 
 def claim_first_hold_text(problems):
@@ -7925,6 +7929,8 @@ class Bot:
         state.drop('failure')
         state.drop('bot_error')
         print(f'{stamp()} pr {number}: left to other bots: {exc}', flush=True)
+        if not self.dry_run:
+            compiler_install.request(exc.toolsets)
         if self.pr_claims is not None and not self.dry_run:
             self.pr_claims.release(number, missing_ok=True)
         return summary
@@ -7937,6 +7943,7 @@ class Bot:
             recipe = toolsets.declared_recipe(self.base_text(head, cpp) or '', None)
             if recipe:
                 found.add(toolsets.toolset_of_recipe(self.tree, recipe))
+        found.discard(toolsets.DEFAULT)  # every local or ssh host has it
         # The runners config is read only for a unit that declares a recipe.
         lacking = found and lacking_toolchains(found)
         if lacking:
@@ -13253,9 +13260,16 @@ def main(argv=None):
             bot_sources.refresh(bot.root, runner=run_git_in_group)
             print(f'{stamp()} poll: computer {bot_awake.keep_awake(os.environ)}', flush=True)
         at_once = prs_at_once(os.environ)
-        return poll(bot, a.interval, a.restart_after, workers=at_once, at_once=at_once, refill_every=REFILL_EVERY,
-                    board=board, restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY,
-                    drain_timeout=a.drain_timeout, force_exit=force_restart_exit)
+        if not a.dry_run:
+            compiler_install.enable(run_in_group, lambda line: print(f'{stamp()} {line}', flush=True), os.environ)
+        try:
+            return poll(bot, a.interval, a.restart_after, workers=at_once, at_once=at_once, refill_every=REFILL_EVERY,
+                        board=board, restart_on=a.restart_on, watcher=watcher,
+                        watch_every=a.watch_main or WATCH_MAIN_EVERY, drain_timeout=a.drain_timeout, force_exit=force_restart_exit)
+        finally:
+            if compiler_install.running():
+                kill_live_groups()  # an install must not outlive the bot; the next start does it again
+            compiler_install.disable()  # tests call `main` in one process; nothing after it may install
     if standalone_dry_run:
         try:
             if not dry_run_open_prs(bot, a.seed_state, a.sample_limit):
