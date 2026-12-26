@@ -8,7 +8,7 @@
 // TESWorldSpace::ReleaseCell: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // BSTHashMap::GetAt: GUESS(low)
 // BSCRC32, BSCRC32::hashValue, BSTHashMap::Entry, BSTHashMap::Entry::key, BSTHashMap::Entry::value: GUESS(low)
-// BSTHashMap::Remove: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only: the sibling has it, as the origin check reports; the body is from pull request 1844
+// BSTHashMap::Remove: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only: the sibling has it, as the origin check reports; the body is from pull request 1844
 // BSTHashMap::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTHashMap::unk00, BSTHashMap::unk08, BSTHashMap::capacity, BSTHashMap::free, BSTHashMap::good, BSTHashMap::sentinel, BSTHashMap::allocator, BSTHashMap::entries: GUESS(low)
 // TESWorldSpace::unk20, g_worldSpaceLock: GUESS(low)

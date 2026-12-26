@@ -60,7 +60,7 @@ bool TESObjectREFR::sub_1401893D0(TESObjectREFR* a_ref, const BSAnimationGraphEv
     return doorEvent;
 }
 
-// Refreshes a door and, when it is linked, the door on the other side first.
+// Refreshes a door that has teleport data; the door on the other side, when there is one, comes first.
 void TESObjectREFR::Function285360(TESObjectREFR* a_door)
 {
     if (a_door) {
