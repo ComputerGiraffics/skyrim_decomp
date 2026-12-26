@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0xe75ee0 HighlighterPosIterator_e75ee0::HighlighterPosIterator_e75ee0
+// 0xe75f30 HighlighterRangeIterator_e75ee0::HighlighterRangeIterator_e75ee0
 // 0xe76fe0 Highlighter_e75ee0::MakePosIterator
 // 0xe77030 Highlighter_e75ee0::MakeRangeIterator
 // CI hash: 0xe75ee0 ??0HighlighterPosIterator_e75ee0@@QEAA@PEBVHighlighter@@_K1@Z
@@ -18,6 +19,16 @@ HighlighterPosIterator_e75ee0::HighlighterPosIterator_e75ee0(const Highlighter* 
     end(a_end)
 {
     LoadRangee770e0();
+}
+
+// Starts at a_position with an empty range and calls LoadRangee77200.
+HighlighterRangeIterator_e75ee0::HighlighterRangeIterator_e75ee0(const Highlighter* a_highlighter, std::uint64_t a_position, std::uint32_t a_mask) :
+    highlighter(a_highlighter),
+    position(a_position),
+    index(0),
+    mask(a_mask)
+{
+    LoadRangee77200();
 }
 
 // An iterator over the positions from a_position to a_end.

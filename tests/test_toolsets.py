@@ -82,13 +82,15 @@ class RecipeToolset(unittest.TestCase):
             self.assertEqual(old['flags'], new['flags'])
             self.assertEqual(old['sdk'], new['sdk'])
 
-    def test_the_update_1_recipes_are_their_default_twins_with_only_the_compiler_changed(self):
+    def test_the_update_1_recipes_are_their_twins_with_only_the_compiler_changed(self):
         names = sorted(p.name for p in (ROOT / 'reconstruction/recipes').glob('msvc-19.00.23506-*.json'))
-        self.assertEqual(names, sorted(f'msvc-19.00.23506-{shape}{suffix}.json' for shape in ('o2-gs', 'o2-gs-c')
+        self.assertEqual(names, sorted(f'msvc-19.00.23506-{shape}{suffix}.json' for shape in ('o2', 'o2-noeh', 'o2-fpfast', 'o2-fpfast-noeh', 'o2-gs', 'o2-gs-c')
                                        for suffix in ('', '-reconstruction', '-root-includes')))
         for name in names:
             new = json.loads((ROOT / 'reconstruction/recipes' / name).read_text())
-            old = json.loads((ROOT / 'reconstruction/recipes' / name.replace('19.00.23506', '19.16.27054')).read_text())
+            # The Havok ones follow the Update 2 recipes, the library ones the default compiler's.
+            twin = '19.16.27054' if '-o2-gs' in name else '19.00.23918'
+            old = json.loads((ROOT / 'reconstruction/recipes' / name.replace('19.00.23506', twin)).read_text())
             self.assertEqual(dict(old, compiler=new['compiler']), new)
             self.assertEqual(toolsets.toolset_of_recipe(ROOT, f'reconstruction/recipes/{name}', strict=True),
                              toolsets.VS2015_U1)

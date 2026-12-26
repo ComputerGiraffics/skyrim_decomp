@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Update@BSCyclicBlendTransitionGenerator@@UEAAXAEBVhkbContext@@M@Z": {
+      "rva": 12270720,
+      "size": 281
+    },
+    "?GetChildren@BSCyclicBlendTransitionGenerator@@UEAAXIAEAUChildrenInfo@@@Z": {
+      "rva": 12271856,
+      "size": 202
+    },
+    "?g_hkMonitorStreamTlsIndex@@3IA": {
+      "rva": 52799712,
+      "size": null
+    },
+    "?g_timerCyclicBlendUpdate@@3QBDB": {
+      "rva": 27276840,
+      "size": null
+    },
+    "?FindChildInfo@BSCyclicBlendTransitionGenerator@@QEAAPEAUChildBlendInfo@@AEBVhkbContext@@PEAVhkbGenerator@@@Z": {
+      "rva": 12272848,
+      "size": null
+    },
+    "?UpdateBlend@hkbBlendingTransitionEffect_bb3c80@@QEAAXAEBVhkbContext@@MPEAVhkbNode@@@Z": {
+      "rva": 11649008,
+      "size": null
+    },
+    "?g_timerEnd@@3QBDB": {
+      "rva": 27003328,
+      "size": null
+    },
+    "?CountSources_bb4540@FieldQueries@@SAIPEBUQuerySources@FieldQueryData@@@Z": {
+      "rva": 12272960,
+      "size": null
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z": {
+      "rva": 11155184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@BSCyclicBlendTransitionGenerator@@UEAAXAEBVhkbContext@@M@Z",
+        "rva": "0xbb3c80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetChildren@BSCyclicBlendTransitionGenerator@@UEAAXIAEAUChildrenInfo@@@Z",
+        "rva": "0xbb40f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMonitorStreamTlsIndex@@3IA",
+        "rva": "0x325a8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerCyclicBlendUpdate@@3QBDB",
+        "rva": "0x1a03628",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindChildInfo@BSCyclicBlendTransitionGenerator@@QEAAPEAUChildBlendInfo@@AEBVhkbContext@@PEAVhkbGenerator@@@Z",
+        "rva": "0xbb44d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateBlend@hkbBlendingTransitionEffect_bb3c80@@QEAAXAEBVhkbContext@@MPEAVhkbNode@@@Z",
+        "rva": "0xb1bff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerEnd@@3QBDB",
+        "rva": "0x19c09c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CountSources_bb4540@FieldQueries@@SAIPEBUQuerySources@FieldQueryData@@@Z",
+        "rva": "0xbb4540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "rva": "0xaa36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

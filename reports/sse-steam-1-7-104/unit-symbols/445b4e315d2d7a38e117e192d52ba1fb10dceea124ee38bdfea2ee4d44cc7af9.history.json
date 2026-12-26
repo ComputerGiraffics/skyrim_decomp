@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/445b4e315d2d7a38e117e192d52ba1fb10dceea124ee38bdfea2ee4d44cc7af9.json",
+  "versions": [
+    {
+      "sha256": "445b4e315d2d7a38e117e192d52ba1fb10dceea124ee38bdfea2ee4d44cc7af9",
+      "base": null,
+      "added": [
+        "?CleanManaged@ManagedValue_cf6e60@@QEAAXXZ",
+        "??1HandleObj_cf6e60@@QEAA@XZ",
+        "?g_globalHeap_cf6e60@@3PEAVMemoryHeap_cf6e60@@EA",
+        "?GetGcObject@GcObject_cf6e60@@QEAAPEAU1@XZ",
+        "?OnDecrement@GcObject_cf6e60@@QEAAXXZ",
+        "?Release@RefTarget_cf6e60@@QEAAXXZ",
+        "?ReleaseNode@StringNode_cf6e60@@QEAAXXZ"
+      ]
+    }
+  ]
+}

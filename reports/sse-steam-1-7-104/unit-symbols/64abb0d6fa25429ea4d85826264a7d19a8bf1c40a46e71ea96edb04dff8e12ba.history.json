@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/64abb0d6fa25429ea4d85826264a7d19a8bf1c40a46e71ea96edb04dff8e12ba.json",
+  "versions": [
+    {
+      "sha256": "64abb0d6fa25429ea4d85826264a7d19a8bf1c40a46e71ea96edb04dff8e12ba",
+      "base": null,
+      "added": [
+        "local-clyttumo-lpcgelm7-u46mbkgg-uks4ogfk-35swq44u-bbrq4qqq-hysa",
+        "?g_values20cdda0@@3PAUGASValue@@A",
+        "?Destroy@GASValue@@QEAAXXZ"
+      ]
+    }
+  ]
+}

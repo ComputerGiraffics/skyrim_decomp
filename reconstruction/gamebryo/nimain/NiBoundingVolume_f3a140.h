@@ -17,6 +17,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_5_f2.cpp:134 resembles GetAxis (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; comments there attribute macros of that text to the library).
 // Adapted bodies: Distance is treated as adapted; the source cited next has a body of the same shape.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16019
+// GetPoint, a_fraction: GUESS(low)
+// BoxSphereTestIntersect, a_time, a_box, a_boxVelocity, a_sphere, a_sphereVelocity: GUESS(low); named after NiSphereBV::SphereTriTestIntersect
 #pragma once
 
 #include "NiBox_f42eb0.h"
@@ -39,6 +41,8 @@ public:
 class NiSegment
 {
 public:
+    NiPoint3 GetPoint(float a_fraction) const;  // callee at 0xf4e950
+
     NiPoint3 m_kOrigin;     // 00
     NiPoint3 m_kDirection;  // 0C
 };
@@ -86,6 +90,9 @@ public:
     const NiPoint3& GetCenter() const { return m_kBox.m_kCenter; }
     const NiPoint3& GetAxis(int a_index) const { return m_kBox.m_akAxis[a_index]; }
     float           GetExtent(int a_index) const { return m_kBox.m_afExtent[a_index]; }
+
+    static bool BoxSphereTestIntersect(float a_time, const NiBoundingVolume& a_box, const NiPoint3& a_boxVelocity,
+        const NiBoundingVolume& a_sphere, const NiPoint3& a_sphereVelocity);
 
     // The normal at the faces that the three signs choose, for the given relative velocity.
     NiPoint3 GetNormal(int a_sign0, int a_sign1, int a_sign2, const NiPoint3 a_velocity) const;  // callee at 0xf37bb0

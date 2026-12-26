@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CastRay@HkpObj_11272a0@@QEAAXPEBURayInput_11272a0@@PEAUCollector_11272a0@@PEAUSubCollector_11272a0@@@Z": {
+      "rva": 17986208,
+      "size": 266
+    },
+    "??_7SubCollector_11272a0@@6B@": {
+      "rva": 27887592,
+      "size": null
+    },
+    "?Callback_11272a0@@YAXXZ": {
+      "rva": 18201136,
+      "size": null
+    },
+    "?g_callback_11272a0@@3P6AXXZEA": {
+      "rva": 53718640,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CastRay@HkpObj_11272a0@@QEAAXPEBURayInput_11272a0@@PEAUCollector_11272a0@@PEAUSubCollector_11272a0@@@Z",
+        "rva": "0x11272a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SubCollector_11272a0@@6B@",
+        "rva": "0x1a987e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callback_11272a0@@YAXXZ",
+        "rva": "0x115ba30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_callback_11272a0@@3P6AXXZEA",
+        "rva": "0x333ae70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

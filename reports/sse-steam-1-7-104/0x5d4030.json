@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "859acbccbd7cf1434c83526382fdfb35c2fe466e859e6b56439de125f478be66",
+        "object_sha256": "0927eaca41c57c5a09ec685c384760297b08309604ff99ec5d4dff9748e4b4b6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "74bf27283d0e88fad454f89b8e945ed8fa0537ab",
+    "base_sha": "a5c6c3abb6b9d8521c66cc844cbe93720517e680",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e7d820030184514b968088468400d0c0eaf81f90",
+    "head_sha": "e8731f7c2d821942816cddf8dea79e7f959da945",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51903975608,
+    "run_id": 51970617961,
     "rva": "0x5d4030",
     "schema": 2,
-    "source_sha256": "ec99290dd590f24cbef10381dff2d54fd0c2ca868666d89282cfc61f2f161d29",
+    "source_sha256": "0b72219db38d0051de9f77ddfa7cf02296944e31690a1ab554736653c6f91110",
     "status": "pass",
     "symbols": [
       "??1DoneEffectGatherFunctor@StartSpellHelpers@@UEAA@XZ"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "5b2b7b124e8c64eacfd2ef9c488a965a652aee3905db3502688de9e696512d38",
           "code_sections": 1,
-          "object_sha256": "859acbccbd7cf1434c83526382fdfb35c2fe466e859e6b56439de125f478be66"
+          "object_sha256": "0927eaca41c57c5a09ec685c384760297b08309604ff99ec5d4dff9748e4b4b6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/StartSpellHelpers_5d4750.cpp",
-          "source_revision": "ec99290dd590f24cbef10381dff2d54fd0c2ca868666d89282cfc61f2f161d29"
+          "source_revision": "0b72219db38d0051de9f77ddfa7cf02296944e31690a1ab554736653c6f91110"
         },
         "symbol_map_sha256": "8a1ef68f0b5c28678cac800d24a00a12f99ad6d971a6efeaca4a643fb70f457f",
         "target": {
@@ -195,7 +195,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/StartSpellHelpers_5d4750.cpp",
-    "digest": "ec99290dd590f24cbef10381dff2d54fd0c2ca868666d89282cfc61f2f161d29",
+    "digest": "0b72219db38d0051de9f77ddfa7cf02296944e31690a1ab554736653c6f91110",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",

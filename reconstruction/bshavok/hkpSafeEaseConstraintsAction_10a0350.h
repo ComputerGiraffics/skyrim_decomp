@@ -8,8 +8,9 @@
 // hkpConstraintListener::ConstraintAddedCallback, hkpConstraintListener::ConstraintRemovedCallback, hkpConstraintInstance::listeners: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpEntity, hkpSimulationIsland, hkpWorld, world, island, userData, name: CRASHLOGGER_PDB(59818@2026.10.24)
 // FindListener: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// AddConstraintListener, a_entities, a_duration: GUESS(low)
-// Adapted bodies: FindListener, after the merged bshavok/hkpConstraintInstance_b63bc0.cpp
+// AddConstraintListener, a_entities, a_duration, a_ptr, a_size, tag, size, router: GUESS(low)
+// hkMemoryRouter, allocator58, g_hkMemoryRouterTlsSlot, TlsGetValue, BlockFree: from hkbNode.h and hkMemoryAllocator_aaa830.h, labelled there
+// Adapted bodies: FindListener, after the merged bshavok/hkpConstraintInstance_b63bc0.cpp; operator delete, after DeallocateTagged of bshavok/hkReferencedObjectInlineView.h
 #pragma once
 
 #include "bshavok/hkArray.h"
@@ -56,7 +57,16 @@ class hkpSafeEaseConstraintsAction : public hkpEaseConstraintsAction, public hkp
 {
 public:
     hkpSafeEaseConstraintsAction(const hkArray<hkpEntity*>& a_entities, float a_duration);  // compared: 0x10a0350
-    ~hkpSafeEaseConstraintsAction() override;                                              // compared: 0x10a0410
+    ~hkpSafeEaseConstraintsAction() override;                                              // compared: 0x10a0410, deleting: 0x10a0540
+
+    // Gives the block back to the calling thread's memory router. An untagged object has the size of its class.
+    static void operator delete(void* a_ptr, std::size_t a_size)
+    {
+        const std::uint16_t tag = static_cast<hkpSafeEaseConstraintsAction*>(a_ptr)->memSizeAndFlags;
+        const std::int32_t size = (tag == 0xFFFFu) ? static_cast<std::int32_t>(a_size) : static_cast<std::int32_t>(tag);
+        auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
+        router->allocator58->BlockFree(a_ptr, size);
+    }
 };
 
 // Adds a listener to a constraint. It is a member function of the constraint; the merged class does not declare it.

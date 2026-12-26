@@ -3,9 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaInterleavedUncompressedAnimationc4ab50: EXE_RTTI STANDIN; hkaInterleavedUncompressedAnimation under a name of its own, because the partial view in hkaInterleavedUncompressedAnimation_bfab70.h has another base
 // getDataChunks: SYMBOLS(tesv-2013-map); from bshavok/hkaAnimation_bfba70.h
-// numberOfTransformTracks, numberOfFloatTracks: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkaAnimation, hkaAnimation::DataChunk: from bshavok/hkaAnimation_bfba70.h, labelled there
-// data, size, transforms, floats, unk10, unk20, a_frame, a_delta, a_dataChunks, a_numDataChunks, numChunks, chunk, numTransforms, numFloats, kFramesPerChunk: GUESS(low) STANDIN
+// hkaAnimation, hkaAnimation::DataChunk, numberOfTransformTracks, numberOfFloatTracks, data, size: from bshavok/hkaAnimation_bfba70.h, labelled there
+// transforms, floats, a_frame, a_delta, a_dataChunks, a_numDataChunks, numChunks, chunk, numTransforms, numFloats, kFramesPerChunk: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -13,14 +12,6 @@
 
 #include "hkArray.h"
 #include "hkaAnimation_bfba70.h"
-
-// One block of memory that sampling reads.
-struct hkaAnimation::DataChunk
-{
-    const void*  data;  // 00
-    std::int32_t size;  // 08
-};
-static_assert(sizeof(hkaAnimation::DataChunk) == 0x10, "DataChunk size");
 
 // An animation that stores every frame: first all transforms of a frame, then those of the next one.
 class hkaInterleavedUncompressedAnimationc4ab50 : public hkaAnimation
@@ -34,12 +25,8 @@ public:
     std::int32_t GetNumOriginalFrames() const override;
     void getDataChunks(std::uint32_t a_frame, float a_delta, DataChunk* a_dataChunks, std::int32_t a_numDataChunks) const override;
 
-    std::uint64_t          unk10;                    // 10
-    std::int32_t           numberOfTransformTracks;  // 18
-    std::int32_t           numberOfFloatTracks;      // 1C
-    std::uint64_t          unk20[3];                 // 20
-    hkArray<hkQsTransform> transforms;               // 38
-    hkArray<float>         floats;                   // 48
+    hkArray<hkQsTransform> transforms;  // 38
+    hkArray<float>         floats;      // 48
 };
 static_assert(sizeof(hkaInterleavedUncompressedAnimationc4ab50) == 0x58, "hkaInterleavedUncompressedAnimationc4ab50 size");
 static_assert(offsetof(hkaInterleavedUncompressedAnimationc4ab50, transforms) == 0x38, "transforms offset");

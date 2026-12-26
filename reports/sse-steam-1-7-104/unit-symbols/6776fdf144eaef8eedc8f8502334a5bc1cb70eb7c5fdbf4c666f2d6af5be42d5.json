@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetOrCreateASObject@GFxSprite@@QEAAPEAVGASMovieClipObject@@XZ": {
+      "rva": 14031840,
+      "size": 239
+    },
+    "?GetGC@EnvContext_d61be0@@QEAAPEAXXZ": {
+      "rva": 13793952,
+      "size": null
+    },
+    "??0ObjectBase_d61be0@@QEAA@PEAX@Z": {
+      "rva": 13700816,
+      "size": null
+    },
+    "??_7GASMovieClipObject@@6BObjectBase_d61be0@@@": {
+      "rva": 27442992,
+      "size": null
+    },
+    "??_7GASMovieClipObject@@6BInterfaceBase_d61be0@@@": {
+      "rva": 27443064,
+      "size": null
+    },
+    "?CreateWeakRef@GFxSprite@@QEAAPEAXXZ": {
+      "rva": 13578736,
+      "size": null
+    },
+    "?Set__proto__@InterfaceBase_d61be0@@QEAAXPEAX0@Z": {
+      "rva": 14054080,
+      "size": null
+    },
+    "?OnDecrement@ObjectBase_d61be0@@QEAAXXZ": {
+      "rva": 13593728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetOrCreateASObject@GFxSprite@@QEAAPEAVGASMovieClipObject@@XZ",
+        "rva": "0xd61be0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetGC@EnvContext_d61be0@@QEAAPEAXXZ",
+        "rva": "0xd27aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ObjectBase_d61be0@@QEAA@PEAX@Z",
+        "rva": "0xd10ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GASMovieClipObject@@6BObjectBase_d61be0@@@",
+        "rva": "0x1a2bf30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GASMovieClipObject@@6BInterfaceBase_d61be0@@@",
+        "rva": "0x1a2bf78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateWeakRef@GFxSprite@@QEAAPEAXXZ",
+        "rva": "0xcf31f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Set__proto__@InterfaceBase_d61be0@@QEAAXPEAX0@Z",
+        "rva": "0xd672c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnDecrement@ObjectBase_d61be0@@QEAAXXZ",
+        "rva": "0xcf6c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

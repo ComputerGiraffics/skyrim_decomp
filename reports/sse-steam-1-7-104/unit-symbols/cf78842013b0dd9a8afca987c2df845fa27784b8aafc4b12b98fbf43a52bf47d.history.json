@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cf78842013b0dd9a8afca987c2df845fa27784b8aafc4b12b98fbf43a52bf47d.json",
+  "versions": [
+    {
+      "sha256": "cf78842013b0dd9a8afca987c2df845fa27784b8aafc4b12b98fbf43a52bf47d",
+      "base": null,
+      "added": [
+        "?FreeAll@hkPooledAllocator_c76bc0@@QEAAXXZ",
+        "?ClearAndDeallocate@LargeBlockMap_c76bc0@@QEAAXAEAVhkMemoryAllocator@@@Z"
+      ]
+    }
+  ]
+}
