@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; explicit instantiations of the compiler's standard header template, as in the merged std/StdVector12896b0; operator new as in the merged unmapped/support/BNETRequester_5f8e60.h.
 // BSStringT, BSString, BSStringT::_data, BSStringT::_size, BSStringT::_capacity, BSStringT::c_str, BSStringT::set_cstr, a_str, a_len: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's template and its BSString alias reduced to what the elements need
-// g_emptyText1b58020: GUESS(low); the name that merged units use
 // StdElement1289ce0, StdElement1289e40, StdElement12f47a0, StdElement12f4850, StdElement12f4900: GUESS(low) STANDIN; the element types are unknown, the members are those that copying and destroying an element shows
 // Part1288d20, Block1288d20, Part12a1270, Block12f4850: GUESS(low) STANDIN; members of the elements
 // Item12886c0, Item1288480, Item12888f0: GUESS(low) STANDIN; declared only
@@ -26,9 +25,6 @@ inline void* operator new(std::size_t a_size)
     return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
-// The empty text that stands in for a missing one.
-extern const char g_emptyText1b58020[];
-
 // An engine string that owns its characters.
 class BSStringT
 {
@@ -51,7 +47,8 @@ public:
     // Returns the text, or an empty one when there is none.
     const char* c_str() const
     {
-        return _data ? _data : g_emptyText1b58020;
+        // literal: OBSERVED; empty string
+        return _data ? _data : "";
     }
 
     char*         _data;      // 00

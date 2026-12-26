@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // LockForWrite, UnlockForWrite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CreateRefHandleId_8534d0: CRASHLOGGER_PDB(59818@2026.10.24); external 0x17e4b0, called there CreateRefHandleId
-// Function8534d0, Function852a80, a_owner, a_source, a_bit, a_flags, ReadWriteLock_8534d0, writerThread, lockWord, WriteLockGuard_8534d0, lock, HandleSource_8534d0, flags28, g_nullHandle_219e55c, HashKey_8534d0, Handle_8534d0, value, FlagEntry_8534d0, FlagMap_8534d0, FlagState_8534d0, FlagOwner_8534d0, PreviousValue_8534d0, GetHandle_8534d0, HashOf, Find, SetAt, key, flags, next, capacity04, sentinel10, entries20, map08, lock18, state20: GUESS(low)
+// Function8534d0, Function852a80, Function853180, a_owner, a_source, a_bit, a_flags, ReadWriteLock_8534d0, writerThread, lockWord, WriteLockGuard_8534d0, lock, HandleSource_8534d0, flags28, g_nullHandle_219e55c, HashKey_8534d0, Handle_8534d0, value, FlagEntry_8534d0, FlagMap_8534d0, FlagState_8534d0, FlagOwner_8534d0, PreviousValue_8534d0, GetHandle_8534d0, HashOf, Find, SetAt, key, flags, next, capacity04, sentinel10, entries20, map08, lock18, state20: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -133,6 +133,9 @@ struct FlagOwner_8534d0
     FlagState_8534d0*    state20;      // 20
 };
 static_assert(offsetof(FlagOwner_8534d0, state20) == 0x20, "state20 offset");
+
+// Makes sure that the source has an entry; a new one starts without flags.
+void Function853180(FlagOwner_8534d0* a_owner, HandleSource_8534d0* a_source);  // compared: 0x853180
 
 void Function8534d0(FlagOwner_8534d0* a_owner, HandleSource_8534d0* a_source, const std::uint32_t& a_bit);  // compared: 0x8534d0
 

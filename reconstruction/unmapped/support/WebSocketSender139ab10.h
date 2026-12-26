@@ -2,20 +2,23 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Value139ab10, Connection139ab10, WebSocketSender139ab10: GUESS(low) STANDIN
-// unk00, unk08, Send1420530, a_kind, a_code, a_value, a_unk, a_completion, Send1420850, a_unk1, a_unk2, Send139ab10, Send139acf0, RefuseDisconnected1397980, NoteActivity139adf0, connection, unk38, lock, isConnected, guard: GUESS(low)
+// unk00, text, length, Send1420530, a_kind, a_code, a_value, a_unk, a_completion, Send1420850, a_unk1, a_unk2, Send139ab10, Send139acf0, RefuseDisconnected1397980, NoteActivity139adf0, connection, unk38, lock, isConnected, guard: GUESS(low)
 // Request139aa40, Unk1397980, Completion1397980, SharedLockGuard13052c0, Lock13052c0: from the included headers, labelled there
 #pragma once
 
 #include "unmapped/support/WebSocketOwner139aa40.h"
 
 #include <atomic>
+#include <cstddef>
 #include <cstdint>
 
-// An ID or another value of sixteen bytes.
+// The text of a message and its length, as the caller at 0x1389f30 passes them.
 struct Value139ab10
 {
-    std::uint64_t unk00;  // 00
-    std::uint64_t unk08;  // 08
+    Value139ab10(const char* a_text, std::size_t a_length) : text(a_text), length(a_length) {}
+
+    const char* text;    // 00
+    std::size_t length;  // 08
 };
 
 class Connection139ab10
