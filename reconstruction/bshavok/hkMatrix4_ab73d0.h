@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and sibling declarations through hkBool.h; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and sibling declarations through hkBool.h; CommonLibSSE-NG declarations through hkVector4.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkMatrix4_ab73d0, col0, col1, col2, col3, kFloatCount, IsFinite, IsFinite_ab73d0, kExponentMask_ab73d0, a_value: GUESS(low); named for what the code does

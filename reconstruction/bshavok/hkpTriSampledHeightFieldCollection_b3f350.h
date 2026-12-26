@@ -23,7 +23,7 @@ public:
         hkpShapeCollection_10e6e20(a_flag)
     {
         if (a_flag.finishing != 0) {
-            type = kShapeType7;
+            type = kShapeType7;  // NOTE: the base has just set the same kind; the original sets it again
             collectionType = kCollectionType2;
         }
     }
@@ -71,7 +71,7 @@ public:
         container(a_flag)
     {
         if (a_flag.finishing != 0) {
-            type = kShapeType8;
+            type = kShapeType8;  // NOTE: the base has just set the same kind; the original sets it again
             treeType = kTreeType1;
         }
     }

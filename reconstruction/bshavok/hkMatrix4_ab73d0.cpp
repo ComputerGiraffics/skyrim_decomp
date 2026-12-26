@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and sibling declarations through hkBool.h; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and sibling declarations through hkBool.h; CommonLibSSE-NG declarations through hkVector4.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json

@@ -11,6 +11,8 @@
 #include "CopiedText.h"
 #include "UniquePtr.h"
 
+// CopiedText<char, 0x20>::Append: callee at 0x12ae090
+
 // guess: something that can make a copy of itself.
 class Source1457c10
 {
