@@ -4,6 +4,7 @@
 // InlineText12940b0, Get, Length, Free, Append, AppendText, LogNullText, kInlineCapacity, kWarning, heap, length, inlineText, a_other, a_text, a_count: GUESS(low) STANDIN
 // HookAllocator1268750: from the included header, labelled there
 // Adapted bodies: Get, Length, Free, Append, AppendText and LogNullText, from InlineText126ba90 (reconstruction/unmapped/buffers/InlineText126ba90.h).
+// InlineText126ba90 cannot stand for it: that one has room for 31 characters (0x40 bytes) in place of 63 (0x60 bytes), and calls other instances of the checked copy and of the log emitter
 #pragma once
 
 #include <cstddef>

@@ -1,23 +1,20 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (names of the sibling decompilation; declarations of NiRTTI_805e0.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Functionf20ec0, State_f20ec0, unknown, kind, Holder_f20ec0, state, Item_f20ec0, holder, check_f20ec0, process_f20ec0, fallback_f20ec0: GUESS(low)
-// Rtti_f20ec0, Node_f20ec0, SwitchNode_f20ec0: GUESS(low) STANDIN
-// name, base, maxChildren, childCount, Slot00, Slot01, unknown048, unknown124, unknown128, a_holder: GUESS(low)
+// Node_f20ec0, SwitchNode_f20ec0: GUESS(low) STANDIN; the project's NiNode and NiSwitchNode lack the state that Holder_f20ec0 has
+// NiRTTI: from gamebryo/nimain/NiRTTI_805e0.h, labelled there
+// maxChildren, childCount, Slot00, Slot01, unknown048, unknown124, unknown128, a_holder: GUESS(low)
 // GetRTTI, IsNode, children, index, locked, intersectCache, kNeedTest, root, maxDepth, binSize, a_root, a_maxDepth, a_binSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Holder_f20ec0, Node_f20ec0, SwitchNode_f20ec0 and Rtti_f20ec0 are partial views of NiAVObject, NiNode, NiSwitchNode and NiRTTI
+// Holder_f20ec0, Node_f20ec0 and SwitchNode_f20ec0 are partial views of NiAVObject, NiNode and NiSwitchNode
 // state is the pointer that the project's NiAVObject has as collisionObject at 0x40; its NiCollisionObject has no member at 0x34, where kind is read (NiCollisionData_f23b90.h has m_eCollisionMode there)
 #pragma once
+
+#include "../../gamebryo/nimain/NiRTTI_805e0.h"
 
 struct State_f20ec0 {
     char unknown[0x34];
     unsigned kind;
-};
-
-// The type record of an object; each record points to the one of its base class.
-struct Rtti_f20ec0 {
-    const char* name;
-    const Rtti_f20ec0* base;
 };
 
 struct Node_f20ec0;
@@ -26,7 +23,7 @@ struct Node_f20ec0;
 struct Holder_f20ec0 {
     virtual void Slot00();
     virtual void Slot01();
-    virtual const Rtti_f20ec0* GetRTTI() const;
+    virtual const NiRTTI* GetRTTI() const;
     virtual Node_f20ec0* IsNode();
 
     char unknown[0x38];

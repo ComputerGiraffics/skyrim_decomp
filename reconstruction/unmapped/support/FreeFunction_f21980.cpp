@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling code; declarations of FreeFunction_f20ec0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (sibling code; declarations of FreeFunction_f20ec0.h and NiRTTI_805e0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling bodies named below; offsets and callees from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_d_o2.cpp:781
@@ -25,7 +25,7 @@ int FindCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* 
             unsigned int end = node->childCount;
 
             // a switch node: only its active child
-            for (const Rtti_f20ec0* rtti = firstObject->GetRTTI(); rtti; rtti = rtti->base) {
+            for (const NiRTTI* rtti = firstObject->GetRTTI(); rtti; rtti = rtti->baseRTTI) {
                 if (rtti == &kSwitchNodeRtti_331c670) {
                     i = static_cast<SwitchNode_f20ec0*>(firstObject)->index;
                     end = i + 1;
@@ -59,7 +59,7 @@ int FindCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* 
             unsigned int end = node->childCount;
 
             // a switch node: only its active child
-            for (const Rtti_f20ec0* rtti = secondObject->GetRTTI(); rtti; rtti = rtti->base) {
+            for (const NiRTTI* rtti = secondObject->GetRTTI(); rtti; rtti = rtti->baseRTTI) {
                 if (rtti == &kSwitchNodeRtti_331c670) {
                     i = static_cast<SwitchNode_f20ec0*>(secondObject)->index;
                     end = i + 1;
@@ -99,7 +99,7 @@ int TestCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* 
             unsigned int end = node->childCount;
 
             // a switch node: the children up to its active one
-            for (const Rtti_f20ec0* rtti = firstObject->GetRTTI(); rtti; rtti = rtti->base) {
+            for (const NiRTTI* rtti = firstObject->GetRTTI(); rtti; rtti = rtti->baseRTTI) {
                 if (rtti == &kSwitchNodeRtti_331c670) {
                     end = static_cast<SwitchNode_f20ec0*>(firstObject)->index + 1;
                     break;
@@ -131,7 +131,7 @@ int TestCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* 
             unsigned int end = node->childCount;
 
             // a switch node: the children up to its active one
-            for (const Rtti_f20ec0* rtti = secondObject->GetRTTI(); rtti; rtti = rtti->base) {
+            for (const NiRTTI* rtti = secondObject->GetRTTI(); rtti; rtti = rtti->baseRTTI) {
                 if (rtti == &kSwitchNodeRtti_331c670) {
                     end = static_cast<SwitchNode_f20ec0*>(secondObject)->index + 1;
                     break;

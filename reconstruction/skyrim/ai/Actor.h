@@ -121,6 +121,8 @@
 // BSTObjectSet::unk00, BSTObjectSet::unk08, BSTObjectSet::unk28: GUESS(low); purpose unknown
 // ReferenceCaller, ReferenceCaller::operator(), ReferenceCaller::function: GUESS(low)
 // TESObjectCELL, TESObjectCELL::ForEachReference, TESObjectCELL::IsAttached, TESObjectCELL::kAttached, TESObjectCELL::cellFlags, TESObjectCELL::cellState, TESObjectCELL::references, TESObjectCELL::spinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// TESForm::SetAltered, TESForm::IsAltered, TESForm::kAltered, a_set, TESObjectCELL::IsInteriorCell, TESObjectCELL::kIsInteriorCell, TESObjectCELL::worldSpace, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::GetWorldSpace: GUESS(medium)
 // TESObjectCELL::AttachReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::IsUnk13, TESObjectCELL::kUnk13: GUESS(low)
 // TESObjectCELL::unk020, TESObjectCELL::unk042, TESObjectCELL::unk048, TESObjectCELL::unk0C0: GUESS(low); purpose unknown
@@ -465,7 +467,9 @@ public:
     bool IsDeleted() const { return (formFlags & kDeleted) != 0; }
     bool IsDisabled() const { return (formFlags & kDisabled) != 0; }
     bool IsUnk21() const { return (formFlags & kUnk21) != 0; }
+    bool IsAltered() const { return (formFlags & kAltered) != 0; }
 
+    static constexpr std::uint32_t kAltered = 1 << 1;
     static constexpr std::uint32_t kDeleted = 1 << 5;
     static constexpr std::uint32_t kDisabled = 1 << 11;
     static constexpr std::uint32_t kUnk21 = 1 << 21;
@@ -506,7 +510,7 @@ public:
     virtual void Unk021();  // 021
     virtual void Unk022();  // 022
     virtual void Unk023();  // 023
-    virtual void Unk024();  // 024
+    virtual void SetAltered(bool a_set);  // 024
     virtual void Unk025();  // 025
     virtual void Unk026();  // 026
     virtual void Unk027();  // 027
@@ -1007,6 +1011,8 @@ public:
     F* function;  // 00
 };
 
+class TESWorldSpace;
+
 class TESObjectCELL : public TESForm
 {
 public:
@@ -1021,8 +1027,12 @@ public:
 
     bool IsUnk13() const { return (formFlags & kUnk13) != 0; }
     bool IsAttached() const { return cellState == kAttached; }
+    bool IsInteriorCell() const { return (cellFlags & kIsInteriorCell) != 0; }
+    // The world space of an exterior cell, or null.
+    TESWorldSpace* GetWorldSpace() const { return IsInteriorCell() ? nullptr : worldSpace; }
 
     static constexpr std::int8_t kAttached = 7;
+    static constexpr std::uint16_t kIsInteriorCell = 1 << 0;
 
     static constexpr std::uint32_t kUnk13 = 1 << 13;
 
@@ -1034,6 +1044,7 @@ public:
     BSTObjectSet<TESObjectREFR> references;  // 090
     void*                       unk0C0[12];  // 0C0
     BSSpinLock                  spinLock;    // 120
+    TESWorldSpace*              worldSpace;  // 128
 };
 
 // What a fighting actor remembers of the fight.
