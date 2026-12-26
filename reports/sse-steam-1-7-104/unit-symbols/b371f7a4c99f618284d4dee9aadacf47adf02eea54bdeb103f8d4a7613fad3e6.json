@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0Owner14e2d20@@QEAA@XZ": {
+      "rva": 21900576,
+      "size": 537
+    },
+    "?ObjectDefaultName@@YAAEBUObjectString@@XZ": {
+      "rva": 1568464,
+      "size": null
+    },
+    "??0ObjectString@@QEAA@AEBU0@@Z": {
+      "rva": 15405120,
+      "size": null
+    },
+    "??0?$ScrapTableOwner@UTag14e2a80@@@@QEAA@XZ": {
+      "rva": 21899904,
+      "size": null
+    },
+    "?Sentinel@?$ScrapTable@UTagFirst14e2d20@@@@0QBEB": {
+      "rva": 34432548,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@I@Z": {
+      "rva": 13490144,
+      "size": null
+    },
+    "??0?$ScrapTableOwner@UTag14e2b00@@@@QEAA@XZ": {
+      "rva": 21900032,
+      "size": null
+    },
+    "?Sentinel@?$ScrapTable@UTagSecond14e2d20@@@@0QBEB": {
+      "rva": 34432544,
+      "size": null
+    },
+    "??0?$ScrapTableOwner@UTag14e2c00@@@@QEAA@XZ": {
+      "rva": 21900288,
+      "size": null
+    },
+    "?Sentinel@?$ScrapTable@UTagThird14e2d20@@@@0QBEB": {
+      "rva": 34432536,
+      "size": null
+    },
+    "?Sentinel@?$ScrapTable@UTagFourth14e2d20@@@@0QBEB": {
+      "rva": 34327076,
+      "size": null
+    },
+    "??1ObjectName@@QEAA@XZ": {
+      "rva": 1862128,
+      "size": null
+    },
+    "??1Obj3404c0@@QEAA@XZ": {
+      "rva": 3409088,
+      "size": null
+    },
+    "??1?$ScrapTableOwner@UTag14e2a80@@@@QEAA@XZ": {
+      "rva": 21902640,
+      "size": null
+    },
+    "??1Handle14e2d20@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "??1?$ScrapTableOwner@UTagFirst14e2d20@@@@QEAA@XZ": {
+      "rva": 21902720,
+      "size": null
+    },
+    "??1?$ScrapTableOwner@UTag14e2b00@@@@QEAA@XZ": {
+      "rva": 21632000,
+      "size": null
+    },
+    "??1?$ScrapTableOwner@UTagSecond14e2d20@@@@QEAA@XZ": {
+      "rva": 21902704,
+      "size": null
+    },
+    "??1?$ScrapTableOwner@UTag14e2c00@@@@QEAA@XZ": {
+      "rva": 21902672,
+      "size": null
+    },
+    "??1?$ScrapTableOwner@UTagThird14e2d20@@@@QEAA@XZ": {
+      "rva": 21902656,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Owner14e2d20@@QEAA@XZ",
+        "rva": "0x14e2d20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectDefaultName@@YAAEBUObjectString@@XZ",
+        "rva": "0x17eed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ObjectString@@QEAA@AEBU0@@Z",
+        "rva": "0xeb1040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$ScrapTableOwner@UTag14e2a80@@@@QEAA@XZ",
+        "rva": "0x14e2a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sentinel@?$ScrapTable@UTagFirst14e2d20@@@@0QBEB",
+        "rva": "0x20d6624",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@I@Z",
+        "rva": "0xcdd7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$ScrapTableOwner@UTag14e2b00@@@@QEAA@XZ",
+        "rva": "0x14e2b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sentinel@?$ScrapTable@UTagSecond14e2d20@@@@0QBEB",
+        "rva": "0x20d6620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$ScrapTableOwner@UTag14e2c00@@@@QEAA@XZ",
+        "rva": "0x14e2c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sentinel@?$ScrapTable@UTagThird14e2d20@@@@0QBEB",
+        "rva": "0x20d6618",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sentinel@?$ScrapTable@UTagFourth14e2d20@@@@0QBEB",
+        "rva": "0x20bca24",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ObjectName@@QEAA@XZ",
+        "rva": "0x1c69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Obj3404c0@@QEAA@XZ",
+        "rva": "0x3404c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ScrapTableOwner@UTag14e2a80@@@@QEAA@XZ",
+        "rva": "0x14e3530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Handle14e2d20@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ScrapTableOwner@UTagFirst14e2d20@@@@QEAA@XZ",
+        "rva": "0x14e3580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ScrapTableOwner@UTag14e2b00@@@@QEAA@XZ",
+        "rva": "0x14a1400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ScrapTableOwner@UTagSecond14e2d20@@@@QEAA@XZ",
+        "rva": "0x14e3570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ScrapTableOwner@UTag14e2c00@@@@QEAA@XZ",
+        "rva": "0x14e3550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ScrapTableOwner@UTagThird14e2d20@@@@QEAA@XZ",
+        "rva": "0x14e3540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

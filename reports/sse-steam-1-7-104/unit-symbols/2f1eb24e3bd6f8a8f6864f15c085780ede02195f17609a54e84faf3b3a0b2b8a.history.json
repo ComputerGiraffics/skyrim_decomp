@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2f1eb24e3bd6f8a8f6864f15c085780ede02195f17609a54e84faf3b3a0b2b8a.json",
+  "versions": [
+    {
+      "sha256": "2f1eb24e3bd6f8a8f6864f15c085780ede02195f17609a54e84faf3b3a0b2b8a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1MovementPathManagerArbiter@@UEAA@XZ",
+        "??_7MovementPathManagerArbiter@@6BMovementArbiter@@@",
+        "??_7MovementPathManagerArbiter@@6BIMovementSetGoal@@@",
+        "??_7MovementPathManagerArbiter@@6BIMovementQueryPathingState@@@",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?g_queryInterfaceName@@3UInterfaceName@@B",
+        "?g_goalInterfaceName@@3UInterfaceName@@B",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1PathingRecords@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1PathFollowerData@@QEAA@XZ",
+        "?Free@ArbiterAllocator@@QEAAXXZ",
+        "??1ArraySizeBase@@QEAA@XZ",
+        "??1ArbiterAllocator@@QEAA@XZ",
+        "??_7IMovementQueryPathingState@@6B@",
+        "??1IMovementInterface@@UEAA@XZ",
+        "??_7IMovementSetGoal@@6B@",
+        "??1MovementArbiter@@UEAA@XZ"
+      ]
+    }
+  ]
+}

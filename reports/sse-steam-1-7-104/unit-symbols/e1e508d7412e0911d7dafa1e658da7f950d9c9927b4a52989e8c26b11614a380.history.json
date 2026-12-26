@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e1e508d7412e0911d7dafa1e658da7f950d9c9927b4a52989e8c26b11614a380.json",
+  "versions": [
+    {
+      "sha256": "e1e508d7412e0911d7dafa1e658da7f950d9c9927b4a52989e8c26b11614a380",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Func8@TESRegionDataObjects252300@@QEAA_NPEAUTESRegionDataObjectsFile@@@Z",
+        "?Tag@TESRegionDataObjectsFile@@QEAAHXZ",
+        "?TESRegionDataObjectsCurrent@@3PEAUTESRegionDataObjectsManager@@EA",
+        "??_U@YAPEAX_K@Z",
+        "?Read@TESRegionDataObjectsFile@@QEAAXPEAXI@Z",
+        "memset",
+        "?TESRegionDataObjectsHeapState@@3IA",
+        "?TESRegionDataObjectsAllocator@@3UTESRegionDataObjectsHeap@@A",
+        "?Initialize@TESRegionDataObjectsHeap@@QEAAXPEAI@Z",
+        "?Allocate@TESRegionDataObjectsHeap@@QEAAPEAX_KI_N@Z",
+        "??0TESRegionNode252300@@QEAA@PEAU0@PEAUTESRegionRecord252300@@@Z",
+        "?Add@TESRegionDataObjectsList@@QEAAXPEAUTESRegionDataObjectsNode@@@Z",
+        "??_V@YAXPEAX@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

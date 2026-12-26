@@ -69,10 +69,14 @@ class ProgressSvgTests(unittest.TestCase):
         den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
         inside = sum(n for b, n in per_area.items() if b not in gen.OUTSIDE_DENOMINATOR)
         self.assertEqual(inside, den['functions'])
-        # Every inventory function falls in a run. A function the table lacks would take the previous run's
-        # bucket; the inventory is built from the same table, so that is not checked here.
-        find = gen.bucket_of(smap)
-        self.assertTrue(all(find(fn['rva']) is not None for fn in self.progress['functions']))
+
+    def test_a_function_below_the_first_run_is_drawn_as_unattributed(self):
+        # The inventory can hold a function that the private function table lacks (0x100c, #5474). Above the
+        # first run it takes the previous run's bucket; below it there is none, and it counts as unattributed.
+        fn = dict(rva=0x10, size=13, status='matched', name='Function10')
+        with mock.patch.object(gen, 'units_of', return_value=[('unknown', None)]):
+            st = gen.stats(dict(functions=[fn]), ROOT, dict(buckets=['thunk'], runs=[[0x20, 0]]))
+        self.assertEqual((st['matched_in'], dict(st['by_bucket'])), (1, {'unattributed': 1}))
 
     def test_bucket_of_reads_the_runs(self):
         find = gen.bucket_of(dict(buckets=['a', 'static-initializer', 'forms/TESNPC'], runs=[[16, 0], [16, 1], [8, 2]]))
