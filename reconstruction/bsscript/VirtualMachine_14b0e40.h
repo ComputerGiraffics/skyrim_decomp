@@ -264,6 +264,7 @@ namespace BSScript
             void HandleLoadedBinding(BSTSmartPointer<Object>& a_objPtr, VMHandle a_handle, bool a_conditional) override;                // 04
             void RemoveAllBoundObjects(VMHandle a_handle) override;                                                                     // 05, compared: 0x14b54d0
             void RemoveAllDiskLoadedBoundObjects(VMHandle a_handle) override;                                                           // 06, compared: 0x14b5680
+            void HandleCObjectDeletion(VMHandle a_handle) override;                                                                     // 07, compared: 0x14b5820
             bool CreateObjectWithProperties(const BSFixedString& a_className, std::uint32_t a_numProperties, BSTSmartPointer<Object>& a_objPtr) override;  // 09, compared: 0x14b5e10
             bool InitObjectProperties(BSTSmartPointer<Object>& a_objPtr, void* a_property, bool a_arg3) override;                       // 0A
 

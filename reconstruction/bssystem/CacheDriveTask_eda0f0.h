@@ -16,6 +16,7 @@
 // source, size, position, fileSize, path, drive, unk08, buffer, bufferSize, unk20, unk28, unk30, pauseEvent, blockingMutex, pauseFlags: GUESS(low); names chosen here
 // a_word, a_bits, a_buffer, a_bytes, a_read, a_written, a_offset, a_transferred, a_block, a_buffered, a_fullReadHint, openFlags, a_drive, a_context, a_destination, a_source, a_operation: GUESS(low)
 // a_handle, a_milliseconds, result, remaining, read, written, previous: GUESS(low)
+// SyncFunctor_eda370: GUESS(low); a forward declaration here
 #pragma once
 
 #include <cstddef>
@@ -90,6 +91,26 @@ public:
             return kUnsupported_eda0f0;
         }
         return DoWrite(a_buffer, a_bytes, a_written);
+    }
+
+    // Sets the open bits, then opens.
+    BSResource::ErrorCode Open(bool a_buffered, bool a_fullReadHint)
+    {
+        long openFlags = a_buffered ? kOpenBuffered_eda0f0 : kOpenUnbuffered_eda0f0;
+        if (a_fullReadHint) {
+            openFlags |= kFullReadHint_eda0f0;
+        }
+        SetBits_eda0f0(&flags, openFlags);
+        return DoOpen();
+    }
+
+    // Reads; a stream opened for writing refuses.
+    BSResource::ErrorCode Read(void* a_buffer, std::uint64_t a_bytes, std::uint64_t& a_read)
+    {
+        if (flags & kWriteMode_eda0f0) {
+            return kUnsupported_eda0f0;
+        }
+        return DoRead(a_buffer, a_bytes, a_read);
     }
 
     // Clears the open bits, then closes.
@@ -213,6 +234,8 @@ struct CacheContext_eda0f0
 };
 static_assert(offsetof(CacheContext_eda0f0, pauseFlags) == 0x48, "pause flags offset");
 
+class SyncFunctor_eda370;  // SyncFunctor_eda370.h
+
 class CacheDriveTask_eda0f0 : public CacheDriveTask_ed84b0
 {
 public:
@@ -225,4 +248,7 @@ public:
     BSResource::ErrorCode CopyStream(CacheContext_eda0f0& a_context,
         const BSTSmartPointer<StreamView_eda0f0>& a_destination, const AsyncFunctor_eda0f0& a_source,
         const BSTSmartPointer<CacheDriveOp_eda0f0>& a_operation);
+    BSResource::ErrorCode CopyStream(CacheContext_eda0f0& a_context,
+        const BSTSmartPointer<StreamView_eda0f0>& a_destination, const SyncFunctor_eda370& a_source,
+        const BSTSmartPointer<CacheDriveOp_eda0f0>& a_operation);  // compared: 0xeda370
 };
