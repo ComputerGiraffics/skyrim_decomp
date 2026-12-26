@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CheckTriangleEdges@HkpObj_b38d60@@SA?AUBool_b38d60@@IPEBUShape_b38d60@@@Z": {
+      "rva": 11767136,
+      "size": 253
+    },
+    "?g_errorHandler_b38d60@@3PEAUErrorHandler_b38d60@@EA": {
+      "rva": 52799640,
+      "size": null
+    },
+    "?CheckEdgeWelding_b38d60@@YAHPEBUShape_b38d60@@PEBUChildShape_b38d60@@IHHPEAG@Z": {
+      "rva": 11767408,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CheckTriangleEdges@HkpObj_b38d60@@SA?AUBool_b38d60@@IPEBUShape_b38d60@@@Z",
+        "rva": "0xb38d60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_errorHandler_b38d60@@3PEAUErrorHandler_b38d60@@EA",
+        "rva": "0x325a898",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckEdgeWelding_b38d60@@YAHPEBUShape_b38d60@@PEBUChildShape_b38d60@@IHHPEAG@Z",
+        "rva": "0xb38e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

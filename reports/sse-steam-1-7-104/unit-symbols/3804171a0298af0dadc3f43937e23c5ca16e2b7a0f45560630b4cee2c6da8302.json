@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@7f7fffee": {
+      "rva": 25588840,
+      "size": null
+    },
+    "?ProcessAgentToi@HkpObj_10d5520@@QEAAXPEAUAgentEntry_10d5520@@PEAUCollisionInput_10d5520@@PEAUToiOutput_10d5520@@@Z": {
+      "rva": 17650976,
+      "size": 216
+    },
+    "?DispatchAgent_10d5520@@YAXPEAUAgentEntry_10d5520@@PEAUCollisionInput_10d5520@@PEAUToiOutput_10d5520@@PEAUAgentInterface_10d5520@@@Z": {
+      "rva": 12606848,
+      "size": null
+    },
+    "?g_SkipToiFlush_10d5520@@3HA": {
+      "rva": 52892712,
+      "size": null
+    },
+    "?HandleToiResult@HkpObj_10d5520@@QEAAXPEAUToiOutput_10d5520@@PEAUAgentEntry_10d5520@@@Z": {
+      "rva": 17652704,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@7f7fffee",
+        "rva": "0x1867468",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessAgentToi@HkpObj_10d5520@@QEAAXPEAUAgentEntry_10d5520@@PEAUCollisionInput_10d5520@@PEAUToiOutput_10d5520@@@Z",
+        "rva": "0x10d5520",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DispatchAgent_10d5520@@YAXPEAUAgentEntry_10d5520@@PEAUCollisionInput_10d5520@@PEAUToiOutput_10d5520@@PEAUAgentInterface_10d5520@@@Z",
+        "rva": "0xc05d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_SkipToiFlush_10d5520@@3HA",
+        "rva": "0x3271428",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleToiResult@HkpObj_10d5520@@QEAAXPEAUToiOutput_10d5520@@PEAUAgentEntry_10d5520@@@Z",
+        "rva": "0x10d5be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
