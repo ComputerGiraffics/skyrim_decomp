@@ -16,6 +16,7 @@ static inline int ToLower(int a_character)
     return a_character >= 'A' && a_character <= 'Z' ? a_character + ('a' - 'A') : a_character;
 }
 
+// Compares both texts without regard to capital letters; a longer left text counts as the larger one.
 int CompareNoCase_cfe300(const char* a_left, const char* a_right, std::size_t a_leftLength)
 {
     if (a_leftLength) {
@@ -27,7 +28,7 @@ int CompareNoCase_cfe300(const char* a_left, const char* a_right, std::size_t a_
             a = ToLower(*a_left++);
             b = ToLower(*a_right++);
         } while (--a_leftLength && a && a == b && *a_right);
-        // NOTE: a quirk of the original: when a_leftLength also counts the null of the left text, the character behind the null of the right one is read
+        // NOTE: original quirk: with two empty texts and an a_leftLength of 1, the character behind the null of the right one is read
         if (a == b && (a_leftLength || *a_right)) {
             return static_cast<int>(leftLength - std::strlen(right));
         }

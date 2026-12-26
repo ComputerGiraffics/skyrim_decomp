@@ -17,7 +17,7 @@ struct Target_590510;
 
 void ShowCollection_58bd60(Target_590510* a_target, CollectionInfo& a_info);  // callee at 0x58bd60
 
-// guess: a file that describes a collection of the marketplace. A partial view.
+// guess: keeps the path of the file that describes a collection of the marketplace. A partial view.
 class CollectionOwner_590510
 {
 public:

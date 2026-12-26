@@ -58,6 +58,7 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
+    // the callers that copy a menu entry release the memory this way when the copy fails.
     static void operator delete(void* a_memory, std::size_t a_size) { ::operator delete(a_memory, a_size); }
 };
 static_assert(offsetof(MessageCallback_5b5470, refCount) == 0x08, "refCount offset");
