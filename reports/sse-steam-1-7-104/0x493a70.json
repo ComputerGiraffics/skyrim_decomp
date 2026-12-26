@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "887b7d359e71ae2be190cf838dc74ea91458dace274255b9b49f65b9740da562",
+        "object_sha256": "d88575f6205ff54f29a0b3537c03df661b0972be36b18160e983c1ca7f043385",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTEventSink.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
+    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
+    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51938618002,
+    "run_id": 51971518942,
     "rva": "0x493a70",
     "schema": 2,
-    "source_sha256": "35ec80686541923fd8be7631f34a19ab57c253d2734b4a9a602df598f031302b",
+    "source_sha256": "19fbbad009e5ddbc71bdd3890b3cb97316c8217c5ca22113036a7c3720cd1268",
     "status": "pass",
     "symbols": [
       "?SaveGame@BGSProcedureUseWeaponExecState@@UEAAXPEAVBGSSaveGameBuffer@@PEAX@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "9538db02d11c9e19d32514d2acad2a533ad8ad048aeb2adf66c821e9001a63cd",
           "code_sections": 3,
-          "object_sha256": "887b7d359e71ae2be190cf838dc74ea91458dace274255b9b49f65b9740da562"
+          "object_sha256": "d88575f6205ff54f29a0b3537c03df661b0972be36b18160e983c1ca7f043385"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -195,7 +195,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSProcedureUseWeaponExecState_493a70.cpp",
-          "source_revision": "35ec80686541923fd8be7631f34a19ab57c253d2734b4a9a602df598f031302b"
+          "source_revision": "19fbbad009e5ddbc71bdd3890b3cb97316c8217c5ca22113036a7c3720cd1268"
         },
         "symbol_map_sha256": "80ad7e1e13016cf80921f841d8c71f2c32ab90046363a67a31e1e52d0542ddf2",
         "target": {
@@ -208,7 +208,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSProcedureUseWeaponExecState_493a70.cpp",
-    "digest": "35ec80686541923fd8be7631f34a19ab57c253d2734b4a9a602df598f031302b",
+    "digest": "19fbbad009e5ddbc71bdd3890b3cb97316c8217c5ca22113036a7c3720cd1268",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTEventSink.h",

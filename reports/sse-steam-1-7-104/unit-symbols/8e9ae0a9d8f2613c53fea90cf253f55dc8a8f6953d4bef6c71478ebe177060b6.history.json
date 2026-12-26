@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8e9ae0a9d8f2613c53fea90cf253f55dc8a8f6953d4bef6c71478ebe177060b6.json",
+  "versions": [
+    {
+      "sha256": "8e9ae0a9d8f2613c53fea90cf253f55dc8a8f6953d4bef6c71478ebe177060b6",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?GetStateAddRef@GFxStateBagImpl@@UEBAPEAVGFxState@@W4StateType@2@@Z",
+        "?GetStatesAddRef@GFxStateBagImpl@@UEBAXPEAPEAVGFxState@@PEBW4StateType@2@I@Z",
+        "?AddRef@GRefCountImpl@@QEAAHXZ"
+      ]
+    }
+  ]
+}

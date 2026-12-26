@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d74e09a0d4c9491674efc13c90ca75765bc941a2563f8714307086f6cdd85ad3.json",
+  "versions": [
+    {
+      "sha256": "d74e09a0d4c9491674efc13c90ca75765bc941a2563f8714307086f6cdd85ad3",
+      "base": null,
+      "added": [
+        "?GetPlaneCut111ffe0@@YA_NAEBUhkVector4@@00AEAM@Z",
+        "__real@34000000",
+        "__xmm@80000000800000008000000080000000"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5d183c09eb208c71e3bc9414de535673fa6a56196ca3e3864ae9179c129e9678.json",
+  "versions": [
+    {
+      "sha256": "5d183c09eb208c71e3bc9414de535673fa6a56196ca3e3864ae9179c129e9678",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?MarshallAndDispatch@?$NativeFunction1@VTESObjectREFR@@IPEAVTESForm@@@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "?GetPageForFrame@Stack@BSScript@@QEBAIPEBVStackFrame@2@@Z",
+        "??$UnpackArgument@PEAVTESForm@@@BSScript@@YAPEAVTESForm@@AEBVStackFrame@0@IIAEAVIVirtualMachine@0@@Z",
+        "??$UnpackObject@VTESObjectREFR@@@BSScript@@YAPEAVTESObjectREFR@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "??4Variable@BSScript@@QEAAAEAV01@AEBV01@@Z",
+        "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "??1Variable@BSScript@@QEAA@XZ"
+      ]
+    }
+  ]
+}
