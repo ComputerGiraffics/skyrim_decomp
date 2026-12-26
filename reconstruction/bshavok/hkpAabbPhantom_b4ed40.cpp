@@ -4,11 +4,10 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb4ed40 hkpAabbPhantom::Clone
 // CI hash: 0xb4ed40 ?Clone@hkpAabbPhantom@@UEBAPEAVhkpPhantom@@XZ
-// Labels: hkpAabbPhantom_b4e380.h, which declares the class; FreeFunction_b4de90.h for the helpers.
+// Labels: hkpAabbPhantom_b4ed40.h.
 // copy, overlapCopies, listenerCopies: GUESS(low)
 // Adapted bodies: none known; adapted from reconstruction/bshavok/hkpSimpleShapePhantom_b62740.cpp of this repository.
-#include "FreeFunction_b4de90.h"
-#include "hkpAabbPhantom_b4e380.h"
+#include "hkpAabbPhantom_b4ed40.h"
 
 // Makes a phantom with the same box, collision filter, listeners and properties.
 hkpPhantom* hkpAabbPhantom::Clone() const
