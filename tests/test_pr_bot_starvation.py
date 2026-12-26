@@ -106,6 +106,15 @@ class FifoQueueTests(unittest.TestCase):
         # and a priority PR in flight takes no place away from the others
         self.assertEqual(self.taken([[urgent], [urgent, _pr(1, 'alice')]], by, at_once=1)[0], [1, 9])
 
+    def test_a_pr_that_awaits_a_compiler_leaves_its_place_to_the_next_one(self):
+        rows = [_pr(1, 'alice'), _pr(2, 'bob')]
+        state = {1: {'no_toolchain': ['14.00.50727']}}
+        with mock.patch.object(pr_bot, 'lacking_toolchains', lambda wanted: set(wanted)):
+            for at_once in (None, 1):
+                self.assertEqual(self.taken(rows, at_once=at_once, state=state)[0], [2])
+        with mock.patch.object(pr_bot, 'lacking_toolchains', lambda _wanted: set()):
+            self.assertEqual(self.taken(rows, state=state)[0], [1, 2])
+
     def test_priority_prs_go_first_and_a_second_one_takes_a_free_pool_slot(self):
         rows = [_pr(1, 'alice')] + [_pr(n, 'dave') | {'labels': [{'name': pr_bot.PRIORITY_LABEL}]} for n in (9, 10)]
         self.assertEqual(self.taken(rows, {9: ['owner'], 10: ['owner']}, workers=1), ([9, 10], 1))

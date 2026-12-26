@@ -34,6 +34,10 @@ on the Windows SDK image that `setup --toolchain vs2005` names):
 2. Name that folder by its full path in the local host's entry of `service-runners.json`, beside `msvc`:
    `"toolchains": {"19.00.23506": "<checkout>/.local/toolchains/msvc-19.00.23506"}`, with one key per compiler.
 
+A bot without the compiler a PR's units name leaves that PR to the other bots: it comments nothing, releases its
+claim, goes on with other PRs and logs `left to other bots` with the setup command. It takes the PR once the folder
+is named under `toolchains`, with no restart.
+
 `max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
 `init` writes half the machine's logical cores, from 2 to 16; one written while the most was 8 can be raised by
 hand, and the next compare uses the new number without a restart. A file written before that rule says 2, which the bot

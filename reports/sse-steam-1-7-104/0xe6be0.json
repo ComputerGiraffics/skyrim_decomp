@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "fbde71255b78ac1621865bcb2b0863a6d2acd09cdf54159e313b18185b4ff81e",
+        "object_sha256": "86f6ab879281a770f93a55f1f73ddde231fffacd5af558fe0be51392925a9630",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69f9719c8ff9d04c20df07f4f3ac6a44ca719dcb",
+    "base_sha": "e943b6e49946ad087e7842d97608e100e444b551",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fad0274e3b40bdd86f8a35f744b20f2f74a297f2",
+    "head_sha": "a5a94a2ada3052c90941375833af4905408ac281",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51945031547,
+    "run_id": 51992310519,
     "rva": "0xe6be0",
     "schema": 2,
-    "source_sha256": "4e903ce33652c3f7988e7cd1645af10607eddbc9b03bb8cecc30f682e5559eb3",
+    "source_sha256": "07be40833cede05042e35d402656be43f0478696fa80f2803bd5b074ad269a58",
     "status": "pass",
     "symbols": [
       "??__EtheNiLinPosKeyautoloader@@YAXXZ"
@@ -83,10 +83,13 @@
     "unit": "reconstruction/gamebryo/nianimation/NiLinPosKey_e6be0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
+  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6, claude-sonnet-5-5, claude-haiku-5-5",
   "function_id": "sse-steam-1-7-104-0xe6be0",
   "match_record_schema": 3,
   "matchers": [
+    {
+      "handle": "schmuck176"
+    },
     {
       "handle": "flamingdoritos"
     },
@@ -111,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "205c7144197d8dc2144e5b4d53f2f9f145132ee344fcd30b9fefa83dd5523e82",
           "code_sections": 1,
-          "object_sha256": "fbde71255b78ac1621865bcb2b0863a6d2acd09cdf54159e313b18185b4ff81e"
+          "object_sha256": "86f6ab879281a770f93a55f1f73ddde231fffacd5af558fe0be51392925a9630"
         },
         "comparator": {
           "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
@@ -154,13 +157,13 @@
           "internal_identity": {
             "entry_offset": 0,
             "identity_schema": 1,
-            "map_key": "local-qkilmbln-2ap3safz-rch4rrzq-l3vilhkw-muzwdmvk-4c6t4bay-hxea",
-            "object_sha256": "fbde71255b78ac1621865bcb2b0863a6d2acd09cdf54159e313b18185b4ff81e",
+            "map_key": "local-xyygnmyc-ezezpdof-lwvhthrs-jtnvfsfy-5mjgqstm-vlvfwfa2-rwcq",
+            "object_sha256": "86f6ab879281a770f93a55f1f73ddde231fffacd5af558fe0be51392925a9630",
             "section_name": ".text$di",
             "section_number": 4,
             "source_digest_method": "tu-sha256-v1",
             "source_path": "reconstruction/gamebryo/nianimation/NiLinPosKey_e6be0.cpp",
-            "source_revision": "4e903ce33652c3f7988e7cd1645af10607eddbc9b03bb8cecc30f682e5559eb3",
+            "source_revision": "07be40833cede05042e35d402656be43f0478696fa80f2803bd5b074ad269a58",
             "storage_class": 3,
             "symbol_type": 32
           },
@@ -188,9 +191,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiLinPosKey_e6be0.cpp",
-          "source_revision": "4e903ce33652c3f7988e7cd1645af10607eddbc9b03bb8cecc30f682e5559eb3"
+          "source_revision": "07be40833cede05042e35d402656be43f0478696fa80f2803bd5b074ad269a58"
         },
-        "symbol_map_sha256": "4119816e533e6f086d94b94ead4987343bd1d720b7de01457610356914ac4728",
+        "symbol_map_sha256": "0880556ac18e43d1c006d298cc0699a0a0369d598a6e922f53643b318c045e73",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -201,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiLinPosKey_e6be0.cpp",
-    "digest": "4e903ce33652c3f7988e7cd1645af10607eddbc9b03bb8cecc30f682e5559eb3",
+    "digest": "07be40833cede05042e35d402656be43f0478696fa80f2803bd5b074ad269a58",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
@@ -213,10 +216,10 @@
       "reconstruction/generated/crashlogger_pdb/types/NiColorA.h"
     ]
   },
-  "submitter": "flamingdoritos",
+  "submitter": "schmuck176",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/4119816e533e6f086d94b94ead4987343bd1d720b7de01457610356914ac4728.json",
-    "sha256": "4119816e533e6f086d94b94ead4987343bd1d720b7de01457610356914ac4728"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/0880556ac18e43d1c006d298cc0699a0a0369d598a6e922f53643b318c045e73.json",
+    "sha256": "0880556ac18e43d1c006d298cc0699a0a0369d598a6e922f53643b318c045e73"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

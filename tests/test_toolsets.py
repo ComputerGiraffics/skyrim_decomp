@@ -109,6 +109,8 @@ class RecipeToolset(unittest.TestCase):
     def test_the_gate_accepts_exactly_the_registered_second_pins(self):
         self.assertEqual(check.SECOND_TOOLCHAIN_PINS, tuple(toolsets.pin_path(toolset) for toolset in SECOND))
         self.assertEqual(set(contrib.SECOND_TOOLCHAINS), set(SECOND))
+        self.assertEqual({tid: (info['alias'], info['flag']) for tid, info in contrib.SECOND_TOOLCHAINS.items()},
+                         toolsets.SETUP)
         self.assertEqual(check.recipe_toolchain_pin(ROOT, 'reconstruction/recipes/msvc-19.00.23506-o2-gs.json'),
                          toolsets.pin_path(toolsets.VS2015_U1))
         cl = toolsets.known(ROOT)[toolsets.HAVOK]['cl.exe']
@@ -250,6 +252,12 @@ class RunnerConfig(unittest.TestCase):
         with self.assertRaisesRegex(runners.RunnerError, 'toolset 19.00.24247 not installed: no configured runner host '
                                                          'has a toolchain for compiler 19.00.24247'):
             runners.for_toolset(cfg, one, '19.00.24247')
+        # a setup command is named only for a compiler `contrib.py setup` can install
+        with self.assertRaises(runners.RunnerError) as other:
+            runners.for_toolset(cfg, one, '19.00.24247')
+        self.assertNotIn('setup --toolchain', str(other.exception))
+        with self.assertRaisesRegex(runners.RunnerError, 'setup --toolchain vs2005 --accept-vs2005-license'):
+            runners.for_toolset(cfg, one, '14.00.50727')
 
     def test_the_ci_host_decides_for_itself(self):
         self.assertTrue(runners.supports({'backend': 'ci-hash'}, '19.00.23918'))

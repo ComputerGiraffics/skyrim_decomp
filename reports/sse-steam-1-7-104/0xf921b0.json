@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "dd4152f410d6102c49511f1fb96d9d5439dd7afc9b1f759bcbd19028318d3d83",
+        "object_sha256": "031a8fe3ce876007b6170cb3535c2f563da48e3721ff03a21f6d1b67337d2158",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69f9719c8ff9d04c20df07f4f3ac6a44ca719dcb",
+    "base_sha": "e943b6e49946ad087e7842d97608e100e444b551",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fad0274e3b40bdd86f8a35f744b20f2f74a297f2",
+    "head_sha": "a5a94a2ada3052c90941375833af4905408ac281",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51945031547,
+    "run_id": 51992310519,
     "rva": "0xf921b0",
     "schema": 2,
-    "source_sha256": "6f038583ee782a87686d6d042a99000fad993f246c9da3fbbc170fe56fde615f",
+    "source_sha256": "1f2c5d3548968ad7a5e729f819ba5359bc6d90573941670659bd263d556f5687",
     "status": "pass",
     "symbols": [
       "?RegisterLoader@NiStepColorKey_f921b0@@SAHXZ"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "4654953d1076caccb7018284177b89a7849d093089f30d8c43fedbedd7b08db5",
           "code_sections": 1,
-          "object_sha256": "dd4152f410d6102c49511f1fb96d9d5439dd7afc9b1f759bcbd19028318d3d83"
+          "object_sha256": "031a8fe3ce876007b6170cb3535c2f563da48e3721ff03a21f6d1b67337d2158"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiStepColorKey_f921b0.cpp",
-          "source_revision": "6f038583ee782a87686d6d042a99000fad993f246c9da3fbbc170fe56fde615f"
+          "source_revision": "1f2c5d3548968ad7a5e729f819ba5359bc6d90573941670659bd263d556f5687"
         },
         "symbol_map_sha256": "86e8b1ef3a65ada3ebe683a3e42388d80b7e79499dcc28004c8e865cc835d951",
         "target": {
@@ -181,7 +181,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiStepColorKey_f921b0.cpp",
-    "digest": "6f038583ee782a87686d6d042a99000fad993f246c9da3fbbc170fe56fde615f",
+    "digest": "1f2c5d3548968ad7a5e729f819ba5359bc6d90573941670659bd263d556f5687",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
