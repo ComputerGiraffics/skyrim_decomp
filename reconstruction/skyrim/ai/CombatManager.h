@@ -5,7 +5,7 @@
 // CombatTarget, CombatTarget::targetHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // CombatTarget::unk04: GUESS(low); purpose unknown
 // CombatGroup, CombatGroup::groupID, CombatGroup::groupIndex, CombatGroup::targets, CombatGroup::members, CombatGroup::searchState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// CombatGroup::Function818c50, CombatGroup::Function818870, CombatGroup::Function818f00, CombatGroup::Function8198e0, CombatGroup::Function819730, CombatManager::Function8521a0: GUESS(low); named by address or slot, purpose unknown
+// CombatGroup::Function818c50, CombatGroup::Function818870, CombatGroup::Function818f00: GUESS(low); named by address or slot, purpose unknown
 // CombatGroup::IsSearching: GUESS(low)
 // CombatGroup::unk38: GUESS(low); purpose unknown
 // PlayerEnemyCounts, PlayerEnemyCounts::closeAndRecent, PlayerEnemyCounts::all: GUESS(low)
@@ -48,9 +48,7 @@ class CombatGroup
 public:
     bool Function818c50(Actor* a_actor);   // callee at 0x818c50
     void Function818870(Actor* a_actor);   // callee at 0x818870
-    bool Function818f00(Actor* a_actor);   // callee at 0x818f00
-    bool Function8198e0(CombatGroup* a_other);  // callee at 0x8198e0
-    void Function819730();                 // callee at 0x819730
+    void Function818f00(Actor* a_actor);   // callee at 0x818f00
 
     bool IsSearching() const { return searchState > 0; }
 
@@ -89,7 +87,6 @@ class CombatManager
 public:
     CombatGroup* Function854230();                            // callee at 0x854230
     void         StopCombatWithActor(Actor* a_actor);         // callee at 0x8522a0
-    CombatController* Function8521a0(Actor* a_attacker, CombatGroup* a_group);  // compared: 0x8521a0
     void         Function779090(PlayerEnemyCounts& a_counts);  // compared: 0x779090
 
     void         Function6b82a0(const ActorHandle& a_actor);  // compared: 0x6b82a0

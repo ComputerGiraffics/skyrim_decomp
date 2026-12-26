@@ -126,9 +126,9 @@
 // TESObjectCELL::unk020, TESObjectCELL::unk042, TESObjectCELL::unk048, TESObjectCELL::unk0C0: GUESS(low); purpose unknown
 // CombatState, CombatState::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatState::unk1C: GUESS(low); purpose unknown
-// CombatController, CombatController::combatGroup, CombatController::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatController, CombatController::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatController::Function5610b0: GUESS(low); named by address or slot, purpose unknown
-// CombatController::unk10, CombatController::operator new, a_attacker, a_combatGroup, a_size: GUESS(low); unk10 stands for the members not used here
+// CombatController::unk00: GUESS(low); purpose unknown
 // kNormalPriority: GUESS(low); the value of DETECTION_PRIORITY::kNormal in CommonLibSSE-NG; that it is meant here is a guess
 // Actor, Actor::Update, Actor::UpdateNoAI, Actor::UpdateNonRenderSafe, Actor::RemoveCrimeGoldValue, Actor::CalculateCachedOwnerIsInCombatantFaction, Actor::GetCombatGroup, Actor::IsInCombat, Actor::StopCombat, Actor::MovetoLow, Actor::IsInFaction, Actor::GetHandle, Actor::IsInRagdollState, Actor::IsOnMount, Actor::GetMount, Actor::IsAlarmed, Actor::IsPlayerTeammate, Actor::IsGuard, Actor::kProcessMe, Actor::kInTempChangeList, Actor::kPlayerTeammate, Actor::kGuard, Actor::boolBits, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::combatController, Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // Actor::unk0D0, Actor::unk0EC, Actor::unk108, Actor::unk168, Actor::Unk0A2 to Actor::Unk0F8: GUESS(low); purpose unknown
@@ -1048,19 +1048,11 @@ public:
 class CombatController
 {
 public:
-    CombatController(Actor* a_attacker, CombatGroup* a_combatGroup);  // callee at 0x55fee0
-
-    // Controllers live on the engine heap. The body stands with its caller in CombatManager_8521a0.h: headers of main that
-    // include this one declare a MemoryManager of their own.
-    static void* operator new(std::size_t a_size);
-
     void Function5610b0(TESObjectREFR* a_target);  // callee at 0x5610b0
 
-    CombatGroup* combatGroup;  // 00
-    CombatState* state;        // 08
-    void*        unk10[26];    // 10
+    void*        unk00;  // 00
+    CombatState* state;  // 08
 };
-static_assert(sizeof(CombatController) == 0xE0, "the size its creator asks the heap for");
 
 // The priority the callers give when they ask how well an actor detects another one.
 constexpr std::int32_t kNormalPriority = 3;
