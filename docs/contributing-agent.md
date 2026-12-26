@@ -225,6 +225,11 @@ C++03: no `<cstdint>`, `nullptr`, `override`, `static_assert` or `enum class`.
 
 Original Havok SDK source stays excluded (`docs/authorizations.md`); this changes only the compiler.
 
+## c2scope
+
+You may use c2scope locally if the person decides to; do not use MSVC6-decomp or the MSVC-2005/2012 decompilations.
+Read the limits first ([authorizations](authorizations.md), "c2scope and MSVC decompilations").
+
 ## When to ask the person
 
 Ask when the helper reports these decisions; account, fork and sign-in steps also need them.
