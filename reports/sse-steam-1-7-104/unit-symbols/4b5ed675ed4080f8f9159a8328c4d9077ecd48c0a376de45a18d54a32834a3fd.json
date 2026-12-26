@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateList@EditTextCharacter_d8be70@@QEAAXPEAVEvent_d8be70@@@Z": {
+      "rva": 14204528,
+      "size": 228
+    },
+    "?Functiond4b5c0@GFxMovieRoot@@QEAA_NPEAVGFxEditTextCharacter@@@Z": {
+      "rva": 13940160,
+      "size": null
+    },
+    "?AddToList_d310b0@EditTextCharacter_d8be70@@QEAAXPEAVEvent_d8be70@@@Z": {
+      "rva": 13832368,
+      "size": null
+    },
+    "?RemoveFromList_d36b00@EditTextCharacter_d8be70@@QEAAXPEAVEvent_d8be70@@@Z": {
+      "rva": 13855488,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateList@EditTextCharacter_d8be70@@QEAAXPEAVEvent_d8be70@@@Z",
+        "rva": "0xd8be70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond4b5c0@GFxMovieRoot@@QEAA_NPEAVGFxEditTextCharacter@@@Z",
+        "rva": "0xd4b5c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddToList_d310b0@EditTextCharacter_d8be70@@QEAAXPEAVEvent_d8be70@@@Z",
+        "rva": "0xd310b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveFromList_d36b00@EditTextCharacter_d8be70@@QEAAXPEAVEvent_d8be70@@@Z",
+        "rva": "0xd36b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

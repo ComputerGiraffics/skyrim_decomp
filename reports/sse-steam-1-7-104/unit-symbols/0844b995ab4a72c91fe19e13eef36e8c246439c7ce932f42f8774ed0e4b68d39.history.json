@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0844b995ab4a72c91fe19e13eef36e8c246439c7ce932f42f8774ed0e4b68d39.json",
+  "versions": [
+    {
+      "sha256": "0844b995ab4a72c91fe19e13eef36e8c246439c7ce932f42f8774ed0e4b68d39",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?SiftUp@HighestFirstHeap_beb8e0@@QEAAII@Z"
+      ]
+    }
+  ]
+}

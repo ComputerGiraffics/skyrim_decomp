@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ed9a9347fcab34586ff49025108be1ec2c9caf70289d828de9665bffaebe42fb.json",
+  "versions": [
+    {
+      "sha256": "ed9a9347fcab34586ff49025108be1ec2c9caf70289d828de9665bffaebe42fb",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "?Show@CollectionOwner_590510@@QEAAXPEAUTarget_590510@@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@PathText@@QEAAXPEBDH@Z",
+        "??0CollectionInfo@@QEAA@VPathText@@@Z",
+        "?Load@CollectionInfo@@QEAA_NXZ",
+        "?ShowCollection_58bd60@@YAXPEAUTarget_590510@@AEAVCollectionInfo@@@Z",
+        "??$_Emplace_reallocate@PEAVCollectionInfo@@@?$vector@PEAVCollectionInfo@@V?$allocator@PEAVCollectionInfo@@@std@@@std@@QEAAPEAPEAVCollectionInfo@@QEAPEAV2@$$QEAPEAV2@@Z",
+        "?Function15bb460@@YAXIPEAXI@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1CollectionInfo@@QEAA@XZ",
+        "??1PathText@@QEAA@XZ",
+        "??1?$vector@PEAVCollectionInfo@@V?$allocator@PEAVCollectionInfo@@@std@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

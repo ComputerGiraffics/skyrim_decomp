@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3173bc8e7f614370cbebac67c650fbb462e85cadb423ccd478ead3f3d31cd362.json",
+  "versions": [
+    {
+      "sha256": "3173bc8e7f614370cbebac67c650fbb462e85cadb423ccd478ead3f3d31cd362",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveFirstItem@ItemListOwner_1ccc80@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?RemoveAll@?$BSSimpleList@PEAUListItem_1ccc80@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

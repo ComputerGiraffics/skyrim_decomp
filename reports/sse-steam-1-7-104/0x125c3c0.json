@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b897b8f533b6bd79972eb5ce6a7bdffdfd10818144bee5172a90d883c1d07189",
+        "object_sha256": "7b918c211045e010b386d57e8daedb3a2f65d75bdee4139be7897715d919eaf6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a4dbe6c133ace06890d32ace8238a3c4b7ceeebc",
+    "base_sha": "ca447b77faa47607ad3d5d3e127fcba594cc81cf",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "160221f9c849f56f7604ed2807c61fbb38f920e5",
+    "head_sha": "e19199bf822be128f44612ff69e308fbe57ae38a",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51958991045,
+    "run_id": 51990859026,
     "rva": "0x125c3c0",
     "schema": 2,
-    "source_sha256": "6a38871c8ba115184d42a4d97f0bc99caed2912413ec64806b2c825d025ad305",
+    "source_sha256": "5bcc8da6fdea9a961ebe24b98acc688606bf4f35cc038351cb61fdf9df27b955",
     "status": "pass",
     "symbols": [
       "??0LegalDocument_125c3c0@@QEAA@AEBV0@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "22e6cebab524200a288d95bc3545483f0492627fc20a7aa4871fdaec2da0fb18",
           "code_sections": 5,
-          "object_sha256": "b897b8f533b6bd79972eb5ce6a7bdffdfd10818144bee5172a90d883c1d07189"
+          "object_sha256": "7b918c211045e010b386d57e8daedb3a2f65d75bdee4139be7897715d919eaf6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -203,9 +203,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/LegalDocument_125c3c0.cpp",
-          "source_revision": "6a38871c8ba115184d42a4d97f0bc99caed2912413ec64806b2c825d025ad305"
+          "source_revision": "5bcc8da6fdea9a961ebe24b98acc688606bf4f35cc038351cb61fdf9df27b955"
         },
-        "symbol_map_sha256": "8dd38d21270348c78c38dcbbcb5f16752b2cb8a309a51901f3409e6092e05fe6",
+        "symbol_map_sha256": "2d461049d399b700fcad557df0bfe9cbe4b22ceed36eeea1a27599ae2dae938f",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -216,7 +216,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/LegalDocument_125c3c0.cpp",
-    "digest": "6a38871c8ba115184d42a4d97f0bc99caed2912413ec64806b2c825d025ad305",
+    "digest": "5bcc8da6fdea9a961ebe24b98acc688606bf4f35cc038351cb61fdf9df27b955",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
@@ -227,8 +227,8 @@
   },
   "submitter": "flamingdoritos",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/8dd38d21270348c78c38dcbbcb5f16752b2cb8a309a51901f3409e6092e05fe6.json",
-    "sha256": "8dd38d21270348c78c38dcbbcb5f16752b2cb8a309a51901f3409e6092e05fe6"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2d461049d399b700fcad557df0bfe9cbe4b22ceed36eeea1a27599ae2dae938f.json",
+    "sha256": "2d461049d399b700fcad557df0bfe9cbe4b22ceed36eeea1a27599ae2dae938f"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
