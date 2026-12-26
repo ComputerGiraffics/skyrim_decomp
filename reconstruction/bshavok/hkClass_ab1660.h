@@ -57,6 +57,7 @@ public:
     const hkClass*       getParent() const;                          // callee at 0xab16e0
     const hkClassMember* getMemberByName(const char* a_name) const;  // callee at 0xab1a50
     const hkClassMember* getDeclaredMember(int a_index) const;       // callee at 0xab1b80
+    // The merged bssystem/Ownerab1ca0.h compares this address as the tell of a stream, a stand-in with the same code.
     int                  getNumDeclaredMembers() const;              // callee at 0xab1ca0
 
     const char*               m_name;                      // 00

@@ -60,7 +60,8 @@ struct hkArrayOps
     }
 };
 
-// An array that starts empty and gets its storage from the container heap.
+// An array that starts empty and gets its storage from the container heap. The merged hkHeapArray_b96a60.h has the same
+// array with a release through its own view of the allocator, which the users of this header do not need.
 template <class T>
 struct hkHeapArray : hkArray<T>
 {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (2013 map symbol names; community and sibling declarations through the included bsshader/ShadowSceneNode.h; the pinned image listing).
+// Source exposure: mixed (2013 map symbol names; community and sibling declarations through the included bsshader/ShadowSceneNode.h; the pinned image listing; CrashLogger PDB names through the included headers).
 // Code origin: written from the pinned image listing; the test for room follows BSTArray125c000::Reserve of this author's own unit for 0x125c000 (unmapped/support/FreeFunction_125c000, in the open pull request 3683, not merged yet).
 // Adapted bodies: BSTArray_52e550::Reserve, FirstItem and LastItem, after reconstruction/unmapped/support/FreeFunction_125c000.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

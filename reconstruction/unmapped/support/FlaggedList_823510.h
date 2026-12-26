@@ -1,25 +1,27 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// FlaggedList_823510, FindByFlags, FlaggedItem_823510, GetFromFirst, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Get09, items, count, allFlags, flags28, unk08, unk14, a_flags, begin, end, ItemPlace_823510, place, item, at, a_at, a_other: GUESS(low) STANDIN
+// FlaggedList_823510, FindByFlags, FlaggedItem_823510, GetTypeOfFirst, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, items, count, allFlags, flags28, unk08, unk14, a_flags, begin, end, ItemPlace_823510, place, item, at, a_at, a_other: GUESS(low) STANDIN
+// GetType: GUESS(low); slot 09 of the merged skyrim/ai/combat/CombatInventoryItem.h, whose items this list seems to hold
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// An item with flags.
+// An item with flags. The merged skyrim/ai/combat/CombatInventoryItemOneHandedBlock_82e1e0.h searches the same list; it
+// calls the item CombatItem_82e1e0, slot 09 GetKind and the flags slotMask.
 struct FlaggedItem_823510
 {
     virtual ~FlaggedItem_823510();  // 00
-    virtual void  Unk01();          // 01
-    virtual void  Unk02();          // 02
-    virtual void  Unk03();          // 03
-    virtual void  Unk04();          // 04
-    virtual void  Unk05();          // 05
-    virtual void  Unk06();          // 06
-    virtual void  Unk07();          // 07
-    virtual void  Unk08();          // 08
-    virtual void* Get09();          // 09; what it gives is not known
+    virtual void Unk01();         // 01
+    virtual void Unk02();         // 02
+    virtual void Unk03();         // 03
+    virtual void Unk04();         // 04
+    virtual void Unk05();         // 05
+    virtual void Unk06();         // 06
+    virtual void Unk07();         // 07
+    virtual void Unk08();         // 08
+    virtual std::uint32_t GetType() const;  // 09
 
     std::uint8_t  unk08[0x20];  // 08
     std::uint32_t flags28;      // 28
@@ -48,8 +50,8 @@ class FlaggedList_823510
 public:
     FlaggedItem_823510* FindByFlags(std::uint32_t a_flags) const;
 
-    // What the first item that has one of the given flags gives, or null.
-    void* GetFromFirst(std::uint32_t a_flags) const;  // compared: 0x823560
+    // The type of the first item that has one of the given flags, or 0 without such an item.
+    std::uint32_t GetTypeOfFirst(std::uint32_t a_flags) const;  // compared: 0x823560
 
     // The places of the first item and behind the last one; both empty without items.
     ItemPlace_823510 begin() const

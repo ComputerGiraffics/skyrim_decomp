@@ -11,6 +11,7 @@
 
 #include "hkConstraintCinfo.h"
 
+// The same layout as in the merged hkPrismaticConstraintCinfo_1092860.h, with names for the members set here.
 class hkpPrismaticConstraintData : public hkpConstraintData
 {
 public:

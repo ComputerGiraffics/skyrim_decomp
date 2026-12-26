@@ -32,10 +32,13 @@ public:
     virtual int  tell() const;                                                              // 08
 };
 
+// A partial view: the base and the members are left out; the merged hkOArchive_ab78d0.h has them.
 class hkOArchive
 {
 public:
     hkStreamWriter* getStreamWriter();                      // callee at 0xab7ea0
+    // The merged skyrim_shared/audio/Ownerab7e30.h compares this address with the parameters of a music track, a stand-in
+    // copied from a function with the same code. Here an archive hands bytes and their count to its stream.
     int             writeRaw(const void* a_source, int a_size);  // callee at 0xab7e30
 };
 

@@ -10,12 +10,13 @@
 #include "hkClass_ab1660.h"
 #include "hkContainerHeapAllocator.h"
 
-// A map from classes to flag words.
+// A map from classes to flag words. A partial view of the merged unmapped/support/hkMapBase_aa6b10.h, which lacks these
+// two functions; unmapped/support/Ownerc59c40_c59ca0.h declares them for integer keys.
 class hkClassFlagMap
 {
 public:
     std::uint64_t getWithDefault(const hkClass* a_class, std::uint64_t a_default) const;                   // callee at 0xaa6960
-    void          insert(hkMemoryAllocator& a_allocator, const hkClass* a_class, std::uint64_t a_flags);  // callee at 0xaa6a60
+    std::int32_t  insert(hkMemoryAllocator& a_allocator, const hkClass* a_class, std::uint64_t a_flags);  // callee at 0xaa6a60
 };
 
 extern const hkClass g_hkClassClass;                 // data at 0x3272fa0; the description of hkClass itself
