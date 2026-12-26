@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../gamebryo/nimain/NiPointer.h"
 #include "../../skyrim/ai/combat/CombatPath.h"
 
 class Owner88ccf0
