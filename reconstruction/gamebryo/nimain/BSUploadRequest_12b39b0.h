@@ -4,6 +4,7 @@
 // BSPlatform: EXE_RTTI
 // BSUploadRequest: EXE_RTTI STANDIN; declared again because the merged one (bssystem/BSUploadRequest_12b24c0.h) has no destructor and keeps the block in a unique_ptr, which would free it with delete[] and not on the engine heap
 // Base12b3560, Target12b39b0, unk08, target, unk90, block, unkA0: GUESS(low)
+// ReleaseBlock: from gamebryo/nimain/BSBodyMorphOffsetsExtraData_feac50.h, labelled there
 // Adapted bodies: BSUploadRequest::~BSUploadRequest releases its block as reconstruction/gamebryo/nimain/BSBodyMorphOffsetsExtraData_feac50.cpp does.
 #pragma once
 

@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141fc0000_1_o2.cpp:103
 // Adapted bodies: Nurbs_cb7b90::CurvePoint, from src/f4staging/f4blk_141fc0000_1_o2.cpp (0x141fc1d90) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // C: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Point, FindSpan, BasisFuns, Scaled_cb83b0, n, p, U, P, u, N, span, i: from bshavok/Nurbs_cb7b90.h, labelled there
 #include "Nurbs_cb7b90.h"
 
 // Adds up the control points around u, each weighted with its basis function.

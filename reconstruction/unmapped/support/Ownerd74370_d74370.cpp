@@ -5,6 +5,7 @@
 // Adapted bodies: Ownerd74370::Functiond74370, from src/f4staging/f4blk_1421b0000_a_o2.cpp (0x1421ba550) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0xd74370 Ownerd74370::Functiond74370
 // CI hash: 0xd74370 ?Functiond74370@Ownerd74370@@QEAAXPEBD_K_NI@Z
+// Labels: Ownerd74370_d74370.h.
 #include "Ownerd74370_d74370.h"
 
 // Writes the digits of the value in the given base backwards before ValueStr, stopping at a_buff. A base outside 2 to 16

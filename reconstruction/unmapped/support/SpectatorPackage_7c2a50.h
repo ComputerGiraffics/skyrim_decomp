@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing and its virtual table names; CommonLibSSE-NG declarations and sibling declarations through Obj7c0290.h and the headers it includes; run-time type information); bscore/BSTArray.h, skyrim_shared/forms/TESEffectShader_26d350.h labelled there.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing and its virtual table names; the run-time type information of the image; declarations of unmapped/support/Obj7c0290.h and bscore/BSTArray.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x26d350 (skyrim_shared/forms/TESEffectShader_26d350.h).
 // SpectatorPackage: EXE_RTTI STANDIN; declared again because the merged one (skyrim/ai/SpectatorPackage_7c1f40.h) has no destructor and no scene object
 // Array7c2a50: STANDIN GUESS(low); declared again because the merged Obj7c2b70 (unmapped/support/Obj7c0290.h) ends after the element pointer

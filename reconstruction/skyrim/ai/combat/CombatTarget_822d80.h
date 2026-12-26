@@ -4,9 +4,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_b_o2.cpp:252
 // Adapted bodies: CombatTarget::CombatTarget, from src/f4staging/f4blk_141030000_b_o2.cpp (0x14103b280) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // CombatTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because main's CombatTarget (skyrim/ai/combat/CombatTarget_817a30.h) has no constructors, neither for itself nor for its locations and time stamps
-// targetHandle, detectLevel, stealthPoints, lastKnownLoc, searchLoc, lastKnownTimeStamp, attackedMember, attackerCount, flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatTarget::CombatTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// targetHandle, lastKnownLoc, searchLoc, lastKnownTimeStamp, attackedMember: CRASHLOGGER_PDB(59818@2026.10.24)
+// detectLevel, stealthPoints, attackerCount, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged CombatTarget_817a30.h
 // unk0C, unk28, unk40, unk70, unk88, unk8C, unk94, unk98, unk9C: GUESS(low)
-// BGSWorldLocation, AITimeStamp, BSTArray, BSTArray::ConstructRange: from skyrim/ai/combat/CombatSearchLocation_822d20.h, labelled there
+// BGSWorldLocation, AITimeStamp, BSTArray, BSTArray::ConstructRange, a_first, a_count: from skyrim/ai/combat/CombatSearchLocation_822d20.h, labelled there
 #pragma once
 
 #include <cstddef>

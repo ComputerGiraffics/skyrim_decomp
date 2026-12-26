@@ -3,11 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_5_o2.cpp:136
 // Adapted bodies: GString_cfebf0::Functioncfebf0, from src/f4staging/f4blk_142120000_5_o2.cpp (0x1421251a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// a_text, a_position, a_length, Realloc, Free, Unk_0D, Unk_0E, GetAllocHeap, g_globalHeapcfebf0, kHeapMask, kFlag, HeapType, kGlobal, kLocal, kKept, GetHeapType, type, flag, GetData, SetData, GetHeap, bits, unk08, Functioncfebf0, Functiond05260, a_data, a_object: GUESS(low)
-// GMemoryHeap_cfebf0, GString_cfebf0: STANDIN GUESS(low); partial views, because the merged classes lack the slots 0B to 0F and the data members a_oldPtr, a_newSize, a_ptr, oldData, oldSize, insertSize, byteIndex, newData, count: GUESS(low)
-// GString, GString::DataDesc, capacity, refCount, data, AllocDataCopy2, GMemoryHeap, UPInt: from thirdparty/scaleform/GString_cfdad0.h, labelled there
 // 0xcfebf0 GString_cfebf0::Functioncfebf0
 // CI hash: 0xcfebf0 ?Functioncfebf0@GString_cfebf0@@QEAAAEAV1@PEBD_K_J@Z
+// Labels: GString_cfebf0.h.
 #include "GString_cfebf0.h"
 
 // Inserts a_length bytes of the text (all of it when a_length is negative) at a position, which counts characters unless
