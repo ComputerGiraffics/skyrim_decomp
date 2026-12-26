@@ -1542,7 +1542,7 @@ class MainMovesTests(Replay):
         self.assertIn('building the commit again because main moved 1x', meter.lines()[0])
         self.assertLessEqual(set(steps), set(pr_bot.STEP_NAMES))
 
-    def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
+    def land_after_main_is_merged_into_the_branch(self):
         base_unit = unit(0x1000)
         self.w.move_main({unit_path(0x1000): base_unit})
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000, '// pr note\n')})
@@ -1560,11 +1560,19 @@ class MainMovesTests(Replay):
         text = git(self.w.origin, 'show', f'main:{unit_path(0x1000)}')
         self.assertIn('// main note', text)
         self.assertIn('// pr note', text)
-        # A merge commit in the history takes the plain squash; its records are written afterwards, with the maps
-        # the tree clean removed bound again.
-        self.assertEqual(self.w.github.merges, [7])
-        self.assertTrue(self.w.bound)
+        self.assertTrue(self.w.bound)  # the maps the tree clean removed are bound again for the records
         self.assertIn(f'reports/{BUILD}/0x1000.json', self.w.main_files())
+
+    def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
+        self.land_after_main_is_merged_into_the_branch()
+        self.assertEqual(self.w.github.merges, [])  # source and records in one push, not the plain squash
+        self.assertIn(f'reports/{BUILD}/0x1000.json',
+                      git(self.w.origin, 'show', '--name-only', '--format=', 'main^1').split())
+
+    def test_a_history_that_may_not_enter_main_takes_the_plain_squash_and_records_afterwards(self):
+        with mock.patch.object(pr_bot.Bot, 'history_problem', return_value='merge-commit'):
+            self.land_after_main_is_merged_into_the_branch()
+        self.assertEqual(self.w.github.merges, [7])
 
     def test_a_conflict_in_a_function_body_is_left_to_the_author_and_said_once(self):
         self.w.move_main({unit_path(0x1000): unit(0x1000)})
