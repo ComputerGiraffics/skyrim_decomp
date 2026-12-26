@@ -26,7 +26,7 @@ struct Routercba570
     hkMemoryAllocator* heap;         // 58
 };
 
-// Empty and inline: the compared destructor 0xcba570 uses it and finishes as a plain hkBaseObject. The included header declares it without a body.
+// Does nothing; guess: a counted object has nothing of its own to release. The included header declares it without a body.
 inline hkReferencedObject::~hkReferencedObject() {}
 
 // Reads bytes from somewhere.

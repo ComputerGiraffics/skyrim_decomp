@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428b0000_e_f2.cpp:165
 // Adapted bodies: BSOrderedNode::IsEqual, from src/f4staging/f4blk_1428b0000_e_f2.cpp (0x1428be880) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// SameBound_1570400: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SameBound_1570400: GUESS(low)
 // a_left, a_right: GUESS(low)
 // BSOrderedNode, BSOrderedNode::IsEqual, orderedBound, useStaticBound, NiBound, center, radius, x, y, z: from gamebryo/nimain/BSOrderedNode.h, labelled there
 // NiObject, a_object: from declarations/NiNode.h, labelled there

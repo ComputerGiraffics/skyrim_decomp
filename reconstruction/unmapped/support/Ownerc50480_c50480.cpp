@@ -28,6 +28,7 @@ void Ownerc50480::Functionc50480()
             }
             for (int j = 0; j < unk1c; j++) {
                 const std::uint8_t b = *p++;
+                // Bits 1 and 2 are the second argument; the mask leaves them out of the first (guess: the value is the rest of the byte).
                 Ownerc50610::Function(b & 0xf9, b >> 1 & 3, &cursor);
             }
         }

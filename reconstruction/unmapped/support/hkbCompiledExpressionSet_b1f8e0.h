@@ -15,7 +15,7 @@
 
 #include "../../bshavok/hkReferencedObjectInlineView.h"
 
-// The capacity of an array that owns no storage.
+// guess: the capacity of an array that owns no storage.
 constexpr std::int32_t kNotOwned_b1f8e0 = static_cast<std::int32_t>(0x80000000u);
 
 // An array that starts empty and owns no storage.

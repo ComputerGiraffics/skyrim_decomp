@@ -17,11 +17,13 @@ void TESRegion_24f6a0::Function24f6a0()
         TESForm::AddCompileIndex(formID, GetFile(-1));
         if (TESWorldSpace* form = dynamic_cast<TESWorldSpace*>(TESForm::LookupByID(formID))) {
             worldSpace = form;
-            if (TestFlagBit(formFlags, kNotifyBit) && !g_dataHandler219ded8->loadingFiles)
+            if (TestFlagBit(formFlags, kNotifyBit) && !g_dataHandler219ded8->loadingFiles) {
                 form->Function30dc50(true);
+            }
         }
-        for (ListenerNode* node = listeners; node && node->item; node = node->next)
+        for (ListenerNode* node = listeners; node && node->item; node = node->next) {
             node->item->OnFormInit(this);
+        }
         SetInitialized(this, true);
     }
 }

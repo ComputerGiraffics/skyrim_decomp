@@ -4,6 +4,7 @@
 // CombatInventory, equippedItems, CombatEquipment, CombatEquippedItem, CombatEquippedItem::item, equipTime: CRASHLOGGER_PDB(59818@2026.10.24); offsets as in the PDB layout, where 0x198 lies in the timer behind the array
 // ClearEquippedItems, CombatEquipment::Clear, EquippedItemArray, EquippedItemArray::Clear, data, capacity, unk0C, size, unk000, unk148, unk190, unk198, unk00: GUESS(low)
 // CombatEquipment::GetItem, CombatInventory::CanEquip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_slotMask, a_slot, a_item: GUESS(low)
 // NiRefObject, NiRefObject::DecRefCount: from bsmain/Main_65c560.h, labelled there
 #pragma once
 

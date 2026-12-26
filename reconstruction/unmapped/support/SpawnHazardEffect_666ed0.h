@@ -49,7 +49,7 @@ static_assert(offsetof(EffectSetting_666ed0, hazardScale) == 0x110, "hazardScale
 
 struct SpawnData666ed0
 {
-    // Clears the spawn values, points both directions at the origin point and asks for a new hazard.
+    // Duration, radius and magnitude start at zero and both directions at the origin point; the hazard must be spawned and does not persist.
     SpawnData666ed0() :
         duration(0.0f),
         radius(0.0f),

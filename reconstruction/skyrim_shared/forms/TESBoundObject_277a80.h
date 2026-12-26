@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; pinned-image observations).
 // Code origin: original compact projection of community layout
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESBoundObject, TESBoundObject::BOUND_DATA, TESBoundObject::BOUND_DATA::boundMin, TESBoundObject::BOUND_DATA::boundMax, TESBoundObject::boundData, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; a view that holds the storage of its bases TESForm and TESObject itself; the class in bsscript/Actor_6c5220.h derives from both and lacks this method and the table slots after those of a form
+// TESBoundObject::BOUND_DATA, TESBoundObject::BOUND_DATA::boundMin, TESBoundObject::BOUND_DATA::boundMax, TESBoundObject::boundData, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNPShortPoint3::NiNPShortPoint3: GUESS(low); ordinary coordinate constructor
 // TESBoundObject::Function277a80: GUESS(low); neutral RVA name
-// TESBoundObject::IsMarker, TESBoundObject::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); inherited from TESObject and TESForm there
+// TESBoundObject::IsMarker, TESBoundObject::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of its bases TESObject and TESForm there, held by the view itself here
 // Unk_00 to Unk_41, TESBoundObject::unk08, TESBoundObject::unk14: GUESS(low); table slots and members named by their offset
 #pragma once
 #include <cstdint>

@@ -10,8 +10,7 @@
 
 #include <cstdint>
 
-// The C runtime's case conversions, declared by hand as imports from its library, which is what the runtime's own header
-// makes of them. <cctype>, which declares them, is not among the headers a unit may include.
+// The C runtime's case conversions; our own declaration of the two C functions.
 extern "C" __declspec(dllimport) int __cdecl tolower(int c);
 extern "C" __declspec(dllimport) int __cdecl toupper(int c);
 

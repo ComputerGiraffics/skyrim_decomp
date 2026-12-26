@@ -60,4 +60,5 @@ void Calleece5d20(Managerce5fd0* manager);  // external: 0xce5d20
 
 // Does nothing for a null handle; for any other it files the handle's block into the free ring for its size,
 // updates the counts, calls the two tidying steps and chains the handle into the pending list.
+// The second and third arguments are not used; guess: all functions of one callback type take them.
 void Functionce5fd0(Managerce5fd0* manager, void* a_unused1, void* a_unused2, Handlece5fd0* handle);

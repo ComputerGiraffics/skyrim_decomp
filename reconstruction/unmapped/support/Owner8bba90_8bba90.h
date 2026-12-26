@@ -6,7 +6,6 @@
 // Owner8bba90::Function8bba90: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner8bba90, a_flag, a_set: GUESS(low)
 // CombatBehaviorThread, CombatBehaviorThread::controller, g_currentThread_tls_0x6a0, CombatBehaviorController, combatController, CombatController, blackboard, CombatBlackboard, flags, CombatBlackboardFlag, mask: from skyrim/ai/combat/CombatBehaviorAccessors.h, CombatBehaviorController.h and CombatBehaviorEnableBlackboardFlag.h, labelled there
-// Thread and controller declarations included from powerof3/CommonLibSSE are GPL-3.0.
 #pragma once
 
 #include "../../skyrim/ai/combat/CombatBehaviorAccessors.h"
