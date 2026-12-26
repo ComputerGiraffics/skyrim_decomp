@@ -5,7 +5,6 @@
 // 0x1198f50 Function1198f50
 // CI hash: 0x1198f50 ?Function1198f50@@YAXPEAUDateTime_1198f50@@_J@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142450000_d_o2.cpp:159
-// Adapted bodies: Function1198f50.
 // CrashLogger names 0x1198f50 png_convert_from_time_t; kept neutral Function1198f50 because this unit writes a compact UTC date-time layout adapted from the sibling file.
 #include "FreeFunction_1198f50.h"
 
