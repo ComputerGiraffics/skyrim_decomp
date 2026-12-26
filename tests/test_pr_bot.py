@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import check  # noqa: E402
 import pr_bot  # noqa: E402
+import pr_bot_service  # noqa: E402
+from verifier import runners  # noqa: E402
 import self_review  # noqa: E402
 
 LEGACY_LOGIN = next(iter(pr_bot.repo_slug.LEGACY_MAINTAINERS))
@@ -848,6 +851,46 @@ class ProcessTests(unittest.TestCase):
         warmed = len(bot.calls)
         bot.warm(pr)
         self.assertEqual(len(bot.calls), warmed)
+
+    def test_a_pr_whose_compiler_no_host_has_is_left_without_a_comment_or_a_fault(self):
+        bot = FakeBot(self.work)
+        recipe = 'reconstruction/recipes/msvc-14.00.50727-o1-gs.json'
+        (bot.tree / 'tools/verifier/pinned').mkdir(parents=True)
+        (bot.tree / 'reconstruction/recipes').mkdir(parents=True)
+        shutil.copy(ROOT / 'tools/verifier/pinned/14.00.50727.sha256', bot.tree / 'tools/verifier/pinned')
+        shutil.copy(ROOT / recipe, bot.tree / recipe)
+        shutil.copy(ROOT / 'tools/verifier/pinned.sha256', bot.tree / 'tools/verifier')
+        bot.base_text = lambda _head, _name: f'// Recipe: {recipe}\n'
+        state = pr_bot.State(self.work / 'state', 7, HEAD)
+        state.set('failure', {'signature': 'HostFailure: x', 'count': 3})
+        # What `pr_bot_service init` writes: a local host without the compiler, and the ci-hash host.
+        config = pr_bot_service.runners_template('win32')
+        with mock.patch.object(runners, 'load', lambda: runners.validate(config, '.')):
+            out = bot.process(PR)
+            saved = pr_bot.State(self.work / 'state', 7, HEAD)
+            self.assertTrue(pr_bot.awaits_toolchain(saved))
+        self.assertEqual(out['blocked'], 'no-toolchain')
+        self.assertIn('setup --toolchain vs2005 --accept-vs2005-license', out['error'])
+        self.assertIsNone(pr_bot.on_fault(saved))
+        for stage in ('mac', 'review'):
+            self.assertEqual(bot.seen(stage), [])
+        self.assertEqual(bot.seen('gh', 'pr', 'comment'), [])
+        config['hosts']['local']['toolchains'] = {'14.00.50727': '.local/toolchains/msvc-14.00.50727'}
+        with mock.patch.object(runners, 'load', lambda: runners.validate(config, '.')):
+            self.assertFalse(pr_bot.awaits_toolchain(saved))  # installed since
+            self.assertIsNone(bot.process(PR)['blocked'])
+
+    def test_a_compare_that_fails_for_a_missing_compiler_leaves_the_pr_too(self):
+        bot = FakeBot(self.work)
+        error = pr_bot.HostFailure('verifier host did not complete (exit 2, x): attempt: toolset 14.00.50727 not '
+                                   'installed: no configured runner host has a toolchain for compiler 14.00.50727 (x)')
+        with mock.patch.object(bot, '_process', side_effect=error):
+            with mock.patch.object(pr_bot, 'lacking_toolchains', lambda wanted: set(wanted)):
+                self.assertEqual(bot.process(PR)['blocked'], 'no-toolchain')
+            # a compiler this bot does have: the failure is a real one
+            with mock.patch.object(pr_bot, 'lacking_toolchains', lambda _wanted: set()):
+                with self.assertRaises(pr_bot.HostFailure):
+                    bot.process(PR)
 
     def test_a_cached_mac_verdict_whose_reports_are_not_in_this_slot_is_compared_again(self):
         bot = FakeBot(self.work)
