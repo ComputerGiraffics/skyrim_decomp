@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function38a300@Owner38a300@@QEAAXPEAVBGSBodyPartData@@@Z": {
+      "rva": 3711744,
+      "size": 564
+    },
+    "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z": {
+      "rva": 1989344,
+      "size": null
+    },
+    "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z": {
+      "rva": 1993984,
+      "size": null
+    },
+    "?LookupByID@TESForm@@SAPEAV1@I@Z": {
+      "rva": 1988704,
+      "size": null
+    },
+    "??_R0?AVBGSExplosion@@@8": {
+      "rva": 34454912,
+      "size": null
+    },
+    "??_R0?AVTESForm@@@8": {
+      "rva": 34454008,
+      "size": null
+    },
+    "__RTDynamicCast": {
+      "rva": 22714330,
+      "size": null
+    },
+    "??_R0?AVBGSDebris@@@8": {
+      "rva": 34470856,
+      "size": null
+    },
+    "??_R0?AVBGSImpactDataSet@@@8": {
+      "rva": 34454792,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function38a300@Owner38a300@@QEAAXPEAVBGSBodyPartData@@@Z",
+        "rva": "0x38a300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
+        "rva": "0x1e5ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
+        "rva": "0x1e6d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LookupByID@TESForm@@SAPEAV1@I@Z",
+        "rva": "0x1e5860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVBGSExplosion@@@8",
+        "rva": "0x20dbd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESForm@@@8",
+        "rva": "0x20db9f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__RTDynamicCast",
+        "rva": "0x15a97da",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVBGSDebris@@@8",
+        "rva": "0x20dfbc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVBGSImpactDataSet@@@8",
+        "rva": "0x20dbd08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

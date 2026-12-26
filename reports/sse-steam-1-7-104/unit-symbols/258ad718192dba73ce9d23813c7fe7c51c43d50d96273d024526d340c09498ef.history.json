@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/258ad718192dba73ce9d23813c7fe7c51c43d50d96273d024526d340c09498ef.json",
+  "versions": [
+    {
+      "sha256": "258ad718192dba73ce9d23813c7fe7c51c43d50d96273d024526d340c09498ef",
+      "base": null,
+      "added": [
+        "local-askt5qlp-cdofn2bw-h57cpmnv-2mtuyy4g-xe3hhq5u-nujunuo7-pzla",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?MemberArray@BGSFlatterNPCEvent@@1V?$BSTArray@VBGSStoryEventMember@@@@A",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?kId_18e5f80@@3QBDB",
+        "?kActorName_18410ac@@3QBDB",
+        "??0BGSStoryEventMember@@QEAA@W4DATA_TYPE@0@PEBD1@Z",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "?kFlatterEventId_18e65b4@@3QBDB",
+        "?kFlatterEventName_1862738@@3QBDB",
+        "?RegisterEvent_5330a0@@YAIPEAVBGSStoryEventManager@@PEBD1PEAV?$BSTArray@VBGSStoryEventMember@@@@_N@Z",
+        "?uiIndex@BGSFlatterNPCEvent@@1IA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

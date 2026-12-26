@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ff1f31f486a29ac3a1461da517543d6a3dbec25e76b653ba44ce73d213bcc11c.json",
+  "versions": [
+    {
+      "sha256": "ff1f31f486a29ac3a1461da517543d6a3dbec25e76b653ba44ce73d213bcc11c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetCatalogItemByExternalId13d95f0@@YA?AVObj13109a0@@_KAEBUCatalogItemQuery1442f70@@PEAVWalletResponseFactory@@@Z",
+        "?IsServiceReady_12fce70@@YA_NXZ",
+        "?FinishWithCode_13d86b0@@YA?AVObj13109a0@@_K$$QEAV?$ReleasingPtr@UWalletResponse@@@@@Z",
+        "?FindSession_13050d0@@YA?AV?$shared_ptr@VSession@@@std@@_K@Z",
+        "?g_noSession_3359f80@@3V?$shared_ptr@VSession@@@std@@A",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??0GetCatalogItemRequest_1442f70@@QEAA@V?$shared_ptr@VSession@@@std@@AEBUCatalogItemQuery1442f70@@_N$$QEAV?$ReleasingPtr@UWalletResponse@@@@@Z",
+        "?ReleaseRequest_13d7ef0@@YAXPEAX@Z",
+        "?GetWalletServiceRoot_12fc5f0@@YAPEAUWalletServiceRoot@@XZ",
+        "?Submit_13485b0@WalletRequestQueue@@QEAA?AVObj13109a0@@$$QEAV?$ReleasingPtr@VServiceRequestBase@@@@@Z",
+        "??1?$ReleasingPtr@UWalletResponse@@@@QEAA@XZ",
+        "??1?$shared_ptr@VSession@@@std@@QEAA@XZ",
+        "??1?$ReleasingPtr@VGetCatalogItemRequest_1442f70@@@@QEAA@XZ",
+        "??1?$ReleasingPtr@VServiceRequestBase@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

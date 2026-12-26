@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?SendCuratedContent12e6b60@@YA?AVObj13109a0@@_KAEAUCuratedSettings1369db0@@PEAVWalletResponseFactory@@@Z": {
+      "rva": 19819360,
+      "size": 672
+    },
+    "?IsServiceReady_12fce70@@YA_NXZ": {
+      "rva": 19910256,
+      "size": null
+    },
+    "?FinishWithCode_12db050@@YA?AVObj13109a0@@_K$$QEAV?$ReleasingPtr@UWalletResponse@@@@@Z": {
+      "rva": 19771472,
+      "size": null
+    },
+    "?FindSession_13050d0@@YA?AV?$shared_ptr@VSession@@@std@@_K@Z": {
+      "rva": 19943632,
+      "size": null
+    },
+    "?Function1305bc0@@YA_NV?$shared_ptr@X@std@@@Z": {
+      "rva": 19946432,
+      "size": null
+    },
+    "??0CheckedList12e9ed0@@QEAA@AEBU0@@Z": {
+      "rva": 19316320,
+      "size": null
+    },
+    "?CheckList_12e9ed0@@YA_KUCheckedList12e9ed0@@@Z": {
+      "rva": 19832528,
+      "size": null
+    },
+    "?gGlobalAllocFn@@3P6APEAX_K@ZEA": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??0SendCuratedContentRequest_1369db0@@QEAA@V?$shared_ptr@VSession@@@std@@AEBUCuratedSettings1369db0@@$$QEAV?$ReleasingPtr@UWalletResponse@@@@@Z": {
+      "rva": 20356528,
+      "size": null
+    },
+    "?ReleaseRequest_12d7840@@YAXPEAX@Z": {
+      "rva": 19757120,
+      "size": null
+    },
+    "?GetWalletServiceRoot_12fc5f0@@YAPEAUWalletServiceRoot@@XZ": {
+      "rva": 19908080,
+      "size": null
+    },
+    "?Submit_13485b0@WalletRequestQueue@@QEAA?AVObj13109a0@@$$QEAV?$ReleasingPtr@VServiceRequestBase@@@@@Z": {
+      "rva": 20219312,
+      "size": null
+    },
+    "??1?$ReleasingPtr@UWalletResponse@@@@QEAA@XZ": {
+      "rva": 19777600,
+      "size": null
+    },
+    "??1?$shared_ptr@VSession@@@std@@QEAA@XZ": {
+      "rva": 19461920,
+      "size": null
+    },
+    "??1?$ReleasingPtr@VSendCuratedContentRequest_1369db0@@@@QEAA@XZ": {
+      "rva": 19780928,
+      "size": null
+    },
+    "??1?$ReleasingPtr@VServiceRequestBase@@@@QEAA@XZ": {
+      "rva": 19778176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendCuratedContent12e6b60@@YA?AVObj13109a0@@_KAEAUCuratedSettings1369db0@@PEAVWalletResponseFactory@@@Z",
+        "rva": "0x12e6b60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsServiceReady_12fce70@@YA_NXZ",
+        "rva": "0x12fce70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FinishWithCode_12db050@@YA?AVObj13109a0@@_K$$QEAV?$ReleasingPtr@UWalletResponse@@@@@Z",
+        "rva": "0x12db050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindSession_13050d0@@YA?AV?$shared_ptr@VSession@@@std@@_K@Z",
+        "rva": "0x13050d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1305bc0@@YA_NV?$shared_ptr@X@std@@@Z",
+        "rva": "0x1305bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CheckedList12e9ed0@@QEAA@AEBU0@@Z",
+        "rva": "0x126be60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckList_12e9ed0@@YA_KUCheckedList12e9ed0@@@Z",
+        "rva": "0x12e9ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SendCuratedContentRequest_1369db0@@QEAA@V?$shared_ptr@VSession@@@std@@AEBUCuratedSettings1369db0@@$$QEAV?$ReleasingPtr@UWalletResponse@@@@@Z",
+        "rva": "0x1369db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseRequest_12d7840@@YAXPEAX@Z",
+        "rva": "0x12d7840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWalletServiceRoot_12fc5f0@@YAPEAUWalletServiceRoot@@XZ",
+        "rva": "0x12fc5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Submit_13485b0@WalletRequestQueue@@QEAA?AVObj13109a0@@$$QEAV?$ReleasingPtr@VServiceRequestBase@@@@@Z",
+        "rva": "0x13485b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ReleasingPtr@UWalletResponse@@@@QEAA@XZ",
+        "rva": "0x12dc840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$shared_ptr@VSession@@@std@@QEAA@XZ",
+        "rva": "0x128f720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ReleasingPtr@VSendCuratedContentRequest_1369db0@@@@QEAA@XZ",
+        "rva": "0x12dd540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ReleasingPtr@VServiceRequestBase@@@@QEAA@XZ",
+        "rva": "0x12dca80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
