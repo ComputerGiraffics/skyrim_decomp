@@ -5,14 +5,7 @@
 // ClearEightTables_39f970: GUESS(low)
 // ClearTable_39f970, FreeTableEntries_39f970, a_entries, a_table, a_destroy, remaining: GUESS(low); helpers of this file
 // entry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// g_table209a3b0: from bsscript/BSTScatterTableBase_1f3f0.h, labelled there
-// g_table209a4a0: from bsscript/BSTScatterTableBase_1f400.h, labelled there
-// g_table209a410: from bsscript/BSTScatterTableBase_1f410.h, labelled there
-// g_table209a380: from bsscript/BSTScatterTableBase_1f420.h, labelled there
-// g_table209a470: from bsscript/BSTScatterTableBase_1f430.h, labelled there
-// g_table209a4d0: from bsscript/BSTScatterTableBase_1f440.h, labelled there
-// g_table209a440: from bsscript/BSTScatterTableBase_1f450.h, labelled there
-// g_table209a3e0: from bsscript/BSTScatterTableBase_1f460.h, labelled there
+// g_table209a3b0, g_table209a4a0, g_table209a410, g_table209a380, g_table209a470, g_table209a4d0, g_table209a440, g_table209a3e0: from bsscript/BSTScatterTableBase_1f3f0.h, bsscript/BSTScatterTableBase_1f400.h, bsscript/BSTScatterTableBase_1f410.h, bsscript/BSTScatterTableBase_1f420.h, bsscript/BSTScatterTableBase_1f430.h, bsscript/BSTScatterTableBase_1f440.h, bsscript/BSTScatterTableBase_1f450.h, bsscript/BSTScatterTableBase_1f460.h, labelled there
 #pragma once
 
 #include "bsscript/BSTScatterTableBase_1f3f0.h"

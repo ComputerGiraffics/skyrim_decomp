@@ -5,12 +5,7 @@
 // BoxSphereTestIntersect: GUESS(low); named after NiSphereBV::SphereTriTestIntersect
 // box, sphere, segment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // offset, boxParam0, boxParam1, boxParam2, squaredDistance, relativeVelocity, segmentParam: GUESS(low)
-// NiBoxBV: from gamebryo/nimain/NiBoundingVolume_f3a140.h, labelled there
-// NiSphereBV: from gamebryo/nimain/NiSphereBV_f3c440.h, labelled there
-// a_time, NiBoundingVolume, a_box, a_boxVelocity, a_sphere, a_sphereVelocity, GetCenter, GetAxis, GetExtent, GetBox, NiSegment, m_kOrigin, m_kDirection, m_fRadius: from gamebryo/nimain/NiBoundingVolume_f3a140.h, labelled there
-// NiPoint3, Dot, g_pointOrigin331c458: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
-// NiSqrDistance, Compute: from gamebryo/nimain/NiSqrDistance_f44340.h, labelled there
-// GetSphere: from gamebryo/nimain/NiSphereBV_f3c440.h, labelled there
+// NiBoxBV, NiSphereBV, a_time, NiBoundingVolume, a_box, a_boxVelocity, a_sphere, a_sphereVelocity, GetCenter, GetAxis, GetExtent, GetBox, NiSegment, m_kOrigin, m_kDirection, m_fRadius, NiPoint3, Dot, g_pointOrigin331c458, NiSqrDistance, Compute, GetSphere: from gamebryo/nimain/NiBoundingVolume_f3a140.h, gamebryo/nimain/NiSphereBV_f3c440.h, gamebryo/nimain/NiPoint3_f23b90.h, gamebryo/nimain/NiSqrDistance_f44340.h, labelled there
 #pragma once
 
 // NiBoxBV declares NiBoxBV::BoxSphereTestIntersect.
