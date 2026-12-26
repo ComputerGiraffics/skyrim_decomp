@@ -2,7 +2,7 @@
 // Code origin: the filter follows the pinned image listing and the form of the two line of sight filters of BSNavmeshRaycast.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none; the filter is written from the pinned image listing
-// EDGE_EXTRA_INFO_TYPE::kPortal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kPortal, EDGE_EXTRA_INFO_TYPE::kPortal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PassedEdges11c2fa0, CrossingCallback11c2fa0, CanCross, AreDry, Agrees, DryLandFilter11c2fa0, start, neighbour, isLarge, passedEdges, callback, a_start, a_end, a_callback, a_from, a_to: GUESS(low)
 // BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, canTraverse, Cast, CheckPathingLineOfSightFilter, CombatNavmeshUtilities, EDGE_EXTRA_INFO_TYPE, FindMatchingEdgeFunctorUseHandles, from, info, matchEdge, navmesh, result, to, triangle, triangles, type: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
 // IsClosedToLargeCreatures, IsWater: from skyrim_shared/pathfinding/BSNavmeshRaycast_120c9e0.h, labelled there
