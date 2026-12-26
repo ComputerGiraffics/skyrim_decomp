@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function137b4a0@Owner137b4a0@@QEAA?AV?$shared_ptr@VRecord137a430@@@std@@PEAX@Z": {
+      "rva": 20427936,
+      "size": 237
+    },
+    "??0TimerScope_137b590@@QEAA@PEAUTimerTarget_137b590@@H_K@Z": {
+      "rva": 21019760,
+      "size": null
+    },
+    "??$allocate_shared@VRecord137a430@@U?$Allocator137a430@VRecord137a430@@@@AEAPEAUOwnerDerived137a430@@AEAPEAXAEAPEAXAEAPEAX@std@@YA?AV?$shared_ptr@VRecord137a430@@@0@AEBU?$Allocator137a430@VRecord137a430@@@@AEAPEAUOwnerDerived137a430@@AEAPEAX22@Z": {
+      "rva": 20423728,
+      "size": null
+    },
+    "??1TimerScope_137b590@@QEAA@XZ": {
+      "rva": 21020032,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function137b4a0@Owner137b4a0@@QEAA?AV?$shared_ptr@VRecord137a430@@@std@@PEAX@Z",
+        "rva": "0x137b4a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TimerScope_137b590@@QEAA@PEAUTimerTarget_137b590@@H_K@Z",
+        "rva": "0x140bc70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$allocate_shared@VRecord137a430@@U?$Allocator137a430@VRecord137a430@@@@AEAPEAUOwnerDerived137a430@@AEAPEAXAEAPEAXAEAPEAX@std@@YA?AV?$shared_ptr@VRecord137a430@@@0@AEBU?$Allocator137a430@VRecord137a430@@@@AEAPEAUOwnerDerived137a430@@AEAPEAX22@Z",
+        "rva": "0x137a430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TimerScope_137b590@@QEAA@XZ",
+        "rva": "0x140bd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

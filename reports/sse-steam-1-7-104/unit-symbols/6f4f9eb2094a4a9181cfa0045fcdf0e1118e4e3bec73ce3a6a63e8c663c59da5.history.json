@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6f4f9eb2094a4a9181cfa0045fcdf0e1118e4e3bec73ce3a6a63e8c663c59da5.json",
+  "versions": [
+    {
+      "sha256": "6f4f9eb2094a4a9181cfa0045fcdf0e1118e4e3bec73ce3a6a63e8c663c59da5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__ImageBase",
+        "__std_terminate",
+        "?_CopyImage@DirectX@@YAHPEBX_KAEBUTexMetadata@1@IIPEBIAEBVScratchImage@1@@Z",
+        "?_LegacyExpandScanline@DirectX@@YA_NPEAX_KW4DXGI_FORMAT@@PEBX1W4TEXP_LEGACY_FORMAT@1@PEBII@Z",
+        "?_DetermineImageArray@DirectX@@YAXAEBUTexMetadata@1@IAEA_K1@Z",
+        "??_U@YAPEAX_K@Z",
+        "?_SetupImageArray@DirectX@@YA_NPEAE_KAEBUTexMetadata@1@IPEAUImage@1@1@Z",
+        "?Copy@CheckedCopy10243c0@@SAHPEAX_KPEBX1@Z",
+        "?_ExpandScanline@DirectX@@YA_NPEAX_KW4DXGI_FORMAT@@PEBX12I@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?_FindLegacyFormat@DirectX@@YA?AW4TEXP_LEGACY_FORMAT@1@I@Z",
+        "?_SwizzleScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z",
+        "?_CopyScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z",
+        "??1?$unique_ptr@$$BY0A@UImage@DirectX@@U?$default_delete@$$BY0A@UImage@DirectX@@@std@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

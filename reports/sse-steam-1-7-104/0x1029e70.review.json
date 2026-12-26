@@ -1,0 +1,21 @@
+{
+  "build_id": "sse-steam-1-7-104",
+  "code_section_sha256": "5d39275c5c69c5a5acd67510e3f87c4d49750b54b41579c3c983925ec616470c",
+  "escalation_category": "none",
+  "function_id": "sse-steam-1-7-104-0x1029e70",
+  "naming_findings": [],
+  "previous_code_section_sha256": null,
+  "previous_review_sha256": null,
+  "previous_source_digest": null,
+  "review_date": "2026-12-26",
+  "review_kind": "full",
+  "review_record_schema": 3,
+  "review_sha256": "101287f66ac9fc3b7b57328bcd01e431a29e96c68b74deeb431984ae49317267",
+  "review_task_id": "pr-bot-5447-85b47bef",
+  "reviewer_model": "gpt-6.1-terra",
+  "rva": 16948848,
+  "size": 340,
+  "source_digest": "a0f1df301607a7760792858a5a0967fb9ac17ab86c9ccc9fa54974df46016275",
+  "source_digest_method": "tu-sha256-v2",
+  "verdict": "approve"
+}

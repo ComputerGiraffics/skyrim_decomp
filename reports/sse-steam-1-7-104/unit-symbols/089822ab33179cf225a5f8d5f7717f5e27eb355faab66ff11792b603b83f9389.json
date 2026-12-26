@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?CaptureTexture@DirectX@@YAHPEAUID3D11Device@@PEAUID3D11DeviceContext@@PEAUID3D11Resource@@AEAVScratchImage@1@@Z": {
+      "rva": 16949200,
+      "size": 1567
+    },
+    "?Release@ScratchImage@DirectX@@QEAAXXZ": {
+      "rva": 16914528,
+      "size": null
+    },
+    "_GUID_037e866e_f56d_4357_a8af_9dabbe6e250e": {
+      "rva": 27748224,
+      "size": null
+    },
+    "?Initialize@ScratchImage@DirectX@@QEAAHAEBUTexMetadata@2@@Z": {
+      "rva": 16911200,
+      "size": null
+    },
+    "?_Capture@DirectX@@YAHPEAUID3D11DeviceContext@@PEAUID3D11Resource@@AEBUTexMetadata@1@AEBVScratchImage@1@@Z": {
+      "rva": 16951040,
+      "size": null
+    },
+    "_GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c": {
+      "rva": 27739016,
+      "size": null
+    },
+    "_GUID_f8fb5c27_c6b3_4f75_a4c8_439af2ef564c": {
+      "rva": 27748208,
+      "size": null
+    },
+    "??1?$ComPtr@UID3D11Texture1D@@@DirectX@@QEAA@XZ": {
+      "rva": 16950816,
+      "size": null
+    },
+    "??1?$ComPtr@UID3D11Texture2D@@@DirectX@@QEAA@XZ": {
+      "rva": 16950864,
+      "size": null
+    },
+    "??1?$ComPtr@UID3D11Texture3D@@@DirectX@@QEAA@XZ": {
+      "rva": 16950912,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CaptureTexture@DirectX@@YAHPEAUID3D11Device@@PEAUID3D11DeviceContext@@PEAUID3D11Resource@@AEAVScratchImage@1@@Z",
+        "rva": "0x1029fd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@ScratchImage@DirectX@@QEAAXXZ",
+        "rva": "0x1021860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_GUID_037e866e_f56d_4357_a8af_9dabbe6e250e",
+        "rva": "0x1a76780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Initialize@ScratchImage@DirectX@@QEAAHAEBUTexMetadata@2@@Z",
+        "rva": "0x1020b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Capture@DirectX@@YAHPEAUID3D11DeviceContext@@PEAUID3D11Resource@@AEBUTexMetadata@1@AEBVScratchImage@1@@Z",
+        "rva": "0x102a700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c",
+        "rva": "0x1a74388",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_GUID_f8fb5c27_c6b3_4f75_a4c8_439af2ef564c",
+        "rva": "0x1a76770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr@UID3D11Texture1D@@@DirectX@@QEAA@XZ",
+        "rva": "0x102a620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr@UID3D11Texture2D@@@DirectX@@QEAA@XZ",
+        "rva": "0x102a650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr@UID3D11Texture3D@@@DirectX@@QEAA@XZ",
+        "rva": "0x102a680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

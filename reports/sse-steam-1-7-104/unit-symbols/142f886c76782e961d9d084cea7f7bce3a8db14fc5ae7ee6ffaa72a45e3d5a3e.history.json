@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/142f886c76782e961d9d084cea7f7bce3a8db14fc5ae7ee6ffaa72a45e3d5a3e.json",
+  "versions": [
+    {
+      "sha256": "142f886c76782e961d9d084cea7f7bce3a8db14fc5ae7ee6ffaa72a45e3d5a3e",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "local-wigr77z3-ffnsnjcw-kwmlv3dt-3ydz5kxw-yk4ahkrq-tym3s3b7-j73q",
+        "?g_defaultSoundInfo3273990@@3VSoundInfo_e3ae0@@A",
+        "??1SoundInfo_e3ae0@@QEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}
