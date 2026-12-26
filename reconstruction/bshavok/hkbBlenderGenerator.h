@@ -2,7 +2,6 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbBlenderGenerator: EXE_RTTI; an RTTI base class name of the Havok behaviour nodes that derive from it
-// a_rhs: GUESS(low)
 // unk48, unk4C, unk50, unk54, unk58, unk5A, unk5C, unk70, unk80, unk90, unk98, unk9C: GUESS(low); named by offset, typed by the width its copy constructor stores
 // children, SetGenerator, SetBoneWeight, a_child, a_generator, a_bone, a_weight: GUESS(low); CrashLogger puts 0xb02510 under hkbBlenderGeneratorChild and 0xb02660 under hkbBoneWeightArray, both as Create, after the objects they make
 // The shared base of the Havok behaviour Clone units; what their copy constructors and the two methods below show.
@@ -16,9 +15,6 @@ class hkbBlenderGeneratorChild;
 class hkbBlenderGenerator : public hkbGenerator
 {
 public:
-    // Not reconstructed here.
-    hkbBlenderGenerator(const hkbBlenderGenerator& a_rhs);  // callee at 0xb01500, declared only
-
     // Replaces the generator of a child, and makes the child when there is none with that number.
     void SetGenerator(std::int32_t a_child, hkbGenerator* a_generator);  // compared: 0xb02510
 

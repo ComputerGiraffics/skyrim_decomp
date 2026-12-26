@@ -30,7 +30,8 @@ public:
     RefStartd3e480() : refCount(1) {}
     virtual ~RefStartd3e480();
 
-    std::int32_t refCount;  // 08
+    // volatile: the sibling declares the reference count volatile; guess: more than one thread takes and drops references
+    volatile std::int32_t refCount;  // 08
 };
 
 // guess: a loading task.
