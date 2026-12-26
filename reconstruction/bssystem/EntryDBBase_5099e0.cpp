@@ -1,6 +1,6 @@
 // Source exposure: mixed (the executable's run-time type information; community headers; the pinned image listing; the sibling parts of the included NiPointer.h).
 // Code origin: original reconstruction from the pinned image listing; the body is the one of 0x51ffe0 (reconstruction/bssystem/EntryDBBase_51ffe0.cpp) with another data type.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5099e0 BSResource::EntryDBBase<BGSBtoDB>::ReleaseEntry
 // CI hash: 0x5099e0 ?ReleaseEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@2@I@Z
 // Adapted bodies: ReleaseEntry repeats the body for 0x51ffe0 (reconstruction/bssystem/EntryDBBase_51ffe0.cpp) over another database.

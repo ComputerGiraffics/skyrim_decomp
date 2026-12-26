@@ -28,4 +28,5 @@ struct QueuedEntryManager32045f0
     std::uint8_t            unk000[0x1F8];  // 000
     QueuedEntryQueue32045f0 queue;          // 1F8
 };
+// The merged Object32045f0_bc5100.h and FreeFunction_152970.h have other views of this object.
 extern QueuedEntryManager32045f0* g_queuedEntryManager32045f0;  // data at 0x32045f0

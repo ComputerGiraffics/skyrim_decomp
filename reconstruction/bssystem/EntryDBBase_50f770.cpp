@@ -1,6 +1,6 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; through EntryDB_246390.h, the sources that header names).
 // Code origin: original reconstruction from the pinned image listing; the body is the one of 0x51ffe0 (reconstruction/bssystem/EntryDBBase_51ffe0.cpp) with another data type.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x50f770 BSResource::EntryDBBase<BGSBttDB>::ReleaseEntry
 // CI hash: 0x50f770 ?ReleaseEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BGSBttDB@@V?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVBGSDistantTreeBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBttDB@@V?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@@BSResource@@@2@I@Z
 // Adapted bodies: ReleaseEntry repeats the body for 0x51ffe0 (reconstruction/bssystem/EntryDBBase_51ffe0.cpp) over another database.

@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "AnimationFileManagerSingleton_be7300.h"
 
+// Nothing to clean up in the interface.
 inline IAnimationClipLoaderSingleton::~IAnimationClipLoaderSingleton() {}
 
 // Forgets the object that goes away.
@@ -44,6 +45,7 @@ inline AnimationFileManagerSingleton::AnimationHandle::~AnimationHandle()
     } while (!done);
 }
 
+// Gives the owned object back.
 inline AnimationFileManagerSingleton::OwnedObject_be7170::~OwnedObject_be7170()
 {
     Functionbebc80(static_cast<Recordbebc80*>(object));
@@ -59,11 +61,13 @@ inline BSTArray_be7170<AnimationFileManagerSingleton::QueuedAnimation>::~BSTArra
     }
 }
 
+// The array inside cleans up after itself.
 template <>
 inline ArrayHolder_be7170<AnimationFileManagerSingleton::QueuedAnimation>::~ArrayHolder_be7170()
 {
 }
 
+// Lets go of the queued animations and of the held entry, then forgets the instance.
 AnimationFileManagerSingleton::~AnimationFileManagerSingleton()
 {
 }

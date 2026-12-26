@@ -1,6 +1,6 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; through EntryDB_246390.h, the sources that header names).
 // Code origin: original reconstruction from the pinned image listing; the body is the one of 0x51ffe0 (reconstruction/bssystem/EntryDBBase_51ffe0.cpp) with another data type.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EntryDBBase, BGSDistantTreeBlock: EXE_RTTI STANDIN; the database templates are declared in EntryDB_246390.h
 // ArrayMemory50f770, ArraySize50f770, Array50f770, TableA50f770, TableB50f770, Free, data, size, groups, tableA, tableB, unk00, unk08, unk18, unk80: GUESS(low) STANDIN
 // Function50f110, Function50a8a0, g_tombstone20b3350, a_queues, a_entry, a_queue, a_data, ReleaseData: GUESS(low) STANDIN
@@ -42,13 +42,13 @@ static_assert(sizeof(Array50f770) == 0x18, "Array50f770 size");
 // The two hash tables of a block.
 struct TableA50f770
 {
-    ~TableA50f770();  // callee at 0x50d250
+    ~TableA50f770();  // callee at 0x50d250, matched in bsscript/Key50d250.cpp
 
     std::uint64_t unk00[6];  // 00
 };
 struct TableB50f770
 {
-    ~TableB50f770();  // callee at 0x50d310
+    ~TableB50f770();  // callee at 0x50d310, matched in bsscript/Key50d310.cpp
 
     std::uint64_t unk00[6];  // 00
 };

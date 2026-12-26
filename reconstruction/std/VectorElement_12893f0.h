@@ -22,7 +22,7 @@ struct Range_12893f0
     Range_128a250 range;  // 00
 };
 
-// The vector at 0x110; its destructor is a call in the listing.
+// The vector at 0x110; the merged StdElement1289160 defines its destructor.
 class Vector_12893f0
 {
 public:

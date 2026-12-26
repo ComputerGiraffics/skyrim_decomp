@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x14842d0 Function14842d0
 // CI hash: 0x14842d0 ?Function14842d0@@YAXPEAUOwner_14842d0@@@Z
-// Adapted bodies: the first half of Function14842d0, from Function12fc220 (unmapped/support/FreeFunction_12fc220.cpp).
+// Adapted bodies: the first half of Function14842d0, from Function12fc220 (unmapped/support/FreeFunction_12fc220.cpp); the second half does what Obj1484160::Slot03 does (unmapped/support/FreeFunction_1484160.cpp).
 // guard, cur, item, counter, count: GUESS(low)
 #include "FreeFunction_14842d0.h"
 
-// Moves the items on and finishes the round. When the owner is open and nothing else is, hands the waiting work to the queue.
+// Moves the items on and finishes the round. When the owner has stopped and nothing else is left, keeps its error and hands the waiting work to the queue.
 void Function14842d0(Owner_14842d0* owner)
 {
     {
@@ -31,7 +31,7 @@ void Function14842d0(Owner_14842d0* owner)
 
     owner->Finish();
 
-    if (!owner->isOpen) {
+    if (!owner->stopped) {
         return;
     }
     Counter_14842d0* const counter = owner->GetCounter();
@@ -39,8 +39,8 @@ void Function14842d0(Owner_14842d0* owner)
     if (counter->Count() + count != 0) {
         return;
     }
-    if (owner->isWaiting1250 && TaskTest_14842d0{ owner->task1240 }) {
-        owner->unk198 = owner->unk08;
+    if (owner->isWaiting1250 && owner->task1240.Get()) {
+        owner->unk198 = owner->error08;
         Push_12dd9e0(&owner->queue1238, Task_14842d0(static_cast<Task_14842d0&&>(owner->task1240)));
     }
 }

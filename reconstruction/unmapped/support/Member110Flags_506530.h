@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the walk follows Member110::ForEach5061d0 of reconstruction/unmapped/support/Member110_5061d0.cpp.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Member110Flags, ForEach506530, FlagVisitor506530, value, SetShaderFlag506530, kShaderFlag55, a_visitor: GUESS(low)
+// Member110Flags, ForEach506530, FlagVisitor506530, value, kShaderFlag55, a_visitor: GUESS(low)
 // BSShaderProperty, SetFlags, a_flag, a_set: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers of the class cannot be included beside BSInstanceTriShape.h
 // Member110, BlockEntry506030, MeshAt, HasFinishedEntry: from Member110_506030.h and Object31eeb80.h, labelled there
 #pragma once

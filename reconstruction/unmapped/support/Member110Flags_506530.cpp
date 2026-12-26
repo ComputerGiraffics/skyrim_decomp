@@ -29,6 +29,7 @@ void Member110Flags::ForEach506530(FlagVisitor506530& a_visitor)
         _InterlockedIncrement(&entry->state);
         QueuedTaskHandle51b280 handle;
         handle.entry = entry;
+        // the flag is looked up once for the whole block
         const bool& value = a_visitor.value;
         for (std::uint32_t child = 0; child < entry->block->rootNode->childCount; ++child) {
             const BSTriShape* shape = static_cast<const BSTriShape*>(MeshAt(entry->block, child)->AsGeometry());

@@ -7,6 +7,7 @@
 
 #include "FreeFunction_152970.h"
 
+// The merged Object32045f0_bc5100.h has another view of this object.
 extern QueueHost_152970* g_host32045f0;  // data at 0x32045f0
 
 class Obj546d20

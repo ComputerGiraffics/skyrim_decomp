@@ -6,8 +6,9 @@
 // AsMultiBoundNode: GUESS(low); named after the slot of NiObject in CommonLibSSE-NG
 // BSMultiBoundNode, BSMultiBound, BSMultiBoundShape, multiBound, data, BSMultiBoundShape::unk10: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial declarations, because the full NiNode headers cannot be included beside BSInstanceTriShape.h
 // BGSTerrainNode_519970, CheckNodeIntersectsViewFrustum2D: GUESS(low) STANDIN; declared as in BGSTerrainNode_519970.h, which names its sibling source
-// ShadowSceneNode, TestGeometryVisibility, g_shadowSceneNode: GUESS(low) STANDIN; the merged unit bsshader/ShadowSceneNode_Visibility.cpp defines the callee
-// Member110, BlockEntry506030, MeshAt, HasFinishedEntry: from Member110_506030.h and Object31eeb80.h, labelled there
+// ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PortalCullContext, TestGeometryVisibility, g_shadowSceneNode: GUESS(low) STANDIN; the merged unit bsshader/ShadowSceneNode_Visibility.cpp defines the callee, with CullGeometryView as the type of the object
+// Member110, BlockEntry506030, HasFinishedEntry: from Member110_506030.h and Object31eeb80.h, labelled there
 #pragma once
 
 #include "Member110_506030.h"

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the first half is the merged Function12fc220.
 // SPDX-License-Identifier: CC0-1.0
-// Function14842d0, Owner_14842d0, Counter_14842d0, Work_14842d0, Task_14842d0, TaskTest_14842d0, PrepareOwner_1382d40, Push_12dd9e0, FirstSlot, Finish, GetCounter, Count, VFunc0, VFunc1, VFunc2, VFunc3, VFunc4, VFunc5, VFunc6, task, unk08, unk10, isOpen, unk12, begin20, end28, unk30, count38, inline40, unk50, lockE0, unkE8, unk198, unk1A0, queue1238, task1240, isWaiting1250, owner, a_holder, a_task: GUESS(low)
+// Function14842d0, Owner_14842d0, Counter_14842d0, Work_14842d0, Task_14842d0, PrepareOwner_1382d40, Push_12dd9e0, FirstSlot, Finish, GetCounter, Count, VFunc0, VFunc1, VFunc2, VFunc3, VFunc4, VFunc5, VFunc6, error08, unk10, stopped, unk12, begin20, end28, unk30, count38, inline40, unk50, lockE0, unkE8, unk198, unk1A0, queue1238, task1240, isWaiting1250, owner, a_holder, a_task: GUESS(low)
 // Slot_12fc220, LockObj_12fc220, Item_12fc220, LockGuard_12fc220: from FreeFunction_12fc220.h, labelled there; Holder_12dd9e0: from FreeFunction_12dd9e0.h; UniquePtr: from UniquePtr.h
 #pragma once
 
@@ -11,7 +11,7 @@
 
 #include <atomic>
 
-// Tells how many things are still open.
+// Counts what is still running (guess).
 struct Counter_14842d0
 {
     virtual void VFunc0();
@@ -26,15 +26,8 @@ struct Counter_14842d0
 class Work_14842d0;
 using Task_14842d0 = bnet::UniquePtr<Work_14842d0>;
 
-// Says whether there is waiting work.
-struct TaskTest_14842d0
-{
-    explicit operator bool() const { return task.Get() != nullptr; }
-
-    const Task_14842d0& task;  // 00
-};
-
-// The same layout as Owner_12fc220 at the start, with work that waits until everything is closed.
+// The same layout as Owner_12fc220 at the start, with work that waits until the owner has stopped and nothing else is left.
+// error08 and stopped are named as in the merged FreeFunction_1484160.h, whose Slot03 ends in the same way.
 struct Owner_14842d0
 {
     virtual void VFunc0();
@@ -56,9 +49,9 @@ struct Owner_14842d0
         return &inline40;
     }
 
-    std::uint64_t     unk08;         // 0008
+    std::atomic<std::uint64_t> error08;  // 0008
     std::uint8_t      unk10;         // 0010
-    std::atomic<bool> isOpen;        // 0011
+    std::atomic<bool> stopped;        // 0011
     std::uint8_t      unk12[0xE];    // 0012
     Slot_12fc220*     begin20;       // 0020
     Slot_12fc220*     end28;         // 0028

@@ -72,6 +72,7 @@ struct FlagVisitor511fd0
     // Sets or clears the flag in the shader property of the mesh of the held entry's chunk.
     void operator()(const TerrainHandle511fd0& a_handle) const
     {
+        // as in the walk over the blocks of Member110Flags_506530.cpp, the flag is looked up before the property
         const bool&      flag = value;
         BGSTerrainChunk* chunk = a_handle.Chunk();
         if (chunk) {
