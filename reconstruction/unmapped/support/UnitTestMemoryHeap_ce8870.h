@@ -30,7 +30,7 @@ public:
     // Returns the adjacent block immediately following this block.
     HeapBlock_ce8870* GetNext()
     {
-        return reinterpret_cast<HeapBlock_ce8870*>(reinterpret_cast<char*>(this) + HEADER_SIZE + GetSize());
+        return reinterpret_cast<HeapBlock_ce8870*>(reinterpret_cast<char*>(this + 2) + GetSize());
     }
 
     std::uint64_t uiSize : 61;     // 00

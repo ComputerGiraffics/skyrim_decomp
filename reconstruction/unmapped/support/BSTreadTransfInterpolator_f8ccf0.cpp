@@ -5,6 +5,7 @@
 // 0xf8ccf0 BSTreadTransfInterpolator_f8ccf0::CopyMembers
 // CI hash: 0xf8ccf0 ?CopyMembers@BSTreadTransfInterpolator_f8ccf0@@QEAAXPEAV1@AEAVNiCloningProcess_f8ccf0@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c49f30.cpp:1
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:1 resembles operator delete (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "BSTreadTransfInterpolator_f8ccf0.h"
 
 // Copies tread link transforms, names, and lerp data into pkDest during cloning.

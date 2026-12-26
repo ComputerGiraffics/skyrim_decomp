@@ -1,7 +1,7 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// hkDataClassDict_c61960, isSuperClass, hkDataRefCounted_c61960, hkDataClassImpl_c61960, hkDataWorldDict_c61960, ObjectTracker_c61960, InternedString_c61960, InternedStringRefCounted_c61960, hkCachedHashMap_c61960, hkStringMapOperations_c61960, hkContainerHeapAllocator_c61960, strDup_c61960: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// hkDataClassDict_c61960, isSuperClass, hkDataRefCounted_c61960, hkDataClassImpl_c61960, hkDataWorldDict_c61960, ObjectTracker_c61960, InternedString_c61960, InternedStringRefCounted_c61960, hkCachedHashMap_c61960, hkStringMapOperations_c61960, hkContainerHeapAllocator_c61960, strDup_c61960, hkBool_c61960, hkBool: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // hkDataClassDict_c61960: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -61,7 +61,7 @@ public:
 
 struct ObjectTracker_c61960
 {
-    std::uint64_t pad[15];  // 00
+    std::uint64_t unk00[15];  // 00
     hkCachedHashMap_c61960<hkStringMapOperations_c61960, hkContainerHeapAllocator_c61960> m_interns;  // 78
 
     // Looks up or inserts a duplicated copy of sin in the intern table.
@@ -85,14 +85,14 @@ public:
     virtual ~hkDataWorldDict_c61960();
     virtual void a();
 
-    std::uint64_t pad;               // 08
+    std::uint64_t unk08;             // 08
     ObjectTracker_c61960* m_tracker; // 10
 };
 
 struct InternedStringRefCounted_c61960
 {
-    std::uint64_t pad[2];  // 00
-    const char* m_str;     // 10
+    std::uint64_t unk00[2];  // 00
+    const char* m_str;       // 10
 
     // Returns the stored C string pointer.
     const char* getString() const { return m_str; }
