@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; names through the included headers; the executable's run-time type information; the pinned image listing; declarations of unmapped/buffers/LockedSource_F063_3ccde0.h, unmapped/support/TutorialMenu_9878e0.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x9878e0 (reconstruction/unmapped/support/TutorialMenu_9878e0.cpp).
 // SPDX-License-Identifier: CC0-1.0
-// KinectMenu: EXE_RTTI
+// KinectMenu: EXE_RTTI STANDIN; declared again with its two bases, because the merged KinectMenu declarations (skyrim/interface/KinectMenu_5b8770.h and others) lack the members that building it uses; only those are declared
 // KinectSourceOwner, gKinectSourceOwner, unk00, source, value38, CreateMenu, kScaleMode, kMenuFlags, kDepthPriority, kMenuMemoryTag, gKinectMenuName, gKinectRootPath: GUESS(low)
 // KinectMenu::sub_14053BBA0: CRASHLOGGER_PDB(59818@2026.10.24)
 // Add, LockedSource_F063_3ccde0, p117_3ccde0: from unmapped/buffers/LockedSource_F063_3ccde0.h, labelled there
@@ -40,7 +40,7 @@ public:
         constexpr std::uint32_t kMenuFlags = 0x18800;
         constexpr std::uint8_t  kDepthPriority = 6;
 
-        if (g_tutorialScaleformMgr->LoadMovie(reinterpret_cast<TutorialMenu*>(this), movie10, gKinectMenuName, kScaleMode, 0.0f)) {
+        if (g_tutorialScaleformMgr->LoadMovie(this, movie10, gKinectMenuName, kScaleMode, 0.0f)) {
             movie10->GetVariable(&value38, gKinectRootPath);
         }
         flags1C = kMenuFlags;
