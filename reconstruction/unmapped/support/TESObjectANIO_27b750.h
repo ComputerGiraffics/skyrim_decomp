@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through unmapped/support/TESGlobal_3409a0.h and bsscript/BSTHashMap_14b0e40.h, sibling sources, FO4 PDB hints and the 2013 map)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectANIO, TESObjectANIO::Load, formEditorID, unloadEventName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// TESObjectANIO, TESObjectANIO::Load, formEditorID, unloadEventName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; skyrim_shared/forms/TESObjectANIO_27b620.h has this class over a TESForm without a Load slot, which cannot be included beside the one here
 // kEventNameSize: GUESS(low); the size the function reads
 // TESForm, TESModelTextureSwap, TESFile, a_mod: from unmapped/support/TESGlobal_3409a0.h, labelled there
 // NonNullString: from bsscript/BSTHashMap_14b0e40.h, labelled there

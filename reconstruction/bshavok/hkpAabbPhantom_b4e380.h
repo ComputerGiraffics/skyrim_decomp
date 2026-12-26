@@ -5,11 +5,13 @@
 // aabb, overlappingCollidables, orderDirty: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkAabb, min, max, a_class, a_collector, a_collidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // handle, a_aabb, a_collisionFilterInfo: GUESS(low)
+// operator new, a_size: from hkpSimpleShapePhantom_b62740.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "FreeFunction_b4de90.h"
 #include "hkpSimpleShapePhantom_b62b90.h"
 
 // A box between two corners. hkAabb_b6fdb0.h has it with another declaration of hkVector4 than the base class of this phantom.
@@ -26,6 +28,8 @@ class hkpAabbPhantom : public hkpPhantom
 public:
     hkpAabbPhantom(const hkAabb& a_aabb, std::uint32_t a_collisionFilterInfo);  // compared: 0xb4e380
     ~hkpAabbPhantom() override;                                                 // 00
+
+    static void* operator new(std::size_t a_size) { return AllocateHavokObject(a_size); }
 
     void           CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;  // 02
     hkMotionState* GetMotionState() override;                                                                         // 05
