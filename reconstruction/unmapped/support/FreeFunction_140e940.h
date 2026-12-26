@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function140e940, a_root, a_path, a_out: GUESS(low)
 // FixedVector: CRASHLOGGER_PDB(59818@2026.10.24)
-// child, item, node, result: GUESS(low) STANDIN; placeholder names
+// child, node, result: GUESS(low) STANDIN; placeholder names
 // ConfigNode, FindNode_13e6be0, childCount, children, clear, push_back, reserve: from unmapped/support/FixedVector_139e5c0.h, labelled there
 // 2: OBSERVED; the last argument the image passes to FindNode_13e6be0; its meaning is not known
 #pragma once
