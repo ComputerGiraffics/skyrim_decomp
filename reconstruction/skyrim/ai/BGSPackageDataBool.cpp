@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image and community declarations.
-// Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image).
+// Source exposure: mixed (names and declarations from community headers; CrashLogger PDB names; the listing of the pinned image).
 // Adapted bodies: none
+// Projectile::GetFaceGenAnimationData: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger's name for Assign, not used here
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x44d7e0 BGSPackageDataBool::Assign
 // CI hash: 0x44d7e0 ?Assign@BGSPackageDataBool@@UEAAXPEAVIPackageData@@@Z
@@ -43,8 +43,6 @@ void BGSPackageDataBool::LoadPackage(TESFile* a_mod)
 }
 
 // RVA 0x44d7e0, 87 bytes
-// CRASHLOGGER_PDB(59818@2026.10.24) calls this Projectile::GetFaceGenAnimationData. That name is not used: the cast in the
-// body is to BGSPackageDataBool.
 // Copies bit 1 from a_other when dynamic_cast confirms it is a BGSPackageDataBool.
 void BGSPackageDataBool::Assign(IPackageData* a_other)
 {
