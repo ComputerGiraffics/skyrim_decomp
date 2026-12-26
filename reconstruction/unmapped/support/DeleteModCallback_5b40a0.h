@@ -2,15 +2,12 @@
 // Code origin: partly adapted from that unit, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DeleteModCallback_5b40a0: GUESS(low) STANDIN
-// a_entry, entry, a_memory, a_size, g_bodyText20ae828, ConfirmDelete_5b40a0, data: GUESS(low)
+// a_entry, entry, g_bodyText20ae828, ConfirmDelete_5b40a0, data: GUESS(low)
 // GFxValue, MessageCallback_5b5470, MessageBoxData_5b5470, QueueMessageBox_5b5470, g_buttonA_5b5470, g_buttonB_5b5470, bodyText, buttons, callback, unk38, unk48, Add: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_5b5470.h"
 #include "../../bsscaleform/GFxValue.h"
-
-#include <cstddef>
-#include <new>
 
 // guess: runs when the user confirms that a mod is to be deleted. It keeps the menu entry of the mod.
 class DeleteModCallback_5b40a0 : public MessageCallback_5b5470
@@ -18,9 +15,6 @@ class DeleteModCallback_5b40a0 : public MessageCallback_5b5470
 public:
     explicit DeleteModCallback_5b40a0(const GFxValue& a_entry) : entry(a_entry) {}
     ~DeleteModCallback_5b40a0() override;  // 00
-
-    // The merged base class has one that keeps the memory.
-    static void operator delete(void* a_memory, std::size_t a_size) { ::operator delete(a_memory, a_size); }
 
     GFxValue entry;  // 10
 };

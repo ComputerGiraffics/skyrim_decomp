@@ -12,7 +12,7 @@
 #include <cstdint>
 #include <utility>
 
-// What becomes of a finished reply.
+// guess: a finished reply.
 class Reply_1466070;
 
 // guess: takes the finished reply. A partial view.

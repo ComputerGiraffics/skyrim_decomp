@@ -8,6 +8,11 @@
 
 #include <vector>
 
+namespace
+{
+constexpr std::uint32_t kCollectionEvent = 0x3B;  // guess: the kind of the listeners for a collection
+}
+
 // Tells the listeners of a kind about one item.
 template <class T>
 static inline void NotifyListeners(std::uint32_t a_kind, T& a_item, std::uint32_t a_result)
@@ -24,6 +29,6 @@ void CollectionOwner_590510::Show(Target_590510* a_target)
     CollectionInfo info(PathText(path.Get()));
     if (info.Load()) {
         ShowCollection_58bd60(a_target, info);
-        NotifyListeners(0x3B, info, 0);
+        NotifyListeners(kCollectionEvent, info, 0);
     }
 }

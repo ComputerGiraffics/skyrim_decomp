@@ -77,7 +77,7 @@ public:
     char* text;  // 00
 };
 
-// The BSPlatform::BSLegalDocument of BSLegalDocument_125c280 with the copy constructor.
+// The BSPlatform::BSLegalDocument of BSLegalDocument_125c280 with the copy constructor and the assignment.
 class LegalDocument_125c3c0
 {
 public:

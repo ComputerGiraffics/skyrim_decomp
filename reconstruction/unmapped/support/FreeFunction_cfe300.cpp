@@ -27,7 +27,7 @@ int CompareNoCase_cfe300(const char* a_left, const char* a_right, std::size_t a_
             a = ToLower(*a_left++);
             b = ToLower(*a_right++);
         } while (--a_leftLength && a && a == b && *a_right);
-        // NOTE: the original also reads the character behind the null when both texts end together
+        // NOTE: a quirk of the original: when a_leftLength also counts the null of the left text, the character behind the null of the right one is read
         if (a == b && (a_leftLength || *a_right)) {
             return static_cast<int>(leftLength - std::strlen(right));
         }

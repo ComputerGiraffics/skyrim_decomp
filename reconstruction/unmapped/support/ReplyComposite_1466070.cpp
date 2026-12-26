@@ -12,6 +12,7 @@ void ReplyComposite_1466070::Slot03()
     SequentialComposite130a960<SingleBuffer130a960>::Slot03();
     if (isFinished && reply.object) {
         lastError = error;
+        // The reply leaves its member before the call.
         sink.Take_12dd9e0(bnet::UniquePtr<Reply_1466070>(std::move(reply)));
     }
 }

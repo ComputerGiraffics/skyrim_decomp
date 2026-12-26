@@ -7,6 +7,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <new>
 
 #include <intrin.h>
 
@@ -57,7 +58,7 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    static void operator delete(void*) {}
+    static void operator delete(void* a_memory, std::size_t a_size) { ::operator delete(a_memory, a_size); }
 };
 static_assert(offsetof(MessageCallback_5b5470, refCount) == 0x08, "refCount offset");
 static_assert(sizeof(MessageCallback_5b5470) == 0x10, "MessageCallback_5b5470 size");

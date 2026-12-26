@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Event_d8be70, EditTextCharacter_d8be70: GUESS(low) STANDIN
-// kIsHandlerShift, AddToList_d310b0, a_event, RemoveFromList_d36b00, IsInList, WantsList, root, kit, UpdateList, isInList: GUESS(low)
+// kIsInListShift, AddToList_d310b0, a_event, RemoveFromList_d36b00, IsInList, WantsList, root, kit, UpdateList, isInList: GUESS(low)
 // GFxEditTextCharacter, GFxMovieRoot, Scaleform, GFx, Text, EditorKit, FlagsAllow, HasUnk4000, unk138, unk18, OwningRoot, characterFlags, kUnk00000001, document, editorKit, IsUnk0001Clear, HasUnk0020, Functiond4b5c0: from the included headers, labelled there
 #pragma once
 
@@ -16,13 +16,13 @@ class Event_d8be70;
 class EditTextCharacter_d8be70 : public GFxEditTextCharacter
 {
 public:
-    static constexpr std::uint32_t kIsHandlerShift = 19;
+    static constexpr std::uint32_t kIsInListShift = 19;
 
     // guess: the place among the characters that take part in the frame.
     void AddToList_d310b0(Event_d8be70* a_event);       // callee at 0xd310b0
     void RemoveFromList_d36b00(Event_d8be70* a_event);  // callee at 0xd36b00
 
-    bool IsInList() const { return ((characterFlags >> kIsHandlerShift) & 1) != 0; }
+    bool IsInList() const { return ((characterFlags >> kIsInListShift) & 1) != 0; }
 
     // Tells whether the field wants to be in the list.
     bool WantsList()

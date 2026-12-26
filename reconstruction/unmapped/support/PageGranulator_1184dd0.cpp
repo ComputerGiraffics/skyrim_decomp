@@ -21,6 +21,6 @@ PageGranulator_1184dd0::PageGranulator_1184dd0(PageSource_1184dd0* a_source, std
     pageSize = source->GetPageSize();
     pageShift = Scaleform::UpperBit(pageSize);
     granularity = (granularity + pageSize - 1) & ~(pageSize - 1);
-    // NOTE: a quirk of the original: these three have the same values already
+    // NOTE: original quirk: these three have the same values already
     Reset();
 }

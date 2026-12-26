@@ -1,8 +1,10 @@
-// Source exposure: mixed (this project's unit for 0xde9dd0; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
-// CountedObject_deb6d0, CountedValue_deb6d0, NodeRef_deb6d0, SetView_deb6d0, HashSetter_deb6d0: GUESS(low) STANDIN
-// AddRef, Release, a_other, object, a_first, a_second, first, second, Base, NodeRef, Set, a_key, a_value, hash, added, index, node, value, Add, a_owner, a_node, a_hash: GUESS(low)
+// Source exposure: mixed (community headers; this project's unit for 0xde9dd0; the pinned image listing).
+// Code origin: the body of Set is adapted from the community headers named in the .cpp and checked against the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// CountedObject_deb6d0, CountedValue_deb6d0, SetView_deb6d0, HashSetter_deb6d0: GUESS(low) STANDIN
+// NodeRef_deb6d0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GHashNode::NodeRef there
+// first, second, a_first, a_second, NodeRef, Set, Add, a_memAddr, a_key, a_value, index, hash: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in GHash, GHashNode and GHashSetBase there
+// AddRef, Release, a_other, object, Base, added, node, value, a_node, a_hash: GUESS(low)
 // GHashNode, GFixedSizeHash, GHashSetBase_de9b70, UPInt, SPInt, FindIndexCore, GetEntry, Entry, table, sizeMask: from the included headers, labelled there
 #pragma once
 
@@ -18,7 +20,7 @@ public:
     void Release();  // callee at 0xcf3250
 };
 
-// Holds one user of a counted object.
+// Holds one user of a counted object. A partial view: only the assignment is declared.
 struct CountedValue_deb6d0
 {
     // The new object gets its user before the old one loses its own.
@@ -47,7 +49,7 @@ struct NodeRef_deb6d0
     const U& second;  // 08
 };
 
-// The set of the merged header with the function that puts something in.
+// The set of the merged header with the function that puts something in, as GHashSetBase::Set has it.
 template <class C, class U>
 class SetView_deb6d0 : public GHashSetBase_de9b70<GHashNode<C, U>, GFixedSizeHash<C>>
 {
@@ -73,7 +75,7 @@ public:
         }
     }
 
-    void Add(const void* a_owner, const NodeRef& a_node, UPInt a_hash);  // callee at 0xde6a70
+    void Add(const void* a_memAddr, const NodeRef& a_node, UPInt a_hash);  // callee at 0xde6a70
 };
 
 // A map from pairs of 32-bit numbers, as the merged Map_de9b70, with the function that stores a value.

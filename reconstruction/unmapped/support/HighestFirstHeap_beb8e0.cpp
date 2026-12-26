@@ -6,6 +6,8 @@
 // 0xbeb8e0 HighestFirstHeap_beb8e0::SiftUp
 #include "HighestFirstHeap_beb8e0.h"
 
+#include <string.h>
+
 // Moves the item up while its parent belongs below it; returns its new index.
 std::uint32_t HighestFirstHeap_beb8e0::SiftUp(std::uint32_t a_index)
 {

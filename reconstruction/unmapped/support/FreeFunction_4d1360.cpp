@@ -22,8 +22,9 @@ void RemoveObstacle_4d1360(const void*, const CollisionHolder_4d1360* a_holder)
         NiPointer<BSNavmeshObstacleData> obstacle;
         if (const auto* const entry = manager->ColObjToObstacleMap.Find(key)) {
             obstacle = entry->second;
-            if (TESObjectREFR* const reference = g_pathing31df208->Function4db7d0(obstacle->referenceObstacles->formID)) {
-                manager->RemoveObstacleForReference(reference);
+            if (TESForm* const form = g_pathing31df208->Function4db7d0(obstacle->referenceObstacles->formID)) {
+                // The form is a placed object; both classes are only named here, so this cannot be a static_cast.
+                manager->RemoveObstacleForReference(reinterpret_cast<TESObjectREFR*>(form));
             }
         }
     }

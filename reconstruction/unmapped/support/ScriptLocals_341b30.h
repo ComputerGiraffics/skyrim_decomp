@@ -17,7 +17,7 @@
 
 class TESForm;
 
-// What has happened to a script, each kind of action with the form that caused it.
+// guess: what has happened to a form, one flag for each kind of action.
 struct Action_341b30
 {
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
