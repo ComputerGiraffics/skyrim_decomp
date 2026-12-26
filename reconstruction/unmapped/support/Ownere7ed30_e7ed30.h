@@ -6,7 +6,7 @@
 // Range_e7ed30, Command_e7ed30: GUESS(low); the elements of the two block queues
 // Ownere7ed30, Ownere7ed30::Functione7ed30, Callee_e81b20, PushRange, PushCommand, unk00, a_offset, a_value, a_item: GUESS(low)
 // range, command: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// commands, ranges, start, count, offset, value, block: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// commands, ranges, start, count, offset, value, block: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function_e81210, Functione81210, unk00, size, data: from unmapped/support/Function_e81210.h, labelled there
 // Function_e813c0, Functione813c0: from unmapped/support/Function_e813c0.h, labelled there
 #pragma once

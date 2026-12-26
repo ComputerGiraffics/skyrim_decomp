@@ -12,8 +12,8 @@
 class hkbBlenderGenerator : public hkbGenerator
 {
 public:
-    // Havok is built without exceptions. Not reconstructed here.
-    hkbBlenderGenerator(const hkbBlenderGenerator& a_rhs) noexcept;  // callee at 0xb01500, declared only
+    // Not reconstructed here.
+    hkbBlenderGenerator(const hkbBlenderGenerator& a_rhs);  // callee at 0xb01500, declared only
 
     std::uint32_t unk48;  // 48
     std::uint32_t unk4C;  // 4C

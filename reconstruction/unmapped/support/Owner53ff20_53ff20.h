@@ -5,7 +5,7 @@
 // Adapted bodies: Owner53ff20::Function53ff20, from src/f4staging/f4blk_141610000_0_o2.cpp (0x1416106a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Owner53ff20, Entry53ff20, Function53ff20, unk00, unk06, unk08, a_out, unk0C, a_key: GUESS(low)
 // found, end, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// key, value: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// key, value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>

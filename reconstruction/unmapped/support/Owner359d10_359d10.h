@@ -6,7 +6,7 @@
 // SCRIPT_PARAMETER, TESFullName, GetFullName, MagicItemBase, SpellItem, TESObjectREFR, PlayerCharacter, Script, ParseParameters, apParameters, apRefObject, apContainer, apScript, apScriptLocals, auiOffset, bResult, pActor, pparamForm, iwhichHand, pSpell, pSpellName, pLog, pHand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk60: GUESS(low); guess: the parent cell of the reference
 // apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
-// afReturnValue: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// afReturnValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner359d10, Function359d10, ScriptData, ScriptLocals, unk20, Unk_01 to Unk_04, kFormType3E, kLastHand, AsType3E, g_player3230778, g_31dfb70, g_emptyText17f95a0, g_text1b54478, g_text1b54480, g_format183e398, Script_tls_0x600: GUESS(low)
 // GetReferenceName: GUESS(low); as repository unit 0x2f0b30 names it
 // TESForm, formType, TESObjectCELL, ConsoleLog, Function90f1b0, Actor_75d1d0, Form_75d1d0, EquipMgr_75d1d0, Function6dc560, g_equipMgr31a42f8: from the 3 headers of main that the exposure line names, labelled there

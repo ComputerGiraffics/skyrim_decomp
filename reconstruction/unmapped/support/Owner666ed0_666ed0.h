@@ -7,7 +7,7 @@
 // ActiveEffect, ActiveEffect::GetBaseObject, EffectSetting, MagicItem: from skyrim/magic/ActiveEffect_5bb090.h, labelled there
 // TESObjectREFR, TESObjectREFR::data, OBJ_REFR::location, NiPoint3, x, y, z, BSHandleRefObject::GetRefCount, BSPointerHandle, BSPointerHandle::native_handle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetHandle, kNullHandle: from bscore/BSPointerHandleManagerInterface.h, labelled there
 // SpawnData666ed0, Hazard666ed0, TESObjectREFR_666ed0, MagicTarget_666ed0, EffectSetting_666ed0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// SpawnData666ed0::InheritAndScale, Hazard666ed0::Spawn, GetTargetStatsObject, spActorCause, hHazard, GetMagnitude: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// SpawnData666ed0::InheritAndScale, Hazard666ed0::Spawn, GetTargetStatsObject, spActorCause, hHazard, GetMagnitude: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // parentCell, hazard, hazardScale, cell, impactNormal, forwardVector, actorCause, duration, radius, magnitude, mustSpawn, persistent, ignoreRadiusCheck: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // SpawnHazardEffect_666ed0::SpawnHazard, MakeHandle, g_pointOrigin331c458, BGSHazard, TESObjectCELL, ActorCause, HandleManager666ed0, Unk_00, Unk_01, flags, spell, target, kDualCastFlag, kRefCountMask, unk00, unk48, unk58, unk78, unk80, location, a_item, a_setting, a_dualCast, a_scale, a_data, a_ref, effect, pRef, pHazard, data, scale, dualCast, item, none, Owner666ed0: GUESS(low)
 #pragma once

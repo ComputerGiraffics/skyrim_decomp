@@ -6,7 +6,7 @@
 // Point_efefc0, Bound_efefc0: GUESS(low)
 // Ownerefefc0, Ownerefefc0::Functionefefc0, Dot, a_point, a_factor, a_maxTime, a_first, a_firstVelocity, a_second, a_secondVelocity, a_time, a_wantNormals, a_firstNormal, a_secondNormal: GUESS(low)
 // velocity, speedSquared, offset, distanceSquared, radii, radiusSquared, approach, travel, separation, discriminant, direction, displacement: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// x, y, z, center, radius: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// x, y, z, center, radius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Unk2b6540, Function2b6540, x, y, z: from unmapped/leaves/Unk2b6540_2b6540.h, labelled there
 #pragma once
 

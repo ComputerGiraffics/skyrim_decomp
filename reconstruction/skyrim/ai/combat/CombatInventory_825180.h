@@ -1,8 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; names from momusdigital/f4_decomp@ac7151ed).
 // Code origin: array loop adapted from its twin 0x65f910 (unmapped/support/Owner65f910_65f910.cpp); names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // CombatInventory, equippedItems, CombatEquipment, CombatEquippedItem, CombatEquippedItem::item, equipTime: CRASHLOGGER_PDB(59818@2026.10.24); offsets as in the PDB layout, where 0x198 lies in the timer behind the array
 // ClearEquippedItems, CombatEquipment::Clear, EquippedItemArray, EquippedItemArray::Clear, data, capacity, unk0C, size, unk000, unk148, unk190, unk198, unk00: GUESS(low)
+// CombatEquipment::GetItem, CombatInventory::CanEquip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiRefObject, NiRefObject::DecRefCount: from bsmain/Main_65c560.h, labelled there
 #pragma once
 
@@ -15,6 +16,8 @@ class CombatEquipment
 {
 public:
     void Clear();  // compared callee: 0x8235b0
+    // Not reconstructed here; guess: returns the item in the slots of the mask.
+    NiRefObject* GetItem(std::uint32_t a_slotMask) const;
 
     std::uint8_t unk00[0x30];  // 00
 };
@@ -65,6 +68,8 @@ class CombatInventory
 {
 public:
     void ClearEquippedItems();  // compared: 0x825180
+    // Not reconstructed here; guess: tests whether the item can go into the slot.
+    bool CanEquip(std::uint32_t a_slot, NiRefObject* a_item);
 
     std::uint8_t      unk000[0x148];  // 000
     CombatEquipment   unk148;         // 148

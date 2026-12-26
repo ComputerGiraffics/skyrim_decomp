@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_7_o2.cpp:512
 // Adapted bodies: BGSProcedureTreeRandom_48c4d0::Process, from src/f4staging/f4blk_140700000_7_o2.cpp (0x140707960) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // BGSProcedureTreeRandom_48c4d0: GUESS(low) STANDIN; partial view of BGSProcedureTreeRandom (skyrim/ai/BGSProcedureTreeRandom_45a010.h), a class the image's type information names, which lacks slot 04; only what the code uses is declared
-// Process, GetCurrentChildIndex, CreateExecState, GetSuccessCompletesPackage, CanProcess, SetChildState, CreateNewPermutation, InitFromForm, IsTrue, children, childState, index, flags, target, actorPackage, package, actor, size, data: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Process, GetCurrentChildIndex, CreateExecState, GetSuccessCompletesPackage, CanProcess, SetChildState, CreateNewPermutation, InitFromForm, IsTrue, children, childState, index, flags, target, actorPackage, package, actor, size, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // permutation, tryEachBeforeRepeating, reevaluate, process, params, execState, nodeDone, nodeSucceeded, successCompletesPackage: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // Item48c4d0, ExecState48c4d0, Context48c4d0, Params48c4d0, Actor48c4d0, Package48c4d0, Array48c4d0, Condition48c4d0, Callee48b140, Callee48c7b0, Callee48cfd0, Callee4a6710, Callee4a6e70, conditions, a_context, a_params, a_state, a_completes, a_child, a_item, a_form, a_check, a_index: GUESS(low)
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, unk00, unk08, unk14, unk20, unk29: GUESS(low); unidentified slots and members

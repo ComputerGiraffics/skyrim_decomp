@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141160000_d_o2.cpp:522
 // Adapted bodies: Function8bba90, from src/f4staging/f4blk_141160000_d_o2.cpp (0x14116d750) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Owner8bba90, Owner8bba90::Function8bba90, Thread8bba90, Controller8bba90, State8bba90, Holder8bba90, Item8bba90, flags, unk00, controller, state, holder: GUESS(low)
-// CombatBehaviorThread, g_currentThread_tls_0x6a0: GUESS(low); as repository unit 0x8728f0 names them
+// CombatBehaviorThread, g_currentThread_tls_0x6a0: from skyrim/ai/combat/CombatBehaviorAccessors.h, labelled there
 // a_item, a_set: GUESS(low)
 #pragma once
 

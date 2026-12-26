@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; unmapped/support/FreeFunction_824770.h, labelled there; skyrim/ai/combat/CombatBehaviorAccessors.h names the thread variable).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; unmapped/support/FreeFunction_824770.h, labelled there; skyrim/ai/combat/CombatBehaviorController_86eb80.h, skyrim/ai/combat/CombatInventory_825180.h and bsmain/Main_65c560.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141100000_5_o2.cpp:1565
@@ -11,11 +11,10 @@
 // be equipped, returns false unless changed is set, an item is held and Function824770 answers false.
 bool Owner88ccf0::Function88ccf0()
 {
-    Inventory88ccf0* inventory =
-        reinterpret_cast<Thread88ccf0*>(g_currentThread_tls_0x6a0)->controller->state->inventory;
-    Item88ccf0* found = inventory->equipment.GetItem(1u << slot);
-    if (found == item.object || !inventory->CanEquip(slot, found)) {
-        if (!changed || !item.object || Function824770(reinterpret_cast<Owner_824770*>(inventory), item.object)) {
+    CombatInventory* inventory = g_currentThread_tls_0x6a0->controller->combatController->combatInventory;
+    NiRefObject* found = inventory->unk148.GetItem(1u << slot);
+    if (found == item._ptr || !inventory->CanEquip(slot, found)) {
+        if (!changed || !item._ptr || Function824770(reinterpret_cast<Owner_824770*>(inventory), item._ptr)) {
             return false;
         }
     }

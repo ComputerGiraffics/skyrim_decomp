@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142920000_b_o2.cpp:343
 // Adapted bodies: Owner1598d40::DoEndianConvert, from src/f4staging/f4blk_142920000_b_o2.cpp (0x14292b620) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // ByteSwap32_1598d40, ByteSwap64_1598d40, StackTrace_1598d40, Owner1598d40, i: GUESS(low)
-// DoEndianConvert, uiMessageType, uiMessageSize, uiMessageFlags, uiMessageExtra, uiThreadID, uiAddress, uiAddressSpaceStart, StackTrace, uiDepth, uiFrames: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// DoEndianConvert, uiMessageType, uiMessageSize, uiMessageFlags, uiMessageExtra, uiThreadID, uiAddress, uiAddressSpaceStart, StackTrace, uiDepth, uiFrames: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // bytes: GUESS(low)
 #pragma once
 

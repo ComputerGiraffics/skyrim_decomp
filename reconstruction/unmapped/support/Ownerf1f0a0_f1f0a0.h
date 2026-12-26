@@ -12,7 +12,7 @@
 // NiGeometryData, CreateNormals, GetActiveVertexCount, MarkAsChanged, vertex, normal: from gamebryo/nimain/NiGeometryData_ef9cc0.h, labelled there
 // NiPoint3, x, y, z: from gamebryo/nimain/NiTransform_f09600.h, labelled there
 // NiTriShapeData_f1f0a0::CalculateNormals: GUESS(low); name chosen here, body adapted from the file named in the .cpp
-// Unk_2A, GetTriangleCount, unk68, triangles, a_vectors, a_count, a_stride, Functionf059e0, g_inverseSqrtTable331d980, ReciprocalLength, kNormalsChanged, a_value, Vector_f1f0a0, Difference, Cross, Add, a_left, a_right, a_result: GUESS(low)
+// Unk_2A, GetTriangleCount, unk68, triangles, a_vectors, a_count, a_stride, Functionf059e0, g_sqrtMantissaTable331d980, ReciprocalLength, kNormalsChanged, a_value, Vector_f1f0a0, Difference, Cross, Add, a_left, a_right, a_result: GUESS(low)
 // bits, reciprocal, exponent, result, triangle, count, vertices_, normals, edge, next, faceNormal, scale, i, a, b, c: GUESS(low)
 // Ownerf1f0a0: GUESS(low)
 #pragma once
@@ -24,9 +24,10 @@
 #include "gamebryo/nimain/NiTransform_f09600.h"
 
 // Declared only: a table of square-root mantissas, not yet defined in this repository.
-extern const std::uint32_t* g_inverseSqrtTable331d980;
+extern const std::uint32_t* g_sqrtMantissaTable331d980;
 
-// guess: one divided by the square root of the value, from the table; zero for zero.
+// guess: one divided by the square root of the value; zero for zero. The bit writes leave about the root itself in
+// a_value (half of its exponent, the mantissa from the table), and one divided by that is returned.
 inline float ReciprocalLength(float a_value)
 {
     std::uint32_t* bits = reinterpret_cast<std::uint32_t*>(&a_value);
@@ -44,7 +45,7 @@ inline float ReciprocalLength(float a_value)
             *bits |= 0x800000;
         }
         exponent >>= 1;
-        *bits = g_inverseSqrtTable331d980[*bits >> 16] | ((exponent + 127) << 23);
+        *bits = g_sqrtMantissaTable331d980[*bits >> 16] | ((exponent + 127) << 23);
         reciprocal = 1.0f / a_value;
     }
     return reciprocal;

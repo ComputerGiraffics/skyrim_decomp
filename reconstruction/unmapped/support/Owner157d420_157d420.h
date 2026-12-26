@@ -7,7 +7,7 @@
 // Owner157d420, ColorA_157d420, ParticleInfo_157d420, Targets_157d420, PSysData_157d420, Function157d420, Function157d790, g_rtti331f1f8: GUESS(low)
 // unk00, unk08, unk14, unk40, unk7E, unk98, age, lifeSpan, colors, particleCount, info, targets, a_time, a_data, a_wanted, type: GUESS(low)
 // color1, color2, color3, fadeInPercent, fadeOutPercent, color1End, color2Start, color2End, color3Start: GUESS(low)
-// r, g, b, a, data, dirty, IsKindOf: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// r, g, b, a, data, dirty, IsKindOf: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSShaderUtil, BSShaderUtil::SetMaterialAlpha, BSEffectShaderProperty: from gamebryo/nimain/BSFadeNode_1514840.h, labelled there
 // NiRTTI, NiRTTI::baseRTTI, NiObject, NiObject::GetRTTI: from gamebryo/nimain/BSDynamicTriShape_43b2e0.h, labelled there
 #pragma once

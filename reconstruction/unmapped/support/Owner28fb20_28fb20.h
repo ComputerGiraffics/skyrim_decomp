@@ -6,9 +6,10 @@
 // Calendar646040, GetHoursPassed: from unmapped/support/Calendar646040.h, labelled there
 // g_timer21a05d0: from unmapped/support/FreeFunction_3387c0.h, labelled there
 // TESObjectCELL, isCellReset: from skyrim_shared/world/TESObjectCELL_2c4080.h, labelled there
-// gDefaultEncounterZone, BGSEncounterZone, unk30: GUESS(low); main declares them under these names
+// gDefaultEncounterZone, BGSEncounterZone: from skyrim_shared/world/TESObjectCELL.h, labelled there
+// unk30: GUESS(low)
 // Owner28fb20, Function28fb20, Location28fb20, IsCleared, cleared, location, resetTime, lastReset, unk00, unk33, unk3C: GUESS(low)
-// flags, unk44: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// flags, unk44: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>

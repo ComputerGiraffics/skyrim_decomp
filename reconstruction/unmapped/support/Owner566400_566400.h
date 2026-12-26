@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_7_f2.cpp:9
 // Adapted bodies: Owner566400::Function566400, from src/f4staging/f4blk_1408c0000_7_f2.cpp (0x1408c72a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Owner566400, Point566400, Function566400, a_point, a_other, a_x, a_y, a_z, a_rhs, a_scale: GUESS(low)
-// x, y, z, origin, direction, lengthSquared, Length, Dot: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// x, y, z, origin, direction, lengthSquared, Length, Dot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cmath>

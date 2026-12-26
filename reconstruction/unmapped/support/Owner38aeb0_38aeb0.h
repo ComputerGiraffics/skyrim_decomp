@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140550000_d_o2.cpp:171
 // Adapted bodies: Owner38aeb0::Function38aeb0, from src/f4staging/f4blk_140550000_d_o2.cpp (0x14055d460) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// a, b, c, d, e, f: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// a, b, c, d, e, f: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner38aeb0, Owner38aeb0::Function38aeb0, unk00, unk38, unk98, unkB8, Type25f180, Type31e7a0, Callee25f180, Callee31e7a0, model, a_object: GUESS(low)
 // TESModel, TESModel::GetModel, TESModel::modelName, Unlockeb1380::Functioneb1380, Function25F240, BGSExplosion, BGSExplosion::Function261450: from skyrim_shared/forms/BGSExplosion_261450.h, labelled there
 // Here the model part is at 28 and the pointers are at 88, 90, A8, B0, D8 and E0; the sibling has 50, 88, 90, A0, A8, E8 and F0.

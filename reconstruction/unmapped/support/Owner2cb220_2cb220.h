@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_2_o2.cpp:1051
 // Adapted bodies: Owner2cb220::Function2cb220, from src/f4staging/f4blk_1403c0000_2_o2.cpp (0x1403c2cd0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // FlaggedData, FlaggedData::flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Owner2cb220::status, Owner2cb220::data, mask, set: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Owner2cb220::status, Owner2cb220::data, mask, set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner2cb220, Owner2cb220::Function2cb220, FlaggedData::unk00, FlaggedData::Change, Owner2cb220::unk00, Owner2cb220::unk41: GUESS(low)
 // The pointer is at 68 here and at 50 in the sibling.
 #pragma once

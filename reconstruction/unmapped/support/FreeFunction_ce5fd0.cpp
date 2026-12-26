@@ -14,7 +14,7 @@ void Functionce5fd0(Managerce5fd0* manager, void* a_unused1, void* a_unused2, Ha
     if (!handle)
         return;
 
-    std::uint8_t* data = handle->userData;
+    std::uint8_t* data = static_cast<std::uint8_t*>(handle->userData);
     Headerce5fd0* header = reinterpret_cast<Headerce5fd0*>(data - kHeaderSize);
     const std::uint32_t size = header->size & kSizeMask;
     const std::uint32_t units = static_cast<std::uint32_t>((static_cast<std::uint64_t>(size) + 7) / 8);
@@ -42,7 +42,7 @@ void Functionce5fd0(Managerce5fd0* manager, void* a_unused1, void* a_unused2, Ha
     Calleece5d20(manager);
 
     handle->marker = kFreeMarker;
-    handle->userData = reinterpret_cast<std::uint8_t*>(manager->pendingHead);
+    handle->userData = manager->pendingHead;
     manager->pendingHead = handle;
     manager->lastCounter = 0;
 }

@@ -22,7 +22,7 @@ class hkbPoseMatchingUtility;
 class hkbPoseMatchingGenerator : public hkbBlenderGenerator
 {
 public:
-    // noexcept: Havok is built without exceptions, so nothing is undone when the constructor runs.
+    // Havok is built without exceptions, so nothing is undone when the constructor runs.
     // Copies the generator: the settings, from worldFromModelRotation through mode, are taken over as one block and
     // the state of the matching starts afresh.
     hkbPoseMatchingGenerator(const hkbPoseMatchingGenerator& a_rhs) noexcept;

@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_3_o2.cpp:826
 // Adapted bodies: Owner2e3cb0::Function2e3cb0, from src/f4staging/f4blk_1403f0000_3_o2.cpp (0x1403f3b00) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// a_set, m_flags, m_formType: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// a_set, m_flags, m_formType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Owner2e3cb0, Owner2e3cb0::Function2e3cb0, unk00, unk14, kFormType3E, kFlag200, AsType3E, form: GUESS(low)
 // The form type tested is 3E here and 41 in the sibling.
 #pragma once
