@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSAnimNoteListener_f6a280, receivers: CRASHLOGGER_PDB(59818@2026.10.24); the image names the array's class for the receivers of BSAnimNoteListener
 // ReceiverArray_f6a280, ReceiverType_f6a280, RemoveEnd, count, AddHandler, key, handler, GetAt, Add, a_key, a_handler, a_size, a_index, a_entry: GUESS(low)
-// HandlerObject: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN; from gamebryo/nianimation/BSAnimNoteListener_f6a620.h, whose declarations come from that sibling
+// HandlerObject: GUESS(low) STANDIN; the stand-in name of gamebryo/nianimation/BSAnimNoteListener_f6a620.h, whose declarations come from a sibling decompilation
 // Arrayf6a790, Functionf6a790, base, size, elemCount: from unmapped/support/FreeFunction_f6a790.h, labelled there
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // item: GUESS(low)

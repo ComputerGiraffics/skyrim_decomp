@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through bshavok/hkMemoryAllocator_aa3a70.h and bshavok/hkMemorySystem_abfb00.h, CrashLogger PDB layouts and CommonLibSSE-NG declarations; the name hkQsTransform of bshavok/hkQsTransform.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through bshavok/hkMemoryAllocator_aa3a70.h and bshavok/hkMemorySystem_abfb00.h, CrashLogger PDB layouts and CommonLibSSE-NG declarations; the Havok type name hkQsTransform, only declared here).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkbCharacter_ad80f0: GUESS(low) STANDIN; partial view of hkbCharacter (unmapped/support/hkbCharacter_ad7c90.h), whose header cannot be included with hkMemoryAllocator_aa3a70.h: both define hkMemoryAllocator
