@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1293,
-      "matched_bytes": 189499
+      "verified_matches": 1335,
+      "matched_bytes": 197279
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -88,8 +88,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2822,
-      "matched_bytes": 647585
+      "verified_matches": 2863,
+      "matched_bytes": 655536
     },
     "david581": {
       "handle": "david581",
@@ -151,8 +151,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 762,
-      "matched_bytes": 99911
+      "verified_matches": 789,
+      "matched_bytes": 107990
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -313,8 +313,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4099,
-      "matched_bytes": 1123106
+      "verified_matches": 4100,
+      "matched_bytes": 1124026
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -340,8 +340,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 153,
-      "matched_bytes": 17796
+      "verified_matches": 156,
+      "matched_bytes": 18018
     },
     "staff-member": {
       "handle": "staff-member",
@@ -466,8 +466,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 41,
-      "matched_bytes": 1093
+      "verified_matches": 190,
+      "matched_bytes": 2695
     }
   }
 }

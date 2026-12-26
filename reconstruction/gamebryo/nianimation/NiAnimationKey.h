@@ -21,6 +21,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c2c070.cpp:87; NiAnimationKey::SetTime resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_e_f4.cpp:166; NiMemcpy resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_e_f4.cpp:198; NiFloatKey::SetValue resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// NiPoint3, NiQuaternion: from gamebryo/nimain/NiQuaternion.h, labelled there
+// stream, keys, count, key: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -318,6 +321,10 @@ public:
 
 protected:
     static NiAnimationKey* CreateArray(unsigned int count);
+    // Writes each NiEulerRotKey of the array in turn.
+    static void SaveToStream(NiStream& stream, NiAnimationKey* keys, unsigned int count);
+    // Writes the key count of each of the three angle tracks and, when a track has keys, its key type and its keys.
+    static void SaveBinary(NiStream& stream, NiAnimationKey* key);
 
     unsigned int m_uiNumKeys[3];
     KeyType m_eType[3];

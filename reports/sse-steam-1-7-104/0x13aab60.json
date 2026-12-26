@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "70b5c4ce59a14d53e589d975b49f3d3c6ccc879a963007d37999decf05eb1de7",
+        "object_sha256": "9e0cd92dc0d15d5805a6d8a11bb0538e945f9dff7c1cd7fcfe6795fe82f335a8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/unmapped/support/Allocator3356368.h",
@@ -50,7 +50,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "9f2ea300a6cbfafe831e1359749f6d8d8655f51f",
+    "base_sha": "e943b6e49946ad087e7842d97608e100e444b551",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -61,7 +61,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "a3f80bb73cd609ae0df0951c79a89f780a5e77ce",
+    "head_sha": "a5a94a2ada3052c90941375833af4905408ac281",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +74,10 @@
     "recipe_sha256": "0d6aa0c72602e066978398b5b7842a3b8c398c4aa5b8c0ebe18d3692b3c6927f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51946425966,
+    "run_id": 51992310519,
     "rva": "0x13aab60",
     "schema": 2,
-    "source_sha256": "206e59ad0269a1aa5b6ee6890c0974495ce110a84279f0bfd116973f3b7f6aa7",
+    "source_sha256": "49fd4b2945a06011e8f35f99ff4e49a88264a0b84fe87fa747ff666cdd4c6689",
     "status": "pass",
     "symbols": [
       "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VReplyText128b220@@VStatus12eea70@@@bnet@@@Z@detail@bnet_std@@UReplyHandler13aab60@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VReplyText128b220@@VStatus12eea70@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@VReplyText128b220@@VStatus12eea70@@@bnet@@@Z"
@@ -113,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "cea20d8e0d02a77430b6372dee0e3a0b7ef4225932081da70accb49cd9bfd83c",
           "code_sections": 2,
-          "object_sha256": "70b5c4ce59a14d53e589d975b49f3d3c6ccc879a963007d37999decf05eb1de7"
+          "object_sha256": "9e0cd92dc0d15d5805a6d8a11bb0538e945f9dff7c1cd7fcfe6795fe82f335a8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -201,7 +201,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/CallableBase_13aab60.cpp",
-          "source_revision": "206e59ad0269a1aa5b6ee6890c0974495ce110a84279f0bfd116973f3b7f6aa7"
+          "source_revision": "49fd4b2945a06011e8f35f99ff4e49a88264a0b84fe87fa747ff666cdd4c6689"
         },
         "symbol_map_sha256": "429adf90c469ceaa2d0c0b3138e76468a2ec7ad8438672a81b48fb5b5150359f",
         "target": {
@@ -214,7 +214,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/CallableBase_13aab60.cpp",
-    "digest": "206e59ad0269a1aa5b6ee6890c0974495ce110a84279f0bfd116973f3b7f6aa7",
+    "digest": "49fd4b2945a06011e8f35f99ff4e49a88264a0b84fe87fa747ff666cdd4c6689",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/unmapped/support/Allocator3356368.h",

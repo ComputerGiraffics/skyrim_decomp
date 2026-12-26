@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f0c73dcc7830309777967678df17c92c27ab9b85efc08c246d591e6b06183af1",
+        "object_sha256": "42309af5655e059ebc97bc18df0eb4b9f9b058f41f4a72d105d20f56def45ab6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/unmapped/support/AccountAgent.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "dcd528685be73d1e53797886ab1c91ec5d002706",
+    "base_sha": "e943b6e49946ad087e7842d97608e100e444b551",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "08ffd8bcc7ef9692028add703fd3d2094913ada0",
+    "head_sha": "a5a94a2ada3052c90941375833af4905408ac281",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51906308326,
+    "run_id": 51992310519,
     "rva": "0x12affa0",
     "schema": 2,
-    "source_sha256": "f4c0392d64a51011c71e87b675ca84e7743f42f9e6692945e65abd8ff3c6b4e3",
+    "source_sha256": "066cd0329a693977d83df1bd59f819ce10c0edeec3c74acff35f5b16e94b6659",
     "status": "pass",
     "symbols": [
       "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAUPayload12affa0@@@Z@detail@bnet_std@@UHandler12affa0@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAUPayload12affa0@@@Z@detail@bnet_std@@UEAAX$$QEAUPayload12affa0@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "0b3eb8166239f85b568f514aa667b80936950b69713ec15822be818295f88fbc",
           "code_sections": 2,
-          "object_sha256": "f0c73dcc7830309777967678df17c92c27ab9b85efc08c246d591e6b06183af1"
+          "object_sha256": "42309af5655e059ebc97bc18df0eb4b9f9b058f41f4a72d105d20f56def45ab6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_12affa0.cpp",
-          "source_revision": "f4c0392d64a51011c71e87b675ca84e7743f42f9e6692945e65abd8ff3c6b4e3"
+          "source_revision": "066cd0329a693977d83df1bd59f819ce10c0edeec3c74acff35f5b16e94b6659"
         },
         "symbol_map_sha256": "2fff8cef9f06cff93fb53cd63b462f71e14c717cab06336eddb574ea62e86d8a",
         "target": {
@@ -203,7 +203,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_12affa0.cpp",
-    "digest": "f4c0392d64a51011c71e87b675ca84e7743f42f9e6692945e65abd8ff3c6b4e3",
+    "digest": "066cd0329a693977d83df1bd59f819ce10c0edeec3c74acff35f5b16e94b6659",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/unmapped/support/AccountAgent.h",

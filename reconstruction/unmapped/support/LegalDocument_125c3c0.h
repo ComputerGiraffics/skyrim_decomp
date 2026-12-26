@@ -11,6 +11,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 // A text that is never null when it is copied.
 class LegalText_125c3c0
@@ -21,6 +22,12 @@ public:
         Set(a_other.text ? a_other.text : g_legalDocumentDefault, 0);
     }
     ~LegalText_125c3c0();  // callee at 0x10d6a0
+
+    LegalText_125c3c0& operator=(const LegalText_125c3c0& a_other)
+    {
+        Set(a_other.text ? a_other.text : g_legalDocumentDefault, 0);
+        return *this;
+    }
 
     bool Set(const char* a_text, std::uint32_t a_capacity);  // callee at 0x10d710
 
@@ -35,6 +42,19 @@ class OwnedText_125c3c0
 public:
     OwnedText_125c3c0() : text(nullptr) {}
     ~OwnedText_125c3c0() { Release(text); }
+
+    // Copies the other text; an empty one is not stored.
+    OwnedText_125c3c0& operator=(const OwnedText_125c3c0& a_other)
+    {
+        if (a_other.text && a_other.text[0]) {
+            const std::size_t size = std::strlen(a_other.text) + 1;
+            Reset(static_cast<char*>(MemoryManager::Instance().Allocate(size, 0, false)));
+            strcpy_s(text, size, a_other.text);
+        } else {
+            Reset(nullptr);
+        }
+        return *this;
+    }
 
     // Gives the old text back and keeps a_text.
     void Reset(char* a_text)
@@ -57,11 +77,12 @@ public:
     char* text;  // 00
 };
 
-// The BSPlatform::BSLegalDocument of BSLegalDocument_125c280 with the copy constructor.
+// The BSPlatform::BSLegalDocument of BSLegalDocument_125c280 with the copy constructor and the assignment.
 class LegalDocument_125c3c0
 {
 public:
-    LegalDocument_125c3c0(const LegalDocument_125c3c0& a_other);  // compared: 0x125c3c0
+    LegalDocument_125c3c0(const LegalDocument_125c3c0& a_other);             // compared: 0x125c3c0
+    LegalDocument_125c3c0& operator=(const LegalDocument_125c3c0& a_other);  // compared: 0x125c530
 
     std::int32_t      unk00;     // 00
     std::int32_t      unk04;     // 04
