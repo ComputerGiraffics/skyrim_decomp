@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; Fallout 4 PDB names; 2013 Skyrim map names; the pinned image listing; sibling symbol-file names; FNV, Fallout 3 and Fallout 4 sibling decompilations, resemblance lines only; the public Fallout 4 sibling decompilation, also through gamebryo/nimain/NiPoint3_f23b90.h).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community headers; CrashLogger PDB names; Fallout 4 PDB names; 2013 Skyrim map names; the pinned image listing; sibling symbol-file names; FNV, Fallout 3 and Fallout 4 sibling decompilations, in resemblance lines; the public Fallout 4 sibling decompilation through gamebryo/nimain/NiPoint3_f23b90.h).
+// Code origin: original reconstruction from the pinned image listing, except the NiPoint3 helpers named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatMathUtilities, CheckIntersection, CalculateSupport, Shape, LineSegment, Capsule, Cone, SweptShape: SYMBOLS(fo4-pdb)
 // QShape, QTranslation, QSegment, QStart, QEnd, QVector, QRadius, QRadius1, QRadius2: SYMBOLS(fo4-pdb)
