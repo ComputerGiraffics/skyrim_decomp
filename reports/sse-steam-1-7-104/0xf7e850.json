@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "bf7129316b08d145c306363398db20f6def53f2496b6dd4216b7accb1820e30e",
+        "object_sha256": "b3c43d1e9ccd7d8f2c901bc5e101aa0ca7a0f62d3299ab586ab7064cd7ca969e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/NiLightColorController_f7e850.cpp",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "bec85acc79514b38864c58f899946751854a1454",
+    "base_sha": "5f2f3c50df2b70df14fcb2d2261f2dfa470a715f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b56138f259e3dd631943485713c5bf46813233d8",
+    "head_sha": "dab6c06f1fd0fc589fa5344a4140727514e37ef7",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51880527577,
+    "run_id": 51956122727,
     "rva": "0xf7e850",
     "schema": 2,
-    "source_sha256": "5b79ca62235a5bb7c28e2e5e8346428e40637f65782950fb066f3fb7fbe01a2f",
+    "source_sha256": "14e01c394b11e53d4935c127a66ae56d9a8bd4a12d3838ff28c3150a320e92c6",
     "status": "pass",
     "symbols": [
       "?Update@NiLightColorController@@UEAAXAEBUNiUpdateData@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "e1a65d1b4d9c9d07b81f76492121ae86e3d6fa083f84daef07abcaa6978954ce",
           "code_sections": 1,
-          "object_sha256": "bf7129316b08d145c306363398db20f6def53f2496b6dd4216b7accb1820e30e"
+          "object_sha256": "b3c43d1e9ccd7d8f2c901bc5e101aa0ca7a0f62d3299ab586ab7064cd7ca969e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiLightColorController_f7e850.cpp",
-          "source_revision": "5b79ca62235a5bb7c28e2e5e8346428e40637f65782950fb066f3fb7fbe01a2f"
+          "source_revision": "14e01c394b11e53d4935c127a66ae56d9a8bd4a12d3838ff28c3150a320e92c6"
         },
         "symbol_map_sha256": "f81fe218749cf713ad71e5e10fcbc4f44c2e3c40fd61f7004540be22ab4cf167",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiLightColorController_f7e850.cpp",
-    "digest": "5b79ca62235a5bb7c28e2e5e8346428e40637f65782950fb066f3fb7fbe01a2f",
+    "digest": "14e01c394b11e53d4935c127a66ae56d9a8bd4a12d3838ff28c3150a320e92c6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/NiLightColorController_f7e850.cpp",

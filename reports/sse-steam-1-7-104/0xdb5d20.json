@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "effdbdd726af30182c9b2883e18c4df666c6a95bff61a3806d522430b86c470a",
+        "object_sha256": "d925d2617a9e129260cb361680443d39bc16548e9c7f1040b6b015fe7cef731a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASBooleanProto_db5d20.cpp",
@@ -39,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a6cc50fc263ebb1c8a2ab71e2f2388fa1d7d16ba",
+    "base_sha": "16045657a2a00740a6fa551d19a783410bd50e0a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "39b744d82a975336c5e73509ceeccd689d0857a8",
+    "head_sha": "f61b7a16681f69bf53cbc123eb95ab239ee76b1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "f4a76a2103a9753e9b2418aae04e838429c287ed34f2359ec7c69a3d8e1843ea",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51876253529,
+    "run_id": 51960277491,
     "rva": "0xdb5d20",
     "schema": 2,
-    "source_sha256": "18fb89bffd751f0240f25a0792b3c7fd6a80908c48d00d8c6f52cb3872e0b167",
+    "source_sha256": "e31890b955c223f52d9c33be1df7fc09a3493b25b3f4b57ae11c43812be0aa63",
     "status": "pass",
     "symbols": [
       "??0GASBooleanProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBVScriptFunctionHandle@@@Z"
@@ -95,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "7459b2bfa7476ba571ee25068aac0b0c8d8db25fb2b2b6447c519abd6e40bb2d",
           "code_sections": 1,
-          "object_sha256": "effdbdd726af30182c9b2883e18c4df666c6a95bff61a3806d522430b86c470a"
+          "object_sha256": "d925d2617a9e129260cb361680443d39bc16548e9c7f1040b6b015fe7cef731a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASBooleanProto_db5d20.cpp",
-          "source_revision": "18fb89bffd751f0240f25a0792b3c7fd6a80908c48d00d8c6f52cb3872e0b167"
+          "source_revision": "e31890b955c223f52d9c33be1df7fc09a3493b25b3f4b57ae11c43812be0aa63"
         },
         "symbol_map_sha256": "2e8616900cb5ac180d6df87fe86052f923ffabcaba2fce8435d5af9ee43a8ed4",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASBooleanProto_db5d20.cpp",
-    "digest": "18fb89bffd751f0240f25a0792b3c7fd6a80908c48d00d8c6f52cb3872e0b167",
+    "digest": "e31890b955c223f52d9c33be1df7fc09a3493b25b3f4b57ae11c43812be0aa63",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASBooleanProto_db5d20.cpp",

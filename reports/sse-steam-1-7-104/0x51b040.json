@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "18a45153f61c583b1d61dbad986f2244a1f9091ab2f0e89c52c7a352a7760543",
+        "object_sha256": "42dfd25c0f6478d68bf3e549fffa76fcbfd9902fc3efda16aadb1652e1eedbdc",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bssystem/EntryDB_246390.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/skyrim_shared/world/BGSQueuedObjectUpgrade_51b040.cpp",
           "reconstruction/skyrim_shared/world/BGSQueuedObjectUpgrade_51b040.h"
         ]
@@ -38,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ad311ec368538ca96b86012d25b6a0f997789c45",
+    "base_sha": "48f6552100c35665fae02e5ba0dd9feda2ba735d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "dec174d103526f3427485b1125260606c6eccff0",
+    "head_sha": "82c92299a7fef53ae5405a5a5292a7280971696b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51882613646,
+    "run_id": 51961125692,
     "rva": "0x51b040",
     "schema": 2,
-    "source_sha256": "5da009eca73f933d3235cd545375d54ed28505392acb566ad45ce12ea1b97985",
+    "source_sha256": "d21fe62464b9b3eb9ade4d4a20264e6a9b7ad6bd59d20fe4c279fac37158f840",
     "status": "pass",
     "symbols": [
       "?Perform@BGSQueuedObjectUpgrade@@UEAAXXZ"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "0d410a7a79d632f8e19e331fdeed936054132e0d8ecdc6f6b9eade4d415705f1",
           "code_sections": 1,
-          "object_sha256": "18a45153f61c583b1d61dbad986f2244a1f9091ab2f0e89c52c7a352a7760543"
+          "object_sha256": "42dfd25c0f6478d68bf3e549fffa76fcbfd9902fc3efda16aadb1652e1eedbdc"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/BGSQueuedObjectUpgrade_51b040.cpp",
-          "source_revision": "5da009eca73f933d3235cd545375d54ed28505392acb566ad45ce12ea1b97985"
+          "source_revision": "d21fe62464b9b3eb9ade4d4a20264e6a9b7ad6bd59d20fe4c279fac37158f840"
         },
         "symbol_map_sha256": "6d6d4bee0beec05d527d57b7b4ef84afe4b6adcd3f655f43d6c94d758e42616b",
         "target": {
@@ -178,10 +179,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/BGSQueuedObjectUpgrade_51b040.cpp",
-    "digest": "5da009eca73f933d3235cd545375d54ed28505392acb566ad45ce12ea1b97985",
+    "digest": "d21fe62464b9b3eb9ade4d4a20264e6a9b7ad6bd59d20fe4c279fac37158f840",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bssystem/EntryDB_246390.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/skyrim_shared/world/BGSQueuedObjectUpgrade_51b040.cpp",
       "reconstruction/skyrim_shared/world/BGSQueuedObjectUpgrade_51b040.h"
     ]

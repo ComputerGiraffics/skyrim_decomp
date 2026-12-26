@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ecd2b1b6f5598bbb99d1a4f37c23ad6333c91a6ad1fb0c2e95bc162c394b0950",
+        "object_sha256": "a6f849d4daf1cebeeace9e94275b4c2d69ef8daf193b66d2ef3846c6c6914c8e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -38,6 +38,7 @@
           "reconstruction/bshavok/hkAabb.h",
           "reconstruction/bshavok/hkArray.h",
           "reconstruction/bshavok/hkContainerHeapAllocator.h",
+          "reconstruction/bshavok/hkHalf.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkReferencedObject.h",
           "reconstruction/bshavok/hkSmallArray.h",
@@ -51,18 +52,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
+    "base_sha": "5f2f3c50df2b70df14fcb2d2261f2dfa470a715f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
+    "head_sha": "dab6c06f1fd0fc589fa5344a4140727514e37ef7",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +76,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51887779028,
+    "run_id": 51956122727,
     "rva": "0x1056a60",
     "schema": 2,
-    "source_sha256": "d7bfdd374d84db877f0d63d1db21b321153706b386165c2c8bff7dc822c13792",
+    "source_sha256": "6ed28332d661256a332cb7c10d8005ce1f5835a267f02a8d6aad0f32831e2b7d",
     "status": "pass",
     "symbols": [
       "?LinkObject@bhkRigidBody@@UEAAXAEAVNiStream@@@Z"
@@ -106,14 +107,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "007134462507d27bfb371df01bdb5b33cee5914ecd348ad64045de0b177b557a",
           "code_sections": 1,
-          "object_sha256": "ecd2b1b6f5598bbb99d1a4f37c23ad6333c91a6ad1fb0c2e95bc162c394b0950"
+          "object_sha256": "a6f849d4daf1cebeeace9e94275b4c2d69ef8daf193b66d2ef3846c6c6914c8e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -176,7 +177,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/bhkRigidBody_10568d0.cpp",
-          "source_revision": "d7bfdd374d84db877f0d63d1db21b321153706b386165c2c8bff7dc822c13792"
+          "source_revision": "6ed28332d661256a332cb7c10d8005ce1f5835a267f02a8d6aad0f32831e2b7d"
         },
         "symbol_map_sha256": "08a1fbbb86694a55d4de8b731aac95c610b9974a5ddd05e9b60e35ecf9e47d69",
         "target": {
@@ -189,7 +190,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/bhkRigidBody_10568d0.cpp",
-    "digest": "d7bfdd374d84db877f0d63d1db21b321153706b386165c2c8bff7dc822c13792",
+    "digest": "6ed28332d661256a332cb7c10d8005ce1f5835a267f02a8d6aad0f32831e2b7d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -201,6 +202,7 @@
       "reconstruction/bshavok/hkAabb.h",
       "reconstruction/bshavok/hkArray.h",
       "reconstruction/bshavok/hkContainerHeapAllocator.h",
+      "reconstruction/bshavok/hkHalf.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkReferencedObject.h",
       "reconstruction/bshavok/hkSmallArray.h",
