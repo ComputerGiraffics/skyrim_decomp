@@ -67,7 +67,8 @@ inline ArrayHolder_be7170<AnimationFileManagerSingleton::QueuedAnimation>::~Arra
 {
 }
 
-// Lets go of the queued animations and of the held entry, then forgets the instance.
+// Everything is done by the destructors of the members and of the bases: they free the arrays, let go of the held entries and
+// of the owned object, and forget the instance.
 AnimationFileManagerSingleton::~AnimationFileManagerSingleton()
 {
 }

@@ -20,7 +20,7 @@ namespace BShkbHkxDB
 
 // Appends an entry to one of the database's release queues; matched as Objbc8620::Push, whose header declares Sleep
 // with another parameter type than EntryDB_246390.h and cannot be included with it.
-// noexcept: as in AnimationFileManagerSingleton_be7300.h, where the compared exception data opens no unwind state around the call
+// noexcept: declared as in AnimationFileManagerSingleton_be7300.h, whose compared exception data shows it; it makes no difference in this unit
 void Functionbc8620(void* a_queues, void* a_entry, std::uint32_t a_queue) noexcept;  // callee at 0xbc8620
 
 // Tells whether an entry's data may be released.
