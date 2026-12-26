@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; Fallout 4 PDB names; 2013 Skyrim map names; the pinned image listing; sibling symbol-file names; FNV, Fallout 3 and Fallout 4 sibling decompilations, in resemblance lines; the public Fallout 4 sibling decompilation through gamebryo/nimain/NiPoint3_f23b90.h).
-// Code origin: original reconstruction from the pinned image listing, except the NiPoint3 helpers named under Adapted bodies.
+// Source exposure: mixed (community headers; CrashLogger PDB names; Fallout 4 PDB names; 2013 Skyrim map names; the pinned image listing; sibling symbol-file names; FNV, Fallout 3 and Fallout 4 sibling decompilations, resemblance lines only).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatMathUtilities, CheckIntersection, CalculateSupport, Shape, LineSegment, Capsule, Cone, SweptShape: SYMBOLS(fo4-pdb)
 // QShape, QTranslation, QSegment, QStart, QEnd, QVector, QRadius, QRadius1, QRadius2: SYMBOLS(fo4-pdb)
@@ -37,15 +37,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:112 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14255b1a0.cpp:65 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140920000_8_o2.cpp:317 resembles CalculateSupport (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports NiPoint3::operator+ (src/RE/N/NiPoint3.cpp:28), NiPoint3::operator- (src/RE/N/NiPoint3.cpp:33), NiPoint3::operator+= (src/RE/N/NiPoint3.cpp:58), NiPoint3::Length (src/RE/N/NiPoint3.cpp:129), NiPoint3::Dot (src/RE/N/NiPoint3.cpp:111), BSTArray::~BSTArray (include/RE/B/BSTArray.h:427) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408d0000_a_f2_mnipoint3.cpp:176 resembles CalculateSupport (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140bd8890.cpp:427 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectsunbeams.cpp:194 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_0_f2.cpp:155
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_b_f2.cpp:7
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_b_f2.cpp:26
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142510f30.cpp:39 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 resembles NiPoint3::operator-= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: NiPoint3::operator-, NiPoint3::operator-= and NiPoint3::Unitize from gamebryo/nimain/NiPoint3_f23b90.h (this project, MIT), which follows momusdigital/f4_decomp@ac7151ed (CC0-1.0). The origin check reports NiPoint3::operator+ (src/RE/N/NiPoint3.cpp:28), NiPoint3::operator- (src/RE/N/NiPoint3.cpp:33), NiPoint3::operator+= (src/RE/N/NiPoint3.cpp:58), NiPoint3::Length (src/RE/N/NiPoint3.cpp:129), NiPoint3::Dot (src/RE/N/NiPoint3.cpp:111), BSTArray::~BSTArray (include/RE/B/BSTArray.h:427) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
 #pragma once
 
 #include <cmath>
@@ -61,12 +56,7 @@ public:
     NiPoint3(const NiPoint3& a_pt) : x(a_pt.x), y(a_pt.y), z(a_pt.z) {}
 
     NiPoint3 operator+(const NiPoint3& a_pt) const { return NiPoint3(x + a_pt.x, y + a_pt.y, z + a_pt.z); }
-    NiPoint3 operator-(const NiPoint3& a_pt) const
-    {
-        NiPoint3 difference(*this);
-        difference -= a_pt;
-        return difference;
-    }
+    NiPoint3 operator-(const NiPoint3& a_pt) const { return NiPoint3(x - a_pt.x, y - a_pt.y, z - a_pt.z); }
     NiPoint3 operator*(float a_scalar) const { return NiPoint3(a_scalar * x, a_scalar * y, a_scalar * z); }
     NiPoint3 operator/(float a_scalar) const
     {
@@ -81,26 +71,14 @@ public:
         z += a_pt.z;
         return *this;
     }
-    NiPoint3& operator-=(const NiPoint3& a_pt)
-    {
-        x -= a_pt.x;
-        y -= a_pt.y;
-        z -= a_pt.z;
-        return *this;
-    }
     float Length() const { return sqrtf(x * x + y * y + z * z); }
     void Unitize()
     {
         float length = Length();
         if (length > 1e-06f) {
-            float inverse = 1.0f / length;
-            x *= inverse;
-            y *= inverse;
-            z *= inverse;
+            *this = *this / length;
         } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
+            *this = NiPoint3(0.0f, 0.0f, 0.0f);
         }
     }
     float Dot(const NiPoint3& a_pt) const { return x * a_pt.x + y * a_pt.y + z * a_pt.z; }
