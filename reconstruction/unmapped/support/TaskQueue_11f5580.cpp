@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x14caf90; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: TaskHandle_11f5580 repeats TaskPtr11f3dd0 of the merged skyrim_shared/pathfinding/TaskTable11f3dd0.h (MIT) with the test in operator= the other way round.
 // 0x11f5580 TaskQueue_11f5580::Push
 #include "TaskQueue_11f5580.h"
 

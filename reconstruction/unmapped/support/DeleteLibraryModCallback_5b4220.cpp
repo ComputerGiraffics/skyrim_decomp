@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x5b5470; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Adapted bodies: none
+// Adapted bodies: the message box is filled in as in the merged unit 0x5b5470 (reconstruction/unmapped/support/FreeFunction_5b5470.cpp, MIT).
 // 0x5b4220 ConfirmDelete_5b4220
 #include "DeleteLibraryModCallback_5b4220.h"
 

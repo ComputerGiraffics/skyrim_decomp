@@ -2,7 +2,8 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Target_590510, CollectionOwner_590510: GUESS(low) STANDIN
-// ShowCollection_58bd60, a_target, CollectionInfo, a_info, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Prepare, Show, unk08, String125ac80, path, NotifyListeners, a_kind, a_item, a_result, vector, items, push_back, Function15bb460, info, PathText, Get, Load: GUESS(low)
+// ShowCollection_58bd60, a_target, a_info, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Prepare, Show, unk08, path, NotifyListeners, a_kind, a_item, a_result, items, push_back, info: GUESS(low)
+// CollectionInfo, String125ac80, Function15bb460, PathText, Get, Load: from the included headers, labelled there
 #pragma once
 
 #include "skyrim/interface/MarketplaceFile_589440.h"

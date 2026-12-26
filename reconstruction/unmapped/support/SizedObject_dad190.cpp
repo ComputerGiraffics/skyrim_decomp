@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
-// Adapted bodies: none
+// Adapted bodies: SizedObject_dad190::Init repeats the three calls of the merged unit 0xdac1e0 (reconstruction/unmapped/support/FreeFunction_dac1e0.cpp).
 // 0xdad190 SizedObject_dad190::Init
 #include "SizedObject_dad190.h"
 

@@ -2,7 +2,8 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // DisplayListView_d3b3c0: GUESS(low) STANDIN
-// GFxDisplayList, kAnyId, RemoveAtDepth, a_depth, a_id, Unload_d3bc30, a_index, count, entries, size, index, FindIndex, GPtr, GFxCharacter, held, data, depth, unk18, id, resourceID: GUESS(low)
+// kAnyId, RemoveAtDepth, a_depth, a_id, Unload_d3bc30, a_index, count, index, held, id: GUESS(low)
+// GFxDisplayList, entries, size, FindIndex, GPtr, GFxCharacter, data, depth, unk18, resourceID: from the included headers, labelled there
 #pragma once
 
 #include "thirdparty/scaleform/GFxDisplayList_d3b2e0.h"

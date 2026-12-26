@@ -2,7 +2,8 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Id_1389f30, TextView_1389f30, JsonText_1389f30, Sender_1389f30: GUESS(low) STANDIN
-// unk00, unk08, a_text, a_length, text, length, InlineText, JsonSub_14081a0, state, static_assert, WriteJson_1389c40, a_id, Request139aa40, Send_139acf0, a_kind, a_code, a_unk1, Unk1397980, a_unk2, Completion1397980, a_completion, SendId_1389f30, a_sender, ViewOf, a_json, Get: GUESS(low)
+// unk00, unk08, a_text, a_length, text, length, state, WriteJson_1389c40, a_id, Send_139acf0, a_kind, a_code, a_unk1, a_unk2, a_completion, SendId_1389f30, a_sender, ViewOf, a_json: GUESS(low)
+// InlineText, JsonSub_14081a0, Request139aa40, Unk1397980, Completion1397980, Get: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_14081a0.h"
@@ -31,8 +32,6 @@ struct TextView_1389f30
 // A text in the form that goes over the wire, with the state of the one that wrote it.
 struct JsonText_1389f30
 {
-    ~JsonText_1389f30() {}
-
     InlineText<char, 0x1000> text;   // 0000
     JsonSub_14081a0          state;  // 1020
 };

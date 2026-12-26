@@ -1,7 +1,7 @@
 // Source exposure: mixed (this project's unit for 0xead250; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// GetBaseDirectory_ead8a0, a_text, a_textSize, MakeFullPath_ead360, PrefixPath, a_directory, directoryLength, strlen, addSeparator, textLength, total, buffer, bufferLength, strcpy_s, strcat_s, directory: GUESS(low)
+// GetBaseDirectory_ead8a0, kPathSeparator, a_text, a_textSize, MakeFullPath_ead360, PrefixPath, a_directory, directoryLength, addSeparator, textLength, total, buffer, bufferLength, directory: GUESS(low)
 // kSeparator_ead250, NormalizePath_ead250: from the included headers, labelled there
 #pragma once
 

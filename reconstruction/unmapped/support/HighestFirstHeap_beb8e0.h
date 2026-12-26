@@ -2,7 +2,8 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // HighestFirstHeap_beb8e0: GUESS(low) STANDIN
-// BinaryHeap9f1520, Itembeb640, HighestFirstbeb640, SiftUp, a_index, item, memcpy_s, items, start, parent, IsBelow: GUESS(low)
+// SiftUp, a_index, item, start, parent: GUESS(low)
+// BinaryHeap9f1520, Itembeb640, HighestFirstbeb640, items, IsBelow: from the included headers, labelled there
 #pragma once
 
 #include "bscore/BinaryHeap9f1520.h"

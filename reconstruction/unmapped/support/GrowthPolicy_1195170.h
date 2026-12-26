@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x1191530; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// UsageMap_1195170, GrowthPolicy_1195170: GUESS(low) STANDIN
-// unk00, GetNextSize, unk000, unitShift, unk030, usedUnits, unk658, unk6E8, canGrow, unk6F0, granularity, unk700, footprint, reserved, static_assert, offsetof, size: GUESS(low)
+// GrowthPolicy_1195170: GUESS(low) STANDIN
+// GetNextSize, unk000, unitShift, unk030, usedUnits, unk658, unk6E8, canGrow, unk6F0, granularity, unk700, footprint, reserved, size: GUESS(low)
 // Scaleform, UpperBit: from the included headers, labelled there
 #pragma once
 
@@ -10,12 +10,6 @@
 
 #include <cstddef>
 #include <cstdint>
-
-// What the memory statistics of the heap are read from. A partial view.
-struct UsageMap_1195170
-{
-    std::uint64_t unk00;  // 00
-};
 
 // guess: the state of a heap that decides how much it asks for next. A partial view.
 class GrowthPolicy_1195170

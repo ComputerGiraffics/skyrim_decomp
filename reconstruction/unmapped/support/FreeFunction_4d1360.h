@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x11f6720; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
-// TESForm, TESObjectREFR, MeshOwner_4d1360, MeshEntry_4d1360, MeshEntryPtr_4d1360, MeshEntryMap_4d1360, ObstacleManager_4d1360, FormLookup_4d1360, MeshHolder_4d1360: GUESS(low) STANDIN
-// unk00, formID, DeleteThis, IncRef, _InterlockedIncrement, refCount, DecRef, _InterlockedDecrement, unk0C, owner, object, a_other, old, added, Entry, key, value, next, Lookup, a_key, a_value, hash, entries, entry, capacity, sentinel, unk08, unk10, unk20, static_assert, kObstacleMemContext, RemoveObstacleForMesh, a_mesh, RemoveObstacleForReference, a_reference, unk000, meshes, offsetof, GetReference_4db7d0, a_formID, mesh, g_obstacleManager21a05a8, g_formLookup31df208, g_obstacleLock31ecc80, RemoveObstacle_4d1360, a_unused, a_holder, context, guard, reference: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESObjectREFR, MeshOwner_4d1360, MeshEntry_4d1360, MeshEntryPtr_4d1360, MeshEntryMap_4d1360, ObstacleManager_4d1360, FormLookup_4d1360, MeshHolder_4d1360: GUESS(low) STANDIN
+// unk00, formID, DeleteThis, IncRef, refCount, DecRef, unk0C, owner, object, a_other, old, added, Entry, key, value, next, Lookup, a_key, a_value, hash, entries, entry, capacity, sentinel, unk08, unk10, unk20, kObstacleMemContext, RemoveObstacleForMesh, a_mesh, RemoveObstacleForReference, a_reference, unk000, meshes, GetReference_4db7d0, a_formID, mesh, g_obstacleManager21a05a8, g_formLookup31df208, g_obstacleLock31ecc80, RemoveObstacle_4d1360, a_unused, a_holder, context, guard, reference: GUESS(low)
 // BSReadWriteLock, BSWriteLockGuard, AutoMemContext, HashKeyce25f0: from the included headers, labelled there
 #pragma once
 
@@ -13,7 +13,6 @@
 #include <cstdint>
 #include <intrin.h>
 
-class TESForm;
 class TESObjectREFR;
 
 // guess: what a mesh was made from. A partial view.

@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x11f6720; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: MeshEntryPtr_4d1360 and MeshEntryMap_4d1360 repeat TaskPtr11f3dd0 and TaskMap11f3dd0 of the merged skyrim_shared/pathfinding/TaskTable11f3dd0.h (MIT) for another kind of object.
 // 0x4d1360 RemoveObstacle_4d1360
 #include "FreeFunction_4d1360.h"
 

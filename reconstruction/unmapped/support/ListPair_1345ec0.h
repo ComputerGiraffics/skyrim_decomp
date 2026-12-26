@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // ItemList_1345ec0, ListPair_1345ec0: GUESS(low) STANDIN
-// Room, a_other, heap, count, Assign, clear, empty, i, room, vector, objects, numbers, static_assert, offsetof: GUESS(low)
+// Room, a_other, heap, count, Assign, clear, empty, i, room, objects, numbers: GUESS(low)
 // ContainerAllocator_126cb90, Entry_1335350: from the included headers, labelled there
 #pragma once
 

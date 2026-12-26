@@ -1,9 +1,9 @@
 // Source exposure: mixed (this project's unit for 0x5b5470; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CloseManagerCallback_5b70d0, LoadOrder_32049c0: GUESS(low) STANDIN
-// g_loadOrder32049c0, HasChanged_5f3cf0, a_order, a_what, g_bodyText20ae858, g_method18f4a00, RequestClose_5b70d0, kLoadOrderChange, data, Add: GUESS(low)
-// MessageCallback_5b5470, MessageBoxData_5b5470, QueueMessageBox_5b5470, g_buttonA_5b5470, g_buttonB_5b5470, g_modMenu_32111b0, Invoke, bodyText, buttons, callback, unk38, unk48: from the included headers, labelled there
+// g_loadOrder32049c0, HasChanged_5f3cf0, a_order, a_what, g_bodyText20ae858, g_method18f4a00, RequestClose_5b70d0, kLoadOrderChange, data: GUESS(low)
+// MessageCallback_5b5470, MessageBoxData_5b5470, QueueMessageBox_5b5470, g_buttonA_5b5470, g_buttonB_5b5470, g_modMenu_32111b0, Invoke, bodyText, buttons, callback, unk38, unk48, Add: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_5b5470.h"

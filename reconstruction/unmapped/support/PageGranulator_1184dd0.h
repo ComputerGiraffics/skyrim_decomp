@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // PageSource_1184dd0, PageGranulator_1184dd0: GUESS(low) STANDIN
-// GetPageSize, a_source, a_limit, a_granularity, a_flag, Reset, pieceCount, used, lastPiece, source, pageSize, pageShift, limit, granularity, pieces, unk348, unk350, static_assert, offsetof: GUESS(low)
+// GetPageSize, a_source, a_limit, a_granularity, a_flag, Reset, pieceCount, used, lastPiece, source, pageSize, pageShift, limit, granularity, pieces, unk348, unk350: GUESS(low)
 // Scaleform, UpperBit: from the included headers, labelled there
 #pragma once
 

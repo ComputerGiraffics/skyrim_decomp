@@ -2,17 +2,22 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: none
+// Adapted bodies: PrefixPath repeats the body of the merged unit 0xead250 (reconstruction/bscore/FreeFunction_ead250.cpp).
 // 0xead360 MakeFullPath_ead360
 #include "FreeFunction_ead360.h"
 
 #include <cstring>
 
+namespace
+{
+constexpr char kPathSeparator = 0x5C;  // the character between two directories
+}
+
 // Puts the directory in front of the text. Leaves an empty text when the result does not fit.
 static inline std::size_t PrefixPath(char* a_text, std::size_t a_textSize, const char* a_directory)
 {
     const std::size_t directoryLength = strlen(a_directory);
-    const bool addSeparator = a_directory[directoryLength - 1] != '\\';
+    const bool addSeparator = a_directory[directoryLength - 1] != kPathSeparator;
     const std::size_t textLength = strlen(a_text);
     const std::size_t total = directoryLength + textLength + (addSeparator ? 1 : 0) + 1;
     char buffer[0x20a];

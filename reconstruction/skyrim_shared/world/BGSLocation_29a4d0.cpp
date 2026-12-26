@@ -12,6 +12,7 @@
 // Adapted bodies: BGSLocation::Function29a4d0 follows f4blk_140380000_4_o2.cpp:925 and f4blk_140370000_f_o2.cpp:543; BGSLocation::IsRefDead follows f4blk_140380000_0_o2.cpp:413 and the function it calls, f4blk_140380000_2_f4.cpp:153; TESObjectREFR::AsActor follows the one above that function
 #include "BGSLocation_29a4d0.h"
 
+// Whether a reference died and has not been brought back since.
 bool BGSLocation::IsRefDead(std::uint32_t a_refID)
 {
     bool dead = false;

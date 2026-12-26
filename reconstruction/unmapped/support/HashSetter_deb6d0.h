@@ -2,8 +2,8 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // CountedObject_deb6d0, CountedValue_deb6d0, NodeRef_deb6d0, SetView_deb6d0, HashSetter_deb6d0: GUESS(low) STANDIN
-// AddRef, Release, a_other, object, U, a_first, a_second, first, second, Base, NodeRef, Set, a_key, a_value, hash, added, index, table, sizeMask, node, value, Add, a_owner, a_node, a_hash: GUESS(low)
-// GHashNode, GFixedSizeHash, GHashSetBase_de9b70, UPInt, SPInt, FindIndexCore, GetEntry, Entry: from the included headers, labelled there
+// AddRef, Release, a_other, object, a_first, a_second, first, second, Base, NodeRef, Set, a_key, a_value, hash, added, index, node, value, Add, a_owner, a_node, a_hash: GUESS(low)
+// GHashNode, GFixedSizeHash, GHashSetBase_de9b70, UPInt, SPInt, FindIndexCore, GetEntry, Entry, table, sizeMask: from the included headers, labelled there
 #pragma once
 
 #include "thirdparty/scaleform/GHash_de9b70.h"

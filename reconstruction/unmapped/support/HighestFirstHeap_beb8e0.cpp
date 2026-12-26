@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: HighestFirstHeap_beb8e0::SiftUp repeats the frame of SiftDown in the merged bscore/BinaryHeap9f1520.cpp (CC0-1.0) for the other direction.
 // 0xbeb8e0 HighestFirstHeap_beb8e0::SiftUp
 #include "HighestFirstHeap_beb8e0.h"
 

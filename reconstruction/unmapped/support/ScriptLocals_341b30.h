@@ -1,45 +1,19 @@
 // Source exposure: mixed (this project's unit for 0x341fd0; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// TESForm, HeapList_341b30, Action_341b30, ScriptLocals_341b30: GUESS(low) STANDIN
-// item, next, a_item, a_size, Instance, Allocate, AddHead, node, form, flags, unk0C, static_assert, ActionList_341b30, kMemoryContext, AddAction, a_form, HasAction, a_flag, FindAction, actionList, masterScript, unk08, context, action: GUESS(low)
-// AutoMemContext, MemoryManager: from the included headers, labelled there
+// TESForm, Action_341b30, ScriptLocals_341b30: GUESS(low) STANDIN
+// a_size, form, flags, unk0C, ActionList_341b30, kMemoryContext, AddAction, a_form, HasAction, a_flag, FindAction, node, actionList, masterScript, unk08, context, action: GUESS(low)
+// AutoMemContext, BSSimpleList, MemoryManager, Instance, Allocate, item, next, AddHead: from the included headers, labelled there
 #pragma once
 
 #include "bscore/AutoMemContext.h"
+#include "bscore/BSSimpleList_3f31b0.h"
 #include "bscore/MemoryManager.h"
 
 #include <cstddef>
 #include <cstdint>
 
 class TESForm;
-
-class TESForm;
-
-// A list whose nodes come from the game heap. The merged BSSimpleList of Script_346940.h has no function that adds an item.
-template <class T>
-class HeapList_341b30
-{
-public:
-    HeapList_341b30() : item(nullptr), next(nullptr) {}
-    explicit HeapList_341b30(const T& a_item) : item(a_item), next(nullptr) {}
-
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
-    // Puts an item in front; the one that was there moves into a node of its own.
-    void AddHead(const T& a_item)
-    {
-        if (item) {
-            HeapList_341b30* const node = new HeapList_341b30(item);
-            node->next = next;
-            next = node;
-        }
-        item = a_item;
-    }
-
-    T                item;  // 00
-    HeapList_341b30* next;  // 08
-};
 
 // What has happened to a script, each kind of action with the form that caused it.
 struct Action_341b30
@@ -52,7 +26,7 @@ struct Action_341b30
 };
 static_assert(sizeof(Action_341b30) == 0x10, "Action_341b30 size");
 
-using ActionList_341b30 = HeapList_341b30<Action_341b30*>;
+using ActionList_341b30 = BSSimpleList<Action_341b30*>;
 
 // The merged ScriptLocals with the functions that keep and read the list of actions. A partial view.
 class ScriptLocals_341b30

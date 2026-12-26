@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: ItemList_1345ec0 repeats EntryList_1334e60 of the merged unmapped/support/EntryList_1334e60.h (CC0-1.0) as a template.
 // 0x1345ec0 ListPair_1345ec0::ListPair_1345ec0
 #include "ListPair_1345ec0.h"
 

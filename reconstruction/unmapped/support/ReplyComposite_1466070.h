@@ -2,7 +2,8 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Reply_1466070, ReplySink_1466070, ReplyComposite_1466070: GUESS(low) STANDIN
-// Take_12dd9e0, bnet, UniquePtr, a_reply, queue, SequentialComposite130a960, SingleBuffer130a960, Slot03, unk0E0, lastError, isFinished, unk150, reply, sink, static_assert, offsetof, object, error, move: GUESS(low)
+// Take_12dd9e0, a_reply, queue, unk0E0, lastError, isFinished, unk150, reply, sink, move: GUESS(low)
+// bnet, UniquePtr, SequentialComposite130a960, SingleBuffer130a960, Slot03, object, error: from the included headers, labelled there
 #pragma once
 
 #include "SequentialComposite130a960.h"
