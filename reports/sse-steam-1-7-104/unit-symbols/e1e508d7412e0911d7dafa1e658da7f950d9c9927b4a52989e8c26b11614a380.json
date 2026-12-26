@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Func8@TESRegionDataObjects252300@@QEAA_NPEAUTESRegionDataObjectsFile@@@Z": {
+      "rva": 2433792,
+      "size": 572
+    },
+    "?Tag@TESRegionDataObjectsFile@@QEAAHXZ": {
+      "rva": 1891344,
+      "size": null
+    },
+    "?TESRegionDataObjectsCurrent@@3PEAUTESRegionDataObjectsManager@@EA": {
+      "rva": 35249880,
+      "size": null
+    },
+    "??_U@YAPEAX_K@Z": {
+      "rva": 1096240,
+      "size": null
+    },
+    "?Read@TESRegionDataObjectsFile@@QEAAXPEAXI@Z": {
+      "rva": 1891600,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?TESRegionDataObjectsHeapState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?TESRegionDataObjectsAllocator@@3UTESRegionDataObjectsHeap@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?Initialize@TESRegionDataObjectsHeap@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@TESRegionDataObjectsHeap@@QEAAPEAX_KI_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0TESRegionNode252300@@QEAA@PEAU0@PEAUTESRegionRecord252300@@@Z": {
+      "rva": 2455344,
+      "size": null
+    },
+    "?Add@TESRegionDataObjectsList@@QEAAXPEAUTESRegionDataObjectsNode@@@Z": {
+      "rva": 2459664,
+      "size": null
+    },
+    "??_V@YAXPEAX@Z": {
+      "rva": 1096384,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Func8@TESRegionDataObjects252300@@QEAA_NPEAUTESRegionDataObjectsFile@@@Z",
+        "rva": "0x252300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Tag@TESRegionDataObjectsFile@@QEAAHXZ",
+        "rva": "0x1cdc10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TESRegionDataObjectsCurrent@@3PEAUTESRegionDataObjectsManager@@EA",
+        "rva": "0x219ded8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_U@YAPEAX_K@Z",
+        "rva": "0x10ba30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Read@TESRegionDataObjectsFile@@QEAAXPEAXI@Z",
+        "rva": "0x1cdd10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TESRegionDataObjectsHeapState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TESRegionDataObjectsAllocator@@3UTESRegionDataObjectsHeap@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Initialize@TESRegionDataObjectsHeap@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@TESRegionDataObjectsHeap@@QEAAPEAX_KI_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TESRegionNode252300@@QEAA@PEAU0@PEAUTESRegionRecord252300@@@Z",
+        "rva": "0x257730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@TESRegionDataObjectsList@@QEAAXPEAUTESRegionDataObjectsNode@@@Z",
+        "rva": "0x258810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_V@YAXPEAX@Z",
+        "rva": "0x10bac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

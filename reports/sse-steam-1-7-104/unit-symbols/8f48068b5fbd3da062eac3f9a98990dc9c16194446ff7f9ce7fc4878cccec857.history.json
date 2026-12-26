@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8f48068b5fbd3da062eac3f9a98990dc9c16194446ff7f9ce7fc4878cccec857.json",
+  "versions": [
+    {
+      "sha256": "8f48068b5fbd3da062eac3f9a98990dc9c16194446ff7f9ce7fc4878cccec857",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Functiona24c80@@YA_NPEAUVM_a24c80@@IPEAXPEBUArg_a24c80@@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?GetSettingMgr_1499e0@@YAPEAUSettingMgr_a24c80@@XZ",
+        "?Find_36d960@SettingMgr_a24c80@@QEAAPEAUSetting_a24c80@@PEBD@Z",
+        "?GetType_fc25d0@SettingName_a24c80@@QEBAHXZ",
+        "?g_typeName_a24c80@@3QBDB",
+        "?g_fmtWrongType_a24c80@@3QBDB",
+        "?Format_118990@@YAHPEAD_KPEBDZZ",
+        "?g_fmtNotFound_a24c80@@3QBDB",
+        "??0FixedStr_a24c80@@QEAA@PEBD@Z",
+        "?SetString_14906d0@Var_a24c80@@QEAAXAEBUFixedStr_a24c80@@@Z",
+        "?Reset_1491a00@Var_a24c80@@QEAAXXZ",
+        "??1FixedStr_a24c80@@QEAA@XZ",
+        "??1Var_a24c80@@QEAA@XZ"
+      ]
+    }
+  ]
+}

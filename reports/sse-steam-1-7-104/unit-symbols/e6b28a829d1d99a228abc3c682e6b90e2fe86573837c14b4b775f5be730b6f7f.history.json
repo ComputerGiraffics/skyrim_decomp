@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e6b28a829d1d99a228abc3c682e6b90e2fe86573837c14b4b775f5be730b6f7f.json",
+  "versions": [
+    {
+      "sha256": "e6b28a829d1d99a228abc3c682e6b90e2fe86573837c14b4b775f5be730b6f7f",
+      "base": null,
+      "added": [
+        "?AddVariable@VariableStore_b007a0@@QEAAXPEBDPEAX@Z",
+        "??0StringPtr_b007a0@@QEAA@PEBD@Z",
+        "?gAllocator_b007a0@@3UAllocator_b007a0@@A",
+        "?Grow_b007a0@@YAXAEAUAllocator_b007a0@@PEAXH@Z",
+        "??0StringPtr_b007a0@@QEAA@AEBU0@@Z",
+        "??1StringPtr_b007a0@@QEAA@XZ",
+        "?Append@TargetObj_b007a0@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?DetachAction@ActionManager_b5c130@@QEAAXPEAVAction_b5c130@@PEAUEntity_b5c130@@@Z": {
+      "rva": 11911472,
+      "size": 330
+    },
+    "?RemoveAction_b5c130@@YAXPEAUIsland_b5c130@@PEAVAction_b5c130@@@Z": {
+      "rva": 12041744,
+      "size": null
+    },
+    "?AddAction_b5c130@@YAXPEAUIsland_b5c130@@PEAVAction_b5c130@@@Z": {
+      "rva": 12041632,
+      "size": null
+    },
+    "?g_allocator_b5c130@@3VAllocator_b5c130@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?DetachAction@ActionManager_b5c130@@QEAAXPEAVAction_b5c130@@PEAUEntity_b5c130@@@Z",
+        "rva": "0xb5c130",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveAction_b5c130@@YAXPEAUIsland_b5c130@@PEAVAction_b5c130@@@Z",
+        "rva": "0xb7be10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddAction_b5c130@@YAXPEAUIsland_b5c130@@PEAVAction_b5c130@@@Z",
+        "rva": "0xb7bda0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator_b5c130@@3VAllocator_b5c130@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/19c8752cfa026699518f18bcb4f22577f99b78b873184f6e9e1f8b60a9037c95.json",
+  "versions": [
+    {
+      "sha256": "19c8752cfa026699518f18bcb4f22577f99b78b873184f6e9e1f8b60a9037c95",
+      "base": null,
+      "added": [
+        "?AddPhantom@HkpWorld_b56040@@QEAAPEAVPhantom_b56040@@PEAV2@@Z",
+        "?QueueOperation@HkpWorld_b56040@@QEAAXPEBUWorldOp_b56040@@@Z",
+        "?AddReference@Phantom_b56040@@QEBAXXZ",
+        "?gHeapAllocator_b56040@@3UHeapAllocator_b56040@@A",
+        "?ReservePhantom_b56040@@YAXAEAUHeapAllocator_b56040@@PEAUPhantomArray_b56040@@H@Z",
+        "?AddPhantomToBroadPhase@HkpWorld_b56040@@QEAAXPEAVPhantom_b56040@@@Z",
+        "?FirePhantomAdded@HkpWorld_b56040@@QEAAXPEAVPhantom_b56040@@@Z",
+        "?UpdateOverlap@Phantom_b56040@@QEAAXXZ",
+        "?ExecutePendingOperations@HkpWorld_b56040@@QEAAXXZ",
+        "?ExecutePendingBodyOperations@HkpWorld_b56040@@QEAAXXZ"
+      ]
+    }
+  ]
+}

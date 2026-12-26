@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b2e0fe1a8e64b69784d0cdaeb8e212b51a44c1d71d481aadbe102adb72a4b260.json",
+  "versions": [
+    {
+      "sha256": "b2e0fe1a8e64b69784d0cdaeb8e212b51a44c1d71d481aadbe102adb72a4b260",
+      "base": null,
+      "added": [
+        "?Resize@PackedBuffers_ca3f90@@QEAAXH@Z",
+        "?g_allocator_ca3f90@@3UAllocator_ca3f90@@A",
+        "?Reserve_ca3f90@@YAXAEAUAllocator_ca3f90@@PEAXHH@Z"
+      ]
+    }
+  ]
+}

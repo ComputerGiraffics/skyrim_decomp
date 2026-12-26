@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?MarkConnectedFaces@MeshTopology_1118340@@QEAAXPEAUHalfEdge_1118340@@@Z": {
+      "rva": 17924928,
+      "size": 317
+    },
+    "__chkstk": {
+      "rva": 22708080,
+      "size": null
+    },
+    "?gAllocator_1118340@@3VAllocator_1118340@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?Grow_1118340@@YAXAEAVAllocator_1118340@@PEAUEdgeStack_1118340@@H@Z": {
+      "rva": 11155328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?MarkConnectedFaces@MeshTopology_1118340@@QEAAXPEAUHalfEdge_1118340@@@Z",
+        "rva": "0x1118340",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__chkstk",
+        "rva": "0x15a7f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gAllocator_1118340@@3VAllocator_1118340@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Grow_1118340@@YAXAEAVAllocator_1118340@@PEAUEdgeStack_1118340@@H@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

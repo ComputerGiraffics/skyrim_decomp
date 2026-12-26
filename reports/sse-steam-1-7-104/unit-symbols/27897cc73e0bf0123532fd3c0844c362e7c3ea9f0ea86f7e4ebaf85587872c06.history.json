@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27897cc73e0bf0123532fd3c0844c362e7c3ea9f0ea86f7e4ebaf85587872c06.json",
+  "versions": [
+    {
+      "sha256": "27897cc73e0bf0123532fd3c0844c362e7c3ea9f0ea86f7e4ebaf85587872c06",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "?PathManagerUpdate@MovementAgentActorAvoider_121df60@@UEAAXAEBUUpdateData_121df60@@AEAUReturnData_121df60@@@Z",
+        "?g_enabled20d44d8@@3_NA",
+        "?GetIndexList@PathingRequest_121df60@@QEAAAEAUAvoidanceParameters_121df60@@XZ",
+        "?UpdateAvoidActors@MovementAgentActorAvoider_121df60@@QEAAXM@Z",
+        "?g_unk3350950@Obj17b5d50@@2VBSFixedString@@A",
+        "?Callee1244e70@MovementAgentActorAvoider_121df60@@SA_NAEAUPathRequestIndexList@@IAEBUPriority_121df60@@I1@Z",
+        "?g_unk3351000@Obj17b7320@@2VBSFixedString@@A",
+        "?g_minSpeed20d4598@@3MA"
+      ]
+    }
+  ]
+}

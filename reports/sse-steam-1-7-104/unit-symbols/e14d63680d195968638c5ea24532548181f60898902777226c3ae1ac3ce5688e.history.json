@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e14d63680d195968638c5ea24532548181f60898902777226c3ae1ac3ce5688e.json",
+  "versions": [
+    {
+      "sha256": "e14d63680d195968638c5ea24532548181f60898902777226c3ae1ac3ce5688e",
+      "base": null,
+      "added": [
+        "?Functione6b270@@YAPEAUImage_e6b270@@PEBDPEAUDecoderFactory_e6b270@@PEAUMemoryHeap_e6b270@@@Z",
+        "??0GString_e6b270@@QEAA@PEBD@Z",
+        "??0SysFile_e6b270@@QEAA@AEBUGString_e6b270@@HH@Z",
+        "?g_globalHeap_e6b270@@3PEAUMemoryHeap_e6b270@@EA",
+        "?IsValid@SysFile_e6b270@@QEAA_NXZ",
+        "?CreateImage_e6b270@@YAPEAUImage_e6b270@@IIIPEAUMemoryHeap_e6b270@@@Z",
+        "?Release@Image_e6b270@@QEAAXXZ",
+        "?Release@FileInner_e6b270@@QEAAXXZ",
+        "??1GRefCountImplCore_e6b270@@QEAA@XZ"
+      ]
+    }
+  ]
+}

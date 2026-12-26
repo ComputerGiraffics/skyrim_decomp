@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dfcf35f0d2cea509a6e3db06ce13bd448f0465ac7ffb0ff6584f24719039bc4c.json",
+  "versions": [
+    {
+      "sha256": "dfcf35f0d2cea509a6e3db06ce13bd448f0465ac7ffb0ff6584f24719039bc4c",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__imp_DeleteCriticalSection",
+        "??1JobQueue_bf86f0@@QEAA@XZ",
+        "??1QueueSlot_bf86f0@@QEAA@XZ",
+        "?gTlsIndex_bf86f0@@3IA",
+        "??1QueueItem_bf86f0@@QEAA@XZ",
+        "?gArrayAllocator_bf86f0@@3VArrayAllocator_bf86f0@@A",
+        "??1MemberObj_bf86f0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

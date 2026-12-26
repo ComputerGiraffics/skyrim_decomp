@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function11ed240@@YAXPEAUGraph_11ed240@@@Z": {
+      "rva": 18797120,
+      "size": 338
+    },
+    "?Deallocate_ce11f0@?$ScrapAllocator_11ed240@X@@QEAAXXZ": {
+      "rva": 13505008,
+      "size": null
+    },
+    "??1ArrayBase_11ed240@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "?g_memoryManagerInit_11ed240@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager_11ed240@@3UMemoryManager_11ed240@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?Init_cde810@MemoryManager_11ed240@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?GetThreadScrapHeap_cdd7e0@MemoryManager_11ed240@@QEAAPEAUScrapHeap_11ed240@@_N@Z": {
+      "rva": 13490144,
+      "size": null
+    },
+    "?Deallocate_cdfc60@ScrapHeap_11ed240@@QEAAXPEAX@Z": {
+      "rva": 13499488,
+      "size": null
+    },
+    "?Deallocate_ce11f0@?$ScrapAllocator_11ed240@UNode_11ed240@@@@QEAAXXZ": {
+      "rva": 13505008,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "?Deallocate_ce11f0@?$ScrapAllocator_11ed240@X@@QEAAXXZ",
+      "?Deallocate_ce11f0@?$ScrapAllocator_11ed240@UNode_11ed240@@@@QEAAXXZ"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11ed240@@YAXPEAUGraph_11ed240@@@Z",
+        "rva": "0x11ed240",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate_ce11f0@?$ScrapAllocator_11ed240@X@@QEAAXXZ",
+        "rva": "0xce11f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ArrayBase_11ed240@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerInit_11ed240@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager_11ed240@@3UMemoryManager_11ed240@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Init_cde810@MemoryManager_11ed240@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetThreadScrapHeap_cdd7e0@MemoryManager_11ed240@@QEAAPEAUScrapHeap_11ed240@@_N@Z",
+        "rva": "0xcdd7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate_cdfc60@ScrapHeap_11ed240@@QEAAXPEAX@Z",
+        "rva": "0xcdfc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate_ce11f0@?$ScrapAllocator_11ed240@UNode_11ed240@@@@QEAAXXZ",
+        "rva": "0xce11f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

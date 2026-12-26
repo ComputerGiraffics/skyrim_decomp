@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/632b26d7b01efd47e3a380173195fdd409382d909799faebdf0d681edea40467.json",
+  "versions": [
+    {
+      "sha256": "632b26d7b01efd47e3a380173195fdd409382d909799faebdf0d681edea40467",
+      "base": null,
+      "added": [
+        "?Function7468b0@@YAXXZ",
+        "?g_camera_7468b0@@3PEAUCamera_7468b0@@EA",
+        "?g_shotManager_7468b0@@3PEAUShotManager_7468b0@@EA",
+        "?IsActive_319330@CameraShot_7468b0@@QEAA_NXZ",
+        "?Step_ec1d30@@YAXI@Z",
+        "?g_scene_7468b0@@3PEAUScene_7468b0@@EA",
+        "?Update_8f8680@Camera_7468b0@@QEAAXXZ",
+        "?GetPosition_8f89b0@Camera_7468b0@@QEAAXPEAUVec3_7468b0@@@Z",
+        "?GetSingleton_cca610@AudioManager_7468b0@@SAPEAU1@XZ",
+        "?SetListenerPosition_ccce50@AudioManager_7468b0@@QEAAXAEBUVec3_7468b0@@@Z",
+        "?SetListenerOrientation_cccea0@AudioManager_7468b0@@QEAAXAEBUVec3_7468b0@@0@Z"
+      ]
+    }
+  ]
+}

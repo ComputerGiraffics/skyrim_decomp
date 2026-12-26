@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function54fe30@@YAXPEAUCache_54fe30@@@Z": {
+      "rva": 5570096,
+      "size": 338
+    },
+    "?LockForWrite@ReadWriteLock_54fe30@@QEAAXXZ": {
+      "rva": 13513424,
+      "size": null
+    },
+    "?g_timeoutSec_54fe30@@3MA": {
+      "rva": 34290664,
+      "size": null
+    },
+    "?g_currentTimeMs_54fe30@@3IA": {
+      "rva": 52909584,
+      "size": null
+    },
+    "?RemoveReference@Item_54fe30@@QEAAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?Erase@ItemArray_54fe30@@QEAA?AUItemIter_54fe30@@U2@@Z": {
+      "rva": 5578800,
+      "size": null
+    },
+    "?LockForRead@ReadWriteLock_54fe30@@QEAAXXZ": {
+      "rva": 13513296,
+      "size": null
+    },
+    "?UnlockForRead@ReadWriteLock_54fe30@@QEAAXXZ": {
+      "rva": 13514000,
+      "size": null
+    },
+    "?UnlockForWrite@ReadWriteLock_54fe30@@QEAAXXZ": {
+      "rva": 13514016,
+      "size": null
+    },
+    "??1WriteLockGuard_54fe30@@QEAA@XZ": {
+      "rva": 1553840,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function54fe30@@YAXPEAUCache_54fe30@@@Z",
+        "rva": "0x54fe30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForWrite@ReadWriteLock_54fe30@@QEAAXXZ",
+        "rva": "0xce32d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timeoutSec_54fe30@@3MA",
+        "rva": "0x20b3be8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_currentTimeMs_54fe30@@3IA",
+        "rva": "0x3275610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@Item_54fe30@@QEAAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Erase@ItemArray_54fe30@@QEAA?AUItemIter_54fe30@@U2@@Z",
+        "rva": "0x552030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForRead@ReadWriteLock_54fe30@@QEAAXXZ",
+        "rva": "0xce3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForRead@ReadWriteLock_54fe30@@QEAAXXZ",
+        "rva": "0xce3510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForWrite@ReadWriteLock_54fe30@@QEAAXXZ",
+        "rva": "0xce3520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1WriteLockGuard_54fe30@@QEAA@XZ",
+        "rva": "0x17b5b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

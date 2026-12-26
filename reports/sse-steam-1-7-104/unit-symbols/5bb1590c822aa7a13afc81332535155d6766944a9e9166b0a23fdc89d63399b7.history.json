@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5bb1590c822aa7a13afc81332535155d6766944a9e9166b0a23fdc89d63399b7.json",
+  "versions": [
+    {
+      "sha256": "5bb1590c822aa7a13afc81332535155d6766944a9e9166b0a23fdc89d63399b7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateMenu@TweenMenu@@SAPEAUDialogueIMenuBase@@XZ",
+        "?g_dialogueMemMgr@@3PEAUDialogueMemMgr@@EA",
+        "??0DialogueIMenuBase@@QEAA@XZ",
+        "??_7TweenMenu@@6B@",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?kText_1981900@@3QBDB",
+        "?g_dialogueScaleform@@3PEAUDialogueScaleformMgr@@EA",
+        "?LoadMovie@DialogueScaleformMgr@@QEAA_NPEAUDialogueIMenuBase@@PEAPEAXPEBDIM@Z",
+        "??1DialogueMemCtxGuard@@QEAA@XZ",
+        "??3TweenMenu@@SAXPEAX@Z",
+        "??1DialogueIMenuBase@@UEAA@XZ",
+        "??1?$BSTArray@UTweenMenuItem@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "?g_dialogueTlsMemCtx@@3IA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond19180@@YAXPEAUParams_d19180@@@Z": {
+      "rva": 13734272,
+      "size": 356
+    },
+    "?DropValue_d19180@@YAXPEAUValue_d19180@@@Z": {
+      "rva": 13684080,
+      "size": null
+    },
+    "?GetArg_d19180@@YAPEAUValue_d19180@@PEAUParams_d19180@@H@Z": {
+      "rva": 13682672,
+      "size": null
+    },
+    "?ToInt32_d19180@@YAHPEAUValue_d19180@@PEAUEnv_d19180@@@Z": {
+      "rva": 13692912,
+      "size": null
+    },
+    "?Callback_d19180@@YAXPEAUParams_d19180@@@Z": {
+      "rva": 13787584,
+      "size": null
+    },
+    "?ConstructFuncObj_d19180@@YAPEAUFuncObj_d19180@@PEAXPEAPEAUMovie_d19180@@P6AXPEAUParams_d19180@@@Z@Z": {
+      "rva": 13721728,
+      "size": null
+    },
+    "?SetFuncRef_d19180@@YAXPEAUValue_d19180@@PEBUFuncRef_d19180@@@Z": {
+      "rva": 13686368,
+      "size": null
+    },
+    "?ReleaseNotify_d19180@@YAXPEAUFuncObj_d19180@@@Z": {
+      "rva": 13593728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond19180@@YAXPEAUParams_d19180@@@Z",
+        "rva": "0xd19180",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DropValue_d19180@@YAXPEAUValue_d19180@@@Z",
+        "rva": "0xd0cd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetArg_d19180@@YAPEAUValue_d19180@@PEAUParams_d19180@@H@Z",
+        "rva": "0xd0c7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToInt32_d19180@@YAHPEAUValue_d19180@@PEAUEnv_d19180@@@Z",
+        "rva": "0xd0eff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callback_d19180@@YAXPEAUParams_d19180@@@Z",
+        "rva": "0xd261c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConstructFuncObj_d19180@@YAPEAUFuncObj_d19180@@PEAXPEAPEAUMovie_d19180@@P6AXPEAUParams_d19180@@@Z@Z",
+        "rva": "0xd16080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFuncRef_d19180@@YAXPEAUValue_d19180@@PEBUFuncRef_d19180@@@Z",
+        "rva": "0xd0d660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNotify_d19180@@YAXPEAUFuncObj_d19180@@@Z",
+        "rva": "0xcf6c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

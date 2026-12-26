@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2e740f46af0362e0f2e63f528c7fbaf998b38c0ff81e299d12292e2f9b3c2ffc.json",
+  "versions": [
+    {
+      "sha256": "2e740f46af0362e0f2e63f528c7fbaf998b38c0ff81e299d12292e2f9b3c2ffc",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?Function1471170@@YAXPEAUBuffer_1471170@@_K@Z",
+        "?g_alloc_1471170@@3P6APEAX_K@ZEA",
+        "memcpy",
+        "memset",
+        "?g_free_1471170@@3P6AXPEAX@ZEA"
+      ]
+    }
+  ]
+}

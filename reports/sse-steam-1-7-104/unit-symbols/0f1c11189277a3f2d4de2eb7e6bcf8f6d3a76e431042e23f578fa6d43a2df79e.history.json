@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0f1c11189277a3f2d4de2eb7e6bcf8f6d3a76e431042e23f578fa6d43a2df79e.json",
+  "versions": [
+    {
+      "sha256": "0f1c11189277a3f2d4de2eb7e6bcf8f6d3a76e431042e23f578fa6d43a2df79e",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "?Function13477c0@@YAPEAUResult_13477c0@@PEAUOwner_13477c0@@UKey_13477c0@@@Z",
+        "__security_cookie",
+        "??8Key_13477c0@@QEBA_NAEBU0@@Z",
+        "?g_logChannel_13477c0@@3IA",
+        "?LogFilter_13477c0@@YA_NIH@Z",
+        "?LogConsoleEnabled_13477c0@@YA_NXZ",
+        "?LogVerbosity_13477c0@@YAHI@Z",
+        "?g_logMsg_13477c0@@3QBDB",
+        "?LogConsole_13477c0@@YAXIPEBDZZ",
+        "?LogSinkEnabled_13477c0@@YA_NII@Z",
+        "?LogSink_13477c0@@YAXIPEBDZZ",
+        "__security_check_cookie",
+        "??1Optional_13477c0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Clone@MouseSpringAction_b9a110@@QEBAPEAV1@AEBUPtrArray_b9a110@@0@Z": {
+      "rva": 12165392,
+      "size": 335
+    },
+    "?gMemoryRouterSlot_b9a110@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0MouseSpringAction_b9a110@@QEAA@PEAX@Z": {
+      "rva": 12163520,
+      "size": null
+    },
+    "?gAllocator_b9a110@@3VAllocator_b9a110@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clone@MouseSpringAction_b9a110@@QEBAPEAV1@AEBUPtrArray_b9a110@@0@Z",
+        "rva": "0xb9a110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMemoryRouterSlot_b9a110@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0MouseSpringAction_b9a110@@QEAA@PEAX@Z",
+        "rva": "0xb999c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gAllocator_b9a110@@3VAllocator_b9a110@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

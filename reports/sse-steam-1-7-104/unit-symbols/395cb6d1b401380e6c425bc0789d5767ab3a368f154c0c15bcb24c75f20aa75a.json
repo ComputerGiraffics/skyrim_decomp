@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function9a0a40@@YAXXZ": {
+      "rva": 10095168,
+      "size": 335
+    },
+    "?GetCurrentWorld_9a08d0@@YAPEAUWorld_9a0a40@@XZ": {
+      "rva": 10094800,
+      "size": null
+    },
+    "?g_player_9a0a40@@3PEAUPlayer_9a0a40@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?GetTerrain_30db20@World_9a0a40@@QEAAPEAUTerrain_9a0a40@@XZ": {
+      "rva": 3201824,
+      "size": null
+    },
+    "?Clear_519810@TerrainNode_9a0a40@@QEAAX_N@Z": {
+      "rva": 5347344,
+      "size": null
+    },
+    "?GetParent_30e090@World_9a0a40@@QEAAPEAU1@XZ": {
+      "rva": 3203216,
+      "size": null
+    },
+    "?g_activeTerrain_9a0a40@@3PEAUTerrain_9a0a40@@EA": {
+      "rva": 52441928,
+      "size": null
+    },
+    "?SetVisible_516e40@Terrain_9a0a40@@QEAAX_N0@Z": {
+      "rva": 5336640,
+      "size": null
+    },
+    "?Update_5170f0@Terrain_9a0a40@@QEAAXAEBI@Z": {
+      "rva": 5337328,
+      "size": null
+    },
+    "?g_flag_9a0a40@@3_NA": {
+      "rva": 52792608,
+      "size": null
+    },
+    "?Enable_5115e0@@YAX_N@Z": {
+      "rva": 5314016,
+      "size": null
+    },
+    "?g_gameState_9a0a40@@3PEAUGameState_9a0a40@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?Apply_9a0e60@GameState_9a0a40@@QEAAXAEB_N_N@Z": {
+      "rva": 10096224,
+      "size": null
+    },
+    "?GetData_311640@World_9a0a40@@QEAAPEAUWorldData_9a0a40@@XZ": {
+      "rva": 3216960,
+      "size": null
+    },
+    "?g_param_9a0a40@@3PEAXEA": {
+      "rva": 52442424,
+      "size": null
+    },
+    "?Apply_9a0fe0@WorldData_9a0a40@@QEAAXAEBQEAX@Z": {
+      "rva": 10096608,
+      "size": null
+    },
+    "?SendUpdate_14ecb20@@YAXAEBUUpdateArgs_9a0a40@@@Z": {
+      "rva": 21941024,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function9a0a40@@YAXXZ",
+        "rva": "0x9a0a40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCurrentWorld_9a08d0@@YAPEAUWorld_9a0a40@@XZ",
+        "rva": "0x9a08d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player_9a0a40@@3PEAUPlayer_9a0a40@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTerrain_30db20@World_9a0a40@@QEAAPEAUTerrain_9a0a40@@XZ",
+        "rva": "0x30db20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clear_519810@TerrainNode_9a0a40@@QEAAX_N@Z",
+        "rva": "0x519810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetParent_30e090@World_9a0a40@@QEAAPEAU1@XZ",
+        "rva": "0x30e090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_activeTerrain_9a0a40@@3PEAUTerrain_9a0a40@@EA",
+        "rva": "0x3203348",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetVisible_516e40@Terrain_9a0a40@@QEAAX_N0@Z",
+        "rva": "0x516e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update_5170f0@Terrain_9a0a40@@QEAAXAEBI@Z",
+        "rva": "0x5170f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag_9a0a40@@3_NA",
+        "rva": "0x3258d20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Enable_5115e0@@YAX_N@Z",
+        "rva": "0x5115e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_gameState_9a0a40@@3PEAUGameState_9a0a40@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Apply_9a0e60@GameState_9a0a40@@QEAAXAEB_N_N@Z",
+        "rva": "0x9a0e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetData_311640@World_9a0a40@@QEAAPEAUWorldData_9a0a40@@XZ",
+        "rva": "0x311640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_param_9a0a40@@3PEAXEA",
+        "rva": "0x3203538",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Apply_9a0fe0@WorldData_9a0a40@@QEAAXAEBQEAX@Z",
+        "rva": "0x9a0fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendUpdate_14ecb20@@YAXAEBUUpdateArgs_9a0a40@@@Z",
+        "rva": "0x14ecb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

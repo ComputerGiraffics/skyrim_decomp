@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9d58494340db13043ef1c8fee30e644a92ec58f54b1f15867a0d9af5f0cb03f0.json",
+  "versions": [
+    {
+      "sha256": "9d58494340db13043ef1c8fee30e644a92ec58f54b1f15867a0d9af5f0cb03f0",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?RunRayBundleJob_1127f70@@YAHPEAXPEAURayBundleJob_1127f70@@@Z",
+        "?g_monitorStreamSlot_1127f70@@3IA",
+        "?g_timerBegin_1127f70@@3QBDB",
+        "?ProcessRayBundleTree_1127f70@@YAXPEAXH00HMM00PEAH01@Z",
+        "?ProcessRayBundleFlat_1127f70@@YAXHPEAX0HMM00PEAH01@Z",
+        "?g_timerEnd_1127f70@@3QBDB",
+        "?FinishJob_1127f70@@YAHPEAX00H@Z"
+      ]
+    }
+  ]
+}

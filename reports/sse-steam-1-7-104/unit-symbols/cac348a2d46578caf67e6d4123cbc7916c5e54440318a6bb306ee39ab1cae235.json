@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiondfc9d0@@YAXPEAUHashSet_dfc9d0@@PEAXPEBUKeyPtr_dfc9d0@@@Z": {
+      "rva": 14666192,
+      "size": 351
+    },
+    "?Hash_dfdb70@Hasher_dfc9d0@@QEBA_KPEAUKeyObj_dfc9d0@@@Z": {
+      "rva": 14670704,
+      "size": null
+    },
+    "?Destroy_d403b0@KeyObj_dfc9d0@@QEAAXXZ": {
+      "rva": 13894576,
+      "size": null
+    },
+    "?g_heap_3275ae0_dfc9d0@@3PEAUHeap_dfc9d0@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?Equal_dfd7a0@@YA_NPEAUKeyObj_dfc9d0@@0@Z": {
+      "rva": 14669728,
+      "size": null
+    },
+    "?Add_dfcd30@HashSet_dfc9d0@@QEAAXPEAXPEBUKeyPtr_dfc9d0@@_K@Z": {
+      "rva": 14667056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiondfc9d0@@YAXPEAUHashSet_dfc9d0@@PEAXPEBUKeyPtr_dfc9d0@@@Z",
+        "rva": "0xdfc9d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Hash_dfdb70@Hasher_dfc9d0@@QEBA_KPEAUKeyObj_dfc9d0@@@Z",
+        "rva": "0xdfdb70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Destroy_d403b0@KeyObj_dfc9d0@@QEAAXXZ",
+        "rva": "0xd403b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heap_3275ae0_dfc9d0@@3PEAUHeap_dfc9d0@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Equal_dfd7a0@@YA_NPEAUKeyObj_dfc9d0@@0@Z",
+        "rva": "0xdfd7a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add_dfcd30@HashSet_dfc9d0@@QEAAXPEAXPEBUKeyPtr_dfc9d0@@_K@Z",
+        "rva": "0xdfcd30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

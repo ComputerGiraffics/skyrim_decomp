@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/beef135622cbc5b9e1c7009033341285fdcc0cdc35c0cc52ed8d5f3ed564bffa.json",
+  "versions": [
+    {
+      "sha256": "beef135622cbc5b9e1c7009033341285fdcc0cdc35c0cc52ed8d5f3ed564bffa",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function1379810@Request1379810@@QEAA?AUOwnedResponse13796b0@@PEAUReply13796b0@@@Z",
+        "__security_cookie",
+        "?GetView@Reply13796b0@@QEAA?AUStringView13796b0@@XZ",
+        "?Format@StringView13796b0@@QEAA?AUFixedText13796b0@@XZ",
+        "?Append@FixedText13796b0@@QEAAXPEBD_K@Z",
+        "?AddStatus@StatusList13796b0@@QEAAXAEBUStatusEntry13796b0@@@Z",
+        "?MapError13796b0@@YA_KII_K@Z",
+        "?ShouldHandle@Reply13796b0@@QEAA_NXZ",
+        "?HttpResponse_GetData@@YAPEAXPEAUReply13796b0@@@Z",
+        "?Parse140abb0@@YAXPEAX0PEA_KPEAUFixedText13796b0@@@Z",
+        "?Function13763c0@@YAXPEAUOwner13763c0@@$$QEAVHandle13763c0@@@Z",
+        "?ReleaseResponse13796b0@@YAXPEAX@Z",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}
