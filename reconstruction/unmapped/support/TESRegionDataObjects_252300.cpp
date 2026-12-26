@@ -12,8 +12,9 @@
 // Loads region entries in saved order and attaches valid nodes to their parents or the root list.
 bool TESRegionDataObjects252300::Func8(TESRegionDataObjectsFile* file)
 {
-    // The tag stands in the file as RDOB; read as one number, its first letter is the lowest byte.
-    if (!file || file->Tag() != 'BODR') {
+    // The number that a saved list of region objects begins with.
+    constexpr int regionObjectsTag = 0x424F4452;
+    if (!file || file->Tag() != regionObjectsTag) {
         return false;
     }
 
