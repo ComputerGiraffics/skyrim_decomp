@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?_DetermineFormat@DirectX@@YA?AW4DXGI_FORMAT@@AEBUGUID@1@IPEAU31@@Z": {
+      "rva": 16938304,
+      "size": 324
+    },
+    "?Function1020870@@YAIPEBUKey1020870@@@Z": {
+      "rva": 16910448,
+      "size": null
+    },
+    "?g_WICConvert@DirectX@@3PAUWICConvert@1@A": {
+      "rva": 34410512,
+      "size": null
+    },
+    "?GUID_WICPixelFormat32bppRGBA@DirectX@@3UGUID@1@B": {
+      "rva": 27744344,
+      "size": null
+    },
+    "?GUID_WICPixelFormat32bppRGBA1010102@DirectX@@3UGUID@1@B": {
+      "rva": 27744792,
+      "size": null
+    },
+    "?GUID_WICPixelFormat8bppGray@DirectX@@3UGUID@1@B": {
+      "rva": 27744152,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_DetermineFormat@DirectX@@YA?AW4DXGI_FORMAT@@AEBUGUID@1@IPEAU31@@Z",
+        "rva": "0x1027540",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1020870@@YAIPEBUKey1020870@@@Z",
+        "rva": "0x1020870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_WICConvert@DirectX@@3PAUWICConvert@1@A",
+        "rva": "0x20d1010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GUID_WICPixelFormat32bppRGBA@DirectX@@3UGUID@1@B",
+        "rva": "0x1a75858",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GUID_WICPixelFormat32bppRGBA1010102@DirectX@@3UGUID@1@B",
+        "rva": "0x1a75a18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GUID_WICPixelFormat8bppGray@DirectX@@3UGUID@1@B",
+        "rva": "0x1a75798",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/198fecf8dc90db64430268467c5a5d6344e1f9a102a6a028061bee5c5fa5e09e.json",
+  "versions": [
+    {
+      "sha256": "198fecf8dc90db64430268467c5a5d6344e1f9a102a6a028061bee5c5fa5e09e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CreateShaderResourceView@DirectX@@YAHPEAUID3D11Device@@PEBUImage@1@_KAEBUTexMetadata@1@PEAPEAUID3D11ShaderResourceView@@@Z",
+        "?CreateTexture@DirectX@@YAHPEAUID3D11Device@@PEBUImage@1@_KAEBUTexMetadata@1@PEAPEAUID3D11Resource@@@Z",
+        "??1?$ComPtr@UID3D11Resource@@@DirectX@@QEAA@XZ"
+      ]
+    }
+  ]
+}

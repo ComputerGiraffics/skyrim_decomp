@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9568e500f00de3638da66b8b05572505fe1035ec632e58814d8cc302ae5ddbb0.json",
+  "versions": [
+    {
+      "sha256": "9568e500f00de3638da66b8b05572505fe1035ec632e58814d8cc302ae5ddbb0",
+      "base": null,
+      "added": [
+        "??0HkpObj_cb8540@@QEAA@HHM@Z",
+        "?g_Allocator_cb8540@@3PEAXEA",
+        "?ReserveFloats_cb8540@@YAXPEAXPEAUFloatArray_cb8540@@HH@Z"
+      ]
+    }
+  ]
+}

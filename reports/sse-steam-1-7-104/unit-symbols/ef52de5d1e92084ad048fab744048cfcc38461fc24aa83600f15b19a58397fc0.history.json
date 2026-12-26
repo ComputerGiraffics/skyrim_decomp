@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef52de5d1e92084ad048fab744048cfcc38461fc24aa83600f15b19a58397fc0.json",
+  "versions": [
+    {
+      "sha256": "ef52de5d1e92084ad048fab744048cfcc38461fc24aa83600f15b19a58397fc0",
+      "base": null,
+      "added": [
+        "__imp_GetSystemInfo",
+        "__imp_LoadLibraryW",
+        "__imp_GetProcAddress",
+        "__imp_FreeLibrary",
+        "?DetectHardwareThreads@HkpObj_ab37d0@@QEAAXXZ",
+        "__chkstk",
+        "?kKernel32Name_ab37d0@@3QB_WB",
+        "?kGetLogProcInfoName_ab37d0@@3QBDB"
+      ]
+    }
+  ]
+}

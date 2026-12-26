@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/476ad76fda1d639767cdee8c294dbcdbc762fbdb059f8200c978e9c637741e52.json",
+  "versions": [
+    {
+      "sha256": "476ad76fda1d639767cdee8c294dbcdbc762fbdb059f8200c978e9c637741e52",
+      "base": null,
+      "added": [
+        "?CreateKey@GFxObj_d7ee50@@QEAAPEAU1@PEBDPEAXPEAURefObj_d7ee50@@22@Z",
+        "?g_globalHeap_d7ee50@@3PEAUGlobalHeap_d7ee50@@EA",
+        "??_7KeyDataBase_d7ee50@@6B@",
+        "??_7KeyData_d7ee50@@6B@",
+        "??0GString_d7ee50@@QEAA@XZ",
+        "?Assign@GString_d7ee50@@QEAAXPEBD@Z",
+        "?AddRef@RefObj_d7ee50@@QEAAXXZ",
+        "?Release@RefObj_d7ee50@@QEAAXXZ",
+        "?g_keyInterface_d7ee50@@3UKeyInterface_d7ee50@@A",
+        "?Init@GFxObj_d7ee50@@QEAAXPEAUKeyInterface_d7ee50@@PEAUKeyData_d7ee50@@@Z",
+        "?Release@KeyDataBase_d7ee50@@QEAAXXZ"
+      ]
+    }
+  ]
+}

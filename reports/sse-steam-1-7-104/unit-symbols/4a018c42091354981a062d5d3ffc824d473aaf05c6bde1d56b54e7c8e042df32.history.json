@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4a018c42091354981a062d5d3ffc824d473aaf05c6bde1d56b54e7c8e042df32.json",
+  "versions": [
+    {
+      "sha256": "4a018c42091354981a062d5d3ffc824d473aaf05c6bde1d56b54e7c8e042df32",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateImpl@?$ConcreteFormFactory@VSpellItem@@$0BG@@@UEAAPEAVTESForm@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0MagicItem@@QEAA@XZ",
+        "??0BGSEquipType@@QEAA@XZ",
+        "??0BGSMenuDisplayObject@@QEAA@XZ",
+        "??0TESDescription@@QEAA@XZ",
+        "??_7SpellItem@@6BTESBoundObject@@@",
+        "??_7SpellItem@@6BTESFullName@@@",
+        "??_7SpellItem@@6BBGSKeywordForm@@@",
+        "??_7SpellItem@@6BBGSEquipType@@@",
+        "??_7SpellItem@@6BBGSMenuDisplayObject@@@",
+        "??_7SpellItem@@6BTESDescription@@@",
+        "?InitializeData@MagicItem@@UEAAXXZ",
+        "?GetDefaultObject_154440@@YAPEAVTESForm@@H@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1MagicItem@@UEAA@XZ",
+        "??1BGSEquipType@@UEAA@XZ",
+        "??1BGSMenuDisplayObject@@UEAA@XZ",
+        "??1TESDescription@@UEAA@XZ"
+      ]
+    }
+  ]
+}

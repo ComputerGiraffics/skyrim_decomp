@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ProcessEntries@HkpObj_c6e1e0@@QEAAHXZ": {
+      "rva": 13033952,
+      "size": 260
+    },
+    "?GetIterator@EntryMap_c6e1e0@@QEAAPEAXXZ": {
+      "rva": 11229600,
+      "size": null
+    },
+    "?IsValid@EntryMap_c6e1e0@@QEAAXPEAEPEAX@Z": {
+      "rva": 11230432,
+      "size": null
+    },
+    "?GetValue@EntryMap_c6e1e0@@QEAAPEAUMapEntry_c6e1e0@@PEAX@Z": {
+      "rva": 11229856,
+      "size": null
+    },
+    "??0ScopeGuard_c6e1e0@@QEAA@PEAX@Z": {
+      "rva": 12953840,
+      "size": null
+    },
+    "?Apply@ListItemA_c6e1e0@@QEAAXPEAUScopeGuard_c6e1e0@@@Z": {
+      "rva": 12955472,
+      "size": null
+    },
+    "??1ScopeGuard_c6e1e0@@QEAA@XZ": {
+      "rva": 12954128,
+      "size": null
+    },
+    "?Update@ListItemB_c6e1e0@@QEAAXPEAX@Z": {
+      "rva": 12954512,
+      "size": null
+    },
+    "?GetNext@EntryMap_c6e1e0@@QEAAPEAXPEAX@Z": {
+      "rva": 11229664,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ProcessEntries@HkpObj_c6e1e0@@QEAAHXZ",
+        "rva": "0xc6e1e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetIterator@EntryMap_c6e1e0@@QEAAPEAXXZ",
+        "rva": "0xab59a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValid@EntryMap_c6e1e0@@QEAAXPEAEPEAX@Z",
+        "rva": "0xab5ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetValue@EntryMap_c6e1e0@@QEAAPEAUMapEntry_c6e1e0@@PEAX@Z",
+        "rva": "0xab5aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ScopeGuard_c6e1e0@@QEAA@PEAX@Z",
+        "rva": "0xc5a8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Apply@ListItemA_c6e1e0@@QEAAXPEAUScopeGuard_c6e1e0@@@Z",
+        "rva": "0xc5af50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScopeGuard_c6e1e0@@QEAA@XZ",
+        "rva": "0xc5aa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@ListItemB_c6e1e0@@QEAAXPEAX@Z",
+        "rva": "0xc5ab90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNext@EntryMap_c6e1e0@@QEAAPEAXPEAX@Z",
+        "rva": "0xab59e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
