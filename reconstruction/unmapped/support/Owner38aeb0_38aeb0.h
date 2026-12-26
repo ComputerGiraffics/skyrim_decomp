@@ -26,7 +26,7 @@ void Callee31e7a0(Type31e7a0* a_object);  // callee at 0x31e7a0
 class Owner38aeb0
 {
 public:
-    // When the model name has a value, passes the model path to Function25F240; then passes each of the six pointers that is
+    // When the test of the model name holds (guess: it has a text), passes the model path to Function25F240; then passes each of the six pointers that is
     // not null to its callee.
     void Function38aeb0();
 

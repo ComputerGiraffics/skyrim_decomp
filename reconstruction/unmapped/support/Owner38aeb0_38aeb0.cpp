@@ -8,7 +8,7 @@
 // Adapted bodies: Owner38aeb0::Function38aeb0, from src/f4staging/f4blk_140550000_d_o2.cpp (0x14055d460) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "Owner38aeb0_38aeb0.h"
 
-// When the model name has a value, passes the model path to Function25F240; then passes each of the six pointers that is
+// When the test of the model name holds (guess: it has a text), passes the model path to Function25F240; then passes each of the six pointers that is
 // not null to its callee.
 void Owner38aeb0::Function38aeb0()
 {

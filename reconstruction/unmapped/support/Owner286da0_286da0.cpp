@@ -15,8 +15,9 @@ bool Owner286da0::Function286da0(TESForm* form)
         if (form == g_form31df2b0) {
             result = true;
         } else if (TESObjectREFR* reference = dynamic_cast<TESObjectREFR*>(form)) {
-            if (reference->data.objectReference == g_form31df2b0)
+            if (reference->data.objectReference == g_form31df2b0) {
                 result = true;
+            }
         }
     }
     return result;

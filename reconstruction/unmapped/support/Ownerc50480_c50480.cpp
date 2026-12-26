@@ -18,6 +18,7 @@ void Ownerc50480::Functionc50480()
     if (unka8 != 0) {
         for (int i = 0; i < unk3c; i++) {
             std::uint8_t* p = unk58[i] + unk98;
+            // The cursor is the address as a number: the two callees move it through a std::uint64_t pointer.
             std::uint64_t cursor = reinterpret_cast<std::uint64_t>(p + unk44);
             for (int j = 0; j < unk18; j++) {
                 const std::uint8_t b = *p++;

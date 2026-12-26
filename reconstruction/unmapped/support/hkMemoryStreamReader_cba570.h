@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141930000_5_o2.cpp:672
-// Adapted bodies: ~Ownercba570, from src/f4staging/f4blk_141930000_5_o2.cpp (0x141935880) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Ownercba570, Ownercba570::~Ownercba570: GUESS(low) STANDIN; only what the code uses is declared
+// Adapted bodies: ~hkMemoryStreamReader, from src/f4staging/f4blk_141930000_5_o2.cpp (0x141935880) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// hkMemoryStreamReader, hkMemoryStreamReader::~hkMemoryStreamReader: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the code uses is declared
 // hkStreamReader: EXE_RTTI STANDIN; reduced to its destructor, as bshavok/hkStreamReader_bc69c0.h brings a second hkMemoryAllocator without the function called here
 // buffer, unk18, unk20: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Routercba570, unk00, ownership, released, heap: GUESS(low)
@@ -26,27 +26,27 @@ struct Routercba570
     hkMemoryAllocator* heap;         // 58
 };
 
-// Empty and inline: the compared destructor finishes as a plain hkBaseObject. The included header declares it without a body.
+// Empty and inline: the compared destructor 0xcba570 uses it and finishes as a plain hkBaseObject. The included header declares it without a body.
 inline hkReferencedObject::~hkReferencedObject() {}
 
 // Reads bytes from somewhere.
 class hkStreamReader : public hkReferencedObject
 {
 public:
-    // Empty and inline, for the same reason.
+    // Empty and inline; the compared destructor 0xcba570 uses it.
     ~hkStreamReader() override {}
 };
 
 // Reads bytes from a block of memory. The base classes are the ones the image's type information names.
-class Ownercba570 : public hkStreamReader
+class hkMemoryStreamReader : public hkStreamReader
 {
 public:
     // Gives the buffer back to the thread's allocator when the ownership word is 0 or 1.
-    ~Ownercba570() override;  // compared: 0xcba570
+    ~hkMemoryStreamReader() override;  // compared: 0xcba570
 
     void*         buffer;     // 10
     std::uint8_t  unk18[8];   // 18
     std::uint8_t  unk20[4];   // 20
     std::uint32_t ownership;  // 24
 };
-static_assert(offsetof(Ownercba570, ownership) == 0x24, "ownership offset");
+static_assert(offsetof(hkMemoryStreamReader, ownership) == 0x24, "ownership offset");

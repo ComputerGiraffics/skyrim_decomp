@@ -4,7 +4,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_e_o2.cpp:283
 // Adapted bodies: Owner359d10::Function359d10, from src/f4staging/f4blk_1404f0000_e_o2.cpp (0x1404fe600) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // unk08, unk20: GUESS(low)
-// SCRIPT_PARAMETER, TESFullName, GetFullName, MagicItemBase, SpellItem, TESObjectREFR, PlayerCharacter, Script, ParseParameters, apParameters, apRefObject, apContainer, apScript, apScriptLocals, auiOffset, bResult, pActor, pparamForm, iwhichHand, pSpell, pSpellName, pLog, pHand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SCRIPT_PARAMETER, GetFullName, ParseParameters, apParameters, apRefObject, apContainer, apScript, apScriptLocals, auiOffset, bResult, pActor, pparamForm, iwhichHand, pSpell, pSpellName, pLog, pHand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESObjectREFR: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; partial view; the class in bsscript/Actor_a004e0.h lacks the form type, the parent cell and the name getter, and skyrim_shared/refs/TESObjectREFR.h brings a second TESForm and TESObjectCELL
+// TESFullName, MagicItemBase, SpellItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; partial views; only the place of the name part in a spell and its name getter are declared
+// PlayerCharacter, Script: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; partial views; only the base of the player and the parameter reader are declared
 // unk60: GUESS(low); guess: the parent cell of the reference
 // apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // afReturnValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

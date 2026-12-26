@@ -15,6 +15,6 @@
 class Owner2b3bb0 : public TESObjectLAND
 {
 public:
-    // Stores the red, green and blue of a colour as bytes in the given vertex of the given quadrant; alpha is not kept.
+    // Stores the red, green and blue of a colour as bytes in the given vertex of the given block (guess: a quadrant); alpha is not kept.
     void Function2b3bb0(std::int32_t aiBlock, std::int32_t index, const NiColorA& arColor);
 };

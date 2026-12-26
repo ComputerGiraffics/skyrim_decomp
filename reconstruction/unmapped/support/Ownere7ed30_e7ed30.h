@@ -4,10 +4,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_6_o2.cpp:539
 // Adapted bodies: Functione7ed30, from src/f4staging/f4blk_142420000_6_o2.cpp (0x142426b70) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Range_e7ed30, Command_e7ed30: GUESS(low); the elements of the two block queues
-// Ownere7ed30, Ownere7ed30::Functione7ed30, Callee_e81b20, PushRange, PushCommand, unk00, a_offset, a_value, a_item: GUESS(low)
+// Ownere7ed30, Ownere7ed30::Functione7ed30, Callee_e81b20, PushRange, PushCommand, Ownere7ed30::unk00, a_offset, a_value, a_item: GUESS(low)
 // range, command: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // commands, ranges, start, count, offset, value, block: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Function_e81210, Functione81210, unk00, size, data: from unmapped/support/Function_e81210.h, labelled there
+// Function_e81210, Functione81210, Function_e81210::unk00, size, data: from unmapped/support/Function_e81210.h, labelled there
 // Function_e813c0, Functione813c0: from unmapped/support/Function_e813c0.h, labelled there
 #pragma once
 

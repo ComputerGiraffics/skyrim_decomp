@@ -7,7 +7,7 @@
 // 0x2b3bb0 Owner2b3bb0::Function2b3bb0
 #include "Owner2b3bb0_2b3bb0.h"
 
-// Stores the red, green and blue of a colour as bytes in the given vertex of the given quadrant; alpha is not kept.
+// Stores the red, green and blue of a colour as bytes in the given vertex of the given block (guess: a quadrant); alpha is not kept.
 void Owner2b3bb0::Function2b3bb0(std::int32_t aiBlock, std::int32_t index, const NiColorA& arColor)
 {
     loadedData->colors[aiBlock][index].r = static_cast<std::uint8_t>(arColor.red * 255.0f);
