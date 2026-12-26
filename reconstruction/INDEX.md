@@ -79427,6 +79427,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/D3DX_BC3_10351c0` | `Function10351c0` (GUESS) | `sse-steam-1-7-104` / `0x10351c0` / 2283 | `o2-fpfast-noeh` | `reports/sse-steam-1-7-104/0x10351c0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1034590` | `Function1035ab0` (GUESS) | `sse-steam-1-7-104` / `0x1035ab0` / 2328 | `o2-fpfast-noeh` | `reports/sse-steam-1-7-104/0x1035ab0.json` | matched | full | - |
 | `unmapped/support/Obj10363d0` | `Function10363d0` (GUESS) | `sse-steam-1-7-104` / `0x10363d0` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10363d0.json` | matched | full | - |
+| `unmapped/support/D3DX_BC1_10363e0` | `Function10363e0` (GUESS) | `sse-steam-1-7-104` / `0x10363e0` / 317 | `o2-fpfast-noeh` | `reports/sse-steam-1-7-104/0x10363e0.json` | matched | full | - |
 | `unmapped/support/D3DX_BC1_1036520` | `Function1036520` (GUESS) | `sse-steam-1-7-104` / `0x1036520` / 4742 | `o2-fpfast-noeh` | `reports/sse-steam-1-7-104/0x1036520.json` | matched | full | - |
 | `unmapped/support/D3DX_BC1_1036520` | `Function10377b0` (GUESS) | `sse-steam-1-7-104` / `0x10377b0` / 5056 | `o2-fpfast-noeh` | `reports/sse-steam-1-7-104/0x10377b0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1038b70` | `Function1038b70` (GUESS) | `sse-steam-1-7-104` / `0x1038b70` / 99 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1038b70.json` | matched | full | - |
@@ -102735,7 +102736,10 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj15a0990` | `Function15a0990` (GUESS) | `sse-steam-1-7-104` / `0x15a0990` / 57 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a0990.json` | matched | full | - |
 | `bscore/Unlock15a09d0` | `Function15a09d0` (GUESS) | `sse-steam-1-7-104` / `0x15a09d0` / 16 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a09d0.json` | matched | full | - |
 | `skyrim_shared/facegen/FaceGenCoordinateFile_15a1240` | `Function15a1240` (GUESS) | `sse-steam-1-7-104` / `0x15a1240` / 201 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a1240.json` | matched | full | - |
+| `skyrim_shared/facegen/FreeFunction_15a1470` | `Function15a1470` (GUESS) | `sse-steam-1-7-104` / `0x15a1470` / 319 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a1470.json` | matched | full | - |
 | `skyrim_shared/facegen/FaceGenCoordinateFile_15a1240` | `Function15a19e0` (GUESS) | `sse-steam-1-7-104` / `0x15a19e0` / 233 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a19e0.json` | matched | full | - |
+| `skyrim_shared/facegen/FreeFunction_15a2410` | `Function15a2410` (GUESS) | `sse-steam-1-7-104` / `0x15a2410` / 326 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a2410.json` | matched | full | - |
+| `skyrim_shared/facegen/FreeFunction_15a2560` | `Function15a2560` (GUESS) | `sse-steam-1-7-104` / `0x15a2560` / 314 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a2560.json` | matched | full | - |
 | `std/StdVectorResize_15a3580` | `Function15a3580` (GUESS) | `sse-steam-1-7-104` / `0x15a3580` / 364 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a3580.json` | matched | full | - |
 | `skyrim_shared/facegen/FaceGenDetail_15a36f0` | `Function15a36f0` (GUESS) | `sse-steam-1-7-104` / `0x15a36f0` / 646 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a36f0.json` | matched | full | - |
 | `skyrim_shared/facegen/FR2MatrixVTC_15a3980` | `Function15a3980` (GUESS) | `sse-steam-1-7-104` / `0x15a3980` / 451 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a3980.json` | matched | full | - |
