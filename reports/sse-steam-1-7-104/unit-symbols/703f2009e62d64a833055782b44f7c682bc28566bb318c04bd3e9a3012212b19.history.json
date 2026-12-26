@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/703f2009e62d64a833055782b44f7c682bc28566bb318c04bd3e9a3012212b19.json",
+  "versions": [
+    {
+      "sha256": "703f2009e62d64a833055782b44f7c682bc28566bb318c04bd3e9a3012212b19",
+      "base": null,
+      "added": [
+        "?SpawnHazard@SpawnHazardEffect_666ed0@@QEAAXXZ",
+        "?GetBaseObject@SpawnHazardEffect_666ed0@@QEBAPEBUEffectSetting_666ed0@@XZ",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "?GetMagnitude@SpawnHazardEffect_666ed0@@QEBAMXZ",
+        "?InheritAndScale@SpawnData666ed0@@QEAAXPEAVMagicItem@@PEBUEffectSetting@@_NM@Z",
+        "?Spawn@Hazard666ed0@@SAPEAV1@AEBUSpawnData666ed0@@@Z",
+        "?kNullHandle@@3IA",
+        "?GetHandle@?$BSPointerHandleManagerInterface@VHazard666ed0@@UHandleManager666ed0@@@@SA?AU?$BSPointerHandle@VHazard666ed0@@@@PEAVHazard666ed0@@@Z"
+      ]
+    }
+  ]
+}

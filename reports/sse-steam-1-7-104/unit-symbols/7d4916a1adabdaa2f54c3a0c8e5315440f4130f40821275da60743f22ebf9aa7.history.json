@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7d4916a1adabdaa2f54c3a0c8e5315440f4130f40821275da60743f22ebf9aa7.json",
+  "versions": [
+    {
+      "sha256": "7d4916a1adabdaa2f54c3a0c8e5315440f4130f40821275da60743f22ebf9aa7",
+      "base": null,
+      "added": [
+        "??_GGFxTextClipboard@@UEAAPEAXI@Z",
+        "??_GGFxTextKeyMap@@UEAAPEAXI@Z",
+        "??1GFxFontLib@@UEAA@XZ",
+        "??_GGFxFontCacheManager@@UEAAPEAXI@Z",
+        "??_7GFxTextClipboard@@6B@",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "??1WStringBuffer@Scaleform@@QEAA@XZ",
+        "??_7GFxState@@6B@",
+        "??1GRefCountImplCore@@UEAA@XZ",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "?__global_delete@@YAXPEAX_K@Z",
+        "??_7GFxFontLib@@6B@",
+        "?Release@GFxResource@@QEAAXXZ",
+        "??_7GFxFontCacheManager@@6B@",
+        "?dtor_deleting@GFxFontCache@@QEAAPEAXI@Z",
+        "??1GFxTextClipboard@@UEAA@XZ"
+      ]
+    }
+  ]
+}

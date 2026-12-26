@@ -415,6 +415,23 @@ not legal advice; a maintainer may amend or revoke it.
   `tools/literal_policy.py` holds the two (`APPROVED_DISTINCT`), and applies each only in a unit that claims that
   function and no other.
 
+### c2scope and MSVC decompilations (#5490, 2026-12-26)
+
+Maintainer decision by Staff-Member, 2026-12-26, for
+[#5490](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5490), recorded here by an agent. It is a project rule,
+not legal advice.
+
+- Contributors may run [c2scope](https://github.com/NoahBPeterson/c2scope) (MIT, at `c4b305bb` on 2026-12-26)
+  locally, patched copy included, as their own licence decision. The project neither endorses nor forbids it and
+  cannot give permission on Microsoft's behalf.
+- Patch only a separate copy, never the compiler used for `compare`, and set `C2TRACE_REMOTE=0`. No traces, symbols,
+  compiler files or tool code go into commits, PRs, issues or CI. A forced build is never a match; only the official
+  compare with the unmodified compiler counts.
+- Its published notes and `neartriage.py` may be used. Lessons may go in cookbook notes in one's own words if ordinary
+  compiles confirm them. This does not cover its lifters or the repositories it links.
+- Do not use MSVC6-decomp or the MSVC-2005/2012 decompilations for work here.
+- If the tracer or its notes shaped a draft, say so in one line in the PR description, not in unit headers.
+
 ## Primary host and internal sampling directive (2026-11-17)
 
 awarebayes directs the internal primary host to be the native Windows PC, with Mac Wine as

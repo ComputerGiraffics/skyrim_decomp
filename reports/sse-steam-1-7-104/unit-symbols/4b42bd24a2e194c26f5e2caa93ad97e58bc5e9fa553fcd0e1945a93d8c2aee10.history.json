@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4b42bd24a2e194c26f5e2caa93ad97e58bc5e9fa553fcd0e1945a93d8c2aee10.json",
+  "versions": [
+    {
+      "sha256": "4b42bd24a2e194c26f5e2caa93ad97e58bc5e9fa553fcd0e1945a93d8c2aee10",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Function41abd0@@YAXPEAUMatrix3_41abd0@@MMMM@Z",
+        "__libm_sse2_sincosf_"
+      ]
+    }
+  ]
+}

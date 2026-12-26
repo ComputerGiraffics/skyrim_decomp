@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/846b087457d8220c26057cda48ed12df5de763f4a5588cd0f31f65c05433841b.json",
+  "versions": [
+    {
+      "sha256": "846b087457d8220c26057cda48ed12df5de763f4a5588cd0f31f65c05433841b",
+      "base": null,
+      "added": [
+        "?Function1447fc0@Owner1447fc0@@SA_NPEAUJsonFieldExtractors1JsonReader@@PEBDPEAX_N3@Z",
+        "JsonLookup_13e6ad0",
+        "Text_1b01720",
+        "Text_1b01760",
+        "JsonFormatErr_13a06d0",
+        "gLogChannel_20d5040",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "Text_1b01780",
+        "LogConsole_12d7c70",
+        "LogSinkEn_128c1a0",
+        "LogSink_12d7cb0",
+        "Text_1b0fdc8",
+        "Text_1b01740"
+      ]
+    }
+  ]
+}

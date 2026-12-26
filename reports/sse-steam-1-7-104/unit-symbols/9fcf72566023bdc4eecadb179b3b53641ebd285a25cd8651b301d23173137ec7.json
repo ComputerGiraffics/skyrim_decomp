@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_fminf": {
+      "rva": 24940024,
+      "size": null
+    },
+    "?Function15377f0@@YAXXZ": {
+      "rva": 22247408,
+      "size": 340
+    },
+    "?g_forcePass_15377f0@@3_NA": {
+      "rva": 54747224,
+      "size": null
+    },
+    "?g_skipPass_15377f0@@3_NA": {
+      "rva": 54747921,
+      "size": null
+    },
+    "?g_cameraOwner_15377f0@@3PEAVCameraOwner_15377f0@@EA": {
+      "rva": 54747880,
+      "size": null
+    },
+    "?g_enabled_15377f0@@3_NA": {
+      "rva": 34435776,
+      "size": null
+    },
+    "?g_nearDist_15377f0@@3MA": {
+      "rva": 54747216,
+      "size": null
+    },
+    "?g_farDist_15377f0@@3MA": {
+      "rva": 54747220,
+      "size": null
+    },
+    "?g_splitFactor_15377f0@@3MB": {
+      "rva": 28587700,
+      "size": null
+    },
+    "?g_shadowState_15377f0@@3UShadowState_15377f0@@A": {
+      "rva": 53699488,
+      "size": null
+    },
+    "?g_baseFov_15377f0@@3MB": {
+      "rva": 28688104,
+      "size": null
+    },
+    "?UpdateProjection@Camera_15377f0@@QEAAXMMMII_N0M@Z": {
+      "rva": 15669152,
+      "size": null
+    },
+    "?GetViewDepthRange@ShadowState_15377f0@@QEAA?AUDepthRange_15377f0@@XZ": {
+      "rva": 16897840,
+      "size": null
+    },
+    "?g_depthLimit_15377f0@@3MB": {
+      "rva": 28587696,
+      "size": null
+    },
+    "?g_savedRange_15377f0@@3UDepthRange_15377f0@@A": {
+      "rva": 54747832,
+      "size": null
+    },
+    "?SetViewDepthRange@ShadowState_15377f0@@QEAAXMM@Z": {
+      "rva": 16897488,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_fminf",
+        "rva": "0x17c8df8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15377f0@@YAXXZ",
+        "rva": "0x15377f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_forcePass_15377f0@@3_NA",
+        "rva": "0x3436058",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_skipPass_15377f0@@3_NA",
+        "rva": "0x3436311",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cameraOwner_15377f0@@3PEAVCameraOwner_15377f0@@EA",
+        "rva": "0x34362e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_enabled_15377f0@@3_NA",
+        "rva": "0x20d72c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nearDist_15377f0@@3MA",
+        "rva": "0x3436050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_farDist_15377f0@@3MA",
+        "rva": "0x3436054",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_splitFactor_15377f0@@3MB",
+        "rva": "0x1b436b4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowState_15377f0@@3UShadowState_15377f0@@A",
+        "rva": "0x33363a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_baseFov_15377f0@@3MB",
+        "rva": "0x1b5bee8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateProjection@Camera_15377f0@@QEAAXMMMII_N0M@Z",
+        "rva": "0xef17a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetViewDepthRange@ShadowState_15377f0@@QEAA?AUDepthRange_15377f0@@XZ",
+        "rva": "0x101d730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_depthLimit_15377f0@@3MB",
+        "rva": "0x1b436b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_savedRange_15377f0@@3UDepthRange_15377f0@@A",
+        "rva": "0x34362b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetViewDepthRange@ShadowState_15377f0@@QEAAXMM@Z",
+        "rva": "0x101d5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

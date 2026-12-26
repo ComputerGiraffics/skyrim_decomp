@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4afb07ec627dd289994eabf3211f924f7108773a1d6ed40a357d5719e49461ac.json",
+  "versions": [
+    {
+      "sha256": "4afb07ec627dd289994eabf3211f924f7108773a1d6ed40a357d5719e49461ac",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?PutLight@BipedAnim_21b020@@QEAAXPEAVLightForm_21b020@@_N@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetShieldObjectSlot@TESObjectREFR@@QEAAHXZ",
+        "?g_bipedRefreshBlocked31df320@@3_NA",
+        "?RefreshPart@BipedAnim@@QEAAXAEAUBIPOBJECT@@_NPEAX@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

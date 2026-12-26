@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@bff0000000000000": {
+      "rva": 25403048,
+      "size": null
+    },
+    "?Functiondd5490@@YAXPEAUContext_dd5490@@_K1PEBD@Z": {
+      "rva": 14505104,
+      "size": 341
+    },
+    "?g_prefix_dd5490@@3QBDB": {
+      "rva": 27495488,
+      "size": null
+    },
+    "?Assign@GString_dd5490@@QEAAAEAU1@PEBD@Z": {
+      "rva": 13620288,
+      "size": null
+    },
+    "?Append@GString_dd5490@@QEAAAEAU1@AEBU1@@Z": {
+      "rva": 13621472,
+      "size": null
+    },
+    "??0GString_dd5490@@QEAA@XZ": {
+      "rva": 13617616,
+      "size": null
+    },
+    "?GetName@Movie_dd5490@@QEAAXPEAUGString_dd5490@@@Z": {
+      "rva": 13927904,
+      "size": null
+    },
+    "?g_midSep_dd5490@@3QBDB": {
+      "rva": 27495528,
+      "size": null
+    },
+    "?AppendString@GString_dd5490@@QEAAXPEBD_J@Z": {
+      "rva": 13622576,
+      "size": null
+    },
+    "?g_varName_dd5490@@3QBDB": {
+      "rva": 27495128,
+      "size": null
+    },
+    "?Release@ObjectInterface_dd5490@@QEAAXPEAUScriptValue_dd5490@@PEAX@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "?g_globalHeap_dd5490@@3PEAUHeap_dd5490@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?g_tailSep_dd5490@@3QBDB": {
+      "rva": 28673216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@bff0000000000000",
+        "rva": "0x1839ea8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondd5490@@YAXPEAUContext_dd5490@@_K1PEBD@Z",
+        "rva": "0xdd5490",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefix_dd5490@@3QBDB",
+        "rva": "0x1a38c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Assign@GString_dd5490@@QEAAAEAU1@PEBD@Z",
+        "rva": "0xcfd440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Append@GString_dd5490@@QEAAAEAU1@AEBU1@@Z",
+        "rva": "0xcfd8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GString_dd5490@@QEAA@XZ",
+        "rva": "0xcfc9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetName@Movie_dd5490@@QEAAXPEAUGString_dd5490@@@Z",
+        "rva": "0xd485e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_midSep_dd5490@@3QBDB",
+        "rva": "0x1a38c68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AppendString@GString_dd5490@@QEAAXPEBD_J@Z",
+        "rva": "0xcfdd30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_varName_dd5490@@3QBDB",
+        "rva": "0x1a38ad8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@ObjectInterface_dd5490@@QEAAXPEAUScriptValue_dd5490@@PEAX@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_dd5490@@3PEAUHeap_dd5490@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tailSep_dd5490@@3QBDB",
+        "rva": "0x1b584c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eed55ad41ebb6a7bb40380d73e23b4b59a9339779d8adc9e3bb313c72761cd4a.json",
+  "versions": [
+    {
+      "sha256": "eed55ad41ebb6a7bb40380d73e23b4b59a9339779d8adc9e3bb313c72761cd4a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function12571c0@ContentService12571c0@@QEAA?AW4RequestResult12571c0@@VBSContentId@BSPlatform@@PEBD1_N@Z",
+        "?Function1257290@ContentService12571c0@@QEAA?AW4RequestResult12571c0@@VBSContentId@BSPlatform@@@Z",
+        "?Function1257330@ContentService12571c0@@QEAA?AW4RequestResult12571c0@@VBSContentId@BSPlatform@@@Z",
+        "?GetText@BSContentId@BSPlatform@@QEBAPEBDXZ",
+        "??_7?$_Func_impl_no_alloc@ULambda6ac90b51@@XW4BNetResult@BSPlatform@@_K@std@@6B@",
+        "?Send12b9cb0@@YA_KAEBUReportRequest12571c0@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z",
+        "??1BSContentId@BSPlatform@@QEAA@XZ",
+        "??_7?$_Func_impl_no_alloc@ULambda80e2e0f5@@XW4BNetResult@BSPlatform@@_K@std@@6B@",
+        "?Send12b9fa0@@YA_KAEBUContentRequest1257290@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z",
+        "??_7?$_Func_impl_no_alloc@ULambda8fad2c03@@XW4BNetResult@BSPlatform@@_K@std@@6B@",
+        "?Send12ba180@@YA_KAEBUContentRequest1257290@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z"
+      ]
+    }
+  ]
+}

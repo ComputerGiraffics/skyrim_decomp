@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5d039a99c2fd12d2eaaf3376e4b6dc725750598fbbc65ac969f42c4d503bf1c.json",
+  "versions": [
+    {
+      "sha256": "e5d039a99c2fd12d2eaaf3376e4b6dc725750598fbbc65ac969f42c4d503bf1c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function54fe30@@YAXPEAUCache_54fe30@@@Z",
+        "?LockForWrite@ReadWriteLock_54fe30@@QEAAXXZ",
+        "?g_timeoutSec_54fe30@@3MA",
+        "?g_currentTimeMs_54fe30@@3IA",
+        "?RemoveReference@Item_54fe30@@QEAAXXZ",
+        "?Erase@ItemArray_54fe30@@QEAA?AUItemIter_54fe30@@U2@@Z",
+        "?LockForRead@ReadWriteLock_54fe30@@QEAAXXZ",
+        "?UnlockForRead@ReadWriteLock_54fe30@@QEAAXXZ",
+        "?UnlockForWrite@ReadWriteLock_54fe30@@QEAAXXZ",
+        "??1WriteLockGuard_54fe30@@QEAA@XZ"
+      ]
+    }
+  ]
+}

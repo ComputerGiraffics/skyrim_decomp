@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Resize@PackedBuffers_ca3f90@@QEAAXH@Z": {
+      "rva": 13254544,
+      "size": 329
+    },
+    "?g_allocator_ca3f90@@3UAllocator_ca3f90@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?Reserve_ca3f90@@YAXAEAUAllocator_ca3f90@@PEAXHH@Z": {
+      "rva": 11155184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Resize@PackedBuffers_ca3f90@@QEAAXH@Z",
+        "rva": "0xca3f90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator_ca3f90@@3UAllocator_ca3f90@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve_ca3f90@@YAXAEAUAllocator_ca3f90@@PEAXHH@Z",
+        "rva": "0xaa36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

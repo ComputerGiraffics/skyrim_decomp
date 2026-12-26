@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?UpdateRagdoll@HkbRagdollDriver_aca320@@QEAAXPEAUDriverContext_aca320@@@Z": {
+      "rva": 11313952,
+      "size": 267
+    },
+    "?ResetDriver@HkbRagdollDriver_aca320@@QEAAXXZ": {
+      "rva": 11310800,
+      "size": null
+    },
+    "?GetRagdollInstance@RagdollController_aca320@@QEBAPEAURagdollInstance_aca320@@XZ": {
+      "rva": 12522032,
+      "size": null
+    },
+    "??1RagdollController_aca320@@QEAA@XZ": {
+      "rva": 12521168,
+      "size": null
+    },
+    "?gMemoryRouterTlsSlot_aca320@@3KA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0RagdollController_aca320@@QEAA@PEAURagdollInstance_aca320@@@Z": {
+      "rva": 12520368,
+      "size": null
+    },
+    "?SyncContext_aca320@@YAXPEAUDriverContext_aca320@@@Z": {
+      "rva": 11317536,
+      "size": null
+    },
+    "?GetWorld_aca320@@YAPEAXPEAUDriverContext_aca320@@@Z": {
+      "rva": 11316848,
+      "size": null
+    },
+    "?AddToWorld@RagdollInstance_aca320@@QEAAXPEAX_N@Z": {
+      "rva": 12536864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateRagdoll@HkbRagdollDriver_aca320@@QEAAXPEAUDriverContext_aca320@@@Z",
+        "rva": "0xaca320",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResetDriver@HkbRagdollDriver_aca320@@QEAAXXZ",
+        "rva": "0xac96d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRagdollInstance@RagdollController_aca320@@QEBAPEAURagdollInstance_aca320@@XZ",
+        "rva": "0xbf1230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RagdollController_aca320@@QEAA@XZ",
+        "rva": "0xbf0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMemoryRouterTlsSlot_aca320@@3KA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0RagdollController_aca320@@QEAA@PEAURagdollInstance_aca320@@@Z",
+        "rva": "0xbf0bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SyncContext_aca320@@YAXPEAUDriverContext_aca320@@@Z",
+        "rva": "0xacb120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorld_aca320@@YAPEAXPEAUDriverContext_aca320@@@Z",
+        "rva": "0xacae70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddToWorld@RagdollInstance_aca320@@QEAAXPEAX_N@Z",
+        "rva": "0xbf4c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ae64bec4109fabd723e6b91dcaa22cb3a3e8aa8db97b2eb25c729e2a3e5a72c.json",
+  "versions": [
+    {
+      "sha256": "2ae64bec4109fabd723e6b91dcaa22cb3a3e8aa8db97b2eb25c729e2a3e5a72c",
+      "base": null,
+      "added": [
+        "?FindPointerKey@KeyMapac4c00@@QEBA_J_K@Z",
+        "?FindIntegerKey@KeyMapac4c00@@QEBA_J_K@Z",
+        "?GetPointerKeyValue@KeyMapac4c00@@QEBA_K_K0@Z",
+        "?GetIntegerKeyValue@KeyMapac4c00@@QEBA_K_K0@Z"
+      ]
+    }
+  ]
+}

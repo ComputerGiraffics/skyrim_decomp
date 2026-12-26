@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionddb830@Ownerddb830@@SAXPEAV1@@Z": {
+      "rva": 14530608,
+      "size": 601
+    },
+    "FixedArgumentTargetd78540": {
+      "rva": 14124352,
+      "size": null
+    },
+    "?ReadUInt@Streamddb830@@QEAAII@Z": {
+      "rva": 14129664,
+      "size": null
+    },
+    "?Invoked78530@FixedArgumentContinuation@@SAXPEAX@Z": {
+      "rva": 14124336,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionddb830@Ownerddb830@@SAXPEAV1@@Z",
+        "rva": "0xddb830",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "FixedArgumentTargetd78540",
+        "rva": "0xd78540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadUInt@Streamddb830@@QEAAII@Z",
+        "rva": "0xd79a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Invoked78530@FixedArgumentContinuation@@SAXPEAX@Z",
+        "rva": "0xd78530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/02fd4071a12ceaa7a2c47ea9ee2ddca43061e0a6d8ac62ffce9124ffca3e0b64.json",
+  "versions": [
+    {
+      "sha256": "02fd4071a12ceaa7a2c47ea9ee2ddca43061e0a6d8ac62ffce9124ffca3e0b64",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?RequestClose_5b70d0@@YAXXZ",
+        "?g_loadOrder32049c0@@3PEAVLoadOrder_32049c0@@EA",
+        "?HasChanged_5f3cf0@@YA_NPEAVLoadOrder_32049c0@@I@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0MessageBoxData_5b5470@@QEAA@XZ",
+        "?g_bodyText20ae858@@3PEBDEB",
+        "?Set@String_5b5470@@QEAA_NPEBDI@Z",
+        "?g_buttonA_5b5470@@3PEBDEB",
+        "?Add@ButtonList_5b5470@@QEAAXPEBD@Z",
+        "?g_buttonB_5b5470@@3PEBDEB",
+        "??_7CloseManagerCallback_5b70d0@@6B@",
+        "?QueueMessageBox_5b5470@@YAXPEAVMessageBoxData_5b5470@@@Z",
+        "?g_modMenu_32111b0@@3VGFxValue@@A",
+        "?g_method18f4a00@@3QBDB",
+        "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

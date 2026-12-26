@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond271d0@@YAXPEAULoadProcess_d271d0@@PEAUTagInfo_d271d0@@@Z": {
+      "rva": 13791696,
+      "size": 337
+    },
+    "?PopulateBuffer@Stream_d271d0@@QEAAXH@Z": {
+      "rva": 14124352,
+      "size": null
+    },
+    "?g_tagFmt_d271d0@@3QBDB": {
+      "rva": 27431704,
+      "size": null
+    },
+    "?LogTag@Log_d271d0@@QEAAXPEBDI@Z": {
+      "rva": 13809840,
+      "size": null
+    },
+    "?g_countFmt_d271d0@@3QBDB": {
+      "rva": 27431736,
+      "size": null
+    },
+    "?LogCount@Log_d271d0@@QEAAXPEBDI@Z": {
+      "rva": 13809872,
+      "size": null
+    },
+    "?AllocFallback@BumpAllocator_d271d0@@QEAAPEAX_K@Z": {
+      "rva": 14162096,
+      "size": null
+    },
+    "??_7Tag_d271d0@@6B@": {
+      "rva": 27431592,
+      "size": null
+    },
+    "?Read@Tag_d271d0@@QEAAXPEAULoadProcess_d271d0@@@Z": {
+      "rva": 13816640,
+      "size": null
+    },
+    "?Reserve@TagArray_d271d0@@QEAAXPEBX_K@Z": {
+      "rva": 13817872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond271d0@@YAXPEAULoadProcess_d271d0@@PEAUTagInfo_d271d0@@@Z",
+        "rva": "0xd271d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopulateBuffer@Stream_d271d0@@QEAAXH@Z",
+        "rva": "0xd78540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tagFmt_d271d0@@3QBDB",
+        "rva": "0x1a29318",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogTag@Log_d271d0@@QEAAXPEBDI@Z",
+        "rva": "0xd2b8b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_countFmt_d271d0@@3QBDB",
+        "rva": "0x1a29338",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogCount@Log_d271d0@@QEAAXPEBDI@Z",
+        "rva": "0xd2b8d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocFallback@BumpAllocator_d271d0@@QEAAPEAX_K@Z",
+        "rva": "0xd818b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Tag_d271d0@@6B@",
+        "rva": "0x1a292a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Read@Tag_d271d0@@QEAAXPEAULoadProcess_d271d0@@@Z",
+        "rva": "0xd2d340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@TagArray_d271d0@@QEAAXPEBX_K@Z",
+        "rva": "0xd2d810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

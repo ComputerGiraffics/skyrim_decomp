@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0SampledHeightField_b48b90@@QEAA@PEBVSourceHeightField_b48b90@@@Z": {
+      "rva": 11832208,
+      "size": 311
+    },
+    "??_7SampledHeightField_b48b90@@6B@": {
+      "rva": 27176216,
+      "size": null
+    },
+    "?gAllocator_b48b90@@3VAllocator_b48b90@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?Reserve_b48b90@@YAXAEAVAllocator_b48b90@@PEAUFloatArray_b48b90@@HH@Z": {
+      "rva": 11155184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0SampledHeightField_b48b90@@QEAA@PEBVSourceHeightField_b48b90@@@Z",
+        "rva": "0xb48b90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SampledHeightField_b48b90@@6B@",
+        "rva": "0x19ead18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gAllocator_b48b90@@3VAllocator_b48b90@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve_b48b90@@YAXAEAVAllocator_b48b90@@PEAUFloatArray_b48b90@@HH@Z",
+        "rva": "0xaa36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

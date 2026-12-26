@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/109539dcdb126be486ab1adb78f8956a97bd9c9f5fd66a15069a85e02c0f95d6.json",
+  "versions": [
+    {
+      "sha256": "109539dcdb126be486ab1adb78f8956a97bd9c9f5fd66a15069a85e02c0f95d6",
+      "base": null,
+      "added": [
+        "?SetPlaneEquations@hkpConvexVerticesShape@@QEAAXAEBV?$hkArray@UhkVector4@@@@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?Functionc3bd50@hkpConvexVerticesShape@@QEAAXXZ"
+      ]
+    }
+  ]
+}

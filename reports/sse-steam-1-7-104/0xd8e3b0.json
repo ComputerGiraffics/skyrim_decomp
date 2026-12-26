@@ -1,0 +1,196 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "3cea12753d6e5f49db8f3d3e5d58bd18b57269c47baf21af3402b8d8141963f4",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/thirdparty/scaleform/GFxRenderConfig_e77f20.h",
+          "reconstruction/thirdparty/scaleform/GFxResource_d07fb0.h",
+          "reconstruction/thirdparty/scaleform/GFxTextClipboard_d8eb20.cpp",
+          "reconstruction/thirdparty/scaleform/GFxTextClipboard_d8eb20.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "1ae613e5db5ec9426f5aa4feae8c8ecda63abfea",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "f7827c27b6e3340fdd21f71e713bb58bd94df0c0",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "8246815cfcb119fc18014c9d70ff7956f8928c9f547c7bf898106314d1efd24c",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "3802b1d1aedc3905cbecbd87ed85efe83b392df7c274cf95ae67445ffb2b8b3b",
+    "os": "windows",
+    "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51991027702,
+    "rva": "0xd8e3b0",
+    "schema": 2,
+    "source_sha256": "fcbf2738772f13a01bf2fdec861088647a4c9bb04d39cf1a48a1f6979d097e7e",
+    "status": "pass",
+    "symbols": [
+      "??1GFxTextClipboard@@UEAA@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "8246815cfcb119fc18014c9d70ff7956f8928c9f547c7bf898106314d1efd24c",
+      "normalized_sha256": "3802b1d1aedc3905cbecbd87ed85efe83b392df7c274cf95ae67445ffb2b8b3b",
+      "rva": 14214064,
+      "size": 73
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/thirdparty/scaleform/GFxTextClipboard_d8eb20.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xd8e3b0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-noeh.json",
+    "sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "20b4996205d12589b48016a2b683bc3dcea7947855ef5af5ae47a47a99cd958f",
+          "code_sections": 1,
+          "object_sha256": "3cea12753d6e5f49db8f3d3e5d58bd18b57269c47baf21af3402b8d8141963f4"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 20,
+          "code_bytes_exact": 53,
+          "code_bytes_total": 73,
+          "eh": {
+            "bytes": 8,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 5
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 14214064,
+          "size": 73,
+          "symbol": "??1GFxTextClipboard@@UEAA@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/thirdparty/scaleform/GFxTextClipboard_d8eb20.cpp",
+          "source_revision": "fcbf2738772f13a01bf2fdec861088647a4c9bb04d39cf1a48a1f6979d097e7e"
+        },
+        "symbol_map_sha256": "7d4916a1adabdaa2f54c3a0c8e5315440f4130f40821275da60743f22ebf9aa7",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xd8e3b0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/thirdparty/scaleform/GFxTextClipboard_d8eb20.cpp",
+    "digest": "fcbf2738772f13a01bf2fdec861088647a4c9bb04d39cf1a48a1f6979d097e7e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/thirdparty/scaleform/GFxRenderConfig_e77f20.h",
+      "reconstruction/thirdparty/scaleform/GFxResource_d07fb0.h",
+      "reconstruction/thirdparty/scaleform/GFxTextClipboard_d8eb20.cpp",
+      "reconstruction/thirdparty/scaleform/GFxTextClipboard_d8eb20.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/7d4916a1adabdaa2f54c3a0c8e5315440f4130f40821275da60743f22ebf9aa7.json",
+    "sha256": "7d4916a1adabdaa2f54c3a0c8e5315440f4130f40821275da60743f22ebf9aa7"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

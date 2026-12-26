@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2f6117266e9b748b88c3c01f6db0ab670ef1c27d2cf3890217670498db34b7a6.json",
+  "versions": [
+    {
+      "sha256": "2f6117266e9b748b88c3c01f6db0ab670ef1c27d2cf3890217670498db34b7a6",
+      "base": null,
+      "added": [
+        "__imp_GetClientRect",
+        "__real@3f800000",
+        "?Functionfcd3b0@@YA_NPEAXPEBUCamera_fcd3b0@@HHAEAUVec3_fcd3b0@@2@Z",
+        "?ViewPointToRay_ef0300@@YAXPEBUCamera_fcd3b0@@MMAEAUVec3_fcd3b0@@1@Z"
+      ]
+    }
+  ]
+}

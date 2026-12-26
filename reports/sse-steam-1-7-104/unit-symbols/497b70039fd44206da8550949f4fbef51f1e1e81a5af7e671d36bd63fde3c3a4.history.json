@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/497b70039fd44206da8550949f4fbef51f1e1e81a5af7e671d36bd63fde3c3a4.json",
+  "versions": [
+    {
+      "sha256": "497b70039fd44206da8550949f4fbef51f1e1e81a5af7e671d36bd63fde3c3a4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSUploadRequest@BSPlatform@@QEAA@$$QEAV01@@Z",
+        "??0BSDownloadRequest@BSPlatform@@QEAA@$$QEAURequestResult12b3440@@$$QEAV?$function@$$A6AXW4BNetResult@BSPlatform@@_KPEBD@Z@std@@@Z",
+        "??0BSDownloadRequest@BSPlatform@@QEAA@$$QEAV01@@Z",
+        "??0BSUploadWithProgressRequest@BSPlatform@@QEAA@PEAX$$QEAURequestResult12b3440@@$$QEAV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z",
+        "??_7BSAsyncRequestBase@BSPlatform@@6B@",
+        "??0RequestResult12b3440@@QEAA@$$QEAU0@@Z",
+        "??0RequestName12b2560@@QEAA@$$QEAU0@@Z",
+        "??_7?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@BSPlatform@@6B@",
+        "?_Reset_move@?$_Func_class@XW4BNetResult@BSPlatform@@_K@std@@IEAAX$$QEAV12@@Z",
+        "??_7BSUploadRequest@BSPlatform@@6B@",
+        "??1BSAsyncRequestBase@BSPlatform@@UEAA@XZ",
+        "??1RequestResult12b3440@@UEAA@XZ",
+        "??1?$_Func_class@XW4BNetResult@BSPlatform@@_K@std@@QEAA@XZ",
+        "_Xtime_get_ticks",
+        "??_7?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KPEBD@Z@std@@@BSPlatform@@6B@",
+        "?_Reset_move@?$_Func_class@XW4BNetResult@BSPlatform@@_KPEBD@std@@IEAAX$$QEAV12@@Z",
+        "??_7BSDownloadRequest@BSPlatform@@6B@",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@RequestText12b2560@@QEAA_NPEBDI@Z",
+        "??1?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KPEBD@Z@std@@@BSPlatform@@UEAA@XZ",
+        "??1RequestBlock12b2560@@QEAA@XZ",
+        "??1RequestObject12b2560@@QEAA@XZ",
+        "??1RequestText12b2560@@QEAA@XZ",
+        "??1?$_Func_class@XW4BNetResult@BSPlatform@@_KPEBD@std@@QEAA@XZ",
+        "??_7BSUploadWithProgressRequest@BSPlatform@@6B@"
+      ]
+    }
+  ]
+}

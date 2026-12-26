@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b84c7b6249a8328d02c4bc17d55c43b89ec9caa9d152bb008fd56fedc2bc71a1.json",
+  "versions": [
+    {
+      "sha256": "b84c7b6249a8328d02c4bc17d55c43b89ec9caa9d152bb008fd56fedc2bc71a1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$_Emplace_reallocate@UStdVector13f7be0@@@?$vector@UStdVector13f7be0@@V?$StdAllocator12dba20@UStdVector13f7be0@@@@@std@@QEAAPEAUStdVector13f7be0@@QEAU2@$$QEAU2@@Z",
+        "?_Reallocate_exactly@?$vector@UStdVector13f7be0@@V?$StdAllocator12dba20@UStdVector13f7be0@@@@@std@@AEAAX_K@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??0StdVector13f7be0@@QEAA@$$QEAU0@@Z",
+        "?_Change_array@?$vector@UStdVector13f7be0@@V?$StdAllocator12dba20@UStdVector13f7be0@@@@@std@@AEAAXQEAUStdVector13f7be0@@_K1@Z",
+        "?_Xlength@?$vector@UStdVector13f7be0@@V?$StdAllocator12dba20@UStdVector13f7be0@@@@@std@@CAXXZ",
+        "?_Destroy@?$vector@UStdVector13f7be0@@V?$StdAllocator12dba20@UStdVector13f7be0@@@@@std@@AEAAXPEAUStdVector13f7be0@@0@Z",
+        "?deallocate@?$StdAllocator@UStdVector13f7be0@@@impl@bnet@@QEAAXPEAUStdVector13f7be0@@_K@Z",
+        "_CxxThrowException",
+        "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@UStdVector13f7be0@@V?$StdAllocator12dba20@UStdVector13f7be0@@@@@std@@@std@@QEAAAEAV?$StdAllocator12dba20@UStdVector13f7be0@@@@XZ",
+        "?reserve@?$vector@UStdVector13f7be0@@V?$StdAllocator12dba20@UStdVector13f7be0@@@@@std@@QEAAX_K@Z"
+      ]
+    }
+  ]
+}

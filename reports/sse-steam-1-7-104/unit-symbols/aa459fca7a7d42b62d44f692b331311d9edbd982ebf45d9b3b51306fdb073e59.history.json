@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/aa459fca7a7d42b62d44f692b331311d9edbd982ebf45d9b3b51306fdb073e59.json",
+  "versions": [
+    {
+      "sha256": "aa459fca7a7d42b62d44f692b331311d9edbd982ebf45d9b3b51306fdb073e59",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ConfirmDelete_5b40a0@@YAXAEBVGFxValue@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0MessageBoxData_5b5470@@QEAA@XZ",
+        "?g_bodyText20ae828@@3PEBDEB",
+        "?Set@String_5b5470@@QEAA_NPEBDI@Z",
+        "?g_buttonA_5b5470@@3PEBDEB",
+        "?Add@ButtonList_5b5470@@QEAAXPEBD@Z",
+        "?g_buttonB_5b5470@@3PEBDEB",
+        "??_7DeleteModCallback_5b40a0@@6B@",
+        "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?QueueMessageBox_5b5470@@YAXPEAVMessageBoxData_5b5470@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??3MessageCallback_5b5470@@SAXPEAX_K@Z",
+        "??1MessageCallback_5b5470@@UEAA@XZ"
+      ]
+    }
+  ]
+}

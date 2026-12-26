@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/45c84bbaf1b33fa961fa578285bafe5e141e42224d257648a8c04afad7775fb2.json",
+  "versions": [
+    {
+      "sha256": "45c84bbaf1b33fa961fa578285bafe5e141e42224d257648a8c04afad7775fb2",
+      "base": null,
+      "added": [
+        "?ReadRecord9cf2b0@@YA_NAEAURecord9cf2b0@@AEAVBSStorage@@@Z",
+        "?g_skyrimVM@SkyrimScript@@3PEAVPersistenceVMLink@1@EA"
+      ]
+    }
+  ]
+}

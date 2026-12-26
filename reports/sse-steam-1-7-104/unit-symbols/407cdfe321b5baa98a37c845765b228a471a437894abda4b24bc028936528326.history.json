@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/407cdfe321b5baa98a37c845765b228a471a437894abda4b24bc028936528326.json",
+  "versions": [
+    {
+      "sha256": "407cdfe321b5baa98a37c845765b228a471a437894abda4b24bc028936528326",
+      "base": null,
+      "added": [
+        "?Functiond1abd0@@YAXPEAUOwner_d1abd0@@PEAUCollector_d1abd0@@@Z",
+        "?RestoreValue_d0b670@@YAXPEAUValue_d1abd0@@PEAUCollector_d1abd0@@@Z"
+      ]
+    }
+  ]
+}

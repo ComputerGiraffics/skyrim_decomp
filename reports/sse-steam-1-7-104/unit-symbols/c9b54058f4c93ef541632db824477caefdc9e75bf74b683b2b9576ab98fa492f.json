@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Set@?$HashSetter_deb6d0@UCountedValue_deb6d0@@@@QEAAXAEB_KAEBUCountedValue_deb6d0@@@Z": {
+      "rva": 14595792,
+      "size": 358
+    },
+    "?AddRef@CountedObject_deb6d0@@QEAAXXZ": {
+      "rva": 13578720,
+      "size": null
+    },
+    "?Release@CountedObject_deb6d0@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    },
+    "?Add@?$SetView_deb6d0@_KUCountedValue_deb6d0@@@@QEAAXPEBXAEBU?$NodeRef_deb6d0@_KUCountedValue_deb6d0@@@@_K@Z": {
+      "rva": 14576240,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Set@?$HashSetter_deb6d0@UCountedValue_deb6d0@@@@QEAAXAEB_KAEBUCountedValue_deb6d0@@@Z",
+        "rva": "0xdeb6d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddRef@CountedObject_deb6d0@@QEAAXXZ",
+        "rva": "0xcf31e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@CountedObject_deb6d0@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@?$SetView_deb6d0@_KUCountedValue_deb6d0@@@@QEAAXPEBXAEBU?$NodeRef_deb6d0@_KUCountedValue_deb6d0@@@@_K@Z",
+        "rva": "0xde6a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

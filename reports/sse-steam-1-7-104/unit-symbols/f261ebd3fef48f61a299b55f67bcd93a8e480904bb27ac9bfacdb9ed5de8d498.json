@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function88ccf0@Owner88ccf0@@QEAA_NXZ": {
+      "rva": 8965360,
+      "size": 223
+    },
+    "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA": {
+      "kind": "thread-local",
+      "tls_offset": 1696,
+      "size": null
+    },
+    "?GetItem@CombatEquipment@CombatInventory@@QEBAPEAVCombatInventoryItem@@I@Z": {
+      "rva": 8533264,
+      "size": null
+    },
+    "?CanEquip@CombatInventory@@QEAA_NIPEAVCombatInventoryItem@@@Z": {
+      "rva": 8537216,
+      "size": null
+    },
+    "?IsEquipped@CombatInventory@@QEBA_NPEAVCombatInventoryItem@@@Z": {
+      "rva": 8537968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function88ccf0@Owner88ccf0@@QEAA_NXZ",
+        "rva": "0x88ccf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "tls_offset": "0x6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetItem@CombatEquipment@CombatInventory@@QEBAPEAVCombatInventoryItem@@I@Z",
+        "rva": "0x823510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CanEquip@CombatInventory@@QEAA_NIPEAVCombatInventoryItem@@@Z",
+        "rva": "0x824480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsEquipped@CombatInventory@@QEBA_NPEAVCombatInventoryItem@@@Z",
+        "rva": "0x824770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

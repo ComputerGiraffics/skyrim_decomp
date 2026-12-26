@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$NewOperation@VOperationById_130fb00@@UCurrencyIdList1311a20@@UOptionalFlag_130fb00@@@@YAPEAVOperationById_130fb00@@AEBV?$shared_ptr@VServiceSession@@@std@@AEBUCurrencyIdList1311a20@@$$QEAUOptionalFlag_130fb00@@$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z": {
+      "rva": 19987696,
+      "size": 168
+    },
+    "?g_allocator3356368@@3UAllocator3356368@@A": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??0OperationById_130fb00@@QEAA@V?$shared_ptr@VServiceSession@@@std@@UCurrencyIdList1311a20@@UOptionalFlag_130fb00@@$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z": {
+      "rva": 20575536,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$NewOperation@VOperationById_130fb00@@UCurrencyIdList1311a20@@UOptionalFlag_130fb00@@@@YAPEAVOperationById_130fb00@@AEBV?$shared_ptr@VServiceSession@@@std@@AEBUCurrencyIdList1311a20@@$$QEAUOptionalFlag_130fb00@@$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z",
+        "rva": "0x130fcf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator3356368@@3UAllocator3356368@@A",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0OperationById_130fb00@@QEAA@V?$shared_ptr@VServiceSession@@@std@@UCurrencyIdList1311a20@@UOptionalFlag_130fb00@@$$QEAV?$ServiceHolder@UResponse1310790@@@@@Z",
+        "rva": "0x139f530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

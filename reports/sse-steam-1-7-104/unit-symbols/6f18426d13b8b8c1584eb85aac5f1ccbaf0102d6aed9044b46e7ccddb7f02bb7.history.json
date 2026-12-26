@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6f18426d13b8b8c1584eb85aac5f1ccbaf0102d6aed9044b46e7ccddb7f02bb7.json",
+  "versions": [
+    {
+      "sha256": "6f18426d13b8b8c1584eb85aac5f1ccbaf0102d6aed9044b46e7ccddb7f02bb7",
+      "base": null,
+      "added": [
+        "?Function38a300@Owner38a300@@QEAAXPEAVBGSBodyPartData@@@Z",
+        "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
+        "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
+        "?LookupByID@TESForm@@SAPEAV1@I@Z",
+        "??_R0?AVBGSExplosion@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??_R0?AVBGSDebris@@@8",
+        "??_R0?AVBGSImpactDataSet@@@8"
+      ]
+    }
+  ]
+}

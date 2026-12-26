@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0146564f41a42192ba8ffa7003cdde10e2dd709bc5d25a5b1da139fb972c7fe5.json",
+  "versions": [
+    {
+      "sha256": "0146564f41a42192ba8ffa7003cdde10e2dd709bc5d25a5b1da139fb972c7fe5",
+      "base": null,
+      "added": [
+        "?Function1418a40@@YAPEAUEntry_1418a40@@PEAUSmallVec_1418a40@@PEBUKey_1418a40@@@Z",
+        "?CompareKey_128ec10@@YAHPEBD0@Z"
+      ]
+    }
+  ]
+}

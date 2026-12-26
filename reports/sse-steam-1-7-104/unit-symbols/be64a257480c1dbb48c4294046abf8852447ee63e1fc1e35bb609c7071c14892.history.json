@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/be64a257480c1dbb48c4294046abf8852447ee63e1fc1e35bb609c7071c14892.json",
+  "versions": [
+    {
+      "sha256": "be64a257480c1dbb48c4294046abf8852447ee63e1fc1e35bb609c7071c14892",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "?Functioneb44d0@Ownereb44d0@@SAX_NPEBD1I@Z",
+        "?g_useArchives20ce981@@3_NA",
+        "MemMgrGuard_369ac98",
+        "MemMgrInst_369a810",
+        "MemMgrEnsure_cde810",
+        "MemMgrAlloc_cde250",
+        "?g_archiveList33017e0@@3PEADEA",
+        "?g_masterFile33016d0@@3PADA",
+        "??_C@_00CNPNBAHC@@",
+        "?g_bufferSize33017d4@@3IA"
+      ]
+    }
+  ]
+}

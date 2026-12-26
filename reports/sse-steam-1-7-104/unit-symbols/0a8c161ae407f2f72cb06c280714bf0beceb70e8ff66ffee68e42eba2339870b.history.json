@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0a8c161ae407f2f72cb06c280714bf0beceb70e8ff66ffee68e42eba2339870b.json",
+  "versions": [
+    {
+      "sha256": "0a8c161ae407f2f72cb06c280714bf0beceb70e8ff66ffee68e42eba2339870b",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Function157d420@BSPSysSimpleColorModifier_157d420@@QEAA_NMPEAVPSysData_157d420@@@Z",
+        "?Function157d790@BSPSysSimpleColorModifier_157d420@@QEAAXXZ",
+        "?g_rtti331f1f8@@3VNiRTTI@@B",
+        "?SetMaterialAlpha@BSShaderUtil@@SAXPEAVBSEffectShaderProperty@@M_N@Z"
+      ]
+    }
+  ]
+}

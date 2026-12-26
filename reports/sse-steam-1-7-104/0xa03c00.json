@@ -1,0 +1,1277 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "26f4a54ca0ee7be1653e4ae7a40ae00bf6a73547968f1825e6e0b9daeb561fd0",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsscript/Actor_a017f0.h",
+          "reconstruction/bsscript/Actor_a01ab0.h",
+          "reconstruction/bsscript/Actor_a02410.h",
+          "reconstruction/bsscript/Actor_a02640.h",
+          "reconstruction/bsscript/Actor_a02960.h",
+          "reconstruction/bsscript/FreeFunction_a0d4b0.h",
+          "reconstruction/bsscript/FreeFunction_a0d500.h",
+          "reconstruction/bsscript/FreeFunction_a0d560.h",
+          "reconstruction/bsscript/FreeFunction_a0d570.h",
+          "reconstruction/bsscript/IFunction.h",
+          "reconstruction/bsscript/IVirtualMachine.h",
+          "reconstruction/bsscript/NativeFunctionBase.h",
+          "reconstruction/bsscript/NativeFunctionValues.h",
+          "reconstruction/leaves/VPtrDispatch1.h",
+          "reconstruction/skyrim_shared/actors/Actor_6740b0.h",
+          "reconstruction/skyrim_shared/actors/Actor_a012c0.h",
+          "reconstruction/unmapped/support/FreeFunction_a03c00.cpp",
+          "reconstruction/unmapped/support/FreeFunction_a03c00.h",
+          "reconstruction/unmapped/support/NativeFunctionBase_a03c00.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_9ffb30.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a003e0.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a00bb0.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a03ba0.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a0d440.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a0d490.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a0d4a0.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a0d510.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a0d6e0.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a0d8e0.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a0d900.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "8c62d9b8af8b921979c5aaca5b3b6532cec645c6",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "3f6437d8abdf9f011a583f935f3c9de018a0aa63",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "d508041fb6c753f7e1efffc45d3465dd9aba9dc3fa3590d9bbb292e07597d7e1",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "d655e7fe27811a78851e6e5a13d08f6517593c9cc1fee4029a8a35490f719329",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51986801493,
+    "rva": "0xa03c00",
+    "schema": 2,
+    "source_sha256": "629ae5e398825150beea1b48880173bc1f9403ca57c51b3d89e3edfeb0144a84",
+    "status": "pass",
+    "symbols": [
+      "?RegisterActorNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "d508041fb6c753f7e1efffc45d3465dd9aba9dc3fa3590d9bbb292e07597d7e1",
+      "normalized_sha256": "d655e7fe27811a78851e6e5a13d08f6517593c9cc1fee4029a8a35490f719329",
+      "rva": 10501120,
+      "size": 21409
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/FreeFunction_a03c00.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xa03c00",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "ca6aeebccda5498e9ea8cecce09eb6f9ad1315b4f89dbbc4f9b64858c7ab75af",
+          "code_sections": 253,
+          "object_sha256": "26f4a54ca0ee7be1653e4ae7a40ae00bf6a73547968f1825e6e0b9daeb561fd0"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4848,
+          "code_bytes_exact": 16561,
+          "code_bytes_total": 21409,
+          "eh": {
+            "bytes": 6848,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 679,
+            "ref_fields": 679,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 421,
+              "unwind_map_entry": 252
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 1008,
+          "funclet_bytes_exact": 5355,
+          "funclet_bytes_total": 6363,
+          "funclet_end_evidence": {
+            "compared-code": 43,
+            "pdata-end": 174,
+            "pdata-start": 35
+          },
+          "funclet_ranges": [
+            [
+              23913647,
+              12
+            ],
+            [
+              23913659,
+              32
+            ],
+            [
+              23913691,
+              12
+            ],
+            [
+              23913703,
+              12
+            ],
+            [
+              23913715,
+              32
+            ],
+            [
+              23913747,
+              12
+            ],
+            [
+              23913759,
+              12
+            ],
+            [
+              23913771,
+              32
+            ],
+            [
+              23913803,
+              12
+            ],
+            [
+              23913815,
+              12
+            ],
+            [
+              23913827,
+              32
+            ],
+            [
+              23913859,
+              32
+            ],
+            [
+              23913891,
+              32
+            ],
+            [
+              23913923,
+              12
+            ],
+            [
+              23913935,
+              12
+            ],
+            [
+              23913947,
+              32
+            ],
+            [
+              23913979,
+              32
+            ],
+            [
+              23914011,
+              32
+            ],
+            [
+              23914043,
+              32
+            ],
+            [
+              23914075,
+              32
+            ],
+            [
+              23914107,
+              32
+            ],
+            [
+              23914139,
+              32
+            ],
+            [
+              23914171,
+              32
+            ],
+            [
+              23914203,
+              32
+            ],
+            [
+              23914235,
+              32
+            ],
+            [
+              23914267,
+              12
+            ],
+            [
+              23914279,
+              12
+            ],
+            [
+              23914291,
+              29
+            ],
+            [
+              23914320,
+              12
+            ],
+            [
+              23914332,
+              12
+            ],
+            [
+              23914344,
+              12
+            ],
+            [
+              23914356,
+              29
+            ],
+            [
+              23914385,
+              29
+            ],
+            [
+              23914414,
+              29
+            ],
+            [
+              23914443,
+              29
+            ],
+            [
+              23914472,
+              29
+            ],
+            [
+              23914501,
+              29
+            ],
+            [
+              23914530,
+              29
+            ],
+            [
+              23914559,
+              29
+            ],
+            [
+              23914588,
+              29
+            ],
+            [
+              23914617,
+              29
+            ],
+            [
+              23914646,
+              29
+            ],
+            [
+              23914675,
+              29
+            ],
+            [
+              23914704,
+              29
+            ],
+            [
+              23914733,
+              12
+            ],
+            [
+              23914745,
+              12
+            ],
+            [
+              23914757,
+              29
+            ],
+            [
+              23914786,
+              29
+            ],
+            [
+              23914815,
+              29
+            ],
+            [
+              23914844,
+              12
+            ],
+            [
+              23914856,
+              12
+            ],
+            [
+              23914868,
+              12
+            ],
+            [
+              23914880,
+              29
+            ],
+            [
+              23914909,
+              29
+            ],
+            [
+              23914938,
+              12
+            ],
+            [
+              23914950,
+              12
+            ],
+            [
+              23914962,
+              29
+            ],
+            [
+              23914991,
+              12
+            ],
+            [
+              23915003,
+              12
+            ],
+            [
+              23915015,
+              29
+            ],
+            [
+              23915044,
+              12
+            ],
+            [
+              23915056,
+              12
+            ],
+            [
+              23915068,
+              29
+            ],
+            [
+              23915097,
+              12
+            ],
+            [
+              23915109,
+              12
+            ],
+            [
+              23915121,
+              12
+            ],
+            [
+              23915133,
+              29
+            ],
+            [
+              23915162,
+              12
+            ],
+            [
+              23915174,
+              12
+            ],
+            [
+              23915186,
+              29
+            ],
+            [
+              23915215,
+              29
+            ],
+            [
+              23915244,
+              12
+            ],
+            [
+              23915256,
+              12
+            ],
+            [
+              23915268,
+              29
+            ],
+            [
+              23915297,
+              12
+            ],
+            [
+              23915309,
+              12
+            ],
+            [
+              23915321,
+              29
+            ],
+            [
+              23915350,
+              29
+            ],
+            [
+              23915379,
+              29
+            ],
+            [
+              23915408,
+              29
+            ],
+            [
+              23915437,
+              29
+            ],
+            [
+              23915466,
+              12
+            ],
+            [
+              23915478,
+              12
+            ],
+            [
+              23915490,
+              29
+            ],
+            [
+              23915519,
+              29
+            ],
+            [
+              23915548,
+              12
+            ],
+            [
+              23915560,
+              12
+            ],
+            [
+              23915572,
+              12
+            ],
+            [
+              23915584,
+              29
+            ],
+            [
+              23915613,
+              29
+            ],
+            [
+              23915642,
+              29
+            ],
+            [
+              23915671,
+              29
+            ],
+            [
+              23915700,
+              29
+            ],
+            [
+              23915729,
+              12
+            ],
+            [
+              23915741,
+              12
+            ],
+            [
+              23915753,
+              29
+            ],
+            [
+              23915782,
+              12
+            ],
+            [
+              23915794,
+              12
+            ],
+            [
+              23915806,
+              29
+            ],
+            [
+              23915835,
+              29
+            ],
+            [
+              23915864,
+              29
+            ],
+            [
+              23915893,
+              29
+            ],
+            [
+              23915922,
+              29
+            ],
+            [
+              23915951,
+              12
+            ],
+            [
+              23915963,
+              12
+            ],
+            [
+              23915975,
+              12
+            ],
+            [
+              23915987,
+              29
+            ],
+            [
+              23916016,
+              29
+            ],
+            [
+              23916045,
+              12
+            ],
+            [
+              23916057,
+              12
+            ],
+            [
+              23916069,
+              29
+            ],
+            [
+              23916098,
+              12
+            ],
+            [
+              23916110,
+              12
+            ],
+            [
+              23916122,
+              12
+            ],
+            [
+              23916134,
+              32
+            ],
+            [
+              23916166,
+              32
+            ],
+            [
+              23916198,
+              32
+            ],
+            [
+              23916230,
+              12
+            ],
+            [
+              23916242,
+              12
+            ],
+            [
+              23916254,
+              32
+            ],
+            [
+              23916286,
+              32
+            ],
+            [
+              23916318,
+              32
+            ],
+            [
+              23916350,
+              32
+            ],
+            [
+              23916382,
+              32
+            ],
+            [
+              23916414,
+              32
+            ],
+            [
+              23916446,
+              32
+            ],
+            [
+              23916478,
+              32
+            ],
+            [
+              23916510,
+              32
+            ],
+            [
+              23916542,
+              32
+            ],
+            [
+              23916574,
+              32
+            ],
+            [
+              23916606,
+              32
+            ],
+            [
+              23916638,
+              32
+            ],
+            [
+              23916670,
+              32
+            ],
+            [
+              23916702,
+              32
+            ],
+            [
+              23916734,
+              32
+            ],
+            [
+              23916766,
+              32
+            ],
+            [
+              23916798,
+              32
+            ],
+            [
+              23916830,
+              32
+            ],
+            [
+              23916862,
+              32
+            ],
+            [
+              23916894,
+              32
+            ],
+            [
+              23916926,
+              32
+            ],
+            [
+              23916958,
+              12
+            ],
+            [
+              23916970,
+              12
+            ],
+            [
+              23916982,
+              32
+            ],
+            [
+              23917014,
+              32
+            ],
+            [
+              23917046,
+              32
+            ],
+            [
+              23917078,
+              32
+            ],
+            [
+              23917110,
+              32
+            ],
+            [
+              23917142,
+              32
+            ],
+            [
+              23917174,
+              32
+            ],
+            [
+              23917206,
+              32
+            ],
+            [
+              23917238,
+              32
+            ],
+            [
+              23917270,
+              32
+            ],
+            [
+              23917302,
+              32
+            ],
+            [
+              23917334,
+              32
+            ],
+            [
+              23917366,
+              32
+            ],
+            [
+              23917398,
+              12
+            ],
+            [
+              23917410,
+              12
+            ],
+            [
+              23917422,
+              32
+            ],
+            [
+              23917454,
+              32
+            ],
+            [
+              23917486,
+              32
+            ],
+            [
+              23917518,
+              32
+            ],
+            [
+              23917550,
+              32
+            ],
+            [
+              23917582,
+              32
+            ],
+            [
+              23917614,
+              32
+            ],
+            [
+              23917646,
+              12
+            ],
+            [
+              23917658,
+              12
+            ],
+            [
+              23917670,
+              32
+            ],
+            [
+              23917702,
+              12
+            ],
+            [
+              23917714,
+              12
+            ],
+            [
+              23917726,
+              32
+            ],
+            [
+              23917758,
+              12
+            ],
+            [
+              23917770,
+              12
+            ],
+            [
+              23917782,
+              32
+            ],
+            [
+              23917814,
+              32
+            ],
+            [
+              23917846,
+              32
+            ],
+            [
+              23917878,
+              32
+            ],
+            [
+              23917910,
+              32
+            ],
+            [
+              23917942,
+              32
+            ],
+            [
+              23917974,
+              32
+            ],
+            [
+              23918006,
+              32
+            ],
+            [
+              23918038,
+              32
+            ],
+            [
+              23918070,
+              32
+            ],
+            [
+              23918102,
+              32
+            ],
+            [
+              23918134,
+              32
+            ],
+            [
+              23918166,
+              32
+            ],
+            [
+              23918198,
+              32
+            ],
+            [
+              23918230,
+              32
+            ],
+            [
+              23918262,
+              32
+            ],
+            [
+              23918294,
+              32
+            ],
+            [
+              23918326,
+              32
+            ],
+            [
+              23918358,
+              32
+            ],
+            [
+              23918390,
+              32
+            ],
+            [
+              23918422,
+              32
+            ],
+            [
+              23918454,
+              32
+            ],
+            [
+              23918486,
+              32
+            ],
+            [
+              23918518,
+              32
+            ],
+            [
+              23918550,
+              32
+            ],
+            [
+              23918582,
+              32
+            ],
+            [
+              23918614,
+              12
+            ],
+            [
+              23918626,
+              12
+            ],
+            [
+              23918638,
+              12
+            ],
+            [
+              23918650,
+              32
+            ],
+            [
+              23918682,
+              32
+            ],
+            [
+              23918714,
+              32
+            ],
+            [
+              23918746,
+              32
+            ],
+            [
+              23918778,
+              32
+            ],
+            [
+              23918810,
+              32
+            ],
+            [
+              23918842,
+              12
+            ],
+            [
+              23918854,
+              12
+            ],
+            [
+              23918866,
+              32
+            ],
+            [
+              23918898,
+              32
+            ],
+            [
+              23918930,
+              32
+            ],
+            [
+              23918962,
+              12
+            ],
+            [
+              23918974,
+              12
+            ],
+            [
+              23918986,
+              12
+            ],
+            [
+              23918998,
+              32
+            ],
+            [
+              23919030,
+              32
+            ],
+            [
+              23919062,
+              32
+            ],
+            [
+              23919094,
+              32
+            ],
+            [
+              23919126,
+              12
+            ],
+            [
+              23919138,
+              12
+            ],
+            [
+              23919150,
+              32
+            ],
+            [
+              23919182,
+              12
+            ],
+            [
+              23919194,
+              12
+            ],
+            [
+              23919206,
+              32
+            ],
+            [
+              23919238,
+              32
+            ],
+            [
+              23919270,
+              32
+            ],
+            [
+              23919302,
+              32
+            ],
+            [
+              23919334,
+              32
+            ],
+            [
+              23919366,
+              32
+            ],
+            [
+              23919398,
+              32
+            ],
+            [
+              23919430,
+              12
+            ],
+            [
+              23919442,
+              12
+            ],
+            [
+              23919454,
+              12
+            ],
+            [
+              23919466,
+              32
+            ],
+            [
+              23919498,
+              32
+            ],
+            [
+              23919530,
+              32
+            ],
+            [
+              23919562,
+              32
+            ],
+            [
+              23919594,
+              32
+            ],
+            [
+              23919626,
+              32
+            ],
+            [
+              23919658,
+              32
+            ],
+            [
+              23919690,
+              32
+            ],
+            [
+              23919722,
+              32
+            ],
+            [
+              23919754,
+              32
+            ],
+            [
+              23919786,
+              32
+            ],
+            [
+              23919818,
+              32
+            ],
+            [
+              23919850,
+              32
+            ],
+            [
+              23919882,
+              32
+            ],
+            [
+              23919914,
+              32
+            ],
+            [
+              23919946,
+              32
+            ],
+            [
+              23919978,
+              32
+            ]
+          ],
+          "funclet_sections": 252,
+          "relocations_by_type": {
+            "REL32": 1378,
+            "REL32_1": 38,
+            "SECREL": 48
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 1416,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 175
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 10501120,
+          "size": 21409,
+          "symbol": "?RegisterActorNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/FreeFunction_a03c00.cpp",
+          "source_revision": "629ae5e398825150beea1b48880173bc1f9403ca57c51b3d89e3edfeb0144a84"
+        },
+        "symbol_map_sha256": "cc2fad9cf9792323f67b557079a034fea65fdcb997105900704c7e80fe87c78b",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xa03c00"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/FreeFunction_a03c00.cpp",
+    "digest": "629ae5e398825150beea1b48880173bc1f9403ca57c51b3d89e3edfeb0144a84",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsscript/Actor_a017f0.h",
+      "reconstruction/bsscript/Actor_a01ab0.h",
+      "reconstruction/bsscript/Actor_a02410.h",
+      "reconstruction/bsscript/Actor_a02640.h",
+      "reconstruction/bsscript/Actor_a02960.h",
+      "reconstruction/bsscript/FreeFunction_a0d4b0.h",
+      "reconstruction/bsscript/FreeFunction_a0d500.h",
+      "reconstruction/bsscript/FreeFunction_a0d560.h",
+      "reconstruction/bsscript/FreeFunction_a0d570.h",
+      "reconstruction/bsscript/IFunction.h",
+      "reconstruction/bsscript/IVirtualMachine.h",
+      "reconstruction/bsscript/NativeFunctionBase.h",
+      "reconstruction/bsscript/NativeFunctionValues.h",
+      "reconstruction/leaves/VPtrDispatch1.h",
+      "reconstruction/skyrim_shared/actors/Actor_6740b0.h",
+      "reconstruction/skyrim_shared/actors/Actor_a012c0.h",
+      "reconstruction/unmapped/support/FreeFunction_a03c00.cpp",
+      "reconstruction/unmapped/support/FreeFunction_a03c00.h",
+      "reconstruction/unmapped/support/NativeFunctionBase_a03c00.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_9ffb30.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a003e0.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a00bb0.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a03ba0.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a0d440.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a0d490.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a0d4a0.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a0d510.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a0d6e0.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a0d8e0.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a0d900.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/cc2fad9cf9792323f67b557079a034fea65fdcb997105900704c7e80fe87c78b.json",
+    "sha256": "cc2fad9cf9792323f67b557079a034fea65fdcb997105900704c7e80fe87c78b"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

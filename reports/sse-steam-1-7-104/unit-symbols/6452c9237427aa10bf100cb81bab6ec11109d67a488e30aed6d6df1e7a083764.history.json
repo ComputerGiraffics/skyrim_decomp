@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6452c9237427aa10bf100cb81bab6ec11109d67a488e30aed6d6df1e7a083764.json",
+  "versions": [
+    {
+      "sha256": "6452c9237427aa10bf100cb81bab6ec11109d67a488e30aed6d6df1e7a083764",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Functiona1f690@@YAXPEAUVirtualMachine_a1f690@@IPEAXPEBD@Z",
+        "?g_vmManager_a1f690@@3PEAUVMManager_a1f690@@EA",
+        "?GetVM@VMManager_a1f690@@QEAAPEAUSkyrimVM_a1f690@@XZ",
+        "??0BSFixedString_a1f690@@QEAA@PEBD@Z",
+        "?RegisterType@SkyrimVM_a1f690@@QEAAXPEBUBSFixedString_a1f690@@@Z",
+        "?g_fmtNotReady_a1f690@@3QBDB",
+        "?FormatStr_a1f690@@YAHPEAD_KPEBDZZ",
+        "?g_fmtNotFound_a1f690@@3QBDB",
+        "??1ObjectTypeInfo_a1f690@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSFixedStringBase_a1f690@@QEAA@XZ",
+        "?g_errNoVM_a1f690@@3QBDB",
+        "??1BSFixedString_a1f690@@QEAA@XZ",
+        "??1ObjectTypeInfoPtr_a1f690@@QEAA@XZ"
+      ]
+    }
+  ]
+}

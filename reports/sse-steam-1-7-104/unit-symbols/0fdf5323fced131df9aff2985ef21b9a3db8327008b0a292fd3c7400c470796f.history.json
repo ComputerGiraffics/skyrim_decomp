@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0fdf5323fced131df9aff2985ef21b9a3db8327008b0a292fd3c7400c470796f.json",
+  "versions": [
+    {
+      "sha256": "0fdf5323fced131df9aff2985ef21b9a3db8327008b0a292fd3c7400c470796f",
+      "base": null,
+      "added": [
+        "local-s667g7bx-bns6lfke-qty4rwkb-w66l7a5i-g2ji2sgf-42fox44u-yita",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?CreateMembers@BGSKillActorEvent@@KAXXZ",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "?MemberArray_3204098@BGSKillActorEvent@@1V?$BSTArray@VBGSStoryEventMember@@@@A",
+        "?kKillActorEventId_18e5fe4@@3QBDB",
+        "?kKillActorEventName_18e5ff0@@3QBDB",
+        "?RegisterEvent_5330a0@@YAIPEAVBGSStoryEventManager@@PEBD1PEAV?$BSTArray@VBGSStoryEventMember@@@@_N@Z",
+        "?uiIndex@BGSKillActorEvent_8d1d0@@1IA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}
