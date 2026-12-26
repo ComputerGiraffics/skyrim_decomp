@@ -22,7 +22,7 @@ void ReserveMore_1103010(Alloc_1103010* alloc, PtrArray_1103010* array, std::int
 struct PtrArray_1103010
 {
     // Appends value to the array, reserving space if full.
-    __forceinline void PushBack(void* value)
+    inline void PushBack(void* value)
     {
         if (size == (capacityAndFlags & 0x3fffffff)) {
             ReserveMore_1103010(&g_alloc_1103010, this, static_cast<std::int32_t>(sizeof(void*)));

@@ -6,11 +6,13 @@
 // Adapted bodies: none
 #include "HkpObj_cb8540.h"
 
-extern void ReserveFloats_cb8540(void* allocator, FloatArray_cb8540* arr, std::int32_t capacity, std::int32_t elemSize);
-
-// Inline array resize-and-fill helper to match the inlined constructor path.
-static __forceinline void SetSizeAndFill_cb8540(FloatArray_cb8540* arr, std::int32_t count, float fillVal)
+// Allocates storage for rowCount * colCount floats and fills all elements with initValue.
+HkpObj_cb8540::HkpObj_cb8540(std::int32_t rowCount, std::int32_t colCount, float initValue)
+    : rows(rowCount)
+    , cols(colCount)
 {
+    FloatArray_cb8540* const arr = &values;
+    const std::int32_t count = rowCount * colCount;
     const std::int32_t cap = static_cast<std::int32_t>(arr->capacityBits & 0x3fffffffu);
     if (cap < count) {
         const std::int32_t doubled = cap * 2;
@@ -19,14 +21,6 @@ static __forceinline void SetSizeAndFill_cb8540(FloatArray_cb8540* arr, std::int
     }
     arr->size = count;
     for (std::int32_t i = 0; i < count; ++i) {
-        arr->data[i].v = fillVal;
+        arr->data[i].v = initValue;
     }
-}
-
-// Allocates storage for rowCount * colCount floats and fills all elements with initValue.
-HkpObj_cb8540::HkpObj_cb8540(std::int32_t rowCount, std::int32_t colCount, float initValue)
-    : rows(rowCount)
-    , cols(colCount)
-{
-    SetSizeAndFill_cb8540(&values, rowCount * colCount, initValue);
 }

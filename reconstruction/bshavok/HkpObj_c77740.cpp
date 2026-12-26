@@ -11,8 +11,6 @@ __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 }
 
-extern std::uint64_t GetCurrentThreadId_c77740();
-
 // Locks the allocator, delegates buffer reallocation, updates tracking map, and flags cross-thread use.
 void* HkpObj_c77740::BufRealloc(void* ptr, std::int32_t oldSize, std::int32_t& reqSize)
 {

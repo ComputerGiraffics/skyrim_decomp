@@ -83,3 +83,5 @@ struct HkpObj_10d5520
     void ProcessAgentToi(AgentEntry_10d5520* entry, CollisionInput_10d5520* input, ToiOutput_10d5520* output);
     void HandleToiResult(ToiOutput_10d5520* output, AgentEntry_10d5520* entry);
 };
+
+extern void DispatchAgent_10d5520(AgentEntry_10d5520* entry, CollisionInput_10d5520* input, ToiOutput_10d5520* output, AgentInterface_10d5520* agent);

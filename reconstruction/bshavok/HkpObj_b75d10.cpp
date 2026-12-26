@@ -8,8 +8,8 @@
 
 #include <cmath>
 
-// Inline 3D vector cross product helper to keep shuffle schedule in caller.
-static __forceinline __m128 Cross3_b75d10(const __m128& a, const __m128& b)
+// Computes the 3D cross product of two vectors.
+static inline __m128 Cross3_b75d10(const __m128& a, const __m128& b)
 {
     const __m128 aYzx = _mm_shuffle_ps(a, a, 0xc9); // rotate first operand to yzx
     const __m128 bZxy = _mm_shuffle_ps(b, b, 0xd2); // rotate second operand to zxy

@@ -53,3 +53,7 @@ struct HkpObj_c79030
     // Decodes a header buffer and reports whether any known tag appears in it.
     std::int32_t HasKnownHeaderTag(Allocator_c79030* allocator, const void* input, std::int32_t length);
 };
+
+extern void DecodeCallback_c79030();
+extern void DecodeHeader_c79030(HkpObj_c79030* obj, const void* input, std::int32_t length, void (*callback)(), CharBuffer_c79030* outBuffer);
+extern const char* FindSubstring_c79030(const char* haystack, const char* needle);

@@ -8,9 +8,6 @@
 
 #include <new>
 
-extern void ReserveMore_10dcb20(void* allocator, HandlePairArray_10dcb20* arr, std::int32_t elemSize);
-extern void CreateCollisionAgent_10dcb20(Collidable_10dcb20* collA, Collidable_10dcb20* collB, CollisionInput_10dcb20* input);
-
 // Queues cross-island dynamic pairs when deferral is active, otherwise creates the collision agent.
 void HkpObj_10dcb20::AddCollisionPair(const HandlePair_10dcb20* pair)
 {

@@ -69,3 +69,5 @@ static_assert(offsetof(HkpObj_c77740, criticalSection) == 0x08, "criticalSection
 static_assert(offsetof(HkpObj_c77740, innerAllocator) == 0x30, "innerAllocator at 0x30");
 static_assert(offsetof(HkpObj_c77740, allocMap) == 0x60, "allocMap at 0x60");
 static_assert(offsetof(HkpObj_c77740, crossThreadList) == 0x70, "crossThreadList at 0x70");
+
+extern std::uint64_t GetCurrentThreadId_c77740();

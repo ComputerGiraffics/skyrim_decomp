@@ -6,8 +6,6 @@
 // Adapted bodies: none
 #include "HkpObj_10d5520.h"
 
-extern void DispatchAgent_10d5520(AgentEntry_10d5520* entry, CollisionInput_10d5520* input, ToiOutput_10d5520* output, AgentInterface_10d5520* agent);
-
 // Resets output state, runs the agent entry, flushes buffered results, and reports any TOI hit.
 void HkpObj_10d5520::ProcessAgentToi(AgentEntry_10d5520* entry, CollisionInput_10d5520* input, ToiOutput_10d5520* output)
 {

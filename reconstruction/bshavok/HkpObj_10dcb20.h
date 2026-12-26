@@ -105,3 +105,6 @@ struct HkpObj_10dcb20
     SimContext_10dcb20* context;
 };
 static_assert(offsetof(HkpObj_10dcb20, context) == 0x08, "context at 0x08");
+
+extern void ReserveMore_10dcb20(void* allocator, HandlePairArray_10dcb20* arr, std::int32_t elemSize);
+extern void CreateCollisionAgent_10dcb20(Collidable_10dcb20* collA, Collidable_10dcb20* collB, CollisionInput_10dcb20* input);

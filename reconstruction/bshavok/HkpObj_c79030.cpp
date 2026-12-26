@@ -6,10 +6,6 @@
 // Adapted bodies: none
 #include "HkpObj_c79030.h"
 
-extern void DecodeCallback_c79030();
-extern void DecodeHeader_c79030(HkpObj_c79030* obj, const void* input, std::int32_t length, void (*callback)(), CharBuffer_c79030* outBuffer);
-extern const char* FindSubstring_c79030(const char* haystack, const char* needle);
-
 // Decodes the input header into a temporary buffer and scans it for seven known format tags.
 std::int32_t HkpObj_c79030::HasKnownHeaderTag(Allocator_c79030* allocator, const void* input, std::int32_t length)
 {
