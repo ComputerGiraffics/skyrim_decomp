@@ -33,4 +33,8 @@ class CombatBehaviorContextFlee
 {
 public:
     bool StartFlee();  // compared: 0x89ef40
+
+    // The node classes of the flee tree take const members: the run-time type names of the image's nodes say so.
+    bool Function89edc0() const;  // callee at 0x89edc0
+    bool Function89ef40() const;  // callee at 0x89ef40, the body compared above as StartFlee
 };

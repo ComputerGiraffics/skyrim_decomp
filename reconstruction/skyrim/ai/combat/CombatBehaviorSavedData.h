@@ -96,6 +96,8 @@ public:
     bool         isDetected;  // 05
     std::uint8_t unk06[3];    // 06
     bool         unk09;       // 09
+
+    bool BoostConfidence();  // callee at 0x856a80
 };
 
 class CombatInventory
