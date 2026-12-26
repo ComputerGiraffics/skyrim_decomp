@@ -1,19 +1,13 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (names of the sibling decompilation; declarations of NiAVObject_150ed00.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names of the sibling decompilation; the class name of NiAVObject_f23b90.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Functionf20ec0, State_f20ec0, unknown, kind, Item_f20ec0, holder, a_holder, check_f20ec0, process_f20ec0, fallback_f20ec0: GUESS(low)
+// Functionf20ec0, Item_f20ec0, holder, a_holder, check_f20ec0, process_f20ec0, fallback_f20ec0: GUESS(low)
 // locked, intersectCache, kNeedTest, root, maxDepth, binSize, a_root, a_maxDepth, a_binSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiAVObject: from gamebryo/nimain/NiAVObject_150ed00.h, labelled there
-// State_f20ec0 is a partial view of what NiAVObject has as collisionObject; NiCollisionData_f23b90.h has kind as m_eCollisionMode, but brings a second NiAVObject with it
+// NiAVObject: from gamebryo/nimain/NiAVObject_f23b90.h, labelled there
 #pragma once
 
-#include "../../gamebryo/nimain/NiAVObject_150ed00.h"
-
-// The collision data of a scene object (guess).
-struct State_f20ec0 {
-    char unknown[0x34];
-    unsigned kind;
-};
+// Declared only: each unit takes the class from the headers it works with.
+class NiAVObject;
 
 // One side of a collision test (guess).
 struct Item_f20ec0 {

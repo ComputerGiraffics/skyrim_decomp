@@ -33,7 +33,7 @@
 
 #include "NiBound_efeca0.h"
 #include "NiPoint3_f23b90.h"
-#include "NiPointer.h"
+#include "../nimain/NiPointer.h"
 
 class BSFixedString;
 class BSGeometry;

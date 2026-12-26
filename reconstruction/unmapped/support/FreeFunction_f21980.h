@@ -7,10 +7,10 @@
 // 0xf21b60 TestCollisionDataAndCollisions
 // FindCollisionDataAndCollisions, TestCollisionDataAndCollisions: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Calleef21690, kSwitchNodeRtti_331c670, time, first, second, collision, firstObject, secondObject, node, i, end, rtti, child, childItem: GUESS(low)
-// NiAVObject, NiNode, collisionObject: from gamebryo/nimain/NiAVObject_150ed00.h and the headers it includes, labelled there
+// NiAVObject, NiNode, children, collisionObject: from gamebryo/nimain/NiAVObject_150ed00.h and the headers it includes, labelled there
 // NiSwitchNode, index: from bsshader/ShadowSceneNode_150ed00.h, labelled there
 // Item_f20ec0, Functionf20ec0, binSize, holder, maxDepth, root: from unmapped/support/FreeFunction_f20ec0.h, labelled there
-// Adapted bodies: FindCollisionDataAndCollisions (0x141bdd740) and TestCollisionDataAndCollisions (0x141bdd930), from src/f4staging/f4blk_141bd0000_d_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: FindCollisionDataAndCollisions (0x141bdd740) and TestCollisionDataAndCollisions (0x141bdd930), from src/f4staging/f4blk_141bd0000_d_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0; the two addresses are in the Fallout 4 build that project decompiles.
 #pragma once
 
 // NiRTTI, AsNode, GetRTTI, baseRTTI: from gamebryo/nimain/NiObject_150ed00.h, labelled there
@@ -21,7 +21,7 @@
 #include "../../bsshader/ShadowSceneNode_150ed00.h"
 #include "FreeFunction_f20ec0.h"
 
-// The type record of switch nodes.
+// The type record of switch nodes (guess).
 extern const NiRTTI kSwitchNodeRtti_331c670;
 
 // Tests one pair; returns 1 to stop the search (guess).

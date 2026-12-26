@@ -88,6 +88,8 @@ HRESULT _EncodeImage(const Image& image, std::uint32_t flags, IWICBitmapFrameEnc
         std::size_t rowPitch = ( image.width * bpp + 7 ) / 8;
         std::size_t slicePitch = rowPitch * image.height;
 
+        // NOTE: original takes the block with the game's operator new[], without std::nothrow (no such form of it is declared), and
+        // still tests the result, as the library's text does after its std::nothrow form.
         std::unique_ptr<std::uint8_t[]> temp( new std::uint8_t[slicePitch] );
         if ( !temp )
             return E_OUTOFMEMORY;

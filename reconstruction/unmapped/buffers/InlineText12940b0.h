@@ -87,6 +87,7 @@ private:
         const std::size_t newLength = oldLength + a_count;
         const std::size_t heapSize = heap.capacity();
         if (heapSize == 0 && newLength <= kInlineCapacity) {
+            // NOTE: original passes this branch's own condition, always true here; the callee logs the message only when it is false.
             GuardedLogEmitters1::Wrap1271f50(this, newLength <= kInlineCapacity, InlineTextShared::text1acd350);
             const std::size_t left = Free();
             const std::size_t copied = a_count < left ? a_count : left;

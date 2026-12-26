@@ -8,7 +8,7 @@
 // 0xf21b60 TestCollisionDataAndCollisions
 // CI hash: 0xf21b60 ?TestCollisionDataAndCollisions@@YAHMPEAUItem_f20ec0@@0PEA_N@Z
 // Labels: in the header of this unit.
-// Adapted bodies: FindCollisionDataAndCollisions (0x141bdd740) and TestCollisionDataAndCollisions (0x141bdd930), from src/f4staging/f4blk_141bd0000_d_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: FindCollisionDataAndCollisions (0x141bdd740) and TestCollisionDataAndCollisions (0x141bdd930), from src/f4staging/f4blk_141bd0000_d_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0; the two addresses are in the Fallout 4 build that project decompiles.
 #include "FreeFunction_f21980.h"
 
 // Tests the children of a side that has no collision data of its own, one by one in its place; of a switch node only

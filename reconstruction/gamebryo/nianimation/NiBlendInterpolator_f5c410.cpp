@@ -9,7 +9,7 @@
 // CI hash: 0xf5c550 ?RemoveInterpInfo@NiBlendInterpolator@@UEAAXE@Z
 // item, other, candidate, removedPriority: GUESS(low)
 // NiBlendInterpolator, NiInterpolator, BlendSlot and their members, interpolator, weight, priority, easeSpinner, index, slotCapacity, interpArray, ReallocateArrays, nextHighPriority, highPriority, interpCount, singleIdx, singleInterpolator, singleTime, flags, kComputeNormalizedWeights, highSumOfWeights, nextHighSumOfWeights, highEaseSpinner: from gamebryo/nianimation/NiBlendInterpolator_f5b9c0.h, labelled there
-// Adapted bodies: NiBlendInterpolator::AddInterpInfo (0x141c2a1c0) and NiBlendInterpolator::RemoveInterpInfo (0x141c2a300), from src/f4staging/f4blk_141c20000_a_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: NiBlendInterpolator::AddInterpInfo (0x141c2a1c0) and NiBlendInterpolator::RemoveInterpInfo (0x141c2a300), from src/f4staging/f4blk_141c20000_a_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0; the two addresses are in the Fallout 4 build that project decompiles.
 #include "NiBlendInterpolator_f5c410.h"
 
 #include <cfloat>
