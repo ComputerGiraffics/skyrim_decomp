@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the search and the removal follow the merged 0xb6f620 (bshavok/hkpPhantom_b6f620).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Objectsaf3c30, RemoveObject, unk00, objects, a_object: GUESS(low); the class is not known
-// hkReferencedObject::RemoveReference: SYMBOLS(tesv-2013-map) STANDIN; only the function called is declared
+// hkReferencedObject::removeReference: SYMBOLS(tesv-2013-map) STANDIN; only the function called is declared
 // FindElement, RemoveElement, a_array, a_item, a_index, target, source, next, bytes: GUESS(low); as in the merged unit bshavok/hkpPhantom_b6f620
 #pragma once
 
@@ -14,7 +14,7 @@
 class hkReferencedObject
 {
 public:
-    void RemoveReference();  // callee at 0xaa2770
+    void removeReference();  // callee at 0xaa2770
 };
 
 // An object that shares the objects of a list.

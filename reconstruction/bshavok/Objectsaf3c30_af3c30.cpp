@@ -37,5 +37,5 @@ inline void RemoveElement(hkArray<T*>& a_array, std::int32_t a_index)
 void Objectsaf3c30::RemoveObject(hkReferencedObject* a_object)
 {
     RemoveElement(objects, FindElement(objects, a_object));
-    a_object->RemoveReference();
+    a_object->removeReference();
 }

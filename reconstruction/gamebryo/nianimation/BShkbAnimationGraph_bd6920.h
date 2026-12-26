@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BShkbAnimationGraphbd6920, SetQuadVariablebd6920, SetQuadVariablebd6860, QuadVariableSetbd6920, unk00: GUESS(low) STANDIN; the first adds two members to the merged BShkbAnimationGraph, the last is a longer view of hkbVariableValueSet
 // quadVariableValues, wordVariableValues: CRASHLOGGER_PDB(59818@2026.10.24)
-// Quadbd6920, values, FindEntry, a_table, hash: GUESS(low) STANDIN
+// Quadbd6920, x, y, z, w: GUESS(low) STANDIN; the same as QuadValue in the merged bshavok/hkbVariableValueSet_bd6db0.h, whose hkArray.h defines hkArray a second time
+// FindEntry, a_table, hash: GUESS(low) STANDIN
 // a_variableName, a_in, entry, set, found: GUESS(low)
 // BShkbAnimationGraph, VariableIndexTable, hkArray: from BShkbAnimationGraph_bd5830.h, labelled there
 #pragma once
@@ -13,8 +14,12 @@
 // Four floats; also the form of a rotation. The setters copy it without asking for its alignment.
 struct Quadbd6920
 {
-    float values[4];  // 00
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+    float w;  // 0C
 };
+static_assert(sizeof(Quadbd6920) == 0x10, "Quadbd6920 size");
 
 // Every variable has a word. For one that does not fit into it, the word is the index of its place among the quads.
 struct QuadVariableSetbd6920

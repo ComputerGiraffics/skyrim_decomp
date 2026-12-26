@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the sources of the included WebRequest_1353b50.h, named there).
 // Code origin: original reconstruction from the pinned image listing; the form follows WebRequest in bssystem/WebRequest_1353b50.h.
 // SPDX-License-Identifier: CC0-1.0
-// HostRequestBase, HostRequest, Reply1377380, Reply1377440, a_host, a_port, a_path, a_method, a_callback, a_flag1, a_flag2, a_flag3, unk08, unk23038: GUESS(low) STANDIN; two requests that name the computer they go to
+// HostRequestBase, HostRequest, Reply1377380, Reply1377440, a_host, a_port, a_path, a_method, a_callback, a_flag1, a_flag2, a_flag3, unk23038: GUESS(low) STANDIN; two requests that name the computer they go to
 // SetHeader, result, callback: GUESS(low); as in WebRequest_1353b50.h
-// WebRequestResult, RequestCallback, g_acceptHeader, g_acceptedType: from WebRequest_1353b50.h, labelled there
+// unk08, unk0C, unk10, label, unk217F8: GUESS(low) STANDIN; the members of WebRequestBase in WebRequest_1353b50.h
+// WebRequestResult, RequestCallback, RequestLabel, g_acceptHeader, g_acceptedType: from WebRequest_1353b50.h, labelled there
 #pragma once
 
 #include "WebRequest_1353b50.h"
@@ -18,7 +19,11 @@ public:
 
     void SetHeader(const wchar_t* a_name, const wchar_t* const& a_value);  // callee at 0x1349740
 
-    std::uint64_t unk08[0x21FB0 / 8];  // 08
+    std::uint32_t unk08;                 // 08
+    bool          unk0C;                 // 0C
+    std::uint64_t unk10[0x217B8 / 8];   // 10
+    RequestLabel  label;                // 217C8
+    std::uint64_t unk217F8[0x7C0 / 8];  // 217F8
 };
 static_assert(sizeof(HostRequestBase) == 0x21FB8, "the result follows the base");
 

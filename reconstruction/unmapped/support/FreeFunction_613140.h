@@ -1,41 +1,47 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the steps are those of the merged 0x613050 (unmapped/support/FreeFunction_613050)
+// Source exposure: mixed (the pinned image listing; the sources of the included bscore/BSTHashMap_3dad50.h, named there).
+// Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// Function613140, a_self, KillTable_613140, a_table, a_freeMemory, entry, remaining: GUESS(low)
-// Self_613050, table08, lock30, LockGuard_613050, SubTable_613050, Entry_613050, Val_613050: from unmapped/support/FreeFunction_613050.h, labelled there
+// Function613140, LockedMap_613140, map, lock, a_self, Key_613140, unk00, unk08, Block_613140, a_block, DeleteValue_613140, a_value: GUESS(low) STANDIN; the merged FreeFunction_613050.h declares the same object with a table of its own
+// Lock_613050, LockGuard_613050: from unmapped/support/FreeFunction_613050.h, labelled there
+// BSTHashMap, BSTScatterTable, KillTable, MemoryManager: from bscore/BSTHashMap_3dad50.h and bscore/MemoryManager.h, labelled there
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/BSTHashMap_3dad50.h"
 #include "FreeFunction_613050.h"
 
-// Ends every used entry of a table; a_freeMemory also gives the storage back. ClearEntries of the merged header lacks the
-// second way. The exception data of the compared function still counts it: its lock is guarded around a call that can
-// throw, and with a_freeMemory false no such call is left in the code. KillTable of bscore/BSTHashMap_3dad50.h has the
-// same parameter.
-inline void KillTable_613140(SubTable_613050& a_table, bool a_freeMemory)
+// A block of memory from the game heap. guess: nothing of its contents is known, because it is only given back.
+struct Block_613140
 {
-    if (a_table.entries20) {
-        Entry_613050* entry = a_table.entries20;
-        std::uint32_t remaining = a_table.count04;
-        while (remaining) {
-            --remaining;
-            if (entry->next18) {
-                entry->val10.~Val_613050();
-                entry->val10.ptr00 = nullptr;
-                entry->next18 = nullptr;
-            }
-            ++entry;
-        }
-        if (a_freeMemory) {
-            g_memMgr_613050.Free(a_table.entries20, false);
-            a_table.count04 = 0;
-            a_table.entries20 = nullptr;
-        }
-    } else {
-        a_table.count04 = 0;
-    }
-    a_table.freeCount08 = a_table.count04;
-    a_table.lastIdx0C = a_table.count04;
-}
+    static void operator delete(void* a_block) { MemoryManager::Instance().Deallocate(a_block, false); }
+};
 
-// Empties the table under its lock and keeps the memory.
-void Function613140(Self_613050* a_self);  // compared: 0x613140
+// A key of two words. guess: nothing else of it is known, because emptying the table does not read it.
+struct Key_613140
+{
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+};
+
+// A map from keys to blocks of memory that it owns, and the lock that guards it.
+struct LockedMap_613140
+{
+    BSTHashMap<Key_613140, Block_613140*> map;   // 00
+    Lock_613050                           lock;  // 30
+};
+static_assert(offsetof(LockedMap_613140, lock) == 0x30, "LockedMap_613140::lock offset");
+
+// Deletes the value of an entry, as HashMapDeleter of the included header does, and clears it.
+struct DeleteValue_613140
+{
+    void operator()(const Key_613140&, Block_613140*& a_value) const
+    {
+        delete a_value;
+        a_value = nullptr;
+    }
+};
+
+// Empties the map under its lock and keeps the storage of its table.
+void Function613140(LockedMap_613140* a_self);  // compared: 0x613140

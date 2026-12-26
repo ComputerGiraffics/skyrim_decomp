@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GMemoryHeap, GRefCountImplCore, GRefCountImpl, GPtr, g_globalHeap3275ae0, GString: from thirdparty/scaleform/ResourceSlot_d076c0.h and bscore/MemoryContextImpl_d7d810.h, labelled there
 // PartArraye5a890: from unmapped/support/Objecte5a890_e5a890.h, labelled there; the same kind of array
-// Objecte5a2d0, HashSet_de73c0, table, name, parts, set: STANDIN GUESS(low); the second is named as in the merged unmapped/support/Objecte5a5e0.h
+// Objecte5a2d0, HashSet_de73c0, table, name, parts, set: STANDIN GUESS(low); the second is named as in the merged unmapped/support/Objecte5a5e0.h; the merged thirdparty/scaleform/ReferenceEntry_d3f330.cpp compares 0xde73c0 as the function that clears a hash set, which a destructor may share
 #pragma once
 
 #include "Objecte5a890_e5a890.h"

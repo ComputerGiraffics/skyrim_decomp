@@ -12,6 +12,9 @@
 // ShouldUpdate, OnUpdateCamera, a_deltaTime: GUESS(low); the first two are named as in the merged skyrim_shared/forms/BGSWaterUpdateI_525200.h
 // bhkAabbPhantom, hkpAabbPhantom, hkReferencedObject: EXE_RTTI; hkpAabbPhantom and hkReferencedObject are partial views
 // bhkAabbPhantomCinfo, aabb, hkAabb, unk10, instanceCount, a_filter: GUESS(low); as in the merged bhkAabbPhantom_1083610.h, which stands on the merged bhkRigidBody.h, where the wrappers have no constructors
+// overlappingCollidables, orderDirty: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged hkpAabbPhantom_b4eba0.h
+// hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkArray, hkBool: from hkArray.h and hkBool.h, labelled there
 // bhkAutoWater::Build: GUESS(low); the steps of Unk_2E, which the merged bhkAutoWater_526540.cpp compares, expanded in the constructor
 // hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkReferencedObject::removeReference: SYMBOLS(tesv-2013-map)
@@ -24,6 +27,8 @@
 #include "../bscore/AutoMemContext.h"
 #include "../bscore/BSTArray_ce0cb0.h"
 #include "bhkSimpleShapePhantom_1087940.h"
+#include "hkArray.h"
+#include "hkBool.h"
 #include "hkMemoryAllocator_aaa830.h"
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
@@ -65,6 +70,8 @@ public:
     std::int16_t  referenceCount;   // 0A
 };
 
+class hkpCollidable;
+
 // Havok's phantom with the form of a box.
 class hkpAabbPhantom : public hkReferencedObject
 {
@@ -87,8 +94,13 @@ public:
         router->heap->BlockFree(a_object, static_cast<int>(a_size));
     }
 
-    std::uint64_t unk10[0x24];  // 10
+    std::uint64_t           unk10[0x1C];             // 10; what hkpWorldObject and hkpPhantom hold, the bases left out here
+    hkAabb                  aabb;                    // F0
+    hkArray<hkpCollidable*> overlappingCollidables;  // 110
+    hkBool                  orderDirty;              // 120
 };
+static_assert(offsetof(hkpAabbPhantom, aabb) == 0xF0, "hkpAabbPhantom::aabb offset");
+static_assert(offsetof(hkpAabbPhantom, orderDirty) == 0x120, "hkpAabbPhantom::orderDirty offset");
 static_assert(sizeof(hkpAabbPhantom) == 0x130, "the allocation size the wrapper requests");
 
 // The engine's wrapper of a box phantom.
