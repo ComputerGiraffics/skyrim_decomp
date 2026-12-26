@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkAabbTree, hkAabbTreeData::hkAabbTreeAabb, hkAabbTreeData::hkAabbTreeAabb16: EXE_RTTI; class names as the image's type descriptors give them
 // Node, m_rootNode, m_rootIdx, m_numLeaves, m_nodeManager, NodeManager, m_nodes, m_freeList: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk40, unk50, scale, inverseScale, kLeafFlag, kNoNode, SetScale, Clear, g_ones19ba680, GetReciprocal, a_first, a_second, a_scale, a_value, estimate, zAndOne, factors: GUESS(low)
+// unk40, unk50, scale, inverseScale, kLeafFlag, kNoNode, Clear, g_ones19ba680, GetReciprocal, a_first, a_second, a_scale, a_value, estimate, zAndOne, factors: GUESS(low)
 // hkArray, hkVector4: from bshavok/hkVector4_b06940.h, labelled there
 // RULE-EXCEPTION: R1, the merged declarations of this template end in front of the vectors or do not name them, and none has this constructor
 #pragma once

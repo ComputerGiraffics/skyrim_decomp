@@ -43,6 +43,6 @@ extern const char g_loweredColor1985338[];  // data at 0x1985338
 extern const char g_raisedColor1985340[];   // data at 0x1985340
 extern const char g_normalColor1985330[];   // data at 0x1985330
 
-// The colour a menu shows a value of the player in: red when something lowers it, green when something raises it,
-// white otherwise. Damage counts as neither.
+// The colour a menu shows a value of the player in: one when something lowers it, one when something raises it,
+// and one otherwise. Damage counts as neither.
 const char* GetActorValueColor992510(ActorValue a_value);  // compared: 0x992510

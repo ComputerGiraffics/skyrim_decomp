@@ -12,6 +12,7 @@
 struct Point_d549e0
 {
     Point_d549e0(float a_x, float a_y) : x(a_x), y(a_y) {}
+    // Copies the coordinates as numbers, one after the other.
     Point_d549e0& operator=(const Point_d549e0& a_other)
     {
         x = a_other.x;
@@ -23,7 +24,8 @@ struct Point_d549e0
     float y;  // 04
 };
 
-// An entry of the input queue as it looks for a mouse.
+// An entry of the input queue as it looks for a mouse. GFxInputQueue_d42770.h has the buttons in the byte at 0E, this function reads
+// them from the two bytes at 0C.
 struct MouseEntry_d549e0
 {
     // How the buttons in the entry are meant.

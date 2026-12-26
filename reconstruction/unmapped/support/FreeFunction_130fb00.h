@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of FreeFunction_13115a0.h and FreeFunction_1311a20.h and through them of bssystem/WebRequest_1353b50.h and ServiceQueue_13485b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; declarations of FreeFunction_13115a0.h and FreeFunction_1311a20.h and through them of bssystem/WebRequest_1353b50.h and ServiceQueue_13485b0.h, labelled there, with community declarations, CrashLogger PDB names and names from the public sibling decompilations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // NewOperation, OperationByExternalId_130fb00, OperationById_130fb00, OptionalFlag_130fb00, OptionalFlag_130fb00::OptionalFlag_130fb00, value, hasValue, a_session, a_list, a_option, a_response, a_value, a_other, memory: GUESS(low) STANDIN; the two operations are those that FreeFunction_13115a0.h and FreeFunction_1311a20.h declare with an option type that can neither be made from a value nor moved

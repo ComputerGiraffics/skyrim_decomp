@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // VelocityExport_10d9270: STANDIN GUESS(low); the owner of the function is not known
-// RigidBody_10d9270, Accumulator_10d9270, solverData, linearVelocity, angularVelocity: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views of hkpEntity with its motion and of hkpVelocityAccumulator, whose merged declarations miss these members; the two velocities of the second are named after those of the first
+// RigidBody_10d9270, Accumulator_10d9270, solverData, linearVelocity, angularVelocity: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views of hkpEntity with its motion and of hkpVelocityAccumulator. bhkRigidBody.h has the members of the first, but its vectors are arrays of floats, not the packed ones this function copies; the merged declarations of the second miss these members; the two velocities of the second are named after those of the first
 // StoreVelocities, accumulators, rotations, RotationColumns_10d9270, columns, Rotate, kAccumulatorShift, a_bodies, a_direction, body, accumulator: GUESS(low)
 // hkVector4, hkTransform, hkArray: from bshavok/hkpCdBody_b3fce0.h, labelled there
 #pragma once

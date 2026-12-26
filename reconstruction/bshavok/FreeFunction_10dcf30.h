@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// BroadPhaseHandle_10dcf30, Collidable_10dcf30, Entity_10dcf30, type, ownerOffset, uid, id: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views of hkpTypedBroadPhaseHandle, hkpCollidable and hkpEntity; the merged declarations have no way from a handle to its body
+// BroadPhaseHandle_10dcf30, Collidable_10dcf30, Entity_10dcf30, type, ownerOffset, uid, id: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views of hkpTypedBroadPhaseHandle, hkpCollidable and hkpEntity; hkpWorld_b5a190.h and hkpMultiThreadedSimulation_10dbcb0.h have the way from a part to its owner, but no merged header has the handle, the collidable and the entity together. The function compares uid as a signed number, bhkRigidBody.h declares it unsigned
 // HandlePair_10dcf30, IsOrderedBefore, GetCollidable, GetEntity, GetUid, handleA, handleB, a_left, a_right, collidableLeft, collidableRight, left, right: GUESS(low); the only caller, 0x10dcfb0, sorts with the function
 #pragma once
 
