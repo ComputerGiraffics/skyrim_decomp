@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community headers, 2013 symbol map names and permitted sibling game code only through the merged headers bscore/BSScrapArray.h and skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there).
 // Code origin: the visitor, its two small helpers and the append are written from the pinned image listing; the table walk, the counted pointer and the scratch array come from the included headers.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none in this file.
 // CellReferenceTable, CellReferenceTable::Shim, BSContainer, BSContainer::ForEachResult, NiPointer, TESForm, TESBoundObject, TESObjectREFR: from skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there
 // BSScrapArray, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, AddUninitialized, capacity, kNoRoom: from bscore/BSScrapArray.h, labelled there
