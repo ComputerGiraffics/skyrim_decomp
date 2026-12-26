@@ -16,6 +16,7 @@
 #include <cstdint>
 
 #include "gamebryo/nimain/BSMultiBoundAABB_fce760.h"
+#include "gamebryo/nimain/NiNode_ee1330.h"
 
 class BSMultiBoundOBB : public BSMultiBoundAABB
 {
