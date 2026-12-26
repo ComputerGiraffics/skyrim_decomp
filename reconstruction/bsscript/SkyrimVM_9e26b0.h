@@ -19,7 +19,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BSSpinLock
 {
 public:
-    // noexcept: the unwind tables of the target have no entry for this call; without it the compiler writes one.
+    // noexcept: taking a spin lock only spins and yields, so it cannot throw; the unwind tables of the target have no entry for this call.
     void Lock(std::uint32_t pauseAttempts = 0) noexcept;
 
     void Unlock()

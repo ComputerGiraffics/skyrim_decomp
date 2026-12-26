@@ -7,8 +7,8 @@
 // Adapted bodies: none
 #include "TESPackage_49c4d0.h"
 
-// Returns true when the package procedure type is one of the types from kActivate through kCannibal other than
-// kGetUpFromChairBed and kSearchForAttacker; returns false for every other type.
+// Returns true for the procedure types that the header lists: those from kActivate through kCannibal, but for two that the
+// community header has between them. Returns false for every other type.
 bool TESPackage::IsInterruptPackage() const
 {
     bool interrupt = false;

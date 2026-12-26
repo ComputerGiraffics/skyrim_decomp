@@ -5,7 +5,7 @@
 // Main, ChangeSignedInPlayer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_userDirectory332e070, g_prefsFolder2077cc0, g_prefsFileName20b57b8, MakeDirectory662760, a_path, a_attributes, kMaxPath, path: GUESS(low) STANDIN
 // ReadSettingsFrom, a_collection: GUESS(low)
-// CreateINIPrefSettingCollection: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger name of the getter at 0x1b5310
+// CreateINIPrefSettingCollection: CRASHLOGGER_PDB(59818@2026.10.24); it names the function at 0x1b5310 INIPrefSettingCollection::Create
 // INIPrefSettingCollection, kSettingsMemoryContext, ScopedCtx_147420: declared in bsmain/INIPrefSettingCollection_cede70.h and leaves/ScopedCtx_147420.h
 #pragma once
 

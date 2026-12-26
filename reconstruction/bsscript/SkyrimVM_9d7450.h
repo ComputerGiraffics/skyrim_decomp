@@ -188,9 +188,9 @@ private:
 
 void ReportMissingEventName();
 
-// A script event name. The target closes an unwind region between making the string and registering its destructor, so the
-// constructor did something after the base was made; an empty body leaves no such region. That it was a report of a null name,
-// which the compiler drops for these fixed arrays, is a guess shared with the merged script event units (SkyrimVM_9db370.h).
+// A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
+// The report is a guess taken over from the merged script event units (SkyrimVM_9db370.h). That there was a call after the
+// string was made is seen in the target: its unwind map keeps the step that destroys the string there.
 class ScriptEventName :
     public BSFixedString
 {
