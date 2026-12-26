@@ -22,5 +22,6 @@ int Calleef21690(float time, Item_f20ec0* first, Item_f20ec0* second);  // calle
 // Tests the children of a side that has no collision data of its own, one by one in its place; of a switch node only
 // the active child. 1 stops the search, 0 lets it go on.
 int FindCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* second);  // compared: 0xf21980
-// The same for a test that also reports through collision; of a switch node it takes every child up to the active one.
+// Tests the children of a side that has no collision data of its own, one by one in its place, with a test that also
+// reports through collision; of a switch node every child up to the active one. 1 stops the search, 0 lets it go on.
 int TestCollisionDataAndCollisions(float time, Item_f20ec0* first, Item_f20ec0* second, bool* collision);  // compared: 0xf21b60

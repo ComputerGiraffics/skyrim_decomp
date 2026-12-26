@@ -7,7 +7,7 @@
 // CI hash: 0xf5c410 ?AddInterpInfo@NiBlendInterpolator@@UEAAEPEAVNiInterpolator@@MCM@Z
 // 0xf5c550 NiBlendInterpolator::RemoveInterpInfo
 // CI hash: 0xf5c550 ?RemoveInterpInfo@NiBlendInterpolator@@UEAAXE@Z
-// kInvalidIndex, item, other, candidate, removedPriority: GUESS(low)
+// kInvalidIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); item, other, candidate, removedPriority: GUESS(low)
 // The class, its members and the names of both functions: from gamebryo/nianimation/NiBlendInterpolator_f5b9c0.h, labelled there
 // Adapted bodies: NiBlendInterpolator::AddInterpInfo (0x141c2a1c0) and NiBlendInterpolator::RemoveInterpInfo (0x141c2a300), from src/f4staging/f4blk_141c20000_a_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "NiBlendInterpolator_f5b9c0.h"
@@ -18,7 +18,7 @@
 // The index that stands for no source.
 constexpr std::uint8_t kInvalidIndex = 0xFF;
 
-// Puts a source into the first free slot and returns the number of the slot; kInvalidIndex when no room can be made.
+// Puts a source into the first free slot and returns the number of the slot; 0xFF when no room can be made.
 std::uint8_t NiBlendInterpolator::AddInterpInfo(NiInterpolator* interpolator, float weight, std::int8_t priority, float easeSpinner)
 {
     std::uint8_t index;

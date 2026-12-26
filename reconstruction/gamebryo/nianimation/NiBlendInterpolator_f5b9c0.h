@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; F4 sibling names of three virtual functions; F4 sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; F4 sibling names of four virtual functions and their parameters; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; the NiPointer assignment follows NiControllerSequence_f58b80.h, added in the same pull request; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_0_o2.cpp:355 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -7,8 +7,8 @@
 // NiRefObject, NiObject, NiInterpolator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::DeleteThis, _refCount, NiObject::LoadBinary, NiPointer, _ptr, NiStream, iStr, NiBinaryStream, _absoluteCurrentPos, _readFn, NiBinaryStream::ReadFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::Functionee5310, NiBinaryStream::ReadInto, BlendSlot, BlendSlot::LoadBinary, source, slotWeight, slotNormalized, slotPriority, slotEase, slotTime, flags, slotCapacity, interpCount, singleIdx, highPriority, nextHighPriority, interpArray, singleInterpolator, minimumWeight, singleTime, highSumOfWeights, nextHighSumOfWeights, highEaseSpinner, kManagerControlled, kComputeNormalizedWeights, Slot02 through Slot17, unk0C, unk10, unk0C_stream, unknown00: GUESS(low)
-// AddInterpInfo, RemoveInterpInfo, ReallocateArrays: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); interpolator, weight, priority, easeSpinner, index: GUESS(low)
-// Slot19 through Slot38, Slot3B: GUESS(low); they keep the places of the virtual functions between the named ones
+// AddInterpInfo, RemoveInterpInfo, InterpolatorIsCorrectType, ReallocateArrays, interpolator, weight, priority, easeSpinner, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Slot19 through Slot38: GUESS(low); they keep the places of the virtual functions between the named ones
 #pragma once
 
 #include <cstddef>
@@ -223,9 +223,11 @@ public:
     // Loads the blend state and its source array from the stream.
     void LoadBinary(NiStream& stream) override;  // compared: 0xf5b9c0
 
+    // Puts a source into the first free slot and returns the number of the slot; 0xFF when no room can be made.
     virtual std::uint8_t AddInterpInfo(NiInterpolator* interpolator, float weight, std::int8_t priority, float easeSpinner);  // 39, compared: 0xf5c410
+    // Empties one slot, finds the two highest priorities again and, when one source is left, makes it the single one.
     virtual void RemoveInterpInfo(std::uint8_t index);  // 3A, compared: 0xf5c550
-    virtual void Slot3B();
+    virtual bool InterpolatorIsCorrectType(NiInterpolator* interpolator) const;  // 3B, declared only
     // Makes room for more sources; false when it cannot.
     virtual bool ReallocateArrays();  // 3C, declared only
 

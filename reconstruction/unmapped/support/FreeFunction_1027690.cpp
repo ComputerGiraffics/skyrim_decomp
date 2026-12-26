@@ -1,4 +1,4 @@
-// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through TexMetadata.h, labelled there; names from the included ComPtr.h, ID3D11Device.h and bscore/MemoryManager.h, labelled there; the pinned image listing).
+// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through TexMetadata.h, labelled there; names from the included ComPtr.h, ID3D11Device.h, bscore/BSString.h and bscore/MemoryManager.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // Code origin: adapted from DirectXTex/DirectXTexWIC.cpp; the copy through a block of its own follows WICTextureLoader/WICTextureLoader.cpp of the same revision.
 // Labels: v2
@@ -6,7 +6,7 @@
 // Adapted bodies: DirectX::_EncodeImage, DirectXTex/DirectXTexWIC.cpp at 8fe9c87, MIT
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_2_o2.cpp:118 resembles _GetWICDither (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // pfGuid, hr, pWIC, source, FC, bpp, rowPitch, temp: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// slicePitch: GUESS(low)
+// slicePitch, operator new[], a_size: GUESS(low)
 // 0x1027690 DirectX::_EncodeImage
 // CI hash: 0x1027690 ?_EncodeImage@DirectX@@YAHAEBUImage@1@IPEAUIWICBitmapFrameEncode@1@PEAUIPropertyBag2@1@@Z
 #include "FreeFunction_1027690.h"
@@ -15,6 +15,12 @@
 
 #include <cstring>
 #include <memory>
+
+// The game takes its arrays from its own heap.
+inline void* operator new[](std::size_t a_size)
+{
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
+}
 
 namespace DirectX
 {
@@ -84,7 +90,7 @@ HRESULT _EncodeImage(const Image& image, std::uint32_t flags, IWICBitmapFrameEnc
         std::size_t rowPitch = ( image.width * bpp + 7 ) / 8;
         std::size_t slicePitch = rowPitch * image.height;
 
-        std::unique_ptr<std::uint8_t[]> temp( static_cast<std::uint8_t*>( MemoryManager::Instance().Allocate( slicePitch, 0, false ) ) );
+        std::unique_ptr<std::uint8_t[]> temp( new std::uint8_t[slicePitch] );
         if ( !temp )
             return E_OUTOFMEMORY;
 

@@ -2,9 +2,11 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Functionf20ec0, State_f20ec0, unknown, kind, Holder_f20ec0, state, Item_f20ec0, holder, check_f20ec0, process_f20ec0, fallback_f20ec0: GUESS(low)
-// Rtti_f20ec0, Node_f20ec0, SwitchNode_f20ec0, name, base, children, maxChildren, childCount, index, Slot00, Slot01, TypeRecord, AsNode, unknown048, unknown124, unknown128: GUESS(low) STANDIN
-// locked, cacheMode, root, maxDepth, binSize, a_root, a_holder, a_maxDepth, a_binSize: GUESS(low)
-// Holder_f20ec0, Node_f20ec0, SwitchNode_f20ec0 and Rtti_f20ec0 are partial views of NiAVObject, NiNode, NiSwitchNode and NiRTTI; the project's NiAVObject has no type for the collision data at 0x40 whose kind is read here through state
+// Rtti_f20ec0, Node_f20ec0, SwitchNode_f20ec0: GUESS(low) STANDIN
+// name, base, maxChildren, childCount, Slot00, Slot01, unknown048, unknown124, unknown128, a_holder: GUESS(low)
+// GetRTTI, IsNode, children, index, locked, intersectCache, kNeedTest, root, maxDepth, binSize, a_root, a_maxDepth, a_binSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Holder_f20ec0, Node_f20ec0, SwitchNode_f20ec0 and Rtti_f20ec0 are partial views of NiAVObject, NiNode, NiSwitchNode and NiRTTI
+// state is the pointer that the project's NiAVObject has as collisionObject at 0x40; its NiCollisionObject has no member at 0x34, where kind is read (NiCollisionData_f23b90.h has m_eCollisionMode there)
 #pragma once
 
 struct State_f20ec0 {
@@ -24,8 +26,8 @@ struct Node_f20ec0;
 struct Holder_f20ec0 {
     virtual void Slot00();
     virtual void Slot01();
-    virtual const Rtti_f20ec0* TypeRecord() const;
-    virtual Node_f20ec0* AsNode();
+    virtual const Rtti_f20ec0* GetRTTI() const;
+    virtual Node_f20ec0* IsNode();
 
     char unknown[0x38];
     State_f20ec0* state;
@@ -48,7 +50,7 @@ struct SwitchNode_f20ec0 : Node_f20ec0 {
 
 // One side of a collision test (guess).
 struct Item_f20ec0 {
-    // A side below a_root that stands for a_holder; not locked, cache mode 2.
+    // A side below a_root that stands for a_holder; not locked, and still to be tested.
     Item_f20ec0(void* a_root, Holder_f20ec0* a_holder, unsigned a_maxDepth, unsigned a_binSize)
     {
         root = a_root;
@@ -56,11 +58,14 @@ struct Item_f20ec0 {
         maxDepth = a_maxDepth;
         binSize = a_binSize;
         locked = false;
-        cacheMode = 2;
+        intersectCache = kNeedTest;
     }
 
+    // The value of intersectCache before the first test.
+    static constexpr unsigned kNeedTest = 2;
+
     bool locked;
-    unsigned cacheMode;
+    unsigned intersectCache;
     void* root;
     Holder_f20ec0* holder;
     unsigned maxDepth;

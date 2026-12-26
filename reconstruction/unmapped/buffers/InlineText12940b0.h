@@ -16,14 +16,14 @@
 #include "unmapped/wrappers/NullCheckedLogForwarders.h"
 
 // Text with room for 63 characters in place; longer text moves to the heap block.
-// The merged InlineText1270cc0 has the same layout, but its append lies in its own file and copies through another
+// The project's InlineText1270cc0 has the same layout, but its append lies in its own file and copies through another
 // helper, and HookedText only declares its append.
 class InlineText12940b0
 {
 public:
     static constexpr std::size_t kInlineCapacity = 0x3f;
 
-    // Replaces the text with the other one's.
+    // Empties the text, then appends the other one's.
     InlineText12940b0& operator=(const InlineText12940b0& a_other);  // compared: 0x12940b0
 
     // Returns the text: from inside the object while there is no heap block, from the block otherwise.
