@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?WarpToPosition@MotionStateWarp_c02fe0@@SAXAEBUhkVector4@@AEAVhkMotionState@@@Z": {
+      "rva": 12595168,
+      "size": 96
+    },
+    "?WarpToTransform@MotionStateWarp_c02fe0@@SAXAEBUhkTransform@@AEAVhkMotionState@@@Z": {
+      "rva": 12595472,
+      "size": 164
+    },
+    "?Functionaa4730@@YAXAEAUhkVector4@@AEBUhkTransform@@@Z": {
+      "rva": 11159344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?WarpToPosition@MotionStateWarp_c02fe0@@SAXAEBUhkVector4@@AEAVhkMotionState@@@Z",
+        "rva": "0xc02fe0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WarpToTransform@MotionStateWarp_c02fe0@@SAXAEBUhkTransform@@AEAVhkMotionState@@@Z",
+        "rva": "0xc03110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionaa4730@@YAXAEAUhkVector4@@AEBUhkTransform@@@Z",
+        "rva": "0xaa4730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
