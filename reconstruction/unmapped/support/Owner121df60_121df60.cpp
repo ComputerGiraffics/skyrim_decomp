@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling source: names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; community declarations through skyrim/ai/movement/MovementAgent.h, skyrim_shared/pathfinding/PathingRequest_11cbea0.h, unmapped/support/Obj17b5d50.h and unmapped/support/Obj17b7320.h, and bscore/BSFixedString.h, labelled there).
+// Source exposure: mixed (sibling source: names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; community declarations through skyrim/ai/movement/MovementAgent.h, skyrim_shared/pathfinding/PathingRequest_11cbea0.h, unmapped/support/Obj17b5d50.h and unmapped/support/Obj17b7320.h, and bscore/BSFixedString.h; skyrim/ai/movement/IMovementState_122cb80.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_o2.cpp:60 (0x142544060)

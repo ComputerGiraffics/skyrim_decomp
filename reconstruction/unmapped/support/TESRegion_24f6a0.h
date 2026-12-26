@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; BGSBodyPartData_38b5d0.h, TESWorldSpace_30db60.h and TES_1a2520.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; BGSBodyPartData_38b5d0.h, TESWorldSpace_30db60.h and TES_1a2520.h; skyrim/controls/TESDataHandler_1c3680.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_b_o2.cpp:85
@@ -6,12 +6,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dad3c0.cpp:228 resembles TestFlagBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm, GetFile, AddCompileIndex, LookupByID, SetInitialized, formFlags, FormID, TESFile: from skyrim_shared/actors/BGSBodyPartData_38b5d0.h, labelled there
 // TESWorldSpace, Function30dc50: from skyrim_shared/world/TESWorldSpace_30db60.h, labelled there
-// g_dataHandler219ded8: from bsmain/TES_1a2520.h, labelled there
+// g_dataHandler219ded8, TESDataHandler, loadingFiles: from bsmain/TES_1a2520.h and skyrim/controls/TESDataHandler_1c3680.h, labelled there
 // FormListener, OnFormInit, a_form: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESRegion_24f6a0: GUESS(low) STANDIN; partial view of TESRegion (unmapped/support/TESRegion_24f5f0.h), which lacks this function
 // ListenerNode, item, next, listeners, unk28, worldSpace, worldSpaceID, TestFlagBit, Function24f6a0, kInitializedBit, kNotifyBit, formID, node, a_flags, a_bit, form: GUESS(low)
 // Unk_00, Unk_01, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12: GUESS(low)
-// TESDataHandler, loadingFiles: from skyrim/controls/TESDataHandler_1c3680.h, labelled there
 #pragma once
 
 #include <cstddef>

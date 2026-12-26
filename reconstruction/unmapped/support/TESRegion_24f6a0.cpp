@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; BGSBodyPartData_38b5d0.h, TESWorldSpace_30db60.h and TES_1a2520.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; BGSBodyPartData_38b5d0.h, TESWorldSpace_30db60.h and TES_1a2520.h; skyrim/controls/TESDataHandler_1c3680.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_b_o2.cpp:85

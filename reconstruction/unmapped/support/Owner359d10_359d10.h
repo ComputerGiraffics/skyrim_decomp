@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_e_o2.cpp:283
 // Adapted bodies: Owner359d10::Function359d10, from src/f4staging/f4blk_1404f0000_e_o2.cpp (0x1404fe600) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Form_75d1d0, unk08: Form_75d1d0 from skyrim_shared/actors/Actor_75d1d0.h, labelled there; unk08 GUESS(low)
+// unk08, unk20: GUESS(low)
 // SCRIPT_PARAMETER, TESFullName, GetFullName, MagicItemBase, SpellItem, TESObjectREFR, PlayerCharacter, Script, ParseParameters, apParameters, apRefObject, apContainer, apScript, apScriptLocals, auiOffset, bResult, pActor, pparamForm, iwhichHand, pSpell, pSpellName, pLog, pHand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk60: GUESS(low); guess: the parent cell of the reference
 // apScriptData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
