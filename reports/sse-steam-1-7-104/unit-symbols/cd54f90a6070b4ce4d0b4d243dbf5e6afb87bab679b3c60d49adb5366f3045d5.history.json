@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cd54f90a6070b4ce4d0b4d243dbf5e6afb87bab679b3c60d49adb5366f3045d5.json",
+  "versions": [
+    {
+      "sha256": "cd54f90a6070b4ce4d0b4d243dbf5e6afb87bab679b3c60d49adb5366f3045d5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetLinkableAccounts1323030@@YA?AVObj13109a0@@_KIPEAVLinkableAccountsResponseFactory@@@Z",
+        "?IsServiceReady_12fce70@@YA_NXZ",
+        "?FinishWithCode_131f840@@YA?AVObj13109a0@@_K$$QEAV?$ReleasingPtr@ULinkableAccountsResponse13bab90@@@@@Z",
+        "?FindSession_13050d0@@YA?AV?$shared_ptr@VSession@@@std@@_K@Z",
+        "?g_noSession_3358f98@@3V?$shared_ptr@VSession@@@std@@A",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??0GetLinkableAccountsRequest_13bab90@@QEAA@V?$shared_ptr@VSession@@@std@@I$$QEAV?$ReleasingPtr@ULinkableAccountsResponse13bab90@@@@@Z",
+        "?ReleaseRequest_12ede90@@YAXPEAX@Z",
+        "?GetWalletServiceRoot_12fc5f0@@YAPEAUWalletServiceRoot@@XZ",
+        "?Submit_13485b0@WalletRequestQueue@@QEAA?AVObj13109a0@@$$QEAV?$ReleasingPtr@VServiceRequestBase@@@@@Z",
+        "??1?$ReleasingPtr@ULinkableAccountsResponse13bab90@@@@QEAA@XZ",
+        "??1?$shared_ptr@VSession@@@std@@QEAA@XZ",
+        "??1?$ReleasingPtr@VServiceRequestBase@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a4b00ea3bc52af4f7ed83d383b779ac87eff93b7c5d09d3f58051bd0344e5eb0.json",
+  "versions": [
+    {
+      "sha256": "a4b00ea3bc52af4f7ed83d383b779ac87eff93b7c5d09d3f58051bd0344e5eb0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BSGameSound@@UEAA@XZ",
+        "??_7BSGameSound@@6B@",
+        "??1SoundMessageList@@QEAA@XZ",
+        "?Free@RequestBuffercd5fe0@@QEAAXXZ",
+        "??1RequestLengthcd5fe0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/182ea0aae921f1fd3d9c99a780a760c017d297a42fb0b7c66f67893c7ba3e205.json",
+  "versions": [
+    {
+      "sha256": "182ea0aae921f1fd3d9c99a780a760c017d297a42fb0b7c66f67893c7ba3e205",
+      "base": null,
+      "added": [
+        "local-tslnt3tc-g3oxthkm-77vnwzfw-2yylkr7g-3vejh3pk-yizwyxug-lgca",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?MemberArray@BGSStartQuestEvent@@1V?$BSTArray@VBGSStoryEventMember@@@@A",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?kId_18e63fc@@3QBDB",
+        "?kQuestName_18454bc@@3QBDB",
+        "??0BGSStoryEventMember@@QEAA@W4DATA_TYPE@0@PEBD1@Z",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "?kQuestStartEventId_18e66a4@@3QBDB",
+        "?kQuestStartEventName_18e66b0@@3QBDB",
+        "?RegisterEvent_5330a0@@YAIPEAVBGSStoryEventManager@@PEBD1PEAV?$BSTArray@VBGSStoryEventMember@@@@_N@Z",
+        "?uiIndex@BGSStartQuestEvent@@1IA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}
