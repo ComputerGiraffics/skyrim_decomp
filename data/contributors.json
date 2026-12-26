@@ -250,8 +250,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 852,
-      "matched_bytes": 21557
+      "verified_matches": 854,
+      "matched_bytes": 21835
     },
     "redwatchwanderer": {
       "handle": "redwatchwanderer",
@@ -286,8 +286,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3165,
-      "matched_bytes": 534477
+      "verified_matches": 3184,
+      "matched_bytes": 543296
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -313,8 +313,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 131,
-      "matched_bytes": 13983
+      "verified_matches": 133,
+      "matched_bytes": 14399
     },
     "staff-member": {
       "handle": "staff-member",
