@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the recorded SetPadColor_ea3700 operation to the reset path, varying the result handling and the three component assignments."
+      ],
+      "still_differs": "The device and status occupy opposite registers after reset. The pad and default toolsets produced the same size, one byte over.",
+      "suspected_cause": "The return on reset failure can leave either the device or the error code live for the command update.",
+      "best_similarity": 64.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

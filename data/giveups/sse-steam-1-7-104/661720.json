@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x661720",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared signed search bounds, a length argument, a path setter and a full integer result."
+      ],
+      "still_differs": "The extension scans exchange two saved registers and compute the final starting index in a different order.",
+      "suspected_cause": "The length arithmetic and the lifetimes shared by three inlined searches may change how the compiler assigns their base pointers.",
+      "best_similarity": 77.82,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Instantiated the ordered name map with the pad allocator on both supported 2017 compilers. Also tried explicit teardown through a tree helper."
+      ],
+      "still_differs": "With the pad compiler all 117 code bytes matched but the exception table had three termination states rather than one.",
+      "suspected_cause": "The wrapper and standard container destructors introduce nested exception boundaries. A separate tree cleanup helper kept one state but changed the size.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
