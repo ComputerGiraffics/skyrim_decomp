@@ -19,4 +19,4 @@ Wrote the TGA header one field at a time, then the grayscale palette and rows. T
 
 ## Spelling that fixed it
 
-Unsolved. The compiler multiplies the row number by a pitch read from memory. The image loads pitch first and multiplies it by the row number.
+Unsolved. The order of the factors in the row offset expression may depend on the scanline accessor and its argument types.
