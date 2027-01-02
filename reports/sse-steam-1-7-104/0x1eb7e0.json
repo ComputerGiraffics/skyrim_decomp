@@ -1,0 +1,224 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "d41de915d9af731662c00f7d50ee1b19ad5f5ca6c406ecd7ef9fba4b188a0b62",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSTArray_3ac6e0.h",
+          "reconstruction/bscore/BSTSmallArray_7dd8c0.h",
+          "reconstruction/bscore/BSTSmartPointer_194880.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bssystem/BSAutoQueuedResourceCollection_262530.h",
+          "reconstruction/bssystem/BSQueuedResourceCollection_194880.h",
+          "reconstruction/bssystem/ID_bea4f0.h",
+          "reconstruction/skyrim_shared/forms/TESModelTextureSwap.cpp",
+          "reconstruction/skyrim_shared/forms/TESModelTextureSwap.h",
+          "reconstruction/unmapped/represented/BSTArrayReserve.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "f39f195aecbd2dab6800651d31890cab84d54530",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "c4e4181d827e63406440b61ae3aad36767677dda",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "5d18b8b192f0f9a6346bca8ef99ff7a81b831e49eb881b34e4c3362e6f13fe36",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "3c249aa2f177dccce32a796f6fd4a0e54ee71a306ae626ba2551b3a9d2e9616a",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53301204039,
+    "rva": "0x1eb7e0",
+    "schema": 2,
+    "source_sha256": "6c41e5608a739c5e30d9796b1e61758621ed4b79239d021164c686b777269940",
+    "status": "pass",
+    "symbols": [
+      "?QueueTextures@TESModel@@QEBAXAEAV?$BSAutoQueuedResourceCollection@VQueuedHandles@BSTextureDB@@@@I@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "5d18b8b192f0f9a6346bca8ef99ff7a81b831e49eb881b34e4c3362e6f13fe36",
+      "normalized_sha256": "3c249aa2f177dccce32a796f6fd4a0e54ee71a306ae626ba2551b3a9d2e9616a",
+      "rva": 2013152,
+      "size": 273
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/forms/TESModelTextureSwap.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x1eb7e0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "2b3af2117d9a136974ccb6727892c48702fe79f32550543e93a1f3f419d34de2",
+          "code_sections": 2,
+          "object_sha256": "d41de915d9af731662c00f7d50ee1b19ad5f5ca6c406ecd7ef9fba4b188a0b62"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 32,
+          "code_bytes_exact": 241,
+          "code_bytes_total": 273,
+          "eh": {
+            "bytes": 108,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 10,
+            "ref_fields": 10,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 3,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 25,
+          "funclet_bytes_total": 29,
+          "funclet_end_evidence": {
+            "pdata-end": 1
+          },
+          "funclet_ranges": [
+            [
+              23284924,
+              29
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 8,
+            "REL32_1": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2013152,
+          "size": 273,
+          "symbol": "?QueueTextures@TESModel@@QEBAXAEAV?$BSAutoQueuedResourceCollection@VQueuedHandles@BSTextureDB@@@@I@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/forms/TESModelTextureSwap.cpp",
+          "source_revision": "6c41e5608a739c5e30d9796b1e61758621ed4b79239d021164c686b777269940"
+        },
+        "symbol_map_sha256": "b3ca1198c164563ce970537a16df42751731ee3e1b1685426a8b3a1a54252312",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1eb7e0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/forms/TESModelTextureSwap.cpp",
+    "digest": "6c41e5608a739c5e30d9796b1e61758621ed4b79239d021164c686b777269940",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSTArray_3ac6e0.h",
+      "reconstruction/bscore/BSTSmallArray_7dd8c0.h",
+      "reconstruction/bscore/BSTSmartPointer_194880.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bssystem/BSAutoQueuedResourceCollection_262530.h",
+      "reconstruction/bssystem/BSQueuedResourceCollection_194880.h",
+      "reconstruction/bssystem/ID_bea4f0.h",
+      "reconstruction/skyrim_shared/forms/TESModelTextureSwap.cpp",
+      "reconstruction/skyrim_shared/forms/TESModelTextureSwap.h",
+      "reconstruction/unmapped/represented/BSTArrayReserve.h"
+    ]
+  },
+  "submitter": "maddsoap",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b3ca1198c164563ce970537a16df42751731ee3e1b1685426a8b3a1a54252312.json",
+    "sha256": "b3ca1198c164563ce970537a16df42751731ee3e1b1685426a8b3a1a54252312"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}
