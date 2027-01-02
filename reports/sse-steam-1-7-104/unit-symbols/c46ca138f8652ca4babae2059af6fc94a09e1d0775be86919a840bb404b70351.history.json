@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c46ca138f8652ca4babae2059af6fc94a09e1d0775be86919a840bb404b70351.json",
+  "versions": [
+    {
+      "sha256": "c46ca138f8652ca4babae2059af6fc94a09e1d0775be86919a840bb404b70351",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function1430dc0@@YA?AV?$UniquePtr@VQueryRequest14242a0@@@bnet@@PEAVSource14242a0@@AEBH$$QEAU?$RequestCallback@UReply14241f0@@@@@Z",
+        "__security_cookie",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "?Function1318050@@YAPEBDH@Z",
+        "gLogChannel_20d5024",
+        "?Function128c360@@YA_NHH@Z",
+        "?Function128c380@@YA_NXZ",
+        "?Function128c340@Owner128c340@@SAIH@Z",
+        "Text_1acd328",
+        "Text_1acd380",
+        "?Function12586a0@Obj12586a0@@SAXIPEBDZZ",
+        "?Function128c1a0@@YA_NHH@Z",
+        "?Function12586e0@Obj12586e0@@SAXIPEBDZZ",
+        "?CountCharacters_128eb90@RecordUpdates@@SA_KPEBD@Z",
+        "?Append@?$InlineText14242a0@$0CA@@@QEAAXPEBD_K@Z",
+        "??0QueryRequest14242a0@@QEAA@PEAVSource14242a0@@AEBU?$InlineText14242a0@$0CA@@@$$QEAU?$RequestCallback@UReply14241f0@@@@@Z",
+        "?DeleteDocumentsRequest_13a41f0@@YAXPEAVQueryRequest14242a0@@@Z",
+        "__security_check_cookie",
+        "??1CodeText1430dc0@@QEAA@XZ",
+        "??1?$vector@DU?$HookAllocator12655f0@D@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

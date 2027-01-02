@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c341dc0258c3826608050b674b6d338755d705df5476975cbeb65fa1dbd96733.json",
+  "versions": [
+    {
+      "sha256": "c341dc0258c3826608050b674b6d338755d705df5476975cbeb65fa1dbd96733",
+      "base": null,
+      "added": [
+        "?SaveFunctionMessages@VirtualMachine@Internal@BSScript@@QEAA_NAEAVBSStorage@@@Z",
+        "?Function14c39f0@Internal@BSScript@@YAXPEAV?$BSTCommonLLMessageQueue@UFunctionMessage@Internal@BSScript@@@@PEAUWriteFunctor_14c1780@12@@Z",
+        "?kText_1b2b500@@3QBDB",
+        "?Reserve@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@_K@Z",
+        "?Function14c37e0@Internal@BSScript@@YA?AW4ForEachResult@BSContainer@@PEAV?$BSTArray@UFunctionMessage@Internal@BSScript@@VBSTArrayHeapAllocator@@@@PEAUWriteFunctor_14c1780@12@@Z"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // _Xtime_get_ticks: GUESS(high); the system or runtime names
 // Message12fb530, Unk_00, HeldMessage12fb530, message, end, Set, room, EndMessage, Reset, a_message, a_end, PostMessage1304e40, a_held, Session12fb530, Function12fb530, unk0000, postTime: GUESS(low) STANDIN; original names are unknown
+// Message, a_value: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,6 +29,14 @@ public:
         end(nullptr)
     {
         Set(new (room) Message12fb530, EndMessage);
+    }
+
+    // Keeps a copy of the message in the local buffer and remembers how to destroy it.
+    template <class Message>
+    HeldMessage12fb530(const Message& a_value, void (*a_end)(Message12fb530*)) :
+        message(new (room) Message(a_value)), end(a_end)
+    {
+        static_assert(sizeof(Message) <= sizeof(room), "message fits");
     }
 
     ~HeldMessage12fb530() { Reset(); }

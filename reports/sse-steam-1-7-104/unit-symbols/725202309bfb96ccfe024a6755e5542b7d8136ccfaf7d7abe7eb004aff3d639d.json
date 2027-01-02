@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?RemoveItem@Obj_13077e0@@QEAAX_K@Z": {
+      "rva": 20551376,
+      "size": 295
+    },
+    "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13821d0@@@Z": {
+      "rva": 20455920,
+      "size": null
+    },
+    "??$_Move_unchecked@PEAUInlineElem_13077e0@@PEAU1@@std@@YAPEAUInlineElem_13077e0@@PEAU1@00@Z": {
+      "rva": 20508016,
+      "size": null
+    },
+    "?erase@?$FixedVector@UInlineElem_13077e0@@$01$00$00V?$GrowthAllocator@UInlineElem_13077e0@@@@@impl@bnet@@QEAAPEAUInlineElem_13077e0@@PEAU4@0@Z": {
+      "rva": 20560608,
+      "size": null
+    },
+    "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13821d0@@@Z": {
+      "rva": 20456016,
+      "size": null
+    },
+    "??1LockGuard_12f9b10@@QEAA@XZ": {
+      "rva": 19897104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveItem@Obj_13077e0@@QEAAX_K@Z",
+        "rva": "0x13996d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13821d0@@@Z",
+        "rva": "0x13821f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Move_unchecked@PEAUInlineElem_13077e0@@PEAU1@@std@@YAPEAUInlineElem_13077e0@@PEAU1@00@Z",
+        "rva": "0x138ed70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?erase@?$FixedVector@UInlineElem_13077e0@@$01$00$00V?$GrowthAllocator@UInlineElem_13077e0@@@@@impl@bnet@@QEAAPEAUInlineElem_13077e0@@PEAU4@0@Z",
+        "rva": "0x139bae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13821d0@@@Z",
+        "rva": "0x1382250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LockGuard_12f9b10@@QEAA@XZ",
+        "rva": "0x12f9b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

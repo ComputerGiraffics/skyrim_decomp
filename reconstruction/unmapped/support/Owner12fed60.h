@@ -6,7 +6,7 @@
 // Operation12fed60, Slot05, Slot06, Slot07, GetRunner, CountOpenJobs, runner, waiting, unk18, unk38: GUESS(low) STANDIN; an operation with more virtual functions than its base
 // JobRunner12fed60, Slot00, Slot01, Slot02, Slot03, Slot04, GetJobCount: GUESS(low) STANDIN; what the operation returns in slot 0x40
 // g_text1ae6778: GUESS(low)
-// Phase12fed60, kFinished: GUESS(low); the values of a step counter
+// Phase12fed60, kTerminating, kFinished, stopOperation, unkB7D8: GUESS(low)
 // Operation, Start, isStarted: GUESS(low) STANDIN; declared and labelled in OwnedOperation_1422230.h
 #pragma once
 
@@ -60,9 +60,10 @@ public:
     bool Function1383070();
 };
 
-// The step that the owner has reached. Only the one written here is declared.
+// The step that the owner has reached. Only the ones that are written here and in the service's stop are declared.
 enum class Phase12fed60 : std::uint32_t
 {
+    kTerminating = 2,
     kFinished = 4,  // guess: all jobs have ended
 };
 
@@ -76,11 +77,14 @@ public:
 
     std::uint64_t    unk0000[0x760 / 8];                         // 0000
     Part12fed60      unk0760;                                    // 0760
-    std::uint8_t     unk0761[0xB960 - 0x761];                    // 0761
+    std::uint8_t     unk0761[0xB7C0 - 0x761];                    // 0761
+    Operation        stopOperation;                              // B7C0
+    std::uint8_t     unkB7D8[0xB960 - 0xB7D8];                   // B7D8
     Phase12fed60     unkB960;                                    // B960
     std::uint8_t     unkB964[0xD828 - 0xB964];                   // B964
     Operation12fed60 unkD828;                                    // D828
 };
 static_assert(offsetof(Owner12fed60, unk0760) == 0x760, "Owner12fed60::unk0760 offset");
+static_assert(offsetof(Owner12fed60, stopOperation) == 0xB7C0, "stop operation offset");
 static_assert(offsetof(Owner12fed60, unkB960) == 0xB960, "Owner12fed60::unkB960 offset");
 static_assert(offsetof(Owner12fed60, unkD828) == 0xD828, "Owner12fed60::unkD828 offset");

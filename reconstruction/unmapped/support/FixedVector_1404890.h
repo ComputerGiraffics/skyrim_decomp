@@ -1,16 +1,22 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the included wrapper header took function boundaries from CrashLogger's PDB; momusdigital/f4_decomp@ac7151ed as named by the origin check, not opened).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the included wrapper header took function boundaries from CrashLogger's PDB; momusdigital/f4_decomp@ac7151ed, opened for begin, end, operator[] and erase only, else as named by the origin check and not opened).
 // Code origin: adapted from the merged unmapped/support/FixedVector_139e5c0.h, with the functions that add an item and the kind of list that may not grow; checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142620000_f_o2.cpp:833 resembles ~FixedVector (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142580000_a_o2.cpp:981 resembles capacity (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142690000_2_gs.cpp:53 resembles reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1425f0000_7_o2.cpp:244 (FixedVector::erase of a range; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1425f0000_7_o2.cpp:335 (FixedVector::erase of one item; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142620000_b_gs.cpp:201 (FixedVector::begin and, in the next line, FixedVector::end; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142620000_f_gs.cpp:145 (FixedVector::operator[]; CC0-1.0)
 // bnet::impl::FixedVector: CRASHLOGGER_PDB(59818@2026.10.24); the name, the size and the two numbers after it, as in the names at 0x12ad300 and 0x12ad380
 // CanGrow, Unknown2: GUESS(low); the recorded names have 1 and 1 here, and their lists grow. That one of the two numbers makes the choice, that it is the first, and that 0 stands for a list that may not grow are guesses
 // FixedVectorHeap, Heap: GUESS(low) STANDIN
-// T, N, Allocator, heap, count, storage, local, warnCapacityExceeded, destroyLocal, moveToHeap, resize, emplace_back, push_back, clear, capacity, reserve, begin, end, empty, size, data, item, a_capacity, a_size, newCount, args, i, g_fixedVectorWarning_1acf9f0, g_capacityExceeded_1acf9a0: GUESS(low)
-// Adapted bodies: warnCapacityExceeded, local, the move to the heap, push_back, clear, capacity and reserve, from FixedVector in unmapped/support/FixedVector_139e5c0.h; resize, from Function137eb50 in unmapped/support/FreeFunction_137eb50.cpp.
+// FixedVector::begin, FixedVector::end, FixedVector::operator[], FixedVector::erase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// T, N, Allocator, heap, count, storage, local, warnCapacityExceeded, destroyLocal, moveToHeap, resize, emplace_back, push_back, clear, capacity, reserve, empty, size, data, first, last, next, result, items, index, target, removed, rest, item, a_capacity, a_size, newCount, args, i, g_fixedVectorWarning_1acf9f0, g_capacityExceeded_1acf9a0: GUESS(low)
+// Adapted bodies: warnCapacityExceeded, local, the move to the heap, push_back, clear, capacity and reserve, from FixedVector in unmapped/support/FixedVector_139e5c0.h; resize, from Function137eb50 in unmapped/support/FreeFunction_137eb50.cpp; begin, end, operator[] and the two erase functions, from momusdigital/f4_decomp@ac7151ed in the lines named above (CC0-1.0), data and the erase of a range with the steps of Begin and erase of InlineArray139bae0 in unmapped/support/InlineArray139bae0.h.
 #pragma once
 
+#include <algorithm>
 #include <cstddef>
 #include <new>
 #include <type_traits>
@@ -274,9 +280,58 @@ public:
     }
 
     // The first item, in place or in the vector.
-    T* begin() { return Heap::empty() ? local() : Heap::data(); }
+    T* begin() { return !Heap::empty() ? Heap::data() : local(); }
     // Past the last item.
-    T* end() { return begin() + count; }
+    T* end() { return !Heap::empty() ? Heap::data() + count : local() + count; }
+
+    // An item by its number. Only for a list that may grow, as are the functions below.
+    T& operator[](std::size_t i) { return !this->heap.empty() ? this->heap[i] : local()[i]; }
+
+    // The first item; of an empty list the first place inside.
+    T* data() { return count > 0 ? &(*this)[0] : local(); }
+
+    // Removes the items from first up to last and closes the gap. Returns the item after them.
+    T* erase(T* first, T* last)
+    {
+        if (!this->heap.empty())
+        {
+            const auto next = this->heap.erase(this->heap.begin() + (first - data()), this->heap.begin() + (last - data()));
+            T* const result = data() + (next - this->heap.begin());
+            count = this->heap.size();
+            return result;
+        }
+        T* const items = local();
+        const std::size_t index = first - items;
+        T* const target = &local()[index];
+        if (first == items && last == &local()[count])
+        {
+            clear();
+        }
+        else if (first != last)
+        {
+            const std::size_t removed = last - first;
+            T* const rest = target + removed;
+            for (T* item = std::move(rest, &local()[count], target); item != &local()[count]; ++item)
+            {
+                item->~T();
+            }
+            count -= removed;
+        }
+        return target;
+    }
+
+    // Removes one item and returns the one after it.
+    T* erase(T* item)
+    {
+        if (!this->heap.empty())
+        {
+            const auto next = this->heap.erase(this->heap.begin() + (item - data()));
+            T* const result = data() + (next - this->heap.begin());
+            count = this->heap.size();
+            return result;
+        }
+        return erase(item, item + 1);
+    }
 
     std::size_t                                   count;       // 18, or 00 in a list that may not grow
     std::aligned_storage_t<sizeof(T), alignof(T)> storage[N];  // 20, or 08

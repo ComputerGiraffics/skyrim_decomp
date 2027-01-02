@@ -1,30 +1,27 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Callable1290df0, HeldCallable1290df0, end, callable, room, StartOptions1290df0, unk00, onError, onFinished, Start12fb810, a_options, Function1290df0: GUESS(low) STANDIN; original names are unknown
+// Callable1290df0, HeldCallable1290df0, function, StartOptions1290df0, unk00, onError, onFinished, Start12fb810, a_options, Function1290df0: GUESS(low) STANDIN; original names are unknown
+// Callable128b700, owner, release, buffer: from Callable128b700.h, labelled there
 #pragma once
+
+#include "Callable128b700.h"
 
 #include <cstddef>
 #include <cstdint>
 
+// Only tells this kind of callable apart from the others.
 struct Callable1290df0;
 
-// A callable of any kind that is kept in place, with the function that ends it.
+// A callable with the function that releases its object, which is in place or on the heap.
 class HeldCallable1290df0
 {
 public:
-    ~HeldCallable1290df0()
-    {
-        if (end) {
-            end(callable);
-        }
-        callable = nullptr;
-    }
-
-    Callable1290df0* callable;             // 00
-    void (*end)(Callable1290df0*);         // 08
-    alignas(16) unsigned char room[0x60];  // 10
+    alignas(16) Callable128b700<Callable1290df0> function;  // 00
 };
+static_assert(offsetof(HeldCallable1290df0, function) == 0, "callable offset");
+static_assert(offsetof(HeldCallable1290df0, function.owner.release) == 0x08, "release function offset");
+static_assert(offsetof(HeldCallable1290df0, function.buffer) == 0x10, "in-place storage offset");
 static_assert(sizeof(HeldCallable1290df0) == 0x70, "HeldCallable1290df0 size");
 
 // How the platform is to be started.

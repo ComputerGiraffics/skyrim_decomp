@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4390259168f3aaf42342b6f1aa758da0e4ae4b9fb9d7dc5258c5fef93fe81488",
+        "object_sha256": "7ec05e6b5baedcaf70a5be102b820f571a55f6b2f4b95b4d05a95c1eb6c26ac5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bssystem/MemoryHooks.h",
@@ -51,7 +51,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e25b8f24fe904bc4f972a97c42fa537d7ff66901",
+    "base_sha": "2eb56cbb4e0d299ed9fd673e8f6b9cf3c4c62be1",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +62,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "869c922a6f3b583310f1795808fa9f0c46fbfc60",
+    "head_sha": "b74b9a6b9635a050f79a80c1a58793edc7ce377f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +75,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53299827529,
+    "run_id": 53310418222,
     "rva": "0x1421d00",
     "schema": 2,
-    "source_sha256": "a8cebcd5ba676260e01ccaa2c6e46e218cd95b216bdbf71ad606a6d0e1ac8489",
+    "source_sha256": "b2a9daf2d21f8446eeeb1d10120c8e8e039d0dfdb5814bc4c99a19229bdd734f",
     "status": "pass",
     "symbols": [
       "??0StreamJob1421d00@@QEAA@AEBV?$shared_ptr@VPeer1421d00@@@std@@AEBQEAXAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@Z"
@@ -114,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "bee031141b1bc1db83953f66e15cfff1183195e703e3d2245c581808793022e1",
           "code_sections": 7,
-          "object_sha256": "4390259168f3aaf42342b6f1aa758da0e4ae4b9fb9d7dc5258c5fef93fe81488"
+          "object_sha256": "7ec05e6b5baedcaf70a5be102b820f571a55f6b2f4b95b4d05a95c1eb6c26ac5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -211,7 +211,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/StreamJob1421d00.cpp",
-          "source_revision": "a8cebcd5ba676260e01ccaa2c6e46e218cd95b216bdbf71ad606a6d0e1ac8489"
+          "source_revision": "b2a9daf2d21f8446eeeb1d10120c8e8e039d0dfdb5814bc4c99a19229bdd734f"
         },
         "symbol_map_sha256": "949018584d5df43db527b5e48c20f007a8b5e5fb6efa442a6864eaee11be9fcb",
         "target": {
@@ -224,7 +224,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/StreamJob1421d00.cpp",
-    "digest": "a8cebcd5ba676260e01ccaa2c6e46e218cd95b216bdbf71ad606a6d0e1ac8489",
+    "digest": "b2a9daf2d21f8446eeeb1d10120c8e8e039d0dfdb5814bc4c99a19229bdd734f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bssystem/MemoryHooks.h",

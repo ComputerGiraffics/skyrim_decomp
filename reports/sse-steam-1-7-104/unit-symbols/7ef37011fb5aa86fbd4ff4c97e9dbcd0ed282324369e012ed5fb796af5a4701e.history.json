@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ef37011fb5aa86fbd4ff4c97e9dbcd0ed282324369e012ed5fb796af5a4701e.json",
+  "versions": [
+    {
+      "sha256": "7ef37011fb5aa86fbd4ff4c97e9dbcd0ed282324369e012ed5fb796af5a4701e",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function1291300@@YAHVHeldCallable1290df0@@@Z",
+        "__security_cookie",
+        "?IsStarted12fcaf0@@YA_NXZ",
+        "?GetService12fc5f0@@YAPEAVService1291300@@XZ",
+        "__security_check_cookie",
+        "??1HeldCallable1290df0@@QEAA@XZ",
+        "?SetCallback@Service1291300@@QEAAHAEAVHeldCallable1290df0@@@Z"
+      ]
+    }
+  ]
+}

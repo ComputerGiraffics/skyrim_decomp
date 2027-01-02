@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c670e9ed8d9566631e63e214572fcbeace0814ce8d1fdd9baeebf7e1299e5134",
+        "object_sha256": "e9bdf068b1fd180f4c82e1acd67d4c93422da43e5f0bc53e3cf562e7862f1445",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/unmapped/support/Element139c330.h",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e25b8f24fe904bc4f972a97c42fa537d7ff66901",
+    "base_sha": "2eb56cbb4e0d299ed9fd673e8f6b9cf3c4c62be1",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "869c922a6f3b583310f1795808fa9f0c46fbfc60",
+    "head_sha": "b74b9a6b9635a050f79a80c1a58793edc7ce377f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "0d6aa0c72602e066978398b5b7842a3b8c398c4aa5b8c0ebe18d3692b3c6927f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53299827529,
+    "run_id": 53310418222,
     "rva": "0x138e790",
     "schema": 2,
-    "source_sha256": "6278a118881213f0eed2ef5d29ebffc8a202a55d541ecca0cce5a92118d2d081",
+    "source_sha256": "dfe6a9825abca60288f84c4b1a5b6a3f466e68695e43a29d53912aa1ea56a575",
     "status": "pass",
     "symbols": [
       "??$_Insertion_sort_unchecked@PEAUEntry138f780@@UOrder138f780@@@std@@YAPEAUEntry138f780@@PEAU1@QEAU1@UOrder138f780@@@Z"
@@ -87,10 +87,13 @@
     "unit": "reconstruction/unmapped/support/FreeFunction_138e790.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "openai-codex/gpt-6.3-astra and anthropic/claude-opus-5-6",
+  "drafter_model": "claude-opus-5-6 and gpt-6.3-astra",
   "function_id": "sse-steam-1-7-104-0x138e790",
   "match_record_schema": 2,
   "matchers": [
+    {
+      "handle": "smilingpumkin"
+    },
     {
       "handle": "wyrmkeep"
     },
@@ -115,7 +118,7 @@
         "candidate": {
           "code_section_sha256": "23f4cc6b9dbeab72413a690f421c8e67675661fa785f5ecb78017824785be439",
           "code_sections": 1,
-          "object_sha256": "c670e9ed8d9566631e63e214572fcbeace0814ce8d1fdd9baeebf7e1299e5134"
+          "object_sha256": "e9bdf068b1fd180f4c82e1acd67d4c93422da43e5f0bc53e3cf562e7862f1445"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +185,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_138e790.cpp",
-          "source_revision": "6278a118881213f0eed2ef5d29ebffc8a202a55d541ecca0cce5a92118d2d081"
+          "source_revision": "dfe6a9825abca60288f84c4b1a5b6a3f466e68695e43a29d53912aa1ea56a575"
         },
         "symbol_map_sha256": "bdc1fb2fbd94a005f283c021ebc11f402c1651d4e7890417d83de8a35b45e659",
         "target": {
@@ -195,7 +198,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_138e790.cpp",
-    "digest": "6278a118881213f0eed2ef5d29ebffc8a202a55d541ecca0cce5a92118d2d081",
+    "digest": "dfe6a9825abca60288f84c4b1a5b6a3f466e68695e43a29d53912aa1ea56a575",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/unmapped/support/Element139c330.h",
@@ -210,7 +213,7 @@
       "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"
     ]
   },
-  "submitter": "wyrmkeep",
+  "submitter": "smilingpumkin",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/bdc1fb2fbd94a005f283c021ebc11f402c1651d4e7890417d83de8a35b45e659.json",
     "sha256": "bdc1fb2fbd94a005f283c021ebc11f402c1651d4e7890417d83de8a35b45e659"

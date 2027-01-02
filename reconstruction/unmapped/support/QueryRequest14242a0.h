@@ -9,7 +9,7 @@
 // SetSource13d4750, a_request, a_isOptional: GUESS(low); by the holder access in FreeFunction_13d4750.cpp
 // GetCountryName, GetLanguageName, kServiceAccounts, kMethodGet, SetDefaultHeaders, DoNothing13d4070: GUESS(low); declared in WebRequest_1353b50.h
 // g_path1b13720, g_name1a398c0, g_name1b13a58, g_name1b08608: GUESS(low); texts of the image, declared only
-// InlineText14242a0, Get, Room, heap, length, inlineText: GUESS(low) STANDIN; the text that the path and the second parameter are made of
+// InlineText14242a0, Get, Append, a_count, Room, heap, length, inlineText: GUESS(low) STANDIN; the text that the path and the second parameter are made of
 // WebRequest, WebRequestBase, RequestCallback, Reply14241f0, HookAllocator12655f0: GUESS(low) STANDIN; declared and labelled in the included headers
 #pragma once
 
@@ -39,6 +39,11 @@ std::int32_t  ReadLanguage1305530(Source14242a0* a_source);  // callee at 0x1305
 template <std::size_t Room>
 struct InlineText14242a0
 {
+    // Starts as a copy of a_text; stays empty, with a line in the log, when there is none.
+    explicit InlineText14242a0(const char* a_text);
+
+    void Append(const char* a_text, std::size_t a_count);  // callee at 0x12ae090 for a room of 0x20
+
     // Returns the text: from the heap block when there is one, from inside the object otherwise.
     const char* Get() const { return heap.capacity() > 0 ? heap.data() : inlineText; }
 
@@ -68,7 +73,7 @@ static_assert(sizeof(UrlPath14242a0) == 0xFC8, "UrlPath14242a0 size");
 // What stands between two parameters of the query.
 constexpr char kSeparator14242a0 = '&';
 
-// A text that the caller passes in. Only the start of the text is established; the room in place is a guess.
+// A text that the caller passes in. Its room in place is the one of the text that Function1430dc0 (0x1430dc0) makes for it.
 using Parameter14242a0 = InlineText14242a0<0x20>;
 
 // Returns the path with its three parameters.
