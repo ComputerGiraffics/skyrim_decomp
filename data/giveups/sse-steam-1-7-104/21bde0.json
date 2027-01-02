@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared cloning process, direct slot access and nested successful returns to separate cleanup paths."
+      ],
+      "still_differs": "The isolated cleanup paths agree, but a zeroed stack local is absent and two saved register locations differ.",
+      "suspected_cause": "An unidentified temporary may live alongside the cloning process. Its role is unclear.",
+      "best_similarity": 75.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

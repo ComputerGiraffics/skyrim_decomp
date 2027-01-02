@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Reused the shared result value and latent call, then tried a visitor, a result by reference and a per-request method."
+      ],
+      "still_differs": "The flag is widened after the loop test and the machine is read later. The closest draft is one byte short.",
+      "suspected_cause": "The compiler keeps the widened result across the loop.",
+      "best_similarity": 73.62,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

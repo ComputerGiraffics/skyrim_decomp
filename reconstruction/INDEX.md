@@ -37508,6 +37508,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/storage/StorageInit5227d0` | `StorageInit5227d0::initialize` (GUESS) | `sse-steam-1-7-104` / `0x5227d0` / 63 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5227d0.json` | matched | family | open |
 | `unmapped/support/Obj522810_522810` | `Function522810` (GUESS) | `sse-steam-1-7-104` / `0x522810` / 192 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x522810.json` | matched | full | - |
 | `unmapped/support/CountedArray5228d0` | `Function5228d0` (GUESS) | `sse-steam-1-7-104` / `0x5228d0` / 134 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x5228d0.json` | matched | full | - |
+| `unmapped/support/Obj522960` | `Function522960` (GUESS) | `sse-steam-1-7-104` / `0x522960` / 366 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x522960.json` | matched | full | - |
 | `unmapped/support/Obj522ad0` | `Function522ad0` (GUESS) | `sse-steam-1-7-104` / `0x522ad0` / 13 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x522ad0.json` | matched | full | - |
 | `unmapped/support/Obj522af0` | `Function522af0` (GUESS) | `sse-steam-1-7-104` / `0x522af0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x522af0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_523200` | `Function523200` (GUESS) | `sse-steam-1-7-104` / `0x523200` / 199 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x523200.json` | matched | full | - |
@@ -42763,6 +42764,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj64d610` | `Function64d610` (GUESS) | `sse-steam-1-7-104` / `0x64d610` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x64d610.json` | matched | full | - |
 | `unmapped/support/Obj64d620` | `Function64d620` (GUESS) | `sse-steam-1-7-104` / `0x64d620` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x64d620.json` | matched | full | - |
 | `skyrim/magic/EnhanceWeaponEffect_64d630` | `Function64d630` (GUESS) | `sse-steam-1-7-104` / `0x64d630` / 232 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x64d630.json` | matched | full | - |
+| `unmapped/support/Obj64d720` | `Function64d720` (GUESS) | `sse-steam-1-7-104` / `0x64d720` / 472 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x64d720.json` | matched | full | - |
 | `skyrim_shared/world/GarbageCollector` | `Function64d900` (GUESS) | `sse-steam-1-7-104` / `0x64d900` / 320 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x64d900.json` | matched | full | - |
 | `skyrim_shared/world/GarbageCollector` | `Function64da50` (GUESS) | `sse-steam-1-7-104` / `0x64da50` / 85 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x64da50.json` | matched | full | - |
 | `skyrim_shared/world/GarbageCollector_64e070` | `Function64e070` (GUESS) | `sse-steam-1-7-104` / `0x64e070` / 263 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x64e070.json` | matched | full | - |

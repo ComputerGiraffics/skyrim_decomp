@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared child shape lookup and point constructor, nested the terrain branch and tested a mutable material result."
+      ],
+      "still_differs": "The best draft saves a different set of registers for the owner and shape wrappers and swaps two coordinate temporaries.",
+      "suspected_cause": "The lifetime of the fallback material and the contact conversion likely changes register allocation.",
+      "best_similarity": 68.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

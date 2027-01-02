@@ -35,6 +35,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Passed the visitor by reference, grouped the binding data and tried a helper taking each member separately."
+      ],
+      "still_differs": "The allocation context and policy trade registers even when the object layout and length agree.",
+      "suspected_cause": "Moving the member accesses across the lock did not change their live ranges.",
+      "best_similarity": 61.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

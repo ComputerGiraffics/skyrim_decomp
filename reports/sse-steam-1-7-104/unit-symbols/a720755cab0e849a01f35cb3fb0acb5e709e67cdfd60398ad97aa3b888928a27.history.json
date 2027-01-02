@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a720755cab0e849a01f35cb3fb0acb5e709e67cdfd60398ad97aa3b888928a27.json",
+  "versions": [
+    {
+      "sha256": "a720755cab0e849a01f35cb3fb0acb5e709e67cdfd60398ad97aa3b888928a27",
+      "base": null,
+      "added": [
+        "?Function64d720@Obj64d720@@QEAA_NXZ",
+        "?GetBaseObject@ActiveEffect@@QEBAPEBVEffectSetting@@XZ",
+        "?GetOwnerActor@MagicTarget@@QEAAPEAVActor@@XZ",
+        "?GetCurrentlyEquippedWeapon@AIProcess@@QEAAPEAVInventoryEntryData@@_N@Z",
+        "?Function728520@AIProcess@@QEAAXPEAV?$BSTEventSink@UActorInventoryEvent@@@@@Z",
+        "?GetEquippedWeaponEnchantment@Actor@@QEAAPEAVEnchantmentItem@@_N@Z",
+        "?Function22a220@InventoryEntryData@@QEAAXPEAVEnchantmentItem@@_N@Z",
+        "?Function6d6d40@Actor@@QEAAXHPEAVEnchantmentItem@@@Z",
+        "?g_options3223e18@@3PEAUOptions64d720@@EA"
+      ]
+    }
+  ]
+}
