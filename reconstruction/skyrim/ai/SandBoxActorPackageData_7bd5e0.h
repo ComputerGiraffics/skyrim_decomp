@@ -1,8 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations and sibling names through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorPackageData, SandBoxActorPackageData: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// SandBoxActorPackageData: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // SandBoxActorPackageData::unk08, SandBoxActorPackageData::unk28, SandBoxActorPackageData::unk40, SandBoxActorPackageData::Function7bfc40: GUESS(low); offsets from the image, purposes unknown
+// ActorPackageData: from skyrim_shared/actors/ActorPackageData_6e1000.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -10,15 +11,12 @@
 
 #include "bscore/BSTArray.h"
 
-class ActorPackageData
-{
-public:
-    virtual ~ActorPackageData();  // callee at 0x6e0fe0
-};
+#include "../../skyrim_shared/actors/ActorPackageData_6e1000.h"
 
 class SandBoxActorPackageData : public ActorPackageData
 {
 public:
+    SandBoxActorPackageData();  // external: 0x7bd510
     virtual ~SandBoxActorPackageData();
     void Function7bfc40();  // callee at 0x7bfc40
 

@@ -15,8 +15,9 @@
 #include <intrin.h>
 
 // Counted pointers that the hash tables of ScatterTableTraits_*.cpp store, and stand-ins for the objects they point to.
-// The compared functions of those files only copy and assign these pointers. The pointers of the engine also have a destructor; the one
-// compared function that runs it, 0x10953d0, has it in the derived RouterReference10953d0 of unmapped/support/FreeFunction_10953d0.h.
+// The compared functions of those files only copy and assign these pointers. The pointers of the engine also have a destructor; for
+// 0x10953d0, which runs it, it is in the derived RouterReference10953d0 of unmapped/support/FreeFunction_10953d0.h. SharedReference630200 has its
+// destructor here; 0x14897b0 and 0x1488250 run it through the array of bscore/BSTSmallSharedArray_148bf20.h.
 
 // One owner of an object that carries its own count. The last owner deletes the object.
 template <class T>
@@ -185,6 +186,12 @@ public:
             ReleaseSharedObject630200(pOld);
         }
         return *this;
+    }
+
+    // Gives its reference back.
+    ~SharedReference630200()
+    {
+        ReleaseSharedObject630200(pObject);
     }
 
     SharedObject630200* pObject;  // 00

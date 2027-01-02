@@ -1,21 +1,24 @@
-// Build sse-steam-1-7-104. Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
+// Build sse-steam-1-7-104. Source exposure: mixed (Fallout 4 sibling resemblances and the included hash helper and fo4-private kernel, community headers, CrashLogger PDB names, symbol tables, and the pinned image listing).
 // Code origin: original declarations; community names as labelled below.
-// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
+// Adapted bodies: ExteriorCellScatterTable::SetAtImpl from unmapped/support/ScatterTable_2a2a20.cpp (CC0-1.0). The existing iterator resembles the Fallout 4 sibling named below.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (full text: licenses/CommonLibSSE-GPL-3.0.txt).
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Labels: v2
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:79 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ExteriorCellLoader::lock, ExteriorCellLoader::queuedCellMap, ExteriorCellLoader::QueueCellLoad: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ExteriorCellLoader, ExteriorCellLoader::ExteriorCellLoader, ExteriorCellLoader::~ExteriorCellLoader, ExteriorCellLoader::Initialize, ExteriorCellLoader::Release, ExteriorCellLoader::ClearData, ExteriorCellLoader::CellIsQueued, ExteriorCellLoader::PostProcessCompletedTasks, ExteriorCellLoader::TryCancelTasks, ExteriorCellLoader::WaitForTasks, ExteriorCellLoader::QueuedCellCount, ExteriorCellLoader::LoadCellData, ExteriorCellLoader::AttachLoadedCell, EXTERIOR_CELL_DATA: SYMBOLS(tesv-2013-map)
-// ExteriorCellLoader::GetQueuedCell, ExteriorCellLoader::QQueuedCells, CELL_LOAD_DATA: SYMBOLS(fo4-pdb)
+// ExteriorCellLoader::GetQueuedCell, ExteriorCellLoader::QQueuedCells: SYMBOLS(fo4-pdb)
 // ExteriorCellLoader::FinishLoadingAllQueuedCells: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetAtImpl, QTerminatorAddr, RemoveAtImpl, BSTScatterTableKernel, EntryType, Key, Value, uiSize, uiFree, uiLastFree, pNext: SYMBOLS(tesv-2013-map) STANDIN
-// IOManager, Grow, Remove, pSentinel, pTable, unk00, unk18, state, g_ioManager, g_exteriorCellLoader, g_scatterTableSentinel, g_worldCellMapLock: GUESS(low) STANDIN
-// Function2a25e0, Function2a2680: GUESS(low)
-// Function2a2d60, SkipFreeRange, FindEntry, ContainsEntry: GUESS(low) STANDIN
+// SetAtImpl, QTerminatorAddr, RemoveAtImpl, EntryType, Key, Value, pNext: SYMBOLS(tesv-2013-map) STANDIN
+// BSTScatterTableKernel, uiSize, uiFree, uiLastFree: from bscore/BSTScatterTableKernel_12b7770.h, labelled there (fo4-private@1b765c70, author-permission)
+// IOManager, g_ioManager: from bscore/IOManager.h, labelled there. HashOf: from bscore/BSTScatterTable.h, labelled there
+// Grow, Remove, pSentinel, pTable, unk00, unk18, state, g_exteriorCellLoader, g_scatterTableSentinel, g_worldCellMapLock: GUESS(low) STANDIN
+// Function2a25e0, Function2a2680, CRC_2a1950, g_tls_0x5d8, ExteriorCellEntry, ExteriorCellNoOpFunctor, ExteriorCellScatterTable, ExteriorCellScatterTraits, a_world, a_x, a_y, a_full3D, a_key, a_val: GUESS(low)
+// Function2a2d60, FindEntry, ContainsEntry: GUESS(low) STANDIN
+// hash, entries, entry, current, freeEntry, chain, a_prev: GUESS(low)
 #pragma once
 
 
-#include "WorldGlobals.h"
+#include "../../bscore/IOManager.h"
 #include "../../bscore/BSTScatterTableKernel_12b7770.h"
 #include "CellLoaderTask_2a12e0.h"
 #include <cstddef>
@@ -23,14 +26,8 @@
 #include <cstring>
 #include <new>
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-class IOManager
-{
-public:
-    void Functionfc2e10(BSTask* a_task, void* a_arg);
-};
 extern ExteriorCellLoader* g_exteriorCellLoader;
-extern BSReadWriteLock g_worldCellMapLock;
+extern BSReadWriteLock g_worldCellMapLock;  // data at 0x31df4d0
 extern __declspec(thread) bool g_tls_0x5d8;
 
 struct ExteriorCellEntry
@@ -52,13 +49,10 @@ struct ExteriorCellScatterTraits
     typedef ExteriorCellEntry EntryType;
 };
 
-void GenerateCRC_2a1950(std::uint32_t& a_crc, std::uint32_t a_key);
-
+// Compute the queued cell hash with the same policy as the world table.
 inline std::uint32_t CRC_2a1950(const std::uint32_t& a_key)
 {
-    std::uint32_t crc;
-    GenerateCRC_2a1950(crc, a_key);
-    return crc;
+    return WorldCellMap::Table::HashOf(a_key);
 }
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
@@ -203,6 +197,51 @@ public:
 };
 static_assert(sizeof(ExteriorCellScatterTable) == 0x28, "ExteriorCellScatterTable size");
 
+// Stores a task under its key, in place of the one that is there already. An entry of another chain that sits in the key's slot moves away.
+// The steps are those of BSTScatterTable<Traits>::SetAtImpl in bscore/BSTScatterTable.h; this class was merged with members of its own and is not
+// built on that template.
+template <class F>
+bool ExteriorCellScatterTable::SetAtImpl(const std::uint32_t& a_key, const NiPointer<CellLoaderTask>& a_val, F&)
+{
+    const auto hash = CRC_2a1950(a_key);
+    for (;;) {
+        if (auto* const entries = pTable) {
+            auto* entry = &entries[hash & (uiSize - 1)];
+            if (!entry->pNext) {
+                ::new (entry) ExteriorCellEntry{ a_key, a_val, pSentinel };
+                --uiFree;
+                return true;
+            }
+            auto* current = entry;
+            do {
+                if (current->Key == a_key) {
+                    current->Value = a_val;
+                    return true;
+                }
+                current = current->pNext;
+            } while (current != pSentinel);
+
+            if (auto* freeEntry = GetNewEntry(entries)) {
+                auto* chain = &entries[CRC_2a1950(entry->Key) & (uiSize - 1)];
+                if (chain == entry) {
+                    ::new (freeEntry) ExteriorCellEntry{ a_key, a_val, entry->pNext };
+                    entry->pNext = freeEntry;
+                } else {
+                    while (chain->pNext != entry) {
+                        chain = chain->pNext;
+                    }
+                    // Transfer the slot intact so the chain keeps its single reference to the task.
+                    std::memcpy(freeEntry, entry, sizeof(ExteriorCellEntry));
+                    chain->pNext = freeEntry;
+                    ::new (entry) ExteriorCellEntry{ a_key, a_val, pSentinel };
+                }
+                return true;
+            }
+        }
+        Grow();
+    }
+}
+
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class ExteriorCellQueuedMap
 {
@@ -241,7 +280,8 @@ public:
     bool CellIsQueued(TESObjectCELL* a_cell) const;                                           // 0x2a19f0
     void GetQueuedCell(std::int16_t a_x, std::int16_t a_y, NiPointer<CellLoaderTask>& a_out) const;  // 0x2a1aa0
     void QueueCellLoad(TESObjectCELL* a_cell, bool a_full3D);                                // 0x2a1b90
-    void QueueCellLoad(TESWorldSpace* a_world, std::int16_t a_x, std::int16_t a_y, bool a_full3D);   // 0x2a1d90
+    // Queue a cell by its world coordinates.
+    void QueueCellLoad(TESWorldSpace* a_world, std::int16_t a_x, std::int16_t a_y, bool a_full3D);   // compared: 0x2a1d90
     std::uint32_t TryCancelTasks();                                                          // 0x2a2030
     void WaitForTasks();                                                                     // 0x2a2210
     void PostProcessCompletedTasks();                                                        // 0x2a2400

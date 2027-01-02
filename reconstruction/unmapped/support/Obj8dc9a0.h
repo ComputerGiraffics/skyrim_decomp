@@ -1,27 +1,26 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the sources of the included headers).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Obj8dc9a0, Obj8dc9a0::Function8dc9a0, Member0_8dc9a0, Callee8dd5f0, g_unk8dc9a0_0, Obj8dc9a0::unk00, Obj8dc9a0::unk08, Obj8dc9a0::unk10, Obj8dc9a0::unk18: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// CombatPathManager, BSReadWriteLock, ScatterTable8dd5f0, g_combatPathManager3254a80: from the included headers, labelled there
+// Obj8dc9a0, Obj8dc9a0::Function8dc9a0, pathLock, unk0C, queuedPaths: GUESS(low) STANDIN; the members as in the merged skyrim/ai/combat/CombatPathManager_8dcf80.h
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-struct Member0_8dc9a0
-{
-};
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../skyrim/ai/combat/CombatPathManager.h"
+#include "ScatterTable8dd5f0.h"
 
-extern std::uint64_t g_unk8dc9a0_0;
-
-void Callee8dd5f0(Member0_8dc9a0*);  // callee at 0x8dd5f0, declared only
-
-// A partial view of the class that owns the function.
-class Obj8dc9a0
+// The path manager with its members and its shutdown function, which is merged under this name.
+class Obj8dc9a0 : public CombatPathManager
 {
 public:
-    void Function8dc9a0();
+    void Function8dc9a0();  // compared: 0x8dc9a0
 
-    std::uint64_t unk00;  // 00
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    Member0_8dc9a0 unk18;  // 18
+    BSReadWriteLock    pathLock;     // 04
+    std::uint32_t      unk0C[3];     // 0C
+    ScatterTable8dd5f0 queuedPaths;  // 18
 };
+static_assert(offsetof(Obj8dc9a0, queuedPaths) == 0x18, "Obj8dc9a0::queuedPaths offset");
+static_assert(sizeof(Obj8dc9a0) == 0x40, "Obj8dc9a0 size");

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/29c9c806b2f32199dedb78c04d7b0ed3df282fc6bcfd628f7d78c8ffbfe0d64e.json",
+  "versions": [
+    {
+      "sha256": "29c9c806b2f32199dedb78c04d7b0ed3df282fc6bcfd628f7d78c8ffbfe0d64e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function200700@BGSDecalManager@@QEAAXAEAUDECAL_CREATION_DATA@@PEAVBGSDecalNode@@PEAVBSGeometry@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "__real@41f00000",
+        "??0BSTempEffectGeometryDecal@@QEAA@PEAVTESObjectCELL@@MAEBUDECAL_CREATION_DATA@@PEAVBSGeometry@@UNiPoint3@@3MAEBUNiMatrix3@@I@Z",
+        "??0NiNode@@QEAA@I@Z",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?SetName@NiObjectNET@@QEAAXAEBVBSFixedString@@@Z",
+        "?Function2036e0@BGSDecalNode@@QEAAXPEAVBSTempEffectGeometryDecal@@@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?Function784ad0@ProcessLists@@QEAAXPEAVBSTempEffectGeometryDecal@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VBSTempEffectGeometryDecal@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

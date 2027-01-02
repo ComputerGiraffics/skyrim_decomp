@@ -5,8 +5,11 @@
 // NiTArray, NiTPrimitiveArray, AITimeStamp, AITimer, CombatGroup, CombatThreatMap: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // NiTArray::size, CombatManager::unk30, CombatManager::unk38, CombatManager::unk40, CombatManager::unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LocalActorTargetingMap, LockedMap812160, LockedMap85bd70, CombatOption8512d0: GUESS(low) STANDIN; two of the names as in CombatManager_851200.h and CombatManager_8512d0.h
 // CombatManager::Release, ReleaseGroups, Function816f60, Function5673f0, NiFree, g_combatManager3254a78, data, maxSize, elementCount, growBy: GUESS(low); g_combatManager3254a78 and NiFree are names of merged units
-// Adapted bodies: none known in the declarations below. The origin check reports them as similar; those files were not opened while drafting and nothing was adapted from them then.
+// NiTArray::RemoveAll: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged gamebryo/nimain/NiTArray_3fa4e0.h
+// Adapted bodies: NiTArray::RemoveAll, from the merged gamebryo/nimain/NiTArray_3fa4e0.h; none other known. The origin check reports the bodies below as similar; those files were not opened while drafting and nothing was adapted from them.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/cellmopp.cpp:59
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nilodnode.cpp:250 resembles NiTArray::~NiTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:21423 resembles NiTArray::~NiTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_6_f4.cpp:285 resembles NiTArray::~NiTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -20,6 +23,14 @@
 class CombatGroup;
 class CombatThreatMap;
 
+// The scatter table that CrashLogger's layout keys by actor handle.
+struct LocalActorTargetingMap;
+
+// Two tables with a lock behind each, and an object without known members.
+struct LockedMap812160;
+struct LockedMap85bd70;
+struct CombatOption8512d0;
+
 void NiFree(void* a_ptr);  // callee at 0xeaca30, declared only
 
 // The engine's array; it frees its storage and leaves the elements alone.
@@ -28,6 +39,16 @@ class NiTArray
 {
 public:
     virtual ~NiTArray() { NiFree(data); }
+
+    // Empties every place in use.
+    void RemoveAll()
+    {
+        for (std::uint16_t i = 0; i < size; ++i) {
+            data[i] = nullptr;
+        }
+        size = 0;
+        elementCount = 0;
+    }
 
     T*            data;          // 08
     std::uint16_t maxSize;       // 10
@@ -61,15 +82,15 @@ public:
     // Shuts the combat code down and deletes its one manager.
     static void Release();  // compared: 0x8518a0
 
-    void ReleaseGroups();  // callee at 0x8514f0, declared only
+    void ReleaseGroups();  // compared: 0x8514f0, in CombatManager_8514f0.cpp
 
     NiTPrimitiveArray<CombatGroup*> combatGroups;            // 00
     BSReadWriteLock                 lock;                    // 18
-    void*                           localActorTargetingMap;  // 20
+    LocalActorTargetingMap*         localActorTargetingMap;  // 20
     CombatThreatMap*                combatThreatMap;         // 28
-    std::uint64_t                   unk30;                   // 30
-    std::uint64_t                   unk38;                   // 38
-    std::uint64_t                   unk40;                   // 40
+    LockedMap812160*                unk30;                   // 30
+    LockedMap85bd70*                unk38;                   // 38
+    CombatOption8512d0*             unk40;                   // 40
     AITimeStamp                     musicStartedTimeStamp;   // 48
     AITimer                         musicStopTimer;          // 4C
     AITimer                         musicUpdateTimer;        // 54

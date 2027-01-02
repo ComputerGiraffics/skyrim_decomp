@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b37c636ebff155e8767c9e0965520abd9af354a9cd133696820edabb6bb1b79b.json",
+  "versions": [
+    {
+      "sha256": "b37c636ebff155e8767c9e0965520abd9af354a9cd133696820edabb6bb1b79b",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__imp_CloseHandle",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1JobList@@QEAA@XZ",
+        "?Finish_impl@@YAXPEAUJobListLocal@@@Z",
+        "?g_jobListsLock33018ac@@3VBSNonReentrantSpinLock@@A",
+        "?g_jobLists33018b0@@3V?$BSTArray@PEAVJobList@@VBSTArrayHeapAllocator@@@@A",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

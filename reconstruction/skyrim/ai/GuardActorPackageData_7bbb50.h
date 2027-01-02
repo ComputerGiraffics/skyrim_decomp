@@ -1,20 +1,23 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the sources of the included headers).
 // Code origin: original, from the pinned image listing; class name from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // GuardActorPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_invalidRefHandle, g_guardInitialFloat, unk08, unk0C, unk10, unk14, unk18, unk20, unk28, unk30, pad31: GUESS(low)
+// g_invalidRefHandle, g_guardInitialFloat, unk08, unk0C, unk10, unk14, unk18, unk20, unk28, unk30, unk31: GUESS(low)
+// ActorPackageData: from skyrim_shared/actors/ActorPackageData_6e1000.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/ActorPackageData_6e1000.h"
+
 extern std::uint32_t g_invalidRefHandle;
 extern float         g_guardInitialFloat;
 
-class GuardActorPackageData
+class GuardActorPackageData : public ActorPackageData
 {
 public:
-    GuardActorPackageData();
+    GuardActorPackageData();  // compared: 0x7bbb50
     virtual ~GuardActorPackageData();
 
     std::uint32_t unk08;     // 08
@@ -25,7 +28,7 @@ public:
     std::uint64_t unk20;     // 20
     std::uint64_t unk28;     // 28
     bool          unk30;     // 30
-    std::uint8_t  pad31[7];  // 31
+    std::uint8_t  unk31[7];  // 31
 };
 static_assert(offsetof(GuardActorPackageData, unk08) == 0x08, "unk08 offset");
 static_assert(offsetof(GuardActorPackageData, unk0C) == 0x0C, "unk0C offset");

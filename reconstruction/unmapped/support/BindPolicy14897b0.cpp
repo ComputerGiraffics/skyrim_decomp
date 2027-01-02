@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; declarations of the included merged headers).
+// Source exposure: mixed (the pinned image listing; declarations of the included merged headers; sibling decompilation code through BSTSmallSharedArray_148bf20.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x14897b0 BindPolicy14897b0::Function14897b0
 // CI hash: 0x14897b0 ?Function14897b0@BindPolicy14897b0@@QEAAXXZ
-// Adapted bodies: the form of BoundTable14897b0::ClearEach follows ScatterTable62c000::ClearEachImpl in unmapped/support/ScatterTable62c000.h (this project, CC0-1.0).
+// Adapted bodies: the form of BoundTable14897b0::Clear follows ScatterTable62c000::ClearEachImpl in unmapped/support/ScatterTable62c000.h (this project, CC0-1.0).
 #include "BindPolicy14897b0.h"
 
 namespace
@@ -12,7 +12,7 @@ namespace
 // Takes the objects off a handle, unless it is the handle that stands for nothing.
 struct UnbindEntry14897b0
 {
-    void operator()(void** a_key, Host_1488420*)
+    void operator()(void** a_key, BoundScripts14897b0*)
     {
         void* const handle = *a_key;
         if (handle != emptyHandle) {
@@ -34,5 +34,5 @@ void BindPolicy14897b0::Function14897b0()
     const BSSpinLockGuard guard(lock);
     void* const                 emptyHandle = vm->GetSubObj168()->GetTarget18();
     UnbindEntry14897b0          unbind{ bindInterface, emptyHandle };
-    table.ClearEach(unbind);
+    table.Clear(unbind, false);
 }

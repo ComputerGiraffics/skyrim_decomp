@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/281a95f74e59f90034afdcbece3215a878c8f8978eb2a9c2268aecb248359947.json",
+  "versions": [
+    {
+      "sha256": "281a95f74e59f90034afdcbece3215a878c8f8978eb2a9c2268aecb248359947",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Dispatch@SinkMap_765720@@QEAA?AW4ForEachResult@BSContainer@@AEAUEvent_74ad20@@@Z",
+        "?Function4a6710@@YAXPEAUResult_4a6710@@PEAUForm_4a6710@@@Z",
+        "?GetTargetReference@TESQuestTarget@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@_NPEAVTESQuest@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetInventoryChanges@TESObjectREFR_74ad20@@QEAAPEAVInventoryChanges@@XZ",
+        "?Check2343b0@InventoryChanges@@QEAA_NI@Z",
+        "?IsTrue@TESCondition@@QEBA_NAEAUConditionCheckParams@@@Z",
+        "?g_unk_3230778@@3PEAUPlayerCharacter_74ad20@@EA",
+        "?Function3e2ba0@TESQuestTarget@@QEBA_NXZ",
+        "?Function74b720@PlayerCharacter_74ad20@@QEAAXPEAVTESObjectREFR@@PEAX_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

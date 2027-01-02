@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?GetDBID@BSTextureDB@@YA_NPEBDAEAUID@BSResource@@@Z": {
+      "rva": 16596496,
+      "size": 502
+    },
+    "?g_textureFolder@@3QBDB": {
+      "rva": 27534816,
+      "size": null
+    },
+    "?PrepareTexturePath@@YAPEBDPEADIPEBD1@Z": {
+      "rva": 15523504,
+      "size": null
+    },
+    "??0TextureFileID@@QEAA@PEBD@Z": {
+      "rva": 15548032,
+      "size": null
+    },
+    "?g_textureDatabase@@3PEAUTextureDatabase@@EA": {
+      "rva": 52055984,
+      "size": null
+    },
+    "?tombstone@?$REntryCache@UTraitsfd4430@@@BSResource@@2IA": {
+      "rva": 34300816,
+      "size": null
+    },
+    "??0LockedLocationCursor@BSResource@@QEAA@XZ": {
+      "rva": 15498992,
+      "size": null
+    },
+    "?HasFile_ec8eb0@@YA_NPEAVLocationCursor@BSResource@@PEBUID@2@@Z": {
+      "rva": 15503024,
+      "size": null
+    },
+    "??1LockedLocationCursor@BSResource@@QEAA@XZ": {
+      "rva": 15499104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDBID@BSTextureDB@@YA_NPEBDAEAUID@BSResource@@@Z",
+        "rva": "0xfd3e10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_textureFolder@@3QBDB",
+        "rva": "0x1a425e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrepareTexturePath@@YAPEBDPEADIPEBD1@Z",
+        "rva": "0xecdeb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TextureFileID@@QEAA@PEBD@Z",
+        "rva": "0xed3e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_textureDatabase@@3PEAUTextureDatabase@@EA",
+        "rva": "0x31a4fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?tombstone@?$REntryCache@UTraitsfd4430@@@BSResource@@2IA",
+        "rva": "0x20b6390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0LockedLocationCursor@BSResource@@QEAA@XZ",
+        "rva": "0xec7ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasFile_ec8eb0@@YA_NPEAVLocationCursor@BSResource@@PEBUID@2@@Z",
+        "rva": "0xec8eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LockedLocationCursor@BSResource@@QEAA@XZ",
+        "rva": "0xec7f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

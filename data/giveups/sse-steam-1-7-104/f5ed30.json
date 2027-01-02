@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf5ed30",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a cached link, copied rotations, scalar translation weights and direct matrix conversion through the shared quaternion type."
+      ],
+      "still_differs": "The rotation and both loops align. The first weighted translation coordinate uses the opposite product order and the handler is one byte shorter.",
+      "suspected_cause": "The two scaled points may have been constructed separately before the sum instead of computing a weighted sum per component.",
+      "best_similarity": 91.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 // Code origin: original; written from the listing, CommonLibSSE-NG declarations and the CrashLogger PDB layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7c6760 DetectionState::Copy
-// Adapted bodies: none in this file. The point assignment is in the included gamebryo/nimain/NiPoint3_f23b90.h, which credits it as adapted.
+// Adapted bodies: none in this file. The point assignment is in the included gamebryo/nimain/NiPoint3_2dfa60.h, which credits it as adapted.
 #include "DetectionState_7c6760.h"
 
 void DetectionState::Copy(const DetectionState* a_source)

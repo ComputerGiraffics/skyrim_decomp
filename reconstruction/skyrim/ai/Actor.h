@@ -132,7 +132,7 @@
 // CombatController::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kNormalPriority: GUESS(low); the value of DETECTION_PRIORITY::kNormal in CommonLibSSE-NG; that it is meant here is a guess
 // Actor, Actor::Update, Actor::UpdateNoAI, Actor::UpdateNonRenderSafe, Actor::RemoveCrimeGoldValue, Actor::CalculateCachedOwnerIsInCombatantFaction, Actor::GetCombatGroup, Actor::IsInCombat, Actor::StopCombat, Actor::MovetoLow, Actor::IsInFaction, Actor::GetHandle, Actor::IsInRagdollState, Actor::IsOnMount, Actor::GetMount, Actor::IsAlarmed, Actor::IsPlayerTeammate, Actor::IsGuard, Actor::kProcessMe, Actor::kInTempChangeList, Actor::kPlayerTeammate, Actor::kGuard, Actor::boolBits, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::combatController, Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// Actor::IsTalking: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/AIProcess_6f4820.h
+// Actor::IsTalking, Actor::RequestDetectionState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/AIProcess_6f4820.h
 // Actor::Function687f30, Actor::Function674970: GUESS(low); named by address, purpose unknown
 // Actor::kCanSpeak: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::CanSpeak: GUESS(low); named after the bit
@@ -179,6 +179,7 @@ class BSFixedString;
 class TESFaction;
 class TESObjectCELL;
 class BGSDialogueBranch;
+class DetectionState;
 
 // Kinds of dialogue and their parts; a unit that names their values lists them.
 enum class DIALOGUE_TYPE : std::uint32_t;
@@ -1191,6 +1192,7 @@ public:
     std::int32_t                  Function6790a0();  // callee at 0x6790a0
     void                          Function687080(bool a_arg);  // callee at 0x687080
     std::int32_t                  GetDetectionCalculatedValue(Actor* a_target, std::int32_t a_priority);  // callee at 0x6a2520
+    DetectionState*               RequestDetectionState(Actor* a_target, std::int32_t a_priority);  // callee at 0x6a2300
     bool                          Function86b3d0(TESObjectREFR* a_target, float a_distance);  // callee at 0x86b3d0
     bool                          IsOnMount() const;  // callee at 0x285a30
     bool                          GetMount(NiPointer<Actor>& a_outMount);  // compared: 0x6d3890

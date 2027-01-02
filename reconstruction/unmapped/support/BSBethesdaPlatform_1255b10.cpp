@@ -1,5 +1,5 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names).
-// Code origin: written after unmapped/support/BSBethesdaPlatform_1253b60 (0x1253b60), itself after unmapped/support/Obj1253fc0; the types are this function's own.
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; community headers, sibling sources and 2013 map names through the included header).
+// Code origin: written after unmapped/support/BSBethesdaPlatform_1253b60 (0x1253b60), itself after unmapped/support/Obj1253fc0; the array comes from bscore/BSTArray_ce0a20.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none from outside this repository.
 // 0x1255b10 BSPlatform::BSBethesdaPlatform::Function1255b10

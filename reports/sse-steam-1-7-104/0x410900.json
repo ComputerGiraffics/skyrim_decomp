@@ -1,0 +1,248 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "f5cfb5e8ec8ebace2d16747d1011d6ed14023c973669eadb74b42ddbce2147ac",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryContextScope.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bscore/ThreadScrapBlock_3280e0.h",
+          "reconstruction/skyrim_shared/forms/TESWeather_309230.h",
+          "reconstruction/skyrim_shared/saveload/BGSLoadGameSubBuffer_638680.h",
+          "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_665490.h",
+          "reconstruction/skyrim_shared/sky/Sky_410900.cpp",
+          "reconstruction/skyrim_shared/sky/Sky_410900.h",
+          "reconstruction/skyrim_shared/sky/Sky_411280.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "e25b8f24fe904bc4f972a97c42fa537d7ff66901",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "869c922a6f3b583310f1795808fa9f0c46fbfc60",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "74ae4dda9b2d5227d44727943a8187a7e024441331d0736bd54d3191a8c31e65",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "29521a15ab0fc6d91a6e70f66a654bc15142519cb3d22071006ed6c40c24de1f",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53299827529,
+    "rva": "0x410900",
+    "schema": 2,
+    "source_sha256": "1181fcc2026db33eb130dd4a2f2a513e9855146d2900260e0aa65bef8a805424",
+    "status": "pass",
+    "symbols": [
+      "?PerformWeatherStateOp@Sky@@QEAAXW4WeatherStateOperation@1@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "74ae4dda9b2d5227d44727943a8187a7e024441331d0736bd54d3191a8c31e65",
+      "normalized_sha256": "29521a15ab0fc6d91a6e70f66a654bc15142519cb3d22071006ed6c40c24de1f",
+      "rva": 4262144,
+      "size": 961
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/sky/Sky_410900.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "openai-codex/gpt-6.3-astra and anthropic/claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x410900",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "f08f960a434ba346a84786ebeff7d5bc1b514a97870e5a5f739761e565e1506f",
+          "code_sections": 5,
+          "object_sha256": "f5cfb5e8ec8ebace2d16747d1011d6ed14023c973669eadb74b42ddbce2147ac"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 252,
+          "code_bytes_exact": 709,
+          "code_bytes_total": 961,
+          "eh": {
+            "bytes": 236,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 26,
+            "ref_fields": 26,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 13,
+              "unwind_map_entry": 7
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 16,
+          "funclet_bytes_exact": 32,
+          "funclet_bytes_total": 48,
+          "funclet_end_evidence": {
+            "compared-code": 3,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23396080,
+              12
+            ],
+            [
+              23396092,
+              12
+            ],
+            [
+              23396104,
+              12
+            ],
+            [
+              23396116,
+              12
+            ]
+          ],
+          "funclet_sections": 4,
+          "relocations_by_type": {
+            "REL32": 59,
+            "REL32_1": 6,
+            "SECREL": 2
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 4262144,
+          "size": 961,
+          "symbol": "?PerformWeatherStateOp@Sky@@QEAAXW4WeatherStateOperation@1@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/sky/Sky_410900.cpp",
+          "source_revision": "1181fcc2026db33eb130dd4a2f2a513e9855146d2900260e0aa65bef8a805424"
+        },
+        "symbol_map_sha256": "013b3f84ce9efe165ca5965671c019831ed0cb9aceb757d0aaea2e135b5a0555",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x410900"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/sky/Sky_410900.cpp",
+    "digest": "1181fcc2026db33eb130dd4a2f2a513e9855146d2900260e0aa65bef8a805424",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryContextScope.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bscore/ThreadScrapBlock_3280e0.h",
+      "reconstruction/skyrim_shared/forms/TESWeather_309230.h",
+      "reconstruction/skyrim_shared/saveload/BGSLoadGameSubBuffer_638680.h",
+      "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_665490.h",
+      "reconstruction/skyrim_shared/sky/Sky_410900.cpp",
+      "reconstruction/skyrim_shared/sky/Sky_410900.h",
+      "reconstruction/skyrim_shared/sky/Sky_411280.h"
+    ]
+  },
+  "submitter": "wyrmkeep",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/013b3f84ce9efe165ca5965671c019831ed0cb9aceb757d0aaea2e135b5a0555.json",
+    "sha256": "013b3f84ce9efe165ca5965671c019831ed0cb9aceb757d0aaea2e135b5a0555"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

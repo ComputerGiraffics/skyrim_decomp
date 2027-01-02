@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x107b450",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the body, reference and constraint wrappers and tried a separate collection helper and an explicit owner lookup."
+      ],
+      "still_differs": "The compiler skips all remaining work when the collision property is null, combining the two null checks. Body and collision use different registers.",
+      "suspected_cause": "The shared constraint casts and pointer lifetime fit, but the original owner query may have had a different inline boundary.",
+      "best_similarity": 66.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

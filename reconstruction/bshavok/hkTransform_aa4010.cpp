@@ -7,7 +7,8 @@
 // Adapted bodies: none
 #include "hkTransform_aa4010.h"
 
-// The square of the length of each axis has to be near one, and the third axis near the cross product of the first two.
+// Whether the rotation is one: the square of the length of each axis has to be near one, and the third axis near the cross product
+// of the first two.
 hkBool hkTransform::IsOk(float a_tolerance) const
 {
     if (fabsf(GetLengthSquared3(rotation[0].quad) - 1.0f) > a_tolerance) {

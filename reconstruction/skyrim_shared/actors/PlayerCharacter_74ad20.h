@@ -1,89 +1,60 @@
-// Source exposure: mixed (community declarations via skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing).
+// Source exposure: mixed (community declarations and the public Fallout 4 sibling through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSHandleRefObject, NiPointer, NiPointer::get, BSPointerHandleSmartPointer, BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the shared header
-// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community alias, declared here
-// TESForm_74ad20, TESObjectREFR_74ad20: STANDIN GUESS(low); placeholders for the engine form and reference classes, only the layout the compared code needs is declared
-// TESForm_74ad20::unk08: GUESS(low)
-// HandleManager17ebe0: STANDIN GUESS(low); from the shared header, the lookup at 0x17ebe0
-// RefrPointer17ebe0: GUESS(low)
-// PlayerCharacter_74ad20, Function74ad20, Function74b720, unk008, sinks, unk5D8, targetHandle, unk938, unk940, flagsBE8, kFlagBE8_80, g_unk_3230778, a_ref: STANDIN GUESS(low)
-// EventData_4a6630, EventData_4a6630::EventData_4a6630, unk00, unk08, unk10, unk18, unk20, unk28, unk30: STANDIN GUESS(low); constructed out of line at 0x4a6630
-// Event_74ad20, Event_74ad20::ref, Event_74ad20::hasRef, Event_74ad20::data: STANDIN GUESS(low)
-// SinkMap_765720, SinkMap_765720::Dispatch, SinkMap_765720::unk00, SinkMap_765720::capacity, SinkMap_765720::unk08, SinkMap_765720::entries: STANDIN GUESS(low); guess: a hash map of sinks, iterated by the callee
+// TESObjectREFR, TESObjectREFR_74ad20, ObjectRefHandle: from skyrim_shared/actors/PlayerCharacter_74cc30.h, labelled there
+// TESQuestTarget, TESQuest: from skyrim_shared/quest/BGSQuestObjective_39b350.h, labelled there. Result_4a6710: from unmapped/support/FreeFunction_4a6710.h, labelled there
+// HashMapTable: from bscore/BSTHashMap_3d5c70.h, labelled there. BSTArray, BSContainer, ForEachResult, kContinue, kStop: from bscore/BSTArray_ce0980.h, labelled there
+// BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
+// PlayerCharacter_74ad20, Event_74ad20, SinkMap_765720: GUESS(low) STANDIN
+// RefrPointer17ebe0, Function74ad20, Function74b720, unk0A0, sinks, unk5D8, targetHandle, unk938, unk940, flagsBE8, kFlagBE8_80, g_unk_3230778, a_ref, ref, hasRef, data, Dispatch, a_event, TargetArray, table, a_arg, a_flag: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../refs/BSPointerHandleLookup.h"
+#include "bscore/BSTHashMap_3d5c70.h"
+#include "../quest/BGSQuestObjective_39b350.h"
+#include "../../unmapped/support/FreeFunction_4a6710.h"
 
-class TESForm_74ad20
-{
-public:
-    virtual ~TESForm_74ad20();
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm_74ad20) == 0x20, "TESForm_74ad20 size");
-
-class TESObjectREFR_74ad20 : public TESForm_74ad20, public BSHandleRefObject
-{
-};
-
-using ObjectRefHandle = BSPointerHandle<TESObjectREFR_74ad20>;
-using RefrPointer17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR_74ad20>>;
-
-struct EventData_4a6630
-{
-    EventData_4a6630();
-
-    void*        unk00;  // 00
-    void*        unk08;  // 08
-    void*        unk10;  // 10
-    void*        unk18;  // 18
-    void*        unk20;  // 20
-    bool         unk28;  // 28
-    void*        unk30;  // 30
-};
-static_assert(sizeof(EventData_4a6630) == 0x38, "EventData_4a6630 size");
+using RefrPointer17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
 struct Event_74ad20
 {
+    // Starts the visit if the event names a reference.
     explicit Event_74ad20(TESObjectREFR_74ad20* a_ref) : ref(a_ref)
     {
-        hasRef = ref != nullptr;
+        hasRef = ref ? BSContainer::ForEachResult::kContinue : BSContainer::ForEachResult::kStop;
     }
 
-    TESObjectREFR_74ad20*   ref;     // 00
-    std::uint32_t    hasRef;  // 08
-    EventData_4a6630 data;    // 10
+    TESObjectREFR_74ad20*      ref;     // 00
+    BSContainer::ForEachResult hasRef;  // 08
+    Result_4a6710              data;    // 10
 };
 static_assert(offsetof(Event_74ad20, data) == 0x10, "Event_74ad20 data offset");
+static_assert(sizeof(Event_74ad20) == 0x48, "event size");
 
 struct SinkMap_765720
 {
-    void Dispatch(Event_74ad20& a_event);
+    using TargetArray = BSTArray<TESQuestTarget*>;
+    BSContainer::ForEachResult Dispatch(Event_74ad20& a_event);  // compared: 0x765720
 
-    std::uint32_t unk00;     // 00
-    std::uint32_t capacity;  // 04
-    std::uint8_t  unk08[0x18];  // 08
-    void*         entries;   // 20
+    HashMapTable<TESQuest*, TargetArray*> table;  // 00
 };
-static_assert(offsetof(SinkMap_765720, entries) == 0x20, "SinkMap_765720 entries offset");
+static_assert(sizeof(SinkMap_765720) == 0x28, "quest table size");
 
-extern TESObjectREFR_74ad20* g_unk_3230778;
+struct PlayerCharacter_74ad20;
+extern PlayerCharacter_74ad20* g_unk_3230778;  // data at 0x3230778
 
-struct PlayerCharacter_74ad20
+struct PlayerCharacter_74ad20 : public TESObjectREFR
 {
     static constexpr std::uint8_t kFlagBE8_80 = 0x80;
 
     void Function74ad20(TESObjectREFR_74ad20* a_ref);
-    void Function74b720(TESObjectREFR_74ad20* a_ref, void* a_arg, bool a_flag);
+    void Function74b720(TESObjectREFR* a_ref, void* a_arg, bool a_flag);  // external: 0x74b720
 
     virtual ~PlayerCharacter_74ad20();  // 00
 
-    std::uint8_t    unk008[0x5A8];  // 008
+    std::uint8_t    unk0A0[0x510];  // 0A0
     SinkMap_765720  sinks;          // 5B0
     std::uint8_t    unk5D8[0x35C];  // 5D8
     ObjectRefHandle targetHandle;   // 934

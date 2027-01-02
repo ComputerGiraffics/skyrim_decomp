@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Combined the shared packed rotation with a quaternion product using typed vector arguments and an explicit scalar component."
+      ],
+      "still_differs": "The product reuses a single vector multiplication, and the scalar and cross product shuffles move later.",
+      "suspected_cause": "The compiler appears to merge the component products used for the dot product and fourth lane.",
+      "best_similarity": 79.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

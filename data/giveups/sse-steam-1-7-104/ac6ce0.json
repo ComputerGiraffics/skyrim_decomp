@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared stack allocator in a typed pose buffer and separated scaling from the world-space conversion."
+      ],
+      "still_differs": "The release paths share an aligned size in one saved register instead of calculating it separately for each pose.",
+      "suspected_cause": "The optimizer appears to reuse size calculations across consecutive buffer destructors.",
+      "best_similarity": 39.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

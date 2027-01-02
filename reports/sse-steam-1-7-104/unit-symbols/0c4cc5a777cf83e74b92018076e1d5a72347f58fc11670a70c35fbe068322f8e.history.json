@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0c4cc5a777cf83e74b92018076e1d5a72347f58fc11670a70c35fbe068322f8e.json",
+  "versions": [
+    {
+      "sha256": "0c4cc5a777cf83e74b92018076e1d5a72347f58fc11670a70c35fbe068322f8e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetDBID@BSTextureDB@@YA_NPEBDAEAUID@BSResource@@@Z",
+        "?g_textureFolder@@3QBDB",
+        "?PrepareTexturePath@@YAPEBDPEADIPEBD1@Z",
+        "??0TextureFileID@@QEAA@PEBD@Z",
+        "?g_textureDatabase@@3PEAUTextureDatabase@@EA",
+        "?tombstone@?$REntryCache@UTraitsfd4430@@@BSResource@@2IA",
+        "??0LockedLocationCursor@BSResource@@QEAA@XZ",
+        "?HasFile_ec8eb0@@YA_NPEAVLocationCursor@BSResource@@PEBUID@2@@Z",
+        "??1LockedLocationCursor@BSResource@@QEAA@XZ"
+      ]
+    }
+  ]
+}

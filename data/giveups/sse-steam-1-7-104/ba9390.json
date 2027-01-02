@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the shared contact and array types, a sector cursor, and helpers for block bounds and saving an entry."
+      ],
+      "still_differs": "The output system and current track use opposite saved registers, changing unwind information.",
+      "suspected_cause": "Register allocation across the nested loops differs even with the same instruction count.",
+      "best_similarity": 90.71,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

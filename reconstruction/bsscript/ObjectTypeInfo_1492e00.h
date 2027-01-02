@@ -23,7 +23,7 @@
 // Object::valid, Object::remainingPropsToInit, Object::type, Object::currentState, Object::lockStructure, Object::handle, Object::refCountAndHandleLock, Object::pad2C, Object::variables, Array, Array::Array, Array::~Array, Array::size, Stack, Stack::FreezeState, Stack::FreezeState::kUnfrozen, Stack::FreezeState::kFreezing, Stack::FreezeState::kFrozen, Stack::~Stack, Stack::pad04, Stack::policy, Stack::profilePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Stack::pages, Stack::frames, Stack::pad5C, Stack::top, Stack::state, Stack::freezeState, Stack::returnValue, Stack::stackID, Stack::stackType, Stack::owningTasklet, Stack::callback, Stack::nextStack, IObjectHandlePolicy, IObjectHandlePolicy::~IObjectHandlePolicy, IObjectHandlePolicy::HandleIsType, IObjectHandlePolicy::IsHandleObjectAvailable, IObjectHandlePolicy::EmptyHandle, IObjectHandlePolicy::GetHandleForObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IObjectHandlePolicy::HasParent, IObjectHandlePolicy::GetParentHandle, IObjectHandlePolicy::GetHandleScriptsMovedFrom, IObjectHandlePolicy::GetObjectForHandle, IObjectHandlePolicy::PersistHandle, IObjectHandlePolicy::ReleaseHandle, IObjectHandlePolicy::ConvertHandleToString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IForEachScriptObjectFunctor::Result, TypeInfo::kObjectArrayFlag, TypeInfo::GetElementRawType, TypeInfo::SetToElementType, TypeInfo::type, TypeInfo::object, TypeInfo::address, Value::bits, Variable::Load, PropertyTypeInfo::kNoVariable, PropertyTypeInfo::GetGetFunction, PropertyTypeInfo::GetSetFunction, ObjectTypeInfo::GetVariableName, ObjectTypeInfo::CountVariables, ObjectTypeInfo::GetMemberFunction: GUESS(low)
+// IForEachScriptObjectFunctor::Result, TypeInfo::kObjectArrayFlag, TypeInfo::GetElementRawType, TypeInfo::SetToElementType, TypeInfo::GetObjectTypeInfo, TypeInfo::type, TypeInfo::object, TypeInfo::address, Value::bits, Variable::Load, PropertyTypeInfo::kNoVariable, PropertyTypeInfo::GetGetFunction, PropertyTypeInfo::GetSetFunction, ObjectTypeInfo::GetVariableName, ObjectTypeInfo::CountVariables, ObjectTypeInfo::GetMemberFunction: GUESS(low)
 // ObjectTypeInfo::IsLinkedValid, Object::IsMarkedForReset, Object::MarkForReset, Object::SetHandle, Object::SetInitialState, Object::SetPropertiesToInit, Object::BreakReferences, Object::pad04, GetNoneVariable, Array::LoadElements, Array::pad04, Array::elementType, Array::pad14, Array::lock, Array::values, Stack::WriteTrace, IForEachScriptObjectFunctor::Result::kStop, IForEachScriptObjectFunctor::Result::kContinue: GUESS(low)
 // IForEachScriptObjectFunctor::~IForEachScriptObjectFunctor, IForEachScriptObjectFunctor::Visit: GUESS(low)
 // ObjectTypeInfo::GetVariableCount, ObjectTypeInfo::GetFunction, Object::TryLockForRunning: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -142,6 +142,9 @@ namespace BSScript
 
         bool IsObject() const { return GetUnmangledRawType() == kObject; }
         bool IsString() const { return GetUnmangledRawType() == kString; }
+
+        // The class of an object type; null for a plain type and for an array.
+        ObjectTypeInfo* GetObjectTypeInfo() const { return type >= kArraysEnd && !IsArray() ? object : nullptr; }
 
         // Turns an array type into the type of its elements.
         void SetToElementType()

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc64a90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared native array allocator and constructor, distinct relative and dynamic cases and a counted base view."
+      ],
+      "still_differs": "The array constructor initializes its count fields in a different order and swaps the data and owner registers.",
+      "suspected_cause": "The shared array models its counts directly. The image may use a separate counted base constructor.",
+      "best_similarity": 12.05,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

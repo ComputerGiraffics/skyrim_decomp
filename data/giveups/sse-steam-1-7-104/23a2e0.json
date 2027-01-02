@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x23a2e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read against the listing and the merged 0x23a960"
+      ],
+      "still_differs": "not drafted: GetOwner is called twice and the second answer is dropped",
+      "suspected_cause": "a helper that asks again",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

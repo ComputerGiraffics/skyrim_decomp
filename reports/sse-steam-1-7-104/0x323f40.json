@@ -1,0 +1,219 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "3937a420fb033d3d1baa4ad28509a22b9103d5644ac38cc7cf08e8bfa18de48e",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/AutoScrapBuffer_117f070.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSSimpleList.h",
+          "reconstruction/bscore/ByteOrder.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/BGSMessage_3237c0.h",
+          "reconstruction/skyrim_shared/forms/BGSMessage_323f40.cpp",
+          "reconstruction/skyrim_shared/forms/BGSMessage_323f40.h",
+          "reconstruction/skyrim_shared/forms/TESFile_262b20.h",
+          "reconstruction/skyrim_shared/forms/TESForm_262b20.h",
+          "reconstruction/skyrim_shared/forms/TESFullName_3c8410.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "d3cb0771ff2aca77e282447c7a6babc4341f1c5f",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "4ea6eb486fc7f0c5b7460df0df9d99fec79fc88c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "d141da6088e2260c397d13c171c40af5737091cc7d3a48c8f05d6e58a95d7367",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "df3a1bba4a68b9e76060ddb0b09a39b08a9f1c492f1b2195de87bf688045be39",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53304326792,
+    "rva": "0x323f40",
+    "schema": 2,
+    "source_sha256": "346e2b191372b032534fb13bb5e24affd9b751edca8c69af29b9ef1bfa4ad183",
+    "status": "pass",
+    "symbols": [
+      "?InsertButton@BGSMessage@@QEAAXPEAUMESSAGEBOX_BUTTON@1@0@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "d141da6088e2260c397d13c171c40af5737091cc7d3a48c8f05d6e58a95d7367",
+      "normalized_sha256": "df3a1bba4a68b9e76060ddb0b09a39b08a9f1c492f1b2195de87bf688045be39",
+      "rva": 3292992,
+      "size": 674
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/forms/BGSMessage_323f40.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x323f40",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "e89f3c1fb2b8b0dd655a38516190d998a915841b568a623d2df43a1132553a3e",
+          "code_sections": 1,
+          "object_sha256": "3937a420fb033d3d1baa4ad28509a22b9103d5644ac38cc7cf08e8bfa18de48e"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 96,
+          "code_bytes_exact": 578,
+          "code_bytes_total": 674,
+          "eh": {
+            "bytes": 172,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 18,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 20,
+            "REL32_1": 4
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 100,
+          "unwind_chained_entries": 6,
+          "unwind_entries": 7
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 3292992,
+          "size": 674,
+          "symbol": "?InsertButton@BGSMessage@@QEAAXPEAUMESSAGEBOX_BUTTON@1@0@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/forms/BGSMessage_323f40.cpp",
+          "source_revision": "346e2b191372b032534fb13bb5e24affd9b751edca8c69af29b9ef1bfa4ad183"
+        },
+        "symbol_map_sha256": "b1eb90111629ca8b7fbe5c62b2ec69db64c0ae228063414c5cefcacc61fff06b",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x323f40"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/forms/BGSMessage_323f40.cpp",
+    "digest": "346e2b191372b032534fb13bb5e24affd9b751edca8c69af29b9ef1bfa4ad183",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/AutoScrapBuffer_117f070.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSSimpleList.h",
+      "reconstruction/bscore/ByteOrder.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/BGSMessage_3237c0.h",
+      "reconstruction/skyrim_shared/forms/BGSMessage_323f40.cpp",
+      "reconstruction/skyrim_shared/forms/BGSMessage_323f40.h",
+      "reconstruction/skyrim_shared/forms/TESFile_262b20.h",
+      "reconstruction/skyrim_shared/forms/TESForm_262b20.h",
+      "reconstruction/skyrim_shared/forms/TESFullName_3c8410.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b1eb90111629ca8b7fbe5c62b2ec69db64c0ae228063414c5cefcacc61fff06b.json",
+    "sha256": "b1eb90111629ca8b7fbe5c62b2ec69db64c0ae228063414c5cefcacc61fff06b"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}
