@@ -69,7 +69,15 @@ public:
         }
         return count;
     }
-    TESIdleForm*  GetChild(std::uint32_t a_index) const { return childIdles ? static_cast<TESIdleForm*>(childIdles->GetFormAt(a_index)) : nullptr; }
+    // The child at a place; null without a child array. The same source as in TESIdleForm_3b7e00.h.
+    TESIdleForm* GetChild(std::uint32_t a_index) const
+    {
+        TESIdleForm* result = nullptr;
+        if (childIdles) {
+            result = static_cast<TESIdleForm*>(childIdles->GetFormAt(a_index));
+        }
+        return result;
+    }
 
     void*        conditions;    // 20
     IDLE_DATA    data;          // 28

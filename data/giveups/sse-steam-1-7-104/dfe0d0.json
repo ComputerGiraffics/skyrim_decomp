@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdfe0d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "early return, conditional expression, index variable",
+        "for and while loops",
+        "add block first"
+      ],
+      "still_differs": "the place of the search loop in the function",
+      "suspected_cause": "the search is laid out behind the return",
+      "best_similarity": 25.95,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

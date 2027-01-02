@@ -9,6 +9,7 @@
 #include "NiNode_ee1b00.h"
 
 // Makes an object a child of this node, in the first gap between the children if the caller asks for that.
+// The object remembers the place it got. Nothing happens without an object.
 void NiNode::AttachChild(NiAVObject* a_child, bool a_firstAvail)
 {
     if (a_child) {

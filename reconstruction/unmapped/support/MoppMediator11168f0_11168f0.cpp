@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "MoppMediator11168f0_11168f0.h"
 
-// Bound all child projections along one direction.
+// Bound all child projections along one direction. There has to be at least one primitive.
 void MoppMediator11168f0::GetExtents(const hkVector4& direction, int,
     const hkpMoppPrimitiveId* primitives, int count, float& low, float& high) const
 {

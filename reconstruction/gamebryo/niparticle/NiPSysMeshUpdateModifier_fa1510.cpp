@@ -11,6 +11,7 @@
 #include "NiPSysMeshUpdateModifier_fa1510.h"
 
 // Copies the members of the base, then puts a clone of every mesh at the same place in the other modifier's array.
+// A place without a mesh is skipped, so the other modifier keeps what it holds there.
 void NiPSysMeshUpdateModifier::CopyMembers(NiPSysMeshUpdateModifier* a_dest, NiCloningProcess& a_cloning)
 {
     NiPSysModifier::CopyMembers(a_dest, a_cloning);

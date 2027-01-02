@@ -9,6 +9,7 @@
 #include "NiNode_ee2150.h"
 
 // Puts an object at one place among the children and hands the child that was there to the caller.
+// A place behind the last child makes the array grow, and the caller gets null then.
 void NiNode::SetAt1(std::uint32_t a_index, NiAVObject* a_child, NiPointer<NiAVObject>& a_childOut)
 {
     if (children._freeIdx <= a_index) {

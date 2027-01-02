@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2a97577cec5b7b842e5e1fa09e2a4df43f1da405e614749e9f9a283e8fee9f0f.json",
+  "versions": [
+    {
+      "sha256": "2a97577cec5b7b842e5e1fa09e2a4df43f1da405e614749e9f9a283e8fee9f0f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetAt1@NiNode@@QEAAXIPEAVNiAVObject@@AEAV?$NiPointer@VNiAVObject@@@@@Z",
+        "?SetParent@NiAVObject@@QEAAXPEAVNiNode@@@Z",
+        "?SetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXI@Z",
+        "?SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

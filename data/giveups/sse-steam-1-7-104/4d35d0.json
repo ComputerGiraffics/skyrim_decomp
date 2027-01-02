@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4d35d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read against the listing and FreeFunction_4d3d50"
+      ],
+      "still_differs": "not drafted: the address of an array element is tested for null, which ruling #7206 refuses",
+      "suspected_cause": "a lookup helper that returns null for a missing element",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c369d44ab94489e319b6b7d51b1d0a890f4c7a5c093fcc42b8fd65e0993e6c1e.json",
+  "versions": [
+    {
+      "sha256": "c369d44ab94489e319b6b7d51b1d0a890f4c7a5c093fcc42b8fd65e0993e6c1e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadActiveEffect@ActiveEffect@@SAPEAV1@PEAVBGSLoadFormBuffer@@@Z",
+        "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
+        "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
+        "??_R0?AVMagicItem@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?LoadPackedSize@BGSLoadGameBuffer@@QEAAIXZ",
+        "?CreateActiveEffect@@YAPEAVActiveEffect@@PEAVActor@@HPEAVMagicItem@@PEAUEffectItem@@PEAVTESBoundObject@@_N@Z",
+        "?g_text18f5cc0@@3QBDB",
+        "?LogLoadGameError@@YAXPEBDZZ",
+        "__std_terminate",
+        "?LoadActiveEffects5bc3e0@@YAXPEAVBGSLoadFormBuffer@@PEAV?$BSSimpleList@PEAVActiveEffect@@@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?Function668f70@TaskQueueInterface@@QEAAXPEAVActiveEffect@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?Function5d3e00@ActiveEffect@@SAHPEAV1@0@Z"
+      ]
+    }
+  ]
+}

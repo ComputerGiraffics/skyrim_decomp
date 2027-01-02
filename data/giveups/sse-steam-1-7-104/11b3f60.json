@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11b3f60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "text copy helper and size locals",
+        "local movie pointers, file extension helper",
+        "for loop and other flags"
+      ],
+      "still_differs": "which registers hold the names, the length and the zero; one more jump after the inlined close",
+      "suspected_cause": "a value that is set again after the movie is closed",
+      "best_similarity": 65.76,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
