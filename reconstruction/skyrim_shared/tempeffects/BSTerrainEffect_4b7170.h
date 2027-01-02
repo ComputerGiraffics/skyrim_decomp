@@ -12,7 +12,8 @@
 // Function4b7de0: GUESS(low)
 // TESObjectCELL::GetCell3D, TESObjectCELL::GetbhkWorld, NiControllerManager::sequenceArray, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::GetLandHeight, TaskQueueInterface::QueueNodeAttach, NiControllerSequence::offset, NiControllerSequence::Activate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// bhkWorld: EXE_RTTI
+// bhkWorld, NiControllerManager, NiControllerSequence: EXE_RTTI STANDIN
+// TES, TESObjectCELL, TaskQueueInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkWorld::AddSceneObject, Function6683f0, g_tes32303b8, g_taskQueue3242650, g_noPoint20ced88, g_updateTime219e5f0: GUESS(low)
 // Slot25 to Slot34, a_object, a_arg2, a_arg3, a_filter, a_arg5, a_target, a_world, a_parent, a_firstAvailable, a_fourth: GUESS(low)
 // kModelHiddenFlag, kCellStaticNode, GetStaticNode, GiveParticlesWorld, SetTranslate: GUESS(low)
@@ -26,7 +27,7 @@
 #include "BSTerrainEffect_4b8668.h"
 #include "gamebryo/nimain/NiNode.h"
 
-// Own views of the two controller classes: NiControllerManager_f4f100.h was compiled with NiAVObject.h and failed (a second NiPointer, NiPoint3 and NiCloningProcess).
+// One sequence of a controller, and the controller that owns the sequences of a model. Partial views; NiControllerManager_f4f100.h has other definitions of NiPointer and NiPoint3.
 class NiControllerSequence : public NiObject
 {
 public:
@@ -43,10 +44,7 @@ public:
     NiTObjectArray<NiPointer<NiControllerSequence>> sequenceArray;  // 48
 };
 
-// The target calls the walk out of line; it is compiled in BSTerrainEffect_4b7ee0.cpp (0x4b8340).
-extern template BSVisitControl TraverseScenegraphGeometries<SetTerrainPhysics>(NiAVObject*, SetTerrainPhysics&);
-
-// Own view: bshavok/bhkRigidBody.h, which names the slot at 35, failed with BSTerrainEffect_4b7ee0.h (a second BSTArrayHeapAllocator).
+// The physics world of a cell. Partial view; bshavok/bhkRigidBody.h, which names the slot at 35, has another definition of BSTArrayHeapAllocator.
 class bhkWorld : public NiObject
 {
 public:
@@ -69,7 +67,7 @@ public:
     virtual void AddSceneObject(NiAVObject* a_object, bool a_arg2, bool a_arg3, std::uint32_t a_filter, bool a_arg5);  // 35
 };
 
-// Own view: TESObjectCELL_2b9710.h declares no GetbhkWorld.
+// A cell. Partial view.
 class TESObjectCELL
 {
 public:
@@ -77,14 +75,14 @@ public:
     bhkWorld* GetbhkWorld() const;  // callee at 0x2be9b0
 };
 
-// Own view: bsmain/TES_1a4170.h failed with the included headers (a second NiPointer).
+// The loaded world. Partial view; bsmain/TES_1a4170.h has another definition of NiPointer.
 class TES
 {
 public:
     bool GetLandHeight(const NiPoint3& a_position, float& a_height);  // callee at 0x1a53d0
 };
 
-// Own view: TaskQueueInterface_667a80.h failed with the included headers (a second NiRefObject); the world is not an NiAVObject, as TaskQueueInterface_667b50.h types it.
+// Puts work on the scene into a queue. Partial view; TaskQueueInterface_667a80.h has another definition of NiRefObject.
 class TaskQueueInterface
 {
 public:

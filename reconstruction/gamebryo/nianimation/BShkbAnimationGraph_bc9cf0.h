@@ -12,6 +12,7 @@
 // BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Free: GUESS(low); as in bscore/BSTArray.h
 // deactivate: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkbContext::character, hkbContext::behavior, nodeToIndexMap, eventQueue, sharedEventQueue, generatorOutputListener, eventTriggeredTransition, hkbContext::world, attachmentManager, animationCache, hkbEventQueue, hkbAttachmentManager: CRASHLOGGER_PDB(59818@2026.10.24); pointers without a type are so here only
 // HavokSmallArray, unk00, unk190, unk1A8, unk1C0, unk1F8, allocator58, hkMemoryRouter, getBlockAllocator, hkDeallocate, g_hkMemoryRouterTlsSlot, deallocate, tracks, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06: GUESS(low)
 // AnimationHandle_be8b30, kLastHolder, kQueued, held, manager, current, expected, done: GUESS(low)
 // a_ptr, a_size, a_context, a_character, a_second, a_third, a_fourth, a_index, context: GUESS(low)
@@ -84,13 +85,27 @@ public:
     std::uint64_t unk00[0x14];  // 00
 };
 
+class hkbBehaviorGraph;
+class hkbEventQueue;
+class hkbAttachmentManager;
+
 // What a behavior graph is given when it is run.
 struct hkbContext
 {
     hkbContext(hkbCharacter* a_character, void* a_second, void* a_third, void* a_fourth);  // callee at 0xacae30
 
-    std::uint64_t unk00[10];  // 00
+    hkbCharacter*         character;                 // 00
+    hkbBehaviorGraph*     behavior;                  // 08
+    void*                 nodeToIndexMap;            // 10
+    hkbEventQueue*        eventQueue;                // 18
+    hkbEventQueue*        sharedEventQueue;          // 20
+    void*                 generatorOutputListener;   // 28
+    bool                  eventTriggeredTransition;  // 30
+    void*                 world;                     // 38
+    hkbAttachmentManager* attachmentManager;         // 40
+    void*                 animationCache;            // 48
 };
+static_assert(sizeof(hkbContext) == 0x50, "hkbContext size");
 
 class hkbBehaviorGraph : public hkReferencedObject
 {
@@ -256,3 +271,7 @@ public:
     NiPointer<BSFadeNode>                        rootNode;                     // 218
     hkbGeneratorOutput*                          generatorOutputs[2];          // 220
 };
+static_assert(offsetof(BShkbAnimationGraph, characterInstance) == 0xC0, "BShkbAnimationGraph::characterInstance offset");
+static_assert(offsetof(BShkbAnimationGraph, projectName) == 0x1F0, "BShkbAnimationGraph::projectName offset");
+static_assert(offsetof(BShkbAnimationGraph, generatorOutputs) == 0x220, "BShkbAnimationGraph::generatorOutputs offset");
+static_assert(sizeof(BShkbAnimationGraph) == 0x230, "BShkbAnimationGraph size");

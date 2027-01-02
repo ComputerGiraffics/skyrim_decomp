@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // HkpObj_118d6b0, MappedSubresource_118d6b0, DeviceContext_118d6b0: GUESS(low)
 // VSSetShader, Draw, Map, Unmap, IASetInputLayout, IASetVertexBuffers, IASetPrimitiveTopology, UpdateSubresource: GUESS(low); the functions of ID3D11DeviceContext that have these slots
-// DrawParams_118d6b0, baseVertexIndex, minVertexIndex, numVertices, startIndex, triangleCount, LockIndexRange, BindVertexBuffer, BindIndexBuffer, indexData, vertexFormat, indexFormat, vertexCount, indexCount, unk3C, indicesUploaded, unk62, draw, uploadState, trianglesPerBatch: GUESS(low)
+// DrawParams_118d6b0, baseVertexIndex, minVertexIndex, numVertices, startIndex, triangleCount, LockIndexRange, BindVertexBuffer, BindIndexBuffer, indexData, vertexFormat, indexFormat, vertexCount, indexCount, unk3C, verticesUploaded, indicesUploaded, indexBufferSize, unk62, draw, uploadState, trianglesPerBatch: GUESS(low)
 // vertexData, vertexStride, firstVertex, unk20, unk30, unk6C: GUESS(low)
 #pragma once
 
@@ -104,10 +104,10 @@ struct HkpObj_118d6b0
     void* buffer;
     std::uint64_t unk48;
     std::uint32_t bufferSize;
-    std::uint32_t unk54;
+    std::uint32_t indexBufferSize;  // 54
     std::uint32_t unk58;
     std::uint32_t writePos;
-    std::uint8_t unk60;
+    std::uint8_t verticesUploaded;  // 60
     std::uint8_t indicesUploaded;  // 61
     std::uint8_t unk62[2];         // 62
     std::uint32_t lastPos;

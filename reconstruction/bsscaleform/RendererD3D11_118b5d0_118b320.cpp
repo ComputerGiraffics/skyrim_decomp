@@ -5,7 +5,7 @@
 // CI hash: 0x118b320 ?DrawIndexedTriList@RendererD3D11_118b5d0@@QEAAXIIIII@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
 // Adapted bodies: none
-// CrashLogger lists 0x118b320 as BSEffectShaderProperty::CanMerge; the body draws through the renderer, so that name is not used.
+// CRASHLOGGER_PDB(59818@2026.10.24) names 0x118b320 BSEffectShaderProperty::CanMerge; the body draws through the renderer, so that name is not used.
 #include "RendererD3D11_118b5d0_118b320.h"
 
 #include <cstring>
@@ -45,7 +45,7 @@ namespace
             a_buffers.trianglesPerBatch = a_buffers.bufferSize / (3 * a_buffers.vertexStride);
             return kVerticesInParts;
         }
-        if (!a_buffers.unk60) {
+        if (!a_buffers.verticesUploaded) {
             if (a_buffers.vertexStride * a_buffers.vertexCount > a_buffers.bufferSize) {
                 a_buffers.trianglesPerBatch = a_buffers.bufferSize / (3 * a_buffers.vertexStride);
                 return kVerticesInParts;
@@ -56,12 +56,12 @@ namespace
             }
             std::memcpy(target, a_buffers.vertexData, a_buffers.vertexStride * a_buffers.vertexCount);
             a_buffers.BindVertexBuffer();
-            a_buffers.unk60 = 1;
+            a_buffers.verticesUploaded = 1;
         }
         if (!a_buffers.indicesUploaded) {
             const std::uint32_t indexSize = a_buffers.indexFormat == kFormatR16Uint ? 2 : 4;
-            if (a_buffers.indexCount * indexSize > a_buffers.unk54) {
-                a_buffers.trianglesPerBatch = a_buffers.unk54 / (3 * indexSize);
+            if (a_buffers.indexCount * indexSize > a_buffers.indexBufferSize) {
+                a_buffers.trianglesPerBatch = a_buffers.indexBufferSize / (3 * indexSize);
                 return kIndicesInParts;
             }
             std::uint8_t* const target = a_buffers.LockIndexRange(a_buffers.indexCount, indexSize);

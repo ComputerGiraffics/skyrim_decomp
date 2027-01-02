@@ -21,7 +21,7 @@ std::uint8_t* HkpObj_118d6b0::LockRange(std::uint32_t count, std::uint32_t strid
     }
 
     std::uint32_t startPos = writePos;
-    unk60 = 0;
+    verticesUploaded = 0;
     const std::uint32_t nextPos = startPos + byteCount;
     const std::uint32_t mapType = (nextPos + stride < bufferSize) ? 5u : 4u;
     if (nextPos + stride < bufferSize) {

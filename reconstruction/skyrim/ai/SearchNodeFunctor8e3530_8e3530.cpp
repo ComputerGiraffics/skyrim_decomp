@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the public sibling momusdigital/f4_decomp through a merged header; the pinned image listing).
+// Source exposure: mixed (community headers; the public sibling momusdigital/f4_decomp through a merged header; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; adapted bodies are named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
