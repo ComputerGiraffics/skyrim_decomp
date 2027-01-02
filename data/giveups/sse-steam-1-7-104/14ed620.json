@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14ed620",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "release helper as function, template, static member and destructor",
+        "class and global operator delete",
+        "forced inline, for diagnosis only"
+      ],
+      "still_differs": "one no-op after the first of two block releases",
+      "suspected_cause": "each release has a clean-up state that may not throw; the form that gives it drops the state of the memory context",
+      "best_similarity": 72.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

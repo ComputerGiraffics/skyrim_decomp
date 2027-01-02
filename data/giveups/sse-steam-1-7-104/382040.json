@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x382040",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "own views of the string arrays",
+        "several merged arrays"
+      ],
+      "still_differs": "the destructor of the first name array is called in the original and expanded in ours",
+      "suspected_cause": "an array class with the allocator constructor and an inline destructor",
+      "best_similarity": 44.99,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared script object and variable, swapping two arrays of names and a collecting constructor with a separate sorting owner."
+      ],
+      "still_differs": "The script variable formatting and the two array cleanups are close. The local names and temporary object reference occupy different slots.",
+      "suspected_cause": "The unsorted array may come from a visitor that constructs its result directly in the caller's return storage.",
+      "best_similarity": 53.97,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

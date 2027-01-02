@@ -9,7 +9,8 @@
 // BSHandleRefObject::ReleaseHandleReference, AcquireHandleReference, refCount, unk0C, pointee, unk08, unk14, unk18, unk1B, unk30, baseObject, a_other, previous, remaining: GUESS(low)
 // ConstIterator, GetOccupied, BeginImpl, EndImpl: SYMBOLS(tesv-2013-map); from reconstruction/skyrim_shared/world/ForEachReferenceFunc_1abd40.h
 // Entry, key, current, end, entries, capacity, unk00, unk08, a_start, a_end, a_current, first, start, last, occupied, Attach, it, result: GUESS(low)
-// FindVisit2db430, FindVisitRef2db430, Walk2dbd40: GUESS(low)
+// FindVisit2db430, FindVisitRef2db430, Walk2dbd40, FindVisitRef, Walk2cf710: GUESS(low)
+// TESObjectREFR::GetObjectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there it gives a TESBoundObject
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_e_f4.cpp:659 resembles TESForm::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:23 resembles NiPointer::Attach (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -76,6 +77,9 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
+    // The object that the reference places.
+    TESForm* GetObjectReference() const { return baseObject; }
+
     std::uint64_t unk30[2];
     // 40
     TESForm* baseObject;
@@ -159,6 +163,7 @@ struct FindVisit2db380
     bool&                     skipDeleted;
 };
 
+struct FindVisitRef;
 struct FindVisitRef2db430;
 
 // The walker takes the visitor through this holder.
@@ -235,6 +240,7 @@ struct ReferenceEntries
 
     BSContainer::ForEachResult Walk2dba60(const FindVisitRef2db380& a_visit) const;  // compared: 0x2dba60
     BSContainer::ForEachResult Walk2dbd40(const FindVisitRef2db430& a_visit) const;  // compared: 0x2dbd40
+    void Walk2cf710(const FindVisitRef& visit);  // compared: 0x2cf710
 
     std::uint32_t unk00;        // 00
     std::uint32_t capacity;     // 04

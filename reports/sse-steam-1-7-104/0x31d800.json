@@ -1,0 +1,241 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "0068e7212cfab69593be06ed0a0eaa532f62ae2389f3a81612cbdcf3981d374b",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/AutoScrapBuffer_117f070.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/ByteOrder.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/BGSImpactData_31d800.cpp",
+          "reconstruction/skyrim_shared/forms/BGSImpactData_31d800.h",
+          "reconstruction/skyrim_shared/forms/FormIDStorage.h",
+          "reconstruction/skyrim_shared/forms/TESBoundObject_3c8410.h",
+          "reconstruction/skyrim_shared/forms/TESFile_262b20.h",
+          "reconstruction/skyrim_shared/forms/TESForm_262b20.h",
+          "reconstruction/skyrim_shared/forms/TESFullName_3c8410.h",
+          "reconstruction/skyrim_shared/forms/TESObjectBOOK_280760.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "d3cb0771ff2aca77e282447c7a6babc4341f1c5f",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "4ea6eb486fc7f0c5b7460df0df9d99fec79fc88c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "5ffbb83f8eea1d06f4d66ed07c70ec9e055f08fc99171b4db5f13fe9cf63ee95",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "0fd5227ad84964968d313b6213c6cd5348a0da3e6b6b7eb834fa11b19c94af49",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53304326792,
+    "rva": "0x31d800",
+    "schema": 2,
+    "source_sha256": "f8197bc693ab8a8afedfcdfe40f57e1e05c9b387b414c4facd60f1b64326afff",
+    "status": "pass",
+    "symbols": [
+      "?Load@BGSImpactData@@UEAA_NPEAVTESFile@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "5ffbb83f8eea1d06f4d66ed07c70ec9e055f08fc99171b4db5f13fe9cf63ee95",
+      "normalized_sha256": "0fd5227ad84964968d313b6213c6cd5348a0da3e6b6b7eb834fa11b19c94af49",
+      "rva": 3266560,
+      "size": 1255
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/forms/BGSImpactData_31d800.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "Claude Code",
+  "function_id": "sse-steam-1-7-104-0x31d800",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "b9ea58d1459b50291b8021ea30732d47ed9df901daca623244692350c6939fb3",
+          "code_sections": 4,
+          "object_sha256": "0068e7212cfab69593be06ed0a0eaa532f62ae2389f3a81612cbdcf3981d374b"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 80,
+          "code_bytes_exact": 1175,
+          "code_bytes_total": 1255,
+          "eh": {
+            "bytes": 144,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 15,
+            "ref_fields": 15,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 6,
+              "unwind_map_entry": 3
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 12,
+          "funclet_bytes_exact": 24,
+          "funclet_bytes_total": 36,
+          "funclet_end_evidence": {
+            "compared-code": 2,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23356220,
+              12
+            ],
+            [
+              23356232,
+              12
+            ],
+            [
+              23356244,
+              12
+            ]
+          ],
+          "funclet_sections": 3,
+          "relocations_by_type": {
+            "REL32": 22,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 3266560,
+          "size": 1255,
+          "symbol": "?Load@BGSImpactData@@UEAA_NPEAVTESFile@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/forms/BGSImpactData_31d800.cpp",
+          "source_revision": "f8197bc693ab8a8afedfcdfe40f57e1e05c9b387b414c4facd60f1b64326afff"
+        },
+        "symbol_map_sha256": "5553fd4d035d53b75aa66591752ab294eb4277db64f93aa6884935d1c3fa5b86",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x31d800"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/forms/BGSImpactData_31d800.cpp",
+    "digest": "f8197bc693ab8a8afedfcdfe40f57e1e05c9b387b414c4facd60f1b64326afff",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/AutoScrapBuffer_117f070.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/ByteOrder.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/BGSImpactData_31d800.cpp",
+      "reconstruction/skyrim_shared/forms/BGSImpactData_31d800.h",
+      "reconstruction/skyrim_shared/forms/FormIDStorage.h",
+      "reconstruction/skyrim_shared/forms/TESBoundObject_3c8410.h",
+      "reconstruction/skyrim_shared/forms/TESFile_262b20.h",
+      "reconstruction/skyrim_shared/forms/TESForm_262b20.h",
+      "reconstruction/skyrim_shared/forms/TESFullName_3c8410.h",
+      "reconstruction/skyrim_shared/forms/TESObjectBOOK_280760.h"
+    ]
+  },
+  "submitter": "dunwich",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/5553fd4d035d53b75aa66591752ab294eb4277db64f93aa6884935d1c3fa5b86.json",
+    "sha256": "5553fd4d035d53b75aa66591752ab294eb4277db64f93aa6884935d1c3fa5b86"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

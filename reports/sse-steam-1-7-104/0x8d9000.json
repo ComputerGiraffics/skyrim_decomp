@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "bc2435a401fceff982c4d2ababc854ae558841fc7440422631dc9bd752b32735",
+        "object_sha256": "47c2e4491d7db6d1187a4a2a1462f27f8f0929180a282c5eb28edda005986930",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSCriticalSection_cea7e0.h",
@@ -35,6 +35,7 @@
           "reconstruction/bscore/BSIntrusiveRefCounted.h",
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_3def40.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
           "reconstruction/bscore/BSTSmallArray_670c60.h",
           "reconstruction/bscore/BSTSmartPointer_739a40.h",
           "reconstruction/bscore/MemoryManager.h",
@@ -44,6 +45,7 @@
           "reconstruction/gamebryo/nimain/NiPointer_2df840.h",
           "reconstruction/skyrim/ai/ActorProcess_785fe0.h",
           "reconstruction/skyrim/ai/combat/AITimer.h",
+          "reconstruction/skyrim/ai/combat/CombatPathManager.h",
           "reconstruction/skyrim/ai/combat/CombatPath_8d9000.cpp",
           "reconstruction/skyrim/ai/combat/CombatPath_8d9000.h",
           "reconstruction/skyrim/ai/combat/CombatPath_8ecc80.h",
@@ -54,24 +56,27 @@
           "reconstruction/skyrim_shared/forms/TESForm_6b3a20.h",
           "reconstruction/skyrim_shared/pathfinding/BSPathingRequest_8d9320.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandle_4792c0.h",
-          "reconstruction/skyrim_shared/refs/TESObjectREFR_785fe0.h"
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_785fe0.h",
+          "reconstruction/unmapped/support/Obj8dc950.h",
+          "reconstruction/unmapped/support/Obj8dc9a0.h",
+          "reconstruction/unmapped/support/ScatterTable8dd5f0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "3cc1c885f39aea2a20666522891f1997773544ce",
+    "base_sha": "f269286faf6402534fc0bd96e52594884a918277",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "ed0eb3867bf83f25d58dc10b72e7d34508de5427",
+    "head_sha": "afb386769881b63a4a84f118c085fca51f6964fe",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -84,10 +89,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53140657100,
+    "run_id": 53302281150,
     "rva": "0x8d9000",
     "schema": 2,
-    "source_sha256": "65e611f5db2416cba55bebad00c5e6a0230ac9907829a2d368562f1fc1615861",
+    "source_sha256": "73eb3c064c0d9192e1d873ba7031e07a248dd9136167b0d60ee3aae36353d063",
     "status": "pass",
     "symbols": [
       "?Function8d9000@CombatPath@@QEAAXXZ"
@@ -116,14 +121,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "a7bf30570be6b7315dc76e09429b569990d566547249514ec0deed182452e733",
+          "code_section_sha256": "0c4d528ec50e60e3bc36df2ade01362773a2b5a86b587248c805ede942596c31",
           "code_sections": 7,
-          "object_sha256": "bc2435a401fceff982c4d2ababc854ae558841fc7440422631dc9bd752b32735"
+          "object_sha256": "47c2e4491d7db6d1187a4a2a1462f27f8f0929180a282c5eb28edda005986930"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -231,9 +236,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPath_8d9000.cpp",
-          "source_revision": "65e611f5db2416cba55bebad00c5e6a0230ac9907829a2d368562f1fc1615861"
+          "source_revision": "73eb3c064c0d9192e1d873ba7031e07a248dd9136167b0d60ee3aae36353d063"
         },
-        "symbol_map_sha256": "55a861ad7a9d8ac2faf92257cbd1130c7efb80fec4ff4fa7dd03cd1f0c7a92de",
+        "symbol_map_sha256": "639a4634db3abb6cb6792c07717c6a54bd12c27eaf90594c51006d798c1807c6",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -244,7 +249,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPath_8d9000.cpp",
-    "digest": "65e611f5db2416cba55bebad00c5e6a0230ac9907829a2d368562f1fc1615861",
+    "digest": "73eb3c064c0d9192e1d873ba7031e07a248dd9136167b0d60ee3aae36353d063",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSCriticalSection_cea7e0.h",
@@ -252,6 +257,7 @@
       "reconstruction/bscore/BSIntrusiveRefCounted.h",
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_3def40.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
       "reconstruction/bscore/BSTSmallArray_670c60.h",
       "reconstruction/bscore/BSTSmartPointer_739a40.h",
       "reconstruction/bscore/MemoryManager.h",
@@ -261,6 +267,7 @@
       "reconstruction/gamebryo/nimain/NiPointer_2df840.h",
       "reconstruction/skyrim/ai/ActorProcess_785fe0.h",
       "reconstruction/skyrim/ai/combat/AITimer.h",
+      "reconstruction/skyrim/ai/combat/CombatPathManager.h",
       "reconstruction/skyrim/ai/combat/CombatPath_8d9000.cpp",
       "reconstruction/skyrim/ai/combat/CombatPath_8d9000.h",
       "reconstruction/skyrim/ai/combat/CombatPath_8ecc80.h",
@@ -271,13 +278,16 @@
       "reconstruction/skyrim_shared/forms/TESForm_6b3a20.h",
       "reconstruction/skyrim_shared/pathfinding/BSPathingRequest_8d9320.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandle_4792c0.h",
-      "reconstruction/skyrim_shared/refs/TESObjectREFR_785fe0.h"
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_785fe0.h",
+      "reconstruction/unmapped/support/Obj8dc950.h",
+      "reconstruction/unmapped/support/Obj8dc9a0.h",
+      "reconstruction/unmapped/support/ScatterTable8dd5f0.h"
     ]
   },
   "submitter": "bastard07",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/55a861ad7a9d8ac2faf92257cbd1130c7efb80fec4ff4fa7dd03cd1f0c7a92de.json",
-    "sha256": "55a861ad7a9d8ac2faf92257cbd1130c7efb80fec4ff4fa7dd03cd1f0c7a92de"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/639a4634db3abb6cb6792c07717c6a54bd12c27eaf90594c51006d798c1807c6.json",
+    "sha256": "639a4634db3abb6cb6792c07717c6a54bd12c27eaf90594c51006d798c1807c6"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

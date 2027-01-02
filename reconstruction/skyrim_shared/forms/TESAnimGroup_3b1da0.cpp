@@ -10,6 +10,7 @@
 #include <cstring>
 
 // Changes the group and makes room for the times of the frames that its kind has; all of them start at zero.
+// The old times are given back first; a kind without frames has no times.
 void TESAnimGroup::SetType(std::uint16_t a_type)
 {
     sType = a_type;

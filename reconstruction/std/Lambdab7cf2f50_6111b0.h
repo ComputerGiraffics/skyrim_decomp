@@ -83,7 +83,8 @@ struct Lambdab7cf2f50
 {
     // When the request went well and one of the entitlements is in the table of ids, adds the fixed text to the list of names,
     // unless the list has it already.
-    // noexcept: the target's exception data has a terminate state that covers the body of the lambda.
+    // noexcept: the exception data of 0x6111b0 has one unwind state, and its action is __std_terminate (0x15a97ce). It begins at
+    // the call of 0x611ef0 and covers the calls from there up to the return.
     void operator()(BSPlatform::BNetResult a_result, std::uint64_t, const EntitlementList_6111b0& a_entitlements) const noexcept
     {
         if (a_result != 0) {

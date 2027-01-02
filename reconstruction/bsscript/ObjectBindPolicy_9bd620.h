@@ -1,10 +1,13 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; the pinned image listing).
-// Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
+// Source exposure: mixed (names and declarations from the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; Fallout 3 sibling momusdigital/f3_decomp@f5bac1b5 for resemblance; community headers; the pinned image listing).
+// Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp, those of the property visitor here.
 // SPDX-License-Identifier: CC0-1.0
 // ObjectBindPolicy, ConvertProperties, pVM, pBindInterface, IVirtualMachine, GetScriptObjectType, IVMObjectBindInterface, MergedBoundScript, GetType, GetProperties, GetPropertyCount, pkChildScript, pkParentScript, BoundScript, SimpleValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ConvertPropertyFunctor, hCObjHandle, pObjType, rVM, rTargetMap, uiNonConvertedProperties, Variable, Cleanup, uiValue, ObjectTypeInfo, uiRefCount, BSContainer, ForEachResult and its values, BSScript, GameScript: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTScatterTableKernel, BSTScatterTableBase, BSTScatterTableEntry, BSTScatterTableTraits, BSTScatterTableScrapAllocator, BSTScrapHashMap, uiSize, uiFree, uiLastFree, pTerminator, pThreadScrapHeap, kAllocator, pTable, pNext, key, value, Swap, SwapValue, Clear, GetOccupied, ForEach, iterator, pCur, pEnd: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MemoryManager, Instance, GetThreadScrapHeap, ScrapHeap, Deallocate, MEM_CONTEXT, MC_VM_OBJECT, BSTSmartPointer, Acquire, Release, pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BoundScript::PropertySetting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bsscript/BoundScript_14990b0.h
+// refCount, name, countAndDiffType, unk14: GUESS(low); as in bsscript/BoundScript_14990b0.h
+// arScript, GetSettings, kDiffBits: GUESS(low)
 // SetUpOnce, g_memoryManager, g_memoryManagerState, a_state, DiscardEntry, BSTScatterTableHeader, g_kEmptyChain, ahObject, Slot<number>, unk<offset>: GUESS(low); names chosen here
 // QString, arString, apBuffer, apFormat, apMemory, apPtr, DecRef, Stop, Continue, BSTArrayBase, QSize, BSScrapArrayAllocator, BSScrapArray, QBuffer, pElement, uiCount, tmp, TKey, TValue, key_type, mapped_type, entry_type, TTraits: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NoOpPreviousValueFunctor, SetAt, arKey, arValue, arFunctor, apEntry, apEnd, pEntry, arOther, begin, end, kIter, kEnd, eResult, auiCount, TypeInfo, RawType, NONE, OBJECT, STRING, INT, FLOAT, BOOL, ARRAY_OBJECT, ARRAY_STRING, ARRAY_INT, ARRAY_FLOAT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -18,8 +21,7 @@
 // GetPtr, IncRef, IsArray, QName, QType, iSize, pBuffer, pHeap, uiAllocSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetBits: GUESS(low); names chosen here
 // IObjectHandlePolicy, VMHandle, VMTypeID: from bsscript/IObjectHandlePolicy.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
 // Resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44, for Variable::~Variable (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14019a8e0.cpp:43 holds the same helper as BSScrapArray::QBuffer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14019a8e0.cpp:44 holds the same helper as BSScrapArray::operator[] (found by the origin check; CC0-1.0)
@@ -47,6 +49,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_2_f4.cpp:163 holds the same helper as IFunction::DecRef (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_a_o2.cpp:87 holds the same helper as BSTScatterTableBase::ForEach (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_od.cpp:218 resembles BSScrapArray::~BSScrapArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141310000_f_f4.cpp:354
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14131f870.cpp:898
+// Adapted bodies: ConvertPropertyFunctor::operator() and ConvertPropertyFunctor::ConvertSimpleValueToVar, from the two sibling files above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
+// sobjAttachedToString, propType, pParent, memContext, element, newVar: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kMessageSize, bResult, iValue, sValue, bValue, pHandlePolicy, hObject, findObject, uiTypeID, buffer, sobjString, elements, spArray: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -269,8 +276,8 @@ public:
     bool SetAt(const key_type& arKey, const mapped_type& arValue, const NoOpPreviousValueFunctor& arFunctor = NoOpPreviousValueFunctor());  // external: 0x9bf8f0
 
     // Runs before an entry goes away; it does nothing.
-    // noexcept: the function at 0x9c1390 is empty (merged as unmapped/leaves/Leaf9c1390), so it cannot throw, and the target's exception data has
-    // no entry at this call. Declared the same way in the merged bsscript/ScrapVariableTable9bffc0.h.
+    // noexcept: in 0x9bd3b0 the type pointer and AutoMemContext are live but DiscardEntry has no cleanup entry.
+    // Variable::Cleanup later has state 4 and ScrapHeap::Deallocate has state 1. The empty 0x9c1390 cannot throw.
     static void DiscardEntry(const key_type& arKey, mapped_type& arValue) noexcept;  // external: 0x9c1390
 
     std::uint32_t unk00;      // 00
@@ -686,7 +693,22 @@ namespace BSScript
             DiffType eDiffType : 16;   // 02
             std::uint64_t uiData[2];       // 08
         };
+
+        struct PropertySetting;
+        static constexpr unsigned kDiffBits = 3;
+
+        // The low bits describe the change, the rest count the property settings.
+        std::uint32_t GetPropertyCount() const { return countAndDiffType >> kDiffBits; }
+        const PropertySetting* GetSettings() const;
+
+        long          refCount;          // 00
+        BSFixedString name;              // 08
+        std::uint32_t countAndDiffType;  // 10
+        std::uint32_t unk14;             // 14
     };
+    static_assert(offsetof(BoundScript, name) == 0x08, "BoundScript name offset");
+    static_assert(offsetof(BoundScript, countAndDiffType) == 0x10, "BoundScript property count offset");
+    static_assert(sizeof(BoundScript) == 0x18, "BoundScript size");
 
     // A script of an object, with what the object and the object that it is made from say of its properties.
     class MergedBoundScript
@@ -808,6 +830,8 @@ namespace GameScript
     // Turns the saved value of one property into a script value.
     struct ConvertPropertyFunctor
     {
+        static constexpr std::size_t kMessageSize = 512;
+
         ConvertPropertyFunctor(std::uint64_t ahCObjHandle, const BSTSmartPointer<BSScript::ObjectTypeInfo>& apObjType, BSScript::IVirtualMachine& arVM,
                                BSScript::IVMObjectBindInterface* apBindInterface, BSTScrapHashMap<BSFixedString, BSScript::Variable>& arTargetMap)
             : hCObjHandle(ahCObjHandle), pObjType(apObjType), rVM(arVM), pBindInterface(apBindInterface), rTargetMap(arTargetMap), uiNonConvertedProperties(0)
@@ -831,8 +855,160 @@ namespace GameScript
     class ObjectBindPolicy : public BSScript::ObjectBindPolicy
     {
     public:
+        // Converts the settings of a single bound script.
+        void ConvertProperties(std::uint64_t auiCObjTarget, const BSTSmartPointer<BSScript::BoundScript>& arScript, BSTScrapHashMap<BSFixedString, BSScript::Variable>& arkProperties,
+                               std::uint32_t& aruiNonConvertedProperties) const;  // compared: 0x9bd3b0
+
         // Turns the saved property values of a script into script values.
         void ConvertProperties(std::uint64_t auiCObjTarget, const BSScript::MergedBoundScript& akMergedScript, BSTScrapHashMap<BSFixedString, BSScript::Variable>& arkProperties,
                                std::uint32_t& aruiNonConvertedProperties) const;  // compared: 0x9bd620
     };
+}
+
+// Makes a script value of a saved one. An object handle becomes the instance of the script that the object has, or a new one.
+// inline: two units use the visitor; ObjectBindPolicy_9bd620.cpp compiles the body at 0x9c0dc0.
+inline bool GameScript::ConvertPropertyFunctor::ConvertSimpleValueToVar(const BSScript::BoundScript::SimpleValue& arValue, BSScript::ObjectTypeInfo* apObjType, const BSFixedString& arName,
+                                                                        bool abArrayElement, BSScript::Variable& arVar)
+{
+    bool bResult = true;
+    switch (arValue.GetType()) {
+    case BSScript::TypeInfo::INT: {
+        std::int32_t iValue;
+        arValue.AsInt(iValue);
+        arVar = BSScript::Variable::FromInt(iValue);
+        break;
+    }
+    case BSScript::TypeInfo::FLOAT: {
+        float fValue;
+        arValue.AsFloat(fValue);
+        arVar = BSScript::Variable::FromFloat(fValue);
+        break;
+    }
+    case BSScript::TypeInfo::STRING: {
+        BSFixedString sValue;
+        arValue.AsString(sValue);
+        arVar = BSScript::Variable::FromString(sValue);
+        break;
+    }
+    case BSScript::TypeInfo::BOOL: {
+        bool bValue;
+        arValue.AsBool(bValue);
+        arVar = BSScript::Variable::FromBool(bValue);
+        break;
+    }
+    case BSScript::TypeInfo::OBJECT: {
+        BSScript::IObjectHandlePolicy* pHandlePolicy = rVM.GetObjectHandlePolicy();
+        VMHandle hObject = pHandlePolicy->EmptyHandle();
+        arValue.AsObjectHandle(hObject);
+        if (hObject != pHandlePolicy->EmptyHandle()) {
+            FindObjectFunctor findObject(apObjType->QName());
+            rVM.ForEachBoundObject(hObject, &findObject);
+            BSTSmartPointer<BSScript::Object> spObject;
+            spObject = findObject.spObject;
+            if (!spObject.GetPtr()) {
+                VMTypeID uiTypeID = 0;
+                if (rVM.GetTypeIDForScriptObject(apObjType->QName(), uiTypeID) && pBindInterface->TypeCanBeBound(apObjType->QName(), hObject)) {
+                    if (rVM.CreateObject(apObjType->QName(), spObject)) {
+                        rVM.GetObjectBindPolicy()->BindObject(spObject, hObject);
+                    } else {
+                        bResult = false;
+                        BSFixedString sobjAttachedToString;
+                        pHandlePolicy->ConvertHandleToString(hCObjHandle, sobjAttachedToString);
+                        char buffer[kMessageSize];
+                        BSsprintf(buffer, kMessageSize, g_objectNotCreatedFormat198ba10, abArrayElement ? g_elementOfProperty198b9e8 : g_property198ba00, QString(arName),
+                                  QString(pObjType->QName()), QString(sobjAttachedToString), QString(apObjType->QName()));
+                        rVM.PostError(buffer, BSScript::IVirtualMachine::ERR_ERROR);
+                    }
+                } else {
+                    bResult = false;
+                    BSFixedString sobjString;
+                    pHandlePolicy->ConvertHandleToString(hObject, sobjString);
+                    BSFixedString sobjAttachedToString;
+                    pHandlePolicy->ConvertHandleToString(hCObjHandle, sobjAttachedToString);
+                    char buffer[kMessageSize];
+                    BSsprintf(buffer, kMessageSize, g_wrongObjectFormat198ba80, abArrayElement ? g_elementOfProperty198b9e8 : g_property198ba00, QString(arName),
+                              QString(pObjType->QName()), QString(sobjAttachedToString), QString(sobjString));
+                    rVM.PostError(buffer, BSScript::IVirtualMachine::ERR_ERROR);
+                }
+            }
+            if (spObject.GetPtr()) {
+                arVar = BSScript::Variable::FromObject(spObject);
+            } else if (!abArrayElement) {
+                ++uiNonConvertedProperties;
+            }
+        } else {
+            arVar = BSScript::Variable(BSScript::TypeInfo(apObjType));
+        }
+        break;
+    }
+    }
+    return bResult;
+}
+
+// Turns one saved property value into a script value of the type that the script gives the property. Counts the values that do not fit that type;
+// an array that cannot be created is only reported.
+// inline: two units use the visitor; ObjectBindPolicy_9bd620.cpp compiles the body at 0x9c02d0.
+inline BSContainer::ForEachResult GameScript::ConvertPropertyFunctor::operator()(const BSFixedString& arName, const BSScript::BoundScript::SimpleValue& arValue)
+{
+    if (arValue.eDiffType != BSScript::BoundScript::DIFF_DELETE) {
+        BSScript::PropertyTypeInfo propType = pObjType->GetProperty(arName, true);
+        if (propType.GetType().GetRawType() == BSScript::TypeInfo::NONE) {
+            BSTSmartPointer<BSScript::ObjectTypeInfo> pParent;
+            pParent = pObjType->QParent();
+            while (pParent.GetPtr() && propType.GetType().GetRawType() == BSScript::TypeInfo::NONE) {
+                propType = pParent->GetProperty(arName, true);
+                pParent = pParent->QParent();
+            }
+        }
+
+        AutoMemContext memContext(MC_VM_OBJECT);
+        if (propType.GetType().GetRawType() != BSScript::TypeInfo::NONE) {
+            if (propType.GetType().GetRawType() == arValue.eType) {
+                if (propType.GetType().IsArray()) {
+                    BSScrapArray<BSScript::BoundScript::SimpleValue> elements;
+                    arValue.AsArray(elements);
+                    BSTSmartPointer<BSScript::Array> spArray;
+                    if (rVM.CreateArray(propType.GetType(), elements.QSize(), spArray)) {
+                        for (std::uint32_t uiElement = 0; uiElement < elements.QSize(); ++uiElement) {
+                            BSScript::Variable element;
+                            if (ConvertSimpleValueToVar(elements[uiElement], propType.GetType().GetElementObjectType(), arName, true, element)) {
+                                (*spArray.GetPtr())[uiElement] = element;
+                            }
+                        }
+                        BSScript::Variable newVar(propType.GetType());
+                        newVar.SetArray(spArray);
+                        rTargetMap.SetAt(arName, newVar);
+                    } else {
+                        BSFixedString sobjAttachedToString;
+                        rVM.GetObjectHandlePolicy()->ConvertHandleToString(hCObjHandle, sobjAttachedToString);
+                        char buffer[kMessageSize];
+                        BSsprintf(buffer, kMessageSize, g_arrayNotCreatedFormat198b8a0, QString(arName), QString(pObjType->QName()), QString(sobjAttachedToString));
+                        rVM.PostError(buffer, BSScript::IVirtualMachine::ERR_ERROR);
+                    }
+                } else {
+                    BSScript::Variable newVar;
+                    if (ConvertSimpleValueToVar(arValue, propType.GetType().GetObjectType(), arName, false, newVar)) {
+                        rTargetMap.SetAt(arName, newVar);
+                    }
+                }
+            } else {
+                BSFixedString sobjAttachedToString;
+                rVM.GetObjectHandlePolicy()->ConvertHandleToString(hCObjHandle, sobjAttachedToString);
+                char buffer[kMessageSize];
+                BSsprintf(buffer, kMessageSize, g_wrongTypeFormat198b900, QString(arName), QString(pObjType->QName()), QString(sobjAttachedToString));
+                rVM.PostError(buffer, BSScript::IVirtualMachine::ERR_ERROR);
+                ++uiNonConvertedProperties;
+            }
+        } else {
+            BSFixedString sobjAttachedToString;
+            rVM.GetObjectHandlePolicy()->ConvertHandleToString(hCObjHandle, sobjAttachedToString);
+            char buffer[kMessageSize];
+            BSsprintf(buffer, kMessageSize, g_noPropertyFormat198b970, QString(arName), QString(pObjType->QName()), QString(sobjAttachedToString));
+            rVM.PostError(buffer, BSScript::IVirtualMachine::ERR_WARNING);
+            ++uiNonConvertedProperties;
+        }
+    } else {
+        ++uiNonConvertedProperties;
+    }
+    return BSContainer::Continue;
 }

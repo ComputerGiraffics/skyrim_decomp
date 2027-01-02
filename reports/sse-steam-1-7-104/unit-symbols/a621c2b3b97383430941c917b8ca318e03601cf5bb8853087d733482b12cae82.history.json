@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a621c2b3b97383430941c917b8ca318e03601cf5bb8853087d733482b12cae82.json",
+  "versions": [
+    {
+      "sha256": "a621c2b3b97383430941c917b8ca318e03601cf5bb8853087d733482b12cae82",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ReadChunkText@@YAXAEAVBSFixedString@@AEAVTESFile@@@Z",
+        "?Function1ce650@TESFile@@QEBA_NXZ",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "?QClassType@ClassTypeLeaf17eed0@@SAAEBVBSFixedString@@XZ",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?g_flag20795c8@@3_NA",
+        "?g_extension2079530@@3PEBDEB",
+        "?g_texts2079578@@3VTextTable20dc20@@A",
+        "?Find@TextTable20dc20@@QEAAPEAVTextList20dc20@@AEBVBSFixedString@@PEBD_N@Z",
+        "?GetEntry@TextList20dc20@@QEAAXIAEAVBSFixedString@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "?ReadChunk@TESFile@@QEAAXPEAX@Z",
+        "?SetFixedString@@YAXPEAVBSFixedString@@PEBDI@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "??1MemoryContextScope@@QEAA@XZ",
+        "?t_memoryContext@@3IA"
+      ]
+    }
+  ]
+}

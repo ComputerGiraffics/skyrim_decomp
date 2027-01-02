@@ -4,14 +4,18 @@
 // TESDataHandler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // TESDataHandler::IsClearingData: GUESS(low); the name the merged skyrim_shared/world/GridCellArray_227090.h gives this callee
 // TESDataHandler::IsTemporaryFormID, a_formID: GUESS(low); the name the merged skyrim/controls/TESDataHandler_1c3680.h uses
+// TESDataHandler::Function1b6ea0, a_form: GUESS(low)
 // g_dataHandler219ded8: GUESS(low); as in merged units
 #pragma once
 
 #include <cstdint>
 
+class TESForm;
+
 class TESDataHandler
 {
 public:
+    void Function1b6ea0(TESForm* a_form);            // callee at 0x1b6ea0
     bool IsClearingData();                           // callee at 0x1c2280
     bool IsTemporaryFormID(std::uint32_t a_formID);  // callee at 0x1c3680
 };

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "8fcec2b59ee823134549accda848a2c4a992f3a23454bbee4ce8ae049428dbca",
+        "object_sha256": "633d3f8073f24a24e528b887380fab722d45cb2fd273c5530402ca38827767ba",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -49,18 +49,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
+    "base_sha": "66523c31048ed409fcdb7d3fd77d0c7355fa3530",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
+    "head_sha": "ad3bc1e467e8f1f43612872f22e98c93334417b5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -73,10 +73,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53107706625,
+    "run_id": 53306743366,
     "rva": "0x676210",
     "schema": 2,
-    "source_sha256": "20e62510039bb0b5d4e81728fb6a8bbfcd395984ae20103f7d815f4a6ff8afec",
+    "source_sha256": "79403bc9d1bab318aa3126fc35695cd38d59a1a79e966686fd4bc7b370be47c8",
     "status": "pass",
     "symbols": [
       "?Function676210@Actor@@QEAAXXZ"
@@ -105,14 +105,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "e2fb33515f7b120c7e82716a9cf28a81a279142457c2189580ee0e324cc4e61f",
+          "code_section_sha256": "6d5e52471fbcdfab63ce3c2abcef20c3e9bcdfa97adfd662f62df31593b2807a",
           "code_sections": 6,
-          "object_sha256": "8fcec2b59ee823134549accda848a2c4a992f3a23454bbee4ce8ae049428dbca"
+          "object_sha256": "633d3f8073f24a24e528b887380fab722d45cb2fd273c5530402ca38827767ba"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -218,9 +218,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_676210.cpp",
-          "source_revision": "20e62510039bb0b5d4e81728fb6a8bbfcd395984ae20103f7d815f4a6ff8afec"
+          "source_revision": "79403bc9d1bab318aa3126fc35695cd38d59a1a79e966686fd4bc7b370be47c8"
         },
-        "symbol_map_sha256": "8fa2d04d974d2821179d08ccf8e8429af3f1641305b0448f121c48d9f5e946fb",
+        "symbol_map_sha256": "4502b8a57bf6bf42240d6ce28e6f241091bff6cecbde8b008381c24c80c09258",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -231,7 +231,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_676210.cpp",
-    "digest": "20e62510039bb0b5d4e81728fb6a8bbfcd395984ae20103f7d815f4a6ff8afec",
+    "digest": "79403bc9d1bab318aa3126fc35695cd38d59a1a79e966686fd4bc7b370be47c8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
@@ -252,8 +252,8 @@
   },
   "submitter": "fullclogdestroyer",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/8fa2d04d974d2821179d08ccf8e8429af3f1641305b0448f121c48d9f5e946fb.json",
-    "sha256": "8fa2d04d974d2821179d08ccf8e8429af3f1641305b0448f121c48d9f5e946fb"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4502b8a57bf6bf42240d6ce28e6f241091bff6cecbde8b008381c24c80c09258.json",
+    "sha256": "4502b8a57bf6bf42240d6ce28e6f241091bff6cecbde8b008381c24c80c09258"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

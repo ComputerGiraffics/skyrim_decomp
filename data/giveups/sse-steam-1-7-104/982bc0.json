@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x982bc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a helper for perk adjacency and direct searches of the child arrays in both directions."
+      ],
+      "still_differs": "The neighbor lookup stayed out of line in the close size match. Inlining both scans also changed the candidate ranking code.",
+      "suspected_cause": "Check how long the two resolved perks and their display nodes are held across the adjacency search.",
+      "best_similarity": 50.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

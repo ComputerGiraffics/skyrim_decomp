@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10bdad0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the shared liquid action class, split the list search from removal and released storage through the memory manager."
+      ],
+      "still_differs": "The body size and exception cleanup agree but the live values during removal use different registers.",
+      "suspected_cause": "A container erase helper may keep a cursor alive across the search and deallocation.",
+      "best_similarity": 76.49,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

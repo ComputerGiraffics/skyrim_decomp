@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7c6600 DetectionState::Set
-// CI hash: 0x7c6600 ?Set@DetectionState@@QEAAXH_N0HAEBVNiPoint3@@1@Z
+// CI hash: 0x7c6600 ?Set@DetectionState@@QEAAXH_N0HAEBUNiPoint3@@1@Z
 // Adapted bodies: none
 #include "DetectionState_7c6600.h"
 

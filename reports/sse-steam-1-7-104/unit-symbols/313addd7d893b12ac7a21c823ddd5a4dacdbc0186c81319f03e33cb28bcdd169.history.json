@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/313addd7d893b12ac7a21c823ddd5a4dacdbc0186c81319f03e33cb28bcdd169.json",
+  "versions": [
+    {
+      "sha256": "313addd7d893b12ac7a21c823ddd5a4dacdbc0186c81319f03e33cb28bcdd169",
+      "base": null,
+      "added": [
+        "?Insert@?$BSSimpleList@PEAVActiveEffect@@@@QEAAXPEAVActiveEffect@@P6AH00@ZP6APEAV1@0PEAX@Z2@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z"
+      ]
+    }
+  ]
+}

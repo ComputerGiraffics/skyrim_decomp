@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0Obj8dc950@@QEAA@XZ": {
+      "rva": 9292112,
+      "size": 71
+    },
+    "??1SingletonBase8dc950@@QEAA@XZ": {
+      "rva": 9295568,
+      "size": null
+    },
+    "?g_combatPathManager3254a80@@3PEAUObj8dc950@@EA": {
+      "rva": 52775552,
+      "size": null
+    },
+    "??0BSReadWriteLock@@QEAA@XZ": {
+      "rva": 13513264,
+      "size": null
+    },
+    "?g_sentinel20b9fb8@@3U?$BSTScatterTableEntry@PEAVCombatPath@@UQueuedPathData@CombatPathManager@@UBSTScatterTableDefaultKVStorage@@@@A": {
+      "rva": 34316216,
+      "size": null
+    },
+    "??1CombatPathManager@@QEAA@XZ": {
+      "rva": 9295568,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "??1SingletonBase8dc950@@QEAA@XZ",
+      "??1CombatPathManager@@QEAA@XZ"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Obj8dc950@@QEAA@XZ",
+        "rva": "0x8dc950",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SingletonBase8dc950@@QEAA@XZ",
+        "rva": "0x8dd6d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_combatPathManager3254a80@@3PEAUObj8dc950@@EA",
+        "rva": "0x3254a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSReadWriteLock@@QEAA@XZ",
+        "rva": "0xce3230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sentinel20b9fb8@@3U?$BSTScatterTableEntry@PEAVCombatPath@@UQueuedPathData@CombatPathManager@@UBSTScatterTableDefaultKVStorage@@@@A",
+        "rva": "0x20b9fb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CombatPathManager@@QEAA@XZ",
+        "rva": "0x8dd6d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

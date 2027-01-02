@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/995c156d94083500744c818676ae01718db8098476e86e49af60c7e03210f2a3.json",
+  "versions": [
+    {
+      "sha256": "995c156d94083500744c818676ae01718db8098476e86e49af60c7e03210f2a3",
+      "base": null,
+      "added": [
+        "?Contains@TESIdleForm@@QEBA_NPEBV1@@Z",
+        "?GetFormAt@NiFormArray@@QEAAPEAVTESForm@@I@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc5c1d0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Shared the temporary array and member metadata, compared single and multiple result variables and a nested creation path."
+      ],
+      "still_differs": "The temporary array byte count uses a different register and two unwind ranges lack coverage.",
+      "suspected_cause": "Sign extension for the count and scheduling of allocation affect where the delayed register saves begin.",
+      "best_similarity": 94.15,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/999aee92ae63228acc9aec3761f6f8a6b1525304b393bddcfeb32a919613b11b.json",
+  "versions": [
+    {
+      "sha256": "999aee92ae63228acc9aec3761f6f8a6b1525304b393bddcfeb32a919613b11b",
+      "base": null,
+      "added": [
+        "__imp_PFXIsPFXBlob",
+        "__imp_PFXImportCertStore",
+        "__GSHandlerCheck_EH",
+        "?Check12fddf0@@YA_NPEAX@Z",
+        "__chkstk",
+        "__security_cookie",
+        "?Function12fc810@@YAPEAUSettings_12fc810@@XZ",
+        "?g_defaultCertPath1ae6910@@3QBDB",
+        "??0FileStream133ea00@@QEAA@PEBD@Z",
+        "gLogChannel_20d5020",
+        "?Function128c360@@YA_NHH@Z",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "?g_openFailed1ae6928@@3QBDB",
+        "?Function12f8170@Obj12f8170@@SAXIPEBDZZ",
+        "LogSinkEn_128c1a0",
+        "?Function12f81e0@Obj12f81e0@@SAXIPEBDZZ",
+        "?g_tooLarge1ae6950@@3QBDB",
+        "?Read@FileStream133ea00@@QEAA_KPEAX_K@Z",
+        "?g_readFailed1ae6980@@3QBDB",
+        "?g_importFailed1ae69b0@@3QBDB",
+        "??1FileStream133ea00@@QEAA@XZ",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

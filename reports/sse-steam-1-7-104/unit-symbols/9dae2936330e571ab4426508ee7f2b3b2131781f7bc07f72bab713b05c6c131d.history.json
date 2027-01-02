@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9dae2936330e571ab4426508ee7f2b3b2131781f7bc07f72bab713b05c6c131d.json",
+  "versions": [
+    {
+      "sha256": "9dae2936330e571ab4426508ee7f2b3b2131781f7bc07f72bab713b05c6c131d",
+      "base": null,
+      "added": [
+        "?Function8dc9a0@Obj8dc9a0@@QEAAXXZ",
+        "??1ScatterTable8dd5f0@@QEAA@XZ",
+        "?g_combatPathManager3254a80@@3PEAUObj8dc950@@EA"
+      ]
+    }
+  ]
+}

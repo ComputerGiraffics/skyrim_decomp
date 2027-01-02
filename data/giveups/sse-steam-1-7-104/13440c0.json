@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13440c0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "switch and if forms",
+        "SetError with other bodies and places"
+      ],
+      "still_differs": "SetError is expanded in one place and called in another; ours calls it in both",
+      "suspected_cause": "inline budget of the function",
+      "best_similarity": 38.99,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

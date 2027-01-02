@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb21490",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared an operand predicate, separate sign cases, cached operator codes and direct text access using the shared token declarations."
+      ],
+      "still_differs": "The sign tests reload the prior token type around calls and end at a different offset.",
+      "suspected_cause": "An inline helper may save both the previous kind and operation around function checks.",
+      "best_similarity": 11.36,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
