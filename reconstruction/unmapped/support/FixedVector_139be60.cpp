@@ -5,4 +5,5 @@
 // Adapted bodies: FixedVector::erase, in FixedVector_1404890.h and named there (CC0-1.0)
 #include "FixedVector_139be60.h"
 
+// Removes the items from the first up to the last one given and closes the gap.
 template Item139b980* Items139be60::erase(Item139b980*, Item139b980*);

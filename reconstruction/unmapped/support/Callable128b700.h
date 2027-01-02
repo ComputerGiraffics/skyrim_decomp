@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0x141cac0; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: original, from the pinned image listing; the owner has the form of that unit, Trade the steps of the assignment recorded at 0x1259a00.
 // SPDX-License-Identifier: CC0-1.0
 // Signature128b700, Signature128e7e0, CallableOwner128b700, CallableObject128b700, Callable128b700, Function128b700: GUESS(low) STANDIN
 // Signature, Release, a_other, release, data, Trade, Reset, Slot00, Slot01, Slot02, MoveInto, HasObject, IsInPlace, a_buffer, a_size, owner, buffer: GUESS(low)
@@ -9,7 +9,7 @@
 #include <cstdint>
 #include <utility>
 
-// What the two kinds of callable accept; only used to tell them apart.
+// What two of the kinds of callable accept; only used to tell them apart. FreeFunction_1290df0.h has a third kind.
 struct Signature128b700;
 struct Signature128e7e0;
 
@@ -34,8 +34,8 @@ public:
 
     ~CallableOwner128b700() { Reset(); }
 
-    // noexcept: as the merged assignment at 0x128e890, which is one of the two callees; for the other one it is a guess.
-    CallableOwner128b700& operator=(CallableOwner128b700&& a_other) noexcept;  // callees at 0x128b860, 0x128e890
+    // noexcept: as the merged assignment at 0x128e890, which is one of the callees; for the one at 0x128b860 it is a guess.
+    CallableOwner128b700& operator=(CallableOwner128b700&& a_other) noexcept;  // callees at 0x128b860, 0x128e890 and, for the kind of FreeFunction_1290df0.h, 0x1259a00
 
     // Trades objects with the other owner, which then releases the one that was here; the assignment recorded at 0x1259a00 has the same steps.
     // noexcept: as the assignment; the exception data of the callers has its terminate state from the first exchange on.

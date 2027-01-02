@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; community headers, CrashLogger and 2013 map names and the New Vegas sibling momusdigital/fnv_decomp@2b07cb3e through the included headers).
+// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; community headers, CrashLogger and 2013 map names, FO4 PDB hints and the New Vegas sibling momusdigital/fnv_decomp@2b07cb3e through the included headers).
 // Code origin: the walk adapted from the sibling decompilation, the write of a message original with the included declarations and storage helpers.
 // SPDX-License-Identifier: CC0-1.0
 // 0x14c37e0 BSScript::Internal::Function14c37e0

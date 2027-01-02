@@ -68,6 +68,7 @@ void std::vector<InlineElem_13077e0, GrowthAllocator<InlineElem_13077e0>>::_Dest
 template <>
 InlineElem_13077e0* SmallVec_13077e0::erase(InlineElem_13077e0* a_first, InlineElem_13077e0* a_last);  // callee at 0x139bae0
 
+// The queue that FixedVector_1307c90.h declares as RequestQueue; here only its size and its destructor are used.
 struct Member38_13077e0
 {
     ~Member38_13077e0();  // callee at 0x1307c90

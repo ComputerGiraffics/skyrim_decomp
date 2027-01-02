@@ -10,6 +10,7 @@
 #include "FreeFunction_139b980.h"
 #include "GrowthAllocator.h"
 
+// The same list as RequestQueue in FixedVector_1307c90.h, with the entries of an item as a class of their own.
 using Items139be60 = bnet::impl::FixedVector<Item139b980, 16, 1, 1, GrowthAllocator<Item139b980>>;
 static_assert(sizeof(Items139be60) == 0x1320, "Items139be60 size");
 

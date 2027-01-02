@@ -73,7 +73,7 @@ static_assert(sizeof(UrlPath14242a0) == 0xFC8, "UrlPath14242a0 size");
 // What stands between two parameters of the query.
 constexpr char kSeparator14242a0 = '&';
 
-// A text that the caller passes in. Only the start of the text is established; the room in place is a guess.
+// A text that the caller passes in. Its room in place is the one of the text that Function1430dc0 (0x1430dc0) makes for it.
 using Parameter14242a0 = InlineText14242a0<0x20>;
 
 // Returns the path with its three parameters.

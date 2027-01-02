@@ -31,5 +31,5 @@ static_assert(sizeof(CodeText1430dc0) == 0x40, "CodeText1430dc0 size");
 // Destroys a request and frees it. DocumentsOperation13a4ac0_13a47b0.h declares it for a view of the same request on other bases.
 void DeleteDocumentsRequest_13a41f0(QueryRequest14242a0* a_request);  // address taken: 0x13a41f0
 
-// Makes the request for documents in one format.
+// Makes the request that DocumentsOperation13a4ac0_13a47b0.h asks for documents with. The number goes along as a text; that it is a format is a guess.
 bnet::UniquePtr<QueryRequest14242a0> Function1430dc0(Source14242a0* a_source, const std::int32_t& a_format, RequestCallback<Reply14241f0>&& a_callback);  // compared: 0x1430dc0

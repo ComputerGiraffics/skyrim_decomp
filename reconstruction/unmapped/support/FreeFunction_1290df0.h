@@ -10,9 +10,10 @@
 #include <cstddef>
 #include <cstdint>
 
+// Only tells this kind of callable apart from the others.
 struct Callable1290df0;
 
-// A callable of any kind that is kept in place, with the function that ends it.
+// A callable with the function that releases its object, which is in place or on the heap.
 class HeldCallable1290df0
 {
 public:

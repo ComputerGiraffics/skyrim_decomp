@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names through the included header; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed through FixedVector_1404890.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the list is the library's FixedVector of FixedVector_1404890.h, used unchanged.
 // SPDX-License-Identifier: CC0-1.0
 // Item_1307c90: GUESS(low) STANDIN; the merged Item139b980 in FreeFunction_139b980.h is the same item, with its entries as a class of their own whose destructor is only declared
@@ -27,6 +27,7 @@ static_assert(offsetof(Item_1307c90, entries) == 0x10, "Item_1307c90::entries of
 static_assert(sizeof(Item_1307c90) == 0x130, "Item_1307c90 size");
 
 // Sixteen items in place, or any number of them in a vector. The destructor is compared: 0x1307c90
+// Items139be60 in FixedVector_139be60.h is the same list with the other form of the item.
 using RequestQueue = bnet::impl::FixedVector<Item_1307c90, 16, 1, 1, GrowthAllocator<Item_1307c90>>;
 static_assert(sizeof(RequestQueue) == 0x1320, "RequestQueue size");
 
