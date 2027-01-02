@@ -33,7 +33,7 @@ bool CheckFunctionArguments(const BSTSmartPointer<BSScript::IFunction>& a_functi
                 if (a_args.data()[i].varType.GetUnmangledRawType() == BSScript::TypeInfo::kNone) {
                     if (type.GetUnmangledRawType() != BSScript::TypeInfo::kObject) {
                         char message[kMessageSize];
-                        BSsprintf(message, sizeof(message), plainParameterFormat1b29d38, i + 1);
+                        FormatString(message, sizeof(message), plainParameterFormat1b29d38, i + 1);
                         strcpy_s(a_error, a_size, message);
                     } else {
                         const BSTSmartPointer<BSScript::ObjectTypeInfo> classType(type.GetObjectTypeInfo());
@@ -43,7 +43,7 @@ bool CheckFunctionArguments(const BSTSmartPointer<BSScript::IFunction>& a_functi
                     }
                 } else {
                     char message[kMessageSize];
-                    BSsprintf(message, sizeof(message), argumentNotNoneFormat1b29d68, i + 1);
+                    FormatString(message, sizeof(message), argumentNotNoneFormat1b29d68, i + 1);
                     strcpy_s(a_error, a_size, message);
                     matches = false;
                 }
@@ -51,7 +51,7 @@ bool CheckFunctionArguments(const BSTSmartPointer<BSScript::IFunction>& a_functi
         }
     } else {
         char message[kMessageSize];
-        BSsprintf(message, sizeof(message), argumentCountFormat1b29d88, count, a_args.size());
+        FormatString(message, sizeof(message), argumentCountFormat1b29d88, count, a_args.size());
         strcpy_s(a_error, a_size, message);
         matches = false;
     }

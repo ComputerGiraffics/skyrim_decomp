@@ -8,7 +8,8 @@
 // BSGeometry, BGSTextureSet, QueuedTempEffect, TESObjectCELL, lifetime, cell, age, initialized, effectID, decal, attachedGeometry, attachedGeometryParent, decalNode, queuedDecal, texSet, texSet2, unkA8, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DECAL_CREATION_DATA, origin, direction, width, rotation, parentCell, DECAL_CREATION_DATA::unkB0: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNode, AttachChild, NiAVObject, SetName, UpdateObjectUpwards, NiUpdateData, NiObject, NiPointer, NiPoint3, NiMatrix3, BSFixedString, MemoryManager, BSTSmartPointer: from the included headers, labelled there
-// Adapted bodies: NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=(T*), NiPointer::operator-> and NiPointer::get (through gamebryo/nimain/NiPointer.h); NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT; through gamebryo/nimain/NiRefObject.h); NiPoint3::NiPoint3 (copy) and NiAVObject::operator new (through gamebryo/nimain/NiNode_ee1330.h); MemoryManager::Instance (through bscore/MemoryManager.h)
+// Adapted bodies: NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=(T*), NiPointer::operator-> and NiPointer::get (through gamebryo/nimain/NiPointer.h); NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT; through gamebryo/nimain/NiRefObject.h); NiPoint3::NiPoint3 (copy) and NiAVObject::operator new (through gamebryo/nimain/NiNode_ee1330.h); MemoryManager::Instance (through bscore/MemoryManager.h); BSTSmartPointer::get (through bscore/BSTSmartPointer_739a40.h)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/BSTempEffectGeometryDecal.h:24 (the parameters of the constructor, by way of skyrim_shared/tempeffects/BSTempEffectGeometryDecal_4aaed0.h; not opened; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (similar body: NiPointer::operator=(const NiPointer&); operator=(T*) is at line 61 there)
@@ -17,7 +18,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 (similar body: NiRefObject::IncRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiRefObject.h:49 (similar body: NiRefObject::IncRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_0_f4.cpp:232 (similar body: NiRefObject::DecRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
-// Function784ad0, Function2036e0: as in the merged units of these addresses
+// BSTempEffectGeometryDecal::BSTempEffectGeometryDecal: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the declaration, by way of the accepted unit
+// Function784ad0: as in the merged unit of this address
+// Function2036e0: GUESS(low); named by its address, because the receiver is another class than in the merged units
 // Function200700, DECAL_CREATION_DATA::skinnedDecalNode, kSkinDecalLifetime, g_processLists219e570, a_*, unk*: GUESS(low)
 // Merged views tried: NiNode and NiAVObject come from gamebryo/nimain/NiNode_ee1330.h; skyrim_shared/tempeffects/BSTempEffectGeometryDecal_4aaed0.h and skyrim_shared/forms/BGSDecalManager_200160.h (the record) do not compile with it (NiRefObject redefined), and the first has no NiNode::AttachChild.
 #pragma once

@@ -5,7 +5,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x200700 BGSDecalManager::Function200700
 // CI hash: 0x200700 ?Function200700@BGSDecalManager@@QEAAXAEAUDECAL_CREATION_DATA@@PEAVBGSDecalNode@@PEAVBSGeometry@@@Z
-// Adapted bodies: NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=(T*), NiPointer::operator-> and NiPointer::get (through gamebryo/nimain/NiPointer.h); NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT; through gamebryo/nimain/NiRefObject.h); NiPoint3::NiPoint3 (copy) and NiAVObject::operator new (through gamebryo/nimain/NiNode_ee1330.h); MemoryManager::Instance (through bscore/MemoryManager.h)
+// Adapted bodies: NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=(T*), NiPointer::operator-> and NiPointer::get (through gamebryo/nimain/NiPointer.h); NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT; through gamebryo/nimain/NiRefObject.h); NiPoint3::NiPoint3 (copy) and NiAVObject::operator new (through gamebryo/nimain/NiNode_ee1330.h); MemoryManager::Instance (through bscore/MemoryManager.h); BSTSmartPointer::get (through bscore/BSTSmartPointer_739a40.h)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/BSTempEffectGeometryDecal.h:24 (the parameters of the constructor, by way of skyrim_shared/tempeffects/BSTempEffectGeometryDecal_4aaed0.h; not opened; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (similar body: NiPointer::operator=(const NiPointer&); operator=(T*) is at line 61 there)
