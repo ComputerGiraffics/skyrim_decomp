@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESFile::IsActive, TESFile::IsOptimizedFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: none
-// TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, TESFile::actualChunkSize, TESFile::filesize, TESFile::fileOffset, TESFile::isBigEndian, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormType gives the enumeration there, a plain number here
+// TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, TESFile::actualChunkSize, TESFile::filesize, TESFile::fileOffset, TESFile::isBigEndian, TESFile::fileName, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormType gives the enumeration there, a plain number here
+// TESFile::Function1ce650, TESFile::GetFileName, TESFile::unk15C: GUESS(low); CrashLogger calls 0x1ce650 TESFile::IsPrecalcDataOnly
 // kEditorIDReadLimit, kFormTextContext, TESFile::unk000, ::formVersion, ::unk29A, ::unk2AC, TESFile::GetChunkSize, TESFile::ReadValue, TESFile::ReadChunk, TESFile::ReadWords, a_words, a_count, SwapEndian, a_value, bits: GUESS(low)
 #pragma once
 
@@ -43,6 +44,11 @@ public:
     bool          IsBigEndian() const { return isBigEndian; }
     bool          IsActive() const;                             // callee at 0x1ce5b0
     bool          IsOptimizedFile() const;                      // callee at 0x1ce4c0
+    // guess: tells whether the texts of the file are kept in its string tables.
+    bool          Function1ce650() const;                       // callee at 0x1ce650
+
+    // Gives the name of the file.
+    const char* GetFileName() const { return fileName; }
 
     // Reads one value of the current subrecord and puts its bytes in the machine's order.
     template <class T>
@@ -54,7 +60,9 @@ public:
         }
     }
 
-    std::uint8_t  unk000[0x298];    // 000
+    std::uint8_t  unk000[0x58];     // 000
+    char          fileName[260];    // 058
+    std::uint8_t  unk15C[0x13C];    // 15C
     std::uint16_t formVersion;      // 298
     std::uint8_t  unk29A[0x6];      // 29A
     std::uint32_t actualChunkSize;  // 2A0
@@ -63,5 +71,6 @@ public:
     std::uint8_t  unk2AC[0x3D];     // 2AC
     bool          isBigEndian;      // 2E9
 };
+static_assert(offsetof(TESFile, formVersion) == 0x298, "TESFile::formVersion offset");
 static_assert(offsetof(TESFile, actualChunkSize) == 0x2A0, "TESFile::actualChunkSize offset");
 static_assert(offsetof(TESFile, isBigEndian) == 0x2E9, "TESFile::isBigEndian offset");

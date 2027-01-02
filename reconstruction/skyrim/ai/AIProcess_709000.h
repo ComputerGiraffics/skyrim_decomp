@@ -3,7 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, ProcessFollowOneHour_High, ProcessFollowOneHour_MiddleHigh, ProcessAmbushWait_High, ProcessDialogueActivate_MiddleHigh, LoadCharController, ProcessWander_High, ProcessTravel, SetupPathFinding, SetupNewPackage, CheckforNewPackage, ClearCurrentPackage, SetTargetForPackage, AddToProcedureIndexRunning, CurrentPackage, hTarget, pMiddleHigh: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorPackage, Clear, TestFlag, pPackage, iModifiedPackageFlag, MiddleHighProcessData, RunOncePackage, lastSeenPosition, pCharController, HighProcessData, ObjectstoAcquire: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// pHigh, pAcquireObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// pHigh, pAcquireObject, PACKAGE_OBJECT_TYPE, PACKAGE_OBJECT_TYPE_NONE, PACKAGE_OBJECT_WORN_ITEMS, eFoundObjectType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ActorPackage::hTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); it has the field at the same place of the process
+// GetFormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PACKAGE_OBJECT_16, ActorPackage::GetTarget, Function68be80: GUESS(low); the sibling calls the last one Actor::HasObjects
 // fAcquireRetryDelay, bHasCoverGoal: GUESS(low); after acquireRetryDelay and hasCoverGoal of the sibling
 // TESForm, iFormFlags, iFormID, sInGameFormFlags, cFormType, TESObjectREFR, IsDead, IsDeleted, IsDisabled, GetCurrentLocation, GetWorldspace, GetDistanceSqFromPoint, pParentCell, TESObjectCELL, TESWorldSpace, BGSLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor, InitiateDialogue, EndDialogue, RequestDetectionLevel, GetShouldAttackActor, StartCombat, GetHeight, GetSneakHeight, CanSneak, SetPathfindingGoal, SetChaseBip, SetAmbushing, GetSitSleepState, nMoveMode, DETECTION_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -143,6 +146,9 @@ public:
 
     // This form as an actor, or nothing.
     Actor* IsActor();
+
+    // The number that names this form.
+    std::uint32_t GetFormID() const { return iFormID; }
 
     std::uint64_t unk08;             // 08
     std::uint32_t iFormFlags;        // 10
@@ -285,6 +291,14 @@ public:
 };
 static_assert(offsetof(TESObjectREFR, pParentCell) == 0x60, "TESObjectREFR::pParentCell offset");
 
+// The kind of object that a package is about.
+enum PACKAGE_OBJECT_TYPE
+{
+    PACKAGE_OBJECT_TYPE_NONE = 0,
+    PACKAGE_OBJECT_16 = 16,
+    PACKAGE_OBJECT_WORN_ITEMS = 17
+};
+
 // How hard an actor looks for another one.
 enum DETECTION_PRIORITY
 {
@@ -407,6 +421,10 @@ public:
     PROCESS_TYPE GetDesiredProcessLevel() const;                      // external: 0x688e40
 
     void SetChaseBip(bool abChase);                                   // external: 0x68f290
+
+    // guess, after the name in the sibling: whether the actor carries aiCount of an object or of a kind of object; areFoundType gets the kind that was found.
+    bool Function68be80(TESForm* apObject, PACKAGE_OBJECT_TYPE aeObjectType, std::int32_t aiCount, std::uint32_t auiRefID,
+        PACKAGE_OBJECT_TYPE& areFoundType) const;                     // external: 0x68be80
 
     SIT_SLEEP_STATE GetSitSleepState() const { return static_cast<SIT_SLEEP_STATE>(actorState.nSitSleepState); }
     void SetAmbushing(bool abAmbushing) { actorState.bAmbushing = abAmbushing; }
@@ -549,12 +567,17 @@ public:
     void Clear(Actor& arActor);  // external: 0x6e0210
 
     bool TestFlag(std::uint32_t auiFlag) const { return (iModifiedPackageFlag & auiFlag) != 0; }
+    // The handle of the reference that the package is about.
+    BSPointerHandle<TESObjectREFR> GetTarget() const { return hTarget; }
 
-    std::uint64_t unk00;                 // 00
-    TESPackage* pPackage;                // 08
-    std::uint32_t unk10[5];              // 10
-    std::uint32_t iModifiedPackageFlag;  // 24
+    std::uint64_t unk00;                     // 00
+    TESPackage* pPackage;                    // 08
+    std::uint64_t unk10;                     // 10
+    BSPointerHandle<TESObjectREFR> hTarget;  // 18
+    std::uint32_t unk1C[2];                  // 1C
+    std::uint32_t iModifiedPackageFlag;      // 24
 };
+static_assert(offsetof(ActorPackage, hTarget) == 0x18, "ActorPackage::hTarget offset");
 static_assert(offsetof(ActorPackage, iModifiedPackageFlag) == 0x24, "ActorPackage::iModifiedPackageFlag offset");
 
 // How a body moves, as the physics library numbers it.
@@ -660,10 +683,13 @@ public:
     NiPoint3 lastSeenPosition;                // 0E0
     std::uint8_t unkEC[0x164];                // 0EC
     bhkCharacterController* pCharController;  // 250
+    std::uint8_t unk258[0xA8];                // 258
+    PACKAGE_OBJECT_TYPE eFoundObjectType;     // 300
 };
 static_assert(offsetof(MiddleHighProcessData, RunOncePackage) == 0x58, "MiddleHighProcessData::RunOncePackage offset");
 static_assert(offsetof(MiddleHighProcessData, lastSeenPosition) == 0xE0, "MiddleHighProcessData::lastSeenPosition offset");
 static_assert(offsetof(MiddleHighProcessData, pCharController) == 0x250, "MiddleHighProcessData::pCharController offset");
+static_assert(offsetof(MiddleHighProcessData, eFoundObjectType) == 0x300, "MiddleHighProcessData::eFoundObjectType offset");
 
 // What an actor remembers while the player is close.
 class HighProcessData
@@ -738,7 +764,8 @@ public:
     void SetTarget(Actor* apActor, const BSPointerHandle<TESObjectREFR>& arTarget);  // external: 0x6e9750
     void Function72f420(Actor* apActor, bool abActivate);                            // external: 0x72f420
     void Function731f20(Actor* apActor);                                             // external: 0x731f20
-    bool Function732930(Actor* apActor, std::int32_t aiCount);                       // external: 0x732930
+    // Whether an actor has what its package is about; aiCount is the number that is wanted.
+    bool Function732930(Actor* apActor, std::int32_t aiCount);                       // compared: 0x732930
     void ClearCurrentPackage(Actor& arActor);                                        // external: 0x6e99e0
     bool CheckforNewPackage(Actor* apActor, bool abFlag);                            // external: 0x6e8240
     void SetupNewPackage();                                                          // external: 0x6f3ef0

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names through the included headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names and the New Vegas sibling through the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -50,7 +50,7 @@ void LoadActiveEffects5bc3e0(BGSLoadFormBuffer* a_buffer, BSSimpleList<ActiveEff
     for (std::uint32_t i = 0; i < count; ++i) {
         ActiveEffect* const effect = ActiveEffect::LoadActiveEffect(a_buffer);
         if (effect) {
-            InsertSorted(a_effects, effect);
+            a_effects->Insert(effect, ActiveEffect::Function5d3e00);
         }
     }
 }
