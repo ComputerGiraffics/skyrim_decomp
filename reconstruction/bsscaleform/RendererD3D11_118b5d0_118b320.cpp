@@ -5,7 +5,7 @@
 // CI hash: 0x118b320 ?DrawIndexedTriList@RendererD3D11_118b5d0@@QEAAXIIIII@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
 // Adapted bodies: none
-// CRASHLOGGER_PDB(59818@2026.10.24) names 0x118b320 BSEffectShaderProperty::CanMerge; the body draws through the renderer, so that name is not used.
+// BSEffectShaderProperty::CanMerge: CRASHLOGGER_PDB(59818@2026.10.24); its name for this address, not used here because the body draws through the renderer
 #include "RendererD3D11_118b5d0_118b320.h"
 
 #include <cstring>
