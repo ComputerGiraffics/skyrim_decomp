@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/75c7ab311a0bf550415b5bee346cd82bb02d865490797b72a2daf789d7475464.json",
+  "versions": [
+    {
+      "sha256": "75c7ab311a0bf550415b5bee346cd82bb02d865490797b72a2daf789d7475464",
+      "base": null,
+      "added": [
+        "?SetupDirectionalAmbient@@YAXPEAUConstantGroup@@AEBUNiMatrix3@@W4Space@BSLightingShader@@@Z",
+        "?g_shadowState@@3URendererShadowState@@A",
+        "?g_shaderState@@3UShaderManagerState@@A"
+      ]
+    }
+  ]
+}

@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "38c850da02213a3ed3d25c3bccbdd1b1b08cc2b68f2b4fdc0b72131c05d5af7f",
+        "object_sha256": "e3ad1e76033f0c369a4fa64530ed3c004f20e4efd096235c8fd13344f0b2f9cd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a45b824704cbdd9bbc3507025025551ee6dd512e",
+    "base_sha": "ac36e65d11314bd8b5b4b5fa5d8c36de8ae2410c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fa77cef31c09a207a179e5b9c24aca5e57c3ed42",
+    "head_sha": "973e52abe0566e77459ccb2a09bf4b5c62547c53",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53286012655,
+    "run_id": 53289657081,
     "rva": "0x190410",
     "schema": 2,
-    "source_sha256": "186b4d7d7209af3bcc23c456f52942c2acda21688fc8037e4a3e526c792614f4",
+    "source_sha256": "03e2f7c12532a123669769ea2dafce5e21d10ec72f3e7b827f99e756d98ced22",
     "status": "pass",
     "symbols": [
       "?SetKeys@BSPathingSpline@@QEAAXAEBVNiPoint3@@000@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "08e5eced178b5d97cd5fd71236d2af650df398a0ee3f22959b113e76c928983b",
           "code_sections": 1,
-          "object_sha256": "38c850da02213a3ed3d25c3bccbdd1b1b08cc2b68f2b4fdc0b72131c05d5af7f"
+          "object_sha256": "e3ad1e76033f0c369a4fa64530ed3c004f20e4efd096235c8fd13344f0b2f9cd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/BSPathingSpline_190410.cpp",
-          "source_revision": "186b4d7d7209af3bcc23c456f52942c2acda21688fc8037e4a3e526c792614f4"
+          "source_revision": "03e2f7c12532a123669769ea2dafce5e21d10ec72f3e7b827f99e756d98ced22"
         },
         "symbol_map_sha256": "127baa2ae23674f34d8f9cbe84ece5f56dfa609b897bbcb942fa4da14f2e7b89",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/BSPathingSpline_190410.cpp",
-    "digest": "186b4d7d7209af3bcc23c456f52942c2acda21688fc8037e4a3e526c792614f4",
+    "digest": "03e2f7c12532a123669769ea2dafce5e21d10ec72f3e7b827f99e756d98ced22",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",

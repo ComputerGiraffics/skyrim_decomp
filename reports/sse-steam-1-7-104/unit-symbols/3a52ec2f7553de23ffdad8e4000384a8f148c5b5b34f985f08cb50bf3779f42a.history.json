@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3a52ec2f7553de23ffdad8e4000384a8f148c5b5b34f985f08cb50bf3779f42a.json",
+  "versions": [
+    {
+      "sha256": "3a52ec2f7553de23ffdad8e4000384a8f148c5b5b34f985f08cb50bf3779f42a",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__real@3e2aaaab",
+        "__real@3f800000",
+        "__real@bf800000",
+        "?SetUniformAmbient@AmbientOwner_14ec2f0@@SAXAEBUNiColor@@@Z",
+        "?g_ambientColors_14ec2f0@@3PAUAmbientColors_14ec2f0@@A",
+        "?g_identity_14ec2f0@@3UNiMatrix3@@B",
+        "?g_shaderState_14ec2f0@@3UShaderManagerState_14ec2f0@@A",
+        "?g_opaqueBlack@@3UNiColorA@@B",
+        "?SetAmbient@AmbientOwner_14ec2f0@@SAXPEBUAmbientColors_14ec2f0@@AEBUNiColor@@M@Z",
+        "?GetAmbient@AmbientOwner_14ec2f0@@SAXPEAUAmbientColors_14ec2f0@@_N@Z",
+        "?g_colorBlack@@3UNiColor@@B",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B"
+      ]
+    }
+  ]
+}

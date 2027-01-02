@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetupDirectionalAmbient@@YAXPEAUConstantGroup@@AEBUNiMatrix3@@W4Space@BSLightingShader@@@Z": {
+      "rva": 22329472,
+      "size": 773
+    },
+    "?g_shadowState@@3URendererShadowState@@A": {
+      "rva": 34405376,
+      "size": null
+    },
+    "?g_shaderState@@3UShaderManagerState@@A": {
+      "rva": 34433200,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetupDirectionalAmbient@@YAXPEAUConstantGroup@@AEBUNiMatrix3@@W4Space@BSLightingShader@@@Z",
+        "rva": "0x154b880",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowState@@3URendererShadowState@@A",
+        "rva": "0x20cfc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shaderState@@3UShaderManagerState@@A",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
