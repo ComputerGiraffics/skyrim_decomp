@@ -13,7 +13,9 @@
 #include "bsscript/Variable_14906d0.h"
 
 // Writes formatted text into a buffer of the given size.
-// noexcept: the unwind tables of the image have no entry for its calls here; skyrim/interface/FreeFunction_15c34c0.h declares it the same way.
+// noexcept: its last two calls in CheckFunctionArguments come after the scope of classType, while the memory context (and, at the first of
+// the two, the name) still has to be cleaned up. A call that can throw needs an entry in the exception table that leaves that scope; there is
+// none before these two, while the calls of GetParam and SetObject have theirs. The function only formats characters into the buffer.
 int BSsprintf(char* a_buffer, std::size_t a_size, const char* a_format, ...) noexcept;  // callee at 0x118990
 
 extern const char plainParameterFormat1b29d38[];  // data at 0x1b29d38

@@ -14,7 +14,8 @@ static inline bool IsInMode6Or7(const Settings_12fc810* a_settings)
 }
 
 // Fills the certificate store of a_child from a file, in two modes of the service and only when the settings do not ask for the
-// store of the system. False when the file is there but cannot be used, or when it cannot be opened.
+// store of the system. False when the file cannot be opened or read, is too large, or holds a store that cannot be imported; a file of
+// another kind is let pass and leaves the store as it is.
 bool Check12fddf0(void* a_child)
 {
     constexpr int         kLogLevel = 4;

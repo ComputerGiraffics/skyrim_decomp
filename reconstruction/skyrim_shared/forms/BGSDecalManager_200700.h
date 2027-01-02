@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in an included header; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSTempEffectGeometryDecal, BSTempEffect: EXE_RTTI
-// BGSDecalManager, BGSDecalManager::skinDecalCount, BGSDecalNode, FixedStrings, FixedStrings::skinnedDecalNode, FixedStrings::GetSingleton, ProcessLists, DECAL_CREATION_DATA::unkB0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDecalManager, BGSDecalManager::skinDecalCount, BGSDecalNode, FixedStrings, FixedStrings::skinnedDecalNode, FixedStrings::GetSingleton, ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Initialize, Attach, Detach, Update, Get3D, GetManagerHandlesSaveLoad, GetClearWhenCellIsUnloaded, GetType, SaveGame, LoadGame, FinishLoadGame, IsInterfaceEffect, SetInterfaceEffect, GetStackable, GetStackableMatch, Push, Pop, BGSLoadGameBuffer, BGSSaveGameBuffer, TEMP_EFFECT_TYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSGeometry, BGSTextureSet, QueuedTempEffect, TESObjectCELL, lifetime, cell, age, initialized, effectID, decal, attachedGeometry, attachedGeometryParent, decalNode, queuedDecal, texSet, texSet2, unkA8, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DECAL_CREATION_DATA, origin, direction, width, rotation, parentCell: CRASHLOGGER_PDB(59818@2026.10.24)
+// DECAL_CREATION_DATA, origin, direction, width, rotation, parentCell, DECAL_CREATION_DATA::unkB0: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNode, AttachChild, NiAVObject, SetName, UpdateObjectUpwards, NiUpdateData, NiObject, NiPointer, NiPoint3, NiMatrix3, BSFixedString, MemoryManager, BSTSmartPointer: from the included headers, labelled there
 // Adapted bodies: NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=(T*), NiPointer::operator-> and NiPointer::get (through gamebryo/nimain/NiPointer.h); NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT; through gamebryo/nimain/NiRefObject.h); NiPoint3::NiPoint3 (copy) and NiAVObject::operator new (through gamebryo/nimain/NiNode_ee1330.h); MemoryManager::Instance (through bscore/MemoryManager.h)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
