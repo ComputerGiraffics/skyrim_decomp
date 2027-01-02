@@ -35,6 +35,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Combined the menu base and two event sinks with a HUD object array, cached endpoints and a range loop."
+      ],
+      "still_differs": "The closest loop copies the array pointer later and increments the cursor before deletion. It is nine bytes short.",
+      "suspected_cause": "The iterator representation affects whether the compiler builds a counted loop.",
+      "best_similarity": 67.11,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

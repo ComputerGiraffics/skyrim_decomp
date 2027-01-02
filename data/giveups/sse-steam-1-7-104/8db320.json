@@ -25,6 +25,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/8db320/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried an array copy constructor with separate bases, a counted pointer and typed path copies with member initialization."
+      ],
+      "still_differs": "The best version matched the length but exchanged the source and destination registers.",
+      "suspected_cause": "The allocator call keeps both the source cursor and table storage live.",
+      "best_similarity": 67.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

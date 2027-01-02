@@ -20,6 +20,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/5ec8e0/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared simple list, cached logging arguments and tried selection by node reference."
+      ],
+      "still_differs": "The second scan hoists the selected item out of the loop, and the zero and link use different registers.",
+      "suspected_cause": "The compiler sees the selected pointer as invariant when the log arguments are cached.",
+      "best_similarity": 59.62,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

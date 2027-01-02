@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Combined the typed request with an intrusive list, a separate count base, a map setter and a factory."
+      ],
+      "still_differs": "The best version is one byte longer with a larger frame and separate slots for allocation and insertion.",
+      "suspected_cause": "The allocation cleanup may keep its temporary live longer than needed.",
+      "best_similarity": 76.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
