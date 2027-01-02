@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcf90c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used singleton placement construction, two typed event sources, shared device factory and independent pooled event arrays."
+      ],
+      "still_differs": "The singleton selection and event array size arguments differ, and different local state survives across the initial calls.",
+      "suspected_cause": "The factory form of the initializer gives the compiler different lifetimes for the singleton and registration objects.",
+      "best_similarity": 36.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

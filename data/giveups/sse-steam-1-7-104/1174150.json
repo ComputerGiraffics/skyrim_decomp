@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1174150",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared stream release and pool name, separate atomic state transitions, and two ways to transfer file ownership."
+      ],
+      "still_differs": "The release loop and saved memory context use different registers, and the final function boundary includes a trailing break.",
+      "suspected_cause": "The handle release may be a separate inline method. The terminal boundary may include alignment after the last branch.",
+      "best_similarity": 46.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

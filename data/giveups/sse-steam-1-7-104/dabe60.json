@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdabe60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used counted resource holders, a short prefix comparison, a shared result flag and a scoped movie lookup."
+      ],
+      "still_differs": "The owner and heap use different registers, with different cleanup and temporary string slots around lookup.",
+      "suspected_cause": "The resource holder may be initialized before the lookup, so the compiler retains a separate lifetime for the owner.",
+      "best_similarity": 61.96,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd0b270",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the existing decimal and formatting calls, a NaN helper and a backward bit loop with different mask resets."
+      ],
+      "still_differs": "NaN detection reverses the working registers and binary output hoists the mask reset and changes the counter.",
+      "suspected_cause": "The lifetime of the mask across iterations and the form of the NaN test affect the register allocator.",
+      "best_similarity": 82.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

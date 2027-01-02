@@ -77743,6 +77743,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_ddb190` | `Functionddb190` (GUESS) | `sse-steam-1-7-104` / `0xddb190` / 165 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xddb190.json` | matched | full | - |
 | `unmapped/support/FreeFunction_ddb240` | `Functionddb240` (GUESS) | `sse-steam-1-7-104` / `0xddb240` / 135 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xddb240.json` | matched | full | - |
 | `unmapped/support/FreeFunction_ddb2d0` | `Functionddb2d0` (GUESS) | `sse-steam-1-7-104` / `0xddb2d0` / 211 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xddb2d0.json` | matched | full | - |
+| `unmapped/support/Objddb3b0` | `Functionddb3b0` (GUESS) | `sse-steam-1-7-104` / `0xddb3b0` / 825 | `msvc-19.16.27054-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xddb3b0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_ddb6f0` | `Functionddb6f0` (GUESS) | `sse-steam-1-7-104` / `0xddb6f0` / 122 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xddb6f0.json` | matched | full | - |
 | `thirdparty/scaleform/GFxButtonCharacter_ddb770` | `Functionddb770` (GUESS) | `sse-steam-1-7-104` / `0xddb770` / 187 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xddb770.json` | matched | full | - |
 | `unmapped/support/Ownerddb830_ddb830` | `Functionddb830` (GUESS) | `sse-steam-1-7-104` / `0xddb830` / 601 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xddb830.json` | matched | full | - |

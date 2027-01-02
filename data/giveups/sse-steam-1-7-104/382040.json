@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared script object and variable, swapping two arrays of names and a collecting constructor with a separate sorting owner."
+      ],
+      "still_differs": "The script variable formatting and the two array cleanups are close. The local names and temporary object reference occupy different slots.",
+      "suspected_cause": "The unsorted array may come from a visitor that constructs its result directly in the caller's return storage.",
+      "best_similarity": 53.97,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

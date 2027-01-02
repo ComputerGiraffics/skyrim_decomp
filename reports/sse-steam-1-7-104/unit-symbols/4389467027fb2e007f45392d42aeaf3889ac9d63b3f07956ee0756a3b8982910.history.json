@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4389467027fb2e007f45392d42aeaf3889ac9d63b3f07956ee0756a3b8982910.json",
+  "versions": [
+    {
+      "sha256": "4389467027fb2e007f45392d42aeaf3889ac9d63b3f07956ee0756a3b8982910",
+      "base": null,
+      "added": [
+        "__real@41a00000",
+        "?Functionddb3b0@Objddb3b0@@QEAA_NHAEBVGASValue@@_N@Z",
+        "??0Valueddb3b0@@QEAA@AEBVGASValue@@@Z",
+        "?EnsureScript@Objddb3b0@@QEAAPEAUButtonScript@1@XZ",
+        "?nameddb3b0@@3QBUPropertyddb3b0@@B",
+        "?CreateConstNode_d09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_KI@Z",
+        "?Notify@ButtonScript@Objddb3b0@@QEAA_NPEAVGASEnvironment@@AEBVGASString@@AEBVGASValue@@PEAV5@@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "??4GASValue@@QEAAAEAV0@AEBV0@@Z",
+        "??1GASValue@@QEAA@XZ",
+        "?SetCommon@Objddb3b0@@QEAA_NHAEBVGASValue@@_N@Z",
+        "?ToBool@GASValue@@QEBA_NPEAVGASEnvironment@@@Z",
+        "?ToObjectddb3b0@@YAPEAVGASObject@@AEBVGASValue@@PEAVGASEnvironment@@@Z",
+        "?ReadRectddb3b0@@YAXAEAVGASObject@@PEAVGASEnvironment@@AEAURect_da8cf0@@@Z",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA"
+      ]
+    }
+  ]
+}
