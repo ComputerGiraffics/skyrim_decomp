@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "TESIdleForm_3b7f50.h"
 
-// Says whether an idle is this one or lies somewhere below it.
+// Says whether an idle is this one or lies somewhere below it. Without an idle the answer is no.
 bool TESIdleForm::Contains(const TESIdleForm* a_idle) const
 {
     bool contains = false;

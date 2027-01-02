@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7972f0 MovementControllerNPC::LoadGame
+// CI hash: 0x7972f0 ?LoadGame@MovementControllerNPC@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 // Adapted bodies: MovementControllerNPC::LoadGame, MovementControllerNPC::ForceCurrentMovementType.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_9_f4.cpp:166 (MovementControllerNPC::LoadGame; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_a_o2.cpp:1085 (MovementControllerNPC::ForceCurrentMovementType; CC0-1.0)

@@ -8,7 +8,7 @@
 #include "BSParticleSystemManager_fefca0.h"
 
 // Goes over the particle systems under the manager. A system that may be taken out and holds no particle, while no
-// more than two references hold it, is removed; every other one is updated.
+// more than two references hold it, is removed; every other one is updated. The scene graph stays locked for reading meanwhile.
 void BSParticleSystemManager::Functionfefca0(NiUpdateData& a_data)
 {
     BSReadLockGuard     guard(g_sceneGraphLock332e310);
