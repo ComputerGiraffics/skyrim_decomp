@@ -69202,6 +69202,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/CyclicBlendGen_bb3b60` | `Functionbb3b60` (GUESS) | `sse-steam-1-7-104` / `0xbb3b60` / 180 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xbb3b60.json` | matched | full | - |
 | `unmapped/support/Objbb3c20` | `Functionbb3c20` (GUESS) | `sse-steam-1-7-104` / `0xbb3c20` / 78 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbb3c20.json` | matched | full | - |
 | `bshavok/BSCyclicBlendTransitionGenerator_bb40f0` | `Functionbb3c80` (GUESS) | `sse-steam-1-7-104` / `0xbb3c80` / 281 | `msvc-19.00.23918-o2-root-includes` | `reports/sse-steam-1-7-104/0xbb3c80.json` | matched | full | - |
+| `unmapped/support/Objbb3da0` | `Functionbb3da0` (GUESS) | `sse-steam-1-7-104` / `0xbb3da0` / 739 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xbb3da0.json` | matched | full | - |
 | `bshavok/BSCyclicBlendTransitionGenerator_bb4090` | `Functionbb4090` (GUESS) | `sse-steam-1-7-104` / `0xbb4090` / 67 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xbb4090.json` | matched | full | - |
 | `unmapped/leaves/LeafForwardbb40e0` | `LeafForwardbb40e0::Forward` (GUESS) | `sse-steam-1-7-104` / `0xbb40e0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbb40e0.json` | matched | family | open |
 | `bshavok/BSCyclicBlendTransitionGenerator_bb40f0` | `Functionbb40f0` (GUESS) | `sse-steam-1-7-104` / `0xbb40f0` / 202 | `msvc-19.00.23918-o2-root-includes` | `reports/sse-steam-1-7-104/0xbb40f0.json` | matched | full | - |

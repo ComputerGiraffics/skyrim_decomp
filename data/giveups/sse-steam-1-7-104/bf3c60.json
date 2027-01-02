@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Separated rigid body conversion from a packed quaternion product and carried local transforms through a pose cursor."
+      ],
+      "still_differs": "The loop uses different pointer increments, and the vector products load in a different order.",
+      "suspected_cause": "The compiler may need a distinct transform assignment operator to track a single cursor.",
+      "best_similarity": 55.04,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

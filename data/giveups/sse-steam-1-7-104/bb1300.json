@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb1300",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a typed animation reference, direct pointer access and early returns around the optional loader."
+      ],
+      "still_differs": "The two conditional animation references spill to the stack and use different saved registers.",
+      "suspected_cause": "Temporary lifetime and conditional construction may affect both lookup paths.",
+      "best_similarity": 60.83,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

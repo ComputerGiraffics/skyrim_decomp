@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a shared cross product, inverse and forward rotation helpers, and a scalar projection for falling velocity."
+      ],
+      "still_differs": "An additional saved vector register changes the order of the quaternion shuffles and the frame layout.",
+      "suspected_cause": "The inlined rotations keep more components live while computing the displacement.",
+      "best_similarity": 45.82,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
