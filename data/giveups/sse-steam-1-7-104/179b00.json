@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x179b00",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read against the listing"
+      ],
+      "still_differs": "not drafted: the counts are written and never read",
+      "suspected_cause": "a check that was compiled out",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

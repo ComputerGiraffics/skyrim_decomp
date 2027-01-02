@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11b4de0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the two children copied into a local array: equal bytes, set aside in self-review",
+        "about 40 forms without the array: locals, references, helpers, other tests"
+      ],
+      "still_differs": "without the array the second child is read after the null test of the first",
+      "suspected_cause": "the element type of the queue is a small class instead of a plain pointer",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

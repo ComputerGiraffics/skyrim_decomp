@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x382040",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "own views of the string arrays",
+        "several merged arrays"
+      ],
+      "still_differs": "the destructor of the first name array is called in the original and expanded in ours",
+      "suspected_cause": "an array class with the allocator constructor and an inline destructor",
+      "best_similarity": 44.99,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

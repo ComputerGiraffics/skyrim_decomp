@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x599040",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read against the listing and the merged 0x597400"
+      ],
+      "still_differs": "not drafted: the request is tested for null after one of its fields was read",
+      "suspected_cause": "a helper with its own test that nobody has identified",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
