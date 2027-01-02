@@ -28,6 +28,8 @@ void Obj522960::Function522960(const Iterator& selected)
             destination.right = current->right > box.right ? current->right : box.right;
             destination.bottom = current->bottom > box.bottom ? current->bottom : box.bottom;
 
+            // The original keeps the same selected slot even when erasing an earlier
+            // rectangle can shift the contents of that slot.
             current = Remove(Iterator(current)).pItem;
             if (current != ReverseEnd().pItem) {
                 --current;
