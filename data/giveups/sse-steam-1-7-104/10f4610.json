@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Reused the hull diagnostics and largest-axis helper, switched the extent and matrix declarations and extracted the extent lookup."
+      ],
+      "still_differs": "The error stream occupies a separate slot from the extent vector. The absolute mask is folded into the reciprocal calculation.",
+      "suspected_cause": "The lifetime of the aligned extent when the stream goes out of scope may depend on the basis getter's return type.",
+      "best_similarity": 67.96,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

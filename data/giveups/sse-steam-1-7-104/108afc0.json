@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared stream reader, a pair of legacy triples and a template with separate component widths."
+      ],
+      "still_differs": "The shared reader reuses the width slot, while the named widths change the frame and argument setup.",
+      "suspected_cause": "The original field reader may retain each width beyond the callback while keeping the legacy triples in one object.",
+      "best_similarity": 50.84,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared array and sort, a class boolean for stability, a scoped retained count and aligned point stores."
+      ],
+      "still_differs": "Only the stack slot used for the retained count differs in the closest draft.",
+      "suspected_cause": "The lifetime of the count output may allow it to share the slot later used for the refinement flag.",
+      "best_similarity": 95.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

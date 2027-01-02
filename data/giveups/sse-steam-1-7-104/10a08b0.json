@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a normalized direction helper and scalar loads for the half factor in the reciprocal square root correction."
+      ],
+      "still_differs": "The factor loads early, reversing two scalar registers and delaying the broadcast of the scale.",
+      "suspected_cause": "The half factor and correction may have different lifetimes in the original reciprocal square root helper.",
+      "best_similarity": 81.86,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

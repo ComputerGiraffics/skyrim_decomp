@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Reused the project pair filter and tested an owning pair array, a body update method and direct removal from the temporary array."
+      ],
+      "still_differs": "The code length matches. Two saved registers for the body array and the update cursor trade places, changing unwind metadata as well.",
+      "suspected_cause": "The way the second traversal obtains the shape may control which saved register is assigned to the body array.",
+      "best_similarity": 89.37,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
