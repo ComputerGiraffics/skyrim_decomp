@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the liquid action and table declarations, a list constructor, separate lookup and insertion, and a sentinel initialization helper."
+      ],
+      "still_differs": "The compiler keeps the lookup temporary apart from the allocated pointer and tests a reloaded list head. The frame stays larger.",
+      "suspected_cause": "The table may reuse storage across conversion of the key and allocation of a new value with a different insertion wrapper.",
+      "best_similarity": 81.21,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

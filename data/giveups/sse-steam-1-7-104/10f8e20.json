@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a linked vertex with payload-only assignment, a separate grid value, indexed coordinate access and references for the two swapped vertices."
+      ],
+      "still_differs": "The assignment loop has the right three coordinates but the pivot copy combines two components into a single floating temporary.",
+      "suspected_cause": "A separate grid copy constructor or the storage of the two neighboring indices may affect how the swap temporary is split.",
+      "best_similarity": 70.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

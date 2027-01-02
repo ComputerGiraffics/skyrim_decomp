@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared body rotation helper, a positive body branch and a separate quaternion product helper."
+      ],
+      "still_differs": "The cross product shuffles and translation load use different vector registers.",
+      "suspected_cause": "The helper may form the two cyclic products in a different order relative to the dot product.",
+      "best_similarity": 71.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

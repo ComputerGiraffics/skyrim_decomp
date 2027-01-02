@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the neighboring hull reserve helper, copied the entire shared vector by assignment and compared direct growth against a template."
+      ],
+      "still_differs": "295 of 298 bytes align. The vertex count is read just before the capacity in the closest draft.",
+      "suspected_cause": "The vector assignment keeps both walks in the right form. The size and capacity accessors may come from separate array methods.",
+      "best_similarity": 98.99,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

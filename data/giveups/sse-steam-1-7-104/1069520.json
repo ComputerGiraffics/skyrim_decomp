@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared array allocator, a counted pointer constructor, and independent accessors for layer and shape."
+      ],
+      "still_differs": "The compiler folds several collision and root checks and changes how the shape material is compared.",
+      "suspected_cause": "The original layer and shape accessors may reach the same body through separate base views.",
+      "best_similarity": 59.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the neighboring monitor and completion helpers, an aligned zero block, a moving output pointer and a rounded size accessor."
+      ],
+      "still_differs": "The pointer loop matches the stride. The compiler folds rounding into division and picks another temporary for the zero block.",
+      "suspected_cause": "The buffer size may be rounded in a separate inline conversion before counting whole blocks.",
+      "best_similarity": 88.05,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared job and timer types, a typed queue slot, a signed block loop and distinct job header fields."
+      ],
+      "still_differs": "The zero used to clear results does not survive the solver call, and the next job header stores are ordered differently.",
+      "suspected_cause": "The original zero block may be filled through a helper whose scalar zero is reused when building the follow-up job.",
+      "best_similarity": 67.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
