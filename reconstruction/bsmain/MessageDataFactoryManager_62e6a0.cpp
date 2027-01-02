@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations, CrashLogger PDB names, Fallout 4 PDB names, 2013 map names, sibling game-code names and the public Fallout 4 sibling decompilation through the included headers).
-// Code origin: original reconstruction from the pinned image listing; the manager's storage and its search come from skyrim_shared/refs/AutoRegisterCreator_a46f0.h
+// Source exposure: mixed (the pinned image listing; the image's run-time type information, community declarations, AddressLibraryDatabase, CrashLogger PDB, Fallout 4 PDB and 2013 map names and the public Fallout 4 and Fallout 3 sibling decompilations through the included headers).
+// Code origin: original reconstruction from the pinned image listing; the manager and the search of its table come from bssystem/BSTCreateFactoryManager_81cd0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // creator, data: GUESS(low)
@@ -12,7 +12,7 @@ IUIMessageData* MessageDataFactoryManager::Create(const BSFixedString& a_name)
 {
     IUIMessageData*              data = nullptr;
     IBSTCreator<IUIMessageData>* creator = nullptr;
-    if (GetFactoryManager<MessageDataFactory>().factories.table.GetAt(a_name, creator) && creator) {
+    if (MessageDataFactory::GetSingleton()->creators.GetAt(a_name, creator) && creator) {
         data = creator->Create();
     }
     return data;

@@ -24,7 +24,7 @@ enum ContentMessage_59b9c0 : std::uint32_t
 
 extern ErrorHandler_591c70* g_errorHandler3211178;  // data at 0x3211178
 
-// Starts the request of the kind 0x12D with the name and the three settings of the message.
+// Answers the message 0x12D, presumably by starting a request with its arguments.
 std::int64_t Function59d3d0(const PtrRange_588f30* a_arguments);  // callee at 0x59d3d0
 
 bool Function59b9c0(std::uint32_t a_message, const PtrRange_588f30* a_arguments);  // compared: 0x59b9c0

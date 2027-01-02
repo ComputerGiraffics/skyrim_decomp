@@ -25,7 +25,7 @@ class Requester_591c70
 public:
     std::shared_ptr<Response_591c70> PopResponse();  // callee at 0x5f3d60
 
-    // Starts a request about a content and returns its number; -1 when that failed.
+    // Starts a request about a content. The result is presumably the number of the request, -1 when that failed.
     std::int64_t RequestContent_5f6220(std::uint32_t a_kind, const char* a_name, std::shared_ptr<Content_59bc40> a_content);  // callee at 0x5f6220
 };
 
