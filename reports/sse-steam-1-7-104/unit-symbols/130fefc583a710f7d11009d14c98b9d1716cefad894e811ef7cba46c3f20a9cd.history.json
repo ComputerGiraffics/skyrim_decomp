@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/130fefc583a710f7d11009d14c98b9d1716cefad894e811ef7cba46c3f20a9cd.json",
+  "versions": [
+    {
+      "sha256": "130fefc583a710f7d11009d14c98b9d1716cefad894e811ef7cba46c3f20a9cd",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "?Write@Argument@ByteCode@BSScript@@QEBA_NPEBUWritableStringTable@Internal@3@PEAVBSStorage@@@Z",
+        "?Reserve@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@_K@Z",
+        "?QClassType@BSFixedStringCS@@SAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?EmptyText545380@@YAAEBVBSFixedString@@XZ",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "?WriteText14ab680@WritableStringTable@Internal@BSScript@@QEBA_NAEAVBSStorage@@AEBVBSFixedString@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?WriteText14ab620@WritableStringTable@Internal@BSScript@@QEBA_NAEAVBSStorage@@AEBVBSFixedString@@@Z",
+        "??$WriteValue@_N@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@_N@Z",
+        "??1BSFixedStringCS@@QEAA@XZ"
+      ]
+    }
+  ]
+}

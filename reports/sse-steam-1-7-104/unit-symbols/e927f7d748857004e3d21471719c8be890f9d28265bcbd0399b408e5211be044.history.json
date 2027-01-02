@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e927f7d748857004e3d21471719c8be890f9d28265bcbd0399b408e5211be044.json",
+  "versions": [
+    {
+      "sha256": "e927f7d748857004e3d21471719c8be890f9d28265bcbd0399b408e5211be044",
+      "base": null,
+      "added": [
+        "??0Renderer1186bd0@@QEAA@XZ",
+        "??0ScaleformObject1a2cb90@@QEAA@XZ",
+        "??_7RendererBase1186bd0@@6B@",
+        "?Functiond02350@@YAXPEAUMatrix4d02350@@@Z",
+        "??_7Renderer1186bd0@@6B@",
+        "?SetIdentity@GMatrix2D@@QEAAXXZ",
+        "??0Cxformd6dcf0@@QEAA@XZ",
+        "??0Lockd6eb10@@QEAA@I@Z",
+        "??1Renderer1186bd0@@UEAA@XZ",
+        "?Unk_1189430@Renderer1186bd0@@QEAAXXZ",
+        "??1Lockd6eb10@@QEAA@XZ",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "??1PointerArray778_1186bd0@@QEAA@XZ",
+        "??1PointerArray760_1186bd0@@QEAA@XZ",
+        "??1TargetState1186bd0@@QEAA@XZ",
+        "??1ScaleformObject1a2cb90@@UEAA@XZ"
+      ]
+    }
+  ]
+}
