@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers: community declarations, CrashLogger PDB names, 2013 map names, sibling source f3_decomp and fnv_decomp, cited for a resemblance only).
+// Source exposure: mixed (the pinned image listing; through the included headers: community declarations, CrashLogger PDB names, 2013 map names, Fallout 4 PDB names, sibling sources f3_decomp, f4_decomp and fnv_decomp).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -12,9 +12,9 @@ void bhkBallSocketConstraintChain_10b6c30::GetBallSocketChainInfo(BallSocketChai
 {
     GetChainInfo(a_info);
 
-    const ConstraintData1092320* constraintData = data10;
+    const hkpConstraintInstance* constraint = static_cast<const hkpConstraintInstance*>(referencedObject);
     a_info->pivots._size = 0;
-    const BallSocketChainData10b6c30* chainData = static_cast<const BallSocketChainData10b6c30*>(constraintData->field18);
+    const BallSocketChainData10b6c30* chainData = static_cast<const BallSocketChainData10b6c30*>(constraint->data);
 
     hkArraySize_11192d0::SetSize(a_info->pivots, 2 * chainData->pivots._size);
     std::int32_t next = 0;

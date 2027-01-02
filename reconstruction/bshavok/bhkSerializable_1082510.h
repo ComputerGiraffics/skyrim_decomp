@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkRefObject_1082510, bhkSerializable_1082510, bhkAction_1082510, hkReferencedObject, hkpWorld, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ahkpWorld: CRASHLOGGER_PDB(59818@2026.10.24)
-// bhkCinfo: GUESS(low)
-// bhkUnaryAction_1090d30, bhkConstraint_1091ca0: EXE_RTTI STANDIN; stand for bhkUnaryAction and bhkConstraint, whose merged headers hold partial views without the bases, the constructor or cinfo
+// bhkCinfo, CopyConstraintCinfo, a_info: GUESS(low); as in bshavok/bhkRigidBody.h
+// hkConstraintCinfo: from bshavok/hkConstraintCinfo.h, labelled there; only pointers to it are passed
+// bhkUnaryAction_1090d30, bhkConstraint_1091ca0: EXE_RTTI STANDIN; stand for bhkUnaryAction and bhkConstraint; bhkRigidBody.h has another view of bhkConstraint and its bases, without the destructors
 // bhkRefObject_1082510::SetReferencedObject, bhkRefObject_1082510::AdjustRefCount, bhkRefObject_1082510::referencedObject, bhkSerializable_1082510::GetWorld1, bhkSerializable_1082510::GetWorld2, bhkSerializable_1082510::MoveToWorld, bhkSerializable_1082510::RemoveFromCurrentWorld, bhkSerializable_1082510::Unk_2B, bhkSerializable_1082510::Unk_2C, bhkSerializable_1082510::Unk_2D, bhkSerializable_1082510::Unk_2E, bhkSerializable_1082510::Unk_2F, bhkSerializable_1082510::Unk_30, bhkSerializable_1082510::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); signatures as in bhkRigidBody.h
 // bhkSerializable_1082510::CloneCritLock, bhkSerializable_1082510::CloneCritUnlock: SYMBOLS(tesv-2013-map)
 // CopyMembers_1090d30, CopyMembers_1091ca0: SYMBOLS(tesv-2013-map); bhkUnaryAction::CopyMembers and bhkConstraint::CopyMembers there
@@ -23,18 +24,15 @@ class bhkWorld;
 class hkReferencedObject;
 class hkpWorld;
 struct bhkCinfo;
-
-// The allocation contexts actions and constraints switch to.
-const std::uint32_t kActionMemoryContext = 0x31;
-const std::uint32_t kConstraintMemoryContext = 0x32;
+struct hkConstraintCinfo;
 
 // How many objects of each class have been made.
 extern std::uint32_t g_bhkActionCount_3337a98;
 extern std::uint32_t g_bhkUnaryActionCount_3337a50;
 extern std::uint32_t g_bhkConstraintCount_3337a68;
 
-// The engine's wrapper of a Havok object. The merged declarations of this class and of the next one that derive from
-// NiObject, such as those in bhkRigidBody.h, have no constructor.
+// The engine's wrapper of a Havok object. bhkRigidBody.h has another view of this class and of the next one, without the
+// destructors.
 class bhkRefObject_1082510 : public NiObject
 {
 public:
@@ -80,6 +78,9 @@ static_assert(sizeof(bhkSerializable_1082510) == 0x20, "bhkSerializable_1082510 
 class bhkAction_1082510 : public bhkSerializable_1082510
 {
 public:
+    // The allocation context that actions switch to.
+    static constexpr std::uint32_t kActionMemoryContext = 0x31;
+
     bhkAction_1082510() { ++g_bhkActionCount_3337a98; }
     ~bhkAction_1082510() override;
 
@@ -101,6 +102,9 @@ public:
 class bhkConstraint_1091ca0 : public bhkSerializable_1082510
 {
 public:
+    // The allocation context that constraints switch to.
+    static constexpr std::uint32_t kConstraintMemoryContext = 0x32;
+
     bhkConstraint_1091ca0() { ++g_bhkConstraintCount_3337a68; }
     ~bhkConstraint_1091ca0() override;
 
@@ -114,4 +118,7 @@ public:
 
     // Copies this constraint's members to its clone.
     void CopyMembers_1091ca0(bhkSerializable_1082510* a_clone, NiCloningProcess& a_cloning);  // callee at 0x1091ca0
+
+    // Fills in the settings that every constraint has. The class bhkConstraint of bhkRigidBody.h has the same declaration.
+    void CopyConstraintCinfo(hkConstraintCinfo* a_info);  // callee at 0x1092320
 };

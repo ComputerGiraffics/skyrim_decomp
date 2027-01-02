@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_GetTickCount": {
+      "rva": 24937528,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?GetAt@BSFaceGenModelMap@@QEAA_NPEBDAEAV?$NiPointer@VBSFaceGenModel@@@@@Z": {
+      "rva": 4415472,
+      "size": 255
+    },
+    "?GetAt@BSFaceGenModelMap@@QEBA_NPEBDAEAV?$NiPointer@VBSFaceGenModel@@@@AEAV?$BSTSmartPointer@UBSFaceGenModelMeshData@@@@@Z": {
+      "rva": 4415744,
+      "size": 293
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "?GetEntry@BSFaceGenModelMap@@QEBA_NAEBVBSFixedStringCS@@AEAV?$NiPointer@VEntry@BSFaceGenModelMap@@@@@Z": {
+      "rva": 4416928,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "??1?$NiPointer@VEntry@BSFaceGenModelMap@@@@QEAA@XZ": {
+      "rva": 4418400,
+      "size": null
+    },
+    "??1BSFixedStringCS@@QEAA@XZ": {
+      "rva": 1862128,
+      "size": null
+    },
+    "??1BSFaceGenModelMeshData@@QEAA@XZ": {
+      "rva": 4411024,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_GetTickCount",
+        "rva": "0x17c8438",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAt@BSFaceGenModelMap@@QEAA_NPEBDAEAV?$NiPointer@VBSFaceGenModel@@@@@Z",
+        "rva": "0x435ff0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAt@BSFaceGenModelMap@@QEBA_NPEBDAEAV?$NiPointer@VBSFaceGenModel@@@@AEAV?$BSTSmartPointer@UBSFaceGenModelMeshData@@@@@Z",
+        "rva": "0x436100",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEntry@BSFaceGenModelMap@@QEBA_NAEBVBSFixedStringCS@@AEAV?$NiPointer@VEntry@BSFaceGenModelMap@@@@@Z",
+        "rva": "0x4365a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VEntry@BSFaceGenModelMap@@@@QEAA@XZ",
+        "rva": "0x436b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedStringCS@@QEAA@XZ",
+        "rva": "0x1c69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFaceGenModelMeshData@@QEAA@XZ",
+        "rva": "0x434e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

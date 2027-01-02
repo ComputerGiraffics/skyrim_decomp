@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "857cb16f88cee10ab4601bbdcf56d63099073035e54abee213a3696b2307aead",
+        "object_sha256": "edb153d8e0c24306ce169bfecc2e4c66ac690f2b3dc200ed67fb1a56100af547",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -57,18 +57,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "a45b824704cbdd9bbc3507025025551ee6dd512e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "82ca94de0e859bc40bd6bd3c5fbbe54a73185d6f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -81,10 +81,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53293578252,
     "rva": "0x10cf600",
     "schema": 2,
-    "source_sha256": "89c6c5d25a863acac2bac20f58f4409837540cfa69242b245d3693ca2fc02ed4",
+    "source_sha256": "9fd0d57ef8dc15328f3dba9f113c47126019e0409b95ee3bb08a63a529c4f521",
     "status": "pass",
     "symbols": [
       "?sub_140E24F30@BSStream@@QEAAPEAVhkpConstraintData_1092200@@XZ"
@@ -100,9 +100,17 @@
     "unit": "reconstruction/bssystem/BSStream_10cf600.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
+  "drafter_model": "claude-opus-5-6 and gpt-6.3-astra",
   "function_id": "sse-steam-1-7-104-0x10cf600",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "smilingpumkin"
+    },
+    {
+      "handle": "unwit1"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -113,14 +121,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "2fa5ab0af07de3758dd00f64aa0b81e85d7914747a8352c1dad1c9a083792421",
           "code_sections": 2,
-          "object_sha256": "857cb16f88cee10ab4601bbdcf56d63099073035e54abee213a3696b2307aead"
+          "object_sha256": "edb153d8e0c24306ce169bfecc2e4c66ac690f2b3dc200ed67fb1a56100af547"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +205,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/BSStream_10cf600.cpp",
-          "source_revision": "89c6c5d25a863acac2bac20f58f4409837540cfa69242b245d3693ca2fc02ed4"
+          "source_revision": "9fd0d57ef8dc15328f3dba9f113c47126019e0409b95ee3bb08a63a529c4f521"
         },
         "symbol_map_sha256": "1631ee627a4c9ebece1d617d471e0974a77bfbd6b7b142f38dd03bbc068edd10",
         "target": {
@@ -210,7 +218,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/BSStream_10cf600.cpp",
-    "digest": "89c6c5d25a863acac2bac20f58f4409837540cfa69242b245d3693ca2fc02ed4",
+    "digest": "9fd0d57ef8dc15328f3dba9f113c47126019e0409b95ee3bb08a63a529c4f521",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -238,7 +246,7 @@
       "reconstruction/unmapped/support/NiPointer.h"
     ]
   },
-  "submitter": "unwit1",
+  "submitter": "smilingpumkin",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/1631ee627a4c9ebece1d617d471e0974a77bfbd6b7b142f38dd03bbc068edd10.json",
     "sha256": "1631ee627a4c9ebece1d617d471e0974a77bfbd6b7b142f38dd03bbc068edd10"

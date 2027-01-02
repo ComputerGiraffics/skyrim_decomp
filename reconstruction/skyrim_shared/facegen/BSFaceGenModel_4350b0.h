@@ -1,9 +1,10 @@
-// Source exposure: mixed (FNV sibling; community declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the smart pointer comes from reconstruction/gamebryo/nimain/NiPointer.h.
+// Source exposure: mixed (community declarations; the Fallout 4 sibling here and through the included headers; FNV and Fallout 3 siblings and 2013 map names through the included headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the smart pointers come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (similar body: NiPointer::operator=)
-// NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// BSFaceGenModel, BSFaceGenModelMeshData, BSFaceGenModelMeshData::unk00, modelMeshData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner is inferred from the neighbouring functions and the member at 0x10
+// NiPointer, NiPointer::operator=: from gamebryo/nimain/NiPointer_194880.h, labelled there
+// BSTSmartPointer: from bscore/BSTSmartPointer_739a40.h, labelled there
+// BSFaceGenModel, BSFaceGenModelMeshData, modelMeshData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner is inferred from the neighbouring functions and the member at 0x10
+// BSFaceGenModelMeshData::_refCount, BSFaceGenModelMeshData::unk04, BSFaceGenModelMeshData::unk20: GUESS(low); the community class calls the first unk00, the smart pointer that holds the class counts in it
 // BSFaceGenModel::Function4350b0, BSFaceGenModel::Function4351a0, BSFaceGenModel::useLock, BSFaceGenModelMeshData::model, BSFaceGenModelMeshData::entry, BSFaceGenModelMeshData::GetEntryObject, Model4350b0, Model4350b0::unk00, Model4350b0::object130, Entry4350b0, Entry4350b0::unk00, Entry4350b0::flags, Entry4350b0::unk10, Entry4350b0::data, Entry4350b0::IsReady, EntryData4350b0, EntryData4350b0::unk00, EntryData4350b0::object58, TryLockGuard4350b0, TryLock4350b0, taken, lock, locked, a_lock, a_object, kStateMask, kStateThree, kStateFour, state, guard: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140670000_8_f4.cpp:137 (the declaration of BSFaceGenModel::LoadModel)
 // BSFaceGenModel::LoadModel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -15,7 +16,9 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "../../gamebryo/nimain/NiPointer.h"
+#include "../../bscore/BSTSmartPointer_739a40.h"
+#include "../../gamebryo/nimain/NiPointer_194880.h"
+#include "../../gamebryo/nimain/NiRefObject.h"
 
 // Takes the lock word if it is free; true if it did.
 // volatile: the lock word is changed by other threads through interlocked intrinsics
@@ -89,11 +92,16 @@ struct Entry4350b0
 };
 static_assert(offsetof(Entry4350b0, data) == 0x28, "Entry4350b0::data offset");
 
+// The meshes of a model, counted by their holders.
 struct BSFaceGenModelMeshData
 {
-    std::uint8_t unk00[0x10];  // 00
-    Model4350b0* model;        // 10
-    Entry4350b0* entry;        // 18
+    ~BSFaceGenModelMeshData();  // callee at 0x434e90
+
+    std::uint32_t _refCount;     // 00
+    std::uint8_t  unk04[0x0C];   // 04
+    Model4350b0*  model;         // 10
+    Entry4350b0*  entry;         // 18
+    std::uint64_t unk20;         // 20
 
     // The object of the resource entry, or null while there is none to read.
     NiRefObject* GetEntryObject() const
@@ -104,6 +112,8 @@ struct BSFaceGenModelMeshData
         return nullptr;
     }
 };
+static_assert(offsetof(BSFaceGenModelMeshData, entry) == 0x18, "BSFaceGenModelMeshData::entry offset");
+static_assert(sizeof(BSFaceGenModelMeshData) == 0x28, "BSFaceGenModelMeshData size");
 
 class BSFaceGenModel : public NiRefObject
 {
@@ -123,9 +133,9 @@ public:
     // Hands out the object of the ready resource entry; true if one was handed out.
     bool Function4351a0(NiPointer<NiRefObject>& a_object);  // compared: 0x4351a0
 
-    BSFaceGenModelMeshData* modelMeshData;  // 10
+    BSTSmartPointer<BSFaceGenModelMeshData> modelMeshData;  // 10
     // volatile: the lock word is shared between threads
-    volatile long useLock;                  // 18
+    volatile long useLock;                                  // 18
 };
 static_assert(offsetof(BSFaceGenModel, modelMeshData) == 0x10, "BSFaceGenModel::modelMeshData offset");
 static_assert(offsetof(BSFaceGenModel, useLock) == 0x18, "BSFaceGenModel::useLock offset");

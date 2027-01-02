@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows hkConstraintCinfo::SaveBinary (reconstruction/bshavok/hkConstraintCinfo_1091180.cpp) and the CreateConstraintData functions of the same classes
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkBallSocketChainCinfo, hkpBallSocketChainData: EXE_RTTI
-// LoadVectors, SaveVectors: GUESS(low)
+// pivots, unk38, LoadVectors, SaveVectors: GUESS(low)
 // hkpBallSocketChainData::Functionb76920: GUESS(low)
 #pragma once
 
@@ -14,12 +14,14 @@ class hkpBallSocketChainData : public hkpConstraintData
 public:
     void Functionb76920(const hkVector4& a_arg1, const hkVector4& a_arg2);  // callee at 0xb76920
 
-    std::uint8_t unk18[0x28];  // 18
+    std::uint8_t unk18[0x18];     // 18
+    hkArray<hkVector4[2]> pivots;  // 30
     float        unk40;        // 40
     float        unk44;        // 44
     float        unk48;        // 48
     float        unk4C;        // 4C
 };
+static_assert(offsetof(hkpBallSocketChainData, pivots) == 0x30, "chain pivot offset");
 static_assert(sizeof(hkpBallSocketChainData) == 0x50, "hkpBallSocketChainData size");
 
 // Reads and writes an array of vectors.
@@ -34,4 +36,5 @@ struct hkBallSocketChainCinfo : hkConstraintChainCinfo
 
     bhkCinfoArray<hkVector4> unk38;  // 38, taken in pairs
 };
+static_assert(offsetof(hkBallSocketChainCinfo, unk38) == 0x38, "settings pivot offset");
 static_assert(sizeof(hkBallSocketChainCinfo) == 0x48, "hkBallSocketChainCinfo size");

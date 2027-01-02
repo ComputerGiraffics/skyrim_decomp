@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; through the included headers: community declarations, CrashLogger PDB names, 2013 map names, sibling source f3_decomp and fnv_decomp, cited for a resemblance only).
+// Source exposure: mixed (the pinned image listing; through the included headers: community declarations, CrashLogger PDB names, 2013 map names, Fallout 4 PDB names, sibling sources f3_decomp, f4_decomp and fnv_decomp).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkBallSocketConstraintChain_10b6c30: STANDIN EXE_RTTI; the class is bhkBallSocketConstraintChain, seen here with the members of its base only
 // BallSocketPivots, BallSocketChainData10b6c30, BallSocketChainInfo10b6c30, pivotInA, pivotInB, pivots, GetBallSocketChainInfo: GUESS(low) STANDIN
 // hkArraySize_11192d0: GUESS(low) STANDIN; declared in the included header
-// a_info, constraintData, chainData, next: GUESS(low)
+// a_info, constraint, chainData, next: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,10 +22,12 @@ struct BallSocketPivots
 };
 static_assert(sizeof(BallSocketPivots) == 0x20, "BallSocketPivots size");
 
-// The chain data of the physics library, with only the array this function reads. The accepted views leave that part out.
-struct BallSocketChainData10b6c30
+// The chain data of the physics library, with only the array this function reads. hkpBallSocketChainData in
+// hkBallSocketChainCinfo_10b6460.h has the same array with another vector type.
+class BallSocketChainData10b6c30 : public hkpConstraintData_bac890
 {
-    std::uint8_t              unk00[0x30];  // 00
+public:
+    std::uint8_t              unk18[0x18];  // 18
     hkArray<BallSocketPivots> pivots;       // 30
 };
 static_assert(offsetof(BallSocketChainData10b6c30, pivots) == 0x30, "pivots offset");

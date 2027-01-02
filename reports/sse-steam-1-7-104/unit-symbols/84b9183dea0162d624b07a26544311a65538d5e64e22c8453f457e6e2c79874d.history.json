@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/84b9183dea0162d624b07a26544311a65538d5e64e22c8453f457e6e2c79874d.json",
+  "versions": [
+    {
+      "sha256": "84b9183dea0162d624b07a26544311a65538d5e64e22c8453f457e6e2c79874d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateClone@bhkBallSocketConstraintChain@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0bhkRefObject_1082510@@QEAA@XZ",
+        "??_7bhkConstraint_1091ca0@@6B@",
+        "?g_bhkConstraintCount_3337a68@@3IA",
+        "?g_bhkConstraintChainCount_333acc8@@3IA",
+        "??_7bhkBallSocketConstraintChain@@6B@",
+        "?g_bhkBallSocketConstraintChainCount_3338968@@3IA",
+        "?CloneCritLock@bhkSerializable_1082510@@SAXXZ",
+        "?CloneCritUnlock@bhkSerializable_1082510@@SAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??_7bhkConstraintChain_10ed6c0@@6B@",
+        "?CopyMembers_10ed080@bhkConstraintChain_10ed6c0@@QEAAXPEAVbhkSerializable_1082510@@AEAVNiCloningProcess@@@Z"
+      ]
+    }
+  ]
+}

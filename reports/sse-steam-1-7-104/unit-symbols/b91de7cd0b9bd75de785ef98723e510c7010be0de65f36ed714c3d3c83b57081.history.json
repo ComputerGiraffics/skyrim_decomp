@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b91de7cd0b9bd75de785ef98723e510c7010be0de65f36ed714c3d3c83b57081.json",
+  "versions": [
+    {
+      "sha256": "b91de7cd0b9bd75de785ef98723e510c7010be0de65f36ed714c3d3c83b57081",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Unk_2F@bhkBallSocketConstraintChain@@UEAAPEAUbhkCinfo@@AEA_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?GetThreadScrapHeap@@YAPEAVScrapHeap@@PEAVMemoryManager@@I@Z",
+        "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+        "??_7hkBallSocketChainCinfo@@6B@",
+        "?GetChainInfo@bhkConstraintChain_10ed6c0@@QEAAXPEAUConstraintChainInfo10ed6c0@@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

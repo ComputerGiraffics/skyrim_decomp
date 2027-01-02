@@ -9,7 +9,7 @@
 // Reads the kind of a constraint and its settings, and keeps only the constraint data the settings made.
 hkpConstraintData_1092200* BSStream::sub_140E24F30()
 {
-    AutoMemContext context(kConstraintMemoryContext);
+    AutoMemContext context(bhkConstraint_1091ca0::kConstraintMemoryContext);
     hkpConstraintData_1092200* data = nullptr;
 
     std::uint32_t type;
