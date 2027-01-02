@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; run-time types and shared project declarations).
+// Source exposure: mixed (the pinned image listing; the sources of the included project headers).
 // Code origin: original reconstruction from the pinned image listing and the service declarations
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-reconstruction.json
@@ -21,7 +21,7 @@ inline void LogStop_12fef40(int a_level, const char* a_text)
     }
 }
 
-// Claims shutdown once, takes the callback and notifies the sessions before stopping the client.
+// Claims shutdown once, takes the callback and posts a message (guess: to the sessions) before stopping the client.
 std::int32_t Service1291300::SetCallback(HeldCallable1290df0& a_callback)
 {
     constexpr std::int32_t kNotRunning = 2;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; run-time types and shared project declarations).
+// Source exposure: mixed (the pinned image listing; the sources of the included project headers).
 // Code origin: original reconstruction from the pinned image listing and the service declarations
 // SPDX-License-Identifier: CC0-1.0
 // Service1291300, SetCallback, onStop, started, stopping, client, a_callback: GUESS(low); from FreeFunction_1291300.h, labelled there
@@ -28,7 +28,7 @@
 #include "unmapped/support/Obj12f8130.h"
 #include "unmapped/support/Obj12f81b0.h"
 
-// Sent to each session when the service starts shutting down.
+// guess: sent to each session when the service starts shutting down.
 class StopMessage_12fef40 : public Message12fb530
 {
 public:

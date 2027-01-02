@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed through FixedVector_1404890.h).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Handle_13077e0, InlineElem_13077e0, SmallVec_13077e0, Member38_13077e0, Member13C0_13077e0, Obj_13077e0, FreeBlock_13077e0, Function13077e0: GUESS(low)
@@ -74,9 +74,8 @@ struct Member38_13077e0
 
     std::uint64_t unk00;       // 00
     std::uint64_t unk08[611];  // 08
-    Lock13821d0   lock;        // 1320
 };
-static_assert(sizeof(Member38_13077e0) == 0x1328, "Member38_13077e0 size");
+static_assert(sizeof(Member38_13077e0) == 0x1320, "Member38_13077e0 size");
 
 struct Member13C0_13077e0
 {
@@ -102,13 +101,14 @@ struct Obj_13077e0
     std::shared_ptr<void> shared20;    // 20
     std::uint64_t         unk30;       // 30
     Member38_13077e0      member38;    // 38
+    Lock13821d0           lock;        // 1358
     SmallVec_13077e0      smallVec;    // 1360
     Member13C0_13077e0    member13C0;  // 13C0
 };
 static_assert(offsetof(Obj_13077e0, handle08) == 0x08, "Obj_13077e0::handle08 offset");
 static_assert(offsetof(Obj_13077e0, shared20) == 0x20, "Obj_13077e0::shared20 offset");
 static_assert(offsetof(Obj_13077e0, member38) == 0x38, "Obj_13077e0::member38 offset");
-static_assert(offsetof(Obj_13077e0, member38.lock) == 0x1358, "item lock offset");
+static_assert(offsetof(Obj_13077e0, lock) == 0x1358, "Obj_13077e0::lock offset");
 static_assert(offsetof(Obj_13077e0, smallVec) == 0x1360, "Obj_13077e0::smallVec offset");
 static_assert(offsetof(Obj_13077e0, member13C0) == 0x13C0, "Obj_13077e0::member13C0 offset");
 

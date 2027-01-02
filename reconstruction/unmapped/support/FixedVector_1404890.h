@@ -11,7 +11,8 @@
 // bnet::impl::FixedVector: CRASHLOGGER_PDB(59818@2026.10.24); the name, the size and the two numbers after it, as in the names at 0x12ad300 and 0x12ad380
 // CanGrow, Unknown2: GUESS(low); the recorded names have 1 and 1 here, and their lists grow. That one of the two numbers makes the choice, that it is the first, and that 0 stands for a list that may not grow are guesses
 // FixedVectorHeap, Heap: GUESS(low) STANDIN
-// T, N, Allocator, heap, count, storage, local, warnCapacityExceeded, destroyLocal, moveToHeap, emplace_back, push_back, clear, capacity, reserve, begin, end, empty, size, data, erase, first, last, next, result, items, index, target, removed, rest, item, a_capacity, newCount, args, i, g_fixedVectorWarning_1acf9f0, g_capacityExceeded_1acf9a0: GUESS(low)
+// FixedVector::begin, FixedVector::end, FixedVector::erase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// T, N, Allocator, heap, count, storage, local, warnCapacityExceeded, destroyLocal, moveToHeap, emplace_back, push_back, clear, capacity, reserve, empty, size, data, first, last, next, result, items, index, target, removed, rest, item, a_capacity, newCount, args, i, g_fixedVectorWarning_1acf9f0, g_capacityExceeded_1acf9a0: GUESS(low)
 // Adapted bodies: warnCapacityExceeded, local, the move to the heap, push_back, clear, capacity and reserve, from FixedVector in unmapped/support/FixedVector_139e5c0.h; begin, end, operator[] and the two erase functions, from momusdigital/f4_decomp@ac7151ed in the lines named above (CC0-1.0), the erase of a range with the steps of InlineArray139bae0 in unmapped/support/InlineArray139bae0.h.
 #pragma once
 

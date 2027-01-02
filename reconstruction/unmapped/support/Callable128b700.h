@@ -37,7 +37,7 @@ public:
     // noexcept: as the merged assignment at 0x128e890, which is one of the two callees; for the other one it is a guess.
     CallableOwner128b700& operator=(CallableOwner128b700&& a_other) noexcept;  // callees at 0x128b860, 0x128e890
 
-    // Trades objects with the other owner, which then releases the one that was here.
+    // Trades objects with the other owner, which then releases the one that was here; the assignment recorded at 0x1259a00 has the same steps.
     // noexcept: as the assignment; the exception data of the callers has its terminate state from the first exchange on.
     void Trade(CallableOwner128b700&& a_other) noexcept
     {
