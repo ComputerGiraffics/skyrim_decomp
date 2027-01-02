@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/379482401313fe68773a4bd2c1db2e10bdaeefd1d9edafe3bc08d32ade91090c.json",
+  "versions": [
+    {
+      "sha256": "379482401313fe68773a4bd2c1db2e10bdaeefd1d9edafe3bc08d32ade91090c",
+      "base": null,
+      "added": [
+        "__real@3eb33333",
+        "__real@43480000",
+        "__real@3f800000",
+        "__real@42a00000",
+        "__real@3bb17e4b",
+        "__CxxFrameHandler3",
+        "?Function7dda40@Obj7dda40@@QEAAIPEAUGraph7dda40@@@Z",
+        "_Init_thread_epoch",
+        "?flag3252900@@3VBSFixedString@@A",
+        "?GetGraphVariableBool@Graph7dda40@@QEBA_NAEBVBSFixedString@@AEA_N@Z",
+        "?$TSS0@?O@??Function7dda40@Obj7dda40@@QEAAIPEAUGraph7dda40@@@Z@4HA",
+        "?names@?O@??Function7dda40@Obj7dda40@@QEAAIPEAUGraph7dda40@@@Z@4UNames7dda40@@A",
+        "?GetGraphVariableFloat@Graph7dda40@@QEBA_NAEBVBSFixedString@@AEAM@Z",
+        "?flag3252908@@3VBSFixedString@@A",
+        "?scale3252910@@3VBSFixedString@@A",
+        "?SetGraphVariableFloat@Graph7dda40@@QEAA_NAEBVBSFixedString@@M@Z",
+        "?Enablead4260@State7dda40@@QEAAXUSwitch7dda40@@@Z",
+        "?zero19ba670@@3T__m128@@B",
+        "?Readad4140@State7dda40@@QEAAXAEAT__m128@@@Z",
+        "?Readad4150@State7dda40@@QEAAXAEAT__m128@@@Z",
+        "?Readad4160@State7dda40@@QEAA?AUSwitch7dda40@@XZ",
+        "?point32528f8@@3VBSFixedString@@A",
+        "?Getbd35a0@Graph7dda40@@QEAA_NAEBVBSFixedString@@AEAVNiPoint3@@@Z",
+        "?rotation32528f0@@3VBSFixedString@@A",
+        "?Getbd3650@Graph7dda40@@QEAA_NAEBVBSFixedString@@AEAT__m128@@@Z",
+        "_Init_thread_header",
+        "??0Names7dda40@@QEAA@XZ",
+        "??__Fnames@?O@??Function7dda40@Obj7dda40@@QEAAIPEAUGraph7dda40@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/05c1a481cc14b3416a4839ed625331dbce7348df9990d1d8f994a72bc0da4911.json",
+  "versions": [
+    {
+      "sha256": "05c1a481cc14b3416a4839ed625331dbce7348df9990d1d8f994a72bc0da4911",
+      "base": null,
+      "added": [
+        "??0hkRemoteObjectProcess@@QEAA@XZ",
+        "??_7hkRemoteObjectProcess@@6BhkReferencedObject@@@",
+        "??_7hkRemoteObjectProcess@@6BhkProcess@@@"
+      ]
+    }
+  ]
+}

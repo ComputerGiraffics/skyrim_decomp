@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/44521944b637f3cd5501d6e4dca55cfb58d242f9df872ac7e3538ad1c71329ff.json",
+  "versions": [
+    {
+      "sha256": "44521944b637f3cd5501d6e4dca55cfb58d242f9df872ac7e3538ad1c71329ff",
+      "base": null,
+      "added": [
+        "__real@3dcccccd",
+        "__real@44400000",
+        "__real@43000000",
+        "__real@3c8efa35",
+        "__real@447a0000",
+        "__real@3f800000",
+        "__real@3fc90fdb",
+        "?UpdateDynamicDOF@PlayerCharacter@@QEAAXXZ",
+        "?g_dofEnabled3244c84@@3_NA",
+        "?Function2a48a0@ImageSpaceModifierInstanceDOF@@SAPEAV1@MMW4DepthOfFieldMode@1@MM@Z",
+        "?singleton@PlayerCharacter@@2PEAV1@EA",
+        "?g_angleThresholdSetting20b7438@@3VSetting@@A",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?g_moveThresholdSetting20b7450@@3VSetting@@A",
+        "?g_dofTransition20b76a0@@3UDOFTransition757090@@A",
+        "?g_defaultBlurSetting20d8a28@@3VSetting@@A",
+        "?g_dofBlur3436390@@3MA",
+        "?g_frameTime3275608@@3MA",
+        "?g_milliseconds3275610@@3IA",
+        "cosf",
+        "?g_focusDelaySetting20b73d8@@3VSetting@@A",
+        "?g_interiorBlurSetting20b7420@@3VSetting@@A",
+        "?g_exteriorBlurSetting20b7408@@3VSetting@@A",
+        "?g_focusDurationSetting20b73f0@@3VSetting@@A",
+        "?Function2a33f0@ImageSpaceModifierInstance@@QEAAXXZ"
+      ]
+    }
+  ]
+}

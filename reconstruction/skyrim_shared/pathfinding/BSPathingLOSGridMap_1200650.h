@@ -4,9 +4,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // BSPathingLOSMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; by way of the solved unit BSPathingLOSGridCell_1201e10.h. That the argument is this class is a guess from the neighbouring functions; that it has the counted base follows from the counted pointer to it
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:474 (the name BSPathingLOSMap, by way of that unit; the file itself was not used)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:474 (the names BSPathingLOSMap and GetArrayForNavMesh, by way of that unit)
+// GetArrayForNavMesh: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the solved unit BSPathingLOSGridCell_1201e10.h
 // starts, bytes, objects, total, unk04: GUESS(low); laid out as in the solved unit unmapped/support/Owner1202cb0_1202cb0.h
-// Function1202cb0, a_navMeshes, navMeshes, navMesh, grid, it: GUESS(low)
+// Function1202cb0, a_navMeshes, a_navMeshID, navMeshes, navMesh, grid, it: GUESS(low)
 #pragma once
 
 #include "BSPathingLOSGridMap_12002f0.h"
@@ -17,6 +18,9 @@ class BSPathingLOSMap : public BSIntrusiveRefCounted
 public:
     // Gives each navmesh of the list its own range of bytes. Always returns true, as its solved unit Owner1202cb0_1202cb0.cpp shows.
     bool Function1202cb0(BSScrapArray<BSTSmartPointer<BSNavmesh>>& a_navMeshes);  // callee at 0x1202cb0
+
+    // Gives the bytes of a navmesh, one for each triangle. guess: null when the map has no range for it.
+    std::uint8_t* GetArrayForNavMesh(std::uint32_t a_navMeshID);  // callee at 0x1203070
 
     std::uint32_t                                                         unk04;    // 04
     BSTScatterTable<ScatterTableMapTraits<std::uint32_t, std::uint32_t>> starts;   // 08; from the ID of a navmesh to the place where its bytes start

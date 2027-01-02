@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2dbe0bf03cfd0250de537d78b0d8e2ac11edb40e4dec4e01a3a5c776ae4b099b.json",
+  "versions": [
+    {
+      "sha256": "2dbe0bf03cfd0250de537d78b0d8e2ac11edb40e4dec4e01a3a5c776ae4b099b",
+      "base": null,
+      "added": [
+        "__real@40800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function8a08c0@Obj8a08c0@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Query2f3da0@@YA_NPEAVActor@@@Z",
+        "?radius20a35b0@@3MA",
+        "?radius20a35c8@@3MA",
+        "?CalculateDistanceSquared@CombatUtilities@@SAMPEBVTESObjectREFR@@0@Z",
+        "?Ascend@CombatBehaviorThread@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0Base8a08c0@@QEAA@PEAVActor@@@Z",
+        "??_7Path8a08c0@@6B@",
+        "?Configure8da190@Base8a08c0@@QEAAXXZ",
+        "?Speed8d95e0@Base8a08c0@@QEAAXI@Z",
+        "?Distance89f020@Base8a08c0@@QEAAXM@Z",
+        "?Query673b00@@YA_NPEAVActor@@@Z",
+        "?Start8d9000@Base8a08c0@@QEAAXXZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1Plan8a08c0@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared scratch array, a typed slot table and a separate helper for the running total."
+      ],
+      "still_differs": "The output pointer and mask swap registers. Changing when the worn flag is tested came within one byte but scored lower.",
+      "suspected_cause": "The compiler keeps the mask live across both item queries.",
+      "best_similarity": 68.48,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

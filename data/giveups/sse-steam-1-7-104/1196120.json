@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1196120",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a circular history reader, separate inflate and history update helpers and a saved logical end position for seeks."
+      ],
+      "still_differs": "The frame is smaller. The input target and cache cursor use different saved registers and the wrapped copy keeps fewer live counts.",
+      "suspected_cause": "The cached copy may share an output pointer with the refill loop through a different reader interface.",
+      "best_similarity": 40.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

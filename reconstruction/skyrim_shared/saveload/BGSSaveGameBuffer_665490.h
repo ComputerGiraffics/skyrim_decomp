@@ -19,7 +19,8 @@ class Actor;
 class BGSSaveGameBuffer
 {
 public:
-	virtual ~BGSSaveGameBuffer();      // 00
+	BGSSaveGameBuffer();               // callee at 0x639900
+	virtual ~BGSSaveGameBuffer();      // 00, callee at 0x639920
 	virtual TESForm* GetForm();        // 01
 	virtual TESObjectREFR* GetReference();  // 02
 	virtual Actor* GetActor();         // 03

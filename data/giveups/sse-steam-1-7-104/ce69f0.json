@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a typed slot, an alignment helper, a tail insertion and explicit scans for the next free run."
+      ],
+      "still_differs": "The candidate saves the alignment in a register across the move and uses the argument slots for the destination and owner.",
+      "suspected_cause": "The lifetime of the aligned payload address may affect which locals stay live during the move.",
+      "best_similarity": 34.03,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

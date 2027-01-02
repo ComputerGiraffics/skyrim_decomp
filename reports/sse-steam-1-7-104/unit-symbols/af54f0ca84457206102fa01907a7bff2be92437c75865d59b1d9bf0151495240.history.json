@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/af54f0ca84457206102fa01907a7bff2be92437c75865d59b1d9bf0151495240.json",
+  "versions": [
+    {
+      "sha256": "af54f0ca84457206102fa01907a7bff2be92437c75865d59b1d9bf0151495240",
+      "base": null,
+      "added": [
+        "?DoRemovePerk@PlayerCharacter@@QEAAXPEAVBGSPerk@@_N@Z",
+        "?ComparePerk@@YA_NAEBUReferenceCountedPerk@@PEAVBGSPerk@@@Z",
+        "?RemovePerkImpl@PlayerCharacter@@QEAAXPEAVBGSPerk@@@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z"
+      ]
+    }
+  ]
+}

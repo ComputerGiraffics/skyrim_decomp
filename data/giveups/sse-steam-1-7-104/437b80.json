@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried separate vector difference and scaling helpers, a local vertex count and three weighted coordinate offsets."
+      ],
+      "still_differs": "The count comparison agrees with the model count on the left of a greater-or-equal test. The loop tail still keeps a coordinate live.",
+      "suspected_cause": "Using a separate temporary vertex may change when the original coordinates are read again.",
+      "best_similarity": 67.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

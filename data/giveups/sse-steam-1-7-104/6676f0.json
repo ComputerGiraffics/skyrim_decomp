@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6676f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a scoped recursive lock, a combined exclusion condition, pointer bucket lookup and a boolean acquisition helper."
+      ],
+      "still_differs": "The thread context address stays live across both lookups and the acquisition loop has fewer branches. The context reference remains unbound.",
+      "suspected_cause": "The static string initialization and the lifetime of the memory context may affect how the compiler retains thread state.",
+      "best_similarity": 49.41,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

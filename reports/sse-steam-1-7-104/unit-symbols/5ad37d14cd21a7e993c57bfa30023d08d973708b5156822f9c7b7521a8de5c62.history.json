@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ad37d14cd21a7e993c57bfa30023d08d973708b5156822f9c7b7521a8de5c62.json",
+  "versions": [
+    {
+      "sha256": "5ad37d14cd21a7e993c57bfa30023d08d973708b5156822f9c7b7521a8de5c62",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ReadBSFixedString@BGSLoadGameBuffer@@QEAAXAEAVBSFixedStringCI@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "memcpy",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1BSFixedStringCI@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

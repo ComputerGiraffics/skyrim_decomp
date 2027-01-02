@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function373d30@Obj373d30@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAURef373d30@@PEAVTESObjectREFR@@PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z": {
+      "rva": 3620144,
+      "size": 578
+    },
+    "?g_format1840400@@3QBDB": {
+      "rva": 25428992,
+      "size": null
+    },
+    "?g_31dfb70@@3PEAVConsoleLog@@EA": {
+      "rva": 52296560,
+      "size": null
+    },
+    "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ": {
+      "rva": 9499056,
+      "size": null
+    },
+    "?g_21a36e0@@3PEAVSkyrimVM@@EA": {
+      "rva": 35272416,
+      "size": null
+    },
+    "?GetRealTimeUpdateInterval_9e1f40@@YA_NPEAVSkyrimVM@@_KAEAM@Z": {
+      "rva": 10362688,
+      "size": null
+    },
+    "?g_format18402f0@@3QBDB": {
+      "rva": 25428720,
+      "size": null
+    },
+    "?GetGameTimeUpdateInterval_9e2080@@YA_NPEAVSkyrimVM@@_KAEAM@Z": {
+      "rva": 10363008,
+      "size": null
+    },
+    "?g_format1840320@@3QBDB": {
+      "rva": 25428768,
+      "size": null
+    },
+    "??_7ListScriptsFunctor_374030@@6B@": {
+      "rva": 25428544,
+      "size": null
+    },
+    "?g_format1840358@@3QBDB": {
+      "rva": 25428824,
+      "size": null
+    },
+    "??_7PrintPapyrusObjectsOnAliasToConsole@@6B@": {
+      "rva": 25428640,
+      "size": null
+    },
+    "?Visit2e6a70@Ref373d30@@QEAAXAEAUIAliasFunctor@TESObjectREFRDef@@@Z": {
+      "rva": 3041904,
+      "size": null
+    },
+    "??_7PrintPapyrusObjectsOnMagicEffectToConsole@@6B@": {
+      "rva": 25428864,
+      "size": null
+    },
+    "?VisitEffects@MagicTarget373d30@@QEAAXAEAUForEachActiveEffectVisitor@1@@Z": {
+      "rva": 6106832,
+      "size": null
+    },
+    "??_7IAliasFunctor@TESObjectREFRDef@@6B@": {
+      "rva": 25428304,
+      "size": null
+    },
+    "??1IForEachScriptObjectFunctor@BSScript@@UEAA@XZ": {
+      "rva": 21589392,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@QEAA@XZ": {
+      "rva": 1861552,
+      "size": null
+    },
+    "??1ListScriptsFunctor_374030@@UEAA@XZ": {
+      "rva": 3685776,
+      "size": null
+    },
+    "??1PrintPapyrusObjectsOnAliasToConsole@@UEAA@XZ": {
+      "rva": 3685648,
+      "size": null
+    },
+    "??1PrintPapyrusObjectsOnMagicEffectToConsole@@UEAA@XZ": {
+      "rva": 3685712,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function373d30@Obj373d30@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAURef373d30@@PEAVTESObjectREFR@@PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "rva": "0x373d30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_format1840400@@3QBDB",
+        "rva": "0x1840400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "rva": "0x31dfb70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "rva": "0x90f1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_21a36e0@@3PEAVSkyrimVM@@EA",
+        "rva": "0x21a36e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRealTimeUpdateInterval_9e1f40@@YA_NPEAVSkyrimVM@@_KAEAM@Z",
+        "rva": "0x9e1f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_format18402f0@@3QBDB",
+        "rva": "0x18402f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetGameTimeUpdateInterval_9e2080@@YA_NPEAVSkyrimVM@@_KAEAM@Z",
+        "rva": "0x9e2080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_format1840320@@3QBDB",
+        "rva": "0x1840320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ListScriptsFunctor_374030@@6B@",
+        "rva": "0x1840240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_format1840358@@3QBDB",
+        "rva": "0x1840358",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7PrintPapyrusObjectsOnAliasToConsole@@6B@",
+        "rva": "0x18402a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Visit2e6a70@Ref373d30@@QEAAXAEAUIAliasFunctor@TESObjectREFRDef@@@Z",
+        "rva": "0x2e6a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7PrintPapyrusObjectsOnMagicEffectToConsole@@6B@",
+        "rva": "0x1840380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitEffects@MagicTarget373d30@@QEAAXAEAUForEachActiveEffectVisitor@1@@Z",
+        "rva": "0x5d2ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IAliasFunctor@TESObjectREFRDef@@6B@",
+        "rva": "0x1840150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1IForEachScriptObjectFunctor@BSScript@@UEAA@XZ",
+        "rva": "0x1496d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@QEAA@XZ",
+        "rva": "0x1c67b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ListScriptsFunctor_374030@@UEAA@XZ",
+        "rva": "0x383d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1PrintPapyrusObjectsOnAliasToConsole@@UEAA@XZ",
+        "rva": "0x383d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1PrintPapyrusObjectsOnMagicEffectToConsole@@UEAA@XZ",
+        "rva": "0x383d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

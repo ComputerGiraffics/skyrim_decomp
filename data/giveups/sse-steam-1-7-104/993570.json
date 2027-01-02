@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared viewport and script values with an inline helper for the two location arguments and an explicit clip type."
+      ],
+      "still_differs": "The screen dimensions load in the opposite order and one scale store precedes the scissor reset.",
+      "suspected_cause": "The constructor in the shared viewport header may initialize the scissor and scale fields in a different order.",
+      "best_similarity": 97.56,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

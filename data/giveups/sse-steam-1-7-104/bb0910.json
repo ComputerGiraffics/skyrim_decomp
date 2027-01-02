@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb0910",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared reference implementation, an owner accessor and direct identity fields for the fallback transform."
+      ],
+      "still_differs": "The rig lookup spills both branches of its temporary reference before extracting the pointer.",
+      "suspected_cause": "The conversion from an owning reference to a borrowed rig likely uses a different inline accessor.",
+      "best_similarity": 84.82,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

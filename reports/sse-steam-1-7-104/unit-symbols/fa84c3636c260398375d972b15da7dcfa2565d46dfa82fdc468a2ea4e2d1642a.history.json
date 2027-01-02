@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fa84c3636c260398375d972b15da7dcfa2565d46dfa82fdc468a2ea4e2d1642a.json",
+  "versions": [
+    {
+      "sha256": "fa84c3636c260398375d972b15da7dcfa2565d46dfa82fdc468a2ea4e2d1642a",
+      "base": null,
+      "added": [
+        "?ComputeDistances@@YAXAEBUPlane@@AEBUSpheres@@PEAT__m128@@@Z"
+      ]
+    }
+  ]
+}

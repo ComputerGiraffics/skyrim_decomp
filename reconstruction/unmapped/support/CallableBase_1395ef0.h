@@ -5,9 +5,11 @@
 // ReplyHandler1395ef0, ReplyHandler146fc00: GUESS(low) STANDIN; the callables of two replies, named by address
 // ReplyText1395ef0: GUESS(low) STANDIN; the text that a reply carries. That it is derived from the library's string is a guess: the layout and the release of the heap block are the string's, but its move is a function of its own
 // Job146fc00: GUESS(low) STANDIN; the original owner is unknown. That it is a job is a guess, from its slot 0x05, which receives the error
-// ReplyParams1395ef0, ReplyFunction1395ef0: GUESS(low); what these replies carry is not known
-// Function1393710, a_params, a_other, owner, request, unk00, unk08, unk18, unk20, unk3B8: GUESS(low)
+// ReplyCapture1395ef0: GUESS(low) STANDIN; what the first handler keeps
+// ReplyParams1395ef0, ReplyFunction1395ef0, ReplyCallback1395ef0: GUESS(low); what these replies carry is not known
+// Function1393710, a_params, a_other, owner, capture, request, callback, unk00, unk18, unk20, unk3B8: GUESS(low)
 // CallableBase, ICopyableCallable, FunctionImpl, Copyable, CallbackParams, void_t, bnet::impl::FixedString, bnet::impl::StdAllocator: EXE_RTTI; declared and labelled in Callback.h and FixedString_1349f30.h
+// Callback, Clone, bnet::UniquePtr: from Callback.h and the headers it includes, labelled there
 // PrimaryBase130a390, Slot05: GUESS(low) STANDIN; declared and labelled in Object130a390.h
 // guess: the tables of these wrappers are of that class. The image has no type information for them; they have the same four slots, and the parameters the same order
 #pragma once
@@ -39,6 +41,32 @@ static_assert(offsetof(ReplyParams1395ef0, service) == 0x238, "ReplyParams1395ef
 // The function object that receives such a reply.
 using ReplyFunction1395ef0 = bnet_std::detail::FunctionImpl<bnet_std::detail::attrib::Copyable, void(ReplyParams1395ef0&&)>;
 
+// The library's callback for such a reply.
+using ReplyCallback1395ef0 = bnet::Callback<bnet_std::void_t, ReplyText1395ef0>;
+
+// What the first handler keeps. Its destructor is the function at 0x1391370.
+struct ReplyCapture1395ef0
+{
+    // Shares the two objects and makes a callback of its own.
+    ReplyCapture1395ef0(const ReplyCapture1395ef0& a_other) :
+        unk00(a_other.unk00),
+        request(a_other.request),
+        unk20(a_other.unk20),
+        callback(a_other.callback->Clone())
+    {
+    }
+
+    // Moves each member; declared so that the copy constructor does not take this one away.
+    ReplyCapture1395ef0(ReplyCapture1395ef0&& a_other) = default;
+
+    std::shared_ptr<void>                 unk00;     // 00
+    std::weak_ptr<void>                   request;   // 10, guess: what the reply is for; 0x1393710 only uses it while it exists
+    std::uint64_t                         unk20;     // 20
+    bnet::UniquePtr<ReplyCallback1395ef0> callback;  // 28, gets the reply from 0x1393710 and is run there
+};
+static_assert(offsetof(ReplyCapture1395ef0, request) == 0x10, "ReplyCapture1395ef0::request offset");
+static_assert(offsetof(ReplyCapture1395ef0, callback) == 0x28, "ReplyCapture1395ef0::callback offset");
+
 // Hands a reply on to a function of its own.
 struct ReplyHandler1395ef0
 {
@@ -47,12 +75,8 @@ struct ReplyHandler1395ef0
     // guess: goes on with the request when the reply has no error and the request still exists.
     void Function1393710(ReplyParams1395ef0& a_params);  // callee at 0x1393710
 
-    void*                 unk00;     // 00
-    void*                 unk08;     // 08
-    std::weak_ptr<void>   request;   // 10, guess: what the reply is for; 0x1393710 only uses it while it exists
-    std::uint64_t         unk20[3];  // 20
+    ReplyCapture1395ef0 capture;  // 00
 };
-static_assert(offsetof(ReplyHandler1395ef0, request) == 0x10, "ReplyHandler1395ef0::request offset");
 static_assert(sizeof(ReplyHandler1395ef0) == 0x38, "the deleting destructor at 0x13922c0 frees a wrapper of 0x40");
 
 // The job behind the second kind of reply. Most of its members are not known.

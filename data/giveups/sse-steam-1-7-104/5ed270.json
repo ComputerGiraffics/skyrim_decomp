@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried two shared string setters and an inline overlap-aware copy with the shared scope release and separate typed form reads."
+      ],
+      "still_differs": "The best version uses the right cleanup scope but calls the overlapping copy instead of expanding it. The length and room locals also trade places.",
+      "suspected_cause": "The compiler may need visibility of only one of the two copy implementations.",
+      "best_similarity": 81.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

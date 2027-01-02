@@ -12,8 +12,8 @@
 // CanGrow, Unknown2: GUESS(low); the recorded names have 1 and 1 here, and their lists grow. That one of the two numbers makes the choice, that it is the first, and that 0 stands for a list that may not grow are guesses
 // FixedVectorHeap, Heap: GUESS(low) STANDIN
 // FixedVector::begin, FixedVector::end, FixedVector::erase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// T, N, Allocator, heap, count, storage, local, warnCapacityExceeded, destroyLocal, moveToHeap, emplace_back, push_back, clear, capacity, reserve, empty, size, data, first, last, next, result, items, index, target, removed, rest, item, a_capacity, newCount, args, i, g_fixedVectorWarning_1acf9f0, g_capacityExceeded_1acf9a0: GUESS(low)
-// Adapted bodies: warnCapacityExceeded, local, the move to the heap, push_back, clear, capacity and reserve, from FixedVector in unmapped/support/FixedVector_139e5c0.h; begin, end, operator[] and the two erase functions, from momusdigital/f4_decomp@ac7151ed in the lines named above (CC0-1.0), the erase of a range with the steps of InlineArray139bae0 in unmapped/support/InlineArray139bae0.h.
+// T, N, Allocator, heap, count, storage, local, warnCapacityExceeded, destroyLocal, moveToHeap, resize, emplace_back, push_back, clear, capacity, reserve, empty, size, data, first, last, next, result, items, index, target, removed, rest, item, a_capacity, a_size, newCount, args, i, g_fixedVectorWarning_1acf9f0, g_capacityExceeded_1acf9a0: GUESS(low)
+// Adapted bodies: warnCapacityExceeded, local, the move to the heap, push_back, clear, capacity and reserve, from FixedVector in unmapped/support/FixedVector_139e5c0.h; resize, from Function137eb50 in unmapped/support/FreeFunction_137eb50.cpp; begin, end, operator[] and the two erase functions, from momusdigital/f4_decomp@ac7151ed in the lines named above (CC0-1.0), the erase of a range with the steps of InlineArray139bae0 in unmapped/support/InlineArray139bae0.h.
 #pragma once
 
 #include <cstddef>
@@ -133,6 +133,44 @@ public:
             Heap::push_back(std::move(local()[i]));
         }
         destroyLocal();
+    }
+
+    // Changes the number of items: drops the last ones or adds empty ones. When they no longer fit in place, all of them move to the
+    // vector. Only for a list that may grow.
+    void resize(std::size_t a_size)
+    {
+        if (!this->heap.empty())
+        {
+            this->heap.resize(a_size);
+            count = this->heap.size();
+            return;
+        }
+        if (a_size > count)
+        {
+            if (a_size > N)
+            {
+                warnCapacityExceeded();
+                moveToHeap(a_size);
+                this->heap.resize(a_size);
+                count = this->heap.size();
+            }
+            else
+            {
+                for (std::size_t i = count; i < a_size; ++i)
+                {
+                    ::new (static_cast<void*>(&local()[i])) T();
+                }
+                count = a_size;
+            }
+        }
+        else
+        {
+            for (std::size_t i = a_size; i < count; ++i)
+            {
+                local()[i].~T();
+            }
+            count = a_size;
+        }
     }
 
     // Adds an item made from the arguments and returns it. Only for a list that may grow; the other kind may have no place for it.

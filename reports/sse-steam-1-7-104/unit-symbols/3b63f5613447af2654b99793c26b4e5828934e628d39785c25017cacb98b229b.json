@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?TryGetPoint@TargetPolicy@@QEBA_NAEAVNiPoint3@@@Z": {
+      "rva": 9018672,
+      "size": 82
+    },
+    "?g_pointOrigin331c458@@3VNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?GetGoalPosition@CombatPathingGoalPolicyFindTargetLocation@@QEBA_NAEAVNiPoint3@@@Z": {
+      "rva": 8769936,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?TryGetPoint@TargetPolicy@@QEBA_NAEAVNiPoint3@@@Z",
+        "rva": "0x899d30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetGoalPosition@CombatPathingGoalPolicyFindTargetLocation@@QEBA_NAEAVNiPoint3@@@Z",
+        "rva": "0x85d190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b8ee3784871ecf66b648421aa4c6e98c64295a58344dd357ee66644df309d14.json",
+  "versions": [
+    {
+      "sha256": "6b8ee3784871ecf66b648421aa4c6e98c64295a58344dd357ee66644df309d14",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1Block@@QEAA@XZ",
+        "?FinishBlock@@YAXPEAX0@Z",
+        "?blockHeap@@3PEAUBlockHeap@@EA",
+        "??_7Base@@6B@"
+      ]
+    }
+  ]
+}
