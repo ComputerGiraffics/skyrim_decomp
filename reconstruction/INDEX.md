@@ -28815,6 +28815,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj373270` | `Function373270` (GUESS) | `sse-steam-1-7-104` / `0x373270` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x373270.json` | matched | full | - |
 | `unmapped/wrappers/FreeFunction_373280` | `Function373280` (GUESS) | `sse-steam-1-7-104` / `0x373280` / 17 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x373280.json` | matched | full | - |
 | `unmapped/support/Obj373690` | `Function373690` (GUESS) | `sse-steam-1-7-104` / `0x373690` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x373690.json` | matched | full | - |
+| `unmapped/support/Obj373d30` | `Function373d30` (GUESS) | `sse-steam-1-7-104` / `0x373d30` / 578 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x373d30.json` | matched | full | - |
 | `unmapped/support/FreeFunction_373f80` | `Function373f80` (GUESS) | `sse-steam-1-7-104` / `0x373f80` / 155 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x373f80.json` | matched | full | - |
 | `bsscript/GameFunctions_374030` | `Function374030` (GUESS) | `sse-steam-1-7-104` / `0x374030` / 689 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x374030.json` | matched | full | - |
 | `unmapped/support/FreeFunction_3742f0` | `Function3742f0` (GUESS) | `sse-steam-1-7-104` / `0x3742f0` / 129 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x3742f0.json` | matched | full | - |
@@ -50074,6 +50075,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bscore/Owner7dd0c0` | `Function7dd0c0` (GUESS) | `sse-steam-1-7-104` / `0x7dd0c0` / 42 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7dd0c0.json` | matched | full | - |
 | `skyrim_shared/actors/PlayerCharacter_7dd840` | `PlayerCharacter::Function7dd840` (GUESS) | `sse-steam-1-7-104` / `0x7dd840` / 126 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x7dd840.json` | matched | full | - |
 | `gamebryo/nianimation/BSAnimationGraphManager_7dd8c0` | `BSAnimationGraphManager::Function7dd8c0` (GUESS) | `sse-steam-1-7-104` / `0x7dd8c0` / 371 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x7dd8c0.json` | matched | full | - |
+| `unmapped/support/Obj7dda40` | `Function7dda40` (GUESS) | `sse-steam-1-7-104` / `0x7dda40` / 696 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x7dda40.json` | matched | full | - |
 | `unmapped/support/Obj7ddd00` | `Function7ddd00` (GUESS) | `sse-steam-1-7-104` / `0x7ddd00` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7ddd00.json` | matched | full | - |
 | `contrib_arrowprojectile/ArrowProjectile_7ddd60` | `ArrowProjectile::Function7ddd60` (GUESS) | `sse-steam-1-7-104` / `0x7ddd60` / 183 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x7ddd60.json` | matched | full | - |
 | `contrib_arrowprojectile/ArrowProjectile_7dde20` | `ArrowProjectile::Function7dde20` (GUESS) | `sse-steam-1-7-104` / `0x7dde20` / 140 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x7dde20.json` | matched | full | - |
@@ -54665,6 +54667,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_8a05f0` | `Function8a05f0` (GUESS) | `sse-steam-1-7-104` / `0x8a05f0` / 421 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8a05f0.json` | matched | full | - |
 | `unmapped/support/Obj8a07a0` | `Function8a07a0` (GUESS) | `sse-steam-1-7-104` / `0x8a07a0` / 61 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8a07a0.json` | matched | full | - |
 | `skyrim/ai/combat/CombatBehaviorFleeToCover_8a07f0` | `Function8a07f0` (GUESS) | `sse-steam-1-7-104` / `0x8a07f0` / 197 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8a07f0.json` | matched | full | - |
+| `unmapped/support/Obj8a08c0` | `Function8a08c0` (GUESS) | `sse-steam-1-7-104` / `0x8a08c0` / 881 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x8a08c0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_8a0c40` | `Function8a0c40` (GUESS) | `sse-steam-1-7-104` / `0x8a0c40` / 132 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8a0c40.json` | matched | full | - |
 | `unmapped/support/Obj8a0cd0` | `Function8a0cd0` (GUESS) | `sse-steam-1-7-104` / `0x8a0cd0` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8a0cd0.json` | matched | full | - |
 | `skyrim/ai/combat/CombatBehaviorFlee_8a0d20` | `Function8a0d20` (GUESS) | `sse-steam-1-7-104` / `0x8a0d20` / 101 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8a0d20.json` | matched | full | - |
@@ -57527,6 +57530,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj923070` | `Function923070` (GUESS) | `sse-steam-1-7-104` / `0x923070` / 25 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x923070.json` | matched | full | - |
 | `skyrim/interface/AlchemyMenu_923090` | `Function923090` (GUESS) | `sse-steam-1-7-104` / `0x923090` / 685 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x923090.json` | matched | full | - |
 | `unmapped/leaves/ReturnLeaf923340` | `ReturnLeaf923340::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x923340` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x923340.json` | matched | family | open |
+| `unmapped/support/Obj923350` | `Function923350` (GUESS) | `sse-steam-1-7-104` / `0x923350` / 724 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x923350.json` | matched | full | - |
 | `unmapped/support/FreeFunction_923630` | `Function923630` (GUESS) | `sse-steam-1-7-104` / `0x923630` / 54 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x923630.json` | matched | full | - |
 | `skyrim/interface/ItemData_923670` | `Function923670` (GUESS) | `sse-steam-1-7-104` / `0x923670` / 346 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x923670.json` | matched | full | - |
 | `unmapped/leaves/Leaf9237d0` | `Leaf9237d0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x9237d0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9237d0.json` | matched | family | open |

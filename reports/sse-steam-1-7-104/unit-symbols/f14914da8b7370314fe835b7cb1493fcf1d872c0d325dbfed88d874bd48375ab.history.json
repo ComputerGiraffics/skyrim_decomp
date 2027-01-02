@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f14914da8b7370314fe835b7cb1493fcf1d872c0d325dbfed88d874bd48375ab.json",
+  "versions": [
+    {
+      "sha256": "f14914da8b7370314fe835b7cb1493fcf1d872c0d325dbfed88d874bd48375ab",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function923350@Obj923350@@QEAA_NAEBUBSFixedString_char_83b572b4@@@Z",
+        "?events923350@@3PEAUUserEvents@@EA",
+        "??2@YAPEAX_K@Z",
+        "??0MessageBoxData@@QEAA@XZ",
+        "?exitPrompt@@3PEBDEB",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "?g_buttonText20abc90@@3PEBDEB",
+        "?AddText@BSStringArray920e30@@QEAAIPEBD@Z",
+        "?g_buttonText20abca8@@3PEBDEB",
+        "??_7EnchantMenuCallback@Obj923350@@6B@",
+        "?AddRef@GRefCountImpl@@QEAAXXZ",
+        "??_7EnchantMenuExitCallback@Obj923350@@6B@",
+        "??4?$BSTSmartPointer@VIMessageBoxCallback@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEAV0@PEAVIMessageBoxCallback@@@Z",
+        "?QueueMessageBox962a90@@YAXPEAVMessageBoxData@@@Z",
+        "?craftPrompt@@3PEBDEB",
+        "??_7EnchantMenuCraftCallback@Obj923350@@6B@",
+        "?missingText@@3PEBDEB",
+        "?ShowNotification991a30@@YAXPEBD0_N@Z",
+        "?Function5e9ae0@@YAPEAVBGSSoundDescriptorForm@@XZ",
+        "?PlayMenuSound@BGSSoundDescriptorForm@@QEAAXXZ",
+        "?Function924f20@Obj923350@@QEAAXXZ",
+        "??3@YAXPEAX_K@Z",
+        "??1IMessageBoxCallback@@UEAA@XZ"
+      ]
+    }
+  ]
+}

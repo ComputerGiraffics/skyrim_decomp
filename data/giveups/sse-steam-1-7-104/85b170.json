@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a full-circle factory, a separate owner release and a by-value append using the shared combat arc types."
+      ],
+      "still_differs": "The end angle goes directly to the new slot. The original also updates its local arc, and construction reads the owner earlier.",
+      "suspected_cause": "The arc copy constructor or the owner parameter of the location constructor may differ.",
+      "best_similarity": 86.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

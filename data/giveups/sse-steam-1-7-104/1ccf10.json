@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared group stack and close routine with local pointers for the candidate and the current parent."
+      ],
+      "still_differs": "The file and group use different registers even after matching the loop and total length.",
+      "suspected_cause": "The lifetimes of the two group pointers overlap the file owner in the inlined open and close routines.",
+      "best_similarity": 86.12,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

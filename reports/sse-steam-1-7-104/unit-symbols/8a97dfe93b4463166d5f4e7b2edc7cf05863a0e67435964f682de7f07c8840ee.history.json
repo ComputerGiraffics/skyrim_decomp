@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8a97dfe93b4463166d5f4e7b2edc7cf05863a0e67435964f682de7f07c8840ee.json",
+  "versions": [
+    {
+      "sha256": "8a97dfe93b4463166d5f4e7b2edc7cf05863a0e67435964f682de7f07c8840ee",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function373d30@Obj373d30@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAURef373d30@@PEAVTESObjectREFR@@PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?g_format1840400@@3QBDB",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?g_21a36e0@@3PEAVSkyrimVM@@EA",
+        "?GetRealTimeUpdateInterval_9e1f40@@YA_NPEAVSkyrimVM@@_KAEAM@Z",
+        "?g_format18402f0@@3QBDB",
+        "?GetGameTimeUpdateInterval_9e2080@@YA_NPEAVSkyrimVM@@_KAEAM@Z",
+        "?g_format1840320@@3QBDB",
+        "??_7ListScriptsFunctor_374030@@6B@",
+        "?g_format1840358@@3QBDB",
+        "??_7PrintPapyrusObjectsOnAliasToConsole@@6B@",
+        "?Visit2e6a70@Ref373d30@@QEAAXAEAUIAliasFunctor@TESObjectREFRDef@@@Z",
+        "??_7PrintPapyrusObjectsOnMagicEffectToConsole@@6B@",
+        "?VisitEffects@MagicTarget373d30@@QEAAXAEAUForEachActiveEffectVisitor@1@@Z",
+        "??_7IAliasFunctor@TESObjectREFRDef@@6B@",
+        "??1IForEachScriptObjectFunctor@BSScript@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@QEAA@XZ",
+        "??1ListScriptsFunctor_374030@@UEAA@XZ",
+        "??1PrintPapyrusObjectsOnAliasToConsole@@UEAA@XZ",
+        "??1PrintPapyrusObjectsOnMagicEffectToConsole@@UEAA@XZ"
+      ]
+    }
+  ]
+}
