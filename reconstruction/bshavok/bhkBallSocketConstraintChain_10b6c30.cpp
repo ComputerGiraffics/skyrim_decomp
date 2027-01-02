@@ -12,9 +12,9 @@ void bhkBallSocketConstraintChain_10b6c30::GetBallSocketChainInfo(BallSocketChai
 {
     GetChainInfo(a_info);
 
-    const ConstraintData1092320* constraintData = data10;
+    const hkpConstraintInstance* constraint = static_cast<const hkpConstraintInstance*>(referencedObject);
     a_info->pivots._size = 0;
-    const BallSocketChainData10b6c30* chainData = static_cast<const BallSocketChainData10b6c30*>(constraintData->field18);
+    const BallSocketChainData10b6c30* chainData = static_cast<const BallSocketChainData10b6c30*>(constraint->data);
 
     hkArraySize_11192d0::SetSize(a_info->pivots, 2 * chainData->pivots._size);
     std::int32_t next = 0;

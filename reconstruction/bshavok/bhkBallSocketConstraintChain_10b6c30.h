@@ -23,9 +23,10 @@ struct BallSocketPivots
 static_assert(sizeof(BallSocketPivots) == 0x20, "BallSocketPivots size");
 
 // The chain data of the physics library, with only the array this function reads. The accepted views leave that part out.
-struct BallSocketChainData10b6c30
+class BallSocketChainData10b6c30 : public hkpConstraintData_bac890
 {
-    std::uint8_t              unk00[0x30];  // 00
+public:
+    std::uint8_t              unk18[0x18];  // 18
     hkArray<BallSocketPivots> pivots;       // 30
 };
 static_assert(offsetof(BallSocketChainData10b6c30, pivots) == 0x30, "pivots offset");
