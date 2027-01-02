@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared effects reader with an insertion result passed by reference and separate branches for each table."
+      ],
+      "still_differs": "The buffer pointer and owner use opposite saved registers, with the same code length and call sequence.",
+      "suspected_cause": "Register allocation may depend on the inlined table helper and the lifetime of the buffer.",
+      "best_similarity": 93.46,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

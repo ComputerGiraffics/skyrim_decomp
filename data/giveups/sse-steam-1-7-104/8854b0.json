@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared actor locks, a copied origin and a direction normalized after a squared distance check."
+      ],
+      "still_differs": "The heading argument loads later and the coordinate loads precede all three differences.",
+      "suspected_cause": "The original may calculate each difference while collecting the saved position.",
+      "best_similarity": 98.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the two shared BSString setters, the array accessor and a percentage helper with a stored result."
+      ],
+      "still_differs": "The first request reads use the opposite base and index order. The percentage bound also differs.",
+      "suspected_cause": "The compiler assigns the scaled array offset and the array pointer different roles.",
+      "best_similarity": 90.27,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

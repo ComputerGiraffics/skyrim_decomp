@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared handle lock, a pointer to the matching pair and a signed index into the entry array."
+      ],
+      "still_differs": "The compiler widens the index, reorders the handle slots and uses different registers for the resolved references.",
+      "suspected_cause": "The source likely uses a different indexing type or a separate helper to find the current entry.",
+      "best_similarity": 49.24,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
