@@ -1,11 +1,13 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; 2013 map names; through the included merged headers also FO4 PDB hints and sibling sources).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; 2013 map names; through the included merged headers also FO4 PDB hints and sibling sources, including momusdigital/f4_decomp@ac7151ed).
 // Code origin: declarations after CommonLibSSE-NG, reduced to what this unit uses; other names as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header bsscript/ObjectTypeInfo_1492e00.h for Variable, BSFixedString, BSTSmartPointer, BSScrapArray, ObjectTypeInfo, Stack, VirtualMachine, ErrorLogger.
 // IFuncCallQuery, IFuncCallQuery::CallType, CodeTasklet, CodeTasklet::~CodeTasklet, CodeTasklet::GetFunctionCallInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WriteQuery: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bsscript/IFuncCallQuery_14dd8f0.h
+// BSStorage: from bscore/BSStorage.h; IVMSaveLoadInterface: from bsscript/VirtualMachine_14b0e40.h; labelled there
 // Operand: GUESS(low) STANDIN
 // CodeTasklet::LoadOperand, CodeTasklet::StoreValue, CodeTasklet::Function14d4c10: GUESS(low)
-// kMember, kStatic, kGetter, kSetter, a_callType, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_target, a_source, a_value, a_operand, a_loaded, unk0C, unk10: GUESS(low)
+// a_storage, a_context, kMember, kStatic, kGetter, kSetter, a_callType, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_target, a_source, a_value, a_operand, a_loaded, unk0C, unk10: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,6 +35,9 @@ namespace BSScript
 
             virtual ~IFuncCallQuery();  // 00
             virtual bool GetFunctionCallInfo(CallType& a_callType, BSTSmartPointer<ObjectTypeInfo>& a_arg2, BSFixedString& a_arg3, Variable& a_arg4, BSScrapArray<Variable>& a_arg5) = 0;  // 01
+
+            // Writes the call that this query stands for to a save.
+            bool WriteQuery(BSStorage& a_storage, const IVMSaveLoadInterface& a_context) const;  // callee at 0x14dd8f0
 
             std::uint32_t unk0C;  // 0C
         };
