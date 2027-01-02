@@ -4,7 +4,7 @@
 // Adapted bodies: BSSpinLock::Unlock from reconstruction/bscore/BSSpinLock.h, adapted there from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); through CellReferenceTable_2ceac0.h, the bodies named there
 // TESObjectCELL, TESObjectCELL::references, TESObjectCELL::spinLock, NiNode, NiAVObject::flags, NiAVObject::AsFadeNode, BSFadeNode, BSFadeNode::unk128, BSFadeNode::unk12C, BSFadeNode::unk134, currentFade, kTopFadeNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because no merged TESObjectCELL header has the counted reference table of the included header; unk134 stands for the rest of the fade data
 // BSSpinLock, BSSpinLock::Lock, BSSpinLock::Unlock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because Lock is not noexcept in the shared bscore/BSSpinLock.h
-// TESObjectCELL::Function2bfb10, TESObjectCELL::Function2c8400, TESObjectCELL::unk000, TESObjectCELL::unk0B8, owningThread, lockCount, threadID, a_pauses, NiAVObject::Slot00 to NiAVObject::Slot04, NiAVObject::unk008, NiAVObject::unk0F8, NiNode::unk110, kCellReferenceContext: GUESS(low)
+// TESObjectCELL::Function2bfb10, TESObjectCELL::Function2c8400, TESObjectCELL::HasUndeletedReference, TESObjectCELL::unk000, TESObjectCELL::unk0B8, owningThread, lockCount, threadID, a_pauses, NiAVObject::Slot00 to NiAVObject::Slot04, NiAVObject::unk008, NiAVObject::unk0F8, NiNode::unk110, kCellReferenceContext: GUESS(low)
 // FadeInReference, PersistentReferenceUpdate, a_ref, object, visitor, context: GUESS(low) STANDIN; the visitors have no names in any source
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only its base is declared; declared again on the TESObjectREFR of the included header
 // NiAVObject::Flag: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -136,6 +136,8 @@ public:
     void Function2c8400();  // compared: 0x2c8400
 
     BSSimpleList<TESObjectREFR*>* GetDestructibleObjectList();  // compared: 0x2c1100
+
+    bool HasUndeletedReference() const;  // compared: 0x2d6b80
 
     std::uint8_t       unk000[0x90];  // 000
     CellReferenceTable references;    // 090

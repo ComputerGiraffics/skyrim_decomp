@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community declarations; Address Library names via Actor_694850.h; CrashLogger PDB names; the image's run-time type information; sibling names (f4_decomp@ac7151ed, fnv_decomp@2b07cb3e, f3_decomp@f5bac1b5); the sources the included headers name).
+// Source exposure: mixed (the pinned image listing; community declarations; Address Library names via Actor_694850.h; CrashLogger PDB names; the image's run-time type information; the 2013 symbol map; sibling names (f4_decomp@ac7151ed, fnv_decomp@2b07cb3e, f3_decomp@f5bac1b5); the sources the included headers name).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Actor::GetCharController and GetPhysicsWrapper from the merged skyrim_shared/actors/Actor_6a4a10.h; Actor::UpdateMountDismountState from Actor::Function686420 in the merged skyrim_shared/actors/Actor_686420.cpp
+// Adapted bodies: Actor::GetCharController and GetPhysicsWrapper from the merged skyrim_shared/actors/Actor_6a4a10.h; Actor::UpdateMountDismountState from Actor::Function686420 in the merged skyrim_shared/actors/Actor_686420.cpp; TESObjectREFR::AsActor from the merged skyrim_shared/refs/TESObjectREFR_6b2000.h
 // Resemblance: the origin check reports Actor::GetCharController as similar to powerof3/CommonLibSSE@654e55f src/RE/A/Actor.cpp:380 (GPL-3.0); the body here comes from the merged header named above, and nothing was adapted from that file
-// TESObjectREFR, TESBoundObject, TESObjectCELL, ExtraDataList, Actor, PlayerCharacter, TESRace, RACE_DATA, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, only what this function uses; PlayerCharacter has further base classes that are left out
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check; nothing was adapted from it; CC0-1.0)
+// TESObjectREFR, TESBoundObject, TESObjectCELL, ExtraDataList, Actor, PlayerCharacter, TESRace, RACE_DATA, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, only what the compared functions use; PlayerCharacter has further base classes that are left out
 // ActorProcess, ActorMover, BSPathingRequest, PathingRequest, PathingRequestFlyLand, bhkCharacterController, BGSSoundDescriptorForm: STANDIN EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // TESPackage, PACKAGE_DATA, PackageLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PackageTarget, PackageTarget::targType, PackageTarget::target, PackageTarget::value: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
@@ -11,13 +12,18 @@
 // Actor::IsInMidair, Actor::StopMovement_140600590: CRASHLOGGER_PDB(59818@2026.10.24); it lists the first under PlayerCharacter
 // IAnimationGraphManagerHolder::GetGraphVariableInt, a_variableName, a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetGraphVariableImpl2 there
 // Actor::PutCreatedPackage, a_package, a_tempPackage, a_createdPackage, TESObjectREFR::CreateRefHandle, Actor::currentProcess, Actor::race, Actor::boolFlags, BOOL_FLAGS, kGettingOnOffMount, TESRace::data, mountOffset, dismountOffset, mountCameraOffset, PackageLocation::locType, PackageLocation::rad, PackageLocation::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, bhkCharacterController::Unk_0E, bhkCharacterController::Unk_0F, IAnimationGraphManagerHolder::Unk_0E, a_mount, a_set, a_type, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GeneralFlag, kMustComplete, packFlags, packData, packTarg, procedureType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PACKAGE_TYPE, PACKAGE_TYPE::kDismountActor, PACKAGE_PROCEDURE_TYPE, PACKAGE_PROCEDURE_TYPE::kDismountActor: CRASHLOGGER_PDB(59818@2026.10.24)
+// GeneralFlag, kMustComplete, packFlags, packType, packData, packTarg, procedureType, Actor::IsAMount, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PACKAGE_TYPE, PACKAGE_TYPE::kMountActor, PACKAGE_TYPE::kDismountActor, PACKAGE_PROCEDURE_TYPE, PACKAGE_PROCEDURE_TYPE::kDismountActor: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESPackage::CreatePackage, PackageLocation::PackageLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/TESPackage_680db0.h and PackageLocation_496dd0.h
 // TESPackage::CopyAllFlags, ExtraDataList::data: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); CopyAllFlags as in the merged skyrim/ai/TESPackage_680db0.h
 // TESObjectREFR::angle, TESObjectREFR::location: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // bhkCharacterController::Unk_02 to Unk_0D, bhkCharacterController::GetHavokObject, GetPhysicsWrapper: GUESS(low); as in the merged skyrim_shared/actors/Actor_6a4a10.h
 // Actor::InitiateClearMountPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/refs/TESObjectREFR_69ff80.h
+// Actor::HandleFailedInteractionPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Actor::SetMountDismount, abMountDismount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/refs/TESObjectREFR_6b2000.h
+// AITargetContext, AITargetContext::pRef, AITargetContext::pQuest, PackageTarget::GetRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/BGSPackageDataRef_453db0.h and PackageTarget_4a5d10.h
+// ActorProcess::GetRunOncePackage: SYMBOLS(tesv-2013-map); as in the merged skyrim/ai/Actor.h
+// TESObjectREFR::AsActor, TESPackage::GetPackType, ObjectRefHandlePtr, kIsAMountShift, a_context, a_quest: GUESS(low)
 // Actor::CalculateMountPointClear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named in a comment there
 // Actor::GetMountedBy: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::Get3D2, kMountPointClear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -45,8 +51,10 @@
 class Actor;
 class TESBoundObject;
 class TESObjectCELL;
+class TESQuest;
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
+using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
 // The allocation context the package functions switch to; what the number stands for is unknown.
 constexpr std::uint32_t kPackageContext = 0x70;
@@ -91,6 +99,7 @@ public:
 // The types of package.
 enum class PACKAGE_TYPE : std::uint32_t
 {
+    kMountActor = 41,
     kDismountActor = 42
 };
 
@@ -116,6 +125,17 @@ public:
 };
 static_assert(sizeof(PackageLocation) == 0x18, "PackageLocation size");
 
+// Whom a target is looked up for, and the quest it belongs to.
+struct AITargetContext
+{
+    // Remembers the user and the quest.
+    AITargetContext(TESObjectREFR* a_ref, const TESQuest* a_quest) : pRef(a_ref), pQuest(a_quest) {}
+
+    TESObjectREFR*  pRef;    // 00
+    const TESQuest* pQuest;  // 08
+};
+static_assert(sizeof(AITargetContext) == 0x10, "AITargetContext size");
+
 // What a package acts on.
 class PackageTarget
 {
@@ -124,6 +144,8 @@ public:
     ~PackageTarget();                                      // callee at 0x4a5a20
     void Function4a5bd0(std::uint32_t a_newType);          // callee at 0x4a5bd0; presumably sets the target type
     void Function4a5c90(const ObjectRefHandle& a_handle);  // callee at 0x4a5c90; stores the handle of a reference target
+
+    ObjectRefHandle GetRef(const AITargetContext& a_context) const;  // callee at 0x4a5a30; finds the reference the target stands for
 
     // Makes a reference the target.
     void SetReference(TESObjectREFR* a_reference);
@@ -149,7 +171,8 @@ struct PACKAGE_DATA
     };
 
     std::uint32_t packFlags;  // 00
-    std::uint32_t unk04[2];   // 04
+    std::uint8_t  packType;   // 04
+    std::uint8_t  unk05[7];   // 05
 };
 static_assert(sizeof(PACKAGE_DATA) == 0xC, "PACKAGE_DATA size");
 
@@ -162,6 +185,9 @@ public:
     void Function497dd0(const PackageLocation* a_location);  // callee at 0x497dd0; presumably copies the location
     void Function4982d0(const PackageTarget* a_target);      // callee at 0x4982d0; presumably copies the target
     void CopyAllFlags(const TESPackage* a_other);            // callee at 0x496fb0
+
+    // What the package has the actor do; the record keeps the type in one byte.
+    PACKAGE_TYPE GetPackType() const { return static_cast<PACKAGE_TYPE>(packData.packType); }
 
     PACKAGE_DATA           packData;       // 20
     std::uint32_t          unk2C;          // 2C
@@ -210,6 +236,7 @@ public:
     bhkCharacterController* GetCharacterController_14067BDF0();                                // callee at 0x722110
     void                    Function725c00(Actor* a_mount, float a_x, float a_y, float a_z);  // callee at 0x725c00; guess: works out and keeps the place beside the mount
     const NiPoint3&         Function725be0() const;                                           // callee at 0x725be0; the place that Function725c00 keeps
+    TESPackage*             GetRunOncePackage() const;                                       // callee at 0x721f50
     void                    ComputeLastTimeProcessed();                                       // callee at 0x6e8370
     void                    Function728710();                                                 // callee at 0x728710
     void                    Function728730();                                                 // callee at 0x728730
@@ -293,6 +320,9 @@ public:
     virtual void Unk_9B(); virtual void Unk_9C(); virtual void Unk_9D(); virtual void Unk_9E(); virtual void Unk_9F(); virtual void Unk_A0();
     virtual void Unk_A1();
 
+    // The actor this reference is, or null for an object of another kind.
+    Actor* AsActor();
+
     TESBoundObject* objectReference;  // 40
     NiPoint3        angle;            // 48
     NiPoint3        location;         // 54
@@ -321,6 +351,7 @@ public:
         kMountPointClear = 1u << 2,
         kGettingOnOffMount = 1u << 3
     };
+    static constexpr std::uint32_t kIsAMountShift = 1;
     static constexpr std::uint32_t kGettingOnOffMountShift = 3;
 
     virtual void Unk_A2(); virtual void Unk_A3(); virtual void Unk_A4(); virtual void Unk_A5(); virtual void Unk_A6(); virtual void Unk_A7();
@@ -337,6 +368,8 @@ public:
     virtual void PutCreatedPackage(TESPackage* a_package, bool a_tempPackage, bool a_createdPackage);  // DF
 
     bool        Dismount();                         // compared: 0x6ac260
+    void        HandleFailedInteractionPackage();   // compared: 0x6d3ad0
+    void        SetMountDismount(bool abMountDismount);  // callee at 0x686420; UpdateMountDismountState below is its body, which Dismount has in place
     bool        IsOnMount() const;                  // callee at 0x285a30
     bool        GetMount(NiPointer<Actor>& a_mount);  // callee at 0x6d32c0
     bool        GetMountedBy(NiPointer<Actor>& a_rider);  // callee at 0x6d33d0
@@ -353,6 +386,9 @@ public:
     bhkCharacterController* GetCharController() const { return currentProcess ? currentProcess->GetCharacterController_14067BDF0() : nullptr; }
 
     ActorProcess* GetCurrentProcess() const { return currentProcess; }
+
+    // Whether the actor is one that others ride.
+    bool IsAMount() const { return ((boolFlags >> kIsAMountShift) & 1) != 0; }
 
     bool IsGettingOnOffMount() const { return ((boolFlags >> kGettingOnOffMountShift) & 1) != 0; }
 
@@ -392,6 +428,11 @@ public:
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, race) == 0x1F8, "Actor::race offset");
 static_assert(offsetof(Actor, boolFlags) == 0x204, "Actor::boolFlags offset");
+
+inline Actor* TESObjectREFR::AsActor()
+{
+    return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr;
+}
 
 class PlayerCharacter : public Actor
 {

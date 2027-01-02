@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96fe0971ba7e7fa732fa5eedca0fac44547a4cb011f2295c2c6732395bf68e9b.json",
+  "versions": [
+    {
+      "sha256": "96fe0971ba7e7fa732fa5eedca0fac44547a4cb011f2295c2c6732395bf68e9b",
+      "base": null,
+      "added": [
+        "?g_currentTime324430c@@3MA",
+        "?Set@DetectionState@@QEAAXH_N0HAEBUNiPoint3@@1@Z"
+      ]
+    }
+  ]
+}

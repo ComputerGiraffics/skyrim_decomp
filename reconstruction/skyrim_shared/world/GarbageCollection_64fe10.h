@@ -14,15 +14,16 @@
 // BSIntrusiveRefCounted::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); here in BSAnimationGraphManager
 // ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the handle value alone
 // CollectionArray_64fe10, RemoveUnordered, Shrink, kKeptRoom, kKeptHandles, NiRefObject::DecRef, value, a_capacity, a_index, a_count: GUESS(low)
-// BSSpinLock, BSTArray, BSTArrayHeapAllocator: from the included headers, labelled there
+// GarbageCollection::Lock, GarbageCollection::Unlock: GUESS(low)
+// CollectionLock_64e070, BSTArray, BSTArrayHeapAllocator: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "../../bscore/BSSpinLock.h"
 #include "../../bscore/BSTArray_ce0a20.h"
+#include "CollectionLock_64e070.h"
 
 class BSCloneReserver;
 class BSTempEffect;
@@ -145,7 +146,13 @@ struct GarbageCollection
 
     GarbageCollection();  // compared: 0x64fe10
 
-    BSSpinLock                                                       lock;            // 00
+    // Keeps other threads away from the lists.
+    void Lock() { lock.Lock(); }
+
+    // Lets other threads at the lists again.
+    void Unlock() { lock.Unlock(); }
+
+    CollectionLock_64e070                                            lock;            // 00
     CollectionArray_64fe10<BSTSmartPointer<BSAnimationGraphManager>> animations;      // 08
     CollectionArray_64fe10<TESBoundObject*>                          baseObjects;     // 20
     CollectionArray_64fe10<ObjectRefHandle>                          objectHandles;   // 38

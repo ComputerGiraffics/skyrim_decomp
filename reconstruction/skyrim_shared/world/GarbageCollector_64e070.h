@@ -9,13 +9,11 @@
 // actorNodes: from GarbageCollector.h, labelled there
 // GraphManagerPointer_64e070, NavMeshPointer_64e070, FilePointer_64e070, Attach, ptr: GUESS(low)
 // AddAnimations, AddNavMesh, AddQueuedFile, AddCloneReserver, a_animations, a_navMesh, a_file, a_reserver: GUESS(low)
-// CollectionLock_64e070: GUESS(low)
-// CollectionLock_64e070::Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSSpinLock::Lock
+// CollectionLock_64e070: from CollectionLock_64e070.h, labelled there
 // g_canRunGC_tls_0x678: GUESS(low); named as in skyrim_shared/world/GarbageCollector.h
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
-#include "../../bscore/BSSpinLock.h"
 #include "../../bscore/BSTArray_3aa130.h"
 
 #include <cstddef>
@@ -23,6 +21,7 @@
 #include <intrin.h>
 
 #include "../../unmapped/support/NiPointer.h"
+#include "CollectionLock_64e070.h"
 
 class NiAVObject;
 
@@ -99,15 +98,6 @@ struct FilePointer_64e070
     }
 
     T* ptr;  // 00
-};
-
-// The lock of the collection: a BSSpinLock whose acquire is known not to throw.
-class CollectionLock_64e070 : public BSSpinLock
-{
-public:
-    // noexcept: the memory context is live across Lock and the later array append has a cleanup state.
-    // Taking the lock only spins and yields, so it cannot throw.
-    void Lock(std::uint32_t a_pauses = 0) noexcept;  // callee at 0x1B4D80
 };
 
 // Partial view of GarbageCollection_64e070: the lock and the lists these functions add to.

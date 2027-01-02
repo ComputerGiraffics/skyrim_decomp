@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB size; sibling code through the included shared headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB size; names of the New Vegas sibling; sibling code through the included shared headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // GarbageCollector: EXE_RTTI STANDIN; partial view
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:20732 resembles Actor::IsDisabled (comparison only, not opened, nothing adapted).
@@ -16,6 +16,10 @@
 // GetLeveledNPC, HasExtraAliasInstance: CRASHLOGGER_PDB(59818@2026.10.24)
 // RemoveSavedAnimation, RemoveSavedHavokData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HasLeveledBaseTemplate: GUESS(low)
+// GetDroppedItemList, RemoveDroppedItemList, SetItemDropper: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// GetQuestObject: from skyrim_shared/actors/Actor_6959f0.h, labelled there
+// DroppedItemHandle_676610: GUESS(low) STANDIN
+// a_dropper: GUESS(low)
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // IsDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESActorBaseData::InitializeDataComponent, TESActorBaseData::ClearDataComponent, TESActorBaseData::CopyComponent, TESActorBaseData::CopyFromTemplateForms, TESActorBaseData::GetIsGhost, TESActorBaseData::GetInvulnerable, TESActorBaseData::Unk_07, TESActorBaseData::GetVoiceType, TESActorBaseData::deathItem, TESActorBaseData::voiceType, TESActorBaseData::baseTemplateForm, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -81,9 +85,20 @@ public:
     void*        presence;  // 10
 };
 
+// A handle in the list of the objects that an actor has dropped. An empty one is zero there and not the null handle.
+// The copy of BSSimpleList::IsEmpty for this list is at 0x2fa300.
+class DroppedItemHandle_676610 : public ObjectRefHandle
+{
+public:
+    DroppedItemHandle_676610() : ObjectRefHandle(nullptr) {}
+};
+
 class ExtraDataList
 {
 public:
+    BSSimpleList<DroppedItemHandle_676610>* GetDroppedItemList();  // callee at 0x166270
+    void RemoveDroppedItemList();                                  // callee at 0x1662a0
+    void SetItemDropper(TESObjectREFR* a_dropper);                 // callee at 0x166140
     TESNPC* GetLeveledNPC() const;          // callee at 0x169670
     ObjectRefHandle GetAshPileRef() const;  // callee at 0x1672a0
     void RemoveSavedAnimation();            // callee at 0x16ff80
@@ -214,9 +229,10 @@ public:
     bool Function2e3c90() const;                                     // callee at 0x2e3c90
     bool Function2f3830() const;                                     // callee at 0x2f3830
     void Function2f3980();                                           // callee at 0x2f3980
+    bool GetQuestObject();                                           // callee at 0x2e5a50, asks the extra data
     void Function3016e0(std::uint32_t a_arg1, std::uint32_t a_arg2);  // callee at 0x3016e0
 
-    TESForm* objectReference;    // 40
+    TESBoundObject* objectReference;    // 40
     std::uint8_t unk48[0x70 - 0x48];  // 48
     ExtraDataList extraList;     // 70
     std::uint8_t unk90[8];       // 90
@@ -331,7 +347,7 @@ public:
     virtual void Resurrect(bool a_resetInventory, bool a_attach3D);  // AB
 
     void Function676210();                 // compared: 0x676210
-    void Function676610();                 // callee at 0x676610
+    void Function676610();                 // compared: 0x676610
     void Function6c57f0(bool a_arg1);      // callee at 0x6c57f0
 
     std::uint8_t unk98[0xF8 - 0x98];       // 98
@@ -366,7 +382,7 @@ public:
 class GarbageCollector
 {
 public:
-    void Function64df30(TESForm* a_object);  // callee at 0x64df30
+    void Function64df30(TESBoundObject* a_object);  // callee at 0x64df30
 };
 
 class ProcessLists
