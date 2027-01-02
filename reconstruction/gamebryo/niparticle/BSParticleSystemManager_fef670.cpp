@@ -8,7 +8,7 @@
 #include "BSParticleSystemManager_fef670.h"
 
 // Takes in a particle system, at the place that the system's own index gives. Other objects, and systems without an
-// index, are left alone.
+// index, are left alone. The scene graph is locked for writing, and a_firstAvail has no say here.
 void BSParticleSystemManager::AttachChild(NiAVObject* a_child, bool a_firstAvail)
 {
     BSWriteLockGuard guard(g_sceneGraphLock332e310);
