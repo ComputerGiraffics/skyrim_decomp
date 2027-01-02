@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?UpdateEffectTransform@BSTerrainEffect@@QEAAXXZ": {
+      "rva": 4944240,
+      "size": 1035
+    },
+    "?GetCell3D@TESObjectCELL@@QEBAPEAVNiNode@@XZ": {
+      "rva": 2876256,
+      "size": null
+    },
+    "?g_noPoint20ced88@@3VNiPoint3@@B": {
+      "rva": 34401672,
+      "size": null
+    },
+    "?g_tes32303b8@@3PEAVTES@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?GetLandHeight@TES@@QEAA_NAEBVNiPoint3@@AEAM@Z": {
+      "rva": 1725392,
+      "size": null
+    },
+    "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z": {
+      "rva": 15599920,
+      "size": null
+    },
+    "?UpdateInstanceTransforms@BSTerrainEffect@@QEAAXAEAV?$BSTArray@UBoneAdjustment@@@@@Z": {
+      "rva": 4947040,
+      "size": null
+    },
+    "?Function4b7de0@BSTerrainEffect@@QEAAXXZ": {
+      "rva": 4947424,
+      "size": null
+    },
+    "?g_updateTime219e5f0@@3MA": {
+      "rva": 35251696,
+      "size": null
+    },
+    "?Activate@NiControllerSequence@@QEAA_NE_NMMPEAV1@0@Z": {
+      "rva": 16088400,
+      "size": null
+    },
+    "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ": {
+      "rva": 2877872,
+      "size": null
+    },
+    "?IsTaskPoolRequired@@YA_NXZ": {
+      "rva": 7227872,
+      "size": null
+    },
+    "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA": {
+      "rva": 52700752,
+      "size": null
+    },
+    "?Function6683f0@TaskQueueInterface@@QEAAXPEAVNiAVObject@@PEAVbhkWorld@@I@Z": {
+      "rva": 6718448,
+      "size": null
+    },
+    "?QueueNodeAttach@TaskQueueInterface@@QEAAXPEAVNiAVObject@@PEAVNiNode@@_N2@Z": {
+      "rva": 6716032,
+      "size": null
+    },
+    "??$TraverseScenegraphGeometries@USetTerrainPhysics@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUSetTerrainPhysics@@@Z": {
+      "rva": 4948800,
+      "size": null
+    },
+    "??1SetTerrainPhysics@@QEAA@XZ": {
+      "rva": 4949520,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateEffectTransform@BSTerrainEffect@@QEAAXXZ",
+        "rva": "0x4b7170",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCell3D@TESObjectCELL@@QEBAPEAVNiNode@@XZ",
+        "rva": "0x2be360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_noPoint20ced88@@3VNiPoint3@@B",
+        "rva": "0x20ced88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tes32303b8@@3PEAVTES@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLandHeight@TES@@QEAA_NAEBVNiPoint3@@AEAM@Z",
+        "rva": "0x1a53d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "rva": "0xee0930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateInstanceTransforms@BSTerrainEffect@@QEAAXAEAV?$BSTArray@UBoneAdjustment@@@@@Z",
+        "rva": "0x4b7c60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4b7de0@BSTerrainEffect@@QEAAXXZ",
+        "rva": "0x4b7de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_updateTime219e5f0@@3MA",
+        "rva": "0x219e5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Activate@NiControllerSequence@@QEAA_NE_NMMPEAV1@0@Z",
+        "rva": "0xf57d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "rva": "0x2be9b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsTaskPoolRequired@@YA_NXZ",
+        "rva": "0x6e49e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "rva": "0x3242650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6683f0@TaskQueueInterface@@QEAAXPEAVNiAVObject@@PEAVbhkWorld@@I@Z",
+        "rva": "0x6683f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueNodeAttach@TaskQueueInterface@@QEAAXPEAVNiAVObject@@PEAVNiNode@@_N2@Z",
+        "rva": "0x667a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$TraverseScenegraphGeometries@USetTerrainPhysics@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUSetTerrainPhysics@@@Z",
+        "rva": "0x4b8340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SetTerrainPhysics@@QEAA@XZ",
+        "rva": "0x4b8610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

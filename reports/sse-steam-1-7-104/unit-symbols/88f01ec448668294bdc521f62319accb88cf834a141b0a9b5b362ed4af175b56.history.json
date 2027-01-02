@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/88f01ec448668294bdc521f62319accb88cf834a141b0a9b5b362ed4af175b56.json",
+  "versions": [
+    {
+      "sha256": "88f01ec448668294bdc521f62319accb88cf834a141b0a9b5b362ed4af175b56",
+      "base": null,
+      "added": [
+        "?DrawIndexedTriList@RendererD3D11_118b5d0@@QEAAXIIIII@Z",
+        "?SetVertexShader@RendererD3D11_118b5d0@@QEAAXI@Z",
+        "?Apply@DrawStyle118b5d0@@QEAAXPEAURendererD3D11_118b5d0@@@Z",
+        "?Function11884f0@@YAXPEAURendererD3D11_118b5d0@@PEAI@Z",
+        "?UpdateConstants@RendererD3D11_118b5d0@@QEAAXXZ",
+        "?LockRange@HkpObj_118d6b0@@QEAAPEAEII@Z",
+        "memcpy",
+        "?BindVertexBuffer@HkpObj_118d6b0@@QEAAXXZ",
+        "?LockIndexRange@HkpObj_118d6b0@@QEAAPEAEII@Z",
+        "?BindIndexBuffer@HkpObj_118d6b0@@QEAAXXZ",
+        "?Draw@HkpObj_118d6b0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

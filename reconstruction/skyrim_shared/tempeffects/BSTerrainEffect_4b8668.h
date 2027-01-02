@@ -15,6 +15,8 @@
 // InitializeModel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name only, from its declaration in BSTerrainEffect_4b76f0.h
 // BSTerrainEffect::BSTerrainEffect: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // position, physicsGroup, a_path, a_bone, kInitialBoneRotation: GUESS(low)
+// BSTerrainEffect::UpdateEffectTransform, BSTerrainEffect::UpdateInstanceTransforms: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function4b7de0, a_list: GUESS(low)
 // NiPoint3, NiMatrix3, NiQuaternion, NiAVObject, BSResource::ID, SceneObjectRef, NiPointer, BSTEventSink: from the included headers, labelled there
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, Reserve, AddUninitialized, capacity, data, kNoRoom: from bscore/BSScrapArray.h, labelled there
 #pragma once
@@ -71,6 +73,9 @@ public:
     BSEventNotifyControl ProcessEvent(const PositionPlayerEvent* a_event, BSTEventSource<PositionPlayerEvent>* a_eventSource) override;
     std::uint32_t GetType() const;
     bool InitializeModel(const char* a_path);
+    void UpdateEffectTransform();                                     // callee at 0x4b7170
+    void UpdateInstanceTransforms(BSTArray<BoneAdjustment>& a_list);  // callee at 0x4b7c60
+    void Function4b7de0();                                            // callee at 0x4b7de0
 
     NiQuaternion               orientation;
     NiPoint3                   position;

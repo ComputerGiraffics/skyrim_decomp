@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c47e90a0b552b261bf25fff45d2989c18fe135fe280ecfce4003bea5cf4d4779.json",
+  "versions": [
+    {
+      "sha256": "c47e90a0b552b261bf25fff45d2989c18fe135fe280ecfce4003bea5cf4d4779",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateEffectTransform@BSTerrainEffect@@QEAAXXZ",
+        "?GetCell3D@TESObjectCELL@@QEBAPEAVNiNode@@XZ",
+        "?g_noPoint20ced88@@3VNiPoint3@@B",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?GetLandHeight@TES@@QEAA_NAEBVNiPoint3@@AEAM@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "?UpdateInstanceTransforms@BSTerrainEffect@@QEAAXAEAV?$BSTArray@UBoneAdjustment@@@@@Z",
+        "?Function4b7de0@BSTerrainEffect@@QEAAXXZ",
+        "?g_updateTime219e5f0@@3MA",
+        "?Activate@NiControllerSequence@@QEAA_NE_NMMPEAV1@0@Z",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?IsTaskPoolRequired@@YA_NXZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?Function6683f0@TaskQueueInterface@@QEAAXPEAVNiAVObject@@PEAVbhkWorld@@I@Z",
+        "?QueueNodeAttach@TaskQueueInterface@@QEAAXPEAVNiAVObject@@PEAVNiNode@@_N2@Z",
+        "??$TraverseScenegraphGeometries@USetTerrainPhysics@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUSetTerrainPhysics@@@Z",
+        "??1SetTerrainPhysics@@QEAA@XZ"
+      ]
+    }
+  ]
+}

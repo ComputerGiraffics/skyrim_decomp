@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/674e9bac9bbab49e6bfdf8bcc3f598fbea17803080ae6a56e03265be861d5198.json",
+  "versions": [
+    {
+      "sha256": "674e9bac9bbab49e6bfdf8bcc3f598fbea17803080ae6a56e03265be861d5198",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BShkbAnimationGraph@@UEAA@XZ",
+        "??_7BShkbAnimationGraph@@6B@",
+        "??0hkbContext@@QEAA@PEAVhkbCharacter@@PEAX11@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?sub_1409C7AF0@hkMemoryAllocator@@QEAAXPEAX@Z",
+        "?KillNonTransControllers@BShkbAnimationGraph@@QEAAXXZ",
+        "?RemoveReference@hkReferencedObject@@QEBAXXZ",
+        "?unk@Global32045f0@@2PEAXEA",
+        "?Functionbc8620@Queuebeb180@@QEAAXPEAVEntrybeb180@@H@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Free@?$BSTSmallArrayHeapAllocator@$0BI@@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$HavokSmallArray@V?$hkRefPtr@VhkReferencedObject@@@@$00@@QEAA@XZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1hkbCharacter@@QEAA@XZ",
+        "??1?$BSTEventSource@UBSAnimationGraphEvent@@@@QEAA@XZ",
+        "??1?$BSTEventSource@UBSTransformDeltaEvent@@@@QEAA@XZ",
+        "??_7BSIRagdollDriver@@6B@"
+      ]
+    }
+  ]
+}

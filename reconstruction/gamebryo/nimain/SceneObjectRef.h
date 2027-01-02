@@ -2,7 +2,7 @@
 // Code origin: NiPointer_2fbd10.h supplies the copy constructor. The release follows bhkRefObject in bshavok/bhkRigidBody.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ReleaseSceneObject follows bhkRefObject in bshavok/bhkRigidBody.h.
-// SceneObjectRef, a_object, count, ReleaseSceneObject: STANDIN GUESS(low)
+// SceneObjectRef, SceneObjectRef::operator=, a_object, count, ReleaseSceneObject: STANDIN GUESS(low)
 // NiPointer_2fbd10, get, NiRefObject, _refCount, DeleteThis: from the included headers, labelled there
 #pragma once
 
@@ -40,6 +40,13 @@ public:
     SceneObjectRef(const SceneObjectRef&) = default;
 
     SceneObjectRef& operator=(const SceneObjectRef&) = delete;
+
+    // Hold another object, where the full object type is known.
+    SceneObjectRef& operator=(T* a_object)
+    {
+        this->Reset(a_object);
+        return *this;
+    }
 
     // Return the object without taking a reference.
     T* get() const { return static_cast<T*>(NiPointer_2fbd10<NiRefObject>::get()); }

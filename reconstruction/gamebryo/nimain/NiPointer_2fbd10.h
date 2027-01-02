@@ -2,9 +2,9 @@
 // Code origin: moved here from bsscript/ScriptEventSourceHolder_2fbd10.h, so that other units can use it; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140430000_7_f4.cpp:65
-// Adapted bodies: NiPointer_2fbd10::NiPointer_2fbd10, NiPointer_2fbd10::Attach and NiPointer_2fbd10::~NiPointer_2fbd10, after ObjectRef in the sibling file cited above (CC0-1.0)
+// Adapted bodies: NiPointer_2fbd10::NiPointer_2fbd10, NiPointer_2fbd10::Attach and NiPointer_2fbd10::~NiPointer_2fbd10, after ObjectRef in the sibling file cited above (CC0-1.0).
 // NiPointer_2fbd10: STANDIN GUESS(low); NiPointer in the community header
-// NiPointer_2fbd10::ptr, NiPointer_2fbd10::Attach, NiPointer_2fbd10::get, a_rhs, a_object: GUESS(low)
+// NiPointer_2fbd10::ptr, NiPointer_2fbd10::Attach, NiPointer_2fbd10::get, NiPointer_2fbd10::Reset, old, a_rhs, a_object: GUESS(low)
 #pragma once
 
 // A counted pointer that takes its reference before it stores the pointer, as the sibling source does. The NiPointer of
@@ -24,6 +24,18 @@ public:
     }
 
     T* get() const { return ptr; }
+
+    // Holds another object and gives the old one's reference back.
+    void Reset(T* a_object)
+    {
+        if (ptr != a_object) {
+            T* const old = ptr;
+            Attach(a_object);
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+    }
 
 private:
     void Attach(T* a_object)

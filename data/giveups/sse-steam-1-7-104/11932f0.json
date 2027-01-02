@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11932f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "members set in the body and in the initialiser list",
+        "flag expressions",
+        "memset for the information struct"
+      ],
+      "still_differs": "two constants stay in registers over a virtual call in the original; the order of some member stores",
+      "suspected_cause": "inline constructors of the members",
+      "best_similarity": 79.58,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

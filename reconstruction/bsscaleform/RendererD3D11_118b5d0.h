@@ -3,24 +3,25 @@
 // SPDX-License-Identifier: CC0-1.0
 // RendererD3D11_118b5d0: GUESS(low) STANDIN; the renderer that RendererD3D11 in unmapped/support/TextureD3D11YUV_11892a0.h and RendererState_1188340 show in part
 // DrawLineStrip: GUESS(low); the slot, the arguments and the kind of drawing are those of that function of GRenderer, which bsscaleform/BSScaleformRenderer_117bc50.h declares
-// LineStyle118b5d0, Apply, Function11884f0, enabled, inputLayout, vertexShader, inputLayouts, vertexShaders, constantBuffer, constants, context, unk51C, unk618, lineCount, drawCount, vertices, lineStyle: GUESS(low)
-// kLayout_1, kShader_1, kShader_7, kLineStrip, kind, a_firstVertex, a_lineCount, a_renderer, a_state: GUESS(low)
+// DrawStyle118b5d0, DrawIndexedTriList, SetVertexShader, UpdateConstants, triangleCount, fillStyle, a_baseVertexIndex, a_minVertexIndex, a_numVertices, a_startIndex, a_triangleCount, a_shader: GUESS(low)
+// Apply, Function11884f0, enabled, inputLayout, vertexShader, inputLayouts, vertexShaders, constantBuffer, constants, context, unk51C, unk618, lineCount, drawCount, vertices, lineStyle: GUESS(low)
+// kLayout_1, kLayout_3, kLayout_4, kShader_1, kShader_3, kShader_4, kShader_5, kShader_7, kLineStrip, a_firstVertex, a_lineCount, a_renderer, a_state: GUESS(low)
 // HkpObj_118d6b0, DeviceContext_118d6b0: from bshavok/HkpObj_118d6b0.h, labelled there
+// FillStyle_1188040, mode, subMode: from unmapped/support/FreeFunction_1188040.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bshavok/HkpObj_118d6b0.h"
+#include "unmapped/support/FreeFunction_1188040.h"
 
 struct RendererD3D11_118b5d0;
 
-// How lines are drawn. guess: nothing is known but that it is handed to the function below.
-struct LineStyle118b5d0
+// How lines or triangles are drawn: the fill style of the merged 0x1188040, which takes the style and the renderer.
+struct DrawStyle118b5d0 : public FillStyle_1188040
 {
     void Apply(RendererD3D11_118b5d0* a_renderer);  // callee at 0x1188040
-
-    std::int32_t kind;  // 00
 };
 
 // The renderer of the movies, on a Direct3D 11 device.
@@ -28,17 +29,28 @@ struct RendererD3D11_118b5d0
 {
     enum InputLayout : std::uint32_t
     {
-        kLayout_1 = 1
+        kLayout_1 = 1,
+        kLayout_3 = 3,
+        kLayout_4 = 4
     };
 
     enum VertexShader : std::uint32_t
     {
         kShader_1 = 1,
+        kShader_3 = 3,
+        kShader_4 = 4,
+        kShader_5 = 5,
         kShader_7 = 7
     };
 
     // Draws a_lineCount lines, each from the end of the one before, through the vertices from a_firstVertex on.
     void DrawLineStrip(std::uint32_t a_firstVertex, std::uint32_t a_lineCount);  // compared: 0x118b5d0; a virtual table names it
+
+    // Draws indexed triangles from the buffers that were set.
+    void DrawIndexedTriList(std::uint32_t a_baseVertexIndex, std::uint32_t a_minVertexIndex, std::uint32_t a_numVertices,
+        std::uint32_t a_startIndex, std::uint32_t a_triangleCount);  // compared: 0x118b320
+    void SetVertexShader(std::uint32_t a_shader);                    // callee at 0x1190100
+    void UpdateConstants();                                          // callee at 0x118ffc0
 
     std::uint8_t           unk000[0xC0];      // 000
     bool                   enabled;           // 0C0
@@ -57,13 +69,15 @@ struct RendererD3D11_118b5d0
     std::uint32_t          unk51C;            // 51C
     std::uint8_t           unk520[0xF8];      // 520
     void*                  unk618;            // 618, guess: a matrix that the program sets for all it draws; may be missing
-    std::uint8_t           unk620[0x4C];      // 620
+    std::uint8_t           unk620[0x48];      // 620
+    std::uint32_t          triangleCount;     // 668, how many triangles were drawn
     std::uint32_t          lineCount;         // 66C, how many lines were drawn
     std::uint32_t          drawCount;         // 670, how many times lines or triangles were drawn
     std::uint8_t           unk674[0x14];      // 674
     HkpObj_118d6b0         vertices;          // 688
-    std::uint8_t           unk700[0x158];     // 700
-    LineStyle118b5d0       lineStyle;         // 858
+    std::uint8_t           unk718[0xC0];      // 718
+    DrawStyle118b5d0       fillStyle;         // 7D8
+    DrawStyle118b5d0       lineStyle;         // 858
 };
 static_assert(offsetof(RendererD3D11_118b5d0, vertexShaders) == 0x148, "RendererD3D11_118b5d0::vertexShaders offset");
 static_assert(offsetof(RendererD3D11_118b5d0, context) == 0x498, "RendererD3D11_118b5d0::context offset");

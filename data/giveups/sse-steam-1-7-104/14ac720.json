@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14ac720",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "complete draft with own views of the holder and the table"
+      ],
+      "still_differs": "the original advances a position of user flags that nothing reads; the reference to the text table is kept in memory",
+      "suspected_cause": "an iterator over the variables that carries the position",
+      "best_similarity": 22.18,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

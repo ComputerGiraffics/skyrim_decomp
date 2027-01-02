@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d4dc0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one first draft"
+      ],
+      "still_differs": "the asynchronous branch and the upload of the texture are not drafted",
+      "suspected_cause": "layout of the task",
+      "best_similarity": 2.86,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

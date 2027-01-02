@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15e0610",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the handler classes of FreeFunction_15c0050.h"
+      ],
+      "still_differs": "ours expands the release of the shared pointer that the original calls",
+      "suspected_cause": "more users of the release in the original file",
+      "best_similarity": 21.83,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

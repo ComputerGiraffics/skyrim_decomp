@@ -12,6 +12,9 @@ struct Face_11ee8a0;
 // The faces that share a corner.
 struct FaceList_11ee8a0
 {
+    // One face; the index is not checked.
+    Face_11ee8a0* operator[](std::uint32_t a_index) const { return data[a_index]; }
+
     std::uint64_t  unk00;  // 00
     Face_11ee8a0** data;   // 08
     std::uint64_t  unk10;  // 10

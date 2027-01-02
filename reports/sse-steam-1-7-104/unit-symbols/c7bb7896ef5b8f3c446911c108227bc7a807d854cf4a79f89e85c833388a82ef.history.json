@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7bb7896ef5b8f3c446911c108227bc7a807d854cf4a79f89e85c833388a82ef.json",
+  "versions": [
+    {
+      "sha256": "c7bb7896ef5b8f3c446911c108227bc7a807d854cf4a79f89e85c833388a82ef",
+      "base": null,
+      "added": [
+        "?DrawLineStrip@RendererD3D11_118b5d0@@QEAAXII@Z",
+        "?Function11884f0@@YAXPEAURendererD3D11_118b5d0@@PEAI@Z",
+        "?LockRange@HkpObj_118d6b0@@QEAAPEAEII@Z",
+        "memcpy",
+        "?Apply@DrawStyle118b5d0@@QEAAXPEAURendererD3D11_118b5d0@@@Z"
+      ]
+    }
+  ]
+}
