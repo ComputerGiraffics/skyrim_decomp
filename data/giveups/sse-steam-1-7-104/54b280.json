@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x54b280",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "bit test helper",
+        "draft without the member address test"
+      ],
+      "still_differs": "the match needs the address of a member tested for null, which ruling #7206 refuses",
+      "suspected_cause": "a getter that returns the address of a member",
+      "best_similarity": 83.18,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

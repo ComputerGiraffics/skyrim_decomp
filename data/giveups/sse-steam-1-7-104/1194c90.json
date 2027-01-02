@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1194c90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the layout of the merged sister",
+        "ternary and maximum helpers, mask variables, align helpers",
+        "several recipes"
+      ],
+      "still_differs": "the order of the saved registers and the form of the page mask",
+      "suspected_cause": "another alignment helper",
+      "best_similarity": 90.9,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

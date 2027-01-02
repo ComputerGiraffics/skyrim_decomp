@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15be800",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "operator[], emplace, insert, moved key",
+        "constructor from a text of its own class",
+        "early return and conditional forms"
+      ],
+      "still_differs": "the node builder and the insert are called with fewer arguments than ours sets",
+      "suspected_cause": "the original was built with knowledge of the callees across files",
+      "best_similarity": 67.74,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

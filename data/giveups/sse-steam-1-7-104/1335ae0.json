@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1335ae0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "complete draft on the types of the merged 0x1335e10",
+        "two forms of Add"
+      ],
+      "still_differs": "the resize at 0x1334750 gets the address of the list as a third argument",
+      "suspected_cause": "another version of the resize with a functor that holds the list",
+      "best_similarity": 76.81,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

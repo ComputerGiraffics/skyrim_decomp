@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1295aa0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "destructor of the third argument visible and declared only",
+        "unique_ptr reset",
+        "operator delete in the class"
+      ],
+      "still_differs": "the deleting destructor at 0x1294680 is called in the original and taken apart in ours",
+      "suspected_cause": "0x12945f0 and 0x1295360 call it too and may come from the same file",
+      "best_similarity": 68.06,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

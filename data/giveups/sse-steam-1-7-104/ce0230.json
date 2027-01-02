@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xce0230",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "helpers as plain, inline and static inline functions, templates and members",
+        "root by pointer and through the tree"
+      ],
+      "still_differs": "one rotation of each repair helper stays out of line in ours",
+      "suspected_cause": "inline budget of the repair helpers",
+      "best_similarity": 8.92,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

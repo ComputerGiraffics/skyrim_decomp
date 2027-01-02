@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f8ca0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the area rectangle before and after the allocation",
+        "additive declarations in UI_Text2.h"
+      ],
+      "still_differs": "the four edges stay in registers over the allocation in the original",
+      "suspected_cause": "the rectangle is taken apart by an inline helper",
+      "best_similarity": 24.74,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

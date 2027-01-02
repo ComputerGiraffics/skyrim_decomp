@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1563d10",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "while, for and do loops",
+        "lookup that returns a flag or a pointer",
+        "key by value and by reference"
+      ],
+      "still_differs": "the failed second lookup does not go straight to the block that makes the material",
+      "suspected_cause": "lookup and creation share one inline function",
+      "best_similarity": 63.24,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

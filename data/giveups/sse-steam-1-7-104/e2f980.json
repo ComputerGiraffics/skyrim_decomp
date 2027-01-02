@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe2f980",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "helpers for the area",
+        "scale as a member",
+        "another matrix type",
+        "loops over rows and over values"
+      ],
+      "still_differs": "the size of the frame and the place of the projected corners; the order of the sum of the area",
+      "suspected_cause": "scopes of the locals",
+      "best_similarity": 36.22,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
