@@ -73,7 +73,7 @@
 // SetEulerAnglesXYZ, ToEulerAnglesXYZ: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::NiPoint3, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NiPoint3 constructors and their parameters
 // a_x, a_y, a_z: GUESS(low); the parameters of the two NiMatrix3 methods
-// NiNode::children, NiNode::childrenSize, NiNode::unk110, NiNode::unk120: GUESS(low)
+// NiNode::children, NiNode::childrenSize, NiNode::childrenUsed, NiNode::unk110, NiNode::unk120: GUESS(low)
 // NiNode::NiNode (NG declares it as NiNode::Ctor), a_arrBufLen: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -327,6 +327,7 @@ public:
     NiAVObject**  children;      // 118
     std::uint16_t unk120;        // 120
     std::uint16_t childrenSize;  // 122
+    std::uint16_t childrenUsed;  // 124
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 
