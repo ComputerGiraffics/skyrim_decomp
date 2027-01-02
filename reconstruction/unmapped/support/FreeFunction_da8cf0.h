@@ -146,6 +146,12 @@ struct Size_da8cf0
 
 struct Rect_da8cf0
 {
+    // Start with an empty rectangle at the origin, as in GRectF.
+    Rect_da8cf0()
+    {
+        SetRect(0.0, 0.0, 0.0, 0.0);
+    }
+
     void SetRect(double a_left, double a_top, double a_right, double a_bottom)
     {
         left = a_left;
