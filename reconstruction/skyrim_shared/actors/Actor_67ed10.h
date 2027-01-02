@@ -182,7 +182,7 @@ public:
     void RemoveFaction(std::uint32_t a_index);
 
     void Function1dc190(FactionRankArray& a_base, FactionRankArray& a_changes);  // compared: 0x1dc190
-    void Function1dc3e0(FactionRankArray& a_base);                               // callee at 0x1dc3e0
+    void Function1dc3e0(FactionRankArray& a_base);                               // compared: 0x1dc3e0
     void Release();                                                              // callee at 0xce2900
 
     // Return the first faction or the empty iterator.
