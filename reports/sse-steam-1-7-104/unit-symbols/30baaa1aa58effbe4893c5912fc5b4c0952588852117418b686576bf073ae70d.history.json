@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/30baaa1aa58effbe4893c5912fc5b4c0952588852117418b686576bf073ae70d.json",
+  "versions": [
+    {
+      "sha256": "30baaa1aa58effbe4893c5912fc5b4c0952588852117418b686576bf073ae70d",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?ReleasePackage@ActorPackage@@QEAAXPEAVPackageEventReceiver6e0e60@@PEAUPackageEvent6e0210@@@Z",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A",
+        "?GetIsCreated@TESPackage@@QEBA_NXZ",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

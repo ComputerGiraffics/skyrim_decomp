@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cf20d617e4c157e7cf3010f7f19de58ed3833f1009f04b272390ad7b48d660f5.json",
+  "versions": [
+    {
+      "sha256": "cf20d617e4c157e7cf3010f7f19de58ed3833f1009f04b272390ad7b48d660f5",
+      "base": null,
+      "added": [
+        "?OnChange@GImageInfo@@UEAAXPEAVGRenderer@@W4EventType@ChangeHandler@GTexture@@@Z"
+      ]
+    }
+  ]
+}

@@ -112,6 +112,8 @@ public:
     GImageInfo(GTexture* a_texture, std::uint32_t a_targetWidth, std::uint32_t a_targetHeight);                   // compared: 0xe6c1a0
     GImageInfo(GImage* a_image, std::uint32_t a_targetWidth, std::uint32_t a_targetHeight, bool a_releaseImage);  // callee at 0xe6c0e0
 
+    void OnChange(GRenderer* a_renderer, EventType a_changeType) override;  // 01 of the second base, compared: 0xe6caa0
+
     GPtr<GImage>  image;         // 28
     std::uint32_t targetWidth;   // 30
     std::uint32_t targetHeight;  // 34

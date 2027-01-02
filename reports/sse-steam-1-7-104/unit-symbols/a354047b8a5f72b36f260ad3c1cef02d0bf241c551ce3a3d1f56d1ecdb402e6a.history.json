@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a354047b8a5f72b36f260ad3c1cef02d0bf241c551ce3a3d1f56d1ecdb402e6a.json",
+  "versions": [
+    {
+      "sha256": "a354047b8a5f72b36f260ad3c1cef02d0bf241c551ce3a3d1f56d1ecdb402e6a",
+      "base": null,
+      "added": [
+        "??$TraverseScenegraphObjects@USetGravityFactorVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUSetGravityFactorVisitor@@@Z",
+        "?NiRTTI_bhkCollisionObject@@3UNiRTTILink@@B",
+        "?NiRTTI_bhkRigidBody@@3UNiRTTILink@@B"
+      ]
+    }
+  ]
+}

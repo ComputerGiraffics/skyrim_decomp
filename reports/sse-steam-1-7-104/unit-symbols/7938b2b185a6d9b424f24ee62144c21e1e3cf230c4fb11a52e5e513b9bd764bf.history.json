@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7938b2b185a6d9b424f24ee62144c21e1e3cf230c4fb11a52e5e513b9bd764bf.json",
+  "versions": [
+    {
+      "sha256": "7938b2b185a6d9b424f24ee62144c21e1e3cf230c4fb11a52e5e513b9bd764bf",
+      "base": null,
+      "added": [
+        "?ShouldAvoid@MovementActorAvoidanceParameters@@QEBA_NII@Z",
+        "?g_avoidanceManager324f0a8@@3PEAVIMovementAvoidanceManager@@EA",
+        "??$Find@I$01@@YAHAEBV?$BSTSmallArray@I$01@@AEBI@Z"
+      ]
+    }
+  ]
+}
