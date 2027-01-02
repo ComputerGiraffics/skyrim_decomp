@@ -10,7 +10,7 @@
 class Obj3e2ba0
 {
 public:
-    std::uint8_t Function3e2ba0() const;
+    bool Function3e2ba0() const;
 
     std::uint8_t unk00;  // 00
 };

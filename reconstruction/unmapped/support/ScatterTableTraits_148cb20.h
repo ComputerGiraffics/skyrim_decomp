@@ -1,10 +1,10 @@
-// Source exposure: mixed (compared functions from the pinned image; CrashLogger PDB names; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Source exposure: mixed (compared functions from the pinned image; CrashLogger PDB names; through BSTScatterTable.h, sibling game-code names (fo4-private@1b765c70), sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in BSTScatterTable.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScatterTableTraits_148cb20, Key_148cb20, text, SimpleValue::type, SimpleValue::unk02, SimpleValue::value, SimpleValue::elements, SimpleValue::ElementValue, objectHandles, texts, elementValues, handle, number, real, flag: GUESS(low); stand-ins, the original key type is not known
 // BSScript::BoundScript::SimpleValue: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; it names functions of the class, not the two copy functions here
-// KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
-// SimpleValue::Type, kString, kObjectArray, kStringArray, kLastArray, AllocateElements1497af0, GetType, IsArray, GetElementCount, GetText, a_count: GUESS(low)
+// KeyType, ValueType, EntryType, HashPolicy, StorageType: from bscore/BSTScatterTable.h, labelled there
+// SimpleValue::Type, kString, kObjectArray, kStringArray, kLastArray, AllocateElements1497af0, GetType, IsArray, GetElementCount, GetText, GetObjectHandle, GetNumber, GetReal, GetFlag, ElementValue::operator==, a_count, a_other: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1426fe2a0.cpp:54 resembles SimpleValue::~SimpleValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SimpleValue::~SimpleValue, SimpleValue::Clear, SimpleValue::numbers, SimpleValue::reals, SimpleValue::SetObjectHandle, SimpleValue::SetText, SimpleValue::SetNumber, SimpleValue::SetReal, SimpleValue::SetFlag, kObjectHandle, kNumber, kReal, kFlag, kIntArray, kFloatArray, kBoolArray, a_handle, a_text, a_number, a_real, a_flag: GUESS(low)
 #pragma once
@@ -61,7 +61,10 @@ namespace BSScript
             // One element of an array of plain values; the type of the array tells which member is in use.
             union ElementValue
             {
-                std::uint64_t handle;
+                // Copying an element copies the whole slot, and two elements are equal when their whole slots agree.
+                bool operator==(const ElementValue& a_other) const { return handle == a_other.handle; }
+
+                std::uint64_t handle;  // takes up the whole slot
                 std::int32_t  number;
                 float         real;
                 bool          flag;
@@ -77,8 +80,11 @@ namespace BSScript
             // Makes room for a_count elements and stores the count.
             void AllocateElements1497af0(std::uint32_t a_count);  // callee at 0x1497af0
 
+            // Returns the value type without the other half of the type word.
             std::uint32_t GetType() const { return type; }
+            // Tests whether this type stores an array.
             bool          IsArray() const { return GetType() >= kObjectArray && GetType() <= kLastArray; }
+            // Returns zero for a scalar or the number of elements for an array.
             std::uint32_t GetElementCount() const
             {
                 std::uint32_t count = 0;
@@ -91,6 +97,12 @@ namespace BSScript
             // The value as a pooled string.
             const BSFixedString& GetText() const { return reinterpret_cast<const BSFixedString&>(value); }
             BSFixedString& GetText() { return reinterpret_cast<BSFixedString&>(value); }
+
+            // The value as what the matching function below has stored.
+            std::uint64_t GetObjectHandle() const { return value; }
+            std::int32_t  GetNumber() const { return reinterpret_cast<const std::int32_t&>(value); }
+            float         GetReal() const { return reinterpret_cast<const float&>(value); }
+            bool          GetFlag() const { return reinterpret_cast<const bool&>(value); }
 
             // Replaces the stored value with an object handle.
             void SetObjectHandle(std::uint64_t a_handle)
