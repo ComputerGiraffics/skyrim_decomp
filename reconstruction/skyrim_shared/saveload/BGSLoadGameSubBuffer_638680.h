@@ -3,7 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d077f0.cpp:135
 // Adapted bodies: BSFree, BGSSaveLoadBuffer::Free, BGSSaveLoadScrapBuffer::BGSSaveLoadScrapBuffer, BGSSaveLoadScrapBuffer::AllocateBuffer, BGSSaveLoadScrapBuffer::CopyFrom, DataPtr::operator[], from the cited file (CC0-1.0)
-// BSFree, BGSSaveLoadBuffer::Free, BGSSaveLoadScrapBuffer, AllocateBuffer, CopyFrom, SetBuffer, DataPtr, CreateLoadFormData, LoadVariableSizedValueFromBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_c_f4.cpp:11
+// Adapted bodies: BGSSaveLoadBuffer::BGSSaveLoadBuffer, BGSSaveLoadBuffer::AllocateBuffer, BGSSaveLoadBuffer::CopyFrom, from the second cited file (CC0-1.0); BGSSaveLoadScrapBuffer::Free, BGSSaveLoadScrapBuffer::EnsureCapacity, from the merged skyrim_shared/saveload/BGSLoadGameBuffer_637a10.h
+// EnsureCapacity: GUESS(low); as in that merged header
+// Original bodies: BGSLoadGameBuffer::CopyBuffer, BGSSaveLoadScrapBuffer::ReplaceWith; the second cited file only declares CopyBuffer (line 113)
+// BGSSaveLoadScrapBuffer::Free, BGSSaveLoadScrapBuffer::ReplaceWith: GUESS(low)
+// BSFree, BGSSaveLoadBuffer::Free, BGSSaveLoadScrapBuffer, AllocateBuffer, CopyFrom, CopyBuffer, SetBuffer, DataPtr, CreateLoadFormData, LoadVariableSizedValueFromBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, BGSLoadGameSubBuffer, BGSSaveLoadBuffer, BGSSaveLoadBuffer::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer, BGSLoadFormBuffer, BGSLoadFormData, GetVersion, formID, uncompressedSize, form, changeFlags, oldChangeFlags, flags, version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameSubBuffer::buffer, BGSLoadFormData::size, bufferPosition: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -14,6 +19,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "bscore/MemoryContextScope.h"
 #include "bscore/ThreadScrapBlock_3280e0.h"
@@ -39,6 +45,26 @@ inline void BSFree(void* a_block) noexcept
 class BGSSaveLoadBuffer
 {
 public:
+    // Starts without bytes.
+    BGSSaveLoadBuffer() : buffer(nullptr) {}
+
+    // Points to the given bytes.
+    BGSSaveLoadBuffer(std::uint8_t* a_buffer) : buffer(a_buffer) {}
+
+    // Takes room for a number of bytes from the general heap.
+    void AllocateBuffer(std::uint32_t a_size)
+    {
+        MemoryContextScope scope(kSaveLoadContext);
+        buffer = static_cast<std::uint8_t*>(MemoryManager::Instance().Allocate(a_size, 0, false));
+    }
+
+    // Takes room for a number of bytes and fills it with a copy.
+    void CopyFrom(const std::uint8_t* a_source, std::uint32_t a_size)
+    {
+        AllocateBuffer(a_size);
+        memcpy_s(buffer, a_size, a_source, a_size);
+    }
+
     // Gives the bytes back.
     void Free()
     {
@@ -67,6 +93,37 @@ public:
         }
     }
 
+    // Gives the bytes back, if there are any.
+    void Free()
+    {
+        if (buffer) {
+            scrapHeap->Deallocate(buffer);
+            buffer = nullptr;
+            scrapHeap = nullptr;
+            size = 0;
+        }
+    }
+
+    // Makes sure that a number of bytes fits; a block that is large enough stays. The number is above zero where a new block is
+    // taken, so the test for zero in AllocateBuffer is not needed here.
+    void EnsureCapacity(std::uint32_t a_size)
+    {
+        if (size < a_size) {
+            Free();
+            size = a_size;
+            MemoryContextScope scope(kSaveLoadContext);
+            scrapHeap = GetThreadScrapHeap(&MemoryManager::Instance(), 0);
+            buffer = static_cast<std::uint8_t*>(scrapHeap->Allocate(a_size, 8));
+        }
+    }
+
+    // Replaces the held bytes with a copy of others; unlike CopyFrom it reuses a block that is large enough.
+    void ReplaceWith(const std::uint8_t* a_source, std::uint32_t a_size)
+    {
+        EnsureCapacity(a_size);
+        memcpy_s(buffer, a_size, a_source, a_size);
+    }
+
     // Takes room for a number of bytes and fills it with a copy.
     void CopyFrom(const std::uint8_t* a_source, std::size_t a_size)
     {
@@ -84,10 +141,19 @@ static_assert(sizeof(BGSSaveLoadScrapBuffer) == 0x18, "BGSSaveLoadScrapBuffer si
 class BGSLoadGameBuffer
 {
 public:
-    virtual ~BGSLoadGameBuffer();       // 00
+    BGSLoadGameBuffer();                // callee at 0x637820
+    virtual ~BGSLoadGameBuffer();       // 00, callee at 0x637850
     virtual std::uint8_t GetVersion();  // 01
 
     void SetBuffer(const BGSSaveLoadScrapBuffer& a_buffer, std::uint32_t a_size, std::uint32_t a_position);  // callee at 0x6379f0
+
+    // Reads from a copy of the given bytes.
+    void CopyBuffer(const std::uint8_t* a_source, std::uint32_t a_size)
+    {
+        buffer.ReplaceWith(a_source, a_size);
+        bufferSize = a_size;
+        bufferPosition = 0;
+    }
 
     BGSSaveLoadScrapBuffer buffer;          // 08
     std::uint32_t          bufferSize;      // 20
