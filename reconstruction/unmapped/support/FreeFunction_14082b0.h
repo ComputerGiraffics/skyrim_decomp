@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: EncodedText14082b0::Resize and EncodedText14082b0::Data, from ResizeText and TextData in reconstruction/unmapped/support/FreeFunction_14078b0.cpp
 // WriteBytes14082b0, JsonContent14082b0, lists, a_other, BytesNode14082b0, Slot00, kind, bytes, InlineBytes14082b0, block, count, local, Data, EncodedText14082b0, Resize, kInlineCapacity, a_length, oldSize, a_node: GUESS(low) STANDIN; the original owners are unknown
-// EncodeBase64_13da400, a_data, a_out, a_size, a_breakLines: GUESS(low)
+// EncodeBase64_13da400: from FreeFunction_13da400.h, labelled there
 // Alloc_1268070: GUESS(low) STANDIN; from FreeFunction_1268070.h
 // FixedVector1281c90: CRASHLOGGER_PDB(59818@2026.10.24); from FixedVector1281c90.h, labelled there
 // TextBuffer1407990, CheckedCopy1408590: from the included headers, labelled there
@@ -19,11 +19,9 @@
 #include "FixedString_1349f30.h"
 #include "FixedVector1281c90.h"
 #include "FreeFunction_1268070.h"
+#include "FreeFunction_13da400.h"
 #include "FreeFunction_13da690.h"
 #include "TextBuffer1407990.h"
-
-// Writes the base64 form of a_size bytes to a_out and returns its length; a_breakLines asks for line breaks.
-std::size_t EncodeBase64_13da400(const void* a_data, char* a_out, std::size_t a_size, std::int32_t a_breakLines);  // callee at 0x13da400
 
 // A value written out as JSON text. Declared again because the merged views of it, JsonContent14597d0 and WebRequestResult among them,
 // cannot replace their text with a plain one; SetValue of the merged TextBuffer1407990 does that.

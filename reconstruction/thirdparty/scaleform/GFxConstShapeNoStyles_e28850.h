@@ -6,7 +6,7 @@
 // PathIteratore28850, PathIteratore28850::PathIteratore28850, PathIteratore28850::~PathIteratore28850, PathIteratore28850::Next, edges, item: GUESS(low) STANDIN; the class is not identified, its virtual table is at 0x1a3eb78
 // GetStylese28850, a_reader, a_styles, a_shape, a_item, a_x, a_y: GUESS(low)
 // GFxConstShapeNoStyles, GRefCountImplCore, ShapeReadere24b00, kStateEnd, kStateNewPath, kInTwips: from the included headers, labelled there
-// Adapted bodies: PathIteratore28850::PathIteratore28850 from Iterator_e289d0 of the merged unmapped/support/Shape_e289d0.h (MIT); PathEdgese28850::PathEdgese28850 from SubIter_e28460 of the merged unmapped/support/FreeFunction_e28460.h (CC0-1.0); PathEdgese28850::GetStart from the merged unmapped/support/Obje28410.cpp (CC0-1.0)
+// Adapted bodies: PathIteratore28850::PathIteratore28850 from Iterator_e289d0 of the merged unmapped/support/Shape_e289d0.h (MIT); PathEdgese28850::PathEdgese28850 from SubIter_e28460 of the merged unmapped/support/FreeFunction_e28460.h (CC0-1.0); PathEdgese28850::GetStart from the merged unmapped/support/Obje28410.cpp (CC0-1.0); GetStylese28850 from Stream_e28460::GetStyles of the same merged file (CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -18,7 +18,7 @@
 #include "ShapeReadere24b00.h"
 
 // Goes through the edges of the path that a reader stands at. Declared again because SubIter_e28460 of FreeFunction_e28460.h
-// stands on a smaller view of the reader and has no start in pixels.
+// stands on a smaller view of the reader and only declares a start, in whole numbers.
 class PathEdgese28850
 {
 public:

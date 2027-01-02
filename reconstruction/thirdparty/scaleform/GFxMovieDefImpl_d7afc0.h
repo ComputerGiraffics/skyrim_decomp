@@ -21,7 +21,8 @@
 
 class GFxMovieDef;
 
-// A lock that is set up when it is made; the merged GLock has no constructor.
+// A lock that is set up when it is made. The GLock of GRefCountImplCore.h has no constructor; the merged headers whose GLock has one
+// bring a GMemoryHeap or a GPtr of their own.
 class FreshLock : public GLock
 {
 public:
@@ -83,7 +84,7 @@ public:
 static_assert(sizeof(GFxLoadUpdateSync) == 0x48, "GFxLoadUpdateSync size");
 
 // A movie file with its resources bound; only its nested classes are shown. Declared again because the merged headers of the
-// class, GFxMovieDefImpl_d7ea70.h among them, show only the first members of the binding data.
+// class show only some members of the binding data, and none has its constructor.
 class GFxMovieDefImpl
 {
 public:
@@ -122,9 +123,10 @@ public:
         GArray<GFxMovieDef*>    importedMovies;     // 80
         FreshLock               lock;               // 98
         GArray<void*>           unkC0;              // C0
-        std::uint32_t           taskState;          // D8
+        // volatile: 0xd7dcb0 reads the state twice in a row without the lock, as the merged GFxMovieBindProcess_d7c1b0.h says
+        volatile std::uint32_t  taskState;          // D8
         GPtr<GFxLoadUpdateSync> updateSync;         // E0
-        // volatile: 0xd7dcb0 loads the frame of this object afresh for every use, also right after storing it. guess: other threads read it meanwhile
+        // volatile: 0xd7dcb0 adds one to the frame in a register, stores it and loads it again at once for the next test. guess: other threads read it meanwhile
         volatile std::uint32_t  loadingFrame;       // E8
         std::uint32_t           bytesLoaded;        // EC
         bool                    hasError;           // F0

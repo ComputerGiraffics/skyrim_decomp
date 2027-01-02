@@ -23,8 +23,8 @@ class hkbCharacter;
 class hkpConstraintInstance;
 class hkpWorld;
 
-// Where something is held: a frame on a body, or a bone of a character. Declared again because the merged views have either the
-// clearing step (hkbClosestLocalFrameCollector_b279a0.h) or the assignment (hkbClosestLocalFrameCollector_b27a20.h), and this function needs both.
+// Where something is held: a frame on a body, or a bone of a character. Declared again because this function needs both the
+// clearing step, which hkbClosestLocalFrameCollector_b279a0.h has, and the assignment of hkbClosestLocalFrameCollector_b27a20.h; no merged view has both.
 class hkbHandle : public hkReferencedObject
 {
 public:

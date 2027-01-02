@@ -8,8 +8,8 @@
 // average, weightX, weightY, total, limitX, limitY: GUESS(low)
 #include "FreeFunction_120ea80.h"
 
-// Averages the limits on the sides that the direction points to, weighted by the size of its x and y parts.
-// Each limit counts for no more than the distance times that part. The answer is 0 when both parts are 0.
+// For x and for y, takes the distance times the size of that part of the direction, but no more than the limit on the side it points to.
+// Gives the sum of the two divided by the sum of the parts, or 0 when both parts are 0.
 float Function120ea80(const Vector_120e980& a_direction, float a_distance, const float* a_limits)
 {
     float       average = 0.0f;

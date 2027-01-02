@@ -37,7 +37,8 @@ public:
 };
 
 // A menu of the game. Partial view: the virtual functions after Accept are left out. Declared again because the GPtr that comes with the
-// merged skyrim/interface/IMenu.h has neither a copy nor an assignment, and the menu map needs both.
+// merged skyrim/interface/IMenu.h declares neither a copy nor an assignment, so that its copies
+// would not count as references, and the menu map makes copies.
 class IMenu : public FxDelegateHandler
 {
 public:
@@ -59,7 +60,7 @@ static_assert(sizeof(IMenu) == 0x30, "IMenu size");
 constexpr std::uint32_t kCustomRendering = 1 << 15;
 
 // A registered menu: the open instance, if there is one, and the function that makes it. Declared again because the GPtr of the merged
-// skyrim/interface/MenuManager_1169530.h, the one of IMenu.h, cannot be copied or assigned.
+// skyrim/interface/MenuManager_1169530.h, the one of IMenu.h, does not count its copies as references.
 struct UIMenuEntry
 {
     using Create_t = IMenu*();
@@ -81,7 +82,7 @@ template <> __declspec(noinline) inline bool BSTHashMap<BSFixedString, UIMenuEnt
 
 // The menus of the game. Partial view: the bases and the menu stack before the map, and the members after the counters, are left out.
 // Declared again because the merged MenuManager_1169070.h, the only view with numCustomRendering, lacks the functions compared here and brings
-// the GPtr of IMenu.h; the UI of UIMessage.h has no members.
+// the GPtr of IMenu.h; the UI of UIMessage.h shows neither the map nor that counter.
 class UI
 {
 public:

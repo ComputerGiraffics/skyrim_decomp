@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image, CrashLogger PDB names and this project's units for 0x1383560 and 0x13838e0 through the included headers; the pinned image listing).
 // Code origin: written from the pinned image listing; the settings, the services and the items come from the included headers.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: the first SetAddress, from Function13849d0 (reconstruction/unmapped/support/FreeFunction_13849d0.cpp); the second one is the same with a number more
+// Adapted bodies: the first SetAddress, from Function13849d0 (reconstruction/unmapped/support/FreeFunction_13849d0.cpp); the second one, from Function1384a30 (reconstruction/unmapped/support/FreeFunction_1384a30.cpp)
 // ServiceAddresses1383eb0, SetAddress, items, item, path, a_settings, a_index, a_address, a_name, a_port, a_number, a_text, a_source, a_count, a_url, a_mode, a_out: GUESS(low) STANDIN; the original owner is unknown
 // AssignMultibyte1384e20, Function13851e0, Function1385380: GUESS(low); the merged WideText1384e20.h, FreeFunction_13851e0.h and FreeFunction_1385380.h declare them with views of their own of the text and the item
 // WideTextItem1383d50, WideText1384270, ServiceSettings1383560, RecordUpdates: from the included headers, labelled there
@@ -40,7 +40,7 @@ public:
         Function13851e0(a_address, a_port, &item);
     }
 
-    // The same for a service that has a number. The image also has this as a function of its own, at 0x1384a30.
+    // The same for a service that has a number. The image also has this as a function of its own, merged as Function1384a30.
     void SetAddress(int a_index, const char* a_address, const char* a_name, std::uint16_t a_port, std::int32_t a_number)
     {
         WideTextItem1383d50& item = items[a_index];

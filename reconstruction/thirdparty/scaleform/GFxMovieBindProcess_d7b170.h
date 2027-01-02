@@ -88,8 +88,9 @@ public:
     virtual GFxImagePacker* Begin(GFxResourceID* a_firstId, GFxState* a_creator, const BindImageInfo* a_info);  // 02
 };
 
-// The states that the movies bound from one load share. This class and the next one are declared again because
-// GFxLoadProcess_df6fd0.h, which has both, brings a GPtr of its own.
+// The states that the movies bound from one load share. This class and the next one are declared again because, of
+// the merged headers that have both, GFxLoadProcess_df6fd0.h brings a GPtr of its own and GFxLoadStates_df8880.h keeps the states
+// without their classes.
 class GFxMovieDefBindStates : public GRefCountImpl
 {
 public:
@@ -125,8 +126,8 @@ public:
 static_assert(offsetof(GFxLoadStates, renderConfig) == 0x40, "renderConfig offset");
 static_assert(offsetof(GFxLoadStates, loadOnThread) == 0x78, "loadOnThread offset");
 
-// A piece of work for the task manager. This class and the next one are declared again because the merged
-// GFxLoaderTask_df3b80.h and LoaderTaskdf3970.h bring a GRefCountImpl of their own.
+// A piece of work for the task manager. This class and the next one are declared again because no merged
+// header has both on the GRefCountImplCore of GRefCountImplCore.h, which the other classes here stand on.
 class GFxTask : public GRefCountImplCore
 {
 public:

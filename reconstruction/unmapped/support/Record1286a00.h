@@ -19,6 +19,7 @@ template <std::size_t Room>
 using SourceText1286a00 = bnet::impl::FixedString<Room, 1, 1, bnet::impl::StdAllocator<char>>;
 
 // What the record is made from. The image has lists of these, one every 0x910 bytes. guess: the second text fills the rest of it.
+// Declared again because PriceMedia, Record_1264ae0 and Element144a1d0, merged types of the same layout, have texts of other classes.
 struct Source1286a00
 {
     std::uint64_t            unk000;  // 000

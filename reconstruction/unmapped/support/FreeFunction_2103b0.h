@@ -23,7 +23,7 @@ static_assert(sizeof(TextEntry_2103b0) == 0xC, "TextEntry_2103b0 size");
 struct TextPage_2103b0
 {
     TextEntry_2103b0 entries00[85];  // 000
-    std::uint32_t    count3FC;       // 3FC; the highest bit marks a page with entries
+    std::uint32_t    count3FC;       // 3FC; the highest bit is not part of the number. guess: it marks a page with entries
 };
 static_assert(offsetof(TextPage_2103b0, count3FC) == 0x3FC, "TextPage_2103b0::count3FC offset");
 
@@ -75,7 +75,8 @@ static_assert(offsetof(BTreeCursor_2103b0, tail40) == 0x40, "BTreeCursor_2103b0:
 struct TextTree_2103b0
 {
     // Finds the entry of a key, or the place where it belongs, and leaves the way there in the cursor.
-    // noexcept: the exception data of 0x2103b0 has no state for this call although the cursor's items need their destructors then; 0x20f6e0 calls nothing.
+    // noexcept: (a) the items of the cursor are alive at this call and need their destructors, (b) the exception table of 0x2103b0 has an
+    // entry for a later call, the one at the end that destroys the items, and (c) 0x20f6e0 only searches and calls nothing, so it cannot throw.
     bool Find_20f6e0(BTreeCursor_2103b0* a_cursor, const std::uint64_t* a_key) noexcept;  // callee at 0x20f6e0
 
     std::uint8_t  unk00[0x1C];  // 00

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its reflection data; community declarations; CrashLogger PDB names; through the included header, the sources named there; the sibling decompilations, for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbGeneratorTransitionEffect: EXE_RTTI STANDIN; declared again because hkbGeneratorTransitionEffect_b1cae0.h keeps its flags as plain bool and its stage as a plain byte, and the class in hkbGeneratorTransitionEffect_b1cdd0.h ends before the stage
+// hkbGeneratorTransitionEffect: EXE_RTTI STANDIN; declared again because hkbGeneratorTransitionEffect_b1cae0.h keeps its flags as plain bool and its stage as a plain byte, and the class in hkbGeneratorTransitionEffect_b1cdd0.h ends before the stage; the other merged ones name these members by their offsets or leave them out
 // Activate, Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class's table holds them in slots 4 and 5
 // transitionGenerator, blendInDuration, blendOutDuration, syncToGeneratorStartTime, fromGenerator, toGenerator, timeInTransition, duration, effectiveBlendInDuration, effectiveBlendOutDuration, toGeneratorState, echoTransitionGenerator, echoToGenerator, justActivated, updateActiveNodes, stage: OBSERVED; names and offsets from the image's reflection data
 // hkbProjectData: EXE_RTTI STANDIN
@@ -30,8 +30,6 @@ class hkEnum_b1c8a0
 public:
     // Left unset until a value is stored.
     hkEnum_b1c8a0() {}
-    // Holds the given value.
-    hkEnum_b1c8a0(Enum a_value) : storage(static_cast<Storage>(a_value)) {}
     // Gives the value back as the enumerator.
     operator Enum() const { return static_cast<Enum>(storage); }
     // Stores another value.
@@ -127,7 +125,7 @@ public:
     }
 
     // Moves the stage on, never back. Without a length the blend in alone decides.
-    // hot path: both functions that run a transition contain this step
+    // hot path: Update takes this step every time the graph moves on
     __forceinline void UpdateStage()
     {
         if (duration == 0.0f) {

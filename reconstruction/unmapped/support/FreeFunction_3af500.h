@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; through bscore/BSTArray_ce0980.h, community headers and sibling sources named there).
 // Code origin: original reconstruction from the pinned image listing, except the bodies listed under Adapted bodies
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: FindPosition follows SortedArray_3af3d0::Insert in the merged unmapped/support/FreeFunction_3af3d0.h (CC0-1.0); RemoveAtIndex follows BSTArray::RemoveFast through bscore/BSTArray_ce0980.h, as RemoveTarget of the merged unmapped/support/FreeFunction_3dd6b0.h does (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_4_f4.cpp:623 (RemoveAtIndex via BSTArray::RemoveFast, CC0-1.0)
 // Function3af500, EntryList3af500, CompareEntries, FindPosition, IndexOf, RemoveAtIndex: GUESS(low)
@@ -31,6 +31,7 @@ inline std::int32_t CompareEntries(const Entry_3af650* a_left, const Entry_3af65
 }
 
 // Searches the sorted list. a_position becomes the index of the entry, or the index where it belongs when the answer is false.
+// The merged insert of 0x3af3d0 has the same search and uses that place; IndexOf below needs only the answer.
 inline bool FindPosition(const EntryList3af500& a_list, const Entry_3af650* a_entry, std::uint32_t& a_position)
 {
     bool found = false;

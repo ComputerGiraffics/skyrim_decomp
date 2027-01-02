@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the settings, the services and the items come from the included headers.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: the first SetAddress, from Function13849d0 (reconstruction/unmapped/support/FreeFunction_13849d0.cpp); the second one is the same with a number more
+// Adapted bodies: the first SetAddress, from Function13849d0 (reconstruction/unmapped/support/FreeFunction_13849d0.cpp); the second one, from Function1384a30 (reconstruction/unmapped/support/FreeFunction_1384a30.cpp)
 // 0x1383eb0 ServiceAddresses1383eb0::ServiceAddresses1383eb0
 // service, i: GUESS(low)
 #include "ServiceAddresses1383eb0.h"
