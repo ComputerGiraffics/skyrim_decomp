@@ -7,10 +7,10 @@
 
 #include "ReferenceEntries_2dba60.h"
 
-// The object that a loot bag places; declared as in skyrim_shared/world/TESObjectCELL_2c5160.h, which has a TESObjectCELL of its own.
+// guess: the object that a loot bag places; declared as in skyrim_shared/world/TESObjectCELL_2c5160.h, which has a TESObjectCELL of its own.
 extern TESForm* g_form21a3690;
 
-// The per-reference test: keeps the first reference that places the loot bag object and asks to stop there.
+// The per-reference test: keeps the first reference that places this object and asks to stop there.
 struct FindVisit
 {
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> reference) const

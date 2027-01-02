@@ -7,7 +7,7 @@
 // droppedItems, isDone, handle, item: GUESS(low)
 #include "Actor_676610.h"
 
-// Deletes what the actor has dropped, except for the objects that a quest needs. All of them forget who dropped them, and the actor forgets the list.
+// guess: deletes what the actor has dropped, except for the objects that a quest needs. All of them forget who dropped them, and the actor forgets the list.
 void Actor::Function676610()
 {
     BSSimpleList<DroppedItemHandle_676610>* const droppedItems = extraList.GetDroppedItemList();
@@ -17,6 +17,7 @@ void Actor::Function676610()
             if (droppedItems->IsEmpty()) {
                 isDone = true;
             } else {
+                // Seen as a handle that may not be changed: the lookup of such a one leaves it alone when its object is gone.
                 const ObjectRefHandle& handle = droppedItems->m_item;
                 const ObjectRefPtr     item(handle);
                 if (item) {

@@ -6,6 +6,7 @@
 #include "ReferenceEntries_2cf710.h"
 
 // Hands each reference of the set to the visitor until it asks to stop.
+// NOTE: original: this walk gives nothing back, unlike its sisters; its only caller looks at what the visitor found.
 void ReferenceEntries::Walk2cf710(const FindVisitRef& visit)
 {
     ConstIterator it = BeginImpl();

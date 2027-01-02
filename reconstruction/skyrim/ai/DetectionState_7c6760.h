@@ -21,7 +21,7 @@
 
 static_assert(sizeof(NiPoint3) == 0xC, "three floats");
 
-// An AI clock reading, declared as the merged AITimeStamp units declare it.
+// An AI clock reading. The merged AITimeStamp units have only the number; the conversion is the one of the sibling.
 struct AITimeStamp
 {
     operator float() const { return timeStamp; }

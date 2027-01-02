@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB size; sibling code through the included shared headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB size; names of the New Vegas sibling; sibling code through the included shared headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // GarbageCollector: EXE_RTTI STANDIN; partial view
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:20732 resembles Actor::IsDisabled (comparison only, not opened, nothing adapted).

@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x676210 Actor::Function676210
 // Adapted bodies: none
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:20732 resembles Actor::IsDisabled (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ea0000_2_o2.cpp:166 resembles Actor::IsDisabled (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #include "Actor_676210.h"
 
 constexpr std::uint16_t kInGameDisableReset = 8;
@@ -33,7 +35,7 @@ inline bool Actor::IsDisabled() const
 inline bool Actor::RestoreLeveledNPC()
 {
     bool restored = false;
-    TESForm* const base = objectReference;
+    TESBoundObject* const base = objectReference;
     TESNPC* const leveled = extraList.GetLeveledNPC();
     if (leveled && leveled != base) {
         Set3D17fcd0(this, nullptr, false);

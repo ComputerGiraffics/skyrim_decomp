@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; project cell units).
+// Source exposure: mixed (the pinned image listing; community declarations; 2013 symbol map names through the included header; project cell units).
 // Code origin: original reconstruction from the pinned image listing; the spin lock is the shared one in bscore/BSSpinLock.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESObjectCELL::spinLock, TESObjectCELL::references: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

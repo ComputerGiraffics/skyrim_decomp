@@ -179,6 +179,7 @@ class BSFixedString;
 class TESFaction;
 class TESObjectCELL;
 class BGSDialogueBranch;
+class DetectionState;
 
 // Kinds of dialogue and their parts; a unit that names their values lists them.
 enum class DIALOGUE_TYPE : std::uint32_t;
@@ -1191,7 +1192,7 @@ public:
     std::int32_t                  Function6790a0();  // callee at 0x6790a0
     void                          Function687080(bool a_arg);  // callee at 0x687080
     std::int32_t                  GetDetectionCalculatedValue(Actor* a_target, std::int32_t a_priority);  // callee at 0x6a2520
-    class DetectionState*         RequestDetectionState(Actor* a_target, std::int32_t a_priority);  // callee at 0x6a2300
+    DetectionState*               RequestDetectionState(Actor* a_target, std::int32_t a_priority);  // callee at 0x6a2300
     bool                          Function86b3d0(TESObjectREFR* a_target, float a_distance);  // callee at 0x86b3d0
     bool                          IsOnMount() const;  // callee at 0x285a30
     bool                          GetMount(NiPointer<Actor>& a_outMount);  // compared: 0x6d3890
