@@ -23,6 +23,7 @@ struct IndexedRangeEntry
     {
         int stride;
         int next;
+        // Restores unit stride and clears the next index.
         void Reset()
         {
             stride = 1;

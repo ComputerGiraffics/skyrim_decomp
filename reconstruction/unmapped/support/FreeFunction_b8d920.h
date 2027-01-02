@@ -12,6 +12,7 @@
 // hkFinishLoadedObjectFlag and hkReferencedObject: from hkbNode.h
 struct hkpConvexPieceStreamData : hkReferencedObject
 {
+    // Forwards the finish-loading state to the reference-counted base.
     explicit hkpConvexPieceStreamData(hkFinishLoadedObjectFlag finishLoaded) : hkReferencedObject(finishLoaded) {}
     virtual ~hkpConvexPieceStreamData();
 };

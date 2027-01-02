@@ -28,6 +28,7 @@ void FinishBlock(void* block, void* context);
 
 struct Base
 {
+    // Destroys the base without releasing the separate block data.
     virtual ~Base() {}
 };
 
@@ -35,6 +36,7 @@ struct BlockData
 {
     void* data;
     void* context;
+    // Finalizes the block before returning it to its heap.
     ~BlockData()
     {
         FinishBlock(data, context);

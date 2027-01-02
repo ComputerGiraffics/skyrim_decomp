@@ -17,6 +17,7 @@ struct RangeContext
         void* end;
         void* context;
 
+        // Sets the bounds and the context for this range.
         void Reset(void* first, void* last, void* source)
         {
             context = source;

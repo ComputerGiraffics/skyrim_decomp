@@ -12,6 +12,7 @@
 // hkFinishLoadedObjectFlag and hkReferencedObject: from hkbNode.h
 struct hkpMoppCode : hkReferencedObject
 {
+    // Forwards the finish-loading state to the reference-counted base.
     explicit hkpMoppCode(hkFinishLoadedObjectFlag finishLoaded) : hkReferencedObject(finishLoaded) {}
     virtual ~hkpMoppCode();
 };

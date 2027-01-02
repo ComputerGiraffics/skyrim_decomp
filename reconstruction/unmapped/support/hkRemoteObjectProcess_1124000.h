@@ -17,11 +17,13 @@ struct hkReferencedObject : hkBaseObject {
     virtual ~hkReferencedObject();
     unsigned short memSizeAndFlags;
     short referenceCount;
+    // Starts with one reference and an unspecified allocation size.
     hkReferencedObject() : memSizeAndFlags(0xffff), referenceCount(1) {}
 };
 struct hkProcess {
     virtual ~hkProcess();
     bool enabled;
+    // Sets the initial process activation state.
     explicit hkProcess(bool active) : enabled(active) {}
     unsigned char unknown[0x27];
 };

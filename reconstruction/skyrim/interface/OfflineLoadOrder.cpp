@@ -3,12 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x15df6a0 OfflineLoadOrder::UpdateHints
 // 0x15df9a0 OfflineLoadOrder::FocusList
-// 0x15df780 OfflineLoadOrder::Function15df780
-// 0x15df7d0 OfflineLoadOrder::Function15df7d0
-// 0x15df820 OfflineLoadOrder::Function15df820
-// 0x15df890 OfflineLoadOrder::Function15df890
-// 0x15dfa10 OfflineLoadOrder::Function15dfa10
-// 0x15dfa80 OfflineLoadOrder::Function15dfa80
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // CI hash: 0x15df6a0 ?UpdateHints@OfflineLoadOrder@@QEAAXXZ
@@ -36,106 +30,13 @@ void OfflineLoadOrder::UpdateHints()
     }
 }
 
-// ApplyListFocus, FocusListForAction, page: GUESS(low)
-// The selected entry must exist when leaving the description.
-static inline void ApplyListFocus(OfflineLoadOrder& page)
-{
-    page.focus = OfflineLoadOrder::kFocus_List;
-    page.list->Entry(page.list->selected)->selected = true;
-    page.description->SetFocus(false);
-}
-
+// Gives the focus back to the list when the description has it.
+// NOTE: the marked line is used without a null test, as in the original.
 void OfflineLoadOrder::FocusList()
 {
     if (focus == kFocus_Description) {
-        ApplyListFocus(*this);
-    }
-}
-
-// The input handlers keep the page pointer across the file-local call.
-static void FocusListForAction(OfflineLoadOrder* page)
-{
-    if (page->focus == OfflineLoadOrder::kFocus_Description) {
-        ApplyListFocus(*page);
-    }
-}
-
-void OfflineLoadOrder::Function15df780()
-{
-    focus = kFocus_List;
-    if (static_cast<std::uint8_t>(unk74)) {
-        FocusListForAction(this);
-        ListAction1602ad0(list);
-    } else {
-        ListAction1602d50(list);
-        UpdateHints();
-    }
-}
-
-void OfflineLoadOrder::Function15df7d0()
-{
-    focus = kFocus_List;
-    if (static_cast<std::uint8_t>(unk74)) {
-        FocusListForAction(this);
-        ListAction1602c20(list);
-    } else {
-        ListAction1602f10(list);
-        UpdateHints();
-    }
-}
-
-void OfflineLoadOrder::Function15df820()
-{
-    if (focus == kFocus_Description) {
-        DescriptionAction15ea640(description);
-        return;
-    }
-    if (static_cast<std::uint8_t>(unk74)) {
-        FocusListForAction(this);
-        ListAction1602ad0(list);
-    } else if (focus == kFocus_List) {
-        ListAction1602d50(list);
-        UpdateHints();
-    }
-}
-
-void OfflineLoadOrder::Function15df890()
-{
-    if (focus == kFocus_Description) {
-        DescriptionAction15ea740(description);
-        return;
-    }
-    if (static_cast<std::uint8_t>(unk74)) {
-        FocusListForAction(this);
-        ListAction1602c20(list);
-    } else if (focus == kFocus_List) {
-        ListAction1602f10(list);
-        UpdateHints();
-    }
-}
-
-void OfflineLoadOrder::Function15dfa10()
-{
-    if (static_cast<std::uint8_t>(unk74)) {
-        FocusListForAction(this);
-        ListAction1602ad0(list);
-    } else if (focus == kFocus_List) {
-        ListAction1602d50(list);
-        UpdateHints();
-    } else if (focus == kFocus_Description) {
-        DescriptionAction15ea7d0(description);
-    }
-}
-
-void OfflineLoadOrder::Function15dfa80()
-{
-    if (static_cast<std::uint8_t>(unk74)) {
-        FocusListForAction(this);
-        ListAction1602c20(list);
-    } else if (focus == kFocus_List) {
-        ListAction1602f10(list);
-        UpdateHints();
-    } else if (focus == kFocus_Description) {
-        DescriptionAction15ea900(description);
+        focus = kFocus_List;
+        list->Entry(list->selected)->selected = true;
+        description->SetFocus(false);
     }
 }

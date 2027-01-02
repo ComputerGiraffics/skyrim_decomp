@@ -18,12 +18,14 @@ extern ArrayAllocator arrayAllocator;
 
 struct ArrayBase
 {
+    // Ends the base lifetime without owning storage.
     virtual ~ArrayBase() {}
 };
 
 // AllocatedBytes: GUESS(low); the high two bits encode storage flags.
 inline int AllocatedBytes(int capacity);
 
+// Computes storage size after removing the capacity flags.
 inline int AllocatedBytes(int capacity)
 {
     const int slots = capacity & 0x3fffffff;
@@ -36,8 +38,10 @@ struct ArrayStorage
     int count;
     int capacity;
 
+    // Releases owned array storage.
     ~ArrayStorage() { Clear(arrayAllocator); }
 
+    // Drops the entries and resets the array to non-owning storage.
     void Clear(ArrayAllocator& allocator)
     {
         count = 0;
@@ -55,4 +59,3 @@ struct ArrayObject
     ArrayBase header;
     ArrayStorage entries;
 };
-

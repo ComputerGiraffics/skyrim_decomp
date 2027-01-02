@@ -26,6 +26,7 @@ struct CellRequest
     bool hasCell;
     bool unk3D;
 
+    // Initializes a pending request with no cell attached.
     CellRequest(TESWorldSpace* a_world, std::int32_t a_x, std::int32_t a_y, bool a_full3D)
         : world(a_world), cell(nullptr), x(a_x), y(a_y), state(0), hasCell(false), unk3D(a_full3D)
     {}

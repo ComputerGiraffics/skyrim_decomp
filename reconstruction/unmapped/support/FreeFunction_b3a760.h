@@ -11,6 +11,7 @@ struct Plane
     unsigned char unk00[0x20];
     __m128 equation;
 
+    // Evaluates the plane at the sphere center.
     static __m128 Evaluate(__m128 equation, __m128 point)
     {
         // Multiply the point and plane coordinates in parallel.
