@@ -1,5 +1,5 @@
-// Source exposure: mixed (FNV sibling; community declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the smart pointer comes from reconstruction/gamebryo/nimain/NiPointer.h.
+// Source exposure: mixed (community declarations; the siblings and the 2013 map names through the included headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the smart pointer comes from reconstruction/gamebryo/nimain/NiPointer_194880.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x4350b0 BSFaceGenModel::Function4350b0
 // CI hash: 0x4350b0 ?Function4350b0@BSFaceGenModel@@QEAA_NAEAV?$NiPointer@VNiRefObject@@@@@Z

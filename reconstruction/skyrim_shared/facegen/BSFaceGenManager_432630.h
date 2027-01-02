@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; CrashLogger PDB names and layout; community declarations here and through the included headers; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; CrashLogger PDB names and layout; community declarations here and through the included headers; 2013 map names through the included headers; the pinned image listing).
 // Code origin: declarations and the inline members of BSFaceGenModelMap after the cited sibling; offsets from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140670000_8_f4.cpp:137 BSFaceGenManager::GetFaceGenModel (CC0-1.0)
@@ -9,7 +9,7 @@
 // Entry, model, time, BSFaceGenManager::unk10: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFaceGenManager::unk00, unk5C, unk60, GetModel, a_entry, a_now: GUESS(low)
 // HashKey: GUESS(low); the name that the map of bscore/BSTHashMap4b6800.h looks for
-// BSFixedStringCS, BSReadWriteLock, BSReadLockGuard, BSTHashMap4b6800, CRC32Calculator: from the included headers, labelled there
+// BSFixedStringCS, BSReadWriteLock, BSReadLockGuard, BSTHashMap4b6800: from the included headers, labelled there
 // BSFaceGenModel, BSFaceGenModelMeshData, BSTSmartPointer: from BSFaceGenModel_4350b0.h, labelled there
 #pragma once
 
@@ -28,9 +28,7 @@ inline bool operator==(const BSFixedStringCS& a_left, const BSFixedStringCS& a_r
 // The hash of a name is that of the address of its text.
 inline std::uint32_t HashKey(const BSFixedStringCS& a_key)
 {
-    std::uint32_t hash;
-    CRC32Calculator::SizeOf64(hash, reinterpret_cast<std::uint64_t>(a_key.value));
-    return hash;
+    return HashKey(reinterpret_cast<std::uint64_t>(a_key.value));
 }
 
 // The loaded models by the name of their file, and the lock that guards them.

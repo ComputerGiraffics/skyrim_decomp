@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community headers; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community headers; the executable's run-time type information; Fallout 4 PDB names and sibling sources through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x10b6880 bhkBallSocketConstraintChain::CreateClone

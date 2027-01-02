@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkBallSocketConstraintChain, Unk_2F, GetChainInfo, cinfo, referencedObject, kConstraintMemoryContext, NewCinfo, AutoMemContext, CopyVector, bhkCinfo: from the included headers, labelled there
 // hkConstraintChainCinfo, hkBallSocketChainCinfo, hkpBallSocketChainData, hkpConstraintInstance, hkArraySize_11192d0, hkVector4, unk38, pivots, data: from the included headers, labelled there
-// DescribeChain, a_chain, a_info: GUESS(low)
+// GetBallSocketChainInfo, a_info: from bhkBallSocketConstraintChain.h, labelled there
+// info, settings, constraint, chainData, next, pivotInA, pivotInB: GUESS(low)
 #pragma once
 
 #include "bhkBallSocketConstraintChain.h"

@@ -5,13 +5,13 @@
 // Adapted bodies: CreateCinfo from bshavok/bhkLimitedHingeConstraint_108faa0.cpp and GetBallSocketChainInfo from bshavok/bhkBallSocketConstraintChain_10b6c30.cpp (this project, MIT).
 #include "bhkBallSocketConstraintChain_10b6990.h"
 
-// Describes the chain with the steps of the compared GetBallSocketChainInfo (0x10b6c30): first the bodies, then the two pivots of every joint.
-inline void DescribeChain(bhkBallSocketConstraintChain& a_chain, hkConstraintChainCinfo* a_info)
+// Describes the chain: the base class fills in the bodies, this one adds the two pivots of every joint.
+inline void bhkBallSocketConstraintChain::GetBallSocketChainInfo(hkConstraintChainCinfo* a_info)
 {
-    a_chain.GetChainInfo(a_info);
+    GetChainInfo(a_info);
 
     hkBallSocketChainCinfo* settings = static_cast<hkBallSocketChainCinfo*>(a_info);
-    const hkpConstraintInstance* constraint = static_cast<const hkpConstraintInstance*>(a_chain.referencedObject);
+    const hkpConstraintInstance* constraint = static_cast<const hkpConstraintInstance*>(referencedObject);
     // Without the old pivots there is nothing to move when the array grows.
     settings->unk38._size = 0;
     const hkpConstraintData* data = constraint->data;
@@ -37,7 +37,7 @@ bhkCinfo* bhkBallSocketConstraintChain::Unk_2F(bool& a_created)
     if (!info) {
         cinfo = NewCinfo<hkBallSocketChainCinfo>();
         if (referencedObject) {
-            DescribeChain(*this, static_cast<hkConstraintChainCinfo*>(cinfo));
+            GetBallSocketChainInfo(static_cast<hkConstraintChainCinfo*>(cinfo));
         }
     }
     return cinfo;

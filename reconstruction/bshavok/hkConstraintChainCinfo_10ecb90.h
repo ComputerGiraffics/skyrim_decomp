@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows hkConstraintCinfo::SaveBinary (reconstruction/bshavok/hkConstraintCinfo_1091180.cpp) and the CreateConstraintData functions of the same classes
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkConstraintChainCinfo: EXE_RTTI
-// ConstraintChainInfo10ed6c0, entities: GUESS(low)
+// ConstraintChainInfo10ed6c0: GUESS(low) STANDIN; the members of hkConstraintChainCinfo
+// entities: GUESS(low)
 #pragma once
 
 #include "hkConstraintCinfo.h"

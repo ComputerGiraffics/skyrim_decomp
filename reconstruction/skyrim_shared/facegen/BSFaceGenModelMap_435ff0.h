@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; community headers; CrashLogger PDB names through the included header; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community headers; CrashLogger PDB names and 2013 map names through the included headers; the pinned image listing).
 // Code origin: the class is declared in skyrim_shared/facegen/BSFaceGenManager_432630.h; the import from the pinned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_0_f4.cpp:180 and :379 BSFaceGenModelMap::GetAt (CC0-1.0)

@@ -1,8 +1,8 @@
-// Source exposure: mixed (FNV sibling; community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the Fallout 4 sibling here and through the included headers; FNV and Fallout 3 siblings and 2013 map names through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the smart pointers come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (similar body: NiPointer::operator=)
-// NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiPointer, NiPointer::operator=: from gamebryo/nimain/NiPointer_194880.h, labelled there
+// BSTSmartPointer: from bscore/BSTSmartPointer_739a40.h, labelled there
 // BSFaceGenModel, BSFaceGenModelMeshData, modelMeshData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner is inferred from the neighbouring functions and the member at 0x10
 // BSFaceGenModelMeshData::_refCount, BSFaceGenModelMeshData::unk04, BSFaceGenModelMeshData::unk20: GUESS(low); the community class calls the first unk00, the smart pointer that holds the class counts in it
 // BSFaceGenModel::Function4350b0, BSFaceGenModel::Function4351a0, BSFaceGenModel::useLock, BSFaceGenModelMeshData::model, BSFaceGenModelMeshData::entry, BSFaceGenModelMeshData::GetEntryObject, Model4350b0, Model4350b0::unk00, Model4350b0::object130, Entry4350b0, Entry4350b0::unk00, Entry4350b0::flags, Entry4350b0::unk10, Entry4350b0::data, Entry4350b0::IsReady, EntryData4350b0, EntryData4350b0::unk00, EntryData4350b0::object58, TryLockGuard4350b0, TryLock4350b0, taken, lock, locked, a_lock, a_object, kStateMask, kStateThree, kStateFour, state, guard: GUESS(low)
