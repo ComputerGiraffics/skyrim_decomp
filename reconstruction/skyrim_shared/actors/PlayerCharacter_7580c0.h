@@ -62,6 +62,7 @@ public:
     // Returns the spell for the word at an index, or null out of range.
     SpellItem* GetVariationSpell7580c0(std::int32_t a_index) const
     {
+        // NOTE: original: checks index < 4 against the 3-element variations array (same off-by-one bound as 0x6d8df0).
         return (a_index >= 0 && a_index < kVariationLimit7580c0) ? variations[a_index].GetSpell() : nullptr;
     }
 

@@ -7,7 +7,7 @@
 - Outcome: fixed
 - Cause: loop-shape
 - Best score: 503/503 (aligned_matching_bytes)
-- Attempts: 132
+- Attempts: 146
 
 ## What differed
 
@@ -20,19 +20,17 @@ The permanent-perk search added an extra running pointer offset when written as 
 
 ## Spelling that fixed it
 
-Use a predicate-pointer array search (`bool (*pFunc)(const T&, K) = a_func;`) calling a same-unit comparison helper for the temporary-perk presence check, a guarded `do` loop (`if (count != 0)`) for the permanent-perk searches, and a pointer-range `ForEach` helper over `BeginPtr`/`EndPtr` with a stateful decrement visitor for the temporary-perk branch:
+Use a predicate functor wrapping the inline comparison helper for the temporary-perk presence check, a post-increment `while` search over `operator[]` for the permanent-perk searches, and a pointer-range `ForEach` helper over `BeginPtr`/`EndPtr` with a stateful decrement visitor for the temporary-perk branch:
 
 ```cpp
-struct DecrementPerkVisitor {
-    BGSPerk* perk;
-    std::uint32_t index, removeIndex;
-    BSContainer::ForEachResult operator()(ReferenceCountedPerk& e) {
-        if (e.pPerk == perk) {
-            if (--e.uiRefCount == 0) removeIndex = index;
-            return BSContainer::ForEachResult::kStop;
-        }
-        ++index;
-        return BSContainer::ForEachResult::kContinue;
+template <class T, class A, class U>
+inline std::uint32_t FindInArray(const BSTArray<T, A>& a_array, const U& a_value) {
+    std::uint32_t found = BSTArray<T, A>::kNotFound;
+    const std::uint32_t count = a_array._size;
+    std::uint32_t i = 0;
+    while (i < count && found == BSTArray<T, A>::kNotFound) {
+        if (a_array[i++] == a_value) found = i - 1;
     }
-};
+    return found;
+}
 ```

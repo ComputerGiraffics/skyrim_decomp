@@ -9,7 +9,7 @@
 // PerkRankData, addedPerks, perks, standingStonePerks, a_perk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceCountedPerk, pPerk, uiRefCount, FindIndexInArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DoRemovePerk, RemovePerkImpl: GUESS(low); after Perks::DoRemovePerk and Perks::RemovePerkImpl in momusdigital/f4_decomp@ac7151ed
-// ComparePerk, FindInArray, BeginPtr, EndPtr, ForEachInArray, RemoveFastAt, DecrementPerkVisitor, unk2B8, perk, index, removeIndex, pFunc, a_entry, a_temporary, a_array, a_func, a_key, a_value, a_functor, a_index, a_count, found, count, tail, moved: GUESS(low)
+// ComparePerk, PerkPredicate, FindInArray, BeginPtr, EndPtr, ForEachInArray, RemoveFastAt, DecrementPerkVisitor, unk2B8, func, pred, perk, index, removeIndex, a_entry, a_item, a_temporary, a_array, a_pred, a_key, a_value, a_functor, a_index, a_count, found, count, tail, moved: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,15 +34,24 @@ inline bool ComparePerk(const ReferenceCountedPerk& a_entry, BGSPerk* a_perk)
     return a_entry.pPerk == a_perk;
 }
 
-// Returns the index of the first element matching a predicate function, or kNotFound.
-template <class T, class A, class K>
-inline std::uint32_t FindIndexInArray(const BSTArray<T, A>& a_array, bool (*a_func)(const T&, K), K a_key)
+// Wraps a binary comparison function for array lookup.
+template <class T, class K>
+struct PerkPredicate
 {
-    bool (*pFunc)(const T&, K) = a_func;
+    // Forwards the element and key to the stored comparison function.
+    bool operator()(const T& a_item, K a_key) const { return func(a_item, a_key); }
+
+    bool (*func)(const T&, K);
+};
+
+// Returns the index of the first element matching a predicate functor, or kNotFound.
+template <class T, class A, class K, class F>
+inline std::uint32_t FindIndexInArray(const BSTArray<T, A>& a_array, F a_pred, K a_key)
+{
     std::uint32_t       found = BSTArray<T, A>::kNotFound;
     const std::uint32_t count = a_array._size;
     for (std::uint32_t i = 0; i < count && found == BSTArray<T, A>::kNotFound; ++i) {
-        if (pFunc(static_cast<const T*>(a_array._data)[i], a_key)) {
+        if (a_pred(static_cast<const T*>(a_array._data)[i], a_key)) {
             found = i;
         }
     }
@@ -55,17 +64,11 @@ inline std::uint32_t FindInArray(const BSTArray<T, A>& a_array, const U& a_value
 {
     std::uint32_t       found = BSTArray<T, A>::kNotFound;
     const std::uint32_t count = a_array._size;
-    if (count != 0) {
-        std::uint32_t i = 0;
-        do {
-            if (found != BSTArray<T, A>::kNotFound) {
-                break;
-            }
-            if (static_cast<const T*>(a_array._data)[i] == a_value) {
-                found = i;
-            }
-            ++i;
-        } while (i < count);
+    std::uint32_t       i = 0;
+    while (i < count && found == BSTArray<T, A>::kNotFound) {
+        if (a_array[i++] == a_value) {
+            found = i - 1;
+        }
     }
     return found;
 }

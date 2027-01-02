@@ -14,7 +14,8 @@ void PlayerCharacter::DoRemovePerk(BGSPerk* a_perk, bool a_temporary)
         return;
     }
     if (!a_temporary) {
-        if (FindIndexInArray(standingStonePerks, ComparePerk, a_perk) == BSTArray<ReferenceCountedPerk>::kNotFound) {
+        const PerkPredicate<ReferenceCountedPerk, BGSPerk*> pred{ComparePerk};
+        if (FindIndexInArray(standingStonePerks, pred, a_perk) == BSTArray<ReferenceCountedPerk>::kNotFound) {
             RemovePerkImpl(a_perk);
         }
         const std::uint32_t index = FindInArray(perks, a_perk);
