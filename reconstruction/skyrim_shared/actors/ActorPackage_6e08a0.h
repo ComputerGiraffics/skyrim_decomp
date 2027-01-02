@@ -10,8 +10,12 @@
 // TESPackage, FORMTYPE, refCount, a_data, a_formID, a_size, a_type, TESObjectREFR, ObjectRefHandle, BGSSaveGameBuffer, BGSLoadGameBuffer, BGSLoadFormBuffer, BGSSaveLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views with what the functions use
 // LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// GetIsCreated: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim/ai/AIProcess_6eca70.h names it
 // ActorPackageData: EXE_RTTI STANDIN; declared again because the merged headers of the class leave out slots or callees
 // ActorPackage::Clear, ActorPackage::LoadGame, ToPackage, SetData, CreateData, CreateDataOfType, ActorPackageData::GetType, SetChangedFormID, LoadValue, HandleOf, LoadReferenceHandle, CreateRefHandle17e640, kNoType: GUESS(low)
+// StoredRefHandle, ActorPackage::ReleasePackage, ActorPackage::Function6e0660, DecRefCount, remaining, a_rhs, a_receiver, a_event: GUESS(low)
+// PackageEventReceiver6e0e60: GUESS(low) STANDIN; defined in ActorPackage_6e0e60.h
+// PackageEvent6e0210: from unmapped/support/PackageHolder6e0210_6e0210.h, labelled there
 // ActorPackageData::SaveGame, ActorPackageData::LoadGame: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Slot02, Slot03, Slot04, unk000, unk20, unk2C, gBGSSaveLoadGame, kNullHandle, a_buffer, a_form, a_newFormID, a_out, a_package, a_ref, a_swapSize, a_value, formID, handle: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/ActorPackageData.h:16
@@ -101,11 +105,22 @@ public:
     static TESPackage* CreatePackage(std::uint32_t a_type);  // callee at 0x496a80
     void               SetPackType(std::uint32_t a_type);    // callee at 0x497810
 
+    // Whether the game made the package while it ran; such a package is in no plugin.
+    bool GetIsCreated() const;  // callee at 0x497360
+
     // Counts one more holder.
     void IncRefCount()
     {
         // volatile: the interlocked intrinsics take a volatile long pointer
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));  // atomic: other threads hold packages too
+    }
+
+    // Counts one holder less and returns how many are left.
+    std::uint32_t DecRefCount()
+    {
+        // volatile: the interlocked intrinsics take a volatile long pointer
+        const std::uint32_t remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount));  // atomic: other threads hold packages too
+        return remaining;
     }
 
     std::uint8_t  unk20[0xBC];   // 20
@@ -136,18 +151,42 @@ public:
     static ActorPackageData* CreateDataOfType(std::int32_t a_type);    // callee at 0x6e1210
 };
 
+// A handle that is kept in an object and takes over others. The community class has this assignment, the shared one leaves it out.
+class StoredRefHandle : public ObjectRefHandle
+{
+public:
+    StoredRefHandle& operator=(const ObjectRefHandle& a_rhs)
+    {
+        handle = a_rhs.handle;
+        return *this;
+    }
+};
+
+class  PackageEventReceiver6e0e60;
+struct PackageEvent6e0210;
+
 // The package an actor runs and how far it is with it.
 class ActorPackage
 {
 public:
     // Drops the package and its data and sets all values back.
-    void Clear();                                // callee at 0x6e0300
+    void Clear();                                // compared: 0x6e0300
     void LoadGame(BGSLoadFormBuffer* a_buffer);  // compared: 0x6e08a0
+    // Passes the event on to the receiver when there is one, then drops the package.
+    void ReleasePackage(PackageEventReceiver6e0e60* a_receiver, PackageEvent6e0210* a_event);  // compared: 0x6e0e60
+
+    // Passes a call on to the data when there are any. 0x6e0660 is the copy of this function that stands on its own.
+    void Function6e0660()
+    {
+        if (data) {
+            data->Slot04();
+        }
+    }
 
     BSSpinLock        packageLock;            // 00
     TESPackage*       package;                // 08
     ActorPackageData* data;                   // 10
-    ObjectRefHandle   target;                 // 18
+    StoredRefHandle   target;                 // 18
     std::int32_t      currentProcedureIndex;  // 1C
     float             packageStartTime;       // 20
     std::uint32_t     modifiedPackageFlag;    // 24

@@ -19,6 +19,7 @@
 // Actor, DoGetMovementSpeed, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingAvoidNodeArray: GUESS(low); as in the merged skyrim/ai/combat/CombatPath_8d9320.h
 // g_avoidanceManager324f0a8, Function673b00, Function673b20, Function11cbe20: GUESS(low); the number is an address
+// GetActorPriority, CanAvoid, a_actorId, a_otherActorId, a_outPriority: GUESS(low)
 // ResolveNavmeshAndTriangle, GetLastLoadedNode, SetUnk4, SetUnk5, kUnk0, kUnk2, kUnk4, kUnk5, IncRefCount, DecRefCount, kMaxAvoidedActors, kAvoidanceRange: GUESS(low)
 // a_outRequest, a_previousRequest, a_failedPath, a_location, a_point, a_range, a_actors, a_maxActors, a_radius, a_cost, a_type, a_value, a_lockData, a_rhs, a_size, result, endLocation, startLocation, actors, count, nodes, i, SlotNN, unkNN: GUESS(low)
 #pragma once
@@ -277,7 +278,7 @@ struct MovementAvoidancePriority
     std::uint32_t iTieBreaker;  // 04
 };
 
-// Knows where the actors are going. Partial view: the slots after 01 and its empty singleton base are left out.
+// Knows where the actors are going. Partial view: the slots after 04 and its empty singleton base are left out.
 class IMovementAvoidanceManager
 {
 public:
@@ -299,6 +300,11 @@ public:
     virtual ~IMovementAvoidanceManager();  // 00
     // Lists the actors within a distance of a point, up to a number of them, and returns how many there are.
     virtual std::uint32_t GetNClosestActorsWithinRangeOfPoint(const NiPoint3& a_point, float a_range, AvoidanceData* a_actors, std::uint32_t a_maxActors) const = 0;  // 01
+    virtual void Slot02() = 0;  // 02
+    // Writes the priority of an actor.
+    virtual void GetActorPriority(std::uint32_t a_actorId, MovementAvoidancePriority& a_outPriority) = 0;  // 03
+    // Whether an actor may have to give way to another one.
+    virtual bool CanAvoid(std::uint32_t a_actorId, std::uint32_t a_otherActorId) = 0;  // 04
 };
 
 extern IMovementAvoidanceManager* g_avoidanceManager324f0a8;  // rva: 0x324f0a8
