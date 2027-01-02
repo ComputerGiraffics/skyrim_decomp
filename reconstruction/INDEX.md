@@ -32042,6 +32042,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/sky/SkySound_410770` | `Function410770` (GUESS) | `sse-steam-1-7-104` / `0x410770` / 58 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x410770.json` | matched | full | - |
 | `unmapped/support/Obj4107b0` | `Function4107b0` (GUESS) | `sse-steam-1-7-104` / `0x4107b0` / 79 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4107b0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_410810` | `Function410810` (GUESS) | `sse-steam-1-7-104` / `0x410810` / 224 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x410810.json` | matched | full | - |
+| `skyrim_shared/sky/Sky_410900` | `Sky::Function410900` (GUESS) | `sse-steam-1-7-104` / `0x410900` / 961 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x410900.json` | matched | full | - |
 | `skyrim_shared/sky/Sky_410cd0` | `Sky::Function410cd0` (GUESS) | `sse-steam-1-7-104` / `0x410cd0` / 1435 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x410cd0.json` | matched | full | - |
 | `skyrim_shared/sky/Sky_411280` | `Sky::Function411280` (GUESS) | `sse-steam-1-7-104` / `0x411280` / 795 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x411280.json` | matched | full | - |
 | `skyrim_shared/sky/Sky` | `Sky::Function4115b0` (GUESS) | `sse-steam-1-7-104` / `0x4115b0` / 156 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4115b0.json` | matched | full | - |
@@ -32126,6 +32127,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/saveload/TempLoadGameBuffer_4198e0` | `TempLoadGameBuffer::Function4198e0` (GUESS) | `sse-steam-1-7-104` / `0x4198e0` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4198e0.json` | matched | full | - |
 | `unmapped/storage/StorageInit419920` | `StorageInit419920::initialize` (GUESS) | `sse-steam-1-7-104` / `0x419920` / 63 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x419920.json` | matched | family | open |
 | `unmapped/storage/StorageInit419960` | `StorageInit419960::initialize` (GUESS) | `sse-steam-1-7-104` / `0x419960` / 63 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x419960.json` | matched | family | open |
+| `skyrim_shared/sky/Sky_410900` | `Function4199a0` (GUESS) | `sse-steam-1-7-104` / `0x4199a0` / 264 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x4199a0.json` | matched | full | - |
 | `unmapped/support/Obj419ab0` | `Function419ab0` (GUESS) | `sse-steam-1-7-104` / `0x419ab0` / 114 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x419ab0.json` | matched | full | - |
 | - | `Sky::Function419b30` (GUESS) | `sse-steam-1-7-104` / `0x419b30` / 113 | - | - | mapped | - | - |
 | `unmapped/support/Obj419bb0` | `Function419bb0` (GUESS) | `sse-steam-1-7-104` / `0x419bb0` / 115 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x419bb0.json` | matched | full | - |
@@ -105740,6 +105742,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `std/StdVector13c3420` | `Function13c3420` (GUESS) | `sse-steam-1-7-104` / `0x13c3420` / 184 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c3420.json` | matched | full | - |
 | `std/StdVector13c34e0` | `Function13c34e0` (GUESS) | `sse-steam-1-7-104` / `0x13c34e0` / 17 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c34e0.json` | matched | full | - |
 | `unmapped/wrappers/GuardedCallbacks` | `Function13c3500` (GUESS) | `sse-steam-1-7-104` / `0x13c3500` / 29 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c3500.json` | matched | full | - |
+| `unmapped/support/FixedVector_13c3520` | `Function13c3520` (GUESS) | `sse-steam-1-7-104` / `0x13c3520` / 680 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c3520.json` | matched | full | - |
 | `unmapped/buffers/CheckedCopy13c37d0` | `CheckedCopy13c37d0::Copy` (GUESS) | `sse-steam-1-7-104` / `0x13c37d0` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c37d0.json` | matched | family | open |
 | `unmapped/support/Obj13c3880` | `Function13c3880` (GUESS) | `sse-steam-1-7-104` / `0x13c3880` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c3880.json` | matched | full | - |
 | `unmapped/support/FreeFunction_13c3890` | `Function13c3890` (GUESS) | `sse-steam-1-7-104` / `0x13c3890` / 687 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c3890.json` | matched | full | - |
