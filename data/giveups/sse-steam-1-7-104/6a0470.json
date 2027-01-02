@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6a0470",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the shared hit collector, fast floating point, scaled vector components and the observed order of the hit tests."
+      ],
+      "still_differs": "The end point calculation is scheduled differently and the collector destructor is emitted as a call.",
+      "suspected_cause": "The shared collector has an out of line destructor and the original ray conversion may use a different vector constructor.",
+      "best_similarity": 44.11,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

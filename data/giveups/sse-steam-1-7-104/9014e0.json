@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9014e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared inventory entry and script values, an empty event, a counted merchant helper and explicit player snapshots."
+      ],
+      "still_differs": "The trader resolution, quantity spills and the register choices for funds and local menu state still differ.",
+      "suspected_cause": "The original callback may have used a different quantity conversion and held the merchant through a different handle wrapper.",
+      "best_similarity": 46.93,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_malloc": {
+      "rva": 24939872,
+      "size": null
+    },
+    "__imp_free": {
+      "rva": 24939864,
+      "size": null
+    },
+    "??0Objea5710@@QEAA@PEB_W@Z": {
+      "rva": 15357712,
+      "size": 322
+    },
+    "memmove": {
+      "rva": 22714354,
+      "size": null
+    },
+    "?g_malloc3280d98@@3P6APEAX_K@ZEA": {
+      "rva": 52956568,
+      "size": null
+    },
+    "memcpy": {
+      "rva": 22714348,
+      "size": null
+    },
+    "?gCustomFreeFn@@3P6AXPEAX@ZEA": {
+      "rva": 52956560,
+      "size": null
+    },
+    "?_Xlen@?$basic_string@_WU?$char_traits@_W@std@@U?$PadAllocator@_W@@@std@@SAXXZ": {
+      "rva": 15358848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_malloc",
+        "rva": "0x17c8d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_free",
+        "rva": "0x17c8d58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Objea5710@@QEAA@PEB_W@Z",
+        "rva": "0xea5710",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memmove",
+        "rva": "0x15a97f2",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_malloc3280d98@@3P6APEAX_K@ZEA",
+        "rva": "0x3280d98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy",
+        "rva": "0x15a97ec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gCustomFreeFn@@3P6AXPEAX@ZEA",
+        "rva": "0x3280d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlen@?$basic_string@_WU?$char_traits@_W@std@@U?$PadAllocator@_W@@@std@@SAXXZ",
+        "rva": "0xea5b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
