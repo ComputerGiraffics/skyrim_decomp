@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing; names from CrashLogger PDB as labelled.
 // SPDX-License-Identifier: CC0-1.0
 // bhkWorld, BSReadWriteLock, BSReadWriteLock::LockForWrite, BSReadWriteLock::UnlockForWrite: CRASHLOGGER_PDB(59818@2026.10.24)
-// WorldLockHolder, WorldLockOwner, WorldWriteLockGuard, WorldEntityTarget, InvokeWorldOp, ExecuteWithWriteLock, GetWorldObj, GetLockOwner, g_worldLockEnabled, writeLock, lockHolder, owner, lockMode, unk00, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26: GUESS(low)
+// a_owner, a_world, a_mode, LockForWriteIfEnabled, WorldLockHolder, WorldLockOwner, WorldWriteLockGuard, WorldEntityTarget, InvokeWorldOp, ExecuteWithWriteLock, GetWorldObj, GetLockOwner, g_worldLockEnabled, writeLock, lockHolder, owner, lockMode, unk00, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -88,15 +88,29 @@ public:
 
 struct WorldWriteLockGuard
 {
+    // Lock the world associated with a wrapper.
     WorldWriteLockGuard(bhkWorld* a_world, std::uint32_t a_mode) : lockMode(a_mode)
     {
         owner = a_world->GetLockOwner();
+        LockForWriteIfEnabled();
+    }
+
+    // Lock a world that the caller has already looked up.
+    WorldWriteLockGuard(WorldLockOwner* a_owner, std::uint32_t a_mode) : owner(a_owner), lockMode(a_mode)
+    {
+        LockForWriteIfEnabled();
+    }
+
+    // Take the holder's write lock when world locking is enabled.
+    void LockForWriteIfEnabled()
+    {
         if (owner != nullptr && owner->lockHolder != nullptr && g_worldLockEnabled)
         {
             owner->lockHolder->writeLock.LockForWrite();
         }
     }
 
+    // Release the world when this guard holds its write lock.
     ~WorldWriteLockGuard()
     {
         if (owner != nullptr && owner->lockHolder != nullptr && g_worldLockEnabled)

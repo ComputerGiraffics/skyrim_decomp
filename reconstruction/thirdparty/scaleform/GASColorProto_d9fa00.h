@@ -5,7 +5,7 @@
 // g_className_1a2d4bc: OBSERVED; the class names in the image
 // GASColorProto::setRGB, GASColorProto::getRGB: OBSERVED; the names of native functions in the tables of the image
 // GASColorObject: GUESS(low) STANDIN
-// GASColorObject::GetTarget, GASColorObject::proxy: GUESS(low)
+// GASColorObject::GetTarget, GASColorObject::SetTarget, GASColorObject::TakeOverProxy, GASColorObject::proxy, a_environment, a_target, a_proxy: GUESS(low)
 // Adapted bodies, all MIT and treated as adapted: CountedPtr::~CountedPtr, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:77; RefCountBase::AddRef, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GRefCountNTSImpl.cpp:5.
 #pragma once
 
@@ -17,6 +17,9 @@ extern const char g_className_1a2d4bc[];  // 0x1a2d4bc, the script name of the C
 class GASColorObject : public GASObject
 {
 public:
+    // The merged unit FreeFunction_d9ff50 has this constructor under names of its own.
+    GASColorObject(GASEnvironment* a_environment, GFxASCharacter* a_target);  // callee at 0xd9ff50
+
     // Gives the character to a_target, unless it is gone; then the proxy is given up, too.
     void GetTarget(CountedPtr<GFxASCharacter>* a_target)
     {
@@ -30,6 +33,25 @@ public:
             proxy->Release();
             proxy = nullptr;
         }
+    }
+
+    // Changes the color of another character from now on, or of none.
+    void SetTarget(GFxASCharacter* a_target)
+    {
+        if (a_target) {
+            TakeOverProxy(a_target->GetWeakProxy_cf31f0());
+        } else {
+            TakeOverProxy(nullptr);
+        }
+    }
+
+    // Takes over the reference that the caller has to a proxy.
+    void TakeOverProxy(CharacterProxy* a_proxy)
+    {
+        if (proxy) {
+            proxy->Release();
+        }
+        proxy = a_proxy;
     }
 
     CharacterProxy* proxy;  // 68

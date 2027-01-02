@@ -8,6 +8,7 @@
 // BGSPackageDataList, uids, dataSize, nextUID, BGSProcedureBase::ParameterArray, BGSPackageDataLocationWrapper: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::GetPackageThatIsRunning: SYMBOLS(tesv-2013-map); as in the merged skyrim/ai/AIProcess_6e9b70.h
 // CreateEscortFollowerPackage, PackageTarget, SetTargType, SetTargReference, AIWorldLocationContext, AllocateLocation, GetInstanceDataThatIsRunning, ActorPackageData, BGSProcedureTreeProcedure, SetProcedure, SetPointerMode, SetIndexMode, SetParam, PresizeAndNull, GetParameterCount, SetFlag0, bProtectLeader, PACKAGE_DATA, cPackType, pOwnerQuest, CreatePackageData, BGSPackageDataList::Add, Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSProcedureTreeConditionalItem, IProcedureTreeItem: from BGSProcedureTreeBranch_48a990.h, labelled there
 // BGSPackageDataTarget: EXE_RTTI STANDIN; only what the compared code uses is declared
 // CreateProcedure472700, CreateTreeItem48d100, g_procedureItemName: GUESS(low); as in the merged TESCustomPackageData49f360.h
 // ObjectRefHandle, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
@@ -16,6 +17,7 @@
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
+#include "BGSProcedureTreeBranch_48a990.h"
 #include "IPackageData.h"
 
 #include <cstddef>
@@ -248,15 +250,15 @@ public:
 static_assert(offsetof(BGSProcedureFollowTo, bProtectLeader) == 0x38, "bProtectLeader offset");
 
 // A node of the package's procedure tree that runs one procedure.
-class BGSProcedureTreeProcedure
+class BGSProcedureTreeProcedure : public BGSProcedureTreeConditionalItem
 {
 public:
     void SetProcedure(BGSProcedureBase* a_procedure);  // callee at 0x48a840
 };
 
-BGSProcedureBase*          CreateProcedure472700(const BSFixedString& a_name);  // callee at 0x472700
-BGSProcedureTreeProcedure* CreateTreeItem48d100(const BSFixedString& a_name);   // callee at 0x48d100
-IPackageData*              CreatePackageData(const BSFixedString& a_typeName);  // callee at 0x4508f0
+BGSProcedureBase*   CreateProcedure472700(const BSFixedString& a_name);  // callee at 0x472700
+IProcedureTreeItem* CreateTreeItem48d100(const BSFixedString& a_name);   // callee at 0x48d100
+IPackageData*       CreatePackageData(const BSFixedString& a_typeName);  // callee at 0x4508f0
 
 // Partial view: only the destructor.
 class TESPackageData

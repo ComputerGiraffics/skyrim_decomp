@@ -2,7 +2,7 @@
 // Code origin: original implementation written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASSelectionCtorFunction: CRASHLOGGER_PDB(59818@2026.10.24)
-// GASSelectionCtorFunction::getFocus, GASSelectionCtorFunction::setSelection, GASSelectionCtorFunction::getCaretIndex, GASSelectionCtorFunction::getBeginIndex, GASSelectionCtorFunction::getEndIndex: OBSERVED; the names of native functions in the tables of the image
+// GASSelectionCtorFunction::getFocus, GASSelectionCtorFunction::setSelection, GASSelectionCtorFunction::getCaretIndex, GASSelectionCtorFunction::getBeginIndex, GASSelectionCtorFunction::getEndIndex, GASSelectionCtorFunction::getFocusBitmask: OBSERVED; the names of native functions in the tables of the image
 // Adapted bodies: none.
 #pragma once
 
@@ -17,4 +17,5 @@ public:
     static void getCaretIndex(const GASFnCall& a_call);
     static void getBeginIndex(const GASFnCall& a_call);
     static void getEndIndex(const GASFnCall& a_call);
+    static void getFocusBitmask(const GASFnCall& a_call);  // compared: 0xdc51b0, in a unit of its own
 };

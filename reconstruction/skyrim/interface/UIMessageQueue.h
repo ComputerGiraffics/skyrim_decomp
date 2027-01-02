@@ -126,7 +126,7 @@ public:
 class MessageDataFactoryManager
 {
 public:
-    static IUIMessageData* Create(const BSFixedString& a_name);  // callee at 0x62e6a0
+    static IUIMessageData* Create(const BSFixedString& a_name);  // compared: 0x62e6a0
 };
 
 // The open menus.
