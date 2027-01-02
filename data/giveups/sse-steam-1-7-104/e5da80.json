@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe5da80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Loaded the item array and versioned records with Stream_e5f040. Used GPtr adoption and the shared GHash with a 64-bit key."
+      ],
+      "still_differs": "Nesting the version 13 check under version 9 fixed the branch. The size matches and the remaining difference is the order of two terms in the key calculation.",
+      "suspected_cause": "Keeping the shared fixed-size hash leaves term ordering to the compiler. Separating the record reader and naming the owned reference did not change it.",
+      "best_similarity": 97.32,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

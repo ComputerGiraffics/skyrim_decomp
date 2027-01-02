@@ -1,23 +1,36 @@
-# 0x75bd70 PlayerCharacter::Function75bd70
+# 0x75bd70 PlayerCharacter::DoRemovePerk
 
 <!-- tags: method/diagnostic -->
 
-- Function: 0x75bd70 PlayerCharacter::Function75bd70
+- Function: 0x75bd70 PlayerCharacter::DoRemovePerk
 - Label: GUESS(low)
-- Outcome: unsolved
-- Cause: register-allocation
-- Best score: 291/503 (aligned_matching_bytes)
-- Attempts: 8
+- Outcome: fixed
+- Cause: loop-shape
+- Best score: 503/503 (aligned_matching_bytes)
+- Attempts: 146
 
 ## What differed
 
-Indexed removal reduced the excess size substantially. The search still advances an extra pointer offset, and the live missing index and saved registers differ. The item comparison may be wrapped in a search predicate with its own saved state.
+The permanent-perk search added an extra running pointer offset when written as a plain `for` loop, and the temporary-perk search kept different saved values across the out-of-line comparison call.
 
 ## Spellings tried that did not help
 
 - Switched the counted and uncounted paths, replaced iterator removal with indexed tail replacement and used the shared array search.
-- Compared signed and unsigned missing indices, a conditional update of the found index, and an explicit early exit.
+- Compared signed and unsigned missing indices, conditional ternary updates, explicit early breaks, and direct member or free `operator==` declarations.
 
 ## Spelling that fixed it
 
-none
+Use a predicate functor wrapping the inline comparison helper for the temporary-perk presence check, a post-increment `while` search over `operator[]` for the permanent-perk searches, and a pointer-range `ForEach` helper over `BeginPtr`/`EndPtr` with a stateful decrement visitor for the temporary-perk branch:
+
+```cpp
+template <class T, class A, class U>
+inline std::uint32_t FindInArray(const BSTArray<T, A>& a_array, const U& a_value) {
+    std::uint32_t found = BSTArray<T, A>::kNotFound;
+    const std::uint32_t count = a_array._size;
+    std::uint32_t i = 0;
+    while (i < count && found == BSTArray<T, A>::kNotFound) {
+        if (a_array[i++] == a_value) found = i - 1;
+    }
+    return found;
+}
+```

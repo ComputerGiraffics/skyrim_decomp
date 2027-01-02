@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?ConvertProperties@ObjectBindPolicy@GameScript@@QEBAX_KAEBV?$BSTSmartPointer@VBoundScript@BSScript@@@@AEAV?$BSTScrapHashMap@VBSFixedString@@VVariable@BSScript@@@@AEAI@Z": {
+      "rva": 10212272,
+      "size": 613
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "??0?$BSTScrapHashMap@VBSFixedString@@VVariable@BSScript@@@@QEAA@I@Z": {
+      "rva": 10222704,
+      "size": null
+    },
+    "??RConvertPropertyFunctor@GameScript@@QEAA?AW4ForEachResult@BSContainer@@AEBVBSFixedString@@AEBVSimpleValue@BoundScript@BSScript@@@Z": {
+      "rva": 10224336,
+      "size": null
+    },
+    "??1ObjectTypeInfo@BSScript@@QEAA@XZ": {
+      "rva": 21569024,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@VVariable@BSScript@@@@@@IEAA@XZ": {
+      "rva": 10223552,
+      "size": null
+    },
+    "?DiscardEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@VVariable@BSScript@@@@@@SAXAEBVBSFixedString@@AEAVVariable@BSScript@@@Z": {
+      "rva": 10228624,
+      "size": null
+    },
+    "?Cleanup@Variable@BSScript@@AEAAXXZ": {
+      "rva": 21568000,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?Deallocate@ScrapHeap@@QEAAXPEAX@Z": {
+      "rva": 13499488,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ": {
+      "rva": 3409088,
+      "size": null
+    },
+    "??1?$BSTScrapHashMap@VBSFixedString@@VVariable@BSScript@@@@QEAA@XZ": {
+      "rva": 10223760,
+      "size": null
+    },
+    "??1ConvertPropertyFunctor@GameScript@@QEAA@XZ": {
+      "rva": 10223952,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertProperties@ObjectBindPolicy@GameScript@@QEBAX_KAEBV?$BSTSmartPointer@VBoundScript@BSScript@@@@AEAV?$BSTScrapHashMap@VBSFixedString@@VVariable@BSScript@@@@AEAI@Z",
+        "rva": "0x9bd3b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$BSTScrapHashMap@VBSFixedString@@VVariable@BSScript@@@@QEAA@I@Z",
+        "rva": "0x9bfc70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??RConvertPropertyFunctor@GameScript@@QEAA?AW4ForEachResult@BSContainer@@AEBVBSFixedString@@AEBVSimpleValue@BoundScript@BSScript@@@Z",
+        "rva": "0x9c02d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "rva": "0x1491e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@VVariable@BSScript@@@@@@IEAA@XZ",
+        "rva": "0x9bffc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DiscardEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@VVariable@BSScript@@@@@@SAXAEBVBSFixedString@@AEAVVariable@BSScript@@@Z",
+        "rva": "0x9c1390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Cleanup@Variable@BSScript@@AEAAXXZ",
+        "rva": "0x1491a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
+        "rva": "0xcdfc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ",
+        "rva": "0x3404c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTScrapHashMap@VBSFixedString@@VVariable@BSScript@@@@QEAA@XZ",
+        "rva": "0x9c0090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ConvertPropertyFunctor@GameScript@@QEAA@XZ",
+        "rva": "0x9c0150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

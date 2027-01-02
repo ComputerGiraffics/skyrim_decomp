@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3fbcc0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used a shared reference wrapper and paired collision processing, comparing named references with an array and a converted point."
+      ],
+      "still_differs": "The two named references recover the expected cleanup states but their stack slots and the contact point conversion still differ.",
+      "suspected_cause": "The point conversion helper may keep its three float components live through a different argument boundary.",
+      "best_similarity": 63.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

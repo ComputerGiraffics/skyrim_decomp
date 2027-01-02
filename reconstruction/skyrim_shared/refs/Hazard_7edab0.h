@@ -12,6 +12,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:102 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // HazardSpawnData stands for the structure the sibling calls SpawnData; the members carry its meanings.
 // HazardOverlapCheck, found, count, query, HazardManager, CheckHazardLimit, Function7ef110, Visit7eefd0, HazardSearch7ed530: GUESS(low); HazardSearch7ed530 and Visit7eefd0 as in unmapped/support/HazardFinder7ed530_7ed530.h
+// Hazard::GetOwner, Hazard::GetHazard, Hazard::GetRadius, Hazard::IsQueued, ActorCause::GetActor, HazardPointer, HazardManager::ForEachHazard, a_visitor, a_handle: GUESS(low)
+// Hazard::kQueuedBit: GUESS(low); as in skyrim_shared/refs/Hazard_7edef0.h
+// HazardManager::unk00, HazardManager::lock, HazardManager::unk0C, HazardManager::hazards: GUESS(low); as in unmapped/support/HazardList_7ed3b0.h
+// NiPoint3::SqrLength: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Hazard::SetMagnitude: CRASHLOGGER_PDB(59818@2026.10.24)
 // lock90, unk9C: GUESS(low); as in the merged unit skyrim_shared/refs/TESObjectREFR_69ff80.h
 // TESObjectCELL::AttachReference: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -24,6 +28,12 @@
 // Similar short helper: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:53 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsaudio/bsaudiomanager_ob1_variant.cpp:7 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectsunbeams.cpp:194 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive_ob1_variant.cpp:1369 resembles NiPoint3::SqrLength (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:45175 resembles NiPoint3::SqrLength (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:147 resembles NiPoint3::SqrLength (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_c_o2.cpp:849 (BSTArray::ForEach, which HazardManager::ForEachHazard follows; CC0-1.0)
 // Hazard::Create, IsBlockedByHazard, NiMatrix3::SetColumn: GUESS(low)
 #pragma once
 
@@ -32,6 +42,8 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSSpinLock.h"
+#include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bscore/BSTArray_ce0980.h"
 #include "bssystem/ModelHandle_5e0220.h"
 #include "declarations/BSTEventSink.h"
 #include "gamebryo/nianimation/IAnimationGraphManagerHolder_6f6240.h"
@@ -65,6 +77,12 @@ public:
 
     // The point on the other side of the origin.
     NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+
+    // The way from another point to this one.
+    NiPoint3 operator-(const NiPoint3& a_point) const { return NiPoint3(x - a_point.x, y - a_point.y, z - a_point.z); }
+
+    // The square of the length.
+    float SqrLength() const { return x * x + y * y + z * z; }
 
     NiPoint3 UnitCross(const NiPoint3& a_point) const;  // callee at 0x56f9e0
 
@@ -155,6 +173,8 @@ class Actor :
 class ActorCause
 {
 public:
+    ActorHandle GetActor() const { return actor; }
+
     ActorHandle actor;  // 00
 };
 
@@ -248,7 +268,8 @@ static_assert(offsetof(HazardSpawnData, actorCause) == 0x38, "HazardSpawnData::a
 class Hazard : public TESObjectREFR
 {
 public:
-    static constexpr FormType kPlacedHazard = static_cast<FormType>(0x46);
+    static constexpr FormType      kPlacedHazard = static_cast<FormType>(0x46);
+    static constexpr std::uint32_t kQueuedBit = 3;
 
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
 
@@ -258,6 +279,13 @@ public:
     virtual void Initialize();         // A2
     virtual void Unk_A3();             // A3
     virtual bool IsPermanent() const;  // A4
+
+    ActorHandle GetOwner() const { return BSUntypedPointerHandle{ ownerActor }; }
+    BGSHazard*  GetHazard() const { return hazard; }
+    float       GetRadius() const { return radius; }
+
+    // Whether the hazard is already on its way out.
+    bool IsQueued() const { return ((flags >> kQueuedBit) & 1) != 0; }
 
     void SetRadius(float a_radius) { radius = a_radius; }
     void SetMagnitude(float a_magnitude) { magnitude = a_magnitude; }
@@ -282,28 +310,53 @@ public:
 };
 static_assert(sizeof(Hazard) == 0xE0, "Hazard size");
 
-// What the walk at 0x7ef110 is given and fills in.
+using HazardPointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Hazard>>;
+
+// Looks for a placed hazard that is too close to a new one. The walk at 0x7ef110 hands it every hazard.
 struct HazardOverlapCheck
 {
+    BSContainer::ForEachResult operator()(BSPointerHandle<Hazard> a_handle);
+
     const HazardSpawnData* data;   // 00
     bool                   found;  // 08
 };
 
-// What the walk at 0x7eefd0 is given and fills in.
+// Counts the hazards of one kind that one actor caused, and keeps the oldest. The walk at 0x7eefd0 hands it every hazard.
 struct HazardSearch7ed530
 {
+    BSContainer::ForEachResult operator()(BSPointerHandle<Hazard> a_handle);
+
     const HazardSpawnData* query;  // 00
     Hazard*                found;  // 08
     std::uint32_t          count;  // 10
 };
 
+// Every hazard placed in the world.
 class HazardManager
 {
 public:
     void CheckHazardLimit(const HazardSpawnData& a_data);
-    void Function7ef110(HazardOverlapCheck* a_check);  // callee at 0x7ef110
-    void Visit7eefd0(HazardSearch7ed530* a_search);    // callee at 0x7eefd0
+    void Function7ef110(HazardOverlapCheck* a_check);  // compared: 0x7ef110
+    void Visit7eefd0(HazardSearch7ed530* a_search);    // compared: 0x7eefd0
+
+    // Hands the hazards to a visitor, one after the other, until it asks to stop. The caller holds the lock.
+    template <class Visitor>
+    void ForEachHazard(Visitor& a_visitor) const
+    {
+        for (const BSPointerHandle<Hazard>& hazard : hazards) {
+            if (a_visitor(hazard) != BSContainer::ForEachResult::kContinue) {
+                break;
+            }
+        }
+    }
+
+    std::uint32_t                     unk00;    // 00
+    BSSpinLock                        lock;     // 04; held while the list is walked
+    std::uint32_t                     unk0C;    // 0C
+    BSTArray<BSPointerHandle<Hazard>> hazards;  // 10
 };
+static_assert(offsetof(HazardManager, lock) == 0x04, "HazardManager::lock offset");
+static_assert(offsetof(HazardManager, hazards) == 0x10, "HazardManager::hazards offset");
 
 void Function7ed000(HazardManager* a_manager, Hazard* a_hazard);  // callee at 0x7ed000
 

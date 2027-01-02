@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/013b3f84ce9efe165ca5965671c019831ed0cb9aceb757d0aaea2e135b5a0555.json",
+  "versions": [
+    {
+      "sha256": "013b3f84ce9efe165ca5965671c019831ed0cb9aceb757d0aaea2e135b5a0555",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?PerformWeatherStateOp@Sky@@QEAAXW4WeatherStateOperation@1@@Z",
+        "?Function4199A0@Sky@@QEAAXXZ",
+        "?storedState@?1??PerformWeatherStateOp@Sky@@QEAAXW4WeatherStateOperation@2@@Z@4VStoredWeatherState@@A",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??0BGSLoadGameBuffer@@QEAA@XZ",
+        "??_7WeatherStateLoadBuffer@@6B@",
+        "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
+        "?GetThreadScrapHeap@@YAPEAVScrapHeap@@PEAVMemoryManager@@I@Z",
+        "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+        "memcpy_s",
+        "?LoadGame@Sky@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?SetBaseTexturesFromWeather@Clouds@@QEAAXAEBVTESWeather@@@Z",
+        "?g_currentCubeSize@@3MA",
+        "?CreatePrecip@Precipitation@@SAXAEAV?$NiPointer@VBSGeometry@@@@AEBVBGSShaderParticleGeometryData@@AEAM2@Z",
+        "?UpdateSkyStaticRefs@Sky@@QEAAXXZ",
+        "?SetMode@Sky@@QEAAXW4Mode@1@@Z",
+        "??1BGSLoadGameBuffer@@UEAA@XZ",
+        "??0BGSSaveGameBuffer@@QEAA@XZ",
+        "?SaveGame@Sky@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1BGSSaveGameBuffer@@UEAA@XZ",
+        "??1WeatherStateLoadBuffer@@UEAA@XZ",
+        "??1MemoryContextScope@@QEAA@XZ",
+        "?Release@BSTArrayHeapAllocator@@QEAAXXZ",
+        "?t_memoryContext@@3IA"
+      ]
+    }
+  ]
+}

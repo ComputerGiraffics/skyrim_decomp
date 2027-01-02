@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?SetLOSMapFromSeenTriangles@BSPathingLOSGrid@@QEAA_NAEBV?$BSTSmartPointer@VBSPathingLOSMap@@@@@Z": {
+      "rva": 18879728,
+      "size": 358
+    },
+    "?GetArrayForNavMesh@BSPathingLOSMap@@QEAAPEAEI@Z": {
+      "rva": 18886768,
+      "size": null
+    },
+    "?GetNavMesh@BSNavmeshInfo@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@@@@Z": {
+      "rva": 18786832,
+      "size": null
+    },
+    "?GetTrianglesForGridCell@@YAPEAV?$BSTArray@G@@PEBVBSNavmesh@@I@Z": {
+      "rva": 18772160,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VBSNavmesh@@@@QEAA@XZ": {
+      "rva": 4980912,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLOSMapFromSeenTriangles@BSPathingLOSGrid@@QEAA_NAEBV?$BSTSmartPointer@VBSPathingLOSMap@@@@@Z",
+        "rva": "0x12014f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetArrayForNavMesh@BSPathingLOSMap@@QEAAPEAEI@Z",
+        "rva": "0x1203070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNavMesh@BSNavmeshInfo@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@@@@Z",
+        "rva": "0x11eaa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTrianglesForGridCell@@YAPEAV?$BSTArray@G@@PEBVBSNavmesh@@I@Z",
+        "rva": "0x11e70c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VBSNavmesh@@@@QEAA@XZ",
+        "rva": "0x4c00b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

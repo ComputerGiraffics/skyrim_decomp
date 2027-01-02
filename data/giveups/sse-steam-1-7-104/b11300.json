@@ -31,6 +31,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Specialized in-place construction for the hand array and tried a typed rotation with the shared array assignment."
+      ],
+      "still_differs": "Four indexed loads in the assignment loop use the base and index registers in the opposite order.",
+      "suspected_cause": "The synthesized member assignment may expose vector fields differently to the optimizer.",
+      "best_similarity": 97.14,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "__xmm@3f800000000000000000000000000000": {
+      "rva": 25078656,
+      "size": null
+    },
+    "__xmm@0000000000000000000000003f800000": {
+      "rva": 25275296,
+      "size": null
+    },
+    "?Function74a530@PlayerCharacter@@QEAAXAEAUNiPoint3@@0_N@Z": {
+      "rva": 7644464,
+      "size": 409
+    },
+    "?g_playerCamera31a5478@@3PEAVPlayerCamera@@EA": {
+      "rva": 52057208,
+      "size": null
+    },
+    "?GetFirstPersonNodePosition_14084B030@PlayerCamera@@QEBAXAEAUNiPoint3@@@Z": {
+      "rva": 9407504,
+      "size": null
+    },
+    "?sub_14084B430@PlayerCamera@@QEAAXAEAUNiPoint3@@_N@Z": {
+      "rva": 9408560,
+      "size": null
+    },
+    "__libm_sse2_sincosf_": {
+      "rva": 22708304,
+      "size": null
+    },
+    "?GetRotationX@Character@@QEBAMXZ": {
+      "rva": 6893216,
+      "size": null
+    },
+    "??DNiMatrix3@@QEBA?AU0@AEBU0@@Z": {
+      "rva": 1926528,
+      "size": null
+    },
+    "?UnitizeVector2b6540@@YAXAEAUNiPoint3@@@Z": {
+      "rva": 2843968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3f800000000000000000000000000000",
+        "rva": "0x17eab80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@0000000000000000000000003f800000",
+        "rva": "0x181aba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function74a530@PlayerCharacter@@QEAAXAEAUNiPoint3@@0_N@Z",
+        "rva": "0x74a530",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_playerCamera31a5478@@3PEAVPlayerCamera@@EA",
+        "rva": "0x31a5478",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFirstPersonNodePosition_14084B030@PlayerCamera@@QEBAXAEAUNiPoint3@@@Z",
+        "rva": "0x8f8c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sub_14084B430@PlayerCamera@@QEAAXAEAUNiPoint3@@_N@Z",
+        "rva": "0x8f9030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__libm_sse2_sincosf_",
+        "rva": "0x15a8050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRotationX@Character@@QEBAMXZ",
+        "rva": "0x692ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??DNiMatrix3@@QEBA?AU0@AEBU0@@Z",
+        "rva": "0x1d6580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnitizeVector2b6540@@YAXAEAUNiPoint3@@@Z",
+        "rva": "0x2b6540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -35,6 +35,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Read each adjacent size once before unlinking, reused it across the merge and tried separate cursor and ring head assignments."
+      ],
+      "still_differs": "Length and unwind agree. The saved ring head and current cursor exchange roles on restart, and the sentinel reload comes later.",
+      "suspected_cause": "The head assignment order may change how the compiler keeps the original bucket across a merge.",
+      "best_similarity": 96.23,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

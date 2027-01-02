@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9666edb22008c43c6c2d045883849a02d5fbd29ed5763305d2967dd1c40e596b.json",
+  "versions": [
+    {
+      "sha256": "9666edb22008c43c6c2d045883849a02d5fbd29ed5763305d2967dd1c40e596b",
+      "base": null,
+      "added": [
+        "__imp_malloc",
+        "__imp_free",
+        "??0Objea5710@@QEAA@PEB_W@Z",
+        "memmove",
+        "?g_malloc3280d98@@3P6APEAX_K@ZEA",
+        "memcpy",
+        "?gCustomFreeFn@@3P6AXPEAX@ZEA",
+        "?_Xlen@?$basic_string@_WU?$char_traits@_W@std@@U?$PadAllocator@_W@@@std@@SAXXZ"
+      ]
+    }
+  ]
+}

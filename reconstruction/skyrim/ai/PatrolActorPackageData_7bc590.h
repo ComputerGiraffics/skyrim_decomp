@@ -2,10 +2,10 @@
 // Code origin: written from the pinned image listing; the base class and the save calls follow skyrim/ai/SandBoxActorPackageData_7bf320 of the open pull request 4603 (commit b1d25081d4, same contributor, MIT), LoadReferenceHandle follows the merged unit skyrim_shared/saveload/TempLoadGameBuffer_17a940, HandleOf and ReadFormAs follow skyrim/ai/BGSProcedureShoutExecState_484e30.h of the open pull request 4634 (commit 25741b858b, same contributor, MIT), and the array loop follows the merged unit unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PatrolActorPackageData, ActorPackageData: EXE_RTTI STANDIN; the two functions are slots 5 and 6 of the table of PatrolActorPackageData; declared again because the merged headers of the two classes declare neither slot and give the array no type
-// PatrolActorPackageData::SaveGame, PatrolActorPackageData::LoadGame, ActorPackageData::SaveGame, ActorPackageData::LoadGame, GetReferences, a_buffer, count, handle, refr, i: GUESS(low); invented names
+// PatrolActorPackageData: EXE_RTTI STANDIN; the two functions are slots 5 and 6 of the table of PatrolActorPackageData
+// ActorPackageData: from skyrim_shared/actors/ActorPackageData_6e1000.h, labelled there
+// PatrolActorPackageData::SaveGame, PatrolActorPackageData::LoadGame, GetReferences, a_buffer, count, handle, refr, i: GUESS(low); the first two override the functions that the base class has under the names of the New Vegas sibling
 // unk08, unk0C, unk30, unk34, flag35, unk38, targetHandle, references: GUESS(low); unk30, unk34, flag35 and unk38 as in the merged header unmapped/support/PatrolActorPackageData_7bc200.h, targetHandle as in unmapped/leaves/PatrolActorPackageData_7bc0f0.h
-// Slot01, Slot02, Slot03, Slot04: GUESS(low); virtual slots whose names are unknown
 // PatrolHandleArray, PatrolHandleArray::operator[], a_index: GUESS(low) STANDIN; the merged array with its elements typed
 // kLastMode: GUESS(low); the highest value of unk08 that loading keeps
 // SaveVariable639cd0, a_value: GUESS(low); BGSSaveGameBuffer::SaveVariable in the merged header BGSSaveGameBuffer.h
@@ -20,6 +20,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/ActorPackageData_6e1000.h"
 #include "../../skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h"
 #include "../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
 #include "../../unmapped/support/FreeFunction_1b5890.h"
@@ -81,22 +82,11 @@ struct PatrolHandleArray : public BSTArrayHeap
 static_assert(offsetof(PatrolHandleArray, size) == 0x10, "PatrolHandleArray::size offset");
 static_assert(sizeof(PatrolHandleArray) == 0x18, "PatrolHandleArray size");
 
-class ActorPackageData
-{
-public:
-    virtual ~ActorPackageData();                         // 00
-    virtual void Slot01();                               // 01
-    virtual void Slot02();                               // 02
-    virtual void Slot03();                               // 03
-    virtual void Slot04();                               // 04
-    virtual void SaveGame(BGSSaveGameBuffer* a_buffer);  // 05
-    virtual void LoadGame(BGSLoadGameBuffer* a_buffer);  // 06
-};
-
 // What an actor running a patrol package keeps.
 class PatrolActorPackageData : public ActorPackageData
 {
 public:
+    PatrolActorPackageData();  // external: 0x7bc0f0
     static constexpr std::uint32_t kLastMode = 3;
 
     // Writes the values and the references of the array; targetHandle is not written.

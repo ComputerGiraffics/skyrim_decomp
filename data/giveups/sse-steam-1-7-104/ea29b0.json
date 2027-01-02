@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xea29b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a separable blur with replicated borders, a byte queue and then a sample wrapper. Kept the last pixel across edge iterations."
+      ],
+      "still_differs": "Both compilers vectorized initialization of the first half window and emitted an extra alias check for the queue.",
+      "suspected_cause": "The original handles pairs of bytes in the first half. A different sample or window representation may affect the optimizer's alias analysis.",
+      "best_similarity": 11.79,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

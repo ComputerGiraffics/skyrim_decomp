@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; declarations of the included merged headers).
+// Source exposure: mixed (the pinned image listing; declarations of the included merged headers; sibling decompilation code through BSTSmallSharedArray_148bf20.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BindPolicy14897b0, BindInterface14897b0, BoundTable14897b0, BoundEntry14897b0, UnbindEntry14897b0, Function14897b0, Slot01, Slot02, Slot03, Slot04, RemoveAllBoundObjects, ClearEach, Clear, kBindContext14897b0: GUESS(low) STANDIN
-// key, value, next, unk00, unk18, unk20, size, freeCount, lastFree, sentinel, entries, vm, bindInterface, lock, table, emptyHandle, a_visit, a_key, a_value, a_handle: GUESS(low)
-// MemContext_1488420, BSSpinLock, BSSpinLockGuard, InnerObj_1488420, SubObj_1488420, Host_1488420: declared and labelled in the included headers
-// Adapted bodies: the form of BoundTable14897b0::ClearEach follows ScatterTable62c000::ClearEachImpl in unmapped/support/ScatterTable62c000.h (this project, CC0-1.0).
+// BindPolicy14897b0, BindInterface14897b0, BoundTable14897b0, BoundEntry14897b0, UnbindEntry14897b0, Function14897b0, Slot01, Slot02, Slot03, Slot04, RemoveAllBoundObjects, Clear, BoundScripts14897b0, DiscardEntry14897b0, kBindContext14897b0: GUESS(low) STANDIN
+// key, value, next, unk00, unk18, unk20, size, freeCount, lastFree, sentinel, entries, vm, bindInterface, lock, table, emptyHandle, left, storage, a_visit, a_release, a_key, a_value, a_handle: GUESS(low)
+// MemContext_1488420, BSSpinLock, BSSpinLockGuard, InnerObj_1488420, SubObj_1488420, BSTSmallSharedArray, SharedReference630200: declared and labelled in the included headers
+// Adapted bodies: the form of BoundTable14897b0::Clear follows ScatterTable62c000::ClearEachImpl in unmapped/support/ScatterTable62c000.h (this project, CC0-1.0).
 #pragma once
 
 #include <cstddef>
@@ -12,6 +12,9 @@
 
 #include "FreeFunction_1488420.h"
 #include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bscore/BSTSmallSharedArray_148bf20.h"
+#include "bscore/CountedReference.h"
+#include "bscore/MemoryManager.h"
 
 // The memory context that the binding code selects.
 constexpr std::uint32_t kBindContext14897b0 = 0x18;
@@ -28,6 +31,9 @@ public:
     virtual void RemoveAllBoundObjects(void* a_handle) = 0;  // 05
 };
 
+// The scripts bound to one handle.
+using BoundScripts14897b0 = BSTSmallSharedArray<SharedReference630200>;
+
 struct BoundEntry14897b0
 {
     // Shows the pair to the visitor, then marks the entry as unused and destroys the value.
@@ -36,21 +42,27 @@ struct BoundEntry14897b0
     {
         a_visit(&key, &value);
         next = nullptr;
-        value.~Host_1488420();
+        value.~BoundScripts14897b0();
     }
 
-    void*              key;    // 00, a handle
-    Host_1488420       value;  // 08
-    BoundEntry14897b0* next;   // 18; null while the entry is unused
+    void*               key;    // 00, a handle
+    BoundScripts14897b0 value;  // 08
+    BoundEntry14897b0*  next;   // 18; null while the entry is unused
 };
 static_assert(sizeof(BoundEntry14897b0) == 0x20, "BoundEntry14897b0 size");
+
+// Runs before an entry goes away with its table; it does nothing.
+// noexcept: the exception data of 0x1488250 has two terminate states, one of the destructor of the table and, inside it, one of the destructor
+// of an entry's value. The first one is open at this call, but its entry in the image begins only at the next call, the release of the value,
+// which has to have it. This function cannot throw: its body is empty, as the merged unmapped/leaves/Leaf9f1920.cpp shows.
+void DiscardEntry14897b0(void** a_key, BoundScripts14897b0* a_value) noexcept;  // external: 0x9f1920
 
 // The table of the bound objects.
 struct BoundTable14897b0
 {
-    // Visits and empties each entry in use and keeps the storage.
+    // Visits and empties each entry in use. The storage is freed or kept, as the caller asks.
     template <class Visitor>
-    void ClearEach(Visitor& a_visit)
+    void Clear(Visitor& a_visit, bool a_release)
     {
         BoundEntry14897b0* entry = entries;
         if (entry) {
@@ -61,11 +73,23 @@ struct BoundTable14897b0
                 }
                 ++entry;
             }
+            if (a_release) {
+                BoundEntry14897b0* const storage = entries;
+                MemoryManager::Instance().Deallocate(storage, false);
+                entries = nullptr;
+                size = 0;
+            }
         } else {
             size = 0;
         }
         freeCount = size;
         lastFree = size;
+    }
+
+    // Discards what is left and frees the storage.
+    ~BoundTable14897b0()
+    {
+        Clear(DiscardEntry14897b0, true);
     }
 
     std::uint32_t      unk00;      // 00
@@ -82,7 +106,7 @@ static_assert(offsetof(BoundTable14897b0, entries) == 0x20, "BoundTable14897b0::
 class BindPolicy14897b0
 {
 public:
-    virtual ~BindPolicy14897b0();  // 00
+    virtual ~BindPolicy14897b0();  // 00, compared: 0x1488250
     virtual void Slot01();         // 01
     virtual void Slot02();         // 02
     virtual void Slot03();         // 03

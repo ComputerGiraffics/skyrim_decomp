@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xeccb30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared checked copy, a named first child, distinct updates to the page counts and a common final shift."
+      ],
+      "still_differs": "The checked copy restores the two expanded transfers and the separate third call. How the first child index and remaining counts are saved still differs.",
+      "suspected_cause": "The updated left count may be derived from a separate insertion cursor that advances after moving the parent key.",
+      "best_similarity": 59.81,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

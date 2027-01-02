@@ -331,8 +331,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 10,
-      "matched_bytes": 1754
+      "verified_matches": 29,
+      "matched_bytes": 2992
     },
     "orstedra": {
       "handle": "orstedra",
@@ -466,8 +466,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 113,
-      "matched_bytes": 39293
+      "verified_matches": 166,
+      "matched_bytes": 64259
     },
     "sresende-ux": {
       "handle": "sresende-ux",
@@ -637,8 +637,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 67,
-      "matched_bytes": 14340
+      "verified_matches": 114,
+      "matched_bytes": 34024
     },
     "yn1046": {
       "handle": "yn1046",
@@ -646,8 +646,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 401,
-      "matched_bytes": 99416
+      "verified_matches": 411,
+      "matched_bytes": 106202
     }
   }
 }

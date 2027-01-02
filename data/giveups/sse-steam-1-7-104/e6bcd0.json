@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe6bcd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Wrote the TGA header one field at a time, then the grayscale palette and rows. Tested a scanline helper and an explicit offset."
+      ],
+      "still_differs": "Separate conditional writes and selecting the non-alpha descriptor first recovered the entire header. The only remaining difference is the row address calculation.",
+      "suspected_cause": "The order of the factors in the row offset expression may depend on the scanline accessor and its argument types.",
+      "best_similarity": 99.22,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

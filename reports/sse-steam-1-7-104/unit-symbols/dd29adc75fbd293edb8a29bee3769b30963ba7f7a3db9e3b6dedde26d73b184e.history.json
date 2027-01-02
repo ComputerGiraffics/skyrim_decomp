@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dd29adc75fbd293edb8a29bee3769b30963ba7f7a3db9e3b6dedde26d73b184e.json",
+  "versions": [
+    {
+      "sha256": "dd29adc75fbd293edb8a29bee3769b30963ba7f7a3db9e3b6dedde26d73b184e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?MakeTextNode@@YAPEAUTextNode@@PEAUTextTree@@$$QEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@Z",
+        "?AllocateTextNode@@YAPEAUTextNode@@PEAUTextTree@@@Z",
+        "?ReleaseTextNode@@YAXPEAUTextTree@@PEAUTextNode@@@Z",
+        "_CxxThrowException"
+      ]
+    }
+  ]
+}

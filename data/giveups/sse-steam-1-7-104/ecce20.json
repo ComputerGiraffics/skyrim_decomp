@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xecce20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried direct checked copies, a shared separator copy, and placement construction of the resource identifier when inserting on the right."
+      ],
+      "still_differs": "Direct copies inline only the first separator transfer. A common helper expands all three instead of two.",
+      "suspected_cause": "The original page methods may wrap moves of individual keys and entire child ranges at different levels.",
+      "best_similarity": 33.02,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

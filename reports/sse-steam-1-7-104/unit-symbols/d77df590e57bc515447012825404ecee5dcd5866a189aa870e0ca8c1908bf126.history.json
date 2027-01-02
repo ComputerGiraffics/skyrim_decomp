@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d77df590e57bc515447012825404ecee5dcd5866a189aa870e0ca8c1908bf126.json",
+  "versions": [
+    {
+      "sha256": "d77df590e57bc515447012825404ecee5dcd5866a189aa870e0ca8c1908bf126",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "??0Buffer@@QEAA@XZ",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7Buffer@@6B@"
+      ]
+    }
+  ]
+}

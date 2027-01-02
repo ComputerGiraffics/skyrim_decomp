@@ -3,11 +3,9 @@
 // Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ~BSTScatterTableBase: SYMBOLS(tesv-2013-map); the map has destructors of that class, and ScatterTable8dd5f0 stands for one instance
-// CombatPathManager, CombatPathManager::QueuedPathData, CombatPathManager::QueuedPathData::~QueuedPathData: SYMBOLS(tesv-2013-map); the map has a hash table from CombatPath* to this type
 // CombatPath: CRASHLOGGER_PDB(59818@2026.10.24)
-// QueuedPathData::unk00, QueuedPathData::unk08, QueuedPathData::unk10: GUESS(low)
-// ScatterTable8dd5f0, TableStorage8dd5f0, Entry8dd5f0, Traits8dd5f0, Discard_8ddc40, DestroyEntries, Free, Release, storage, pSentinel, pTable, unk18, a_key, a_value, a_table, a_block: GUESS(low)
-// BSTScatterTableKernel, BSTScatterTableEntry, BSTScatterTableDefaultKVStorage, MemoryManager: from the included headers, labelled there
+// ScatterTable8dd5f0, TableStorage8dd5f0, Entry8dd5f0, Traits8dd5f0, Discard_8ddc40, DestroyEntries, Free, Release, storage, pSentinel, pTable, unk18, a_key, a_value, a_table, a_block, g_sentinel20b9fb8: GUESS(low)
+// BSTScatterTableKernel, BSTScatterTableEntry, BSTScatterTableDefaultKVStorage, MemoryManager, CombatPathManager, CombatPathManager::QueuedPathData: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -15,29 +13,12 @@
 
 #include "../../bscore/BSTScatterTableKernel_12b7770.h"
 #include "../../bscore/MemoryManager.h"
-
-class CombatPath;
-
-// The manager that owns the table. The merged CombatPathT_8ea590.h declares it as CombatPathingManager, a guessed name,
-// and has neither this name nor the nested type.
-class CombatPathManager
-{
-public:
-    // What the manager keeps for one path. Only its destructor is used here; the members are the three counted
-    // pointers that destructor releases.
-    struct QueuedPathData
-    {
-        ~QueuedPathData();  // callee at 0x8dd7a0, declared only
-
-        void* unk00;  // 00
-        void* unk08;  // 08
-        void* unk10;  // 10
-    };
-    static_assert(sizeof(QueuedPathData) == 0x18, "QueuedPathData size");
-};
+#include "../../skyrim/ai/combat/CombatPathManager.h"
 
 using Entry8dd5f0 = BSTScatterTableEntry<CombatPath*, CombatPathManager::QueuedPathData, BSTScatterTableDefaultKVStorage>;
 static_assert(sizeof(Entry8dd5f0) == 0x28, "Entry8dd5f0 size");
+
+extern Entry8dd5f0 g_sentinel20b9fb8;  // data at 0x20b9fb8; ends the chains of the table
 
 struct Traits8dd5f0
 {
@@ -74,6 +55,16 @@ public:
 class ScatterTable8dd5f0 : public BSTScatterTableKernel<Traits8dd5f0>
 {
 public:
+    // Starts without entries; the constructor of the manager at 0x8dc950 contains this body.
+    ScatterTable8dd5f0()
+    {
+        uiSize = 0;
+        uiFree = 0;
+        uiLastFree = 0;
+        pSentinel = &g_sentinel20b9fb8;
+        storage.pTable = nullptr;
+    }
+
     ~ScatterTable8dd5f0();  // compared: 0x8dd5f0
 
     void DestroyEntries(EntryType* a_table);

@@ -2,11 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCompressedMeshShapeData, hkpCompressedMeshShape, bhkCompressedMeshShape, a_out, materialID, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk44, unk120, bhkCompressedMeshShapeCinfo, a_storage, a_created, Function1082fb0, operator new, operator delete: GUESS(low)
+// bhkCompressedMeshShape::Unk_2B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the base declaration
+// unk44, unk120, bhkCompressedMeshShapeCinfo, a_storage, a_created, a_free, Function1082fb0, operator new, operator delete: GUESS(low)
+// bhkCompressedMeshShapeCinfo::operator delete(void*), a_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name and body from TES_HEAP_REDEFINE_NEW in include/RE/M/MemoryManager.h, as in bhkRigidBody.h
 // Function1082fb0: the merged Unlock1082fb0.h declares it for a class of its own; the CrashLogger PDB places it on bhkShape
 #pragma once
 
-#include "bshavok/bhkCapsuleShape_1088490.h"
+#include "bhkCapsuleShape_1088490.h"
 
 class bhkCompressedMeshShapeData : public NiObject
 {
@@ -46,6 +48,10 @@ struct bhkCompressedMeshShapeCinfo : bhkCinfo
     // The records are built in storage the caller has already taken from a heap.
     static void* operator new(std::size_t, void* a_storage) { return a_storage; }
     static void operator delete(void*, void*) {}
+    // The usual form, which comes together with the placement form, as in bhkRigidBodyCinfo of bhkRigidBody.h.
+    static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
+
+    ~bhkCompressedMeshShapeCinfo();  // releases the mesh data
 
     std::uint32_t                         materialID;  // 00
     NiPointer<bhkCompressedMeshShapeData> data;        // 08
@@ -58,6 +64,7 @@ static_assert(sizeof(bhkCompressedMeshShapeCinfo) == 0x30, "bhkCompressedMeshSha
 class bhkCompressedMeshShape : public bhkShapeCollection
 {
 public:
+    void Unk_2B(bool a_free) override;           // 2B, compared: 0x10aa110, frees cinfo
     bhkCinfo* Unk_2F(bool& a_created) override;  // 2F, compared: 0x10a9d30
 
     void Function1082fb0(std::uint32_t* a_out);  // callee at 0x1082fb0

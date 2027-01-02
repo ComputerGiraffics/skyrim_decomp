@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xecad00",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the archive directory and file lists, a locked writer, pooled names and a typed array of path pairs."
+      ],
+      "still_differs": "The cursor cleanup and the exception states differ. The writer also appears to keep an unused null stream reference with its own cleanup.",
+      "suspected_cause": "Reproducing the cleanup would need a stream object without a demonstrated use. Set aside until a meaningful owner is found.",
+      "best_similarity": 60.48,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

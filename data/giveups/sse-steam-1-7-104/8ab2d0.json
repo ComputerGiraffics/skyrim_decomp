@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8ab2d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried separate candidate checks, a common radius helper and one shared fallback when there is no related target."
+      ],
+      "still_differs": "The task lookup and candidate selection use a smaller frame and save the actor pointer differently during action replacement.",
+      "suspected_cause": "The temporary holder for direct and resolved actors may require a separate lifetime across the calls that select a target.",
+      "best_similarity": 22.65,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

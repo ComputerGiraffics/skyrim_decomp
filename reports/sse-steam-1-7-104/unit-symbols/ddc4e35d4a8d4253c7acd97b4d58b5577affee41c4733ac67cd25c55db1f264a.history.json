@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ddc4e35d4a8d4253c7acd97b4d58b5577affee41c4733ac67cd25c55db1f264a.json",
+  "versions": [
+    {
+      "sha256": "ddc4e35d4a8d4253c7acd97b4d58b5577affee41c4733ac67cd25c55db1f264a",
+      "base": null,
+      "added": [
+        "__real@501502f9",
+        "__real@d01502f9",
+        "?Functione72e50@Obje72e50@@QEBA_NAEBUShape@1@@Z"
+      ]
+    }
+  ]
+}

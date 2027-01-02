@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xce0230",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Passed the known parent into both rotations and tried an explicit split between the mirror cases of red-black repair."
+      ],
+      "still_differs": "The rotations expand when supplied with the parent, but the tree and inserted node stay in different registers. Color tests also differ.",
+      "suspected_cause": "The placement of the found flag and the repair loop may determine whether the incoming node stays live in a saved register.",
+      "best_similarity": 42.69,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

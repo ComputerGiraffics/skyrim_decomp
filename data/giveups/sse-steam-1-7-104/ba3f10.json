@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xba3f10",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Merged the sorted events with retained bodies using shared arrays, listener bases, a world parameter and two iterator forms."
+      ],
+      "still_differs": "The initial end pointers and the append of retained bodies differ before dispatch. The comparator also reports missing unwind coverage.",
+      "suspected_cause": "The two array iterators and how the append consumes a reference likely affect scheduling.",
+      "best_similarity": 41.16,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

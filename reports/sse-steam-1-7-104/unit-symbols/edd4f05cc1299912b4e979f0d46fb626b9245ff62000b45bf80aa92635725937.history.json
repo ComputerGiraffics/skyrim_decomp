@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/edd4f05cc1299912b4e979f0d46fb626b9245ff62000b45bf80aa92635725937.json",
+  "versions": [
+    {
+      "sha256": "edd4f05cc1299912b4e979f0d46fb626b9245ff62000b45bf80aa92635725937",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?QueueCellLoad@ExteriorCellLoader@@QEAAXPEAVTESWorldSpace@@FF_N@Z",
+        "?g_tls_0x5d8@@3_NA",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_worldCellMapLock@@3VBSReadWriteLock@@A",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?g_tes@@3PEAVTES@@EA",
+        "?Function1ab430@TES@@QEAA_NPEAVTESObjectCELL@@@Z",
+        "?Function1ab720@TES@@QEAA_NPEAVTESObjectCELL@@@Z",
+        "?Function1ab460@TES@@QEAAXPEAVTESObjectCELL@@@Z",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??2@YAPEAX_K@Z",
+        "??_7BSTask@@6B@",
+        "?g_totalTasks@@3JA",
+        "??_7CellLoaderTask@@6B@",
+        "??$SetAtImpl@UExteriorCellNoOpFunctor@@@ExteriorCellScatterTable@@QEAA_NAEBIAEBV?$NiPointer@VCellLoaderTask@@@@AEAUExteriorCellNoOpFunctor@@@Z",
+        "?g_ioManager@@3PEAVIOManager@@EA",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1BSWriteLockGuard@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$NiPointer@VCellLoaderTask@@@@QEAA@XZ",
+        "??1BSReadLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

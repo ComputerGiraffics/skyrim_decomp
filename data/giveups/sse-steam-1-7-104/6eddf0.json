@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6eddf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a typed alarm package cast, retained reference helpers and a loop stopping on the first acceptable actor."
+      ],
+      "still_differs": "The alarm level paths collapse into a single eligibility test and the resolved actor temporaries occupy different stack slots.",
+      "suspected_cause": "The two observed level cases currently have identical effects, so a separate branch would need more evidence about the package semantics.",
+      "best_similarity": 27.28,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

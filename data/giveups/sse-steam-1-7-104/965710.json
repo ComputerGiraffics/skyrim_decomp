@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a status helper, loader options with independent types and shared menu message pool handling."
+      ],
+      "still_differs": "The compiler shares the two option blocks and retains the entry address across the validity check.",
+      "suspected_cause": "Different option lifetimes or an inline loader boundary could prevent the shared setup.",
+      "best_similarity": 66.37,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

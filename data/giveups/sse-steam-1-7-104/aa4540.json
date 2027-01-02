@@ -40,7 +40,7 @@
       "harness": "sr",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
+        "kind": "draft-history",
         "ref": "drafts/sse-steam-1-7-104/aa4540.cpp"
       }
     }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1194c90",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Adapted the shared heap owner for direct allocations and tried a shared failure exit and separate metadata returns."
+      ],
+      "still_differs": "The best version has the right size but saves the register for the alignment prefix before taking the lock. The corresponding unwind ranges differ.",
+      "suspected_cause": "The metadata allocation failure may exit a narrower lock or helper scope before the prefix is needed.",
+      "best_similarity": 93.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

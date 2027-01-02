@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared table and array, then combined both guards and moved the lock into the helper."
+      ],
+      "still_differs": "The policy pointer and saved memory context use opposite registers at the right length.",
+      "suspected_cause": "Their lifetimes overlap across the table release.",
+      "best_similarity": 61.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

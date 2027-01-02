@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb1f540",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared binding types, ordered reads before writes and compared two clamp forms and floating point profiles."
+      ],
+      "still_differs": "The switch ends at a different exit and the upper bound uses a scalar minimum. Alignment lost everything beyond dispatch.",
+      "suspected_cause": "The clamp may use an inline reference helper. The alignment tool stopped at local case labels.",
+      "best_similarity": 5.76,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

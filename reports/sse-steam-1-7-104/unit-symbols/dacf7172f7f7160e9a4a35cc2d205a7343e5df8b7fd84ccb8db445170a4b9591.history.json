@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dacf7172f7f7160e9a4a35cc2d205a7343e5df8b7fd84ccb8db445170a4b9591.json",
+  "versions": [
+    {
+      "sha256": "dacf7172f7f7160e9a4a35cc2d205a7343e5df8b7fd84ccb8db445170a4b9591",
+      "base": null,
+      "added": [
+        "?Function741df0@PlayerCharacter@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?Function741a10@PlayerCharacter@@QEAA_NPEAVNiAVObject@@@Z",
+        "?RunCollisionCommandE@@YA_NPEAVNiAVObject@@_N11@Z",
+        "?g_list3244cc0@@3V?$BSSimpleList@PEAVTESObjectREFR@@@@A",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z"
+      ]
+    }
+  ]
+}

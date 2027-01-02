@@ -1,14 +1,16 @@
 // Source exposure: mixed (community declarations; the public Fallout 4 and New Vegas siblings; the pinned image listing; the sources named in the included headers).
 // Code origin: adapted from the cited sibling bodies to the calls and layouts of the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_2_o2.cpp:550 (BGSDecalManager::UpdateDecalNodeA and EraseFast)
+// Adapted bodies: EraseFast from the cited Fallout 4 sibling, WrapIndex from the index test inside UpdateDecalNodeA there (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_2_o2.cpp:550 (BGSDecalManager::UpdateDecalNodeA)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_2_o2.cpp:528 (EraseFast)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdecalmanager.cpp:1156 (BGSDecalManager::UpdateDecals)
 // BGSDecalManager_UpdateDecals (BGSDecalManager::UpdateDecals here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// BGSDecalManager::UpdateDecalNodeA, EraseFast, auiIndex, auiCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSDecalManager, BGSDecalNode, BGSDecalEmitter, BSTempEffect, unk00, decalCountCurrentFrame, skinDecalCountCurrentFrame, decalCount, skinDecalCount, unk14, decals, decalEmitters, decalNodes, unk60, camera, shaderAccumulator, unk88: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, with plain pointers where the elements are not used here
+// BGSDecalManager::UpdateDecalNodeA, decalNodeRemoveIter (uiDecalNodeARemoveIter there), EraseFast, auiIndex, auiCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSDecalManager, BGSDecalNode, BGSDecalEmitter, BSTempEffect, unk00, decalCountCurrentFrame, skinDecalCountCurrentFrame, decalCount, skinDecalCount, unk14, decals, decalEmitters, decalNodes, unk60, camera, shaderAccumulator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, with plain pointers where the elements are not used here
 // BGSDecalManager::Function2005e0: GUESS(low); the merged BGSDecalManager_2005e0.h has a sibling name for it, which goes back to a symbol file
 // BGSDecalManager::Function2003a0: GUESS(low); as in the merged BSTempEffectGeometryDecal_4ab410.h
-// DestroyItems, a_item, a_count, kMaxNodesPerUpdate, a_array, remaining, moved, count, limit, index, done: GUESS(low)
+// WrapIndex, a_index, a_lastIndex, kMaxNodesPerUpdate, a_array, remaining, moved, item, count, limit, index, checked: GUESS(low)
 // BSTArray, NiPointer and the node classes: from the included headers, labelled there
 #pragma once
 
@@ -22,18 +24,19 @@
 class BSTempEffect;
 class BGSDecalEmitter;
 
-// Partial view: the classes between the two and its own members are left out.
+// A scene node that carries decals. Partial view: the classes between the two and its own members are left out.
 class BGSDecalNode : public NiAVObject
 {
 };
 
+// Keeps the decals of the game, their emitters and their scene nodes, and updates them every frame.
 class BGSDecalManager
 {
 public:
     void UpdateDecals();         // compared: 0x1ff5e0
     void Function2003a0();       // compared callee: 0x2003a0
     void Function2005e0();       // compared callee: 0x2005e0
-    void UpdateDecalNodeA();     // not compared, inlined
+    void UpdateDecalNodeA();     // compared: 0x2009f0, in BGSDecalManager_2009f0.cpp; inlined in UpdateDecals
 
     std::uint32_t                     unk00;                       // 00
     std::uint32_t                     decalCountCurrentFrame;      // 04
@@ -47,7 +50,35 @@ public:
     BSTArray<BSTempEffect*>           unk60;                       // 60
     void*                             camera;                      // 78
     void*                             shaderAccumulator;           // 80
-    std::uint32_t                     unk88;                       // 88; where the next pass over the nodes starts
+    std::uint32_t                     decalNodeRemoveIter;         // 88; where the next pass over the nodes starts
 };
 static_assert(offsetof(BGSDecalManager, decalNodes) == 0x48, "BGSDecalManager::decalNodes offset");
-static_assert(offsetof(BGSDecalManager, unk88) == 0x88, "BGSDecalManager::unk88 offset");
+static_assert(offsetof(BGSDecalManager, decalNodeRemoveIter) == 0x88, "BGSDecalManager::decalNodeRemoveIter offset");
+
+// The number of decal nodes looked at in one update.
+constexpr std::uint32_t kMaxNodesPerUpdate = 16;
+
+// Goes back to the first index when the given one lies past the last.
+inline std::uint32_t WrapIndex(std::uint32_t a_index, std::uint32_t a_lastIndex)
+{
+    if (a_index > a_lastIndex) {
+        return 0;
+    }
+    return a_index;
+}
+
+// Takes elements out of an array; elements from its end move into the gap. The range must lie inside the array.
+// As in the sibling this takes an index, where BSTArray::RemoveFast of the shared header takes an iterator.
+template <class T>
+inline void EraseFast(BSTArray<T>& a_array, std::uint32_t auiIndex, std::uint32_t auiCount)
+{
+    const std::uint32_t remaining = a_array._size - auiIndex - auiCount;
+    const std::uint32_t moved = remaining < auiCount ? remaining : auiCount;
+    T* item = a_array.data() + auiIndex;
+    for (std::uint32_t i = 0; i < auiCount; ++i) {
+        item->~T();
+        ++item;
+    }
+    a_array.MoveItems(a_array._data, auiIndex, a_array._size - moved, moved, sizeof(T));
+    a_array._size -= auiCount;
+}

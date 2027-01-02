@@ -9,7 +9,7 @@
 
 #include <cstdint>
 
-#include "bscore/BSSpinLock.h"
+#include "BSSpinLock.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 

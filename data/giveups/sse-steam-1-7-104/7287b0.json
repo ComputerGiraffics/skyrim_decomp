@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the movement vector and save buffer, shared a scalar temporary and tried two forms of a velocity conversion helper."
+      ],
+      "still_differs": "The velocity default constructor runs earlier than the virtual call setup. The total length agrees.",
+      "suspected_cause": "The local point's lifetime affects where the compiler places its initialization.",
+      "best_similarity": 98.62,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

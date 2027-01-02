@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfc39d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared task thread, explicit timer restart, scoped task ownership and two manager callbacks using a single task."
+      ],
+      "still_differs": "The saved register slot, state comparison, task release and queue-count loop differ.",
+      "suspected_cause": "The task pointer and its queue number may have different lifetimes across processing and release.",
+      "best_similarity": 81.97,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
