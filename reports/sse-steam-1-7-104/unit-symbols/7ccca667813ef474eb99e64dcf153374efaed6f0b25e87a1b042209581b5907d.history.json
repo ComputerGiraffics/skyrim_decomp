@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ccca667813ef474eb99e64dcf153374efaed6f0b25e87a1b042209581b5907d.json",
+  "versions": [
+    {
+      "sha256": "7ccca667813ef474eb99e64dcf153374efaed6f0b25e87a1b042209581b5907d",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__real@40400000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0MenuManager@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?current@?$Singleton@UMenuManager@@@@2PEAUMenuManager@@EA",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?endEntry@?$MenuTable1169070@UBSFixedString_char_83b572b4@@UUIMenuEntry@@@@2IA",
+        "?InitTimer@BSTimer@@QEAAXI@Z",
+        "?current@?$Singleton@UUIMessageQueue@@@@2PEAUUIMessageQueue@@EA",
+        "?storage@?$Singleton@UUIMessageQueue@@@@2PA_KA",
+        "??_7?$BSTCommonStaticMessageQueue@PEAUUIMessage@@$0GE@@@6B@",
+        "?endEntry@?$MenuTable1169070@_K_K@@2IA",
+        "??1PooledMessage1169070@@QEAA@XZ",
+        "??0PooledMessage1169070@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?current@Cursor@@2PEAU1@EA",
+        "?storage@Cursor@@2PA_KA",
+        "?g_defaultCursorSpeed1a9bea8@@3MB",
+        "??1?$Singleton@UMenuManager@@@@QEAA@XZ",
+        "??1?$BSTEventSource@UMenuOpenCloseEvent@@@@QEAA@XZ",
+        "??1?$BSTEventSource@UMenuModeChangeEvent@@@@QEAA@XZ",
+        "??1?$BSTEventSource@PEAX@@QEAA@XZ",
+        "??1?$BSTArray@V?$GPtr@VIMenu@@@@@@QEAA@XZ",
+        "??1?$MenuTable1169070@UBSFixedString_char_83b572b4@@UUIMenuEntry@@@@QEAA@XZ",
+        "??1Timer@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTArray@PEAV?$BSTEventSink@UMenuOpenCloseEvent@@@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArray@PEAV?$BSTEventSink@UMenuModeChangeEvent@@@@@@QEAA@XZ",
+        "??1?$BSTArray@PEAV?$BSTEventSink@PEAX@@@@QEAA@XZ",
+        "??1?$Singleton@UUIMessageQueue@@@@QEAA@XZ",
+        "??1?$BSTCommonStaticMessageQueue@PEAUUIMessage@@$0GE@@@UEAA@XZ",
+        "??1?$MenuTable1169070@_K_K@@QEAA@XZ"
+      ]
+    }
+  ]
+}

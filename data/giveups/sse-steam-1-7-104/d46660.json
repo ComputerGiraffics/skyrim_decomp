@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd46660",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used stack protection, cached the initial renderer, reordered transform resets and factored texture ownership."
+      ],
+      "still_differs": "At equal length the display loop exchanges the registers for the character and the filter.",
+      "suspected_cause": "The lifetime of the filter pointer across the visibility and display calls may depend on the character accessor.",
+      "best_similarity": 90.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

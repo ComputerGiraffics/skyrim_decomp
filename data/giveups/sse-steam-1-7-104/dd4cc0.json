@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdd4cc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Factored script lookup, modeled the script interface as a base, and separated losing focus from switching fields."
+      ],
+      "still_differs": "Both virtual member lookups load dispatch data later and the field refresh paths merge differently.",
+      "suspected_cause": "The script context accessor and the original boundary around the refresh operation may control scheduling.",
+      "best_similarity": 84.31,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
