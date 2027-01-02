@@ -18,6 +18,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "previous declared before the record pointer, after it, and only after the cache is cleared (the first is the best, 313 of 331 bytes)",
+        "the clearing of the cache written out, and in an inline helper",
+        "the walk as while and as for, over one pointer or over two, with the removal inside the if or behind a continue"
+      ],
+      "still_differs": "the code agrees but for the place where the previous pointer is cleared; the exception table differs there too",
+      "suspected_cause": "not known",
+      "best_similarity": 94.6,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

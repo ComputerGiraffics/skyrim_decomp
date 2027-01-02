@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the walk over the package list of the Fallout 4 sibling as for, as while, and with the removal in an inner block",
+        "the package parameter used everywhere, and as a const parameter",
+        "AddHead() with a local copy of the parameter (this one agrees)"
+      ],
+      "still_differs": "nothing in one form, which was not sent because of its source",
+      "suspected_cause": "AddHead needs the package from a local copy of the parameter, which no source gives a reason for; with the parameter itself the size differs",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

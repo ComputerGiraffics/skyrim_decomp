@@ -23,6 +23,21 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/3ea640/1"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the walk over the assets with iterators, with pointers, with an index, as a range for and as do/while (300 of 313 bytes agree at best)",
+        "the for with two iterators inside if (a_assets.QSize() != 0) (this one agrees)"
+      ],
+      "still_differs": "nothing with a test of the size in front of the walk, which was not sent because both ends of an empty array are null anyway",
+      "suspected_cause": "a guess: the walk is a member of the array that tests the size, as the ForEach of BSScrapArray.h does; BSTArray_3c39c0.h only declares its own",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

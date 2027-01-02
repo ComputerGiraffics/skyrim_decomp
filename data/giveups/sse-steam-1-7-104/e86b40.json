@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the capacity and the element size of one buffer as two locals (244 of 275 bytes agree), and their product as one local (233 of 275)",
+        "the same without the test for an empty buffer in the format helper, which gives 269 bytes instead of 275",
+        "the two numbers in a small struct that a function fills and a member multiplies (this one agrees)"
+      ],
+      "still_differs": "nothing with the last form, which was not sent because of its source",
+      "suspected_cause": "a guess: the room of a buffer is a type of the engine that the other users of these buffers would show as well",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

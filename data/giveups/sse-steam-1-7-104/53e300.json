@@ -18,6 +18,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four orders of the declarations of position, widths, bits and covered",
+        "position advanced in one sum, in two steps, and as 2 * zeros + width + 1",
+        "the 32 bits read with memcpy inside the loop, or by an inline helper ReadBits whose position is std::size_t, 64 or 32 bits wide",
+        "the mask of a run written as (1u << total) - 1, or from a local high = 1u << (zeros + width)"
+      ],
+      "still_differs": "the copies of the position and of the counter in the loop (129 of 222 bytes agree)",
+      "suspected_cause": "not known",
+      "best_similarity": 58.1,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

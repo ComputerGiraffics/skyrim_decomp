@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "the walk as while, as for and as do/while, with a 32-bit and a pointer-sized index, and with the end kept in a pointer",
+        "the test i < count alone, and i != count && count > 0",
+        "the test i < count && count > 0 in the head of the while (this one agrees)"
+      ],
+      "still_differs": "nothing in one form, which was not sent because of its source",
+      "suspected_cause": "the walk over the waiting entities tests each time whether their number is above zero, which the other test implies",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

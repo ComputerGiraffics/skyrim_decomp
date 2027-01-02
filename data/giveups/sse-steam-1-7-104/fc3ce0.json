@@ -18,6 +18,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the steps of the constructor of the New Vegas sibling, with the bucket count from the parameter and from the member",
+        "the third parameter as 32-bit signed, as 64-bit, as an enum, as a union and as a struct with and without constructors",
+        "the third parameter copied into a local, passed through a setter, an accessor, a lambda and std::move",
+        "the third parameter bound to a named const reference (this one agrees)"
+      ],
+      "still_differs": "nothing in one form, which was not sent because of its source",
+      "suspected_cause": "it agrees only with a named reference to the third parameter, which has no reason in the source; without it one register differs",
+      "best_similarity": 97.4,
+      "similarity_basis": "matching code bytes of the form without the refused part",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

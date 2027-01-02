@@ -34,6 +34,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the property made with new and a matching delete, without the delete, by a helper, by a base class and by a second constructor",
+        "the members of the property set in an initializer list, in the body, and from a local",
+        "local references to the getter and the setter"
+      ],
+      "still_differs": "the same length; the saved registers and with them the unwind data differ",
+      "suspected_cause": "not known",
+      "best_similarity": 79.4,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

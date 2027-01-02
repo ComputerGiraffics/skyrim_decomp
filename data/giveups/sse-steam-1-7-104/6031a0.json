@@ -41,6 +41,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the sort with the larger part first",
+        "a shared helper for the partition",
+        "the exchange as std::swap in both orders, with one local from either side, with two locals, and with std::move",
+        "the element as a plain struct, aligned to eight bytes, and with an assignment operator of its own"
+      ],
+      "still_differs": "the exchange of two elements uses two registers the other way round",
+      "suspected_cause": "not known",
+      "best_similarity": 89.6,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

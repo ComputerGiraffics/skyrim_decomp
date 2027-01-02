@@ -34,6 +34,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the colour as an array of three bytes, as a struct and as a single value",
+        "the colour filled before or after the test of the first result, and declared first or in the inner block",
+        "the outer function nested and with early returns, its result declared first or as a constant, its test as result == 0, !result and result >= 0",
+        "the choice of a free command buffer written out in the function and as the member AcquireCommand",
+        "that choice as an inline function that returns the buffer, a code, or whether the buffer is new",
+        "the sending written once per branch, and once for both"
+      ],
+      "still_differs": "two registers are swapped and the size differs by one byte (367 instead of 366), with compiler 19.16",
+      "suspected_cause": "a guess: the older compiler. Its callees 0xea67c0 and 0xea3a10 and its caller 0xe7baa0 are matched with the recipe of 19.00.23918, which we do not have",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

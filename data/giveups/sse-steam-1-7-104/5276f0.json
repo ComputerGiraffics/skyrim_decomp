@@ -25,6 +25,25 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/5276f0/1"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the walk from &a_hits.front() and from &a_hits[0] to the end, with both pointers declared in front of the loop or in its head",
+        "GetLayer() through a local, through a GetFilterInfo() accessor and through a static function that takes the number",
+        "the append as Add(), and as a helper that stores with a_array[index] = item, through a pointer or a reference to the place, or with placement new",
+        "the body held in a small struct with and without its own copy constructor"
+      ],
+      "still_differs": "the address of the appended element is formed in another way",
+      "suspected_cause": "not known",
+      "best_similarity": 69.6,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

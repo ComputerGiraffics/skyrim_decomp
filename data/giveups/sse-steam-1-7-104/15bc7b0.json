@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "Add() of the shared BSScrapArray.h",
+        "that Add() changed to return nothing and to take the place from the member _data, with which five accepted functions no longer match",
+        "a free Append() of its own with these two differences (this one agrees)"
+      ],
+      "still_differs": "nothing with the last form, which was not sent because it repeats a shared member",
+      "suspected_cause": "a guess: the array is of another class than the shared one, whose append takes its steps in another order",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

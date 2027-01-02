@@ -18,6 +18,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "a switch over two states, an if/else chain over them, nested loops, and one flag instead of the state",
+        "the character as char, short and int, the state as int, std::uint32_t and an enum, and the three locals declared in four orders",
+        "the write position as a pointer that starts as null, unset or at the buffer, and as an index into the buffer",
+        "the one who registers each path taken by value, and as a template parameter"
+      ],
+      "still_differs": "a register that holds zero and the frame pointer never come together",
+      "suspected_cause": "a guess: Objecf8d0.h declares the two parameters with other types than the function uses, which look like a list of paths and something that registers each one",
+      "best_similarity": 67.6,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
