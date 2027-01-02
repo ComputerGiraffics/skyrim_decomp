@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe36770",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused GString and the paired text formats. Tried a key setter and binding the style by value and by reference."
+      ],
+      "still_differs": "The length matches with a by-value style. The hash sum and the staging of the value for insertion use different temporaries.",
+      "suspected_cause": "The hash functor may take the whole selector key, and insertion may build a reference pair in a separate wrapper.",
+      "best_similarity": 96.97,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

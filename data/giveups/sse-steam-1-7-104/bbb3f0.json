@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbbb3f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared timing, event queue and vector helpers with separate and merged timer exits and two ways to normalize the displacement."
+      ],
+      "still_differs": "The normalized displacement uses another vector register, the scalar scratch location differs and the result is two bytes short.",
+      "suspected_cause": "The distance and normalization helpers likely split the vector operations and scalar extraction differently.",
+      "best_similarity": 67.34,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

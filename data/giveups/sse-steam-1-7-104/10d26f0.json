@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10d26f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared transforms, a local frame, scoped stack buffers and both reverse index and cursor loops."
+      ],
+      "still_differs": "The sphere transform iterates with a different base pointer and the allocation size and shape use opposite registers.",
+      "suspected_cause": "The order in which the source and scratch sphere arrays become live may determine which pointer drives the loop.",
+      "best_similarity": 80.48,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

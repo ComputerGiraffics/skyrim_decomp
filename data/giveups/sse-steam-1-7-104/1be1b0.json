@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1be1b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a typed directory iterator, extension scanner and ordered insertion helper with a shared path for masters and ordinary files."
+      ],
+      "still_differs": "The best version matches the extension checks but keeps the new file on the stack across the master queries and changes the insertion branches.",
+      "suspected_cause": "The list insertion and append calls may use different passing conventions for the pointer to the new file.",
+      "best_similarity": 63.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

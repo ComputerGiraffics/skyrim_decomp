@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xba2790",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared body and impulse helper, a quaternion product helper, and separate vector and scalar products."
+      ],
+      "still_differs": "The scalar parts of the rotations use opposite registers and their products are scheduled in a different order.",
+      "suspected_cause": "The shape of the inline quaternion multiply may affect the lifetimes of the two scalar terms.",
+      "best_similarity": 78.23,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

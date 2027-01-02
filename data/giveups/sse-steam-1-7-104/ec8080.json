@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xec8080",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried a typed cursor, separate stream and archive ownership, and an entry wrapper for insertion into the resource index."
+      ],
+      "still_differs": "The closest version has the expected length but packs the size flags differently and releases the previous stream in a different cleanup state.",
+      "suspected_cause": "The cursor's active record may have distinct stream and archive destructors. The temporary tree entry also has a pointer-clearing cleanup.",
+      "best_similarity": 93.19,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

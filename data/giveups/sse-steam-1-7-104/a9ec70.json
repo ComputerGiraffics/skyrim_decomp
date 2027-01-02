@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa9ec70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared leg setup with two ray tests, shared and distinct ray endpoints and a scalar extraction helper."
+      ],
+      "still_differs": "The frame layout and register choices for the two ray results differ through the projected contact calculation.",
+      "suspected_cause": "The original vector implementation likely keeps different temporaries alive around the virtual calls.",
+      "best_similarity": 51.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
