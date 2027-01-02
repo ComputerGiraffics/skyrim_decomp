@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?DoRemovePerk@PlayerCharacter@@QEAAXPEAVBGSPerk@@_N@Z": {
+      "rva": 7716208,
+      "size": 503
+    },
+    "?ComparePerk@@YA_NAEBUReferenceCountedPerk@@PEAVBGSPerk@@@Z": {
+      "rva": 7752576,
+      "size": null
+    },
+    "?RemovePerkImpl@PlayerCharacter@@QEAAXPEAVBGSPerk@@@Z": {
+      "rva": 7739888,
+      "size": null
+    },
+    "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z": {
+      "rva": 13502848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?DoRemovePerk@PlayerCharacter@@QEAAXPEAVBGSPerk@@_N@Z",
+        "rva": "0x75bd70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComparePerk@@YA_NAEBUReferenceCountedPerk@@PEAVBGSPerk@@@Z",
+        "rva": "0x764b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemovePerkImpl@PlayerCharacter@@QEAAXPEAVBGSPerk@@@Z",
+        "rva": "0x7619f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "rva": "0xce0980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

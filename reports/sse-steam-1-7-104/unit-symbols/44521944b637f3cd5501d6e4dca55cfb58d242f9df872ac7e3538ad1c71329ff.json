@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3dcccccd": {
+      "rva": 28687844,
+      "size": null
+    },
+    "__real@44400000": {
+      "rva": 26388044,
+      "size": null
+    },
+    "__real@43000000": {
+      "rva": 25300532,
+      "size": null
+    },
+    "__real@3c8efa35": {
+      "rva": 25240008,
+      "size": null
+    },
+    "__real@447a0000": {
+      "rva": 28688380,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@3fc90fdb": {
+      "rva": 28687920,
+      "size": null
+    },
+    "?UpdateDynamicDOF@PlayerCharacter@@QEAAXXZ": {
+      "rva": 7696528,
+      "size": 805
+    },
+    "?g_dofEnabled3244c84@@3_NA": {
+      "rva": 52710532,
+      "size": null
+    },
+    "?Function2a48a0@ImageSpaceModifierInstanceDOF@@SAPEAV1@MMW4DepthOfFieldMode@1@MM@Z": {
+      "rva": 2771104,
+      "size": null
+    },
+    "?singleton@PlayerCharacter@@2PEAV1@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?g_angleThresholdSetting20b7438@@3VSetting@@A": {
+      "rva": 34305080,
+      "size": null
+    },
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "?g_moveThresholdSetting20b7450@@3VSetting@@A": {
+      "rva": 34305104,
+      "size": null
+    },
+    "?g_dofTransition20b76a0@@3UDOFTransition757090@@A": {
+      "rva": 34305696,
+      "size": null
+    },
+    "?g_defaultBlurSetting20d8a28@@3VSetting@@A": {
+      "rva": 34441768,
+      "size": null
+    },
+    "?g_dofBlur3436390@@3MA": {
+      "rva": 54748048,
+      "size": null
+    },
+    "?g_frameTime3275608@@3MA": {
+      "rva": 52909576,
+      "size": null
+    },
+    "?g_milliseconds3275610@@3IA": {
+      "rva": 52909584,
+      "size": null
+    },
+    "cosf": {
+      "rva": 22714600,
+      "size": null
+    },
+    "?g_focusDelaySetting20b73d8@@3VSetting@@A": {
+      "rva": 34304984,
+      "size": null
+    },
+    "?g_interiorBlurSetting20b7420@@3VSetting@@A": {
+      "rva": 34305056,
+      "size": null
+    },
+    "?g_exteriorBlurSetting20b7408@@3VSetting@@A": {
+      "rva": 34305032,
+      "size": null
+    },
+    "?g_focusDurationSetting20b73f0@@3VSetting@@A": {
+      "rva": 34305008,
+      "size": null
+    },
+    "?Function2a33f0@ImageSpaceModifierInstance@@QEAAXXZ": {
+      "rva": 2765808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3dcccccd",
+        "rva": "0x1b5bde4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@44400000",
+        "rva": "0x192a64c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@43000000",
+        "rva": "0x1820e34",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c8efa35",
+        "rva": "0x18121c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@447a0000",
+        "rva": "0x1b5bffc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3fc90fdb",
+        "rva": "0x1b5be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateDynamicDOF@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x757090",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dofEnabled3244c84@@3_NA",
+        "rva": "0x3244c84",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2a48a0@ImageSpaceModifierInstanceDOF@@SAPEAV1@MMW4DepthOfFieldMode@1@MM@Z",
+        "rva": "0x2a48a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?singleton@PlayerCharacter@@2PEAV1@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_angleThresholdSetting20b7438@@3VSetting@@A",
+        "rva": "0x20b7438",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_moveThresholdSetting20b7450@@3VSetting@@A",
+        "rva": "0x20b7450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dofTransition20b76a0@@3UDOFTransition757090@@A",
+        "rva": "0x20b76a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultBlurSetting20d8a28@@3VSetting@@A",
+        "rva": "0x20d8a28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dofBlur3436390@@3MA",
+        "rva": "0x3436390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_frameTime3275608@@3MA",
+        "rva": "0x3275608",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_milliseconds3275610@@3IA",
+        "rva": "0x3275610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "cosf",
+        "rva": "0x15a98e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_focusDelaySetting20b73d8@@3VSetting@@A",
+        "rva": "0x20b73d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_interiorBlurSetting20b7420@@3VSetting@@A",
+        "rva": "0x20b7420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_exteriorBlurSetting20b7408@@3VSetting@@A",
+        "rva": "0x20b7408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_focusDurationSetting20b73f0@@3VSetting@@A",
+        "rva": "0x20b73f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2a33f0@ImageSpaceModifierInstance@@QEAAXXZ",
+        "rva": "0x2a33f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
