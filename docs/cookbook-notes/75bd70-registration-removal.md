@@ -1,23 +1,38 @@
-# 0x75bd70 PlayerCharacter::Function75bd70
+# 0x75bd70 PlayerCharacter::DoRemovePerk
 
 <!-- tags: method/diagnostic -->
 
-- Function: 0x75bd70 PlayerCharacter::Function75bd70
+- Function: 0x75bd70 PlayerCharacter::DoRemovePerk
 - Label: GUESS(low)
-- Outcome: unsolved
-- Cause: register-allocation
-- Best score: 291/503 (aligned_matching_bytes)
-- Attempts: 8
+- Outcome: fixed
+- Cause: loop-shape
+- Best score: 503/503 (aligned_matching_bytes)
+- Attempts: 132
 
 ## What differed
 
-Indexed removal reduced the excess size substantially. The search still advances an extra pointer offset, and the live missing index and saved registers differ. The item comparison may be wrapped in a search predicate with its own saved state.
+The permanent-perk search added an extra running pointer offset when written as a plain `for` loop, and the temporary-perk search kept different saved values across the out-of-line comparison call.
 
 ## Spellings tried that did not help
 
 - Switched the counted and uncounted paths, replaced iterator removal with indexed tail replacement and used the shared array search.
-- Compared signed and unsigned missing indices, a conditional update of the found index, and an explicit early exit.
+- Compared signed and unsigned missing indices, conditional ternary updates, explicit early breaks, and direct member or free `operator==` declarations.
 
 ## Spelling that fixed it
 
-none
+Use a predicate-pointer array search (`bool (*pFunc)(const T&, K) = a_func;`) calling a same-unit comparison helper for the temporary-perk presence check, a guarded `do` loop (`if (count != 0)`) for the permanent-perk searches, and a pointer-range `ForEach` helper over `BeginPtr`/`EndPtr` with a stateful decrement visitor for the temporary-perk branch:
+
+```cpp
+struct DecrementPerkVisitor {
+    BGSPerk* perk;
+    std::uint32_t index, removeIndex;
+    BSContainer::ForEachResult operator()(ReferenceCountedPerk& e) {
+        if (e.pPerk == perk) {
+            if (--e.uiRefCount == 0) removeIndex = index;
+            return BSContainer::ForEachResult::kStop;
+        }
+        ++index;
+        return BSContainer::ForEachResult::kContinue;
+    }
+};
+```
