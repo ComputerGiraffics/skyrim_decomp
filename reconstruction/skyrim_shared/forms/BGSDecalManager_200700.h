@@ -2,9 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; the record layout follows the merged BGSDecalManager_200160.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in an included header; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// BGSDecalManager, BGSDecalManager::skinDecalCount, BGSDecalNode, BSTempEffectGeometryDecal, decalNode, queuedDecal, unkA8, Initialize, Get3D, BSGeometry, TESObjectCELL, FixedStrings, FixedStrings::skinnedDecalNode, FixedStrings::GetSingleton, QueuedTempEffect, ProcessLists, DECAL_CREATION_DATA::unkB0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTempEffectGeometryDecal, BSTempEffect: EXE_RTTI
+// BGSDecalManager, BGSDecalManager::skinDecalCount, BGSDecalNode, FixedStrings, FixedStrings::skinnedDecalNode, FixedStrings::GetSingleton, ProcessLists, DECAL_CREATION_DATA::unkB0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Initialize, Attach, Detach, Update, Get3D, GetManagerHandlesSaveLoad, GetClearWhenCellIsUnloaded, GetType, SaveGame, LoadGame, FinishLoadGame, IsInterfaceEffect, SetInterfaceEffect, GetStackable, GetStackableMatch, Push, Pop, BGSLoadGameBuffer, BGSSaveGameBuffer, TEMP_EFFECT_TYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSGeometry, BGSTextureSet, QueuedTempEffect, TESObjectCELL, lifetime, cell, age, initialized, effectID, decal, attachedGeometry, attachedGeometryParent, decalNode, queuedDecal, texSet, texSet2, unkA8, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DECAL_CREATION_DATA, origin, direction, width, rotation, parentCell: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiNode, AttachChild, NiAVObject, SetName, UpdateObjectUpwards, NiUpdateData, NiObject, NiPointer, NiPoint3, NiMatrix3, BSFixedString, MemoryManager: from the included headers, labelled there
+// NiNode, AttachChild, NiAVObject, SetName, UpdateObjectUpwards, NiUpdateData, NiObject, NiPointer, NiPoint3, NiMatrix3, BSFixedString, MemoryManager, BSTSmartPointer: from the included headers, labelled there
 // Adapted bodies: NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=(T*), NiPointer::operator-> and NiPointer::get (through gamebryo/nimain/NiPointer.h); NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT; through gamebryo/nimain/NiRefObject.h); NiPoint3::NiPoint3 (copy) and NiAVObject::operator new (through gamebryo/nimain/NiNode_ee1330.h); MemoryManager::Instance (through bscore/MemoryManager.h)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer)
@@ -22,21 +25,25 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSTSmartPointer_739a40.h"
 #include "../../gamebryo/nimain/NiNode_ee1330.h"
 
-class TESObjectCELL;
-class BGSDecalNode;
-class QueuedTempEffect;
-
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
+class BGSTextureSet;
 class BSGeometry;
 class BSTempEffectGeometryDecal;
+class QueuedTempEffect;
+class TESObjectCELL;
+
+// What kind of effect an object is.
+enum class TEMP_EFFECT_TYPE;
 
 // The node that the decals of a model hang below. Partial view.
 class BGSDecalNode : public NiNode
 {
 public:
-    // The PDB names the function at this address BSCullingProcess::AppendNonAccum, one of the classes that share
-    // its code; here the receiver is the decal node.
+    // Several classes share the code at this address; here the receiver is the decal node.
     void Function2036e0(BSTempEffectGeometryDecal* a_decal);  // callee at 0x2036e0
 };
 
@@ -60,8 +67,41 @@ static_assert(offsetof(DECAL_CREATION_DATA, width) == 0x4C, "DECAL_CREATION_DATA
 static_assert(offsetof(DECAL_CREATION_DATA, parentCell) == 0x80, "DECAL_CREATION_DATA::parentCell offset");
 static_assert(offsetof(DECAL_CREATION_DATA, unkB0) == 0xB0, "DECAL_CREATION_DATA::unkB0 offset");
 
-// A decal that follows the skinned shape it is drawn on. Partial view.
-class BSTempEffectGeometryDecal : public NiObject
+// An effect that lives for a limited time in a cell.
+class BSTempEffect : public NiObject
+{
+public:
+    BSTempEffect(TESObjectCELL* a_cell, float a_lifetime);                    // callee at 0x4a9860
+    ~BSTempEffect() override;                                                 // 00
+    virtual void             Initialize();                                    // 25
+    virtual void             Attach();                                        // 26
+    virtual void             Detach();                                        // 27
+    virtual bool             Update(float a_arg1);                            // 28
+    virtual NiAVObject*      Get3D() const;                                   // 29
+    virtual bool             GetManagerHandlesSaveLoad() const;               // 2A
+    virtual bool             GetClearWhenCellIsUnloaded() const;              // 2B
+    virtual TEMP_EFFECT_TYPE GetType() const;                                 // 2C
+    virtual void             SaveGame(BGSSaveGameBuffer* a_buf);              // 2D
+    virtual void             LoadGame(BGSLoadGameBuffer* a_buf);              // 2E
+    virtual void             FinishLoadGame(BGSLoadGameBuffer* a_buf);        // 2F
+    virtual bool             IsInterfaceEffect() const;                       // 30
+    virtual void             SetInterfaceEffect(bool a_set);                  // 31
+    virtual bool             GetStackable() const;                            // 32
+    virtual bool             GetStackableMatch(BSTempEffect* a_effect) const;  // 33
+    virtual void             Push();                                          // 34
+    virtual void             Pop();                                           // 35
+
+    float          lifetime;     // 10
+    TESObjectCELL* cell;         // 18
+    float          age;          // 20
+    bool           initialized;  // 24
+    std::uint32_t  effectID;     // 28
+};
+static_assert(sizeof(BSTempEffect) == 0x30, "BSTempEffect size");
+
+// A decal that follows the skinned shape it is drawn on. The members are those of the accepted unit,
+// skyrim_shared/tempeffects/BSTempEffectGeometryDecal_4aaed0.h, but for unkA8, which this caller compares as a signed number.
+class BSTempEffectGeometryDecal : public BSTempEffect
 {
 public:
     // Allocates on the game heap.
@@ -70,25 +110,27 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    // The parameters differ from those of the accepted unit, skyrim_shared/tempeffects/BSTempEffectGeometryDecal_4aaed0.h: it takes the two
-    // points as const NiPoint3& and the eighth parameter as float a_rotation. This caller makes a copy of each point for the call
-    // and passes the address of the matrix in the record. The accepted body reads none of the three, so it does not show their
-    // types. With the accepted types this function does not match.
+    // Three parameters have other types than in the accepted unit, which takes the points as const NiPoint3& and a float for the
+    // matrix. This caller makes a copy of each point for the call and passes the address of the matrix in the record. The accepted
+    // body reads none of the three, so it does not show their types.
     BSTempEffectGeometryDecal(TESObjectCELL* a_cell, float a_lifetime, const DECAL_CREATION_DATA& a_data, BSGeometry* a_geometry,
-        NiPoint3 a_origin, NiPoint3 a_direction, float a_width, const NiMatrix3& a_rotation, std::uint32_t a_unkB0);  // callee at 0x4aaed0
+        NiPoint3 a_origin, NiPoint3 a_direction, float a_width, const NiMatrix3& a_rotation, std::uint32_t a_bodyParts);  // callee at 0x4aaed0
+    ~BSTempEffectGeometryDecal() override;  // 00
 
-    virtual void        Initialize();    // 25
-    virtual void        Slot26();        // 26
-    virtual void        Slot27();        // 27
-    virtual void        Slot28();        // 28
-    virtual NiAVObject* Get3D() const;   // 29
-
-    std::uint8_t           unk10[0x38];  // 10
-    NiPointer<NiNode>      decalNode;    // 48
-    QueuedTempEffect*      queuedDecal;  // 50
-    std::uint8_t           unk58[0x50];  // 58
-    std::int32_t           unkA8;        // A8
-    std::uint8_t           unkAC[0xC];   // AC
+    NiPointer<BSGeometry>             decal;                   // 30
+    NiPointer<BSGeometry>             attachedGeometry;        // 38
+    NiPointer<NiNode>                 attachedGeometryParent;  // 40
+    NiPointer<NiNode>                 decalNode;               // 48
+    BSTSmartPointer<QueuedTempEffect> queuedDecal;             // 50
+    BGSTextureSet*                    texSet;                  // 58
+    BGSTextureSet*                    texSet2;                 // 60
+    NiMatrix3                         rotation;                // 68
+    NiPoint3                          origin;                  // 8C
+    NiPoint3                          direction;               // 98
+    float                             width;                   // A4
+    std::int32_t                      unkA8;                   // A8
+    std::uint32_t                     flags;                   // AC
+    bool                              unkB0;                   // B0
 };
 static_assert(offsetof(BSTempEffectGeometryDecal, unkA8) == 0xA8, "BSTempEffectGeometryDecal::unkA8 offset");
 static_assert(sizeof(BSTempEffectGeometryDecal) == 0xB8, "BSTempEffectGeometryDecal size");

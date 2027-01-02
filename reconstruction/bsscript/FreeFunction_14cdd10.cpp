@@ -36,7 +36,7 @@ bool CheckFunctionArguments(const BSTSmartPointer<BSScript::IFunction>& a_functi
                         BSsprintf(message, sizeof(message), plainParameterFormat1b29d38, i + 1);
                         strcpy_s(a_error, a_size, message);
                     } else {
-                        const BSTSmartPointer<BSScript::ObjectTypeInfo> classType(GetObjectTypeInfo(type));
+                        const BSTSmartPointer<BSScript::ObjectTypeInfo> classType(type.GetObjectTypeInfo());
                         if (classType) {
                             static_cast<BSScript::Variable_14906d0&>(a_args.data()[i]).SetObject(BSTSmartPointer<BSScript::Object>(), classType);
                         }

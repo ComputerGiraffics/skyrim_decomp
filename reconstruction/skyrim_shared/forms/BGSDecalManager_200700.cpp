@@ -28,7 +28,7 @@ void BGSDecalManager::Function200700(DECAL_CREATION_DATA& a_data, BGSDecalNode* 
         a_geometry, a_data.origin, a_data.direction, a_data.width, a_data.rotation, a_data.unkB0));
     decal->Initialize();
 
-    QueuedTempEffect* const queued = decal->queuedDecal;
+    QueuedTempEffect* const queued = decal->queuedDecal.get();
     if (decal->unkA8 > 0 || queued) {
         if (!a_data.skinnedDecalNode) {
             a_data.skinnedDecalNode = new NiNode(0);

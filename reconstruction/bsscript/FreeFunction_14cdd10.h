@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: through the included headers the TypeInfo constructors, operator==, GetUnmangledRawType, IsArray and IsLiteralArray, the constructor and destructor of Variable (src/RE/T/TypeInfo.cpp:8 to :154 and src/RE/V/Variable.cpp:18 to :42), BSTSmartPointer (include/RE/B/BSTSmartPointer.h), BSIntrusiveRefCounted::IncRef and DecRef (include/RE/B/BSIntrusiveRefCounted.h:13 and :19) and BSTArray data and size (include/RE/B/BSTArray.h) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); AutoMemContext::AutoMemContext of bscore/AutoMemContext.h, similar to the sibling constructor below (momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
-// CheckFunctionArguments, GetObjectTypeInfo, a_function, a_args, a_error, a_size, a_type, kScriptCallContext, kMessageSize, kErrorSize, plainParameterFormat1b29d38, argumentNotNoneFormat1b29d68, argumentCountFormat1b29d88, BSsprintf: GUESS(low)
+// CheckFunctionArguments, a_function, a_args, a_error, a_size, kScriptCallContext, kMessageSize, kErrorSize, plainParameterFormat1b29d38, argumentNotNoneFormat1b29d68, argumentCountFormat1b29d88, BSsprintf: GUESS(low)
 // AutoMemContext: declared and labelled in bscore/AutoMemContext.h
 #pragma once
 
@@ -13,6 +13,7 @@
 #include "bsscript/Variable_14906d0.h"
 
 // Writes formatted text into a buffer of the given size.
+// noexcept: the unwind tables of the image have no entry for its calls here; skyrim/interface/FreeFunction_15c34c0.h declares it the same way.
 int BSsprintf(char* a_buffer, std::size_t a_size, const char* a_format, ...) noexcept;  // callee at 0x118990
 
 extern const char plainParameterFormat1b29d38[];  // data at 0x1b29d38
@@ -24,12 +25,6 @@ constexpr std::uint32_t kScriptCallContext = 20;
 // The room given to a message, and to the error text of a caller that has none of its own.
 constexpr std::size_t kMessageSize = 0x400;
 constexpr std::uint32_t kErrorSize = 0x100;
-
-// The class a value of the type holds, or null for a plain type or an array.
-inline BSScript::ObjectTypeInfo* GetObjectTypeInfo(const BSScript::TypeInfo& a_type)
-{
-    return a_type.type >= BSScript::TypeInfo::kArraysEnd && !a_type.IsArray() ? a_type.object : nullptr;
-}
 
 // Whether the arguments fit the parameters of the function; a_error gets the last message that was written.
 bool CheckFunctionArguments(const BSTSmartPointer<BSScript::IFunction>& a_function, BSScrapArray<BSScript::Variable>& a_args,

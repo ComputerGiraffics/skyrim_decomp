@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the import table; the log helpers of the included headers).
+// Source exposure: mixed (the pinned image listing; names from the import table; CrashLogger PDB function boundaries through an included header; the included headers, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-root-includes.json
@@ -7,20 +7,25 @@
 // Adapted bodies: none
 #include "FreeFunction_12fddf0.h"
 
-// Loads the client certificate from its file while the service is in one of the two modes that need it and has none yet.
-// False when the file is there to be read but cannot be used.
+// Whether the number at 0x1E8 of the settings is 6 or 7. What the two stand for is not known.
+static inline bool IsInMode6Or7(const Settings_12fc810* a_settings)
+{
+    return a_settings->unk1E8 == 6 || a_settings->unk1E8 == 7;
+}
+
+// Fills the certificate store of a_child from a file, in two modes of the service and only when the settings do not ask for the
+// store of the system. False when the file is there but cannot be used, or when it cannot be opened.
 bool Check12fddf0(void* a_child)
 {
-    constexpr int           kLogLevel = 4;
-    constexpr std::size_t   kMaxCertificateSize = 0x1000;
-    constexpr std::uint32_t kFileOpenFailed = 2;
+    constexpr int         kLogLevel = 4;
+    constexpr std::size_t kMaxCertificateSize = 0x1000;
 
-    CertificateOwner12fddf0* const owner = static_cast<CertificateOwner12fddf0*>(a_child);
-    if (GetServiceState12fc810()->IsInMode6Or7() && !GetServiceState12fc810()->hasCertificate1728) {
+    CertificateOwner12fc620* const owner = static_cast<CertificateOwner12fc620*>(a_child);
+    if (IsInMode6Or7(Function12fc810()) && !Function12fc810()->openSystemStore) {
         const char* const path =
-            GetServiceState12fc810()->pathLength1738 != 0 ? GetServiceState12fc810()->path1740 : g_defaultCertPath1ae6910;
-        FileReader12fddf0 file(path);
-        if (file.state == kFileOpenFailed) {
+            Function12fc810()->certificatePathLength != 0 ? Function12fc810()->certificatePath : g_defaultCertPath1ae6910;
+        FileStream133ea00 file(path);
+        if (file.state == FileState133ea00::kFailed) {
             SERVICE_LOG_12FDDF0(kLogLevel, g_openFailed1ae6928, path);
             return false;
         }
@@ -39,8 +44,8 @@ bool Check12fddf0(void* a_child)
         blob.pbData = reinterpret_cast<std::uint8_t*>(buffer);
         blob.cbData = static_cast<std::uint32_t>(read);
         if (PFXIsPFXBlob(&blob)) {
-            owner->certStore = PFXImportCertStore(&blob, nullptr, 0);
-            if (!owner->certStore) {
+            owner->store = PFXImportCertStore(&blob, nullptr, 0);
+            if (!owner->store) {
                 SERVICE_LOG_12FDDF0(kLogLevel, g_importFailed1ae69b0);
                 return false;
             }
