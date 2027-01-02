@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations, Fallout 4 PDB names, sibling game-code names and the public Fallout 4 sibling decompilation through the included headers).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations, Fallout 4 PDB names, 2013 map names, sibling game-code names and the public Fallout 4 sibling decompilation through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the manager's storage and its search come from skyrim_shared/refs/AutoRegisterCreator_a46f0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IProcedureTreeItem, BSTCreateFactoryManager: EXE_RTTI; the manager is declared with its storage here, which AutoRegisterFactory.h leaves out

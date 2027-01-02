@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names and sibling symbol map names through the included headers).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Functionda0630: GUESS(low); the name that thirdparty/scaleform/GASColorCtorFunction_da0780.h has for it, there without its parameter
