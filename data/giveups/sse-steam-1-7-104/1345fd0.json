@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1345fd0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the merged FixedVector_1404890.h",
+        "the capacity warning written as a macro, for diagnosis only"
+      ],
+      "still_differs": "the capacity warning is called twice where the original expands it; the order of the paths of push_back",
+      "suspected_cause": "another form of the warning in the shared header",
+      "best_similarity": 45.15,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
