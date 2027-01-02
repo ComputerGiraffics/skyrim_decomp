@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; bscore/Unlock118990.h, labelled there).
+// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; community headers through the included headers; bscore/Unlock118990.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -18,7 +18,7 @@
 // ten. Returns the buffer when a file was found, else null.
 const char* GetAsNearestDetailDDSFile_43c2b0(char* a_buffer, SEX_43c2b0 a_sex, std::uint32_t a_age, const char* a_path)
 {
-    ID_43c2b0 id = {0, 0, 0};  // filled by GetDBID_fd3e10; only its answer is used here
+    BSResource::ID id;  // filled by BSTextureDB::GetDBID; only its answer is used here
     const char* result = nullptr;
     if (a_path && a_age <= kMaxAge_43c2b0 && a_sex < SEX_TOTAL_43c2b0 && a_sex != SEX_NONE_43c2b0) {
         char baseName[kPathSize_43c2b0];
@@ -31,7 +31,7 @@ const char* GetAsNearestDetailDDSFile_43c2b0(char* a_buffer, SEX_43c2b0 a_sex, s
                 sexChar = 'F';
             }
             Unlock118990::Function118990(a_buffer, kPathSize_43c2b0, kText_18c0ca0, baseName, sexChar, a_age);
-            if (GetDBID_fd3e10(a_buffer, id)) {
+            if (BSTextureDB::GetDBID(a_buffer, id)) {
                 result = a_buffer;
             } else {
                 // BUG: under ten years the search starts at 0; when that file is missing too, the age wraps around
@@ -40,7 +40,7 @@ const char* GetAsNearestDetailDDSFile_43c2b0(char* a_buffer, SEX_43c2b0 a_sex, s
                 do {
                     Unlock118990::Function118990(
                         a_buffer, kPathSize_43c2b0, kText_18c0ca0, baseName, sexChar, nearestAge);
-                    if (GetDBID_fd3e10(a_buffer, id)) {
+                    if (BSTextureDB::GetDBID(a_buffer, id)) {
                         result = a_buffer;
                     }
                     nearestAge -= kAgeStep_43c2b0;

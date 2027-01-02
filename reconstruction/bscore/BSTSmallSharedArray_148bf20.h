@@ -2,9 +2,11 @@
 // Code origin: adapted in part from the sibling body cited below, the rest from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426e0000_6_o2.cpp:443 BSTSmallSharedArray::CopyFrom (CC0-1.0)
-// Adapted bodies: BSTSmallSharedArray::CopyFrom
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142737a00.cpp:458 BSTSmallSharedArray::BSTSmallSharedArray, :465 BSTSmallSharedArray::~BSTSmallSharedArray (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426e0000_2_f4.cpp:479 resembles BSTSmallSharedArray::~BSTSmallSharedArray (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: BSTSmallSharedArray::CopyFrom, the copy constructor and the destructor of BSTSmallSharedArray
 // BSTSmallSharedArray, CopyFrom, Data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Allocate121170, a_size, a_source, Elements, heap, local, elements: GUESS(low)
+// Allocate121170, a_size, a_source, a_other, Elements, heap, local, elements: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -20,6 +22,25 @@ template <class T>
 class BSTSmallSharedArray
 {
 public:
+    // Copies a single element, and shares the storage of any other number of them.
+    // NOTE: original, the capacity is not copied; the assignment of this class, compared in bsscript/BSTSmallSharedArray_148d120.cpp, leaves it out too.
+    BSTSmallSharedArray(const BSTSmallSharedArray& a_other) : size(a_other.size)
+    {
+        if (a_other.size == 1) {
+            new (&data.local) T(a_other.data.local);
+        } else {
+            data.heap = a_other.data.heap;
+        }
+    }
+
+    // Gives up a single element. Other storage may be shared, so only Clear frees it.
+    ~BSTSmallSharedArray()
+    {
+        if (size == 1) {
+            data.local.~T();
+        }
+    }
+
     void Clear();                                 // callee at 0x148d2d0 for SharedReference630200
     void CopyFrom(const BSScrapArray<T>& a_source);  // compared: 0x148bf20 for SharedReference630200
 

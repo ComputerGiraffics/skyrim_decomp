@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; layouts follow the labelled declarations
 // TESPackage, TESPackageData, PackageLocation: EXE_RTTI
-// TESPackage::packData, TESPackage::data, PACKAGE_DATA::packType, PACKAGE_PROCEDURE_TYPE, kFollow, kEscort, kEat, kUseItemAt, kAmbush, kDialogue, kUseWeapon, kInGameDialogue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESPackage::packData, TESPackage::data, PACKAGE_DATA::packType, PACKAGE_PROCEDURE_TYPE, kNone, kFollow, kEscort, kEat, kUseItemAt, kAmbush, kSandbox, kPatrol, kGuard, kDialogue, kUseWeapon, kPackage, kInGameDialogue, kUnk44: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackage::GetLocationRadius, PackageLocation::Function4a55e0, PackageDataLocationAt08, PackageDataLocationAt10, PackageDataLocationAt18, location, unknown08, unknown10, unknown00, unknown38: GUESS(low)
 // PACKAGE_DATA: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown05, unknown2C: GUESS(low)
 // packFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 class PackageLocation
@@ -47,16 +48,22 @@ public:
     PackageLocation* location;
 };
 
-enum class PACKAGE_PROCEDURE_TYPE : std::uint8_t
+enum class PACKAGE_PROCEDURE_TYPE : std::int8_t
 {
+    kNone = -1,
     kFollow = 1,
     kEscort = 2,
     kEat = 3,
     kUseItemAt = 8,
     kAmbush = 9,
+    kSandbox = 12,
+    kPatrol = 13,
+    kGuard = 14,
     kDialogue = 15,
     kUseWeapon = 16,
-    kInGameDialogue = 28
+    kPackage = 18,
+    kInGameDialogue = 28,
+    kUnk44 = 44
 };
 
 struct PACKAGE_DATA
@@ -65,6 +72,7 @@ struct PACKAGE_DATA
     PACKAGE_PROCEDURE_TYPE packType;
     std::uint8_t unknown05[7];
 };
+static_assert(offsetof(PACKAGE_DATA, packType) == 0x04, "package type offset");
 static_assert(sizeof(PACKAGE_DATA) == 0xC, "package data header size");
 
 class TESPackage
@@ -78,4 +86,5 @@ public:
     TESPackageData* data;
     std::uint8_t unknown38[0xA8];
 };
+static_assert(offsetof(TESPackage, packData) == 0x20, "package data offset");
 static_assert(sizeof(TESPackage) == 0xE0, "package size");
