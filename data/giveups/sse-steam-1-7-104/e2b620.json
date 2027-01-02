@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe2b620",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a nested conditional width tree and early returns with an unsigned magnitude helper and a byte maximum."
+      ],
+      "still_differs": "The coordinate magnitude uses another register, and each leaf chooses a different register and comparison for the width.",
+      "suspected_cause": "The order of the two maximum operands and narrowing of the bit count affect selection across all leaves.",
+      "best_similarity": 40.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
