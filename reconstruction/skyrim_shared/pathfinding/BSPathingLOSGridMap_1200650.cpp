@@ -30,7 +30,7 @@ bool BSPathingLOSGridMap::Function1200650(const BSTSmartPointer<BSPathingLOSMap>
         BSPathingLOSGrid* grid = it.GetValue();
         BSTSmartPointer<BSNavmesh> navMesh;
         if (grid->navMeshInfo && grid->navMeshInfo->GetNavMesh(navMesh)) {
-            grid->Function12014f0(a_losMap);
+            grid->SetLOSMapFromSeenTriangles(a_losMap);
         }
         ++it;
     }

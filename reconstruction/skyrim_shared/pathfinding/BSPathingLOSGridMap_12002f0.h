@@ -6,16 +6,18 @@
 // BSPathingLOSGridMap, BSPathingLOSGrid: EXE_RTTI; the slots are those of the class tables
 // BSPathingLOSGridCell: EXE_RTTI; laid out as in the solved unit BSPathingLOSGridCell_1201e10.h
 // BSPathingLOSMap, allSeen, seenTriangles, navmeshInfo, gridCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by way of that unit
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:474 (those names, by way of that unit; the file itself was not used)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:474 (those names, by way of that unit)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:7 (the name SetLOSMapFromSeenTriangles; its body is in BSPathingLOSGrid_12014f0.cpp)
+// BSPathingLOSGrid::SetLOSMapFromSeenTriangles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLOSGrid::Func2_1410ED660: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPathingLOSGrid::Read, Function12014f0, Function12002f0, Function1200410, Function1200530, Function1200650, Function1200c70, Function1200e20, Function1200fc0, Function12010e0, Function1202030, Slot01, Slot02: GUESS(low)
+// BSPathingLOSGrid::Read, Function12002f0, Function1200410, Function1200530, Function1200650, Function1200c70, Function1200e20, Function1200fc0, Function12010e0, Function1202030, Slot01, Slot02: GUESS(low)
 // grids, cells, BSPathingLOSGridMap::location, BSPathingLOSGridMap::radius, lock, refCount, navMeshInfo, unk38, unk3C, unk74, unk84, a_location, a_radius, a_stream, a_navMeshes, a_losMap, a_arg2: GUESS(low)
 // navMeshes: GUESS(low)
 #pragma once
 
 #include "BSPathingLocation.h"
-#include "bscore/BSReadWriteLock.h"
-#include "bscore/BSTHashMap_1200650.h"
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTHashMap_1200650.h"
 
 class BSPathingLOSMap;
 
@@ -44,7 +46,7 @@ public:
     virtual void Read(BSPathingStreamRead* a_stream);               // 01
     virtual void Func2_1410ED660(BSPathingStreamWrite* a_stream);  // 02
 
-    void Function12014f0(const BSTSmartPointer<BSPathingLOSMap>& a_losMap);  // callee at 0x12014f0
+    bool SetLOSMapFromSeenTriangles(const BSTSmartPointer<BSPathingLOSMap>& a_losMap);  // callee at 0x12014f0
 
     BSTArray<BSPathingLOSGridCell*> cells;        // 08; the grid owns its cells
     BSNavmeshInfo*                  navMeshInfo;  // 20
