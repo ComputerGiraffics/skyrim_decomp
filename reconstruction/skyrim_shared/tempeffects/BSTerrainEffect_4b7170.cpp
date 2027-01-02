@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; names from merged units; CrashLogger PDB names; the Fallout 3 and Fallout 4 sibling decompilations through the bodies named below; the pinned image listing).
+// Source exposure: mixed (community declarations; names from merged units; CrashLogger PDB names; the executable's run-time type information; the Fallout 3 and Fallout 4 sibling decompilations through the bodies named below; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the adapted bodies are named below.
 // SPDX-License-Identifier: GPL-3.0-or-later (through the included shared headers; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

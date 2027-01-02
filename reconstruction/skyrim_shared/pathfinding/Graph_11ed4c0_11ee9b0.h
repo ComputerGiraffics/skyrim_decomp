@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the merged units named below; names and declarations from the sibling decompilations momusdigital/f4_decomp and fo4-private through merged headers; the pinned image listing).
+// Source exposure: mixed (community declarations; the merged units named below; names and declarations from the sibling decompilations momusdigital/f4_decomp and fo4-private through merged headers; CrashLogger PDB names and the executable's run-time type information through merged headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTArrayBase::size, BSScrapArray::data and BSScrapArray::operator[] follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT); they and BSScrapArray::clear, Add and AddSlot, by way of skyrim_shared/pathfinding/NavMeshObstacleManager_4cbce0.h, where Add and AddSlot belong to BSTArray

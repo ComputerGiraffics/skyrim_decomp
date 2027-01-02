@@ -4,7 +4,7 @@
 // HkpObj_118d6b0, MappedSubresource_118d6b0, DeviceContext_118d6b0: GUESS(low)
 // VSSetShader, Draw, Map, Unmap, IASetInputLayout, IASetVertexBuffers, IASetPrimitiveTopology, UpdateSubresource: GUESS(low); the functions of ID3D11DeviceContext that have these slots
 // DrawParams_118d6b0, baseVertexIndex, minVertexIndex, numVertices, startIndex, triangleCount, LockIndexRange, BindVertexBuffer, BindIndexBuffer, indexData, vertexFormat, indexFormat, vertexCount, indexCount, unk3C, verticesUploaded, indicesUploaded, indexBufferSize, unk62, draw, uploadState, trianglesPerBatch: GUESS(low)
-// vertexData, vertexStride, firstVertex, unk20, unk30, unk6C: GUESS(low)
+// vertexData, vertexStride, firstVertex, unk6C: GUESS(low)
 #pragma once
 
 #include <cstddef>

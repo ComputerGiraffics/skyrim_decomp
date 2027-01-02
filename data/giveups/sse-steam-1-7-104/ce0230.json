@@ -4,16 +4,15 @@
   "rva": "0xce0230",
   "records": [
     {
-      "category": "inline-set",
+      "category": "register-schedule",
       "tried": [
-        "helpers as plain, inline and static inline functions, templates and members",
-        "root by pointer and through the tree"
+        "Passed the known parent into both rotations and tried an explicit split between the mirror cases of red-black repair."
       ],
-      "still_differs": "one rotation of each repair helper stays out of line in ours",
-      "suspected_cause": "inline budget of the repair helpers",
-      "best_similarity": 8.92,
-      "similarity_basis": "aligned matching bytes of the last compare",
-      "model": "claude-sonnet-5-6",
+      "still_differs": "The rotations expand when supplied with the parent, but the tree and inserted node stay in different registers. Color tests also differ.",
+      "suspected_cause": "The placement of the found flag and the repair loop may determine whether the incoming node stays live in a saved register.",
+      "best_similarity": 42.69,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {

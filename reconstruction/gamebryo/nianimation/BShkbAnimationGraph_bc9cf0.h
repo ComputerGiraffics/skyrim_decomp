@@ -128,6 +128,7 @@ inline void hkDeallocate(void* a_ptr)
 // The bone transforms a graph writes out. The tracks are freed only when they are owned.
 struct hkbGeneratorOutput
 {
+    // Frees the tracks when they are owned.
     ~hkbGeneratorOutput()
     {
         if (deallocate) {
@@ -135,6 +136,7 @@ struct hkbGeneratorOutput
         }
     }
 
+    // Gives the block back to the thread's allocator.
     static void operator delete(void* a_ptr, std::size_t a_size)
     {
         hkMemoryRouter::getBlockAllocator().BlockFree(a_ptr, static_cast<std::int32_t>(a_size));
@@ -185,6 +187,7 @@ public:
     static constexpr long kLastHolder = 0x30000001;  // the state of an entry with one holder left
     static constexpr long kQueued = 0x40000000;      // the state of an entry that waits in the queue
 
+    // Gives the share back; the last but one puts the entry into the queue.
     ~AnimationHandle_be8b30()
     {
         Entrybeb180* const held = entry;
