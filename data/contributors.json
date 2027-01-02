@@ -331,8 +331,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 10,
-      "matched_bytes": 1754
+      "verified_matches": 29,
+      "matched_bytes": 2992
     },
     "orstedra": {
       "handle": "orstedra",
@@ -646,8 +646,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 403,
-      "matched_bytes": 100254
+      "verified_matches": 406,
+      "matched_bytes": 102584
     }
   }
 }
