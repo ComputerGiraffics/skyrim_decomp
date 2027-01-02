@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b63f5613447af2654b99793c26b4e5828934e628d39785c25017cacb98b229b.json",
+  "versions": [
+    {
+      "sha256": "3b63f5613447af2654b99793c26b4e5828934e628d39785c25017cacb98b229b",
+      "base": null,
+      "added": [
+        "?TryGetPoint@TargetPolicy@@QEBA_NAEAVNiPoint3@@@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "?GetGoalPosition@CombatPathingGoalPolicyFindTargetLocation@@QEBA_NAEAVNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

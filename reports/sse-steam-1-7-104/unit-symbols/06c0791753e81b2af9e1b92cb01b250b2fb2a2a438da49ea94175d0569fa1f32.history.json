@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/06c0791753e81b2af9e1b92cb01b250b2fb2a2a438da49ea94175d0569fa1f32.json",
+  "versions": [
+    {
+      "sha256": "06c0791753e81b2af9e1b92cb01b250b2fb2a2a438da49ea94175d0569fa1f32",
+      "base": null,
+      "added": [
+        "??0CellLoaderTask_2a11f0@@QEAA@PEAVExteriorCellLoader@@HHPEAVTESWorldSpace@@_N@Z",
+        "??_7BSTask_2a1260@@6B@",
+        "?g_totalTasks@@3JA",
+        "??_7CellLoaderTask_2a11f0@@6B@"
+      ]
+    }
+  ]
+}
