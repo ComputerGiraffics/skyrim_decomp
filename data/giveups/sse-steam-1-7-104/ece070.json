@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xece070",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried static singleton buffers, a value-initialized derived extension table and two typed empty streams with a common initializer."
+      ],
+      "still_differs": "The second stream allocation uses the first stream's temporary slot rather than the earlier singleton slot. Exception data also differ.",
+      "suspected_cause": "The two stream handles may have cleanup of their own inside the fallback device constructor.",
+      "best_similarity": 99.28,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

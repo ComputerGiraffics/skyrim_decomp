@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd4c340",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Split queue insertion from button handling and then used a local append lambda and a wider loop counter."
+      ],
+      "still_differs": "The compiler expands four iterations instead of two and updates the pending mask differently.",
+      "suspected_cause": "The ring buffer helper boundaries may determine the unroll budget.",
+      "best_similarity": 47.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

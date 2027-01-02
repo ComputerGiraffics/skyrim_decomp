@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11c7960",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared edge sweep and point operators with named and temporary probes for both directions and the center."
+      ],
+      "still_differs": "Each search has the expected output and endpoints, but their stack slots overlap differently and the frame grows.",
+      "suspected_cause": "Separate the lifetimes of the central and side probes while keeping the first central result for the final copy.",
+      "best_similarity": 32.65,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

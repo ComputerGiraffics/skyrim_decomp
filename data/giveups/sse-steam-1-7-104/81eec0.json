@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x81eec0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried separate early exits for unusable doors, then nested positive tests with paired smart handles."
+      ],
+      "still_differs": "The early exits reproduce separate cleanup paths but the nearest door and actor live in different locations through the search.",
+      "suspected_cause": "The shared door lookup may return its own short-lived owner on each iteration.",
+      "best_similarity": 77.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

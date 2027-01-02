@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd42a40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Cached the original path length and root, then compared early return, loop exits and separate assignment of the permanent flag."
+      ],
+      "still_differs": "The list scan keeps an extra cursor and the assignment block appears before the insertion block.",
+      "suspected_cause": "Taking the address of the insertion pointer may change how the compiler tracks the cursor across lookup and update.",
+      "best_similarity": 88.17,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

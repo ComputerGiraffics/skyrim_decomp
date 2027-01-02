@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd5a340",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a multiple inheritance constructor with a shared script environment and tried resource ID copies, promoted flags and bitfields."
+      ],
+      "still_differs": "The compiler stores the copied ID elsewhere and selects different registers for the movie, environment and frame buffer.",
+      "suspected_cause": "The incoming ID may be a nontrivial value parameter, changing the available temporary storage.",
+      "best_similarity": 66.77,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11edea0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used scrap placement allocation, factored vertex initialization, advanced a corner pointer and split AddUnique into Find and Add."
+      ],
+      "still_differs": "Constructor cleanup differs slightly. The remaining large difference is how the unused vertex removal loop keeps the current size.",
+      "suspected_cause": "The array may remove a range by moving the last entries using a size read separately from the outer iteration bound.",
+      "best_similarity": 86.09,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

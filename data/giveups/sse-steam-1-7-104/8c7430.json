@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8c7430",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared search grid, actor handle resolution and conditional lock data with a separate smart pointer conversion on each path."
+      ],
+      "still_differs": "The conditional now cleans up both types of lock data, but the actor lookup and temporary policy objects use different stack slots.",
+      "suspected_cause": "The combat context may return a combined handle and direct pointer with the actor reference kept in a separate owner.",
+      "best_similarity": 56.33,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

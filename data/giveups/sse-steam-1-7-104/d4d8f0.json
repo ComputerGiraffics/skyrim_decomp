@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd4d8f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Initialized the focus fields separately, cached the settings pointer and tested a queue pop lambda."
+      ],
+      "still_differs": "Focus bounds clear with scalar stores and the queue mask and count have different lifetimes.",
+      "suspected_cause": "The focus record may construct a rectangle and the queue may implement a separate empty test.",
+      "best_similarity": 48.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

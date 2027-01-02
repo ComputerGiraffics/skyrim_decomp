@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd7f870",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared exception profiles and a scoped conditional reader lock while retaining a snapshot of imported movies."
+      ],
+      "still_differs": "The frame saves one fewer parameter and the recursive snapshot search has different cleanup blocks.",
+      "suspected_cause": "A different export handle copy or lifetime may change which parameters spill and whether cleanup is shared.",
+      "best_similarity": 21.27,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

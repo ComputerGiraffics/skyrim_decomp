@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd81310",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared frame array, lock and filter declarations and tried aggregate versus constructed placement data and affine row copies."
+      ],
+      "still_differs": "The temporary transform spills earlier and the frame initialization saves fewer floating point registers.",
+      "suspected_cause": "A placement copy may retain individual matrix elements across the filter assignment.",
+      "best_similarity": 27.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
