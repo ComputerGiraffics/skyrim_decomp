@@ -8,7 +8,7 @@
       "tried": [
         "Used singleton placement construction, two typed event sources, shared device factory and independent pooled event arrays."
       ],
-      "still_differs": "The singleton uses a conditional move, the event array size arguments use a zero register and the initial frame has different saves.",
+      "still_differs": "The singleton selection and event array size arguments differ, and different local state survives across the initial calls.",
       "suspected_cause": "The factory form of the initializer gives the compiler different lifetimes for the singleton and registration objects.",
       "best_similarity": 36.47,
       "similarity_basis": "best aligned matching bytes over the task compares",

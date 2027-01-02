@@ -11,7 +11,7 @@
 
 ## What differed
 
-The singleton uses a conditional move, the event array size arguments use a zero register and the initial frame has different saves.
+The singleton selection and event array size arguments differ, and different local state survives across the initial calls.
 
 ## Spellings tried that did not help
 
