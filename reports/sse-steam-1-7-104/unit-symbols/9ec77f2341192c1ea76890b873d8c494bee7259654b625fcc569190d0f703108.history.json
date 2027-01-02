@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9ec77f2341192c1ea76890b873d8c494bee7259654b625fcc569190d0f703108.json",
+  "versions": [
+    {
+      "sha256": "9ec77f2341192c1ea76890b873d8c494bee7259654b625fcc569190d0f703108",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ReleaseGroups@CombatManager@@QEAAXXZ",
+        "??1CombatGroup_818310@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_effectDataMap3254a70@@3PEAUEffectDataMap833180@@EA",
+        "?Visit850f70@@YAXPEAPEAX0@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?g_combatPathManager3254a80@@3PEAUObj8dc950@@EA",
+        "?Function8dc9a0@Obj8dc9a0@@QEAAXXZ",
+        "??1OwningMap812160@@QEAA@XZ",
+        "??1TableOwner8641a0@@QEAA@XZ",
+        "??1OwningMap85bd70@@QEAA@XZ",
+        "?Destroy@Entry_854890@@SAXPEAIPEA_K@Z",
+        "??1Function_854890@@QEAA@XZ"
+      ]
+    }
+  ]
+}

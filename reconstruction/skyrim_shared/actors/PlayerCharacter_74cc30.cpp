@@ -25,5 +25,5 @@ void PlayerCharacter::SetMarker74cc30(const NiPoint3& a_position, TESForm* a_loc
             marker->parentCell = cell;
         }
     }
-    PlaceMarker74b720(marker.get(), unk938, 0);
+    Function74b720(marker.get(), unk938, false);
 }

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb72729dab07400adf666ebcbb8f05c6d18ebf62df162135fe5db6f9ae821539.json",
+  "versions": [
+    {
+      "sha256": "fb72729dab07400adf666ebcbb8f05c6d18ebf62df162135fe5db6f9ae821539",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetMarker74cc30@PlayerCharacter@@QEAAXAEBUNiPoint3@@PEAVTESForm@@@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0TESObjectREFR@@QEAA@XZ",
+        "?CreateRefHandle17e640@@YAAEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV1@PEAVTESObjectREFR@@@Z",
+        "?g_markerBase31df270@@3PEAVTESBoundObject@@EA",
+        "?SetTemporary@TESForm@@QEAAXXZ",
+        "?GetPersistentCell@TESWorldSpace@@QEAAPEAVTESForm@@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??3TESObjectREFR@@SAXPEAX_K@Z",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "?Function74b720@PlayerCharacter@@QEAAXPEAVTESObjectREFR@@PEAX_N@Z"
+      ]
+    }
+  ]
+}

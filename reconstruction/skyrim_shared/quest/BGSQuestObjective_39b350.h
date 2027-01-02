@@ -1,9 +1,13 @@
-// Source exposure: mixed (the pinned image listing; community headers and CrashLogger names).
+// Source exposure: mixed (the pinned image listing; community headers, CrashLogger names and Fallout 4 through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSQuestObjective, BGSQuestObjective::ownerQuest, BGSQuestObjective::targets, BGSQuestObjective::numTargets, TESQuest, TESQuestTarget, TESQuestTarget::flags, TESQuestTarget::conditions, TESQuestTarget::alias, TESQuestTarget::teleportPath, TeleportPath, ParentSpaceNode, TeleportLink, spaces, teleportRefs, start, end, TESCondition: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArray: declared in bscore/BSTArray.h
-// NiPoint3: declared in gamebryo/nimain/NiPoint3_edbd10.h
+// BSTArray: from bscore/BSTArray_ce0980.h, labelled there
+// NiPoint3, ObjectRefHandle: from skyrim_shared/actors/PlayerCharacter_74cc30.h, labelled there
+// TESQuestTarget::GetTargetReference, BGSQuestObjective::state: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESCondition::IsTrue, ConditionCheckParams: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_resolveDeleted, a_quest: from skyrim_shared/quest/TESQuestTarget_3e2be0.h, labelled there
+// Function3e2ba0, a_params: GUESS(low)
 // BGSQuestObjective::displayText, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSQuestObjective::Function39b350, FreeTargets, a_targets, TESQuestTarget::~TESQuestTarget, unk*, a_target: GUESS(low)
 #pragma once
@@ -11,10 +15,11 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/BSTArray.h"
-#include "../../gamebryo/nimain/NiPoint3_edbd10.h"
+#include "../../bscore/BSTArray_ce0980.h"
+#include "../actors/PlayerCharacter_74cc30.h"
 
 class TESQuest;
+struct ConditionCheckParams;
 
 // A way through load doors. Partial view.
 class TeleportPath
@@ -34,6 +39,8 @@ static_assert(sizeof(TeleportPath) == 0x48, "TeleportPath size");
 class TESCondition
 {
 public:
+    bool IsTrue(ConditionCheckParams& a_params) const;  // external: 0x4a6e70
+
     void* head;  // 00
 };
 
@@ -42,6 +49,8 @@ class TESQuestTarget
 {
 public:
     ~TESQuestTarget();  // callee at 0x3e2a50
+    ObjectRefHandle GetTargetReference(bool a_resolveDeleted, TESQuest* a_quest) const;  // external: 0x3e2be0
+    bool Function3e2ba0() const;  // external: 0x3e2ba0
 
     std::uint8_t  flags;         // 00
     TESCondition  conditions;    // 08
@@ -61,6 +70,10 @@ public:
     TESQuest*        ownerQuest;   // 08
     TESQuestTarget** targets;      // 10
     std::uint32_t    numTargets;   // 18
+    std::uint8_t     unk1C[3];     // 1C
+    std::int8_t      state;        // 1F
 };
+static_assert(offsetof(BGSQuestObjective, state) == 0x1F, "BGSQuestObjective::state offset");
+static_assert(sizeof(BGSQuestObjective) == 0x20, "BGSQuestObjective prefix size");
 static_assert(offsetof(BGSQuestObjective, targets) == 0x10, "BGSQuestObjective::targets offset");
 static_assert(offsetof(BGSQuestObjective, numTargets) == 0x18, "BGSQuestObjective::numTargets offset");

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0fd797698536d8926be9d0f9f779fdcd96fa94f571654c8995fd6672b4cf957b.json",
+  "versions": [
+    {
+      "sha256": "0fd797698536d8926be9d0f9f779fdcd96fa94f571654c8995fd6672b4cf957b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0Obj8dc950@@QEAA@XZ",
+        "??1SingletonBase8dc950@@QEAA@XZ",
+        "?g_combatPathManager3254a80@@3PEAUObj8dc950@@EA",
+        "??0BSReadWriteLock@@QEAA@XZ",
+        "?g_sentinel20b9fb8@@3U?$BSTScatterTableEntry@PEAVCombatPath@@UQueuedPathData@CombatPathManager@@UBSTScatterTableDefaultKVStorage@@@@A",
+        "??1CombatPathManager@@QEAA@XZ"
+      ]
+    }
+  ]
+}
