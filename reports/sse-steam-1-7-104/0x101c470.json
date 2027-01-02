@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,12 +28,15 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9b07de60ecfe929da47165a6feb1d26fcfcaa63aeff5b87d5165993f37c9c473",
+        "object_sha256": "f6dfbef7c4ae10ac3214f25104ab1cbb4a674e44360025ef27ddf6336f271570",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
+          "reconstruction/bscore/BSTArrayRange_60ecb0.h",
+          "reconstruction/bsshader/CameraStateData.h",
           "reconstruction/bsshader/State_101c470.cpp",
           "reconstruction/bsshader/State_101c470.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_331c458.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h"
         ]
@@ -41,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "b90ce89a91aa477baa718a2d23a7f08d6aeb72d3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "5cedae46067b7192254fd54295cff916b70658c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +68,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53307335048,
     "rva": "0x101c470",
     "schema": 2,
-    "source_sha256": "f2f7f43a9e678c10a91f52e7ad5461a39922f486e37411d79cd78f0cd4325bd8",
+    "source_sha256": "2f7a0f4bf1fee45568b6ae5a98f09fd29da723029a96256b6456514869fbb201",
     "status": "pass",
     "symbols": [
       "??1State@@QEAA@XZ"
@@ -97,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "7b169d008dc649ff5f11df48a9a12689d56c8c6da74a85b3a76047dc8d3d303e",
           "code_sections": 1,
-          "object_sha256": "9b07de60ecfe929da47165a6feb1d26fcfcaa63aeff5b87d5165993f37c9c473"
+          "object_sha256": "f6dfbef7c4ae10ac3214f25104ab1cbb4a674e44360025ef27ddf6336f271570"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -185,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/State_101c470.cpp",
-          "source_revision": "f2f7f43a9e678c10a91f52e7ad5461a39922f486e37411d79cd78f0cd4325bd8"
+          "source_revision": "2f7a0f4bf1fee45568b6ae5a98f09fd29da723029a96256b6456514869fbb201"
         },
         "symbol_map_sha256": "29cc69e4b2d04f7c813584c38846dec315059c88989fa389cd3b25be9904a0d4",
         "target": {
@@ -198,12 +201,15 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/State_101c470.cpp",
-    "digest": "f2f7f43a9e678c10a91f52e7ad5461a39922f486e37411d79cd78f0cd4325bd8",
+    "digest": "2f7a0f4bf1fee45568b6ae5a98f09fd29da723029a96256b6456514869fbb201",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
+      "reconstruction/bscore/BSTArrayRange_60ecb0.h",
+      "reconstruction/bsshader/CameraStateData.h",
       "reconstruction/bsshader/State_101c470.cpp",
       "reconstruction/bsshader/State_101c470.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_331c458.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h"
     ]

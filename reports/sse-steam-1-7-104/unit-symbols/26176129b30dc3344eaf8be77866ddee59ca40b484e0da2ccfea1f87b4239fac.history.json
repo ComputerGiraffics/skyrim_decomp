@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26176129b30dc3344eaf8be77866ddee59ca40b484e0da2ccfea1f87b4239fac.json",
+  "versions": [
+    {
+      "sha256": "26176129b30dc3344eaf8be77866ddee59ca40b484e0da2ccfea1f87b4239fac",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$ConditionalRemove@UPendingFunctor@Manager@Projectile@@@Manager@Projectile@@SAXAEAV?$BSTArray@V?$BSPointerHandle@VProjectile@@@@VBSTArrayHeapAllocator@@@@AEBUPendingFunctor@01@_N@Z",
+        "?GetSmartPointer@?$HandleManager5d0510_804430@VProjectile@@@@SA_NAEBV?$BSPointerHandle@VProjectile@@@@AEAV?$NiPointer@VProjectile@@@@@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??1?$NiPointer@VProjectile@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

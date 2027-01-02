@@ -22,7 +22,7 @@ constexpr std::uint8_t kCustomPackage = 0x12;
 void TESCustomPackageData::CreateEscortFollowerPackage(Actor& a_leader, const IPackageDataAIWorldLocationHandle* a_destination, float a_minRadius, float a_maxRadius, bool a_rideHorse, bool a_protectLeader)
 {
     BGSProcedureBase* const          procedure = CreateProcedure472700(BSFixedString(g_followToName18cc648));
-    BGSProcedureTreeProcedure* const item = CreateTreeItem48d100(g_procedureItemName);
+    BGSProcedureTreeProcedure* const item = static_cast<BGSProcedureTreeProcedure*>(CreateTreeItem48d100(g_procedureItemName));
     templateParent = nullptr;
     version = 0;
     item->SetProcedure(procedure);

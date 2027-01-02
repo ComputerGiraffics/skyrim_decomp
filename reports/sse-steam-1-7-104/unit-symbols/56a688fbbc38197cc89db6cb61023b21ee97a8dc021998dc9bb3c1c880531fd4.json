@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??$ConditionalRemove@UManagerFunctor@Manager@Projectile@@@Manager@Projectile@@SAXAEAV?$BSTArray@V?$BSPointerHandle@VProjectile@@@@VBSTArrayHeapAllocator@@@@AEBUManagerFunctor@01@_N@Z": {
+      "rva": 8405520,
+      "size": 538
+    },
+    "?GetSmartPointer@?$HandleManager5d0510_804430@VProjectile@@@@SA_NAEBV?$BSPointerHandle@VProjectile@@@@AEAV?$NiPointer@VProjectile@@@@@Z": {
+      "rva": 6096144,
+      "size": null
+    },
+    "?Kill@Projectile@@QEAAXXZ": {
+      "rva": 8363376,
+      "size": null
+    },
+    "?IsPersistent@TESForm@@QEBA_NXZ": {
+      "rva": 3033792,
+      "size": null
+    },
+    "?singleton@TESDataHandler@@2PEAV1@EA": {
+      "rva": 35249880,
+      "size": null
+    },
+    "?IsTemporaryFormID@TESDataHandler@@QEAA_NI@Z": {
+      "rva": 1848960,
+      "size": null
+    },
+    "?RemoveReference@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@@Z": {
+      "rva": 2883104,
+      "size": null
+    },
+    "?g_garbageCollector219e5d0@@3PEAVGarbageCollector@@EA": {
+      "rva": 35251664,
+      "size": null
+    },
+    "?Add@GarbageCollector@@QEAAXPEAVTESObjectREFR@@_N@Z": {
+      "rva": 6609584,
+      "size": null
+    },
+    "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z": {
+      "rva": 13502848,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@U?$HandleManager5d0510_804430@VProjectile@@@@@@QEAA@XZ": {
+      "rva": 6095104,
+      "size": null
+    },
+    "??1?$NiPointer@VProjectile@@@@QEAA@XZ": {
+      "rva": 2679616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$ConditionalRemove@UManagerFunctor@Manager@Projectile@@@Manager@Projectile@@SAXAEAV?$BSTArray@V?$BSPointerHandle@VProjectile@@@@VBSTArrayHeapAllocator@@@@AEBUManagerFunctor@01@_N@Z",
+        "rva": "0x804210",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager5d0510_804430@VProjectile@@@@SA_NAEBV?$BSPointerHandle@VProjectile@@@@AEAV?$NiPointer@VProjectile@@@@@Z",
+        "rva": "0x5d0510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Kill@Projectile@@QEAAXXZ",
+        "rva": "0x7f9d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsPersistent@TESForm@@QEBA_NXZ",
+        "rva": "0x2e4ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?singleton@TESDataHandler@@2PEAV1@EA",
+        "rva": "0x219ded8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsTemporaryFormID@TESDataHandler@@QEAA_NI@Z",
+        "rva": "0x1c3680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@@Z",
+        "rva": "0x2bfe20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_garbageCollector219e5d0@@3PEAVGarbageCollector@@EA",
+        "rva": "0x219e5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@GarbageCollector@@QEAAXPEAVTESObjectREFR@@_N@Z",
+        "rva": "0x64dab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "rva": "0xce0980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@U?$HandleManager5d0510_804430@VProjectile@@@@@@QEAA@XZ",
+        "rva": "0x5d0100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VProjectile@@@@QEAA@XZ",
+        "rva": "0x28e340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-bl5uv7oj-urd7f6sk-j345poyb-jpnpquyu-qkh6gnea-ogsxifhn-vnoa": {
+      "rva": 791696,
+      "size": 130
+    },
+    "?TESFormUIDataName_19847d0@@3QBDB": {
+      "rva": 26757072,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "??_7?$AutoRegisterFactory_81cd0@U?$BSTDerivedCreator@UTESFormUIData@@VIUIMessageData@@@@V?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@@@6B@": {
+      "rva": 26757016,
+      "size": null
+    },
+    "local-5jzqu4d3-lzxr74uk-yjy3vrka-zsct3zbk-7m76ho6g-opgkurfr-5mka": {
+      "rva": 52792064,
+      "size": null
+    },
+    "?GetSingleton@?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@SAPEAV1@XZ": {
+      "rva": 10021680,
+      "size": null
+    },
+    "?SetAtImpl@?$NamedCreatorTable@VIUIMessageData@@$0BA@@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIUIMessageData@@@@AEAUPreviousValueIgnorer@@@Z": {
+      "rva": 10020960,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator_81cd0@UTESFormUIData@@V?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@@@6B@": {
+      "rva": 26757048,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "local-iysve5z5-kuzx6bmi-lqfauf2s-vsh2o7gm-ktvl2kpq-v4frdotb-kvwq": {
+      "rva": 24820704,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@UTESFormUIData@@VIUIMessageData@@@@UEAA@XZ": {
+      "rva": 10021440,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-bl5uv7oj-urd7f6sk-j345poyb-jpnpquyu-qkh6gnea-ogsxifhn-vnoa",
+        "rva": "0xc1490",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TESFormUIDataName_19847d0@@3QBDB",
+        "rva": "0x19847d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterFactory_81cd0@U?$BSTDerivedCreator@UTESFormUIData@@VIUIMessageData@@@@V?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@@@6B@",
+        "rva": "0x1984798",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-5jzqu4d3-lzxr74uk-yjy3vrka-zsct3zbk-7m76ho6g-opgkurfr-5mka",
+        "rva": "0x3258b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@SAPEAV1@XZ",
+        "rva": "0x98eb30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl@?$NamedCreatorTable@VIUIMessageData@@$0BA@@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIUIMessageData@@@@AEAUPreviousValueIgnorer@@@Z",
+        "rva": "0x98e860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator_81cd0@UTESFormUIData@@V?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@@@6B@",
+        "rva": "0x19847b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-iysve5z5-kuzx6bmi-lqfauf2s-vsh2o7gm-ktvl2kpq-v4frdotb-kvwq",
+        "rva": "0x17abbe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@UTESFormUIData@@VIUIMessageData@@@@UEAA@XZ",
+        "rva": "0x98ea40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

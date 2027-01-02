@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c279d15ec7819ded1c06e263a108bb84a4fbad7d583ff8e36e24182fcde279e0.json",
+  "versions": [
+    {
+      "sha256": "c279d15ec7819ded1c06e263a108bb84a4fbad7d583ff8e36e24182fcde279e0",
+      "base": null,
+      "added": [
+        "local-ogkfxab7-63pnwtll-khkrjusg-6a3xkqw5-ltibpey6-gqr7pvva-ryna",
+        "local-juhgwxoe-ltzcoi6a-xf3vk3ts-wd5sdvt2-paiu5q54-fwqpspok-xebq",
+        "?GetSingleton@?$BSTCreateFactoryManager_81cd0@VIPackageData@@$0BAA@@@SAPEAV1@XZ",
+        "?g_unk31e91d0@Obj178b0d0@@2VBSFixedString@@A",
+        "?SetAtImpl@?$NamedCreatorTable@VIPackageData@@$0BAA@@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIPackageData@@@@AEAUPreviousValueIgnorer@@@Z",
+        "??_7?$AutoRegisterCreator_81cd0@VBGSPackageDataObjectList@@V?$BSTCreateFactoryManager_81cd0@VIPackageData@@$0BAA@@@@@6B@",
+        "local-2qoym5s2-ohm6k7o7-s3dbk4y5-v5gfv6x6-mtqcjcyt-cqhfppzs-ctcq",
+        "atexit",
+        "??1?$BSTDerivedCreator@VBGSPackageDataObjectList@@VIPackageData@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

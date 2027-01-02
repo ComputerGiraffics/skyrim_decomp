@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-kkjcpaxl-odmo27kr-jehzk3oc-sfnicic4-g4de6j3h-r6xkh7nh-eilq": {
+      "rva": 791120,
+      "size": 130
+    },
+    "?KinectUserEventDataName_1984948@@3QBDB": {
+      "rva": 26757448,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "??_7?$AutoRegisterFactory_81cd0@U?$BSTDerivedCreator@VKinectUserEventData@@VIUIMessageData@@@@V?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@@@6B@": {
+      "rva": 26757392,
+      "size": null
+    },
+    "local-5lsz3fxg-xmddsz6d-qevoka4k-5ru7hsfw-po7t6y27-lyfg77wm-fvba": {
+      "rva": 52792088,
+      "size": null
+    },
+    "?GetSingleton@?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@SAPEAV1@XZ": {
+      "rva": 10021680,
+      "size": null
+    },
+    "?SetAtImpl@?$NamedCreatorTable@VIUIMessageData@@$0BA@@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIUIMessageData@@@@AEAUPreviousValueIgnorer@@@Z": {
+      "rva": 10020960,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator_81cd0@VKinectUserEventData@@V?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@@@6B@": {
+      "rva": 26757424,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "local-kea3blcb-pm3mkzgj-iniunasx-4l6eujtk-vhl2s54l-opvpoy2z-y2ua": {
+      "rva": 24820640,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VKinectUserEventData@@VIUIMessageData@@@@UEAA@XZ": {
+      "rva": 10021520,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-kkjcpaxl-odmo27kr-jehzk3oc-sfnicic4-g4de6j3h-r6xkh7nh-eilq",
+        "rva": "0xc1250",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?KinectUserEventDataName_1984948@@3QBDB",
+        "rva": "0x1984948",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterFactory_81cd0@U?$BSTDerivedCreator@VKinectUserEventData@@VIUIMessageData@@@@V?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@@@6B@",
+        "rva": "0x1984910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-5lsz3fxg-xmddsz6d-qevoka4k-5ru7hsfw-po7t6y27-lyfg77wm-fvba",
+        "rva": "0x3258b18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@SAPEAV1@XZ",
+        "rva": "0x98eb30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl@?$NamedCreatorTable@VIUIMessageData@@$0BA@@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIUIMessageData@@@@AEAUPreviousValueIgnorer@@@Z",
+        "rva": "0x98e860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator_81cd0@VKinectUserEventData@@V?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@@@6B@",
+        "rva": "0x1984930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-kea3blcb-pm3mkzgj-iniunasx-4l6eujtk-vhl2s54l-opvpoy2z-y2ua",
+        "rva": "0x17abba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VKinectUserEventData@@VIUIMessageData@@@@UEAA@XZ",
+        "rva": "0x98ea90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

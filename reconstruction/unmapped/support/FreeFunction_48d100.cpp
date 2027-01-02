@@ -1,0 +1,18 @@
+// Source exposure: mixed (the pinned image listing; the image's run-time type information, community declarations, 2013 map names and the public Fallout 4 sibling decompilation through the included headers).
+// Code origin: original reconstruction from the pinned image listing; the manager and the search of its table come from bssystem/BSTCreateFactoryManager_81cd0.h
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// creator, item: GUESS(low)
+// 0x48d100 CreateTreeItem48d100
+// Adapted bodies: none here; the search of the table is in the included header
+#include "FreeFunction_48d100.h"
+
+// Asks the creator that is registered under the name for a new item. Gives null when there is none.
+IProcedureTreeItem* CreateTreeItem48d100(const BSFixedString& a_name)
+{
+    IProcedureTreeItem*              item = nullptr;
+    IBSTCreator<IProcedureTreeItem>* creator = nullptr;
+    if (ProcedureTreeItemFactoryManager::GetSingleton()->creators.GetAt(a_name, creator) && creator) {
+        item = creator->Create();
+    }
+    return item;
+}

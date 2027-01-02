@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4bba8076492ef8a6f3a530247368674c1c82c22d5a08619951fc8df394575758.json",
+  "versions": [
+    {
+      "sha256": "4bba8076492ef8a6f3a530247368674c1c82c22d5a08619951fc8df394575758",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function7f85d0@Manager@Projectile@@QEAAXXZ",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??$ConditionalRemove@UPendingFunctor@Manager@Projectile@@@Manager@Projectile@@SAXAEAV?$BSTArray@V?$BSPointerHandle@VProjectile@@@@VBSTArrayHeapAllocator@@@@AEBUPendingFunctor@01@_N@Z",
+        "??$ConditionalRemove@UManagerFunctor@Manager@Projectile@@@Manager@Projectile@@SAXAEAV?$BSTArray@V?$BSPointerHandle@VProjectile@@@@VBSTArrayHeapAllocator@@@@AEBUManagerFunctor@01@_N@Z"
+      ]
+    }
+  ]
+}

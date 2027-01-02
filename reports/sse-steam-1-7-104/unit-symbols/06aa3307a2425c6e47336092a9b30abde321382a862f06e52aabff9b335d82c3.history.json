@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/06aa3307a2425c6e47336092a9b30abde321382a862f06e52aabff9b335d82c3.json",
+  "versions": [
+    {
+      "sha256": "06aa3307a2425c6e47336092a9b30abde321382a862f06e52aabff9b335d82c3",
+      "base": null,
+      "added": [
+        "local-lozcnjyj-zsg23iaq-5vglfmkt-gmdcart2-phfy62e4-6ncebbpa-etzq",
+        "?InventoryUpdateDataName_19846e8@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??_7?$AutoRegisterFactory_81cd0@U?$BSTDerivedCreator@VInventoryUpdateData@@VIUIMessageData@@@@V?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@@@6B@",
+        "local-xluc6je7-t5tg2sei-2xl4j2io-gf2fn6dg-6uzyqwxj-ghvullmd-2kga",
+        "?GetSingleton@?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@SAPEAV1@XZ",
+        "?SetAtImpl@?$NamedCreatorTable@VIUIMessageData@@$0BA@@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIUIMessageData@@@@AEAUPreviousValueIgnorer@@@Z",
+        "??_7?$AutoRegisterCreator_81cd0@VInventoryUpdateData@@V?$BSTCreateFactoryManager_81cd0@VIUIMessageData@@$0BA@@@@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "local-pyolwu7m-s4pemoy5-djxyg7h7-jqmts4o2-tqn7kmq3-6fhg57lx-ucla",
+        "atexit",
+        "??1?$BSTDerivedCreator@VInventoryUpdateData@@VIUIMessageData@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

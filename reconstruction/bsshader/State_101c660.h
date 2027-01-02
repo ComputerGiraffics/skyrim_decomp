@@ -1,14 +1,17 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; the sources of CameraStateData.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // State: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiCamera: STANDIN EXE_RTTI
-// CameraStateData, ViewPortData, CameraStateArray: GUESS(low) STANDIN
-// Function101c660, g_defaultCameraState, BuildCameraStateData, ApplyCameraStateData, FindCameraState, FindCameraStateRange, left, right, top, bottom, referenceCamera, useJitter, viewPort, cameraStates, data, capacity, size, unknown00, unknown08, unknown0C, unknown285: GUESS(low)
+// ViewPortData, CameraStateArray: GUESS(low) STANDIN
+// CameraStateData, referenceCamera, useJitter: from CameraStateData.h, labelled there
+// Function101c660, g_defaultCameraState, BuildCameraStateData, ApplyCameraStateData, FindCameraState, FindCameraStateRange, left, right, top, bottom, viewPort, cameraStates, data, capacity, size, unknown00, unknown0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "CameraStateData.h"
 
 struct ViewPortData
 {
@@ -23,15 +26,6 @@ struct NiCamera
     std::uint8_t unknown00[0x174];  // 000
     ViewPortData viewPort;          // 174
 };
-
-struct CameraStateData
-{
-    NiCamera*    referenceCamera;    // 000
-    std::uint8_t unknown08[0x27C];   // 008
-    bool         useJitter;          // 284
-    std::uint8_t unknown285[0xB];    // 285
-};
-static_assert(sizeof(CameraStateData) == 0x290, "CameraStateData size");
 
 struct CameraStateArray
 {

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0d0be290cf118b56b7d69ee059640022d0edf2fadf130623df92a8f182c307ac.json",
+  "versions": [
+    {
+      "sha256": "0d0be290cf118b56b7d69ee059640022d0edf2fadf130623df92a8f182c307ac",
+      "base": null,
+      "added": [
+        "__real@3b800000",
+        "__real@3f800000",
+        "?ReadCxformRgb@StreamContext_d79ac0@@QEAAXPEAVCxform@@@Z",
+        "?ReadUInt@StreamContext_d79ac0@@QEAAII@Z"
+      ]
+    }
+  ]
+}

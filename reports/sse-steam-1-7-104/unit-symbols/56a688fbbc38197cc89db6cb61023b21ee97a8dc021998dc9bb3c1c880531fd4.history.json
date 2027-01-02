@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/56a688fbbc38197cc89db6cb61023b21ee97a8dc021998dc9bb3c1c880531fd4.json",
+  "versions": [
+    {
+      "sha256": "56a688fbbc38197cc89db6cb61023b21ee97a8dc021998dc9bb3c1c880531fd4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$ConditionalRemove@UManagerFunctor@Manager@Projectile@@@Manager@Projectile@@SAXAEAV?$BSTArray@V?$BSPointerHandle@VProjectile@@@@VBSTArrayHeapAllocator@@@@AEBUManagerFunctor@01@_N@Z",
+        "?GetSmartPointer@?$HandleManager5d0510_804430@VProjectile@@@@SA_NAEBV?$BSPointerHandle@VProjectile@@@@AEAV?$NiPointer@VProjectile@@@@@Z",
+        "?Kill@Projectile@@QEAAXXZ",
+        "?IsPersistent@TESForm@@QEBA_NXZ",
+        "?singleton@TESDataHandler@@2PEAV1@EA",
+        "?IsTemporaryFormID@TESDataHandler@@QEAA_NI@Z",
+        "?RemoveReference@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?g_garbageCollector219e5d0@@3PEAVGarbageCollector@@EA",
+        "?Add@GarbageCollector@@QEAAXPEAVTESObjectREFR@@_N@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??1?$BSPointerHandleSmartPointer@U?$HandleManager5d0510_804430@VProjectile@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VProjectile@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

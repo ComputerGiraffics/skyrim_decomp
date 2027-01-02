@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-ogkfxab7-63pnwtll-khkrjusg-6a3xkqw5-ltibpey6-gqr7pvva-ryna": {
+      "rva": 532432,
+      "size": 87
+    },
+    "local-juhgwxoe-ltzcoi6a-xf3vk3ts-wd5sdvt2-paiu5q54-fwqpspok-xebq": {
+      "rva": 34279248,
+      "size": null
+    },
+    "?GetSingleton@?$BSTCreateFactoryManager_81cd0@VIPackageData@@$0BAA@@@SAPEAV1@XZ": {
+      "rva": 4524736,
+      "size": null
+    },
+    "?g_unk31e91d0@Obj178b0d0@@2VBSFixedString@@A": {
+      "rva": 52335056,
+      "size": null
+    },
+    "?SetAtImpl@?$NamedCreatorTable@VIPackageData@@$0BAA@@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIPackageData@@@@AEAUPreviousValueIgnorer@@@Z": {
+      "rva": 4522688,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator_81cd0@VBGSPackageDataObjectList@@V?$BSTCreateFactoryManager_81cd0@VIPackageData@@$0BAA@@@@@6B@": {
+      "rva": 25974848,
+      "size": null
+    },
+    "local-2qoym5s2-ohm6k7o7-s3dbk4y5-v5gfv6x6-mtqcjcyt-cqhfppzs-ctcq": {
+      "rva": 24686784,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSPackageDataObjectList@@VIPackageData@@@@UEAA@XZ": {
+      "rva": 4534704,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-ogkfxab7-63pnwtll-khkrjusg-6a3xkqw5-ltibpey6-gqr7pvva-ryna",
+        "rva": "0x81fd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-juhgwxoe-ltzcoi6a-xf3vk3ts-wd5sdvt2-paiu5q54-fwqpspok-xebq",
+        "rva": "0x20b0f50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@?$BSTCreateFactoryManager_81cd0@VIPackageData@@$0BAA@@@SAPEAV1@XZ",
+        "rva": "0x450ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31e91d0@Obj178b0d0@@2VBSFixedString@@A",
+        "rva": "0x31e91d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl@?$NamedCreatorTable@VIPackageData@@$0BAA@@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIPackageData@@@@AEAUPreviousValueIgnorer@@@Z",
+        "rva": "0x4502c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator_81cd0@VBGSPackageDataObjectList@@V?$BSTCreateFactoryManager_81cd0@VIPackageData@@$0BAA@@@@@6B@",
+        "rva": "0x18c5840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-2qoym5s2-ohm6k7o7-s3dbk4y5-v5gfv6x6-mtqcjcyt-cqhfppzs-ctcq",
+        "rva": "0x178b0c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSPackageDataObjectList@@VIPackageData@@@@UEAA@XZ",
+        "rva": "0x4531b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

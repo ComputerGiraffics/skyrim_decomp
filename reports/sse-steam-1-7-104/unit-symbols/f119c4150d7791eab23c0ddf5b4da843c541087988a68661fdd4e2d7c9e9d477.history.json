@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f119c4150d7791eab23c0ddf5b4da843c541087988a68661fdd4e2d7c9e9d477.json",
+  "versions": [
+    {
+      "sha256": "f119c4150d7791eab23c0ddf5b4da843c541087988a68661fdd4e2d7c9e9d477",
+      "base": null,
+      "added": [
+        "?CreateTreeItem48d100@@YAPEAVIProcedureTreeItem@@AEBVBSFixedString@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??GetSingleton@?$BSTCreateFactoryManager_81cd0@VIProcedureTreeItem@@$0CA@@@SAPEAV2@XZ@4HA",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "?instance@?1??GetSingleton@?$BSTCreateFactoryManager_81cd0@VIProcedureTreeItem@@$0CA@@@SAPEAV2@XZ@4V2@A",
+        "_Init_thread_header",
+        "memset",
+        "?emptySentinel@?$NamedCreatorStorage@VIProcedureTreeItem@@$0CA@@@2PAPEAXA",
+        "??__Finstance@?1??GetSingleton@?$BSTCreateFactoryManager_81cd0@VIProcedureTreeItem@@$0CA@@@SAPEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer"
+      ]
+    }
+  ]
+}

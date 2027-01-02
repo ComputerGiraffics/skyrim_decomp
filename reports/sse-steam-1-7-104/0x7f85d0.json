@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,30 +27,37 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "45abd5e5a8e5bfa595ead277be09f03cb4f67259dad7808adfe676fc03c0e582",
+        "object_sha256": "a5cdc19cc200ce75725ebc373821093071411f62bbea87961f697fcbf3846d17",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSSimpleList_7f6c40.h",
           "reconstruction/bscore/BSSpinLock.h",
-          "reconstruction/bscore/BSTArray.h",
+          "reconstruction/bscore/BSTArray_ce0980.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/refs/Projectile_7f85d0.cpp",
-          "reconstruction/skyrim_shared/refs/Projectile_7f85d0.h"
+          "reconstruction/skyrim_shared/refs/Projectile_7f85d0.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_205ff0.h",
+          "reconstruction/unmapped/support/FreeFunction_804430.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "b90ce89a91aa477baa718a2d23a7f08d6aeb72d3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "5cedae46067b7192254fd54295cff916b70658c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +70,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53307335048,
     "rva": "0x7f85d0",
     "schema": 2,
-    "source_sha256": "ea530243e848c55939da68918832a3df9a9897674cb237762447ee875b30a059",
+    "source_sha256": "0fd3763170edac2c30dc6818472e71a9acb03cbfa1b8d19ff52dbe403412f836",
     "status": "pass",
     "symbols": [
       "?Function7f85d0@Manager@Projectile@@QEAAXXZ"
@@ -85,6 +92,14 @@
   "drafter_model": "claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x7f85d0",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "smilingpumkin"
+    },
+    {
+      "handle": "computergiraffics"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -95,14 +110,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "2d1157e50f4e14b6698bb4b1802a57e4410337b8286d8214ac4c6f0fa988e71a",
+          "code_section_sha256": "d717c7772819a1bfce752b2f489be1d58e1e5c4158f61da0a23e418ec1ba5c39",
           "code_sections": 2,
-          "object_sha256": "45abd5e5a8e5bfa595ead277be09f03cb4f67259dad7808adfe676fc03c0e582"
+          "object_sha256": "a5cdc19cc200ce75725ebc373821093071411f62bbea87961f697fcbf3846d17"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -179,9 +194,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/Projectile_7f85d0.cpp",
-          "source_revision": "ea530243e848c55939da68918832a3df9a9897674cb237762447ee875b30a059"
+          "source_revision": "0fd3763170edac2c30dc6818472e71a9acb03cbfa1b8d19ff52dbe403412f836"
         },
-        "symbol_map_sha256": "f6dd235727b198c3aa7ab1cca363354d982240efa69947ab169481b04e441a39",
+        "symbol_map_sha256": "4bba8076492ef8a6f3a530247368674c1c82c22d5a08619951fc8df394575758",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -192,19 +207,26 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/Projectile_7f85d0.cpp",
-    "digest": "ea530243e848c55939da68918832a3df9a9897674cb237762447ee875b30a059",
+    "digest": "0fd3763170edac2c30dc6818472e71a9acb03cbfa1b8d19ff52dbe403412f836",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSSimpleList_7f6c40.h",
       "reconstruction/bscore/BSSpinLock.h",
-      "reconstruction/bscore/BSTArray.h",
+      "reconstruction/bscore/BSTArray_ce0980.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/refs/Projectile_7f85d0.cpp",
-      "reconstruction/skyrim_shared/refs/Projectile_7f85d0.h"
+      "reconstruction/skyrim_shared/refs/Projectile_7f85d0.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_205ff0.h",
+      "reconstruction/unmapped/support/FreeFunction_804430.h"
     ]
   },
-  "submitter": "computergiraffics",
+  "submitter": "smilingpumkin",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/f6dd235727b198c3aa7ab1cca363354d982240efa69947ab169481b04e441a39.json",
-    "sha256": "f6dd235727b198c3aa7ab1cca363354d982240efa69947ab169481b04e441a39"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4bba8076492ef8a6f3a530247368674c1c82c22d5a08619951fc8df394575758.json",
+    "sha256": "4bba8076492ef8a6f3a530247368674c1c82c22d5a08619951fc8df394575758"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
