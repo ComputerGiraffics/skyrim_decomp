@@ -32,7 +32,7 @@ static inline void Enchant64d720(Actor* actor, InventoryEntryData*& weapon, bool
     }
 }
 
-// Register for inventory changes and select the actor values for the enchanted hands.
+// Register for inventory changes when the target has a weapon, then select the actor values.
 bool Obj64d720::Function64d720()
 {
     EnchantmentItem* item = nullptr;
@@ -57,6 +57,7 @@ bool Obj64d720::Function64d720()
                 SetActorValue(85);
                 secondaryActorValue = -1;
             } else {
+                // The original also selects both values and reports success if filtering excluded every weapon.
                 SetActorValue(85);
                 secondaryActorValue = 132;
             }
